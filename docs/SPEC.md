@@ -1,7 +1,7 @@
 # 背单词 App 二次开发规范 v0.1
 
 > 基线：ankidroid/Anki-Android（GPL-3.0，后端部分 AGPL-3.0，API LGPL-3.0）
-> 定位：家庭自用（暂缓对外分发），覆盖小学一年级至初三，学习数据实时上报，接入在线考核（时长 / 词量 / 小测正确率），参与评分排名并记入学分。
+> 定位：家庭自用（暂缓对外分发），覆盖小学一年级至初三。学习数据**不直连任何云端**，以会话聚合经显式广播交给同一台设备上的屏幕守护 App（`com.family.screenlock`），由其累加、云同步并在家长面板「报表 → 背单词」呈现（时长 / 词量 / 正确率）。
 > 本文是需求口径的单一事实来源。代码实现与本文不一致时，以本文为准并回改本文。
 
 ---
@@ -30,13 +30,13 @@
 
 1. 保留 Anki 内核能力：collection、FSRS 调度、apkg 导入、TTS、撤销、统计原始数据。
 2. 重做学习端 UI/UX，向国内主流背单词 App（百词斩 / 万词王 / 傻瓜英语）看齐。
-3. 学习行为全量事件化并上报，供考核平台计算时长、词量、正确率、排名、学分。
+3. 学习行为全量事件化：**逐题明细只落本地**（审计/导出用），**会话级聚合经广播外发**给屏幕守护 App，由其计算时长、词量、正确率并进家长面板。
 4. 内置三层词库：教材分册 + 课标等级 + 中考纲要。
 
 ### 1.2 不做（v0.x 明确排除）
 
 - 账号体系、多档案切换（每个孩子一台设备，一台设备对应一个学生）。
-- 社交、排行榜客户端展示（排名由考核平台侧呈现）。
+- 社交、排行榜客户端展示（名次由家长面板侧呈现，本 App 不展示）。
 - 云端 collection 同步（暂用 AnkiWeb 原生同步关闭状态，本地库为准）。
 - 商业化分发、应用商店上架（家庭自用阶段不触发 GPL 分发义务，见 1.3）。
 
@@ -64,8 +64,8 @@
 
 - minSdk 沿用基线（不低于 23），targetSdk 跟基线最新。
 - 侧载安装，签名用固定 keystore（`release.jks` + `keystore.properties`，不进公开仓库），否则无法覆盖升级、学习库会丢。
-- 澎湃 OS 后台限制：**不做后台定时上报**，改为「会话结束立即上报 + 启动补传 + 可选前台服务兜底」。首次启动引导用户在系统设置里给"自启动 / 省电无限制"。
-- 系统时间不可信：所有时间戳以服务端回传 `server_ts` 校正，客户端维护 `clock_offset_ms`。
+- 澎湃 OS 后台限制：**不做后台定时任务**，改为「会话结束立即广播 + 启动补发兜底」。广播是本机进程间通信，不额外唤醒网络，不申请 INTERNET 权限。
+- 系统时间：本地时钟为准，仅写日志不做校正（守护 App 用 SafeClock 自算 `dayKey`，不采信发送方时区）。
 
 ---
 
@@ -163,8 +163,8 @@
 | 选书页 | 教材版本 → 年级 → 单元 | 默认按当前年级自动定位，可改 |
 | 学习页 | 单词卡 + 题型 + 三键 | 自动发音、进度条、右上角退出 |
 | 结果页 | 本会话：新词/复习/正确率/用时 | 一张总结卡，无图表 |
-| 小测页 | 抽词、计时、不可提示跳过 | 交卷即上报 |
-| 家长区 | 长按/密码进入：上报状态、设备配对、词包更新、数据导出 | 孩子不可见 |
+| 小测页 | 抽词、计时、不可提示跳过 | 交卷即广播（`session_type=quiz`） |
+| 家长区 | 长按/密码进入：同步状态（是否检测到守护 App）、词包更新、数据导出 | 孩子不可见 |
 
 隐藏（不删代码，仅不入口）：浏览、牌组管理、卡片模板编辑、统计详情、高级设置。
 
@@ -257,8 +257,8 @@ CSS 约定：主色单一强调色 + 大面积留白；字号阶梯 32/24/18/16s
 | 指标 | 定义 | 剔除规则 |
 |---|---|---|
 | 有效学习时长 | 学习页前台可见期间，相邻两次作答间隔计入，单间隔上限 120 s | 单会话答题数 < 3 不计；平均响应 < 1.5 s 判为乱点不计；单日封顶 30 min |
-| 单词量 | 当日 unique 新词数 + 当日 unique 复习词数，两个数分开上报 | 同词重复不计 |
-| 正确率 | `accuracy_spell`（拼写/听写/填空首答）、`accuracy_mc`（选择题首答）分开上报，不合并 | 提示后答对、超时、不认识均计入错误 |
+| 单词量 | 当日 unique 新词数 + 当日 unique 复习词数；广播只带会话内计数，日累计由守护 App 做 | 同词重复不计 |
+| 正确率 | 本地分开统计 `accuracy_spell`（拼写/听写/填空首答）与 `accuracy_mc`（选择题首答）；广播只带合计 `correct_count / first_answer_count` | 提示后答对、超时、不认识均计入错误 |
 
 ### 6.2 综合分（周结算，满分 100）
 
@@ -270,9 +270,9 @@ CSS 约定：主色单一强调色 + 大面积留白；字号阶梯 32/24/18/16s
 | 选择题首答正确率 | 10 | `accuracy_mc × 10` |
 | 小测正确率 | 20 | 周小测 `accuracy × 20`；缺考记 0，当周可补测一次取高分 |
 
-- 权重与封顶值全部由服务端 `GET /v1/config` 下发，改规则不发版。
-- 排名由考核平台按综合分生成，App 端不展示名次。
-- 学分换算规则由考核平台侧定义，不在本规范范围。
+- 权重与封顶值写进本地配置（家长区可改），不再有服务端下发；改动发版或家长区手调。
+- 综合分由家长面板/守护 App 侧结算，本 App 只提供口径与原始计数。
+- 学分换算规则由接收方定义，不在本规范范围。
 
 ---
 
@@ -280,7 +280,11 @@ CSS 约定：主色单一强调色 + 大面积留白；字号阶梯 32/24/18/16s
 
 > 字段与枚举的逐条说明以 `docs/schema/events.schema.json` 的 `title` / `description` 为准（JSON 不支持注释，注释落在 schema 元数据里，IDE 与校验器都能读）。改字段必须同时改 schema 与本节。
 
-四类事件，全部带 `event_id`（UUIDv4，客户端生成，服务端幂等）。
+四类事件。**只有 `session` 会外发**（广播 payload，字段见 §9.3）；`answer` / `quiz` / `device` 仅落本地 SQLite，供家长区导出与自查，不出端。
+
+`session` 外发时不带信封字段（`event_id`/`schema_version`/`student_id`/`device_id`/`ts`/`client_seq`），这些只用于本地去重与排序。
+
+新增必发字段 `first_answer_count`（首答总数）：守护 App 用它做正确率分母，`correct_count / first_answer_count` 才是准确正确率。
 
 ### 7.1 公共字段（每条事件都带）
 
@@ -310,6 +314,7 @@ CSS 约定：主色单一强调色 + 大面积留白；字号阶梯 32/24/18/16s
   "new_count": 8,
   "review_count": 12,
   "answer_count": 26,
+  "first_answer_count": 21,
   "correct_count": 19,
   "exit_reason": "normal",
   "offline": false
@@ -387,101 +392,129 @@ CSS 约定：主色单一强调色 + 大面积留白；字号阶梯 32/24/18/16s
 
 ---
 
-## 8. 设备配对（设备 ID 作为唯一键）
+## 8. 身份与设备（全部本地）
 
-因为不做账号体系，`device_id` 承担学生身份，必须防自造、能迁移。
+**不再与任何自建服务端配对**，也不上报 `device_id` / `student_id`。数据出端只有一条路：广播给屏幕守护 App（见 §9）。
 
 | 编号 | 规则 |
 |---|---|
-| D-01 | 首次启动生成 UUIDv4，存 DataStore，`allowBackup=false`，禁止换机克隆带入（防两台设备互撞） |
-| D-02 | 配对方式：家长在考核平台后台创建设备 → 得 6 位配对码（有效期 10 min，一次性）→ 平板输入 → 服务端登记 `device_id → student_id` 并下发该设备 HMAC 密钥 |
-| D-03 | 未配对设备可离线学习，但事件只落本地队列，不上报 |
-| D-04 | 换机/重装：旧机"家长区 → 导出迁移码"，新机导入，服务端把旧 `device_id` 的历史挂到新 ID，旧 ID 标记 `retired` |
-| D-05 | 设备指纹（型号 + 系统 + build 指纹 + 签名哈希）随事件上报；指纹突变下发告警，不自动断号（可能是系统升级） |
-| D-06 | 学习页顶部常显昵称 + 头像，用于两个孩子互换平板时的人眼识别 |
+| D-01 | 首次启动生成 `device_id`（UUIDv4）存 DataStore，`allowBackup=false`，禁换机克隆带入；**只用于本地留痕与导出，不外发** |
+| D-02 | 不做账号、不做配对码、不交换 HMAC 设备密钥。两个孩子的区分交给各自平板上的守护 App 实例天然完成（一台平板一份守护配置） |
+| D-03 | 昵称、头像仅本机显示（学习页顶部常显），不参与任何上报 |
+| D-04 | 换机/重装：旧机"家长区 → 导出数据包（JSON）"，新机可导入用于查看历史；守护 App 侧的历史不迁移，按新一天重新累计 |
+| D-05 | App **不申请 INTERNET 权限**（这是广播方案带来的最大收益）：没有网络能力，就不存在后台偷传与未成年人模式下的联网限制问题 |
 
 ---
 
-## 9. 接口契约
+## 9. 上报通道：显式广播给屏幕守护 App
 
-Base：`{BASE_URL}/v1`。全部 HTTPS，JSON，UTF-8。
+协议依据：`screen-lock-app/docs/word-report-api.md`（v2，守护 App v1.15.94+ / versionCode 191+）。
 
-### 9.1 签名
+### 9.1 链路
 
-- 每设备一个 HMAC 密钥，配对时下发，存 Keystore。
-- header：`X-Device-Id`、`X-Ts`、`X-Nonce`（UUIDv4）、`X-Signature`。
-- `X-Signature = HMAC-SHA256(key, X-Device-Id + "\n" + X-Ts + "\n" + X-Nonce + "\n" + sha256(body))`。
-- 服务端校验：`|now - X-Ts| ≤ 300 s`；`nonce` 5 min 内不可重复。
-
-### 9.2 `POST /v1/events`
-
-- 批量，单次 1–50 条，`Content-Type: application/json`。
-- 请求：`{ "batch": [事件...] }`
-- 响应 200：
-
-```json
-{
-  "accepted": ["evt-1", "evt-2"],
-  "rejected": [{ "event_id": "evt-3", "reason": "schema_invalid", "field": "response_ms" }],
-  "server_ts": "2026-11-27T12:33:00Z",
-  "next_config_etag": "w/abc123"
-}
+```
+Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
+                                        │ session_id 去重 + 按天累加 → cfg.word_daily
+                                        ▼
+                                   CloudSync 心跳 state.wordStudy → Worker daily 表
+                                        ▼
+                                   家长面板「报表」页「背单词」卡
 ```
 
-- 幂等：同一 `event_id` 重复提交返回 `accepted`，不重复入库。
-- 错误码：`400` 请求体错误 / `401` 签名失败 / `403` 设备未配对 / `409` 冲突 / `413` 批量超限 / `429` 限流（返回 `Retry-After`）/ `500`。
+我方**不接触云端地址、设备密钥、鉴权令牌**；鉴权、离线队列、上报节奏全在守护 App 侧。
 
-### 9.3 `GET /v1/config?device_id=`
+### 9.2 调用契约
 
-下发：题型梯度阈值、单题限时、日时长封顶、周目标词量、小测抽词规则、心跳间隔、`schema_version`。响应带 `ETag`，客户端 304 可复用。
+| 项 | 值 |
+|---|---|
+| Action | `com.family.screenlock.REPORT_WORD` |
+| 目标包 | `com.family.screenlock` |
+| 组件 | `com.family.screenlock/.WordReportReceiver`（`exported=true`） |
+| 发送方式 | `Intent(action).setPackage("com.family.screenlock")`；**禁止隐式广播**（部分 ROM 拦） |
+| Extras | `payload`(String, 必填，session JSON 原文)、`sig`(String, HMAC 模式必填，小写 hex 64 字符) |
+| 时机 | 每次会话结束发一条：正常结束、返回、熄屏、被杀、崩溃补发；`quiz` 会话同样要发 |
+| 大小 | < 2 KB（只发聚合，不发逐题） |
 
-```json
-{
-  "schema_version": "1.0",
-  "limits": { "daily_cap_min": 30, "answer_timeout_ms": { "mc": 30000, "spell": 60000 }, "min_response_ms": 800 },
-  "targets": { "new_words_per_day": { "1": 5, "2": 5, "3": 8, "4": 8, "5": 10, "6": 10, "7": 15, "8": 15, "9": 15 } },
-  "quiz": { "items": 18, "pass_accuracy": 0.8, "interval_days": 7 },
-  "weights": { "time": 20, "newwords": 20, "spell": 30, "mc": 10, "quiz": 20 }
-}
-```
+一条会话只发一次；重试用**同一个** `session_id`，守护端按 `session_id` 当天去重（最多保留 500 条，日切重置）。
 
-### 9.4 `GET /v1/students/{student_id}/daily?from=&to=`
+### 9.3 payload 字段（我方必发 / 守护端消费）
 
-服务端权威汇总，供报表与排名，App 不用。返回 `[{date, studied_ms, new_words, review_words, accuracy_spell, accuracy_mc, quiz_accuracy, suspicious_count}]`。
+| 字段 | 我方取值 | 必填 | 守护端用途 |
+|---|---|---|---|
+| `session_id` | `s-yyyyMMdd-HHmmss-<6位随机>`，全局唯一 | 是 | 当天去重键 |
+| `session_type` | `study` / `quiz` | 是 | `quiz` 单独留痕、`new_count` 强制 0 |
+| `duration_ms` | 有效时长（剔除 idle、按日封顶 30 min） | 是 | 取整到秒后累加，日封顶 1800 s 兜底 |
+| `new_count` | 新学卡片数（`quiz` 恒 0） | 是 | 新学词量 |
+| `review_count` | 复习卡片数 | 是 | 复习词量 |
+| `answer_count` | 总作答次数 | 是 | 分母之一，必须 ≥ `correct_count` |
+| `correct_count` | 首答正确数 | 是 | 正确率分子 |
+| `first_answer_count` | **首答总数（新增，必发）** | 否（强烈建议） | 正确率分母，缺省时退化为 `answer_count`，数值偏低 |
+| `book` / `unit` | 册码 / 单元号 | 否 | 牌组展示 `BS-7A U3` |
+| `started_at` / `ended_at` | ISO8601 UTC | 否 | 仅审计留痕 |
+| `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
+| `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |
 
-### 9.5 客户端上报策略
+**不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
+
+### 9.4 鉴权：两种模式，优先同签名
+
+| 模式 | 条件 | 我方要做的 |
+|---|---|---|
+| **A 同签名（推荐）** | Viki Words 与守护 App 用**同一个签名证书** | 无额外代码；必须显式 `setPackage`（无包名的隐式广播会被拒） |
+| B HMAC | 签名不同 | 家长在守护 App `cfg.word_report_hmac=true` 且设 `cfg.word_report_secret`；我方在设置页让家长填同一个 secret，对 **payload 原文** 做 HMAC-SHA256 取小写 hex 放 `sig`。签名串必须与 `putExtra` 传的字符串逐字节一致（键序/空格/转义任何差异都会失败） |
+
+落地建议：直接让 Viki Words 用守护 App 相同的 release keystore 签名，走模式 A，省掉 secret 配置和"签名不一致"这类现场故障。
+
+### 9.5 发送与重试策略（客户端）
 
 | 触发 | 行为 |
 |---|---|
-| 会话结束 | 立即整批上报 |
-| App 进入前台 | 补传队列 |
-| 队列 > 50 条 | 立即上报 |
-| 失败重试 | 1 min → 5 min → 30 min 指数退避，最多 200 条 / 30 天，超限丢弃最旧并 `device` 事件上报 `dropped_count` |
-| 网络 | 仅 WiFi/移动网络均可（不限制，家庭自用） |
+| 会话结束 | 立即发广播；失败（`sendBroadcast` 无异常但守护端不消费时不感知）→ 以本地队列 + 次日补发兜底 |
+| App 启动/回前台 | 补发队列中未确认的 session（同一 `session_id`，守护端去重） |
+| 队列上限 | 200 条 / 30 天，超限丢最旧并在 `device` 本地记录 `dropped_count` |
+| 无守护 App | 设置页显示"未检测到屏幕守护"，数据继续本地留存，装上后自动补发 |
+
+注意：`sendBroadcast` 是异步的，Android 不给我们"是否被消费"的回执。因此**不要把队列标记为已发送**，而是"发过 + 保留 N 天"，靠守护端去重保证不重复计数。
+
+### 9.6 验收方法（真机）
+
+1. 会话结束触发后：`adb logcat | grep WordReport` 应出现 `session <id> type=study ... -> day=...`。
+2. 读守护 App 当日快照（需 root 或 debug 包 `run-as`）：
+   `adb shell run-as com.family.screenlock cat shared_prefs/cfg.xml | grep word_daily`
+   其中 `newCards / reviewed / correct / wrong / durationSec` 应等于当天所有 session 之和，且 `v=2`、`sessions`、`quizSessions` 存在。
+3. 重发同一 session：`sessions` 不变，日志出现 `duplicate session ... ignored`。
+4. 发 `session_type=quiz`：`newCards` 不变，`quizSessions` +1，`reviewed`/`durationSec` 增加。
+5. 家长面板「报表」→「背单词」卡：新学/复习/正确率/用时/牌组/更新时间，心跳节拍内（≤1 min）可见。
+
+### 9.7 已知版本风险（2026-11-28 实测）
+
+测试机（Xiaomi 14 Ultra / HyperOS 3）上装的守护 App 是 **1.15.94（versionCode 191）**，但 `dumpsys package com.family.screenlock` 的组件表里**没有** `.WordReportReceiver`，说明文档对应的构建尚未装到这台机器上。需先装含该 Receiver 的构建（≥ 文档所述版本），再跑 §9.6 验收；否则广播会被静默丢弃、客户端无从感知。
 
 ---
 
-## 10. 风控清单（服务端执行）
+## 10. 客户端自检（不上报服务端，只用于本地标注与家长区提示）
 
-| 编号 | 检测 | 处置 |
+原来的服务端风控清单作废——守护 App 只接收会话聚合，不接收逐题明细，也不做降权。以下判定改在客户端做，结果体现在 `suspicious` 标记与家长区提示，**不自动清零、不阻断学习**。
+
+| 编号 | 本地判定 | 处置 |
 |---|---|---|
-| S-01 | 单日有效时长 > 30 min | 截断，不告警 |
-| S-02 | 单会话答题 < 3 / 平均响应 < 1.5 s | 会话不计时长，标 `suspicious` |
-| S-03 | 单题响应 < 800 ms 超 30% | 会话标 `suspicious`，正确率降权 50% |
-| S-04 | 连选同一位置（如全 A）> 连续 8 题 | 该段标 `suspicious` |
-| S-05 | 时钟偏移 > 10 min | 用 server_ts，事件标 `clock_anomaly` |
-| S-06 | 应用签名哈希不在白名单 | 拒收（`403`） |
-| S-07 | 设备指纹突变 | 告警，不断号 |
-| S-08 | 同 `note_id` 同秒多次作答 | 只取首条 |
-| S-09 | 小测期间切屏/熄屏 / root 标记 | 记入 `abnormal`，报表提示，不自动作废 |
+| S-01 | 单日有效时长 > 30 min | 截断，不再累加 |
+| S-02 | 单会话答题 < 3 条 或 平均响应 < 1.5 s | 该会话 `suspicious=true`（但仍照发，守护端忽略该字段） |
+| S-03 | 单题响应 < 800 ms 且答对占比 > 30% | 同上标 `suspicious` |
+| S-04 | 连续 8 题选同一位置 | 同上标 `suspicious` |
+| S-05 | 系统时间与上次记录偏差 > 10 min | 以本地时钟自愈，仅写日志 |
+| S-06 | 首答总数异常（`first_answer_count` > `answer_count`） | 修正为 `answer_count`，写日志 |
+| S-07 | 小测期间切屏/熄屏 / root | 记入 `quiz.abnormal`（仅本地留存） |
+| S-08 | 同 `note_id` 同日多次首答 | 只认 1 次，其余降为 `is_first=false` |
+| S-09 | `session_id` 冲突（同日重复） | 重新生成一份，旧的按重试路径保留 |
 
-原则：只做"标记 + 降权 + 报表提示"，不自动清零；是否作废由家长/考核方决定。
+原则：**标记 + 提示，不自动清零**。是否作废由家长判断。
 
 ---
 
 ## 11. 数据留存与隐私
 
-- 服务端留存：原始事件 24 个月，日汇总永久。
+- 接收方留存：由屏幕守护 App 与其云端决定（不在本规范范围）；我方不保存任何云端副本。
 - 本机留存：事件队列 30 天；学习库随 App 数据。
 - 本机导出：家长区可导出 `json` 全量事件，便于迁移或核对。
 - 无第三方统计 SDK、无广告 SDK、不请求 `READ_PHONE_STATE`、`ACCESS_FINE_LOCATION`、`READ_CONTACTS`。
@@ -494,7 +527,7 @@ Base：`{BASE_URL}/v1`。全部 HTTPS，JSON，UTF-8。
 |---|---|---|
 | M0 | 编译可安装 APK，跑通一次复习 | 装到 14 Ultra，建一个牌组、导入一个 apkg、复习 10 词、切后台再回、横竖屏不崩 |
 | M1 | 词库 + 模板级换脸 | 北京版一年级一个单元完整学完，界面接近主流 App 观感；词条校验脚本 0 error |
-| M2 | 事件采集 + 上报 + 考核平台打通 | 学习 10 min 后，平台首页可见时长/词量/两个正确率；断网 5 min 后续传无重无漏 |
+| M2 | 事件采集 + 广播打通守护 App | 学习 10 min 后，守护 App `cfg.word_daily` 与家长面板「背单词」卡可见时长/词量/正确率；重发同 `session_id` 不翻倍 |
 | M3 | Reviewer 原生化（Compose）+ 多题型 + 平板横屏两栏 | 全流程无 Anki 原生痕迹；1–2 年级可独立完成一次会话 |
 | M4 | 小测 + 风控 + 家长区 + 一周灰度 | 一周内无丢事件；风控标记能正确落到报表 |
 
@@ -503,10 +536,11 @@ Base：`{BASE_URL}/v1`。全部 HTTPS，JSON，UTF-8。
 ## 13. 已定 / 待确认
 
 已定（2026-11-27）：初中段教材 = 北师大版新教材（2024 版课标体系）；应用名 = Viki Words；包名 `com.robb.vikiwords`。
+已定（2026-11-28）：**不再自建上报服务端**，数据经显式广播交给 `com.family.screenlock`（协议见 screen-lock-app/docs/word-report-api.md v2），App 不申请 INTERNET 权限。
 
 | 编号 | 事项 | 状态 |
 |---|---|---|
 | Q-01 | 初中段教材版本（北师大版） | ✅ 已定 |
 | Q-04 | 应用名（Viki Words） | ✅ 已定 |
-| Q-02 | 考核平台用什么技术栈、是否要我一起搭 | 待定（不阻塞 M1） |
-| Q-03 | 小测频率（周一次 or 双周一次） | 待定（走 `GET /v1/config` 下发，先按周一次实现） |
+| Q-02 | 守护 App 侧 build 需含 `.WordReportReceiver`（现有 1.15.94/191 未检出） | 待用户提供新构建（阻塞 M2 验收，不阻塞 M1） |
+| Q-03 | 小测频率（周一次 or 双周一次） | 待定（改为本地配置，先按周一次实现） |

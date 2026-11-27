@@ -32,7 +32,8 @@ def samples():
     session = dict(base, type="session", session_id="s-1", session_type="study", book="BJ-1A", unit=1,
                    started_at="2026-11-27T12:05:00Z", ended_at="2026-11-27T12:32:10Z",
                    duration_ms=1520000, idle_ms=110000, new_count=8, review_count=12,
-                   answer_count=26, correct_count=19, exit_reason="normal", offline=False)
+                   answer_count=26, first_answer_count=21, correct_count=19,
+                   exit_reason="normal", offline=False)
     answer = dict(base, type="answer", session_id="s-1", note_id="BJ-1A-u1-hello", card_id="c-9",
                   word="hello", book="BJ-1A", grade=1, unit=1, question_type="word_choose_meaning",
                   attempt_index=1, is_first=True, hinted=False, hint_types=[], response_ms=4200,
@@ -48,6 +49,20 @@ def samples():
                   clock_offset_ms=8200, queue_backlog=3, dropped_count=0,
                   cold_start_at="2026-11-27T11:58:00Z")
     return [session, answer, quiz, device]
+
+
+def check_payload(validator_cls, schema, session):
+    """外发 payload = session 去掉 event 信封字段，必须能独立校验且 < 2 KB。"""
+    env = {"event_id", "schema_version", "type", "student_id", "device_id", "ts", "client_seq"}
+    payload = {k: v for k, v in session.items() if k not in env}
+    wrapper = {"$schema": schema["$schema"], "$ref": "#/$defs/session", "$defs": schema["$defs"]}
+    errs = list(validator_cls(wrapper).iter_errors(payload))
+    size = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+    if errs:
+        return False, f"payload 校验失败 {[e.message for e in errs][:3]}"
+    if size >= 2048:
+        return False, f"payload {size} 字节，超 2 KB 上限"
+    return True, f"payload {size} 字节，字段 {len(payload)} 个"
 
 
 def main() -> int:
@@ -77,6 +92,11 @@ def main() -> int:
             print(f"FAIL {ev['type']}: {[f'{list(e.path)}: {e.message}' for e in errs][:3]}")
         else:
             print(f"OK   {ev['type']}")
+
+    ok, msg = check_payload(jsonschema.Draft202012Validator, schema, samples()[0])
+    print(("OK   外发 payload：" if ok else "FAIL 外发 payload：") + msg)
+    if not ok:
+        failures += 1
 
     # 负例：非法枚举 + 越界，必须被拒
     bad = {"batch": [dict(samples()[1], question_type="bogus", attempt_index=0)]}

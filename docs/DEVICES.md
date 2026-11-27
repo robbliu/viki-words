@@ -62,3 +62,16 @@ $adb = "C:\Users\robb\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 2. **夜间模式图片区是一块刺眼白板**。`.vw-media` 的浅底 `#F0F1F5` 与 `.vw-media--empty` 的浅色渐变没有夜间覆盖，认词面顶部一大块白。已补 `.nightMode` 分支：`#1B1E25` 与深色渐变，水印色降到 `rgba(140,175,255,.26)`。
 
 遗留（不影响可用性，M3 用 Compose 重做）：正面内容整体偏上、底部操作区固定在最下面，2400px 长屏中部会留出较大空白；浅色模式下卡片与页面底几乎同色，缺少立体分层。
+
+## 6. 守护 App 上报通道探测（2026-11-28）
+
+目的：确认 `screen-lock-app/docs/word-report-api.md` 所述 v2 广播通道在本机是否可用。
+
+| 检查项 | 命令 | 结果 |
+|---|---|---|
+| 守护 App 是否存在 | `adb shell pm list packages \| grep screenlock` | `com.family.screenlock` 已安装 |
+| 版本 | `adb shell dumpsys package com.family.screenlock \| grep -E "versionName\|versionCode"` | `versionName=1.15.94`、`versionCode=191`、`minSdk=26`、`targetSdk=33` |
+| Receiver 是否声明 | `dumpsys package` 组件表里搜 `WordReport` | **未找到**：Receiver 表只有 `ProfileInstallReceiver`、`AdminReceiver`、`BootReceiver`、`Widget*`、`MediaListenerService`、`GuardAccessibilityService` |
+| 显式广播探测 | `am broadcast -a com.family.screenlock.REPORT_WORD -n com.family.screenlock/.WordReportReceiver --es payload '{"session_id":"probe-1"}'` | 返回 `Broadcast completed: result=0`，但 `logcat` 无任何 `WordReport` 标签输出（Receiver 不存在时应如此） |
+
+结论：**当前安装的是不含 `WordReportReceiver` 的构建**，文档标注的 `v1.15.94+` 与实机版本号虽然一致但不代表该构建已包含该组件。需装含 Receiver 的新构建（建议先在本机用 `dumpsys package` 确认组件存在，再动客户端代码）。在此之前，广播会被静默丢弃，客户端也无从感知（`sendBroadcast` 无回执）。
