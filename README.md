@@ -69,3 +69,12 @@ python3 -c "import os;from playwright.sync_api import sync_playwright as s;b=s()
 - CI：push 即触发 `build-debug`（`runs/46040800727`），产物是 Actions artifact（**下载需登录 GitHub**）
 - 注意：fork 默认也跑了上游 8 个 workflow（单测/模拟器/截图/CodeQL），会抢时间，建议只留 `build-debug`
 
+
+## 首个可运行包（2026-11-28）
+
+- CI：`36f1ffa` 触发的 `build-debug`（`runs/46042397158`）**成功**，用上游 full/play 两 flavor × 4 ABI 出包
+- artifact 里是**按 ABI 拆的 8 个 APK**，14 Ultra 取 `full/debug/AnkiDroid-full-arm64-v8a-debug.apk`（73 MB）
+- 实机事实（`aapt2 dump badging`）：`com.robb.vikiwords.debug`、`versionCode=22600116`、`versionName=2.26.0alpha16-debug`、`minSdk=24`、`targetSdk=36`、`compileSdk=37`、仅 `arm64-v8a`
+- 已装 14 Ultra 并成功启动（首启进 `IntroductionActivity`，中文界面正常）
+- 待改：`application-label` 仍是 `AnkiDroid`，图标/启动页待换；workflow 产物路径已修正为 `AnkiDroid/build/outputs/apk/*/debug/*.apk`
+- fork 上已 disable 6 个噪声 workflow（单测/模拟器/截图×2/CodeQL/lint），只留 `build-debug`
