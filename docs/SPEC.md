@@ -532,6 +532,10 @@ ctx.sendOrderedBroadcast(i, null, object : BroadcastReceiver() {
 
 可选 extras：`session_id`、`day`（守护端算的 `yyyy-MM-dd`）、`today_duration_sec`（回填后我们的设置页可直接显示"今日已同步 X 分钟"）。
 
+**类型约束（实测 1.15.95 踩到）：`today_duration_sec` 是 `Int`，不是 `Long`。读取必须 `getInt("today_duration_sec", 0)`；用 `getLong()` 不会报错，只会静默拿到默认值，表现为"回执里没有这个字段"。**
+
+**实测结果（2026-11-28，14 Ultra，1.15.95/192，探针 `tools/ack-probe`）**：`0` 正常接受（带 day/秒数/session_id）、`1` 重复去重（计数不变）、`2` 三分支 `bad_session_id`/`bad_payload`/`unauthorized` 全部命中；有组件但去掉 `setPackage` 即 `unauthorized`（同签名校验吃包名）。回执延迟 60–140 ms，`quiz` 的 `new_count` 被置 0。
+
 **兼容性**：回执是加分项，不是前提。守护端不实现回执时，发送方 10 s 超时 → `unknown` → 按 §9.5 重试（`session_id` 去重保证不翻倍）。
 
 ## 10. 客户端自检（不上报服务端，只用于本地标注与家长区提示）

@@ -70,7 +70,7 @@ $adb = "C:\Users\robb\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 | 项目 | 事实 |
 |---|---|
 | 包内组件 | `aapt dump xmltree` 显示 manifest 含 `com.family.screenlock.WordReportReceiver`，`exported=true`（因此**无 intent-filter**，只能显式调用） |
-| 实机版本 | `versionName=1.15.94`、`versionCode=191`、`minSdk=26`、`targetSdk=33` |
+| 实机版本 | 2026-11-28 已升级到 `versionName=1.15.95`、`versionCode=192`（`minSdk=26`、`targetSdk=33`），带回执 |
 | 接收日志 | 落盘日志有成功记录：`I/WordReport: session s-20261128-0001 type=study ... new=12 ... sec=1180`；`... type=quiz ... new=0 ... sec=1560` |
 
 ### 6.1 我踩的三个坑（正确做法）
@@ -89,3 +89,24 @@ adb shell run-as com.family.screenlock cat shared_prefs/cfg.xml | grep word_dail
 ```
 
 `cfg.xml` 里 `newCards / reviewed / correct / wrong / durationSec` 应等于当天各 session 之和，且 `v=2`、`sessions`、`quizSessions` 存在。
+
+### 6.3 回执六分支实测（2026-11-28 01:09–01:10，14 Ultra）
+
+用 `tools/ack-probe`（独立小 APK，守护 release keystore 签名）发有序广播实测，全部符合文档：
+
+| 用例 | 实测 | 说明 |
+|---|---|---|
+| 正常 study | `resultCode=0` | extras `day=2026-11-28`、`today_duration_sec=360`、`session_id` |
+| 重复同 `session_id` | `resultCode=1` | 计数不变（仍 360），按成功处理 |
+| `session_id=""` | `resultCode=2 / bad_session_id` | 拒绝分支 extras **不带** `session_id` |
+| 非 JSON payload | `resultCode=2 / bad_payload` | 同上 |
+| 有 ComponentName、去掉 `setPackage` | `resultCode=2 / unauthorized` | 证明同签名校验依赖包名，不能只给组件 |
+| `quiz` | `resultCode=0` | `new_count` 被置 0，`today_duration_sec` 涨到 480 |
+
+三个必须记住的事实：
+
+1. **`today_duration_sec` 是 `Int`**，用 `getLong()` 读会静默拿到默认值（不是崩溃），客户端一律 `getInt()`。
+2. 回执延迟 **60–140 ms**，10 s 超时阈值足够宽松，不会误判。
+3. 拒绝分支日志里的 `from=<包名>` **不等于真实发送方**：`bad_session_id` 那条打的是 `from=com.family.screenlock`，而发送方是 `com.robb.vikiprobe`。排障时不要用这个字段判断是谁发的，看 `session <id>` 行。
+
+落盘累计与日志一致：两次探针（各 1 study + 1 quiz）后 `newCards=10 reviewed=32 correct=48 wrong=8 durationSec=480 sessions=4 quizSessions=2 quizSec=240`。
