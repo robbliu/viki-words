@@ -278,6 +278,8 @@ CSS 约定：主色单一强调色 + 大面积留白；字号阶梯 32/24/18/16s
 
 ## 7. 事件模型
 
+> 字段与枚举的逐条说明以 `docs/schema/events.schema.json` 的 `title` / `description` 为准（JSON 不支持注释，注释落在 schema 元数据里，IDE 与校验器都能读）。改字段必须同时改 schema 与本节。
+
 四类事件，全部带 `event_id`（UUIDv4，客户端生成，服务端幂等）。
 
 ### 7.1 公共字段（每条事件都带）
