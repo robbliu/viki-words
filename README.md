@@ -61,3 +61,11 @@ python3 -c "import os;from playwright.sync_api import sync_playwright as s;b=s()
 - 词条 `id` 一经确定永不修改（学习进度挂在它上面）。
 - 例句一律自写或取开放语料，不摘抄教材原文。
 - 卡片两栏布局不做在模板层（CSS `@media` 判的是 WebView 视口，桌面预览会误触发），M3 由 Compose 学习页按设备方向切换。
+
+## fork 仓库状态（2026-11-28）
+
+- 已 fork 并 clone：`git@github.com:robbliu/Anki-Android.git` → `anki-fork/`（shallow，131MB，基线 `639fb1a`）
+- 已推首个改造提交 `e434c62`：`applicationId` 改 `com.robb.vikiwords`、加入 `.github/workflows/build-debug.yml`、新增 `VIKI.md`（改了什么/待做什么）
+- CI：push 即触发 `build-debug`（`runs/46040800727`），产物是 Actions artifact（**下载需登录 GitHub**）
+- 注意：fork 默认也跑了上游 8 个 workflow（单测/模拟器/截图/CodeQL），会抢时间，建议只留 `build-debug`
+
