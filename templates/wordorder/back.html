@@ -9,7 +9,10 @@
     </div>
   </div>
 
-  <div class="vw-audio">{{AudioUK}}{{AudioUS}}</div>
+  <div class="vw-audios">
+    {{#AudioUK}}<div class="vw-audio"><span class="vw-audio-lb">英</span>{{AudioUK}}</div>{{/AudioUK}}
+    {{#AudioUS}}<div class="vw-audio"><span class="vw-audio-lb">美</span>{{AudioUS}}</div>{{/AudioUS}}
+  </div>
 
   {{#Image}}
   <div class="vw-media vw-media--back"><img class="vw-img" src="{{Image}}" alt=""></div>

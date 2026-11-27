@@ -44,3 +44,21 @@ $adb = "C:\Users\robb\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 | `adb install` 成功，但启动被弹「未经家长验证，已禁止启动」 | 手机开启**未成年人模式**，第三方应用需家长验证后才能启动 | 家长在「设置 → 特色功能 → 未成年人模式」或通知里点击验证放行该应用 |
 
 这条对项目是实打实的风险：孩子平板将来同样会开未成年人模式，**我们的 App 也会被拦**。必须在交付前确认两件事：一是安装与启动的放行方式，二是未成年人模式下是否限制联网、后台与自启动（会直接影响上报成功率和补传）。
+
+## 5. 真机渲染验证（2026-11-27，Xiaomi 14 Ultra）
+
+用官方 AnkiDroid 2.25.3 + `BJ-1A.apkg`（5 notes）在 Android 16 / API 36 上实测，验证模板在真实 WebView 的渲染，而不是只看桌面 Chromium 预览。
+
+| 项 | 结论 |
+|---|---|
+| 导入路径 | `file://` + VIEW intent 被拒（提示「这不是一个有效的 apkg 文件」）；**SAF 选择器（更多选项 → 导入 → 牌组包(.apkg) → 浏览 → 内部存储 → AnkiDroid）可行**，导入后 5 条全部「已添加」 |
+| 正面（认词） | 词头/音标/词性/底部提示与书本编号正常；夜间模式正确 |
+| 背面（释义） | 释义卡、例句块（左侧强调条）、音节、四档调度按钮配色均正确 |
+| 集合库位置 | `/sdcard/AnkiDroid/collection.anki2`；`pm clear` 不会清它，重置集合须 `adb shell rm -f /sdcard/AnkiDroid/collection.anki2*` |
+
+真机上暴露并已修的两个模板 bug（桌面预览看不出来）：
+
+1. **无音频时留下一个空的蓝色药丸**。原模板 `<div class="vw-audio">{{AudioUK}}{{AudioUS}}</div>` 无条件渲染，CSS 给了 `min-height:48px/min-width:96px`，没有音频时就剩一个空壳。改为 `{{#AudioUK}}`/`{{#AudioUS}}` 条件包裹 + `.vw-audios` flex 容器（空白文本节点不生成 flex item，不会留占位），并加「英/美」角标区分两个音源。
+2. **夜间模式图片区是一块刺眼白板**。`.vw-media` 的浅底 `#F0F1F5` 与 `.vw-media--empty` 的浅色渐变没有夜间覆盖，认词面顶部一大块白。已补 `.nightMode` 分支：`#1B1E25` 与深色渐变，水印色降到 `rgba(140,175,255,.26)`。
+
+遗留（不影响可用性，M3 用 Compose 重做）：正面内容整体偏上、底部操作区固定在最下面，2400px 长屏中部会留出较大空白；浅色模式下卡片与页面底几乎同色，缺少立体分层。

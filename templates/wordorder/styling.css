@@ -128,9 +128,19 @@
 }
 
 /* ---------- 发音 ---------- */
-/* 发音：做成药丸形按钮，AnkiDroid 会把 [sound:] 渲染成播放控件放在里面 */
-.vw-audio {
+/* 发音：做成药丸形按钮，AnkiDroid 会把 [sound:] 渲染成播放控件放在里面。
+   无音频时整块不渲染（模板用 {{#AudioUK}}/{{#AudioUS}} 条件包裹），
+   容器用 flex，纯空白文本节点不会生成 flex item，因此不会留空占位。 */
+.vw-audios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
   margin-top: 16px;
+}
+
+.vw-audio {
   min-height: 48px;
   min-width: 96px;
   padding: 0 18px;
@@ -146,9 +156,41 @@
   line-height: 48px;
 }
 
+/* 英/美 角标：替代裸控件，让人一眼知道点的是哪个音 */
+.vw-audio-lb {
+  font-size: 13px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(47, 107, 255, 0.14);
+  color: #2F6BFF;
+}
+
 .card:is(.nightMode, .night_mode) .vw-audio,
 :is(.nightMode, .night_mode) .vw-audio {
   background: rgba(47, 107, 255, 0.16);
+}
+
+.card:is(.nightMode, .night_mode) .vw-audio-lb,
+:is(.nightMode, .night_mode) .vw-audio-lb {
+  background: rgba(120, 165, 255, 0.22);
+  color: #9DBCFF;
+}
+
+/* 图片区夜间：浅底大色块在暗色牌桌上非常刺眼，必须一起压暗 */
+.card:is(.nightMode, .night_mode) .vw-media,
+:is(.nightMode, .night_mode) .vw-media {
+  background: #1B1E25;
+}
+
+.card:is(.nightMode, .night_mode) .vw-media--empty,
+:is(.nightMode, .night_mode) .vw-media--empty {
+  background: linear-gradient(135deg, #20242E 0%, #1A1D24 55%, #1E222B 100%);
+}
+
+.card:is(.nightMode, .night_mode) .vw-media--empty::after,
+:is(.nightMode, .night_mode) .vw-media--empty::after {
+  color: rgba(140, 175, 255, 0.26);
 }
 
 /* ---------- 释义 ---------- */

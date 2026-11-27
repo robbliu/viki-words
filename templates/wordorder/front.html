@@ -17,7 +17,10 @@
     </div>
   </div>
 
-  <div class="vw-audio">{{AudioUK}}{{AudioUS}}</div>
+  <div class="vw-audios">
+    {{#AudioUK}}<div class="vw-audio"><span class="vw-audio-lb">英</span>{{AudioUK}}</div>{{/AudioUK}}
+    {{#AudioUS}}<div class="vw-audio"><span class="vw-audio-lb">美</span>{{AudioUS}}</div>{{/AudioUS}}
+  </div>
 
   <div class="vw-foot">
     <span class="vw-hint">先想一想它是什么意思</span>
