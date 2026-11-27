@@ -428,9 +428,11 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | 项 | 值 |
 |---|---|
 | Action | `com.family.screenlock.REPORT_WORD` |
-| 目标包 | `com.family.screenlock` |
-| 组件 | `com.family.screenlock/.WordReportReceiver`（`exported=true`） |
-| 发送方式 | `Intent(action).setPackage("com.family.screenlock")`；**禁止隐式广播**（部分 ROM 拦） |
+| 目标包 | `com.family.screenlock`（可设，但不是必须项） |
+| 组件 | `com.family.screenlock/com.family.screenlock.WordReportReceiver`（`exported=true`、**无 intent-filter**）——**必须显式 `setComponent`，否则广播被静默丢弃** |
+| 权限 | 我方 manifest 必须声明 `<uses-permission android:name="com.family.screenlock.permission.WORD_REPORT"/>`；守护端以 `signature` 级保护，同签名才拿得到 |
+| 发送方式 | `Intent(action).setComponent(ComponentName("com.family.screenlock","com.family.screenlock.WordReportReceiver"))`，可选再 `.setPackage(...)`；**禁止隐式广播**（部分 ROM 拦） |
+| 安装顺序 | **先装守护端**（它定义该权限），再装 Viki Words；反过来装，权限申请时权限还不存在，会被永久拒绝 |
 | Extras | `payload`(String, 必填，session JSON 原文)、`sig`(String, HMAC 模式必填，小写 hex 64 字符) |
 | 时机 | 每次会话结束发一条：正常结束、返回、熄屏、被杀、崩溃补发；`quiz` 会话同样要发 |
 | 大小 | < 2 KB（只发聚合，不发逐题） |
@@ -460,10 +462,15 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 
 | 模式 | 条件 | 我方要做的 |
 |---|---|---|
-| **A 同签名（推荐）** | Viki Words 与守护 App 用**同一个签名证书** | 无额外代码；必须显式 `setPackage`（无包名的隐式广播会被拒） |
+| **A 同签名（推荐，1.15.97 起为 manifest 权限）** | Viki Words 与守护 App 用**同一个签名证书** | 无需代码逻辑，只要两件事：① manifest 声明 `com.family.screenlock.permission.WORD_REPORT`；② 显式 `setComponent`（包名可给可不给，1.15.97 实测两种都接受） |
 | B HMAC | 签名不同 | 家长在守护 App `cfg.word_report_hmac=true` 且设 `cfg.word_report_secret`；我方在设置页让家长填同一个 secret，对 **payload 原文** 做 HMAC-SHA256 取小写 hex 放 `sig`。签名串必须与 `putExtra` 传的字符串逐字节一致（键序/空格/转义任何差异都会失败） |
 
 落地建议：直接让 Viki Words 用守护 App 相同的 release keystore 签名，走模式 A，省掉 secret 配置和"签名不一致"这类现场故障。
+
+注意签名之外的两处**静默失败**（1.15.97 实测，都没有异常、没有日志）：
+
+- 少 `setComponent`（只 `setPackage`+action）→ 广播无人接收，`resultCode` 仍是 0、extras 为空。
+- 同签名但 manifest 少 `uses-permission` → 广播被权限挡在 `onReceive` 之外，同样 0 + 空 extras。
 
 ### 9.5 发送与重试策略（客户端）
 
@@ -508,19 +515,24 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 
 ```kotlin
 val i = Intent("com.family.screenlock.REPORT_WORD")
-    .setPackage("com.family.screenlock")
+    .setComponent(ComponentName("com.family.screenlock",
+        "com.family.screenlock.WordReportReceiver"))   // 必须，缺了静默丢弃
     .putExtra("payload", payload)
 ctx.sendOrderedBroadcast(i, null, object : BroadcastReceiver() {
     override fun onReceive(c: Context, intent: Intent) {
-        when (resultCode) {
-            0 -> markAccepted()      // accepted
-            1 -> markDuplicate()     // 已计过，按成功处理
-            2 -> markRejected(resultData) // 原因见 resultData
-            else -> markUnknown()
+        val ex = getResultExtras(false)
+        val hasDay = ex?.containsKey("day") == true
+        when {
+            resultCode == 0 && hasDay -> markAccepted(ex!!.getInt("today_duration_sec", 0))
+            resultCode == 1 && hasDay -> markDuplicate()
+            resultCode == 2 -> markRejected(resultData)
+            else -> markUnknown()   // 0 但无 extras = 无接收方/无权限，不能当成功
         }
     }
 }, null, Activity.RESULT_CANCELED, null, null)
 ```
+
+**接受判定必须带 extras，不能只看 `resultCode`**：无人接收（缺 `ComponentName`）与无权限（少 `uses-permission`）两种情形，系统都把 `resultCode` 留在初始值 `0`、extras 为空（2026-11-28 实测）。
 
 **接收端**（守护 App 在 `WordReportReceiver.onReceive` 内**同步** `setResult`，不得起异步任务后再 set）：
 
@@ -534,7 +546,12 @@ ctx.sendOrderedBroadcast(i, null, object : BroadcastReceiver() {
 
 **类型约束（实测 1.15.95 踩到）：`today_duration_sec` 是 `Int`，不是 `Long`。读取必须 `getInt("today_duration_sec", 0)`；用 `getLong()` 不会报错，只会静默拿到默认值，表现为"回执里没有这个字段"。**
 
-**实测结果（2026-11-28，14 Ultra，1.15.95/192，探针 `tools/ack-probe`）**：`0` 正常接受（带 day/秒数/session_id）、`1` 重复去重（计数不变）、`2` 三分支 `bad_session_id`/`bad_payload`/`unauthorized` 全部命中；有组件但去掉 `setPackage` 即 `unauthorized`（同签名校验吃包名）。回执延迟 60–140 ms，`quiz` 的 `new_count` 被置 0。
+**实测结果（2026-11-28，14 Ultra，探针 `tools/ack-probe`）**
+
+- 1.15.95 / 192（同签名靠包名校验）：`0` 正常、`1` 重复、`2` 三分支 `bad_session_id`/`bad_payload`/`unauthorized` 全部命中；去掉 `setPackage` 即 `unauthorized`。
+- 1.15.97 / 194（改 signature 级 permission）：`0`/`1`/`2` 全部命中且日志改记 `via=signature`；**去掉 `setPackage` 仍 `accepted`**（包名不再参与判定）；只 `setPackage` 不给 `ComponentName` → `resultCode=0` 但 extras 为空、守护端零日志（静默丢弃）；同签名但不声明 `uses-permission` 的变体七条用例全为 0 + 空 extras、零日志。
+
+回执延迟 60–140 ms，`quiz` 的 `new_count` 被置 0。
 
 **兼容性**：回执是加分项，不是前提。守护端不实现回执时，发送方 10 s 超时 → `unknown` → 按 §9.5 重试（`session_id` 去重保证不翻倍）。
 

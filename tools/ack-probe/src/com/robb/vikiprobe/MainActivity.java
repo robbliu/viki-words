@@ -11,9 +11,9 @@ import android.os.Looper;
 import android.util.Log;
 
 /**
- * 回执探针：模拟 Viki Words 的上报调用，逐条打印 resultCode / resultData / resultExtras。
- * 用法：adb install 后用 am start 启动，结果在 logcat -s VikiAck:*。
- * 六条分支：T1 正常接受 / T2 重复去重 / T3 空 session_id / T4 非法 payload / T5 无包名 / T6 quiz。
+ * 回执探针 v2：守护 1.15.97 起改为 signature 级 permission 鉴权。
+ * 七条用例：T1 正常 / T2 重复 / T3 空 session_id / T4 非法 payload /
+ *           T5 只给组件不给包名 / T6 quiz / T7 只给包名不给组件（应静默丢弃）。
  */
 public class MainActivity extends Activity {
     static final String TAG = "VikiAck";
@@ -25,7 +25,6 @@ public class MainActivity extends Activity {
     int step = 0;
     String runTag = "";
 
-    /** 接收守护 App 回执。 */
     static class Ack extends BroadcastReceiver {
         MainActivity host;
         String tag;
@@ -56,7 +55,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 超时兜底：10 s 没回执记 unknown。 */
     static class Timeout implements Runnable {
         MainActivity host;
         String tag;
@@ -84,7 +82,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         runTag = String.valueOf(System.currentTimeMillis());
-        Log.i(TAG, "=== probe start run=" + runTag);
+        Log.i(TAG, "=== probe v2 start run=" + runTag);
         step = 0;
         advance();
     }
@@ -102,6 +100,7 @@ public class MainActivity extends Activity {
         String payload;
         String tag;
         boolean withPkg = true;
+        boolean withComponent = true;
         switch (step) {
             case 1:
                 tag = "T1_valid";
@@ -120,7 +119,7 @@ public class MainActivity extends Activity {
                 payload = "not-a-json";
                 break;
             case 5:
-                tag = "T5_no_package";
+                tag = "T5_component_only";
                 payload = json("s-probe-" + runTag + "-5", "study");
                 withPkg = false;
                 break;
@@ -128,21 +127,27 @@ public class MainActivity extends Activity {
                 tag = "T6_quiz";
                 payload = json("s-probe-" + runTag + "-6", "quiz");
                 break;
+            case 7:
+                tag = "T7_package_only";
+                payload = json("s-probe-" + runTag + "-7", "study");
+                withComponent = false;
+                break;
             default:
                 Log.i(TAG, "=== probe done");
                 ui.postDelayed(new Finisher(this), 500);
                 return;
         }
-        send(tag, payload, withPkg);
+        send(tag, payload, withPkg, withComponent);
     }
 
-    private void send(String tag, String payload, boolean withPkg) {
+    private void send(String tag, String payload, boolean withPkg, boolean withComponent) {
         boolean[] done = {false};
         Intent i = new Intent(ACTION);
-        i.setComponent(new ComponentName(PKG, CLS));
+        if (withComponent) i.setComponent(new ComponentName(PKG, CLS));
         if (withPkg) i.setPackage(PKG);
         i.putExtra("payload", payload);
-        Log.i(TAG, tag + " send len=" + payload.length() + " withPkg=" + withPkg);
+        Log.i(TAG, tag + " send len=" + payload.length()
+                + " withPkg=" + withPkg + " withComponent=" + withComponent);
         sendOrderedBroadcast(i, null, new Ack(this, tag, done), ui, 0, null, null);
         ui.postDelayed(new Timeout(this, tag, done), 10000);
     }

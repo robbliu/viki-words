@@ -110,3 +110,23 @@ adb shell run-as com.family.screenlock cat shared_prefs/cfg.xml | grep word_dail
 3. 拒绝分支日志里的 `from=<包名>` **不等于真实发送方**：`bad_session_id` 那条打的是 `from=com.family.screenlock`，而发送方是 `com.robb.vikiprobe`。排障时不要用这个字段判断是谁发的，看 `session <id>` 行。
 
 落盘累计与日志一致：两次探针（各 1 study + 1 quiz）后 `newCards=10 reviewed=32 correct=48 wrong=8 durationSec=480 sessions=4 quizSessions=2 quizSec=240`。
+
+### 6.3.1 权限模型复测（2026-11-28 01:41–01:42，守护 1.15.97 / 194）
+
+守护端改 `signature` 级 permission 后，探针升级到 v2（manifest 加 `<uses-permission ...WORD_REPORT>`、新增 T7），七条用例结果：
+
+| 用例 | 实测 | 与旧版差异 |
+|---|---|---|
+| 正常 study | `0`，extras `day`/`session_id`/`today_duration_sec=120` | 一致 |
+| 重复 `session_id` | `1`，计数不变 | 一致 |
+| `session_id=""` | `2 / bad_session_id` | 一致 |
+| 非 JSON | `2 / bad_payload` | 一致 |
+| 只组件、不 `setPackage` | **`0` 接受** | 旧版是 `2 / unauthorized`——包名已不参与判定 |
+| `quiz` | `0`，`new_count` 置 0，秒数涨到 360 | 一致 |
+| 只 `setPackage`、不给 ComponentName | **`0` 但 extras 为空，守护端零日志** | 新增用例，暴露"0 不等于接受"的陷阱 |
+
+无权限变体（同 dex、换 manifest 不声明该权限、包名 `com.robb.vikiprobe3`）：七条全部 `0` + `<no-extra>`，对应 `run=` 的守护端日志条数 **0** → permission 是真门禁。
+
+落盘日志改为 `via=signature`（不再有 `from=`），拒绝行为 `W/WordReport: invalid session payload via=signature reason=...`。
+
+**残留**：探针在 `cfg.word_daily`/`word_seen` 留下 3 条 session / 360 s。守护端 `cloud_bound=true`，直接改 `shared_prefs/cfg.xml` 会在启动后被云端状态回写（实测改完重启即还原），故未强清；如需干净数字从家长面板侧处理。
