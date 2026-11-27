@@ -1,0 +1,20 @@
+# 框架/临时目录
+.tmp-tool-results/
+system/
+__pycache__/
+.pyc
+
+# 上游源码（sparse clone 参考用，不入库；含嵌套 .git）
+anki-src/
+
+# 构建与生成产物
+dist/*.apkg
+dist/*.apkg
+*.apk
+*.jks
+keystore.properties
+local.properties
+
+# 系统
+.DS_Store
+Thumbs.db

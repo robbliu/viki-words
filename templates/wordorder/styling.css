@@ -1,0 +1,235 @@
+/* Viki Words · 卡片样式（M1 阶段：模板级换脸，不动 Kotlin）
+   设计 token：
+   --vw-accent  #2F6BFF   主强调色（唯一强调色，不叠加第二色）
+   --vw-bg      #FAFAFA   卡面底色（不用纯白）
+   --vw-ink     #1A1A1A   主文字（不用纯黑）
+   --vw-muted   #8A8A8E   次要文字
+   --vw-radius  16px      统一圆角
+   字号阶梯：32 / 24 / 18 / 16 / 13
+   触控：所有可点元素 ≥ 48px
+*/
+
+.card {
+  font-family: -apple-system, "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #FAFAFA;
+  color: #1A1A1A;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 夜间模式：AnkiDroid 把 .nightMode / .night_mode 加在祖先节点，
+   Anki 桌面有时加在 .card 自身，两种都覆盖 */
+.card:is(.nightMode, .night_mode),
+:is(.nightMode, .night_mode) .card {
+  background: #141416;
+  color: #ECECEE;
+}
+
+/* ---------- 卡片外框 ---------- */
+.vw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+  min-height: 88vh;
+}
+
+/* ---------- 图片区（约 40% 高） ---------- */
+.vw-media {
+  width: 100%;
+  flex: 0 0 auto;
+  height: 34vh;
+  max-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #F0F1F5;
+}
+
+.vw-media--back {
+  height: 26vh;
+  max-height: 220px;
+  margin: 8px 0 12px;
+}
+
+.vw-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 无图占位：柔和渐变 + 首字母水印，不阻断学习 */
+.vw-media--empty {
+  background: linear-gradient(135deg, #EAF0FF 0%, #F6F7FB 55%, #EDF1FA 100%);
+}
+
+.vw-media--empty::after {
+  content: "Viki";
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(47, 107, 255, 0.16);
+}
+
+/* ---------- 词头 ---------- */
+.vw-head {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vw-head--back {
+  margin-top: 4px;
+}
+
+.vw-word {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.vw-word--back {
+  font-size: 32px;
+}
+
+.vw-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #8A8A8E;
+  font-size: 16px;
+}
+
+.vw-ipa {
+  font-family: "Times New Roman", "Noto Serif", serif;
+  letter-spacing: 0.5px;
+}
+
+.vw-pos {
+  font-size: 13px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: rgba(47, 107, 255, 0.10);
+  color: #2F6BFF;
+}
+
+/* ---------- 发音 ---------- */
+/* 发音：做成药丸形按钮，AnkiDroid 会把 [sound:] 渲染成播放控件放在里面 */
+.vw-audio {
+  margin-top: 16px;
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: rgba(47, 107, 255, 0.08);
+  color: #2F6BFF;
+  font-size: 16px;
+  line-height: 48px;
+}
+
+.card:is(.nightMode, .night_mode) .vw-audio,
+:is(.nightMode, .night_mode) .vw-audio {
+  background: rgba(47, 107, 255, 0.16);
+}
+
+/* ---------- 释义 ---------- */
+.vw-meaning {
+  width: 100%;
+  margin: 18px 0 8px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #EAEBF0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.card:is(.nightMode, .night_mode) .vw-meaning,
+:is(.nightMode, .night_mode) .vw-meaning {
+  background: #1C1D21;
+  border-color: #2A2B31;
+}
+
+/* ---------- 例句 ---------- */
+.vw-example {
+  width: 100%;
+  margin: 6px 0;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border-left: 3px solid rgba(47, 107, 255, 0.35);
+  border-radius: 0 12px 12px 0;
+  background: rgba(47, 107, 255, 0.05);
+  text-align: left;
+}
+
+.vw-example-en {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.vw-example-cn {
+  margin-top: 4px;
+  font-size: 16px;
+  color: #8A8A8E;
+}
+
+/* ---------- 音节 / 元信息 ---------- */
+.vw-syllable {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: #8A8A8E;
+  letter-spacing: 1px;
+}
+
+.vw-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #A0A0A6;
+}
+
+.vw-hint {
+  color: #B0B0B6;
+}
+
+.vw-meta {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- 横屏说明 ----------
+   两栏布局不放模板层：CSS 的 @media 判断的是 WebView 视口，而不是卡片容器，
+   在桌面 Anki 预览窗口（宽视口）里会误触发，把卡片拆成两栏。
+   M3 由 Compose 学习页按设备实际方向切换布局，模板层只保持单栏居中。
+*/
+@media (min-aspect-ratio: 4/3) and (orientation: landscape) {
+  /* 桌面宽屏仅收窄居中，不改列结构 */
+  .vw-card { max-width: 720px; }
+}

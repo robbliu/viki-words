@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wordorder.local/schema/events-1.0.json",
+  "title": "学习事件上报（v1.0）",
+  "type": "object",
+  "required": ["batch"],
+  "properties": {
+    "batch": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "$ref": "#/$defs/event" }
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "required": ["event_id", "schema_version", "type", "student_id", "device_id", "ts", "client_seq"],
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "schema_version": { "const": "1.0" },
+        "type": { "enum": ["session", "answer", "quiz", "device"] },
+        "student_id": { "type": "string", "minLength": 1 },
+        "device_id": { "type": "string", "format": "uuid" },
+        "ts": { "type": "string", "format": "date-time" },
+        "client_seq": { "type": "integer", "minimum": 0 }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "session" } } }, "then": { "$ref": "#/$defs/session" } },
+        { "if": { "properties": { "type": { "const": "answer" } } }, "then": { "$ref": "#/$defs/answer" } },
+        { "if": { "properties": { "type": { "const": "quiz" } } }, "then": { "$ref": "#/$defs/quiz" } },
+        { "if": { "properties": { "type": { "const": "device" } } }, "then": { "$ref": "#/$defs/device" } }
+      ]
+    },
+
+    "session": {
+      "required": ["session_id", "session_type", "started_at", "ended_at", "duration_ms", "new_count", "review_count", "answer_count", "correct_count", "exit_reason"],
+      "properties": {
+        "session_id": { "type": "string" },
+        "session_type": { "enum": ["study", "quiz"] },
+        "book": { "type": "string" },
+        "unit": { "type": "integer" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "duration_ms": { "type": "integer", "minimum": 0, "description": "有效时长，已剔除空闲并封顶" },
+        "idle_ms": { "type": "integer", "minimum": 0 },
+        "new_count": { "type": "integer", "minimum": 0 },
+        "review_count": { "type": "integer", "minimum": 0 },
+        "answer_count": { "type": "integer", "minimum": 0 },
+        "correct_count": { "type": "integer", "minimum": 0 },
+        "exit_reason": { "enum": ["normal", "app_kill", "screen_off", "back", "crash"] },
+        "offline": { "type": "boolean" },
+        "suspicious": { "type": "boolean" }
+      }
+    },
+
+    "answer": {
+      "required": ["session_id", "note_id", "question_type", "attempt_index", "is_first", "hinted", "response_ms", "correct", "timeout", "skipped", "rating_mapped"],
+      "properties": {
+        "session_id": { "type": "string" },
+        "note_id": { "type": "string", "description": "词条 id，如 BJ-1A-u1-hello" },
+        "card_id": { "type": "string" },
+        "word": { "type": "string" },
+        "book": { "type": "string" },
+        "grade": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "unit": { "type": "integer" },
+        "question_type": {
+          "enum": ["word_choose_meaning", "meaning_choose_word", "listen_choose_image", "listen_choose_meaning", "spell_keyboard", "spell_drag", "dictation", "cloze"]
+        },
+        "attempt_index": { "type": "integer", "minimum": 1 },
+        "is_first": { "type": "boolean" },
+        "hinted": { "type": "boolean" },
+        "hint_types": { "type": "array", "items": { "enum": ["meaning", "audio", "first_letter", "image"] } },
+        "response_ms": { "type": "integer", "minimum": 0, "maximum": 120000 },
+        "correct": { "type": "boolean" },
+        "timeout": { "type": "boolean" },
+        "skipped": { "type": "boolean", "description": "点了“我不认识”" },
+        "suspicious_speed": { "type": "boolean" },
+        "rating_mapped": { "enum": ["again", "hard", "good", "easy"] },
+        "scheduled_days": { "type": "integer", "minimum": 0 },
+        "offline": { "type": "boolean" }
+      }
+    },
+
+    "quiz": {
+      "required": ["quiz_id", "paper_id", "started_at", "finished_at", "item_count", "correct_count", "accuracy", "duration_ms"],
+      "properties": {
+        "quiz_id": { "type": "string" },
+        "paper_id": { "type": "string" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "item_count": { "type": "integer", "minimum": 1 },
+        "correct_count": { "type": "integer", "minimum": 0 },
+        "accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "abnormal": {
+          "type": "object",
+          "properties": {
+            "screen_off": { "type": "integer", "minimum": 0 },
+            "app_switch": { "type": "integer", "minimum": 0 },
+            "rooted": { "type": "boolean" }
+          }
+        },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/answer" } }
+      }
+    },
+
+    "device": {
+      "required": ["app_version", "app_signature_hash", "device_model", "os_version", "clock_offset_ms"],
+      "properties": {
+        "app_version": { "type": "string" },
+        "app_signature_hash": { "type": "string", "pattern": "^sha256:" },
+        "device_model": { "type": "string" },
+        "os_version": { "type": "string" },
+        "clock_offset_ms": { "type": "integer", "description": "client ts - server ts" },
+        "queue_backlog": { "type": "integer", "minimum": 0 },
+        "dropped_count": { "type": "integer", "minimum": 0 },
+        "cold_start_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

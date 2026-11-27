@@ -1,0 +1,21 @@
+{
+  "model": "Viki Words Basic",
+  "model_id": 1604000001,
+  "books": [
+    {
+      "code": "BJ-1A",
+      "deck": "Viki Words::北京版::一年级上",
+      "deck_id": 2548768334,
+      "units": 2,
+      "unit_titles": {
+        "1": "Sample Unit 1",
+        "2": "Sample Unit 2"
+      },
+      "words": 5,
+      "media": 0,
+      "apkg": "BJ-1A.apkg",
+      "sha256_16": "57b1d0d4003d5fe2",
+      "sample": true
+    }
+  ]
+}

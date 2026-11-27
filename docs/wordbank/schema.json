@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wordorder.local/schema/wordbank-1.0.json",
+  "title": "教材词包（v1.0）",
+  "type": "object",
+  "required": ["schema_version", "book", "units"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "book": {
+      "type": "object",
+      "required": ["code", "publisher", "grade", "term", "level", "year"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9]+-[0-9][AB]$", "description": "如 BJ-1A（北京版一年级上册）" },
+        "publisher": { "type": "string" },
+        "grade": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "term": { "type": "integer", "enum": [1, 2] },
+        "level": { "enum": ["PRE", "L1", "L2", "L3", "L3+"], "description": "PRE=预备级(1-2年级，无课标词汇表)" },
+        "year": { "type": "integer" },
+        "note_type": { "type": "string", "default": "WordOrder-Basic" }
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["unit", "words"],
+        "properties": {
+          "unit": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "words": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/word" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "word": {
+      "type": "object",
+      "required": ["id", "word", "ipa", "pos", "cn", "example_en", "tags"],
+      "properties": {
+        "id": { "type": "string", "description": "<book>-u<unit>-<word>，全局唯一且永不修改" },
+        "word": { "type": "string" },
+        "ipa": { "type": "string" },
+        "ipa_us": { "type": "string" },
+        "pos": { "type": "string" },
+        "cn": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "example_en": { "type": "string" },
+        "example_cn": { "type": "string" },
+        "syllable": { "type": "string" },
+        "image": { "type": "string" },
+        "audio_uk": { "type": "string" },
+        "audio_us": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "至少含级别标签；可含 L2-2 / L3 / L3+ / ZK 跨层标记"
+        }
+      }
+    }
+  }
+}

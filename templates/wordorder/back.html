@@ -1,0 +1,36 @@
+<!-- Viki Words · 卡片背面（释义 + 语境） -->
+<div class="vw-card vw-card--back">
+
+  <div class="vw-head vw-head--back">
+    <div class="vw-word vw-word--back">{{Word}}</div>
+    <div class="vw-sub">
+      <span class="vw-ipa">{{IPA}}</span>
+      <span class="vw-pos">{{POS}}</span>
+    </div>
+  </div>
+
+  <div class="vw-audio">{{AudioUK}}{{AudioUS}}</div>
+
+  {{#Image}}
+  <div class="vw-media vw-media--back"><img class="vw-img" src="{{Image}}" alt=""></div>
+  {{/Image}}
+
+  <div class="vw-meaning">{{CN}}</div>
+
+  {{#ExampleEn}}
+  <div class="vw-example">
+    <div class="vw-example-en">{{ExampleEn}}</div>
+    <div class="vw-example-cn">{{ExampleCn}}</div>
+  </div>
+  {{/ExampleEn}}
+
+  {{#Syllable}}
+  <div class="vw-syllable">音节 · {{Syllable}}</div>
+  {{/Syllable}}
+
+  <div class="vw-foot">
+    <span class="vw-hint">读一遍，再跟读一遍</span>
+    <span class="vw-meta">{{BookCode}} · U{{Unit}}</span>
+  </div>
+
+</div>

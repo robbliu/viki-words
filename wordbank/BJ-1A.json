@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "_note": "结构示例，非教材原文词表。除 hello / hi / goodbye / name 这类通用词外，正式录入必须逐单元对照教材目录核对，禁止凭记忆填充。",
+  "book": {
+    "code": "BJ-1A",
+    "publisher": "北京版",
+    "grade": 1,
+    "term": 1,
+    "level": "PRE",
+    "year": 2024,
+    "note_type": "Viki Words Basic",
+    "sample": true
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Sample Unit 1",
+      "words": [
+        {
+          "id": "BJ-1A-u1-hello",
+          "word": "hello",
+          "ipa": "/ˈheləʊ/",
+          "ipa_us": "/ˈheloʊ/",
+          "pos": "int.",
+          "cn": ["你好", "喂"],
+          "example_en": "Hello, I am Viki.",
+          "example_cn": "你好，我是 Viki。",
+          "syllable": "hel-lo",
+          "image": "",
+          "audio_uk": "",
+          "audio_us": "",
+          "tags": ["BJ-1A", "PRE"]
+        },
+        {
+          "id": "BJ-1A-u1-hi",
+          "word": "hi",
+          "ipa": "/haɪ/",
+          "pos": "int.",
+          "cn": ["嗨", "你好（非正式）"],
+          "example_en": "Hi, I am Amy.",
+          "example_cn": "嗨，我是艾米。",
+          "syllable": "hi",
+          "tags": ["BJ-1A", "PRE"]
+        },
+        {
+          "id": "BJ-1A-u1-name",
+          "word": "name",
+          "ipa": "/neɪm/",
+          "pos": "n.",
+          "cn": ["名字"],
+          "example_en": "My name is Viki.",
+          "example_cn": "我的名字是 Viki。",
+          "syllable": "name",
+          "tags": ["BJ-1A", "PRE"]
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Sample Unit 2",
+      "words": [
+        {
+          "id": "BJ-1A-u2-goodbye",
+          "word": "goodbye",
+          "ipa": "/ˌɡʊdˈbaɪ/",
+          "pos": "int.",
+          "cn": ["再见"],
+          "example_en": "Goodbye, see you tomorrow.",
+          "example_cn": "再见，明天见。",
+          "syllable": "good-bye",
+          "tags": ["BJ-1A", "PRE"]
+        },
+        {
+          "id": "BJ-1A-u2-book",
+          "word": "book",
+          "ipa": "/bʊk/",
+          "pos": "n.",
+          "cn": ["书", "书本"],
+          "example_en": "This is my book.",
+          "example_cn": "这是我的书。",
+          "syllable": "book",
+          "tags": ["BJ-1A", "PRE", "L2-2"]
+        }
+      ]
+    }
+  ]
+}
