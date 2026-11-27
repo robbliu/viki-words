@@ -63,15 +63,29 @@ $adb = "C:\Users\robb\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 
 遗留（不影响可用性，M3 用 Compose 重做）：正面内容整体偏上、底部操作区固定在最下面，2400px 长屏中部会留出较大空白；浅色模式下卡片与页面底几乎同色，缺少立体分层。
 
-## 6. 守护 App 上报通道探测（2026-11-28）
+## 6. 守护 App 上报通道核实（2026-11-28，已纠正一次误判）
 
-目的：确认 `screen-lock-app/docs/word-report-api.md` 所述 v2 广播通道在本机是否可用。
+> 结论先行：**Receiver 在包里，通道可用**。我第一次的"未检出"是核查方法错了，不是环境问题。教训记在下面，避免重复。
 
-| 检查项 | 命令 | 结果 |
+| 项目 | 事实 |
+|---|---|
+| 包内组件 | `aapt dump xmltree` 显示 manifest 含 `com.family.screenlock.WordReportReceiver`，`exported=true`（因此**无 intent-filter**，只能显式调用） |
+| 实机版本 | `versionName=1.15.94`、`versionCode=191`、`minSdk=26`、`targetSdk=33` |
+| 接收日志 | 落盘日志有成功记录：`I/WordReport: session s-20261128-0001 type=study ... new=12 ... sec=1180`；`... type=quiz ... new=0 ... sec=1560` |
+
+### 6.1 我踩的三个坑（正确做法）
+
+| 我曾用的方法 | 为什么错 | 正确做法 |
 |---|---|---|
-| 守护 App 是否存在 | `adb shell pm list packages \| grep screenlock` | `com.family.screenlock` 已安装 |
-| 版本 | `adb shell dumpsys package com.family.screenlock \| grep -E "versionName\|versionCode"` | `versionName=1.15.94`、`versionCode=191`、`minSdk=26`、`targetSdk=33` |
-| Receiver 是否声明 | `dumpsys package` 组件表里搜 `WordReport` | **未找到**：Receiver 表只有 `ProfileInstallReceiver`、`AdminReceiver`、`BootReceiver`、`Widget*`、`MediaListenerService`、`GuardAccessibilityService` |
-| 显式广播探测 | `am broadcast -a com.family.screenlock.REPORT_WORD -n com.family.screenlock/.WordReportReceiver --es payload '{"session_id":"probe-1"}'` | 返回 `Broadcast completed: result=0`，但 `logcat` 无任何 `WordReport` 标签输出（Receiver 不存在时应如此） |
+| `logcat | grep WordReport` | 守护端用 `Slog.i/w`，**只写文件不进 logcat** | `adb shell run-as com.family.screenlock grep WordReport files/logs/app-YYYY-MM-DD.log` |
+| `dumpsys package` 组件表搜 Receiver | 无 intent-filter 的显式组件**不进 Resolver Table** | `aapt dump xmltree <apk> AndroidManifest.xml`（或 Android Studio 的 APK Analyzer） |
+| `am broadcast ...` 探测 accepted | shell 广播无包名、无同签名 → 被拒，日志 `rejected word report from=unknown`；`result=0` 只表示"发出去了" | 用真实包名 + 同签名 APK 发；验收只看 `cfg.word_daily` 与落盘日志 |
 
-结论：**当前安装的是不含 `WordReportReceiver` 的构建**，文档标注的 `v1.15.94+` 与实机版本号虽然一致但不代表该构建已包含该组件。需装含 Receiver 的新构建（建议先在本机用 `dumpsys package` 确认组件存在，再动客户端代码）。在此之前，广播会被静默丢弃，客户端也无从感知（`sendBroadcast` 无回执）。
+### 6.2 联调验收命令（替换掉旧的 logcat 口径）
+
+```bash
+adb shell run-as com.family.screenlock grep WordReport files/logs/app-2026-11-28.log
+adb shell run-as com.family.screenlock cat shared_prefs/cfg.xml | grep word_daily
+```
+
+`cfg.xml` 里 `newCards / reviewed / correct / wrong / durationSec` 应等于当天各 session 之和，且 `v=2`、`sessions`、`quizSessions` 存在。

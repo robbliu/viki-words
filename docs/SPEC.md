@@ -469,16 +469,18 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 
 | 触发 | 行为 |
 |---|---|
-| 会话结束 | 立即发广播；失败（`sendBroadcast` 无异常但守护端不消费时不感知）→ 以本地队列 + 次日补发兜底 |
-| App 启动/回前台 | 补发队列中未确认的 session（同一 `session_id`，守护端去重） |
-| 队列上限 | 200 条 / 30 天，超限丢最旧并在 `device` 本地记录 `dropped_count` |
+| 会话结束 | 立即发**有序广播**并等回执（见 §9.8）；10 s 内无回执记 `unknown`，入队待补发 |
+| App 启动/回前台 | 补发队列中状态非 `accepted/duplicate` 的 session（同一 `session_id`，守护端去重） |
+| 队列上限 | 200 条 / 30 天，超限丢最旧并在本地记 `dropped_count` |
 | 无守护 App | 设置页显示"未检测到屏幕守护"，数据继续本地留存，装上后自动补发 |
 
-注意：`sendBroadcast` 是异步的，Android 不给我们"是否被消费"的回执。因此**不要把队列标记为已发送**，而是"发过 + 保留 N 天"，靠守护端去重保证不重复计数。
+队列条目状态机：`pending → sending → accepted（终态）` / `duplicate（终态，已计过）` / `rejected（终态，需人工看原因）` / `unknown（可重试）`。**未拿到回执前一律不算已上报**，避免"以为发了其实被拒"
 
 ### 9.6 验收方法（真机）
 
-1. 会话结束触发后：`adb logcat | grep WordReport` 应出现 `session <id> type=study ... -> day=...`。
+1. 会话结束触发后查**落盘日志**（守护端用 `Slog`，只写文件不进 logcat）：
+   `adb shell run-as com.family.screenlock grep WordReport files/logs/app-YYYY-MM-DD.log`
+   应出现 `session <id> type=study ... -> day=...`。
 2. 读守护 App 当日快照（需 root 或 debug 包 `run-as`）：
    `adb shell run-as com.family.screenlock cat shared_prefs/cfg.xml | grep word_daily`
    其中 `newCards / reviewed / correct / wrong / durationSec` 应等于当天所有 session 之和，且 `v=2`、`sessions`、`quizSessions` 存在。
@@ -486,11 +488,51 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 4. 发 `session_type=quiz`：`newCards` 不变，`quizSessions` +1，`reviewed`/`durationSec` 增加。
 5. 家长面板「报表」→「背单词」卡：新学/复习/正确率/用时/牌组/更新时间，心跳节拍内（≤1 min）可见。
 
-### 9.7 已知版本风险（2026-11-28 实测）
+### 9.7 通道核实结果（2026-11-28）
 
-测试机（Xiaomi 14 Ultra / HyperOS 3）上装的守护 App 是 **1.15.94（versionCode 191）**，但 `dumpsys package com.family.screenlock` 的组件表里**没有** `.WordReportReceiver`，说明文档对应的构建尚未装到这台机器上。需先装含该 Receiver 的构建（≥ 文档所述版本），再跑 §9.6 验收；否则广播会被静默丢弃、客户端无从感知。
+已确认可用，此前"未检出 Receiver"是我的核查方法错误（详见 `docs/DEVICES.md §6`）：
 
----
+| 项 | 事实 |
+|---|---|
+| 包内组件 | `aapt dump xmltree` 证实 manifest 含 `WordReportReceiver`、`exported=true`；因无 intent-filter，`dumpsys package` 的 Resolver Table 不会列它 |
+| 实机版本 | `1.15.94 / versionCode 191`，与文档一致 |
+| 成功记录 | 落盘日志 `I/WordReport: session s-20261128-0001 type=study ... new=12 ... sec=1180`；`... type=quiz ... new=0 ... sec=1560` |
+
+核查纪律（写进规范，避免重复踩）：**判断组件是否存在看 manifest（aapt/APK Analyzer），看是否接收成功看落盘日志，不看 logcat、不看 `result=0`**。
+
+### 9.8 回执协议（需守护端配合实现，2026-11-28 已定要做）
+
+目的：让发送方能区分"发出了"与"被接受"，调试不再靠翻守护端日志。
+
+**发送端**：改用 `sendOrderedBroadcast`，自带结果接收器（无需在 manifest 声明 receiver，不新增可被外部调用的攻击面）：
+
+```kotlin
+val i = Intent("com.family.screenlock.REPORT_WORD")
+    .setPackage("com.family.screenlock")
+    .putExtra("payload", payload)
+ctx.sendOrderedBroadcast(i, null, object : BroadcastReceiver() {
+    override fun onReceive(c: Context, intent: Intent) {
+        when (resultCode) {
+            0 -> markAccepted()      // accepted
+            1 -> markDuplicate()     // 已计过，按成功处理
+            2 -> markRejected(resultData) // 原因见 resultData
+            else -> markUnknown()
+        }
+    }
+}, null, Activity.RESULT_CANCELED, null, null)
+```
+
+**接收端**（守护 App 在 `WordReportReceiver.onReceive` 内**同步** `setResult`，不得起异步任务后再 set）：
+
+| resultCode | 含义 | `resultData` |
+|---|---|---|
+| `0` | 接受并已计入当日 | `null` |
+| `1` | 当天已存在同一 `session_id`，去重丢弃（**按成功处理**） | `null` |
+| `2` | 拒绝 | `unauthorized`（签名/HMAC 不匹配）/ `bad_payload` / `bad_session_id` / `disabled`（家长关闭接收） |
+
+可选 extras：`session_id`、`day`（守护端算的 `yyyy-MM-dd`）、`today_duration_sec`（回填后我们的设置页可直接显示"今日已同步 X 分钟"）。
+
+**兼容性**：回执是加分项，不是前提。守护端不实现回执时，发送方 10 s 超时 → `unknown` → 按 §9.5 重试（`session_id` 去重保证不翻倍）。
 
 ## 10. 客户端自检（不上报服务端，只用于本地标注与家长区提示）
 
