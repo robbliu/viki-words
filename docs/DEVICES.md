@@ -130,3 +130,25 @@ adb shell run-as com.family.screenlock cat shared_prefs/cfg.xml | grep word_dail
 落盘日志改为 `via=signature`（不再有 `from=`），拒绝行为 `W/WordReport: invalid session payload via=signature reason=...`。
 
 **残留**：探针在 `cfg.word_daily`/`word_seen` 留下 3 条 session / 360 s。守护端 `cloud_bound=true`，直接改 `shared_prefs/cfg.xml` 会在启动后被云端状态回写（实测改完重启即还原），故未强清；如需干净数字从家长面板侧处理。
+
+### 6.4 Viki Words 上报链路真机闭环（2026-11-28，0.9 包 / 14 Ultra）
+
+守护 1.15.97 已具备 signature 级 permission，Viki Words（`com.robb.vikiwords.debug`）manifest 声明该 uses-permission 后，`dumpsys package` 显示 `WORD_REPORT: granted=true`——同签名即自动授予，**不需要先装 Viki Words 再装守护端**，安装顺序不影响。
+
+复习一张 `hello`（新卡、评分「良好」）后 logcat：
+
+```
+VikiWordReport: session begin … sessionType=study
+VikiWordReport: session end reason=back answers=1
+VikiWordReport: accepted today_sec=390
+```
+
+`today_sec=390` 含此前探针残留的 360 s，说明守护端 `word_daily` 跨 App 累计口径正确，Viki Words 读回的也是同一 `today_duration_sec`。
+
+据此确认三件事：①`setComponent` + `setPackage` 必须同时给；②判定接受只认 `resultCode==0` 且 extras 有 `day`；③日上限从 `viki_daily_limit_min` 读（默认 30，0=不限），只封顶 `duration_ms`，不影响孩子继续做题。
+
+**待验证**（需下一次真机）：到点提示「今天目标完成啦」每日只弹一次；`viki_block_when_done` 打开后的拦截尚未做 UI，暂只有 pref 读取。
+
+## 7. 环境与权限备忘
+- VM 环境无 `adb`/无 Windows 路径，拉包与装机必须在 `ROBB-MACBOOK-WI` 侧执行；VM 只做代码与 CI。
+- GitHub PAT 有效期 30 天（2026-12 前到期），到期后 `gh run` 相关命令全部失效，CI 仍需在网页端触发。
