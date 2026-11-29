@@ -120,7 +120,13 @@ def main() -> int:
                             media.append(p)
 
         apkg_path = out_dir / f"{code}.apkg"
-        genanki.Package(deck, media_files=[str(p) for p in media]).write_to_file(str(apkg_path))
+        seen, uniq = set(), []
+        for p in media:
+            if p.name in seen:
+                continue
+            seen.add(p.name)
+            uniq.append(p)
+        genanki.Package(deck, media_files=[str(p) for p in uniq]).write_to_file(str(apkg_path))
 
         sha = hashlib.sha256(apkg_path.read_bytes()).hexdigest()[:16]
         manifest["books"].append({
@@ -130,12 +136,12 @@ def main() -> int:
             "units": len(data["units"]),
             "unit_titles": unit_titles,
             "words": n_notes,
-            "media": len(media),
+            "media": len(uniq),
             "apkg": apkg_path.name,
             "sha256_16": sha,
             "sample": bool(book.get("sample")),
         })
-        print(f"{code:8s} -> {apkg_path.name:12s} {n_notes:4d} 词  {len(media):3d} media  deck={deck_name}")
+        print(f"{code:8s} -> {apkg_path.name:12s} {n_notes:4d} 词  {len(uniq):3d} media  deck={deck_name}")
 
     (out_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"

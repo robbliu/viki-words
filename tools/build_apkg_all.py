@@ -78,9 +78,18 @@ def main() -> int:
         total += n
         print(f"{code:8s} {n:4d} 词  {name}")
 
+    # 同一文件名可能出现在多册（如 school 同时属于 BASE 与 BJ-1A），apkg 内必须去重
+    seen, uniq = set(), []
+    for m in media:
+        n = Path(m).name
+        if n in seen:
+            continue
+        seen.add(n)
+        uniq.append(m)
+
     out = out_dir / args.name
-    genanki.Package(decks, media_files=media).write_to_file(str(out))
-    print(f"\n{len(decks)} decks / {total} notes -> {out} ({out.stat().st_size/1024:.1f} KB)")
+    genanki.Package(decks, media_files=uniq).write_to_file(str(out))
+    print(f"\n{len(decks)} decks / {total} notes / {len(uniq)} media(去重后) -> {out} ({out.stat().st_size/1024:.1f} KB)")
     return 0
 
 
