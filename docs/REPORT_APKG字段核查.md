@@ -115,3 +115,25 @@ note 模型由 12 字段扩到 **13** 字段，新增 `IPAUS`（追加在末尾�
 3. 全部失败留空并写入 `docs/wordbank/ipa_us_fill.log`，不编造。
 
 **升级注意**：模型字段数变化，旧设备上已有 deck 若直接增量导入可能出现字段错位，建议删除旧 deck 后重新导入新版 apkg。
+
+## 9. 真机验收（2026-11-30）+ 一个新发现的打包 bug
+
+**9.1 打包 bug：apkg 内媒体同名重复 → 导入端丢图**
+
+- 现象：全库 apkg（76.2 MB / 3437 media）导入小米 14 Ultra 后，`collection.media` 只有 2504 个 mp3、**0 张图片**，卡片图片框空白。
+- 根因：`tools/build_apkg_all.py` 把各册 `wordbank/media/<CODE>/` 里的媒体按路径全部塞进 `media_files`。同一个词跨册重复（如 `school` 同时在 BASE 与 BJ-1A），生成 3437 条媒体中 **522 条文件名重复**（3437 → 唯一 2915）。AnkiDroid 解析 media 映射时遇到重名条目直接丢弃，图片全灭。
+- 修复：`build_apkg_all.py` 与 `build_apkg.py` 均改为按文件名去重（保留首次出现）。重打后：全库 1452 note / **2915 media**（2504 mp3 + 411 jpg）/ 64.7 MB，媒体名唯一。
+- 教训：**apkg 媒体必须按文件名全局唯一**；词跨册复用图片时，文件名即 key，不能按册各存一份。
+
+**9.2 真机验收结果（xiaomi 24031PN0DC / Android 16 / com.robb.vikiwords.debug 2.26.0alpha16）**
+
+| 检查项 | 结果 |
+|---|---|
+| 导入 | 全库新版 apkg 一次导入，1452 note / 2915 media 全部落地 |
+| 13 字段模型 | `Viki Words Basic` 含 `IPAUS`，编辑器可见 Word…IPAUS 全字段 |
+| 美式音标显示 | 背面 IPA 行右侧出现「美 /wʌt/」标签，与英音对照（what: /wɒt/ vs /wʌt/）✓ |
+| 图片显示 | 正面图框正常渲染；`arm` 卡为橙色圆角框圈出手臂、`what` 卡为卡通手指标注 ✓ |
+| 音频 | 英/美两个播放按钮均在，`[sound:]` 指向已落盘 mp3 ✓ |
+| 字段一致性 | 无错位，无空行插入 |
+
+**9.3 设备状态还原**：临时 apkg、截图已从 `/sdcard` 删除；App 以普通方式冷启动解除调试态；旋转、输入法未改动。
