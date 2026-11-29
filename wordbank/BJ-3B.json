@@ -1,0 +1,4056 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-3B",
+    "publisher": "北京版",
+    "grade": 3,
+    "term": 2,
+    "level": "L1",
+    "year": 2024,
+    "title": "3年级下"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit One Keep Things in Order",
+      "words": [
+        {
+          "id": "BJ-3B-u1-where",
+          "word": "where",
+          "ipa": "/weə(r)/",
+          "ipa_us": "/wer/",
+          "pos": "adv.",
+          "cn": [
+            "哪里",
+            "在哪里"
+          ],
+          "example_en": "Where is my book?",
+          "example_cn": "我的书在哪里？",
+          "syllable": "where",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/where-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/where-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-in",
+          "word": "in",
+          "ipa": "/ɪn/",
+          "ipa_us": "/ɪn/",
+          "pos": "prep.",
+          "cn": [
+            "在……内",
+            "在……中"
+          ],
+          "example_en": "The pen is in the box.",
+          "example_cn": "笔在盒子里。",
+          "syllable": "in",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/in-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/in-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-box",
+          "word": "box",
+          "ipa": "/bɒks/",
+          "ipa_us": "/bɑːks/",
+          "pos": "n.",
+          "cn": [
+            "盒子",
+            "箱子"
+          ],
+          "example_en": "The box is big.",
+          "example_cn": "这个盒子很大。",
+          "syllable": "box",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/box-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/box-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-cap",
+          "word": "cap",
+          "ipa": "/kæp/",
+          "ipa_us": "/kæp/",
+          "pos": "n.",
+          "cn": [
+            "帽子"
+          ],
+          "example_en": "I have a red cap.",
+          "example_cn": "我有一顶红帽子。",
+          "syllable": "cap",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/cap-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/cap-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-on",
+          "word": "on",
+          "ipa": "/ɒn/",
+          "ipa_us": "/ɑːn/",
+          "pos": "prep.",
+          "cn": [
+            "在……上"
+          ],
+          "example_en": "The book is on the desk.",
+          "example_cn": "书在书桌上。",
+          "syllable": "on",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/on-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/on-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-next to",
+          "word": "next to",
+          "ipa": "/nɛkst tɪ/",
+          "ipa_us": "/ˈnekst tu/",
+          "pos": "prep.",
+          "cn": [
+            "在……旁边"
+          ],
+          "example_en": "The cat is next to the box.",
+          "example_cn": "猫在盒子旁边。",
+          "syllable": "next to",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/next_to-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/next_to-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-schoolbag",
+          "word": "schoolbag",
+          "ipa": "/ˈskuːlbæɡ/",
+          "ipa_us": "/ˈskuːlˌbæɡ/",
+          "pos": "n.",
+          "cn": [
+            "书包"
+          ],
+          "example_en": "My schoolbag is blue.",
+          "example_cn": "我的书包是蓝色的。",
+          "syllable": "school-bag",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/schoolbag-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/schoolbag-us.mp3",
+          "image": "media/BJ-3B/images/schoolbag.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-ruler",
+          "word": "ruler",
+          "ipa": "/ˈruːlə(r)/",
+          "ipa_us": "/ˈruːlər/",
+          "pos": "n.",
+          "cn": [
+            "尺子"
+          ],
+          "example_en": "The ruler is in my bag.",
+          "example_cn": "尺子在我的包里。",
+          "syllable": "ru-ler",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/ruler-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/ruler-us.mp3",
+          "image": "media/BJ-3B/images/ruler.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-my",
+          "word": "my",
+          "ipa": "/maɪ/",
+          "ipa_us": "/maɪ/",
+          "pos": "pron.",
+          "cn": [
+            "我的"
+          ],
+          "example_en": "This is my pencil.",
+          "example_cn": "这是我的铅笔。",
+          "syllable": "my",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/my-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/my-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-under",
+          "word": "under",
+          "ipa": "/ˈʌndə(r)/",
+          "ipa_us": "/ˈʌndər/",
+          "pos": "prep.",
+          "cn": [
+            "在……之下"
+          ],
+          "example_en": "The ball is under the bed.",
+          "example_cn": "球在床下面。",
+          "syllable": "un-der",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/under-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/under-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-english",
+          "word": "English",
+          "ipa": "/ˈɪŋɡlɪʃ/",
+          "ipa_us": "/ˈɪŋɡlɪʃ/",
+          "pos": "adj.",
+          "cn": [
+            "英文的",
+            "英语"
+          ],
+          "example_en": "I like English.",
+          "example_cn": "我喜欢英语。",
+          "syllable": "Eng-lish",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/english-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/english-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-desk",
+          "word": "desk",
+          "ipa": "/desk/",
+          "ipa_us": "/desk/",
+          "pos": "n.",
+          "cn": [
+            "书桌"
+          ],
+          "example_en": "The desk is clean.",
+          "example_cn": "书桌很干净。",
+          "syllable": "desk",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/desk-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/desk-us.mp3",
+          "image": "media/BJ-3B/images/desk.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-the",
+          "word": "the",
+          "ipa": "/ðə; ði/",
+          "ipa_us": "/ðə; ði/",
+          "pos": "art.",
+          "cn": [
+            "指已提到或正在提到的人或物"
+          ],
+          "example_en": "The cat is on the chair.",
+          "example_cn": "那只猫在椅子上。",
+          "syllable": "the",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/the-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/the-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-in order",
+          "word": "in order",
+          "ipa": "/ɪn ˈɔːdə(r)/",
+          "ipa_us": "/ɪn ˈɔːdə(r)/",
+          "pos": "adv.",
+          "cn": [
+            "整齐",
+            "秩序井然"
+          ],
+          "example_en": "My books are in order.",
+          "example_cn": "我的书很整齐。",
+          "syllable": "in or-der",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/in_order-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/in_order-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-clothes",
+          "word": "clothes",
+          "ipa": "/kləʊðz/",
+          "ipa_us": "/kloʊðz/",
+          "pos": "n.",
+          "cn": [
+            "衣服",
+            "衣物"
+          ],
+          "example_en": "These clothes are new.",
+          "example_cn": "这些衣服是新的。",
+          "syllable": "clothes",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/clothes-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/clothes-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-these",
+          "word": "these",
+          "ipa": "/ðiːz/",
+          "ipa_us": "/ðiːz/",
+          "pos": "det.",
+          "cn": [
+            "这些"
+          ],
+          "example_en": "These are my socks.",
+          "example_cn": "这些是我的袜子。",
+          "syllable": "these",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/these-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/these-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-trousers",
+          "word": "trousers",
+          "ipa": "/ˈtraʊzəz/",
+          "ipa_us": "/ˈtraʊzərz/",
+          "pos": "n.",
+          "cn": [
+            "裤子",
+            "长裤"
+          ],
+          "example_en": "My trousers are black.",
+          "example_cn": "我的裤子是黑色的。",
+          "syllable": "trou-sers",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/trousers-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/trousers-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-behind",
+          "word": "behind",
+          "ipa": "/bɪˈhaɪnd/",
+          "ipa_us": "/bɪˈhaɪnd/",
+          "pos": "prep.",
+          "cn": [
+            "在……之后"
+          ],
+          "example_en": "The cat is behind the door.",
+          "example_cn": "猫在门后面。",
+          "syllable": "be-hind",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/behind-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/behind-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-sock",
+          "word": "sock",
+          "ipa": "/sɒk/",
+          "ipa_us": "/sɑːk/",
+          "pos": "n.",
+          "cn": [
+            "短袜"
+          ],
+          "example_en": "I lost one sock.",
+          "example_cn": "我丢了一只袜子。",
+          "syllable": "sock",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sock-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sock-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-shorts",
+          "word": "shorts",
+          "ipa": "/ʃɔːts/",
+          "ipa_us": "/ʃɔːrts/",
+          "pos": "n.",
+          "cn": [
+            "短裤"
+          ],
+          "example_en": "He wears blue shorts.",
+          "example_cn": "他穿蓝色短裤。",
+          "syllable": "shorts",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/shorts-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/shorts-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-pen",
+          "word": "pen",
+          "ipa": "/pen/",
+          "ipa_us": "/pen/",
+          "pos": "n.",
+          "cn": [
+            "钢笔"
+          ],
+          "example_en": "This pen is new.",
+          "example_cn": "这支钢笔是新的。",
+          "syllable": "pen",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/pen-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/pen-us.mp3",
+          "image": "media/BJ-3B/images/pen.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-doll",
+          "word": "doll",
+          "ipa": "/dɒl/",
+          "ipa_us": "/dɑːl/",
+          "pos": "n.",
+          "cn": [
+            "洋娃娃",
+            "玩偶"
+          ],
+          "example_en": "She likes the doll.",
+          "example_cn": "她喜欢这个洋娃娃。",
+          "syllable": "doll",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/doll-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/doll-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-chinese",
+          "word": "Chinese",
+          "ipa": "/ˌtʃaɪˈniːz/",
+          "ipa_us": "/ˌtʃaɪˈniːz/",
+          "pos": "adj.",
+          "cn": [
+            "中国的",
+            "中文",
+            "中国人"
+          ],
+          "example_en": "We have a Chinese class.",
+          "example_cn": "我们有一节语文课。",
+          "syllable": "Chi-nese",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/chinese-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/chinese-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-tidy",
+          "word": "tidy",
+          "ipa": "/ˈtaɪdi/",
+          "ipa_us": "/ˈtaɪdi/",
+          "pos": "adj.",
+          "cn": [
+            "整洁的"
+          ],
+          "example_en": "My room is tidy.",
+          "example_cn": "我的房间很整洁。",
+          "syllable": "tidy",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/tidy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/tidy-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-weather",
+          "word": "weather",
+          "ipa": "/ˈweðə(r)/",
+          "ipa_us": "/ˈweðər/",
+          "pos": "n.",
+          "cn": [
+            "天气"
+          ],
+          "example_en": "The weather is nice today.",
+          "example_cn": "今天天气很好。",
+          "syllable": "weath-er",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/weather-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/weather-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-rainy",
+          "word": "rainy",
+          "ipa": "/ˈreɪni/",
+          "ipa_us": "/ˈreɪni/",
+          "pos": "adj.",
+          "cn": [
+            "下雨的",
+            "多雨的"
+          ],
+          "example_en": "It is rainy today.",
+          "example_cn": "今天下雨。",
+          "syllable": "rain-y",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/rainy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/rainy-us.mp3",
+          "image": "media/BJ-3B/images/rainy.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-windy",
+          "word": "windy",
+          "ipa": "/ˈwɪndi/",
+          "ipa_us": "/ˈwɪndi/",
+          "pos": "adj.",
+          "cn": [
+            "有风的"
+          ],
+          "example_en": "It is windy outside.",
+          "example_cn": "外面刮风。",
+          "syllable": "wind-y",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/windy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/windy-us.mp3",
+          "image": "media/BJ-3B/images/windy.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-rain",
+          "word": "rain",
+          "ipa": "/reɪn/",
+          "ipa_us": "/reɪn/",
+          "pos": "n.",
+          "cn": [
+            "雨",
+            "下雨"
+          ],
+          "example_en": "The rain is heavy.",
+          "example_cn": "雨很大。",
+          "syllable": "rain",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/rain-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/rain-us.mp3",
+          "image": "media/BJ-3B/images/rain.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-raincoat",
+          "word": "raincoat",
+          "ipa": "/ˈreɪnkəʊt/",
+          "ipa_us": "/ˈreɪnkoʊt/",
+          "pos": "n.",
+          "cn": [
+            "雨衣"
+          ],
+          "example_en": "I wear a raincoat in the rain.",
+          "example_cn": "下雨时我穿雨衣。",
+          "syllable": "rain-coat",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/raincoat-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/raincoat-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-spring",
+          "word": "spring",
+          "ipa": "/sprɪŋ/",
+          "ipa_us": "/sprɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "春天",
+            "春季"
+          ],
+          "example_en": "Spring is warm.",
+          "example_cn": "春天很暖和。",
+          "syllable": "spring",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/spring-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/spring-us.mp3",
+          "image": "media/BJ-3B/images/spring.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-winter",
+          "word": "winter",
+          "ipa": "/ˈwɪntə(r)/",
+          "ipa_us": "/ˈwɪntər/",
+          "pos": "n.",
+          "cn": [
+            "冬天",
+            "冬季"
+          ],
+          "example_en": "Winter is cold.",
+          "example_cn": "冬天很冷。",
+          "syllable": "win-ter",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/winter-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/winter-us.mp3",
+          "image": "media/BJ-3B/images/winter.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-season",
+          "word": "season",
+          "ipa": "/ˈsiːz(ə)n/",
+          "ipa_us": "/ˈsiːz(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "季节"
+          ],
+          "example_en": "My favourite season is spring.",
+          "example_cn": "我最喜欢的季节是春天。",
+          "syllable": "sea-son",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/season-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/season-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-mountain",
+          "word": "mountain",
+          "ipa": "/ˈmaʊntən/",
+          "ipa_us": "/ˈmaʊnt(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "山",
+            "山脉"
+          ],
+          "example_en": "The mountain is high.",
+          "example_cn": "这座山很高。",
+          "syllable": "moun-tain",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/mountain-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/mountain-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-ice-skating",
+          "word": "ice-skating",
+          "ipa": "/ˈaɪs skeɪtɪŋ/",
+          "ipa_us": "/ˈaɪs skeɪtɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "滑冰"
+          ],
+          "example_en": "I like ice-skating.",
+          "example_cn": "我喜欢滑冰。",
+          "syllable": "ice-skat-ing",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/ice_skating-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/ice_skating-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-monday",
+          "word": "Monday",
+          "ipa": "/ˈmʌndeɪ; ˈmʌndi/",
+          "ipa_us": "/ˈmʌndeɪ; ˈmʌndi/",
+          "pos": "n.",
+          "cn": [
+            "星期一"
+          ],
+          "example_en": "We have art on Monday.",
+          "example_cn": "我们星期一有美术课。",
+          "syllable": "Mon-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/monday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/monday-us.mp3",
+          "image": "media/BJ-3B/images/monday.jpg"
+        },
+        {
+          "id": "BJ-3B-u1-beijing opera",
+          "word": "Beijing opera",
+          "ipa": "/ˌbeɪˈdʒɪŋ ˈɒpərə/",
+          "ipa_us": "/ˌbeɪˈdʒɪŋ ˈɒpərə/",
+          "pos": "n.",
+          "cn": [
+            "京剧"
+          ],
+          "example_en": "We see Beijing opera.",
+          "example_cn": "我们看京剧。",
+          "syllable": "Bei-jing op-er-a",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/beijing_opera-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/beijing_opera-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-dinner",
+          "word": "dinner",
+          "ipa": "/ˈdɪnə(r)/",
+          "ipa_us": "/ˈdɪnər/",
+          "pos": "n.",
+          "cn": [
+            "晚餐",
+            "正餐"
+          ],
+          "example_en": "We have dinner at six.",
+          "example_cn": "我们六点吃晚饭。",
+          "syllable": "din-ner",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/dinner-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/dinner-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u1-drink",
+          "word": "drink",
+          "ipa": "/drɪŋk/",
+          "ipa_us": "/drɪŋk/",
+          "pos": "v.",
+          "cn": [
+            "喝"
+          ],
+          "example_en": "I drink water every day.",
+          "example_cn": "我每天喝水。",
+          "syllable": "drink",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/drink-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/drink-us.mp3",
+          "image": "media/BJ-3B/images/drink.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit Two Get to Know the Weather",
+      "words": [
+        {
+          "id": "BJ-3B-u2-snowy",
+          "word": "snowy",
+          "ipa": "/ˈsnəʊi/",
+          "ipa_us": "/ˈsnoʊi/",
+          "pos": "adj.",
+          "cn": [
+            "下雪的"
+          ],
+          "example_en": "It is snowy in winter.",
+          "example_cn": "冬天会下雪。",
+          "syllable": "snow-y",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/snowy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/snowy-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u2-cold",
+          "word": "cold",
+          "ipa": "/kəʊld/",
+          "ipa_us": "/koʊld/",
+          "pos": "adj.",
+          "cn": [
+            "冷的"
+          ],
+          "example_en": "Winter is cold.",
+          "example_cn": "冬天很冷。",
+          "syllable": "cold",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/cold-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/cold-us.mp3",
+          "image": "media/BJ-3B/images/cold.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-snow",
+          "word": "snow",
+          "ipa": "/snəʊ/",
+          "ipa_us": "/snoʊ/",
+          "pos": "n.",
+          "cn": [
+            "雪",
+            "下雪"
+          ],
+          "example_en": "I like the snow.",
+          "example_cn": "我喜欢雪。",
+          "syllable": "snow",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/snow-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/snow-us.mp3",
+          "image": "media/BJ-3B/images/snow.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-sunny",
+          "word": "sunny",
+          "ipa": "/ˈsʌni/",
+          "ipa_us": "/ˈsʌni/",
+          "pos": "adj.",
+          "cn": [
+            "晴朗的"
+          ],
+          "example_en": "It is sunny today.",
+          "example_cn": "今天是晴天。",
+          "syllable": "sun-ny",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sunny-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sunny-us.mp3",
+          "image": "media/BJ-3B/images/sunny.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-hot",
+          "word": "hot",
+          "ipa": "/hɒt/",
+          "ipa_us": "/hɑːt/",
+          "pos": "adj.",
+          "cn": [
+            "热的"
+          ],
+          "example_en": "Summer is hot.",
+          "example_cn": "夏天很热。",
+          "syllable": "hot",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/hot-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/hot-us.mp3",
+          "image": "media/BJ-3B/images/hot.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-swim",
+          "word": "swim",
+          "ipa": "/swɪm/",
+          "ipa_us": "/swɪm/",
+          "pos": "v.",
+          "cn": [
+            "游泳"
+          ],
+          "example_en": "We swim in summer.",
+          "example_cn": "我们在夏天游泳。",
+          "syllable": "swim",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/swim-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/swim-us.mp3",
+          "image": "media/BJ-3B/images/swim.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-sea",
+          "word": "sea",
+          "ipa": "/siː/",
+          "ipa_us": "/siː/",
+          "pos": "n.",
+          "cn": [
+            "海",
+            "海洋"
+          ],
+          "example_en": "The sea is blue.",
+          "example_cn": "海是蓝色的。",
+          "syllable": "sea",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sea-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sea-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u2-ok",
+          "word": "OK",
+          "ipa": "/əʊˈkeɪ/",
+          "ipa_us": "/oʊˈkeɪ/",
+          "pos": "adj.",
+          "cn": [
+            "好的",
+            "行",
+            "很好"
+          ],
+          "example_en": "OK, let's go!",
+          "example_cn": "好的，我们走吧！",
+          "syllable": "OK",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/ok-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/ok-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u2-kite",
+          "word": "kite",
+          "ipa": "/kaɪt/",
+          "ipa_us": "/kaɪt/",
+          "pos": "n.",
+          "cn": [
+            "风筝"
+          ],
+          "example_en": "My kite is red.",
+          "example_cn": "我的风筝是红色的。",
+          "syllable": "kite",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/kite-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/kite-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u2-umbrella",
+          "word": "umbrella",
+          "ipa": "/ʌmˈbrelə/",
+          "ipa_us": "/ʌmˈbrelə/",
+          "pos": "n.",
+          "cn": [
+            "雨伞"
+          ],
+          "example_en": "Take your umbrella.",
+          "example_cn": "带上你的雨伞。",
+          "syllable": "um-brel-la",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/umbrella-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/umbrella-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u2-wear",
+          "word": "wear",
+          "ipa": "/weə(r)/",
+          "ipa_us": "/wer/",
+          "pos": "v.",
+          "cn": [
+            "穿",
+            "戴",
+            "佩戴"
+          ],
+          "example_en": "I wear a warm coat.",
+          "example_cn": "我穿上一件暖外套。",
+          "syllable": "wear",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/wear-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/wear-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u2-coat",
+          "word": "coat",
+          "ipa": "/kəʊt/",
+          "ipa_us": "/koʊt/",
+          "pos": "n.",
+          "cn": [
+            "上衣",
+            "外套"
+          ],
+          "example_en": "Her coat is pink.",
+          "example_cn": "她的外套是粉色的。",
+          "syllable": "coat",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/coat-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/coat-us.mp3",
+          "image": "media/BJ-3B/images/coat.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-cloudy",
+          "word": "cloudy",
+          "ipa": "/ˈklaʊdi/",
+          "ipa_us": "/ˈklaʊdi/",
+          "pos": "adj.",
+          "cn": [
+            "多云的"
+          ],
+          "example_en": "It is cloudy today.",
+          "example_cn": "今天多云。",
+          "syllable": "cloud-y",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/cloudy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/cloudy-us.mp3",
+          "image": "media/BJ-3B/images/cloudy.jpg"
+        },
+        {
+          "id": "BJ-3B-u2-hot dog",
+          "word": "hot dog",
+          "ipa": "/ˈhɒt dɒɡ/",
+          "ipa_us": "/ˈhɒt dɒɡ/",
+          "pos": "n.",
+          "cn": [
+            "热狗"
+          ],
+          "example_en": "I like hot dogs.",
+          "example_cn": "我喜欢热狗。",
+          "syllable": "hot dog",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/hot_dog-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/hot_dog-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit Three Seasons in My Eyes",
+      "words": [
+        {
+          "id": "BJ-3B-u3-summer",
+          "word": "summer",
+          "ipa": "/ˈsʌmə(r)/",
+          "ipa_us": "/ˈsʌmər/",
+          "pos": "n.",
+          "cn": [
+            "夏天",
+            "夏季"
+          ],
+          "example_en": "We swim in summer.",
+          "example_cn": "夏天我们游泳。",
+          "syllable": "sum-mer",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/summer-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/summer-us.mp3",
+          "image": "media/BJ-3B/images/summer.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-autumn",
+          "word": "autumn",
+          "ipa": "/ˈɔːtəm/",
+          "ipa_us": "/ˈɔːtəm/",
+          "pos": "n.",
+          "cn": [
+            "秋天",
+            "秋季"
+          ],
+          "example_en": "Autumn is cool.",
+          "example_cn": "秋天很凉爽。",
+          "syllable": "au-tumn",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/autumn-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/autumn-us.mp3",
+          "image": "media/BJ-3B/images/autumn.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-year",
+          "word": "year",
+          "ipa": "/jɪə(r)/",
+          "ipa_us": "/jɪr/",
+          "pos": "n.",
+          "cn": [
+            "年"
+          ],
+          "example_en": "A year has four seasons.",
+          "example_cn": "一年有四个季节。",
+          "syllable": "year",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/year-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/year-us.mp3",
+          "image": "media/BJ-3B/images/year.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-warm",
+          "word": "warm",
+          "ipa": "/wɔːm/",
+          "ipa_us": "/wɔːrm/",
+          "pos": "adj.",
+          "cn": [
+            "温暖的"
+          ],
+          "example_en": "The sun is warm.",
+          "example_cn": "阳光很温暖。",
+          "syllable": "warm",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/warm-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/warm-us.mp3",
+          "image": "media/BJ-3B/images/warm.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-cool",
+          "word": "cool",
+          "ipa": "/kuːl/",
+          "ipa_us": "/kuːl/",
+          "pos": "adj.",
+          "cn": [
+            "凉爽的",
+            "冷静的"
+          ],
+          "example_en": "The wind is cool.",
+          "example_cn": "风很凉爽。",
+          "syllable": "cool",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/cool-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/cool-us.mp3",
+          "image": "media/BJ-3B/images/cool.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-sweater",
+          "word": "sweater",
+          "ipa": "/ˈswetə(r)/",
+          "ipa_us": "/ˈswetər/",
+          "pos": "n.",
+          "cn": [
+            "毛衣",
+            "线衣"
+          ],
+          "example_en": "I wear a sweater in autumn.",
+          "example_cn": "秋天我穿毛衣。",
+          "syllable": "sweat-er",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sweater-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sweater-us.mp3",
+          "image": "media/BJ-3B/images/sweater.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-skirt",
+          "word": "skirt",
+          "ipa": "/skɜːt/",
+          "ipa_us": "/skɜːrt/",
+          "pos": "n.",
+          "cn": [
+            "裙子"
+          ],
+          "example_en": "Her skirt is red.",
+          "example_cn": "她的裙子是红色的。",
+          "syllable": "skirt",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/skirt-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/skirt-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-shirt",
+          "word": "shirt",
+          "ipa": "/ʃɜːt/",
+          "ipa_us": "/ʃɜːrt/",
+          "pos": "n.",
+          "cn": [
+            "衬衫",
+            "衬衣"
+          ],
+          "example_en": "My shirt is white.",
+          "example_cn": "我的衬衫是白色的。",
+          "syllable": "shirt",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/shirt-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/shirt-us.mp3",
+          "image": "media/BJ-3B/images/shirt.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-golden",
+          "word": "golden",
+          "ipa": "/ˈɡəʊldən/",
+          "ipa_us": "/ˈɡoʊldən/",
+          "pos": "adj.",
+          "cn": [
+            "金色的",
+            "黄金般的"
+          ],
+          "example_en": "The leaves are golden.",
+          "example_cn": "树叶是金黄色的。",
+          "syllable": "gold-en",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/golden-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/golden-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-leaf",
+          "word": "leaf",
+          "ipa": "/liːf/",
+          "ipa_us": "/liːf/",
+          "pos": "n.",
+          "cn": [
+            "树叶"
+          ],
+          "example_en": "One leaf is on the ground.",
+          "example_cn": "一片树叶落在地上。",
+          "syllable": "leaf",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/leaf-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/leaf-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-row",
+          "word": "row",
+          "ipa": "/rəʊ/",
+          "ipa_us": "/roʊ/",
+          "pos": "v.",
+          "cn": [
+            "划（船）"
+          ],
+          "example_en": "Let's row a boat.",
+          "example_cn": "我们来划船吧。",
+          "syllable": "row",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/row-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/row-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-boat",
+          "word": "boat",
+          "ipa": "/bəʊt/",
+          "ipa_us": "/boʊt/",
+          "pos": "n.",
+          "cn": [
+            "小船"
+          ],
+          "example_en": "The boat is on the river.",
+          "example_cn": "小船在河上。",
+          "syllable": "boat",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/boat-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/boat-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-walk",
+          "word": "walk",
+          "ipa": "/wɔːk/",
+          "ipa_us": "/wɔːk/",
+          "pos": "v.",
+          "cn": [
+            "散步",
+            "步行"
+          ],
+          "example_en": "We walk in the park.",
+          "example_cn": "我们在公园里散步。",
+          "syllable": "walk",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/walk-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/walk-us.mp3",
+          "image": "media/BJ-3B/images/walk.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-ice",
+          "word": "ice",
+          "ipa": "/aɪs/",
+          "ipa_us": "/aɪs/",
+          "pos": "n.",
+          "cn": [
+            "冰"
+          ],
+          "example_en": "The ice is cold.",
+          "example_cn": "冰是冷的。",
+          "syllable": "ice",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/ice-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/ice-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-for",
+          "word": "for",
+          "ipa": "/fɔː(r); fə(r)/",
+          "ipa_us": "/fɔːr; fər/",
+          "pos": "prep.",
+          "cn": [
+            "为",
+            "为了",
+            "给",
+            "对于",
+            "因为"
+          ],
+          "example_en": "This book is for you.",
+          "example_cn": "这本书是给你的。",
+          "syllable": "for",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/for-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/for-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-climb",
+          "word": "climb",
+          "ipa": "/klaɪm/",
+          "ipa_us": "/klaɪm/",
+          "pos": "v.",
+          "cn": [
+            "爬",
+            "攀登"
+          ],
+          "example_en": "We climb the hill.",
+          "example_cn": "我们爬小山。",
+          "syllable": "climb",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/climb-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/climb-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-tree",
+          "word": "tree",
+          "ipa": "/triː/",
+          "ipa_us": "/triː/",
+          "pos": "n.",
+          "cn": [
+            "树"
+          ],
+          "example_en": "The tree is tall.",
+          "example_cn": "这棵树很高。",
+          "syllable": "tree",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/tree-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/tree-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-river",
+          "word": "river",
+          "ipa": "/ˈrɪvə(r)/",
+          "ipa_us": "/ˈrɪvər/",
+          "pos": "n.",
+          "cn": [
+            "河",
+            "江"
+          ],
+          "example_en": "The river is long.",
+          "example_cn": "这条河很长。",
+          "syllable": "riv-er",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/river-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/river-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-fish",
+          "word": "fish",
+          "ipa": "/fɪʃ/",
+          "ipa_us": "/fɪʃ/",
+          "pos": "n.",
+          "cn": [
+            "鱼"
+          ],
+          "example_en": "I see a fish in the river.",
+          "example_cn": "我在河里看到一条鱼。",
+          "syllable": "fish",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/fish-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/fish-us.mp3",
+          "image": "media/BJ-3B/images/fish.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-sleep",
+          "word": "sleep",
+          "ipa": "/sliːp/",
+          "ipa_us": "/sliːp/",
+          "pos": "v.",
+          "cn": [
+            "睡",
+            "睡觉"
+          ],
+          "example_en": "The baby is sleeping.",
+          "example_cn": "宝宝在睡觉。",
+          "syllable": "sleep",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sleep-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sleep-us.mp3",
+          "image": "media/BJ-3B/images/sleep.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-lot",
+          "word": "lot",
+          "ipa": "/lɒt/",
+          "ipa_us": "/lɑːt/",
+          "pos": "n.",
+          "cn": [
+            "许多"
+          ],
+          "example_en": "I have a lot of books.",
+          "example_cn": "我有很多书。",
+          "syllable": "lot",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/lot-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/lot-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-forty",
+          "word": "forty",
+          "ipa": "/ˈfɔːti/",
+          "ipa_us": "/ˈfɔːrti/",
+          "pos": "num.",
+          "cn": [
+            "四十"
+          ],
+          "example_en": "There are forty trees.",
+          "example_cn": "有四十棵树。",
+          "syllable": "for-ty",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/forty-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/forty-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-forty-five",
+          "word": "forty-five",
+          "ipa": "/ˌfɔːti ˈfaɪv/",
+          "ipa_us": "/ˌfɔːti ˈfaɪv/",
+          "pos": "num.",
+          "cn": [
+            "四十五"
+          ],
+          "example_en": "It's forty-five past ten.",
+          "example_cn": "现在是十点四十五分。",
+          "syllable": "for-ty-five",
+          "unit": 3,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/forty_five-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/forty_five-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u3-juice",
+          "word": "juice",
+          "ipa": "/dʒuːs/",
+          "ipa_us": "/dʒuːs/",
+          "pos": "n.",
+          "cn": [
+            "果汁"
+          ],
+          "example_en": "I like orange juice.",
+          "example_cn": "我喜欢橙汁。",
+          "syllable": "juice",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/juice-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/juice-us.mp3",
+          "image": "media/BJ-3B/images/juice.jpg"
+        },
+        {
+          "id": "BJ-3B-u3-rice",
+          "word": "rice",
+          "ipa": "/raɪs/",
+          "ipa_us": "/raɪs/",
+          "pos": "n.",
+          "cn": [
+            "大米",
+            "米饭"
+          ],
+          "example_en": "I eat rice at lunch.",
+          "example_cn": "我午饭吃米饭。",
+          "syllable": "rice",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/rice-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/rice-us.mp3",
+          "image": "media/BJ-3B/images/rice.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit Five This Is My Day",
+      "words": [
+        {
+          "id": "BJ-3B-u4-get up",
+          "word": "get up",
+          "ipa": "/ɡet ʌp/",
+          "ipa_us": "/ɡet ʌp/",
+          "pos": "v.",
+          "cn": [
+            "起床"
+          ],
+          "example_en": "I get up at six.",
+          "example_cn": "我六点起床。",
+          "syllable": "get up",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/get_up-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/get_up-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-park",
+          "word": "park",
+          "ipa": "/pɑːk/",
+          "ipa_us": "/pɑːrk/",
+          "pos": "n.",
+          "cn": [
+            "公园"
+          ],
+          "example_en": "We play in the park.",
+          "example_cn": "我们在公园玩。",
+          "syllable": "park",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/park-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/park-us.mp3",
+          "image": "media/BJ-3B/images/park.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-time",
+          "word": "time",
+          "ipa": "/taɪm/",
+          "ipa_us": "/taɪm/",
+          "pos": "n.",
+          "cn": [
+            "时间"
+          ],
+          "example_en": "What time is it?",
+          "example_cn": "现在几点了？",
+          "syllable": "time",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/time-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/time-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-up",
+          "word": "up",
+          "ipa": "/ʌp/",
+          "ipa_us": "/ʌp/",
+          "pos": "adv.",
+          "cn": [
+            "向上",
+            "起来",
+            "在……之上"
+          ],
+          "example_en": "Look up at the sky.",
+          "example_cn": "抬头看天空。",
+          "syllable": "up",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/up-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/up-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-kid",
+          "word": "kid",
+          "ipa": "/kɪd/",
+          "ipa_us": "/kɪd/",
+          "pos": "n.",
+          "cn": [
+            "小孩"
+          ],
+          "example_en": "The kid is happy.",
+          "example_cn": "这个小孩很开心。",
+          "syllable": "kid",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/kid-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/kid-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-classroom",
+          "word": "classroom",
+          "ipa": "/ˈklɑːsruːm/",
+          "ipa_us": "/ˈklæsruːm/",
+          "pos": "n.",
+          "cn": [
+            "教室"
+          ],
+          "example_en": "Our classroom is big.",
+          "example_cn": "我们的教室很大。",
+          "syllable": "class-room",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/classroom-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/classroom-us.mp3",
+          "image": "media/BJ-3B/images/classroom.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-twenty",
+          "word": "twenty",
+          "ipa": "/ˈtwenti/",
+          "ipa_us": "/ˈtwenti/",
+          "pos": "num.",
+          "cn": [
+            "二十"
+          ],
+          "example_en": "There are twenty books.",
+          "example_cn": "有二十本书。",
+          "syllable": "twen-ty",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/twenty-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/twenty-us.mp3",
+          "image": "media/BJ-3B/images/twenty.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-thirty",
+          "word": "thirty",
+          "ipa": "/ˈθɜːti/",
+          "ipa_us": "/ˈθɜːrti/",
+          "pos": "num.",
+          "cn": [
+            "三十"
+          ],
+          "example_en": "My mum is thirty.",
+          "example_cn": "我妈妈三十岁。",
+          "syllable": "thir-ty",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/thirty-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/thirty-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-at",
+          "word": "at",
+          "ipa": "/æt; ət/",
+          "ipa_us": "/æt; ət/",
+          "pos": "prep.",
+          "cn": [
+            "在",
+            "于",
+            "向"
+          ],
+          "example_en": "We meet at school.",
+          "example_cn": "我们在学校见面。",
+          "syllable": "at",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/at-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/at-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-art",
+          "word": "art",
+          "ipa": "/ɑːt/",
+          "ipa_us": "/ɑːrt/",
+          "pos": "n.",
+          "cn": [
+            "艺术",
+            "美术"
+          ],
+          "example_en": "I like art.",
+          "example_cn": "我喜欢美术。",
+          "syllable": "art",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/art-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/art-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-draw",
+          "word": "draw",
+          "ipa": "/drɔː/",
+          "ipa_us": "/drɔː/",
+          "pos": "v.",
+          "cn": [
+            "画",
+            "绘画"
+          ],
+          "example_en": "I can draw a boat.",
+          "example_cn": "我会画小船。",
+          "syllable": "draw",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/draw-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/draw-us.mp3",
+          "image": "media/BJ-3B/images/draw.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-hurry",
+          "word": "hurry",
+          "ipa": "/ˈhʌri/",
+          "ipa_us": "/ˈhɜːri/",
+          "pos": "v.",
+          "cn": [
+            "匆忙",
+            "急忙"
+          ],
+          "example_en": "Hurry up! It's late.",
+          "example_cn": "快点！晚了。",
+          "syllable": "hur-ry",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/hurry-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/hurry-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-half",
+          "word": "half",
+          "ipa": "/hɑːf/",
+          "ipa_us": "/hæf/",
+          "pos": "n.",
+          "cn": [
+            "半",
+            "一半"
+          ],
+          "example_en": "It's half past seven.",
+          "example_cn": "现在七点半。",
+          "syllable": "half",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/half-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/half-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-past",
+          "word": "past",
+          "ipa": "/pɑːst/",
+          "ipa_us": "/pæst/",
+          "pos": "adj.",
+          "cn": [
+            "过去的",
+            "过去"
+          ],
+          "example_en": "It's ten past nine.",
+          "example_cn": "现在九点十分。",
+          "syllable": "past",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/past-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/past-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-go",
+          "word": "go",
+          "ipa": "/ɡəʊ/",
+          "ipa_us": "/ɡoʊ/",
+          "pos": "v.",
+          "cn": [
+            "走",
+            "去",
+            "运行"
+          ],
+          "example_en": "Let's go to the park.",
+          "example_cn": "我们去公园吧。",
+          "syllable": "go",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/go-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/go-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-birthday",
+          "word": "birthday",
+          "ipa": "/ˈbɜːθdeɪ/",
+          "ipa_us": "/ˈbɜːrθdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "生日"
+          ],
+          "example_en": "Today is my birthday.",
+          "example_cn": "今天是我的生日。",
+          "syllable": "birth-day",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/birthday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/birthday-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-party",
+          "word": "party",
+          "ipa": "/ˈpɑːti/",
+          "ipa_us": "/ˈpɑːrti/",
+          "pos": "n.",
+          "cn": [
+            "聚会",
+            "派对"
+          ],
+          "example_en": "We have a party.",
+          "example_cn": "我们开一个聚会。",
+          "syllable": "par-ty",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/party-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/party-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-happy",
+          "word": "happy",
+          "ipa": "/ˈhæpi/",
+          "ipa_us": "/ˈhæpi/",
+          "pos": "adj.",
+          "cn": [
+            "高兴的"
+          ],
+          "example_en": "I am happy today.",
+          "example_cn": "我今天很开心。",
+          "syllable": "hap-py",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/happy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/happy-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-hand",
+          "word": "hand",
+          "ipa": "/hænd/",
+          "ipa_us": "/hænd/",
+          "pos": "n.",
+          "cn": [
+            "指针",
+            "手"
+          ],
+          "example_en": "The clock has two hands.",
+          "example_cn": "钟有两个指针。",
+          "syllable": "hand",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/hand-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/hand-us.mp3",
+          "image": "media/BJ-3B/images/hand.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-short",
+          "word": "short",
+          "ipa": "/ʃɔːt/",
+          "ipa_us": "/ʃɔːrt/",
+          "pos": "adj.",
+          "cn": [
+            "短的"
+          ],
+          "example_en": "My hair is short.",
+          "example_cn": "我的头发很短。",
+          "syllable": "short",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/short-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/short-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-wake",
+          "word": "wake",
+          "ipa": "/weɪk/",
+          "ipa_us": "/weɪk/",
+          "pos": "v.",
+          "cn": [
+            "醒来",
+            "唤醒"
+          ],
+          "example_en": "I wake up at six.",
+          "example_cn": "我六点醒来。",
+          "syllable": "wake",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/wake-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/wake-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-lunch",
+          "word": "lunch",
+          "ipa": "/lʌntʃ/",
+          "ipa_us": "/lʌntʃ/",
+          "pos": "n.",
+          "cn": [
+            "午餐"
+          ],
+          "example_en": "I have lunch at twelve.",
+          "example_cn": "我十二点吃午饭。",
+          "syllable": "lunch",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/lunch-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/lunch-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u4-home",
+          "word": "home",
+          "ipa": "/həʊm/",
+          "ipa_us": "/hoʊm/",
+          "pos": "n.",
+          "cn": [
+            "家",
+            "住宅"
+          ],
+          "example_en": "I go home at five.",
+          "example_cn": "我五点回家。",
+          "syllable": "home",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/home-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/home-us.mp3",
+          "image": "media/BJ-3B/images/home.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-saturday",
+          "word": "Saturday",
+          "ipa": "/ˈsætədeɪ/",
+          "ipa_us": "/ˈsætərdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期六"
+          ],
+          "example_en": "We go to the museum on Saturday.",
+          "example_cn": "我们星期六去博物馆。",
+          "syllable": "Sat-ur-day",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/saturday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/saturday-us.mp3",
+          "image": "media/BJ-3B/images/saturday.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-water",
+          "word": "water",
+          "ipa": "/ˈwɔːtə(r)/",
+          "ipa_us": "/ˈwɔːtər/",
+          "pos": "n.",
+          "cn": [
+            "水"
+          ],
+          "example_en": "Drink more water.",
+          "example_cn": "多喝点水。",
+          "syllable": "wa-ter",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/water-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/water-us.mp3",
+          "image": "media/BJ-3B/images/water.jpg"
+        },
+        {
+          "id": "BJ-3B-u4-meat",
+          "word": "meat",
+          "ipa": "/miːt/",
+          "ipa_us": "/miːt/",
+          "pos": "n.",
+          "cn": [
+            "肉"
+          ],
+          "example_en": "The tiger eats meat.",
+          "example_cn": "老虎吃肉。",
+          "syllable": "meat",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/meat-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/meat-us.mp3",
+          "image": "media/BJ-3B/images/meat.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit Six Get to Know My Week",
+      "words": [
+        {
+          "id": "BJ-3B-u5-spacewoman",
+          "word": "spacewoman",
+          "ipa": "/ˈspeɪswʊmən/",
+          "ipa_us": "/ˈspeɪswʊmən/",
+          "pos": "n.",
+          "cn": [
+            "女宇航员"
+          ],
+          "example_en": "The spacewoman is in space.",
+          "example_cn": "女宇航员在太空中。",
+          "syllable": "space-wom-an",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/spacewoman-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/spacewoman-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-day",
+          "word": "day",
+          "ipa": "/deɪ/",
+          "ipa_us": "/deɪ/",
+          "pos": "n.",
+          "cn": [
+            "一天",
+            "一日"
+          ],
+          "example_en": "I read every day.",
+          "example_cn": "我每天阅读。",
+          "syllable": "day",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/day-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/day-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-tuesday",
+          "word": "Tuesday",
+          "ipa": "/ˈtjuːzdeɪ/",
+          "ipa_us": "/ˈtuːzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期二"
+          ],
+          "example_en": "We swim on Tuesday.",
+          "example_cn": "我们星期二游泳。",
+          "syllable": "Tues-day",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/tuesday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/tuesday-us.mp3",
+          "image": "media/BJ-3B/images/tuesday.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-library",
+          "word": "library",
+          "ipa": "/ˈlaɪbrəri/",
+          "ipa_us": "/ˈlaɪbreri/",
+          "pos": "n.",
+          "cn": [
+            "图书馆"
+          ],
+          "example_en": "I read in the library.",
+          "example_cn": "我在图书馆看书。",
+          "syllable": "li-brary",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/library-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/library-us.mp3",
+          "image": "media/BJ-3B/images/library.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-space",
+          "word": "space",
+          "ipa": "/speɪs/",
+          "ipa_us": "/speɪs/",
+          "pos": "n.",
+          "cn": [
+            "太空",
+            "空间"
+          ],
+          "example_en": "The spacewoman is in space.",
+          "example_cn": "女宇航员在太空里。",
+          "syllable": "space",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/space-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/space-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-sport",
+          "word": "sport",
+          "ipa": "/spɔːt/",
+          "ipa_us": "/spɔːrt/",
+          "pos": "n.",
+          "cn": [
+            "体育运动"
+          ],
+          "example_en": "Football is my favourite sport.",
+          "example_cn": "足球是我最喜欢的运动。",
+          "syllable": "sport",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sport-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sport-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-when",
+          "word": "when",
+          "ipa": "/wen/",
+          "ipa_us": "/wen/",
+          "pos": "adv.",
+          "cn": [
+            "什么时候",
+            "当……时候"
+          ],
+          "example_en": "When do you get up?",
+          "example_cn": "你什么时候起床？",
+          "syllable": "when",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/when-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/when-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-wednesday",
+          "word": "Wednesday",
+          "ipa": "/ˈwenzdeɪ/",
+          "ipa_us": "/ˈwenzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期三"
+          ],
+          "example_en": "We have music on Wednesday.",
+          "example_cn": "我们星期三有音乐课。",
+          "syllable": "Wednes-day",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/wednesday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/wednesday-us.mp3",
+          "image": "media/BJ-3B/images/wednesday.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-film",
+          "word": "film",
+          "ipa": "/fɪlm/",
+          "ipa_us": "/fɪlm/",
+          "pos": "n.",
+          "cn": [
+            "电影"
+          ],
+          "example_en": "We see a film on Saturday.",
+          "example_cn": "我们星期六看电影。",
+          "syllable": "film",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/film-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/film-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-museum",
+          "word": "museum",
+          "ipa": "/mjuˈziːəm/",
+          "ipa_us": "/mjuˈziːəm/",
+          "pos": "n.",
+          "cn": [
+            "博物馆"
+          ],
+          "example_en": "The museum is big.",
+          "example_cn": "博物馆很大。",
+          "syllable": "mu-se-um",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/museum-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/museum-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-thursday",
+          "word": "Thursday",
+          "ipa": "/ˈθɜːzdeɪ/",
+          "ipa_us": "/ˈθɜːrzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期四"
+          ],
+          "example_en": "I go to the library on Thursday.",
+          "example_cn": "我星期四去图书馆。",
+          "syllable": "Thurs-day",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/thursday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/thursday-us.mp3",
+          "image": "media/BJ-3B/images/thursday.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-friday",
+          "word": "Friday",
+          "ipa": "/ˈfraɪdeɪ/",
+          "ipa_us": "/ˈfraɪdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期五"
+          ],
+          "example_en": "We have a party on Friday.",
+          "example_cn": "我们星期五开聚会。",
+          "syllable": "Fri-day",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/friday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/friday-us.mp3",
+          "image": "media/BJ-3B/images/friday.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-about",
+          "word": "about",
+          "ipa": "/əˈbaʊt/",
+          "ipa_us": "/əˈbaʊt/",
+          "pos": "adv.",
+          "cn": [
+            "关于",
+            "大约"
+          ],
+          "example_en": "This book is about animals.",
+          "example_cn": "这本书是关于动物的。",
+          "syllable": "a-bout",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/about-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/about-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-to",
+          "word": "to",
+          "ipa": "/tuː; tə/",
+          "ipa_us": "/tuː; tə/",
+          "pos": "prep.",
+          "cn": [
+            "往",
+            "向"
+          ],
+          "example_en": "I go to school at seven.",
+          "example_cn": "我七点去学校。",
+          "syllable": "to",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/to-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/to-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-often",
+          "word": "often",
+          "ipa": "/ˈɒf(ə)n/",
+          "ipa_us": "/ˈɔːf(ə)n/",
+          "pos": "adv.",
+          "cn": [
+            "常常",
+            "时常"
+          ],
+          "example_en": "I often read books.",
+          "example_cn": "我常常读书。",
+          "syllable": "of-ten",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/often-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/often-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-always",
+          "word": "always",
+          "ipa": "/ˈɔːlweɪz/",
+          "ipa_us": "/ˈɔːlweɪz/",
+          "pos": "adv.",
+          "cn": [
+            "总是",
+            "一直"
+          ],
+          "example_en": "I always get up early.",
+          "example_cn": "我总是早起。",
+          "syllable": "al-ways",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/always-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/always-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-sunday",
+          "word": "Sunday",
+          "ipa": "/ˈsʌndeɪ/",
+          "ipa_us": "/ˈsʌndeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期日"
+          ],
+          "example_en": "We have lunch at home on Sunday.",
+          "example_cn": "我们星期天在家吃午饭。",
+          "syllable": "Sun-day",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/sunday-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/sunday-us.mp3",
+          "image": "media/BJ-3B/images/sunday.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-football",
+          "word": "football",
+          "ipa": "/ˈfʊtbɔːl/",
+          "ipa_us": "/ˈfʊtbɔːl/",
+          "pos": "n.",
+          "cn": [
+            "足球"
+          ],
+          "example_en": "I play football after school.",
+          "example_cn": "我放学后踢足球。",
+          "syllable": "foot-ball",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/football-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/football-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-opera",
+          "word": "opera",
+          "ipa": "/ˈɒprə/",
+          "ipa_us": "/ˈɑːprə/",
+          "pos": "n.",
+          "cn": [
+            "歌剧"
+          ],
+          "example_en": "My grandma likes opera.",
+          "example_cn": "我奶奶喜欢歌剧。",
+          "syllable": "op-er-a",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/opera-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/opera-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-week",
+          "word": "week",
+          "ipa": "/wiːk/",
+          "ipa_us": "/wiːk/",
+          "pos": "n.",
+          "cn": [
+            "星期",
+            "周"
+          ],
+          "example_en": "There are seven days in a week.",
+          "example_cn": "一周有七天。",
+          "syllable": "week",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/week-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/week-us.mp3",
+          "image": "media/BJ-3B/images/week.jpg"
+        },
+        {
+          "id": "BJ-3B-u5-study",
+          "word": "study",
+          "ipa": "/ˈstʌdi/",
+          "ipa_us": "/ˈstʌdi/",
+          "pos": "v.",
+          "cn": [
+            "学习"
+          ],
+          "example_en": "I study English every day.",
+          "example_cn": "我每天学英语。",
+          "syllable": "stud-y",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/study-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/study-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-also",
+          "word": "also",
+          "ipa": "/ˈɔːlsəʊ/",
+          "ipa_us": "/ˈɔːlsoʊ/",
+          "pos": "adv.",
+          "cn": [
+            "也"
+          ],
+          "example_en": "I also like music.",
+          "example_cn": "我也喜欢音乐。",
+          "syllable": "al-so",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/also-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/also-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-not",
+          "word": "not",
+          "ipa": "/nɒt/",
+          "ipa_us": "/nɑːt/",
+          "pos": "adv.",
+          "cn": [
+            "不"
+          ],
+          "example_en": "I do not like coffee.",
+          "example_cn": "我不喜欢咖啡。",
+          "syllable": "not",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/not-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/not-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u5-pool",
+          "word": "pool",
+          "ipa": "/puːl/",
+          "ipa_us": "/puːl/",
+          "pos": "n.",
+          "cn": [
+            "游泳池",
+            "水塘"
+          ],
+          "example_en": "We swim in the pool.",
+          "example_cn": "我们在游泳池游泳。",
+          "syllable": "pool",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/pool-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/pool-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit Seven My Favourite Food",
+      "words": [
+        {
+          "id": "BJ-3B-u6-breakfast",
+          "word": "breakfast",
+          "ipa": "/ˈbrekfəst/",
+          "ipa_us": "/ˈbrekfəst/",
+          "pos": "n.",
+          "cn": [
+            "早餐"
+          ],
+          "example_en": "I have breakfast at seven.",
+          "example_cn": "我七点吃早饭。",
+          "syllable": "break-fast",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/breakfast-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/breakfast-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-bread",
+          "word": "bread",
+          "ipa": "/bred/",
+          "ipa_us": "/bred/",
+          "pos": "n.",
+          "cn": [
+            "面包"
+          ],
+          "example_en": "I eat bread for breakfast.",
+          "example_cn": "我早饭吃面包。",
+          "syllable": "bread",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/bread-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/bread-us.mp3",
+          "image": "media/BJ-3B/images/bread.jpg"
+        },
+        {
+          "id": "BJ-3B-u6-milk",
+          "word": "milk",
+          "ipa": "/mɪlk/",
+          "ipa_us": "/mɪlk/",
+          "pos": "n.",
+          "cn": [
+            "牛奶"
+          ],
+          "example_en": "I drink milk every day.",
+          "example_cn": "我每天喝牛奶。",
+          "syllable": "milk",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/milk-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/milk-us.mp3",
+          "image": "media/BJ-3B/images/milk.jpg"
+        },
+        {
+          "id": "BJ-3B-u6-egg",
+          "word": "egg",
+          "ipa": "/eɡ/",
+          "ipa_us": "/eɡ/",
+          "pos": "n.",
+          "cn": [
+            "鸡蛋"
+          ],
+          "example_en": "I have one egg.",
+          "example_cn": "我有一个鸡蛋。",
+          "syllable": "egg",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/egg-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/egg-us.mp3",
+          "image": "media/BJ-3B/images/egg.jpg"
+        },
+        {
+          "id": "BJ-3B-u6-fruit",
+          "word": "fruit",
+          "ipa": "/fruːt/",
+          "ipa_us": "/fruːt/",
+          "pos": "n.",
+          "cn": [
+            "水果"
+          ],
+          "example_en": "Fruit is good for us.",
+          "example_cn": "水果对我们很好。",
+          "syllable": "fruit",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/fruit-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/fruit-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-very",
+          "word": "very",
+          "ipa": "/ˈveri/",
+          "ipa_us": "/ˈveri/",
+          "pos": "adv.",
+          "cn": [
+            "非常",
+            "很……"
+          ],
+          "example_en": "The cake is very sweet.",
+          "example_cn": "这个蛋糕很甜。",
+          "syllable": "very",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/very-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/very-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-hungry",
+          "word": "hungry",
+          "ipa": "/ˈhʌŋɡri/",
+          "ipa_us": "/ˈhʌŋɡri/",
+          "pos": "adj.",
+          "cn": [
+            "饥饿的"
+          ],
+          "example_en": "I am hungry now.",
+          "example_cn": "我现在饿了。",
+          "syllable": "hun-gry",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/hungry-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/hungry-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-thirsty",
+          "word": "thirsty",
+          "ipa": "/ˈθɜːsti/",
+          "ipa_us": "/ˈθɜːrsti/",
+          "pos": "adj.",
+          "cn": [
+            "口渴的"
+          ],
+          "example_en": "I am thirsty. I want water.",
+          "example_cn": "我渴了，我想喝水。",
+          "syllable": "thirs-ty",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/thirsty-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/thirsty-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-piece",
+          "word": "piece",
+          "ipa": "/piːs/",
+          "ipa_us": "/piːs/",
+          "pos": "n.",
+          "cn": [
+            "片",
+            "块",
+            "部分"
+          ],
+          "example_en": "I eat a piece of bread.",
+          "example_cn": "我吃一片面包。",
+          "syllable": "piece",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/piece-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/piece-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-picnic",
+          "word": "picnic",
+          "ipa": "/ˈpɪknɪk/",
+          "ipa_us": "/ˈpɪknɪk/",
+          "pos": "n.",
+          "cn": [
+            "野餐"
+          ],
+          "example_en": "We have a picnic in the park.",
+          "example_cn": "我们在公园野餐。",
+          "syllable": "pic-nic",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/picnic-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/picnic-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-food",
+          "word": "food",
+          "ipa": "/fuːd/",
+          "ipa_us": "/fuːd/",
+          "pos": "n.",
+          "cn": [
+            "食物"
+          ],
+          "example_en": "The food is nice.",
+          "example_cn": "这些食物很好吃。",
+          "syllable": "food",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/food-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/food-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-favourite",
+          "word": "favourite",
+          "ipa": "/ˈfeɪvərɪt/",
+          "ipa_us": "/ˈfeɪvərɪt/",
+          "pos": "adj.",
+          "cn": [
+            "最喜爱的"
+          ],
+          "example_en": "My favourite food is noodles.",
+          "example_cn": "我最喜欢的食物是面条。",
+          "syllable": "fav-our-ite",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/favourite-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/favourite-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-chicken",
+          "word": "chicken",
+          "ipa": "/ˈtʃɪkɪn/",
+          "ipa_us": "/ˈtʃɪkɪn/",
+          "pos": "n.",
+          "cn": [
+            "鸡肉"
+          ],
+          "example_en": "We have chicken for dinner.",
+          "example_cn": "我们晚餐吃鸡肉。",
+          "syllable": "chick-en",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/chicken-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/chicken-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-lovely",
+          "word": "lovely",
+          "ipa": "/ˈlʌvli/",
+          "ipa_us": "/ˈlʌvli/",
+          "pos": "adj.",
+          "cn": [
+            "可爱的",
+            "令人愉快的"
+          ],
+          "example_en": "What a lovely cat!",
+          "example_cn": "多可爱的一只猫啊！",
+          "syllable": "love-ly",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/lovely-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/lovely-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-noodles",
+          "word": "noodles",
+          "ipa": "/ˈnuːd(ə)lz/",
+          "ipa_us": "/ˈnuːd(ə)lz/",
+          "pos": "n.",
+          "cn": [
+            "面条"
+          ],
+          "example_en": "These noodles are hot.",
+          "example_cn": "这碗面条很烫。",
+          "syllable": "noo-dles",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/noodles-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/noodles-us.mp3",
+          "image": "media/BJ-3B/images/noodles.jpg"
+        },
+        {
+          "id": "BJ-3B-u6-healthy",
+          "word": "healthy",
+          "ipa": "/ˈhelθi/",
+          "ipa_us": "/ˈhelθi/",
+          "pos": "adj.",
+          "cn": [
+            "健康的"
+          ],
+          "example_en": "Fruit is healthy food.",
+          "example_cn": "水果是健康的食物。",
+          "syllable": "health-y",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/healthy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/healthy-us.mp3"
+        },
+        {
+          "id": "BJ-3B-u6-candy",
+          "word": "candy",
+          "ipa": "/ˈkændi/",
+          "ipa_us": "/ˈkændi/",
+          "pos": "n.",
+          "cn": [
+            "糖果"
+          ],
+          "example_en": "Do not eat too much candy.",
+          "example_cn": "不要吃太多糖果。",
+          "syllable": "can-dy",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "3年级下",
+            "L1",
+            "词表",
+            "BJ-3B"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-3B/audio/candy-uk.mp3",
+          "audio_us": "media/BJ-3B/audio/candy-us.mp3",
+          "image": "media/BJ-3B/images/candy.jpg"
+        }
+      ]
+    }
+  ],
+  "_note": "源：英语朗读宝 bjb_danci 页面（含 Unit 标记，已据此分组）+ Youdao jsonapi 补音标/词性/例句；词典无词条时用 CMU 词典按词拼读（ipa_source=cmu）。 单元按词序+单元标题推断切分（unit_inferred=true），非教材原标注。 单元按语义线索推断归位（unit_inferred=true），非教材原标注。"
+}

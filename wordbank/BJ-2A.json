@@ -1,0 +1,984 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-2A",
+    "publisher": "北京版",
+    "grade": 2,
+    "term": 1,
+    "level": "PRE",
+    "year": 2024,
+    "title": "2年级上"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "全册",
+      "words": [
+        {
+          "id": "BJ-2A-u1-monday",
+          "word": "Monday",
+          "ipa": "/ˈmʌndeɪ; ˈmʌndi/",
+          "ipa_us": "/ˈmʌndeɪ; ˈmʌndi/",
+          "pos": "n.",
+          "cn": [
+            "星期一"
+          ],
+          "example_en": "We have English on Monday.",
+          "example_cn": "我们星期一有英语课。",
+          "syllable": "Mon-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/monday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/monday-us.mp3",
+          "image": "media/BJ-2A/images/monday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-cook",
+          "word": "cook",
+          "ipa": "/kʊk/",
+          "ipa_us": "/kʊk/",
+          "pos": "n.",
+          "cn": [
+            "烹饪"
+          ],
+          "example_en": "My dad can cook.",
+          "example_cn": "我爸爸会做饭。",
+          "syllable": "cook",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/cook-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/cook-us.mp3",
+          "image": "media/BJ-2A/images/cook.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-get up",
+          "word": "get up",
+          "ipa": "/ɡet ʌp/",
+          "ipa_us": "/ɡet ʌp/",
+          "pos": "v.",
+          "cn": [
+            "起床"
+          ],
+          "example_en": "I get up at seven.",
+          "example_cn": "我七点起床。",
+          "syllable": "get up",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/get_up-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/get_up-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-tuesday",
+          "word": "Tuesday",
+          "ipa": "/ˈtjuːzdeɪ/",
+          "ipa_us": "/ˈtuːzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期二"
+          ],
+          "example_en": "We play football on Tuesday.",
+          "example_cn": "我们星期二踢足球。",
+          "syllable": "Tues-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/tuesday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/tuesday-us.mp3",
+          "image": "media/BJ-2A/images/tuesday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-bus",
+          "word": "bus",
+          "ipa": "/bʌs/",
+          "ipa_us": "/bʌs/",
+          "pos": "n.",
+          "cn": [
+            "公共汽车"
+          ],
+          "example_en": "I go to school by bus.",
+          "example_cn": "我坐公交车去学校。",
+          "syllable": "bus",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/bus-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/bus-us.mp3",
+          "image": "media/BJ-2A/images/bus.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-car",
+          "word": "car",
+          "ipa": "/kɑː(r)/",
+          "ipa_us": "/kɑːr/",
+          "pos": "n.",
+          "cn": [
+            "汽车"
+          ],
+          "example_en": "The car is red.",
+          "example_cn": "这辆车是红色的。",
+          "syllable": "car",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/car-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/car-us.mp3",
+          "image": "media/BJ-2A/images/car.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-walk",
+          "word": "walk",
+          "ipa": "/wɔːk/",
+          "ipa_us": "/wɔːk/",
+          "pos": "v.",
+          "cn": [
+            "步行"
+          ],
+          "example_en": "We walk to the park.",
+          "example_cn": "我们走路去公园。",
+          "syllable": "walk",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/walk-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/walk-us.mp3",
+          "image": "media/BJ-2A/images/walk.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-bike",
+          "word": "bike",
+          "ipa": "/baɪk/",
+          "ipa_us": "/baɪk/",
+          "pos": "n.",
+          "cn": [
+            "自行车"
+          ],
+          "example_en": "I ride my bike after school.",
+          "example_cn": "放学后我骑自行车。",
+          "syllable": "bike",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/bike-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/bike-us.mp3",
+          "image": "media/BJ-2A/images/bike.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-wednesday",
+          "word": "Wednesday",
+          "ipa": "/ˈwenzdeɪ/",
+          "ipa_us": "/ˈwenzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期三"
+          ],
+          "example_en": "We have music on Wednesday.",
+          "example_cn": "我们星期三有音乐课。",
+          "syllable": "Wednes-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/wednesday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/wednesday-us.mp3",
+          "image": "media/BJ-2A/images/wednesday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-write",
+          "word": "write",
+          "ipa": "/raɪt/",
+          "ipa_us": "/raɪt/",
+          "pos": "v.",
+          "cn": [
+            "写"
+          ],
+          "example_en": "I write my name here.",
+          "example_cn": "我在这里写我的名字。",
+          "syllable": "write",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/write-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/write-us.mp3",
+          "image": "media/BJ-2A/images/write.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-draw",
+          "word": "draw",
+          "ipa": "/drɔː/",
+          "ipa_us": "/drɔː/",
+          "pos": "v.",
+          "cn": [
+            "画"
+          ],
+          "example_en": "I can draw a panda.",
+          "example_cn": "我会画熊猫。",
+          "syllable": "draw",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/draw-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/draw-us.mp3",
+          "image": "media/BJ-2A/images/draw.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-thursday",
+          "word": "Thursday",
+          "ipa": "/ˈθɜːzdeɪ/",
+          "ipa_us": "/ˈθɜːrzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期四"
+          ],
+          "example_en": "We read books on Thursday.",
+          "example_cn": "我们星期四读书。",
+          "syllable": "Thurs-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/thursday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/thursday-us.mp3",
+          "image": "media/BJ-2A/images/thursday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-read",
+          "word": "read",
+          "ipa": "/riːd/",
+          "ipa_us": "/riːd/",
+          "pos": "v.",
+          "cn": [
+            "阅读"
+          ],
+          "example_en": "I read a story every night.",
+          "example_cn": "我每天晚上读一个故事。",
+          "syllable": "read",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/read-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/read-us.mp3",
+          "image": "media/BJ-2A/images/read.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-friday",
+          "word": "Friday",
+          "ipa": "/ˈfraɪdeɪ/",
+          "ipa_us": "/ˈfraɪdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期五"
+          ],
+          "example_en": "I like Friday best.",
+          "example_cn": "我最喜欢星期五。",
+          "syllable": "Fri-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/friday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/friday-us.mp3",
+          "image": "media/BJ-2A/images/friday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-clean",
+          "word": "clean",
+          "ipa": "/kliːn/",
+          "ipa_us": "/kliːn/",
+          "pos": "adj.",
+          "cn": [
+            "打扫",
+            "清洁的"
+          ],
+          "example_en": "My room is clean.",
+          "example_cn": "我的房间很干净。",
+          "syllable": "clean",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/clean-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/clean-us.mp3",
+          "image": "media/BJ-2A/images/clean.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-go home",
+          "word": "go home",
+          "ipa": "/goʊ hoʊm/",
+          "ipa_us": "",
+          "pos": "v.",
+          "cn": [
+            "回家"
+          ],
+          "example_en": "Let's go home now.",
+          "example_cn": "我们现在回家吧。",
+          "syllable": "go home",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/go_home-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/go_home-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-weekend",
+          "word": "Weekend",
+          "ipa": "/ˌwiːkˈend; ˈwiːkend/",
+          "ipa_us": "/ˈwiːkend/",
+          "pos": "n.",
+          "cn": [
+            "周末"
+          ],
+          "example_en": "I play with my friends on the weekend.",
+          "example_cn": "周末我和朋友一起玩。",
+          "syllable": "Week-end",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/weekend-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/weekend-us.mp3",
+          "image": "media/BJ-2A/images/weekend.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-saturday",
+          "word": "Saturday",
+          "ipa": "/ˈsætədeɪ/",
+          "ipa_us": "/ˈsætərdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期六"
+          ],
+          "example_en": "We go to the park on Saturday.",
+          "example_cn": "我们星期六去公园。",
+          "syllable": "Sat-ur-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/saturday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/saturday-us.mp3",
+          "image": "media/BJ-2A/images/saturday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-sunday",
+          "word": "Sunday",
+          "ipa": "/ˈsʌndeɪ/",
+          "ipa_us": "/ˈsʌndeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期日"
+          ],
+          "example_en": "I visit my grandma on Sunday.",
+          "example_cn": "我星期天去看奶奶。",
+          "syllable": "Sun-day",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/sunday-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/sunday-us.mp3",
+          "image": "media/BJ-2A/images/sunday.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-go shopping",
+          "word": "go shopping",
+          "ipa": "/ɡəʊ ˈʃɒpɪŋ/",
+          "ipa_us": "/ɡəʊ ˈʃɒpɪŋ/",
+          "pos": "phr.",
+          "cn": [
+            "购物"
+          ],
+          "example_en": "Mum and I go shopping together.",
+          "example_cn": "妈妈和我一起去购物。",
+          "syllable": "go shop-ping",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/go_shopping-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/go_shopping-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-go to bed",
+          "word": "go to bed",
+          "ipa": "/goʊ tɪ bɛd/",
+          "ipa_us": "",
+          "pos": "phr.",
+          "cn": [
+            "去睡觉"
+          ],
+          "example_en": "I go to bed at nine.",
+          "example_cn": "我九点去睡觉。",
+          "syllable": "go to bed",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/go_to_bed-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/go_to_bed-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-bear",
+          "word": "bear",
+          "ipa": "/beə(r)/",
+          "ipa_us": "/ber/",
+          "pos": "v.",
+          "cn": [
+            "熊"
+          ],
+          "example_en": "The bear is big and brown.",
+          "example_cn": "这只熊又大又棕。",
+          "syllable": "bear",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/bear-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/bear-us.mp3",
+          "image": "media/BJ-2A/images/bear.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-play ping-pong",
+          "word": "play ping-pong",
+          "ipa": "/pleɪ ˈpɪŋ pɒŋ/",
+          "ipa_us": "/pleɪ ˈpɪŋ pɒŋ/",
+          "pos": "phr.",
+          "cn": [
+            "打乒乓球"
+          ],
+          "example_en": "Let's play ping-pong after school.",
+          "example_cn": "放学后我们打乒乓球吧。",
+          "syllable": "play ping-pong",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/play_ping_pong-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/play_ping_pong-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-duck",
+          "word": "duck",
+          "ipa": "/dʌk/",
+          "ipa_us": "/dʌk/",
+          "pos": "n.",
+          "cn": [
+            "鸭"
+          ],
+          "example_en": "The duck can swim.",
+          "example_cn": "鸭子会游泳。",
+          "syllable": "duck",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/duck-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/duck-us.mp3",
+          "image": "media/BJ-2A/images/duck.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-play football",
+          "word": "play football",
+          "ipa": "/pleɪ ˈfʊtbɔːl/",
+          "ipa_us": "/pleɪ ˈfʊtbɔːl/",
+          "pos": "phr.",
+          "cn": [
+            "踢足球"
+          ],
+          "example_en": "The boys play football in the park.",
+          "example_cn": "男孩们在公园里踢足球。",
+          "syllable": "play foot-ball",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/play_football-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/play_football-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-jump rope",
+          "word": "jump rope",
+          "ipa": "/ˈdʒʌmp rəʊp/",
+          "ipa_us": "/ˈdʒʌmp rəʊp/",
+          "pos": "n.",
+          "cn": [
+            "跳绳"
+          ],
+          "example_en": "We play jump rope after class.",
+          "example_cn": "我们下课后跳绳。",
+          "syllable": "jump rope",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/jump_rope-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/jump_rope-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-elephant",
+          "word": "elephant",
+          "ipa": "/ˈelɪfənt; ˈeləfənt/",
+          "ipa_us": "/ˈelɪfənt; ˈeləfənt/",
+          "pos": "n.",
+          "cn": [
+            "大象"
+          ],
+          "example_en": "The elephant has a long nose.",
+          "example_cn": "大象有长鼻子。",
+          "syllable": "ele-phant",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/elephant-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/elephant-us.mp3",
+          "image": "media/BJ-2A/images/elephant.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-tiger",
+          "word": "tiger",
+          "ipa": "/ˈtaɪɡə(r)/",
+          "ipa_us": "/ˈtaɪɡər/",
+          "pos": "n.",
+          "cn": [
+            "老虎"
+          ],
+          "example_en": "The tiger is strong.",
+          "example_cn": "老虎很强壮。",
+          "syllable": "ti-ger",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/tiger-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/tiger-us.mp3",
+          "image": "media/BJ-2A/images/tiger.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-rabbit",
+          "word": "rabbit",
+          "ipa": "/ˈræbɪt/",
+          "ipa_us": "/ˈræbɪt/",
+          "pos": "n.",
+          "cn": [
+            "兔子"
+          ],
+          "example_en": "The rabbit has long ears.",
+          "example_cn": "兔子有长耳朵。",
+          "syllable": "rab-bit",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/rabbit-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/rabbit-us.mp3",
+          "image": "media/BJ-2A/images/rabbit.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-leg",
+          "word": "leg",
+          "ipa": "/leɡ/",
+          "ipa_us": "/leɡ/",
+          "pos": "n.",
+          "cn": [
+            "腿"
+          ],
+          "example_en": "My leg is long.",
+          "example_cn": "我的腿很长。",
+          "syllable": "leg",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/leg-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/leg-us.mp3",
+          "image": "media/BJ-2A/images/leg.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-run fast",
+          "word": "run fast",
+          "ipa": "/rən fæst/",
+          "ipa_us": "/rʌn fæst/",
+          "pos": "phr.",
+          "cn": [
+            "跑得快"
+          ],
+          "example_en": "The dog can run fast.",
+          "example_cn": "这只狗跑得很快。",
+          "syllable": "run fast",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/run_fast-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/run_fast-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-cat",
+          "word": "cat",
+          "ipa": "/kæt/",
+          "ipa_us": "/kæt/",
+          "pos": "n.",
+          "cn": [
+            "猫"
+          ],
+          "example_en": "My cat is white.",
+          "example_cn": "我的猫是白色的。",
+          "syllable": "cat",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/cat-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/cat-us.mp3",
+          "image": "media/BJ-2A/images/cat.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-dog",
+          "word": "dog",
+          "ipa": "/dɒɡ/",
+          "ipa_us": "/dɔːɡ/",
+          "pos": "n.",
+          "cn": [
+            "狗"
+          ],
+          "example_en": "The dog is my friend.",
+          "example_cn": "狗是我的朋友。",
+          "syllable": "dog",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/dog-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/dog-us.mp3",
+          "image": "media/BJ-2A/images/dog.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-monkey",
+          "word": "monkey",
+          "ipa": "/ˈmʌŋki/",
+          "ipa_us": "/ˈmʌŋki/",
+          "pos": "n.",
+          "cn": [
+            "猴子"
+          ],
+          "example_en": "The monkey likes bananas.",
+          "example_cn": "猴子喜欢香蕉。",
+          "syllable": "mon-key",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/monkey-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/monkey-us.mp3",
+          "image": "media/BJ-2A/images/monkey.jpg"
+        },
+        {
+          "id": "BJ-2A-u1-jump high",
+          "word": "jump high",
+          "ipa": "/ʤəmp haɪ/",
+          "ipa_us": "/dʒʌmp haɪ/",
+          "pos": "v.",
+          "cn": [
+            "跳得高"
+          ],
+          "example_en": "The boy can jump high.",
+          "example_cn": "这个男孩跳得很高。",
+          "syllable": "jump high",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/jump_high-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/jump_high-us.mp3"
+        },
+        {
+          "id": "BJ-2A-u1-play basketball",
+          "word": "play basketball",
+          "ipa": "/pleɪ ˈbɑːskɪtbɔːl/",
+          "ipa_us": "/pleɪ ˈbɑːskɪtbɔːl/",
+          "pos": "phr.",
+          "cn": [
+            "打篮球"
+          ],
+          "example_en": "We play basketball on Friday.",
+          "example_cn": "我们星期五打篮球。",
+          "syllable": "play bas-ket-ball",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级上",
+            "PRE",
+            "词表",
+            "BJ-2A"
+          ],
+          "audio_uk": "media/BJ-2A/audio/play_basketball-uk.mp3",
+          "audio_us": "media/BJ-2A/audio/play_basketball-us.mp3"
+        }
+      ]
+    }
+  ],
+  "_note": "源：英语朗读宝 bjb_danci 页面（含 Unit 标记，已据此分组）+ Youdao jsonapi 补音标/词性/例句；词典无词条时用 CMU 词典按词拼读（ipa_source=cmu）。"
+}

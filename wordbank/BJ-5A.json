@@ -1,0 +1,4696 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-5A",
+    "publisher": "北京版",
+    "grade": 5,
+    "term": 1,
+    "level": "L2",
+    "year": 2024,
+    "title": "5年级上"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit One My Favourite Things",
+      "words": [
+        {
+          "id": "BJ-5A-u1-which",
+          "word": "which",
+          "ipa": "/wɪtʃ/",
+          "ipa_us": "/wɪtʃ/",
+          "pos": "pron.",
+          "cn": [
+            "哪个",
+            "哪些"
+          ],
+          "example_en": "Which book is yours?",
+          "example_cn": "哪本书是你的？",
+          "syllable": "which",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/which-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/which-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-journey",
+          "word": "journey",
+          "ipa": "/ˈdʒɜːni/",
+          "ipa_us": "/ˈdʒɜːrni/",
+          "pos": "n.",
+          "cn": [
+            "旅行",
+            "旅程"
+          ],
+          "example_en": "We have a long journey today.",
+          "example_cn": "我们今天有一段长途旅行。",
+          "syllable": "jour-ney",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/journey-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/journey-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-difficult",
+          "word": "difficult",
+          "ipa": "/ˈdɪfɪkəlt/",
+          "ipa_us": "/ˈdɪfɪkəlt/",
+          "pos": "adj.",
+          "cn": [
+            "困难的"
+          ],
+          "example_en": "This question is difficult.",
+          "example_cn": "这个问题很难。",
+          "syllable": "dif-fi-cult",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/difficult-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/difficult-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-ancient",
+          "word": "ancient",
+          "ipa": "/ˈeɪnʃənt/",
+          "ipa_us": "/ˈeɪnʃənt/",
+          "pos": "adj.",
+          "cn": [
+            "古代的",
+            "古老的"
+          ],
+          "example_en": "This is an ancient city.",
+          "example_cn": "这是一座古城。",
+          "syllable": "an-cient",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ancient-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ancient-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-india",
+          "word": "India",
+          "ipa": "/ˈɪndiə/",
+          "ipa_us": "/ˈɪndiə/",
+          "pos": "n.",
+          "cn": [
+            "印度"
+          ],
+          "example_en": "My aunt lives in India.",
+          "example_cn": "我姑姑住在印度。",
+          "syllable": "In-dia",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/india-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/india-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-pigsy",
+          "word": "Pigsy",
+          "ipa": "/ˈpɪɡzi/",
+          "ipa_us": "/ˈpɪɡzi/",
+          "pos": "n.",
+          "cn": [
+            "猪八戒"
+          ],
+          "example_en": "Pigsy is a funny character.",
+          "example_cn": "猪八戒是个有趣的角色。",
+          "syllable": "Pig-sy",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/pigsy-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/pigsy-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-subject",
+          "word": "subject",
+          "ipa": "/ˈsʌbdʒɪkt/",
+          "ipa_us": "/ˈsʌbdʒekt/",
+          "pos": "n.",
+          "cn": [
+            "学科",
+            "主题"
+          ],
+          "example_en": "My favourite subject is music.",
+          "example_cn": "我最喜欢的科目是音乐。",
+          "syllable": "sub-ject",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/subject-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/subject-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-maths",
+          "word": "maths",
+          "ipa": "/mæθs/",
+          "ipa_us": "/mæθs/",
+          "pos": "n.",
+          "cn": [
+            "（= mathematics, AmE math）数学"
+          ],
+          "example_en": "I like maths.",
+          "example_cn": "我喜欢数学。",
+          "syllable": "maths",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/maths-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/maths-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-music",
+          "word": "music",
+          "ipa": "/ˈmjuːzɪk/",
+          "ipa_us": "/ˈmjuːzɪk/",
+          "pos": "n.",
+          "cn": [
+            "音乐"
+          ],
+          "example_en": "She can sing music well.",
+          "example_cn": "她唱得好。",
+          "syllable": "mu-sic",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/music-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/music-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-calligraphy",
+          "word": "calligraphy",
+          "ipa": "/kəˈlɪɡrəfi/",
+          "ipa_us": "/kəˈlɪɡrəfi/",
+          "pos": "n.",
+          "cn": [
+            "书法"
+          ],
+          "example_en": "I practise calligraphy every day.",
+          "example_cn": "我每天练书法。",
+          "syllable": "cal-lig-ra-phy",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/calligraphy-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/calligraphy-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-pe",
+          "word": "PE",
+          "ipa": "/peɪ/",
+          "ipa_us": "/ˌpiː ˈiː/",
+          "pos": "abbr.",
+          "cn": [
+            "（= physical education）体育"
+          ],
+          "example_en": "We have PE on Monday.",
+          "example_cn": "我们星期一有体育课。",
+          "syllable": "PE",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/pe-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/pe-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-important",
+          "word": "important",
+          "ipa": "/ɪmˈpɔːt(ə)nt/",
+          "ipa_us": "/ɪmˈpɔːrt(ə)nt/",
+          "pos": "adj.",
+          "cn": [
+            "重要的"
+          ],
+          "example_en": "Water is important for us.",
+          "example_cn": "水对我们很重要。",
+          "syllable": "im-por-tant",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/important-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/important-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-over",
+          "word": "over",
+          "ipa": "/ˈəʊvə(r)/",
+          "ipa_us": "/ˈoʊvər/",
+          "pos": "adv.",
+          "cn": [
+            "在……远处/上面"
+          ],
+          "example_en": "The bird flies over the hill.",
+          "example_cn": "鸟飞过小山。",
+          "syllable": "over",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/over-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/over-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-quiet",
+          "word": "quiet",
+          "ipa": "/ˈkwaɪət/",
+          "ipa_us": "/ˈkwaɪət/",
+          "pos": "adj.",
+          "cn": [
+            "安静的",
+            "不嘈杂的"
+          ],
+          "example_en": "The village is quiet.",
+          "example_cn": "这个村子很安静。",
+          "syllable": "qui-et",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/quiet-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/quiet-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-place",
+          "word": "place",
+          "ipa": "/pleɪs/",
+          "ipa_us": "/pleɪs/",
+          "pos": "n.",
+          "cn": [
+            "地方",
+            "地点"
+          ],
+          "example_en": "This is a nice place.",
+          "example_cn": "这是个好地方。",
+          "syllable": "place",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/place-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/place-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-hill",
+          "word": "hill",
+          "ipa": "/hɪl/",
+          "ipa_us": "/hɪl/",
+          "pos": "n.",
+          "cn": [
+            "小山",
+            "山岗"
+          ],
+          "example_en": "We climb the hill.",
+          "example_cn": "我们爬小山。",
+          "syllable": "hill",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/hill-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/hill-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-take",
+          "word": "take",
+          "ipa": "/teɪk/",
+          "ipa_us": "/teɪk/",
+          "pos": "v.",
+          "cn": [
+            "带领",
+            "引领",
+            "拿"
+          ],
+          "example_en": "Let me take you there.",
+          "example_cn": "我带你去那里。",
+          "syllable": "take",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/take-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/take-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-some",
+          "word": "some",
+          "ipa": "/sʌm; səm/",
+          "ipa_us": "/sʌm; səm/",
+          "pos": "det.",
+          "cn": [
+            "一些"
+          ],
+          "example_en": "I want some water.",
+          "example_cn": "我想要一些水。",
+          "syllable": "some",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/some-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/some-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-delicious",
+          "word": "delicious",
+          "ipa": "/dɪˈlɪʃəs/",
+          "ipa_us": "/dɪˈlɪʃəs/",
+          "pos": "adj.",
+          "cn": [
+            "美味的"
+          ],
+          "example_en": "The cake is delicious.",
+          "example_cn": "蛋糕很好吃。",
+          "syllable": "de-li-cious",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/delicious-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/delicious-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-us",
+          "word": "us",
+          "ipa": "/ʌs; əs/",
+          "ipa_us": "/ʌs; əs/",
+          "pos": "pron.",
+          "cn": [
+            "我们（宾格）"
+          ],
+          "example_en": "The teacher tells us a story.",
+          "example_cn": "老师给我们讲了个故事。",
+          "syllable": "us",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/us-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/us-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-usually",
+          "word": "usually",
+          "ipa": "/ˈjuːʒuəli; ˈjuːʒəli/",
+          "ipa_us": "/ˈjuːʒuəli; ˈjuːʒəli/",
+          "pos": "adv.",
+          "cn": [
+            "通常",
+            "一般地"
+          ],
+          "example_en": "I usually get up at six.",
+          "example_cn": "我通常六点起床。",
+          "syllable": "usu-al-ly",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/usually-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/usually-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-something",
+          "word": "something",
+          "ipa": "/ˈsʌmθɪŋ/",
+          "ipa_us": "/ˈsʌmθɪŋ/",
+          "pos": "pron.",
+          "cn": [
+            "某物",
+            "某事"
+          ],
+          "example_en": "I want something to eat.",
+          "example_cn": "我想吃点东西。",
+          "syllable": "some-thing",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/something-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/something-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-take out",
+          "word": "take out",
+          "ipa": "/teɪk aʊt/",
+          "ipa_us": "/teɪk aʊt/",
+          "pos": "v.",
+          "cn": [
+            "拿出去"
+          ],
+          "example_en": "Take out the rubbish, please.",
+          "example_cn": "请把垃圾拿出去。",
+          "syllable": "take out",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/take_out-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/take_out-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-helper",
+          "word": "helper",
+          "ipa": "/ˈhelpə(r)/",
+          "ipa_us": "/ˈhelpər/",
+          "pos": "n.",
+          "cn": [
+            "帮手"
+          ],
+          "example_en": "He is a good helper.",
+          "example_cn": "他是个好帮手。",
+          "syllable": "help-er",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/helper-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/helper-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-famous",
+          "word": "famous",
+          "ipa": "/ˈfeɪməs/",
+          "ipa_us": "/ˈfeɪməs/",
+          "pos": "adj.",
+          "cn": [
+            "著名的",
+            "出名的"
+          ],
+          "example_en": "Beijing is famous.",
+          "example_cn": "北京很有名。",
+          "syllable": "fa-mous",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/famous-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/famous-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-high-speed train",
+          "word": "high-speed train",
+          "ipa": "/ˌhaɪ spiːd treɪn/",
+          "ipa_us": "/ˌhaɪ spiːd treɪn/",
+          "pos": "n.",
+          "cn": [
+            "高铁"
+          ],
+          "example_en": "We take the high-speed train.",
+          "example_cn": "我们坐高铁。",
+          "syllable": "high-speed train",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/high_speed_train-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/high_speed_train-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-busy",
+          "word": "busy",
+          "ipa": "/ˈbɪzi/",
+          "ipa_us": "/ˈbɪzi/",
+          "pos": "adj.",
+          "cn": [
+            "忙的",
+            "繁忙的"
+          ],
+          "example_en": "My mum is busy today.",
+          "example_cn": "我妈妈今天很忙。",
+          "syllable": "busy",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/busy-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/busy-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-europe",
+          "word": "Europe",
+          "ipa": "/ˈjʊərəp/",
+          "ipa_us": "/ˈjʊrəp/",
+          "pos": "n.",
+          "cn": [
+            "欧洲"
+          ],
+          "example_en": "France is in Europe.",
+          "example_cn": "法国在欧洲。",
+          "syllable": "Eu-rope",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/europe-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/europe-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u1-speak",
+          "word": "speak",
+          "ipa": "/spiːk/",
+          "ipa_us": "/spiːk/",
+          "pos": "v.",
+          "cn": [
+            "说",
+            "说话"
+          ],
+          "example_en": "They speak French in Paris.",
+          "example_cn": "在巴黎人们说法语。",
+          "syllable": "speak",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/speak-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/speak-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit Two Traditional Festivals and Culture",
+      "words": [
+        {
+          "id": "BJ-5A-u2-practice",
+          "word": "practice",
+          "ipa": "/ˈpræktɪs/",
+          "ipa_us": "/ˈpræktɪs/",
+          "pos": "n.",
+          "cn": [
+            "练习"
+          ],
+          "example_en": "Practice makes you better.",
+          "example_cn": "练习让你更好。",
+          "syllable": "prac-tice",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/practice-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/practice-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-every",
+          "word": "every",
+          "ipa": "/ˈevri/",
+          "ipa_us": "/ˈevri/",
+          "pos": "det.",
+          "cn": [
+            "每个",
+            "每一个"
+          ],
+          "example_en": "I read every day.",
+          "example_cn": "我每天阅读。",
+          "syllable": "ev-ery",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/every-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/every-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-write",
+          "word": "write",
+          "ipa": "/raɪt/",
+          "ipa_us": "/raɪt/",
+          "pos": "v.",
+          "cn": [
+            "写",
+            "书写"
+          ],
+          "example_en": "I write a letter to my friend.",
+          "example_cn": "我给朋友写封信。",
+          "syllable": "write",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/write-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/write-us.mp3",
+          "image": "media/BJ-5A/images/write.jpg"
+        },
+        {
+          "id": "BJ-5A-u2-character",
+          "word": "character",
+          "ipa": "/ˈkærəktə(r)/",
+          "ipa_us": "/ˈkærəktər/",
+          "pos": "n.",
+          "cn": [
+            "符号",
+            "文字",
+            "角色"
+          ],
+          "example_en": "This character means water.",
+          "example_cn": "这个字意思是水。",
+          "syllable": "char-ac-ter",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/character-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/character-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-mid-autumn festival",
+          "word": "Mid-Autumn Festival",
+          "ipa": "/ˌmɪd ˈɔːtəm ˈfestɪvl/",
+          "ipa_us": "/ˌmɪd ˈɔːtəm ˈfestɪvl/",
+          "pos": "phr.",
+          "cn": [
+            "中秋节"
+          ],
+          "example_en": "We eat moon cakes at Mid-Autumn Festival.",
+          "example_cn": "中秋节我们吃月饼。",
+          "syllable": "Mid-Au-tumn Fes-ti-val",
+          "unit": 2,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/mid_autumn_festival-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/mid_autumn_festival-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-fifteenth",
+          "word": "fifteenth",
+          "ipa": "/ˌfɪfˈtiːnθ/",
+          "ipa_us": "/ˌfɪfˈtiːnθ/",
+          "pos": "num.",
+          "cn": [
+            "第十五"
+          ],
+          "example_en": "Today is the fifteenth of August.",
+          "example_cn": "今天是八月十五日。",
+          "syllable": "fif-teenth",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/fifteenth-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/fifteenth-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-eighth",
+          "word": "eighth",
+          "ipa": "/eɪtθ/",
+          "ipa_us": "/eɪtθ/",
+          "pos": "num.",
+          "cn": [
+            "第八"
+          ],
+          "example_en": "August is the eighth month.",
+          "example_cn": "八月是第八个月。",
+          "syllable": "eighth",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/eighth-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/eighth-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-month",
+          "word": "month",
+          "ipa": "/mʌnθ/",
+          "ipa_us": "/mʌnθ/",
+          "pos": "n.",
+          "cn": [
+            "月（份）"
+          ],
+          "example_en": "There are twelve months in a year.",
+          "example_cn": "一年有十二个月。",
+          "syllable": "month",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/month-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/month-us.mp3",
+          "image": "media/BJ-5A/images/month.jpg"
+        },
+        {
+          "id": "BJ-5A-u2-calendar",
+          "word": "calendar",
+          "ipa": "/ˈkælɪndə(r)/",
+          "ipa_us": "/ˈkælɪndər/",
+          "pos": "n.",
+          "cn": [
+            "日历"
+          ],
+          "example_en": "Look at the calendar.",
+          "example_cn": "看一下日历。",
+          "syllable": "cal-en-dar",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/calendar-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/calendar-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-middle",
+          "word": "middle",
+          "ipa": "/ˈmɪd(ə)l/",
+          "ipa_us": "/ˈmɪd(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "中间"
+          ],
+          "example_en": "The moon is in the middle of the sky.",
+          "example_cn": "月亮在天空中间。",
+          "syllable": "mid-dle",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/middle-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/middle-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-moon",
+          "word": "moon",
+          "ipa": "/muːn/",
+          "ipa_us": "/muːn/",
+          "pos": "n.",
+          "cn": [
+            "月亮"
+          ],
+          "example_en": "The moon is round tonight.",
+          "example_cn": "今晚月亮是圆的。",
+          "syllable": "moon",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/moon-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/moon-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-cake",
+          "word": "cake",
+          "ipa": "/keɪk/",
+          "ipa_us": "/keɪk/",
+          "pos": "n.",
+          "cn": [
+            "蛋糕"
+          ],
+          "example_en": "Mum makes a moon cake.",
+          "example_cn": "妈妈做了一块月饼。",
+          "syllable": "cake",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/cake-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/cake-us.mp3",
+          "image": "media/BJ-5A/images/cake.jpg"
+        },
+        {
+          "id": "BJ-5A-u2-any",
+          "word": "any",
+          "ipa": "/ˈeni/",
+          "ipa_us": "/ˈeni/",
+          "pos": "det.",
+          "cn": [
+            "任何",
+            "一些"
+          ],
+          "example_en": "Do you have any pens?",
+          "example_cn": "你有笔吗？",
+          "syllable": "any",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/any-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/any-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-double ninth festival",
+          "word": "Double Ninth Festival",
+          "ipa": "/ˈdʌbl ˈnaɪnθ ˈfestɪvl/",
+          "ipa_us": "/ˈdʌbl ˈnaɪnθ ˈfestɪvl/",
+          "pos": "phr.",
+          "cn": [
+            "重阳节"
+          ],
+          "example_en": "We visit our grandparents at Double Ninth Festival.",
+          "example_cn": "重阳节我们去看望祖辈。",
+          "syllable": "Dou-ble Ninth Fes-ti-val",
+          "unit": 2,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/double_ninth_festival-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/double_ninth_festival-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-ninth",
+          "word": "ninth",
+          "ipa": "/naɪnθ/",
+          "ipa_us": "/naɪnθ/",
+          "pos": "num.",
+          "cn": [
+            "第九（个）"
+          ],
+          "example_en": "September is the ninth month.",
+          "example_cn": "九月是第九个月。",
+          "syllable": "ninth",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ninth-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ninth-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-elder",
+          "word": "elder",
+          "ipa": "/ˈeldə(r)/",
+          "ipa_us": "/ˈeldər/",
+          "pos": "adj.",
+          "cn": [
+            "年长者",
+            "有威望的长者"
+          ],
+          "example_en": "My elder brother is a student.",
+          "example_cn": "我哥哥是学生。",
+          "syllable": "el-der",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/elder-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/elder-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-here",
+          "word": "here",
+          "ipa": "/hɪə(r)/",
+          "ipa_us": "/hɪr/",
+          "pos": "adv.",
+          "cn": [
+            "这里"
+          ],
+          "example_en": "Come here, please.",
+          "example_cn": "请过来。",
+          "syllable": "here",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/here-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/here-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-life",
+          "word": "life",
+          "ipa": "/laɪf/",
+          "ipa_us": "/laɪf/",
+          "pos": "n.",
+          "cn": [
+            "（pl. lives）生活",
+            "生命",
+            "寿命"
+          ],
+          "example_en": "Country life is quiet.",
+          "example_cn": "乡村生活很安静。",
+          "syllable": "life",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/life-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/life-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-care",
+          "word": "care",
+          "ipa": "/keə(r)/",
+          "ipa_us": "/ker/",
+          "pos": "n.",
+          "cn": [
+            "关心",
+            "照顾"
+          ],
+          "example_en": "We should care for the old.",
+          "example_cn": "我们应该关心老人。",
+          "syllable": "care",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/care-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/care-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-tomb-sweeping day",
+          "word": "Tomb-sweeping Day",
+          "ipa": "/tɒm ˈswiːpɪŋ deɪ/",
+          "ipa_us": "/tɒm ˈswiːpɪŋ deɪ/",
+          "pos": "phr.",
+          "cn": [
+            "清明节"
+          ],
+          "example_en": "We visit the tomb on Tomb-sweeping Day.",
+          "example_cn": "清明节我们去扫墓。",
+          "syllable": "Tomb-sweep-ing Day",
+          "unit": 2,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/tomb_sweeping_day-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/tomb_sweeping_day-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-traditional",
+          "word": "traditional",
+          "ipa": "/trəˈdɪʃən(ə)l/",
+          "ipa_us": "/trəˈdɪʃən(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "传统的",
+            "习俗的"
+          ],
+          "example_en": "Moon cakes are traditional food.",
+          "example_cn": "月饼是传统食物。",
+          "syllable": "tra-di-tion-al",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/traditional-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/traditional-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-mostly",
+          "word": "mostly",
+          "ipa": "/ˈməʊstli/",
+          "ipa_us": "/ˈmoʊstli/",
+          "pos": "adv.",
+          "cn": [
+            "大多",
+            "一般"
+          ],
+          "example_en": "People mostly stay at home.",
+          "example_cn": "人们大多待在家里。",
+          "syllable": "most-ly",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/mostly-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/mostly-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-tomb",
+          "word": "tomb",
+          "ipa": "/tuːm/",
+          "ipa_us": "/tuːm/",
+          "pos": "n.",
+          "cn": [
+            "坟墓"
+          ],
+          "example_en": "They clean the tomb.",
+          "example_cn": "他们打扫坟墓。",
+          "syllable": "tomb",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/tomb-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/tomb-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-their",
+          "word": "their",
+          "ipa": "/ðeə(r)/",
+          "ipa_us": "/ðer; ðər/",
+          "pos": "det.",
+          "cn": [
+            "他们的"
+          ],
+          "example_en": "Their house is near the hill.",
+          "example_cn": "他们的房子在小山附近。",
+          "syllable": "their",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/their-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/their-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-national",
+          "word": "national",
+          "ipa": "/ˈnæʃ(ə)nəl/",
+          "ipa_us": "/ˈnæʃ(ə)nəl/",
+          "pos": "adj.",
+          "cn": [
+            "国家的"
+          ],
+          "example_en": "It is a national holiday.",
+          "example_cn": "这是全国性的节日。",
+          "syllable": "na-tion-al",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/national-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/national-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u2-public",
+          "word": "public",
+          "ipa": "/ˈpʌblɪk/",
+          "ipa_us": "/ˈpʌblɪk/",
+          "pos": "adj.",
+          "cn": [
+            "公共的"
+          ],
+          "example_en": "We go to the public park.",
+          "example_cn": "我们去公共公园。",
+          "syllable": "pub-lic",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/public-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/public-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit Three Grow up in Labour",
+      "words": [
+        {
+          "id": "BJ-5A-u3-south",
+          "word": "south",
+          "ipa": "/saʊθ/",
+          "ipa_us": "/saʊθ/",
+          "pos": "n.",
+          "cn": [
+            "南方",
+            "南部"
+          ],
+          "example_en": "Birds fly to the south.",
+          "example_cn": "鸟儿飞向南方。",
+          "syllable": "south",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/south-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/south-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-ball",
+          "word": "ball",
+          "ipa": "/bɔːl/",
+          "ipa_us": "/bɔːl/",
+          "pos": "n.",
+          "cn": [
+            "球"
+          ],
+          "example_en": "The ball is under the chair.",
+          "example_cn": "球在椅子下面。",
+          "syllable": "ball",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ball-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ball-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-email",
+          "word": "email",
+          "ipa": "/ˈiːmeɪl/",
+          "ipa_us": "/ˈiːmeɪl/",
+          "pos": "n.",
+          "cn": [
+            "电子邮件"
+          ],
+          "example_en": "I send an email to my teacher.",
+          "example_cn": "我给老师发邮件。",
+          "syllable": "e-mail",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/email-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/email-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-solar term",
+          "word": "solar term",
+          "ipa": "/ˈsəʊlə(r) tɜːm/",
+          "ipa_us": "/ˈsəʊlə(r) tɜːm/",
+          "pos": "n.",
+          "cn": [
+            "节气"
+          ],
+          "example_en": "Each solar term has a name.",
+          "example_cn": "每个节气都有一个名字。",
+          "syllable": "so-lar term",
+          "unit": 3,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/solar_term-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/solar_term-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-crop",
+          "word": "crop",
+          "ipa": "/krɒp/",
+          "ipa_us": "/krɑːp/",
+          "pos": "n.",
+          "cn": [
+            "庄稼",
+            "作物"
+          ],
+          "example_en": "Farmers grow crops here.",
+          "example_cn": "农民在这里种庄稼。",
+          "syllable": "crop",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/crop-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/crop-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-north",
+          "word": "north",
+          "ipa": "/nɔːθ/",
+          "ipa_us": "/nɔːrθ/",
+          "pos": "n.",
+          "cn": [
+            "北方",
+            "北部"
+          ],
+          "example_en": "It is cold in the north.",
+          "example_cn": "北方很冷。",
+          "syllable": "north",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/north-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/north-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-grow",
+          "word": "grow",
+          "ipa": "/ɡrəʊ/",
+          "ipa_us": "/ɡroʊ/",
+          "pos": "v.",
+          "cn": [
+            "生长",
+            "栽种"
+          ],
+          "example_en": "The crops grow well.",
+          "example_cn": "庄稼长得很好。",
+          "syllable": "grow",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/grow-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/grow-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-harvest",
+          "word": "harvest",
+          "ipa": "/ˈhɑːvɪst/",
+          "ipa_us": "/ˈhɑːrvɪst/",
+          "pos": "n.",
+          "cn": [
+            "收割",
+            "收获"
+          ],
+          "example_en": "Autumn is the harvest season.",
+          "example_cn": "秋天是收获的季节。",
+          "syllable": "har-vest",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/harvest-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/harvest-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-keep",
+          "word": "keep",
+          "ipa": "/kiːp/",
+          "ipa_us": "/kiːp/",
+          "pos": "v.",
+          "cn": [
+            "保持"
+          ],
+          "example_en": "Keep the room clean.",
+          "example_cn": "保持房间干净。",
+          "syllable": "keep",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/keep-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/keep-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-store up",
+          "word": "store up",
+          "ipa": "/stɔr əp/",
+          "ipa_us": "",
+          "pos": "v.",
+          "cn": [
+            "储存"
+          ],
+          "example_en": "We store up food for winter.",
+          "example_cn": "我们为冬天储存食物。",
+          "syllable": "store up",
+          "unit": 3,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/store_up-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/store_up-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-camp",
+          "word": "camp",
+          "ipa": "/kæmp/",
+          "ipa_us": "/kæmp/",
+          "pos": "n.",
+          "cn": [
+            "露营",
+            "野营",
+            "营地"
+          ],
+          "example_en": "We camp by the river.",
+          "example_cn": "我们在河边露营。",
+          "syllable": "camp",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/camp-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/camp-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-trip",
+          "word": "trip",
+          "ipa": "/trɪp/",
+          "ipa_us": "/trɪp/",
+          "pos": "n.",
+          "cn": [
+            "旅行",
+            "旅游",
+            "出行"
+          ],
+          "example_en": "We have a trip this weekend.",
+          "example_cn": "这周末我们去旅行。",
+          "syllable": "trip",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/trip-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/trip-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-pick",
+          "word": "pick",
+          "ipa": "/pɪk/",
+          "ipa_us": "/pɪk/",
+          "pos": "v.",
+          "cn": [
+            "摘",
+            "选择",
+            "挑选"
+          ],
+          "example_en": "We pick apples in autumn.",
+          "example_cn": "秋天我们摘苹果。",
+          "syllable": "pick",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/pick-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/pick-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-vegetable",
+          "word": "vegetable",
+          "ipa": "/ˈvedʒtəb(ə)l/",
+          "ipa_us": "/ˈvedʒtəb(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "蔬菜"
+          ],
+          "example_en": "I eat vegetables every day.",
+          "example_cn": "我每天吃蔬菜。",
+          "syllable": "veg-e-ta-ble",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/vegetable-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/vegetable-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-set",
+          "word": "set",
+          "ipa": "/set/",
+          "ipa_us": "/set/",
+          "pos": "v.",
+          "cn": [
+            "设置"
+          ],
+          "example_en": "Set the table, please.",
+          "example_cn": "请摆好餐具。",
+          "syllable": "set",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/set-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/set-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-ourselves",
+          "word": "ourselves",
+          "ipa": "/ɑːˈselvz/",
+          "ipa_us": "/ɑːrˈselvz/",
+          "pos": "pron.",
+          "cn": [
+            "我们自己"
+          ],
+          "example_en": "We clean the room ourselves.",
+          "example_cn": "我们自己打扫房间。",
+          "syllable": "our-selves",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ourselves-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ourselves-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-myself",
+          "word": "myself",
+          "ipa": "/maɪˈself/",
+          "ipa_us": "/maɪˈself/",
+          "pos": "pron.",
+          "cn": [
+            "我自己",
+            "我本人"
+          ],
+          "example_en": "I can do it myself.",
+          "example_cn": "我自己能做。",
+          "syllable": "my-self",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/myself-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/myself-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-never",
+          "word": "never",
+          "ipa": "/ˈnevə(r)/",
+          "ipa_us": "/ˈnevər/",
+          "pos": "adv.",
+          "cn": [
+            "从不",
+            "不可能"
+          ],
+          "example_en": "I never go to bed late.",
+          "example_cn": "我从不晚睡。",
+          "syllable": "nev-er",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/never-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/never-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-before",
+          "word": "before",
+          "ipa": "/bɪˈfɔː(r)/",
+          "ipa_us": "/bɪˈfɔːr/",
+          "pos": "prep.",
+          "cn": [
+            "以前",
+            "从前"
+          ],
+          "example_en": "Wash your hands before dinner.",
+          "example_cn": "饭前洗手。",
+          "syllable": "be-fore",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/before-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/before-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-rubbish",
+          "word": "rubbish",
+          "ipa": "/ˈrʌbɪʃ/",
+          "ipa_us": "/ˈrʌbɪʃ/",
+          "pos": "n.",
+          "cn": [
+            "垃圾"
+          ],
+          "example_en": "Put the rubbish in the bin.",
+          "example_cn": "把垃圾放进垃圾桶。",
+          "syllable": "rub-bish",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/rubbish-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/rubbish-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-all",
+          "word": "all",
+          "ipa": "/ɔːl/",
+          "ipa_us": "/ɔːl/",
+          "pos": "det.",
+          "cn": [
+            "都是",
+            "全"
+          ],
+          "example_en": "All the students are here.",
+          "example_cn": "所有学生都在这里。",
+          "syllable": "all",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/all-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/all-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-poster",
+          "word": "poster",
+          "ipa": "/ˈpəʊstə(r)/",
+          "ipa_us": "/ˈpoʊstər/",
+          "pos": "n.",
+          "cn": [
+            "海报"
+          ],
+          "example_en": "We make a poster.",
+          "example_cn": "我们做了一张海报。",
+          "syllable": "post-er",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/poster-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/poster-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-ask",
+          "word": "ask",
+          "ipa": "/ɑːsk/",
+          "ipa_us": "/æsk/",
+          "pos": "v.",
+          "cn": [
+            "询问",
+            "邀请"
+          ],
+          "example_en": "Ask your teacher for help.",
+          "example_cn": "向老师求助。",
+          "syllable": "ask",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ask-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ask-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-service",
+          "word": "service",
+          "ipa": "/ˈsɜːvɪs/",
+          "ipa_us": "/ˈsɜːrvɪs/",
+          "pos": "n.",
+          "cn": [
+            "服务"
+          ],
+          "example_en": "The service here is good.",
+          "example_cn": "这里的服务很好。",
+          "syllable": "ser-vice",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/service-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/service-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-sort",
+          "word": "sort",
+          "ipa": "/sɔːt/",
+          "ipa_us": "/sɔːrt/",
+          "pos": "v.",
+          "cn": [
+            "把……分类"
+          ],
+          "example_en": "Let's sort the rubbish.",
+          "example_cn": "我们把垃圾分类吧。",
+          "syllable": "sort",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/sort-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/sort-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-wall",
+          "word": "wall",
+          "ipa": "/wɔːl/",
+          "ipa_us": "/wɔːl/",
+          "pos": "n.",
+          "cn": [
+            "墙",
+            "墙壁"
+          ],
+          "example_en": "There is a map on the wall.",
+          "example_cn": "墙上有一幅地图。",
+          "syllable": "wall",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/wall-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/wall-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-helpful",
+          "word": "helpful",
+          "ipa": "/ˈhelpf(ə)l/",
+          "ipa_us": "/ˈhelpf(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "有帮助的"
+          ],
+          "example_en": "This book is helpful.",
+          "example_cn": "这本书很有帮助。",
+          "syllable": "help-ful",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/helpful-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/helpful-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-recyclable",
+          "word": "recyclable",
+          "ipa": "/ˌriːˈsaɪkləbl/",
+          "ipa_us": "/ˌriːˈsaɪkləbl/",
+          "pos": "adj.",
+          "cn": [
+            "可回收利用的"
+          ],
+          "example_en": "Paper is recyclable.",
+          "example_cn": "纸是可回收的。",
+          "syllable": "re-cy-clable",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/recyclable-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/recyclable-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-harmful",
+          "word": "harmful",
+          "ipa": "/ˈhɑːmf(ə)l/",
+          "ipa_us": "/ˈhɑːrmf(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "有害的"
+          ],
+          "example_en": "Smoking is harmful.",
+          "example_cn": "吸烟有害。",
+          "syllable": "harm-ful",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/harmful-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/harmful-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-waste",
+          "word": "waste",
+          "ipa": "/weɪst/",
+          "ipa_us": "/weɪst/",
+          "pos": "n.",
+          "cn": [
+            "废弃物"
+          ],
+          "example_en": "We must not waste water.",
+          "example_cn": "我们不能浪费水。",
+          "syllable": "waste",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/waste-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/waste-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-bag",
+          "word": "bag",
+          "ipa": "/bæɡ/",
+          "ipa_us": "/bæɡ/",
+          "pos": "n.",
+          "cn": [
+            "袋",
+            "包"
+          ],
+          "example_en": "Take your bag with you.",
+          "example_cn": "带上你的包。",
+          "syllable": "bag",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/bag-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/bag-us.mp3",
+          "image": "media/BJ-5A/images/bag.jpg"
+        },
+        {
+          "id": "BJ-5A-u3-bin",
+          "word": "bin",
+          "ipa": "/bɪn/",
+          "ipa_us": "/bɪn/",
+          "pos": "n.",
+          "cn": [
+            "垃圾桶"
+          ],
+          "example_en": "Throw it into the bin.",
+          "example_cn": "把它扔进垃圾桶。",
+          "syllable": "bin",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/bin-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/bin-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-north america",
+          "word": "North America",
+          "ipa": "/ˌnɔːθ əˈmerɪkə/",
+          "ipa_us": "/ˌnɔːθ əˈmerɪkə/",
+          "pos": "n.",
+          "cn": [
+            "北美洲"
+          ],
+          "example_en": "Canada is in North America.",
+          "example_cn": "加拿大在北美。",
+          "syllable": "North Amer-i-ca",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/north_america-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/north_america-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u3-really",
+          "word": "really",
+          "ipa": "/ˈriːəli/",
+          "ipa_us": "/ˈriːəli/",
+          "pos": "adv.",
+          "cn": [
+            "确实",
+            "真正地"
+          ],
+          "example_en": "The film is really good.",
+          "example_cn": "这部电影真的很好。",
+          "syllable": "re-al-ly",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/really-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/really-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit Five Travel Around China",
+      "words": [
+        {
+          "id": "BJ-5A-u4-will",
+          "word": "will",
+          "ipa": "/wɪl/",
+          "ipa_us": "/wɪl/",
+          "pos": "v.",
+          "cn": [
+            "将要"
+          ],
+          "example_en": "We will visit Beijing tomorrow.",
+          "example_cn": "我们明天要去北京。",
+          "syllable": "will",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/will-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/will-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-amazing",
+          "word": "amazing",
+          "ipa": "/əˈmeɪzɪŋ/",
+          "ipa_us": "/əˈmeɪzɪŋ/",
+          "pos": "adj.",
+          "cn": [
+            "令人惊喜的",
+            "了不起的"
+          ],
+          "example_en": "The view is amazing.",
+          "example_cn": "景色令人惊喜。",
+          "syllable": "amaz-ing",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/amazing-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/amazing-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-hometown",
+          "word": "hometown",
+          "ipa": "/ˈhəʊmtaʊn/",
+          "ipa_us": "/ˈhoʊmtaʊn/",
+          "pos": "n.",
+          "cn": [
+            "家乡"
+          ],
+          "example_en": "This is my hometown.",
+          "example_cn": "这是我的家乡。",
+          "syllable": "home-town",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/hometown-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/hometown-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-stay",
+          "word": "stay",
+          "ipa": "/steɪ/",
+          "ipa_us": "/steɪ/",
+          "pos": "v.",
+          "cn": [
+            "暂住",
+            "停留",
+            "待"
+          ],
+          "example_en": "We stay at a hotel.",
+          "example_cn": "我们住在一家旅馆。",
+          "syllable": "stay",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/stay-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/stay-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-a few",
+          "word": "a few",
+          "ipa": "/ə fjuː/",
+          "ipa_us": "/ə fjuː/",
+          "pos": "phr.",
+          "cn": [
+            "一些",
+            "少许"
+          ],
+          "example_en": "We stay a few days.",
+          "example_cn": "我们待几天。",
+          "syllable": "a few",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/a_few-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/a_few-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-by",
+          "word": "by",
+          "ipa": "/baɪ/",
+          "ipa_us": "/baɪ/",
+          "pos": "prep.",
+          "cn": [
+            "乘",
+            "通过"
+          ],
+          "example_en": "We go by train.",
+          "example_cn": "我们坐火车去。",
+          "syllable": "by",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/by-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/by-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-choice",
+          "word": "choice",
+          "ipa": "/tʃɔɪs/",
+          "ipa_us": "/tʃɔɪs/",
+          "pos": "n.",
+          "cn": [
+            "选择"
+          ],
+          "example_en": "That is a good choice.",
+          "example_cn": "那是个好选择。",
+          "syllable": "choice",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/choice-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/choice-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-train",
+          "word": "train",
+          "ipa": "/treɪn/",
+          "ipa_us": "/treɪn/",
+          "pos": "n.",
+          "cn": [
+            "火车",
+            "列车"
+          ],
+          "example_en": "The train is fast.",
+          "example_cn": "火车很快。",
+          "syllable": "train",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/train-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/train-us.mp3",
+          "image": "media/BJ-5A/images/train.jpg"
+        },
+        {
+          "id": "BJ-5A-u4-car",
+          "word": "car",
+          "ipa": "/kɑː(r)/",
+          "ipa_us": "/kɑːr/",
+          "pos": "n.",
+          "cn": [
+            "汽车",
+            "小轿车"
+          ],
+          "example_en": "We go there by car.",
+          "example_cn": "我们开车去那里。",
+          "syllable": "car",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/car-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/car-us.mp3",
+          "image": "media/BJ-5A/images/car.jpg"
+        },
+        {
+          "id": "BJ-5A-u4-sure",
+          "word": "sure",
+          "ipa": "/ʃʊə(r); ʃɔː(r)/",
+          "ipa_us": "/ʃʊr/",
+          "pos": "adj.",
+          "cn": [
+            "确定"
+          ],
+          "example_en": "I am sure he will come.",
+          "example_cn": "我确定他会来。",
+          "syllable": "sure",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/sure-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/sure-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-only",
+          "word": "only",
+          "ipa": "/ˈəʊnli/",
+          "ipa_us": "/ˈoʊnli/",
+          "pos": "adv.",
+          "cn": [
+            "仅",
+            "只"
+          ],
+          "example_en": "It takes only two hours.",
+          "example_cn": "只要两个小时。",
+          "syllable": "on-ly",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/only-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/only-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-hour",
+          "word": "hour",
+          "ipa": "/ˈaʊə(r)/",
+          "ipa_us": "/ˈaʊər/",
+          "pos": "n.",
+          "cn": [
+            "小时"
+          ],
+          "example_en": "I read for an hour.",
+          "example_cn": "我读了一小时。",
+          "syllable": "hour",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/hour-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/hour-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-convenient",
+          "word": "convenient",
+          "ipa": "/kənˈviːniənt/",
+          "ipa_us": "/kənˈviːniənt/",
+          "pos": "adj.",
+          "cn": [
+            "方便的"
+          ],
+          "example_en": "The high-speed train is convenient.",
+          "example_cn": "高铁很方便。",
+          "syllable": "con-ve-nient",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/convenient-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/convenient-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-more than",
+          "word": "more than",
+          "ipa": "/mɔː(r) ðæn/",
+          "ipa_us": "/mɔːr ðæn/",
+          "pos": "phr.",
+          "cn": [
+            "比……更多"
+          ],
+          "example_en": "More than ten students come.",
+          "example_cn": "十多个学生来了。",
+          "syllable": "more than",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/more_than-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/more_than-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-plan",
+          "word": "plan",
+          "ipa": "/plæn/",
+          "ipa_us": "/plæn/",
+          "pos": "n.",
+          "cn": [
+            "计划"
+          ],
+          "example_en": "We make a plan for the trip.",
+          "example_cn": "我们为旅行做计划。",
+          "syllable": "plan",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/plan-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/plan-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-p.m.",
+          "word": "p.m.",
+          "ipa": "/ˌpiː ˈem/",
+          "ipa_us": "/ˌpiː ˈem/",
+          "pos": "abbr.",
+          "cn": [
+            "下午"
+          ],
+          "example_en": "School ends at 4 p.m.",
+          "example_cn": "下午四点放学。",
+          "syllable": "p.mpm.m.",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/p_m-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/p_m-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-history",
+          "word": "history",
+          "ipa": "/ˈhɪstri; ˈhɪstəri/",
+          "ipa_us": "/ˈhɪstri; ˈhɪstəri/",
+          "pos": "n.",
+          "cn": [
+            "历史"
+          ],
+          "example_en": "I like history.",
+          "example_cn": "我喜欢历史。",
+          "syllable": "his-to-ry",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/history-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/history-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-leave",
+          "word": "leave",
+          "ipa": "/liːv/",
+          "ipa_us": "/liːv/",
+          "pos": "v.",
+          "cn": [
+            "离开",
+            "出发"
+          ],
+          "example_en": "The train leaves at nine.",
+          "example_cn": "火车九点开。",
+          "syllable": "leave",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/leave-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/leave-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-a.m.",
+          "word": "a.m.",
+          "ipa": "/æm; əm/",
+          "ipa_us": "/æm; əm/",
+          "pos": "abbr.",
+          "cn": [
+            "上午"
+          ],
+          "example_en": "I get up at 6 a.m.",
+          "example_cn": "我早上六点起床。",
+          "syllable": "a.mam.m.",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/a_m-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/a_m-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-say",
+          "word": "say",
+          "ipa": "/seɪ/",
+          "ipa_us": "/seɪ/",
+          "pos": "v.",
+          "cn": [
+            "说"
+          ],
+          "example_en": "Say hello to your teacher.",
+          "example_cn": "跟老师问好。",
+          "syllable": "say",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/say-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/say-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-ride",
+          "word": "ride",
+          "ipa": "/raɪd/",
+          "ipa_us": "/raɪd/",
+          "pos": "v.",
+          "cn": [
+            "骑"
+          ],
+          "example_en": "I ride a bike to school.",
+          "example_cn": "我骑车上学。",
+          "syllable": "ride",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ride-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ride-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-bike",
+          "word": "bike",
+          "ipa": "/baɪk/",
+          "ipa_us": "/baɪk/",
+          "pos": "n.",
+          "cn": [
+            "（=bicycle）自行车"
+          ],
+          "example_en": "My bike is new.",
+          "example_cn": "我的自行车是新的。",
+          "syllable": "bike",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/bike-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/bike-us.mp3",
+          "image": "media/BJ-5A/images/bike.jpg"
+        },
+        {
+          "id": "BJ-5A-u4-east",
+          "word": "east",
+          "ipa": "/iːst/",
+          "ipa_us": "/iːst/",
+          "pos": "n.",
+          "cn": [
+            "东方",
+            "东部"
+          ],
+          "example_en": "The sun rises in the east.",
+          "example_cn": "太阳从东方升起。",
+          "syllable": "east",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/east-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/east-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-west",
+          "word": "west",
+          "ipa": "/west/",
+          "ipa_us": "/west/",
+          "pos": "n.",
+          "cn": [
+            "西方",
+            "西部"
+          ],
+          "example_en": "The sun sets in the west.",
+          "example_cn": "太阳在西边落下。",
+          "syllable": "west",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/west-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/west-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-view",
+          "word": "view",
+          "ipa": "/vjuː/",
+          "ipa_us": "/vjuː/",
+          "pos": "n.",
+          "cn": [
+            "景色",
+            "观点"
+          ],
+          "example_en": "The view from the hill is nice.",
+          "example_cn": "从山上看到的景色很美。",
+          "syllable": "view",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/view-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/view-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-clear",
+          "word": "clear",
+          "ipa": "/klɪə(r)/",
+          "ipa_us": "/klɪr/",
+          "pos": "adj.",
+          "cn": [
+            "清澈的"
+          ],
+          "example_en": "The water is clear.",
+          "example_cn": "水很清澈。",
+          "syllable": "clear",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/clear-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/clear-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-slow",
+          "word": "slow",
+          "ipa": "/sləʊ/",
+          "ipa_us": "/sloʊ/",
+          "pos": "adj.",
+          "cn": [
+            "慢的",
+            "缓慢的"
+          ],
+          "example_en": "The old bus is slow.",
+          "example_cn": "那辆旧公交车很慢。",
+          "syllable": "slow",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/slow-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/slow-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-map",
+          "word": "map",
+          "ipa": "/mæp/",
+          "ipa_us": "/mæp/",
+          "pos": "n.",
+          "cn": [
+            "地图"
+          ],
+          "example_en": "Look at the map.",
+          "example_cn": "看地图。",
+          "syllable": "map",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/map-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/map-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u4-rugby",
+          "word": "rugby",
+          "ipa": "/ˈrʌɡbi/",
+          "ipa_us": "/ˈrʌɡbi/",
+          "pos": "n.",
+          "cn": [
+            "英式橄榄球"
+          ],
+          "example_en": "Rugby is a fast game.",
+          "example_cn": "橄榄球是一项快节奏的运动。",
+          "syllable": "rug-by",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/rugby-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/rugby-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit Six Our World",
+      "words": [
+        {
+          "id": "BJ-5A-u5-china",
+          "word": "China",
+          "ipa": "/ˈtʃaɪnə/",
+          "ipa_us": "/ˈtʃaɪnə/",
+          "pos": "n.",
+          "cn": [
+            "中国"
+          ],
+          "example_en": "I live in China.",
+          "example_cn": "我住在中国。",
+          "syllable": "Chi-na",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/china-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/china-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-asia",
+          "word": "Asia",
+          "ipa": "/ˈeɪʒə; ˈeɪʃə/",
+          "ipa_us": "/ˈeɪʒə; ˈeɪʃə/",
+          "pos": "n.",
+          "cn": [
+            "亚洲"
+          ],
+          "example_en": "China is in Asia.",
+          "example_cn": "中国在亚洲。",
+          "syllable": "Asia",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/asia-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/asia-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-rooster",
+          "word": "rooster",
+          "ipa": "/ˈruːstə(r)/",
+          "ipa_us": "/ˈruːstər/",
+          "pos": "n.",
+          "cn": [
+            "公鸡"
+          ],
+          "example_en": "The rooster is on the farm.",
+          "example_cn": "公鸡在农场里。",
+          "syllable": "roost-er",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/rooster-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/rooster-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-uk",
+          "word": "UK",
+          "ipa": "/ˌjuː ˈkeɪ/",
+          "ipa_us": "/ˌjuː ˈkeɪ/",
+          "pos": "abbr.",
+          "cn": [
+            "（=United Kingdom）英国"
+          ],
+          "example_en": "London is in the UK.",
+          "example_cn": "伦敦在英国。",
+          "syllable": "UK",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/uk-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/uk-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-capital",
+          "word": "capital",
+          "ipa": "/ˈkæpɪt(ə)l/",
+          "ipa_us": "/ˈkæpɪt(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "首都"
+          ],
+          "example_en": "Beijing is the capital of China.",
+          "example_cn": "北京是中国的首都。",
+          "syllable": "cap-i-tal",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/capital-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/capital-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-city",
+          "word": "city",
+          "ipa": "/ˈsɪti/",
+          "ipa_us": "/ˈsɪti/",
+          "pos": "n.",
+          "cn": [
+            "城市",
+            "都市"
+          ],
+          "example_en": "Shanghai is a big city.",
+          "example_cn": "上海是个大城市。",
+          "syllable": "city",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/city-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/city-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-france",
+          "word": "France",
+          "ipa": "/frɑːns/",
+          "ipa_us": "/fræns/",
+          "pos": "n.",
+          "cn": [
+            "法国"
+          ],
+          "example_en": "Paris is in France.",
+          "example_cn": "巴黎在法国。",
+          "syllable": "France",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/france-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/france-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-paris",
+          "word": "Paris",
+          "ipa": "/ˈpærɪs/",
+          "ipa_us": "/ˈpærɪs/",
+          "pos": "n.",
+          "cn": [
+            "巴黎"
+          ],
+          "example_en": "Paris is a beautiful city.",
+          "example_cn": "巴黎是座美丽的城市。",
+          "syllable": "Par-is",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/paris-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/paris-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-french",
+          "word": "French",
+          "ipa": "/frentʃ/",
+          "ipa_us": "/frentʃ/",
+          "pos": "n.",
+          "cn": [
+            "法语"
+          ],
+          "example_en": "I can speak a little French.",
+          "example_cn": "我会说一点法语。",
+          "syllable": "French",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/french-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/french-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-canadian",
+          "word": "Canadian",
+          "ipa": "/kəˈneɪdiən/",
+          "ipa_us": "/kəˈneɪdiən/",
+          "pos": "n.",
+          "cn": [
+            "加拿大人"
+          ],
+          "example_en": "My teacher is Canadian.",
+          "example_cn": "我的老师是加拿大人。",
+          "syllable": "Cana-di-an",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/canadian-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/canadian-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-london",
+          "word": "London",
+          "ipa": "/ˈlʌndən/",
+          "ipa_us": "/ˈlʌndən/",
+          "pos": "n.",
+          "cn": [
+            "伦敦"
+          ],
+          "example_en": "London is a big city.",
+          "example_cn": "伦敦是个大城市。",
+          "syllable": "Lon-don",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/london-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/london-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-river thames",
+          "word": "River Thames",
+          "ipa": "/ˈrɪvə(r) teɪmz/",
+          "ipa_us": "/ˈrɪvə(r) teɪmz/",
+          "pos": "phr.",
+          "cn": [
+            "泰晤士河"
+          ],
+          "example_en": "The River Thames is in London.",
+          "example_cn": "泰晤士河在伦敦。",
+          "syllable": "Riv-er Thames",
+          "unit": 5,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/river_thames-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/river_thames-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-other",
+          "word": "other",
+          "ipa": "/ˈʌðə(r)/",
+          "ipa_us": "/ˈʌðər/",
+          "pos": "adj.",
+          "cn": [
+            "别的",
+            "其他的"
+          ],
+          "example_en": "I like the other book.",
+          "example_cn": "我喜欢另一本书。",
+          "syllable": "oth-er",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/other-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/other-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-big ben",
+          "word": "Big Ben",
+          "ipa": "/bɪg bɛn/",
+          "ipa_us": "",
+          "pos": "n.",
+          "cn": [
+            "大本钟"
+          ],
+          "example_en": "Big Ben is a big clock.",
+          "example_cn": "大本钟是一个大钟。",
+          "syllable": "Big Ben",
+          "unit": 5,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/big_ben-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/big_ben-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-clock",
+          "word": "clock",
+          "ipa": "/klɒk/",
+          "ipa_us": "/klɑːk/",
+          "pos": "n.",
+          "cn": [
+            "钟",
+            "钟表"
+          ],
+          "example_en": "The clock is on the wall.",
+          "example_cn": "钟在墙上。",
+          "syllable": "clock",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/clock-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/clock-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-heavy",
+          "word": "heavy",
+          "ipa": "/ˈhevi/",
+          "ipa_us": "/ˈhevi/",
+          "pos": "adj.",
+          "cn": [
+            "沉的",
+            "沉重的"
+          ],
+          "example_en": "The box is heavy.",
+          "example_cn": "这个箱子很沉。",
+          "syllable": "heav-y",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/heavy-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/heavy-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-tower",
+          "word": "tower",
+          "ipa": "/ˈtaʊə(r)/",
+          "ipa_us": "/ˈtaʊər/",
+          "pos": "n.",
+          "cn": [
+            "塔",
+            "塔楼"
+          ],
+          "example_en": "The tower is tall.",
+          "example_cn": "这座塔很高。",
+          "syllable": "tow-er",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/tower-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/tower-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-wheel",
+          "word": "wheel",
+          "ipa": "/wiːl/",
+          "ipa_us": "/wiːl/",
+          "pos": "n.",
+          "cn": [
+            "轮",
+            "轮子"
+          ],
+          "example_en": "The wheel turns.",
+          "example_cn": "轮子在转。",
+          "syllable": "wheel",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/wheel-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/wheel-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-sky wheel",
+          "word": "sky wheel",
+          "ipa": "/skaɪ wil/",
+          "ipa_us": "/skaɪ wiːl/",
+          "pos": "n.",
+          "cn": [
+            "摩天轮"
+          ],
+          "example_en": "We ride the sky wheel.",
+          "example_cn": "我们坐摩天轮。",
+          "syllable": "sky wheel",
+          "unit": 5,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/sky_wheel-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/sky_wheel-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-bank",
+          "word": "bank",
+          "ipa": "/bæŋk/",
+          "ipa_us": "/bæŋk/",
+          "pos": "n.",
+          "cn": [
+            "岸",
+            "银行"
+          ],
+          "example_en": "We walk on the bank.",
+          "example_cn": "我们在岸边走。",
+          "syllable": "bank",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/bank-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/bank-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-top",
+          "word": "top",
+          "ipa": "/tɒp/",
+          "ipa_us": "/tɑːp/",
+          "pos": "n.",
+          "cn": [
+            "顶端",
+            "顶部"
+          ],
+          "example_en": "We are at the top of the hill.",
+          "example_cn": "我们在山顶上。",
+          "syllable": "top",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/top-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/top-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-report",
+          "word": "report",
+          "ipa": "/rɪˈpɔːt/",
+          "ipa_us": "/rɪˈpɔːrt/",
+          "pos": "n.",
+          "cn": [
+            "报告"
+          ],
+          "example_en": "I write a report about London.",
+          "example_cn": "我写了一份关于伦敦的报告。",
+          "syllable": "re-port",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/report-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/report-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-new delhi",
+          "word": "New Delhi",
+          "ipa": "/njuː ˈdeli/",
+          "ipa_us": "/njuː ˈdeli/",
+          "pos": "phr.",
+          "cn": [
+            "新德里"
+          ],
+          "example_en": "New Delhi is in India.",
+          "example_cn": "新德里在印度。",
+          "syllable": "New Del-hi",
+          "unit": 5,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/new_delhi-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/new_delhi-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-taj mahal",
+          "word": "Taj Mahal",
+          "ipa": "/ˌtɑːdʒ məˈhɑːl/",
+          "ipa_us": "/ˌtɑːdʒ məˈhɑːl/",
+          "pos": "phr.",
+          "cn": [
+            "泰姬陵"
+          ],
+          "example_en": "The Taj Mahal is famous.",
+          "example_cn": "泰姬陵很有名。",
+          "syllable": "Taj Ma-hal",
+          "unit": 5,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/taj_mahal-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/taj_mahal-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-wonder",
+          "word": "wonder",
+          "ipa": "/ˈwʌndə(r)/",
+          "ipa_us": "/ˈwʌndər/",
+          "pos": "n.",
+          "cn": [
+            "奇观"
+          ],
+          "example_en": "The Great Wall is a wonder.",
+          "example_cn": "长城是个奇观。",
+          "syllable": "won-der",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/wonder-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/wonder-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-italy",
+          "word": "Italy",
+          "ipa": "/ˈɪtəli/",
+          "ipa_us": "/ˈɪtəli/",
+          "pos": "n.",
+          "cn": [
+            "意大利"
+          ],
+          "example_en": "Rome is in Italy.",
+          "example_cn": "罗马在意大利。",
+          "syllable": "It-a-ly",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/italy-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/italy-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-rome",
+          "word": "Rome",
+          "ipa": "/rəʊm/",
+          "ipa_us": "/roʊm/",
+          "pos": "n.",
+          "cn": [
+            "罗马"
+          ],
+          "example_en": "Rome is an ancient city.",
+          "example_cn": "罗马是座古城。",
+          "syllable": "Rome",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/rome-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/rome-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-venice",
+          "word": "Venice",
+          "ipa": "/ˈvenɪs/",
+          "ipa_us": "/ˈvenɪs/",
+          "pos": "n.",
+          "cn": [
+            "威尼斯"
+          ],
+          "example_en": "Venice has many boats.",
+          "example_cn": "威尼斯有很多小船。",
+          "syllable": "Ven-ice",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/venice-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/venice-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-taxi",
+          "word": "taxi",
+          "ipa": "/ˈtæksi/",
+          "ipa_us": "/ˈtæksi/",
+          "pos": "n.",
+          "cn": [
+            "出租车",
+            "的士"
+          ],
+          "example_en": "We take a taxi to the museum.",
+          "example_cn": "我们打车去博物馆。",
+          "syllable": "taxi",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/taxi-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/taxi-us.mp3",
+          "image": "media/BJ-5A/images/taxi.jpg"
+        },
+        {
+          "id": "BJ-5A-u5-un",
+          "word": "UN",
+          "ipa": "/ən/",
+          "ipa_us": "/ən/",
+          "pos": "abbr.",
+          "cn": [
+            "联合国"
+          ],
+          "example_en": "The UN works for the world.",
+          "example_cn": "联合国为世界工作。",
+          "syllable": "UN",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/un-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/un-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-new york",
+          "word": "New York",
+          "ipa": "/nu jɔrk/",
+          "ipa_us": "",
+          "pos": "phr.",
+          "cn": [
+            "纽约"
+          ],
+          "example_en": "New York is a big city.",
+          "example_cn": "纽约是个大城市。",
+          "syllable": "New York",
+          "unit": 5,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/new_york-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/new_york-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-work",
+          "word": "work",
+          "ipa": "/wɜːk/",
+          "ipa_us": "/wɜːrk/",
+          "pos": "n.",
+          "cn": [
+            "工作"
+          ],
+          "example_en": "My dad works in a hospital.",
+          "example_cn": "我爸爸在医院工作。",
+          "syllable": "work",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/work-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/work-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-popular",
+          "word": "popular",
+          "ipa": "/ˈpɒpjələ(r)/",
+          "ipa_us": "/ˈpɑːpjələr/",
+          "pos": "adj.",
+          "cn": [
+            "受欢迎的"
+          ],
+          "example_en": "Football is popular.",
+          "example_cn": "足球很受欢迎。",
+          "syllable": "pop-u-lar",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/popular-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/popular-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u5-another",
+          "word": "another",
+          "ipa": "/əˈnʌðə(r)/",
+          "ipa_us": "/əˈnʌðər/",
+          "pos": "det.",
+          "cn": [
+            "再加一个的"
+          ],
+          "example_en": "I want another cup of tea.",
+          "example_cn": "我还想再来一杯茶。",
+          "syllable": "an-oth-er",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/another-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/another-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit Seven Sports Around the World",
+      "words": [
+        {
+          "id": "BJ-5A-u6-badminton",
+          "word": "badminton",
+          "ipa": "/ˈbædmɪntən/",
+          "ipa_us": "/ˈbædmɪntən/",
+          "pos": "n.",
+          "cn": [
+            "羽毛球"
+          ],
+          "example_en": "I play badminton with my dad.",
+          "example_cn": "我和爸爸打羽毛球。",
+          "syllable": "bad-minton",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/badminton-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/badminton-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-hit",
+          "word": "hit",
+          "ipa": "/hɪt/",
+          "ipa_us": "/hɪt/",
+          "pos": "v.",
+          "cn": [
+            "打",
+            "击"
+          ],
+          "example_en": "Hit the ball hard.",
+          "example_cn": "用力击球。",
+          "syllable": "hit",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/hit-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/hit-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-miss",
+          "word": "miss",
+          "ipa": "/mɪs/",
+          "ipa_us": "/mɪs/",
+          "pos": "v.",
+          "cn": [
+            "错过"
+          ],
+          "example_en": "Don't miss the train.",
+          "example_cn": "别错过火车。",
+          "syllable": "miss",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/miss-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/miss-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-british",
+          "word": "British",
+          "ipa": "/ˈbrɪtɪʃ/",
+          "ipa_us": "/ˈbrɪtɪʃ/",
+          "pos": "n.",
+          "cn": [
+            "英国人"
+          ],
+          "example_en": "My friend is British.",
+          "example_cn": "我的朋友是英国人。",
+          "syllable": "Brit-ish",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/british-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/british-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-much",
+          "word": "much",
+          "ipa": "/mʌtʃ/",
+          "ipa_us": "/mʌtʃ/",
+          "pos": "det.",
+          "cn": [
+            "很多",
+            "非常"
+          ],
+          "example_en": "I have much homework today.",
+          "example_cn": "我今天有很多作业。",
+          "syllable": "much",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/much-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/much-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-tennis",
+          "word": "tennis",
+          "ipa": "/ˈtenɪs/",
+          "ipa_us": "/ˈtenɪs/",
+          "pos": "n.",
+          "cn": [
+            "网球"
+          ],
+          "example_en": "We play tennis on Sunday.",
+          "example_cn": "我们星期天打网球。",
+          "syllable": "ten-nis",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/tennis-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/tennis-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-lesson",
+          "word": "lesson",
+          "ipa": "/ˈles(ə)n/",
+          "ipa_us": "/ˈles(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "一节课",
+            "一堂课"
+          ],
+          "example_en": "We have a music lesson.",
+          "example_cn": "我们有一节音乐课。",
+          "syllable": "les-son",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/lesson-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/lesson-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-team",
+          "word": "team",
+          "ipa": "/tiːm/",
+          "ipa_us": "/tiːm/",
+          "pos": "n.",
+          "cn": [
+            "运动队",
+            "（工作）队/组"
+          ],
+          "example_en": "Our team is strong.",
+          "example_cn": "我们的队很强。",
+          "syllable": "team",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/team-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/team-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-news",
+          "word": "news",
+          "ipa": "/njuːz/",
+          "ipa_us": "/nuːz/",
+          "pos": "n.",
+          "cn": [
+            "新闻"
+          ],
+          "example_en": "I watch the news with Dad.",
+          "example_cn": "我和爸爸看新闻。",
+          "syllable": "news",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/news-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/news-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-skiing",
+          "word": "skiing",
+          "ipa": "/ˈskiːɪŋ/",
+          "ipa_us": "/ˈskiːɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "滑雪"
+          ],
+          "example_en": "We go skiing in winter.",
+          "example_cn": "冬天我们去滑雪。",
+          "syllable": "ski-ing",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/skiing-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/skiing-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-ice hockey",
+          "word": "ice hockey",
+          "ipa": "/ˈaɪs hɒki/",
+          "ipa_us": "/ˈaɪs hɒki/",
+          "pos": "n.",
+          "cn": [
+            "冰球"
+          ],
+          "example_en": "Ice hockey is popular in Canada.",
+          "example_cn": "冰球在加拿大很受欢迎。",
+          "syllable": "ice hock-ey",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/ice_hockey-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/ice_hockey-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-age",
+          "word": "age",
+          "ipa": "/eɪdʒ/",
+          "ipa_us": "/eɪdʒ/",
+          "pos": "n.",
+          "cn": [
+            "年龄",
+            "时期"
+          ],
+          "example_en": "What is your age?",
+          "example_cn": "你多大了？",
+          "syllable": "age",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/age-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/age-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-medal",
+          "word": "medal",
+          "ipa": "/ˈmed(ə)l/",
+          "ipa_us": "/ˈmed(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "奖牌",
+            "奖章",
+            "勋章"
+          ],
+          "example_en": "She wins a gold medal.",
+          "example_cn": "她赢得一枚金牌。",
+          "syllable": "med-al",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/medal-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/medal-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-olympics",
+          "word": "Olympics",
+          "ipa": "/əˈlɪmpɪks/",
+          "ipa_us": "/əˌlɪmpɪks/",
+          "pos": "n.",
+          "cn": [
+            "（= the Olympic Games）奥林匹克运动会"
+          ],
+          "example_en": "The Olympics are exciting.",
+          "example_cn": "奥运会令人兴奋。",
+          "syllable": "O-lym-pics",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/olympics-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/olympics-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-exciting",
+          "word": "exciting",
+          "ipa": "/ɪkˈsaɪtɪŋ/",
+          "ipa_us": "/ɪkˈsaɪtɪŋ/",
+          "pos": "adj.",
+          "cn": [
+            "令人兴奋的",
+            "令人激动的"
+          ],
+          "example_en": "The game is exciting.",
+          "example_cn": "这场比赛很精彩。",
+          "syllable": "ex-cit-ing",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/exciting-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/exciting-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-single",
+          "word": "single",
+          "ipa": "/ˈsɪŋɡ(ə)l/",
+          "ipa_us": "/ˈsɪŋɡ(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "单个的"
+          ],
+          "example_en": "She plays single.",
+          "example_cn": "她打单打。",
+          "syllable": "sin-gle",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/single-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/single-us.mp3"
+        },
+        {
+          "id": "BJ-5A-u6-double",
+          "word": "double",
+          "ipa": "/ˈdʌb(ə)l/",
+          "ipa_us": "/ˈdʌb(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "双的"
+          ],
+          "example_en": "They play double.",
+          "example_cn": "他们打双打。",
+          "syllable": "dou-ble",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "5年级上",
+            "L2",
+            "词表",
+            "BJ-5A"
+          ],
+          "unit_inferred": true,
+          "audio_uk": "media/BJ-5A/audio/double-uk.mp3",
+          "audio_us": "media/BJ-5A/audio/double-us.mp3"
+        }
+      ]
+    }
+  ],
+  "_note": "源：英语朗读宝 bjb_danci 页面（含 Unit 标记，已据此分组）+ Youdao jsonapi 补音标/词性/例句；词典无词条时用 CMU 词典按词拼读（ipa_source=cmu）。 单元按词序+单元标题推断切分（unit_inferred=true），非教材原标注。 单元按语义线索推断归位（unit_inferred=true），非教材原标注。"
+}

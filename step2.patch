@@ -1,0 +1,1001 @@
+From 8394d264f3b8277d73de0ea4d4d840ac48f9511b Mon Sep 17 00:00:00 2001
+From: robb <robbliu@gmail.com>
+Date: Sat, 28 Nov 2026 14:34:07 +0800
+Subject: [PATCH] =?UTF-8?q?Viki=20Step2:=20=E8=AE=BE=E7=BD=AE=E9=A1=B5?=
+ =?UTF-8?q?=E6=94=B9=20Compose=EF=BC=88=E6=9A=96=E6=A9=99=E4=B8=BB?=
+ =?UTF-8?q?=E9=A2=98=EF=BC=89+=20=E5=A4=8D=E4=B9=A0=E9=A1=B5=E5=9B=9B?=
+ =?UTF-8?q?=E6=A1=A3=E6=8C=89=E9=92=AE=E6=8D=A2=E8=82=A4?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+设置页整体换成 Compose（VikiSettingsFragment 只挂 ComposeView），保留家长锁/上报异常/版本许可逻辑；复习页四档按钮底色、显示答案胶囊、顶栏改 cream。
+---
+ .../anki/preferences/VikiSettingsFragment.kt  | 219 +------
+ .../ichi2/anki/viki/ui/VikiSettingsScreen.kt  | 542 ++++++++++++++++++
+ .../src/main/res/drawable/viki_ans_again.xml  |   7 +
+ .../src/main/res/drawable/viki_ans_easy.xml   |   7 +
+ .../src/main/res/drawable/viki_ans_good.xml   |   7 +
+ .../src/main/res/drawable/viki_ans_hard.xml   |   7 +
+ .../main/res/drawable/viki_show_answer_bg.xml |   6 +
+ .../include_reviewer_answer_buttons.xml       |  28 +-
+ .../res/layout/include_reviewer_topbar.xml    |   2 +-
+ 9 files changed, 626 insertions(+), 199 deletions(-)
+ create mode 100644 AnkiDroid/src/main/java/com/ichi2/anki/viki/ui/VikiSettingsScreen.kt
+ create mode 100644 AnkiDroid/src/main/res/drawable/viki_ans_again.xml
+ create mode 100644 AnkiDroid/src/main/res/drawable/viki_ans_easy.xml
+ create mode 100644 AnkiDroid/src/main/res/drawable/viki_ans_good.xml
+ create mode 100644 AnkiDroid/src/main/res/drawable/viki_ans_hard.xml
+ create mode 100644 AnkiDroid/src/main/res/drawable/viki_show_answer_bg.xml
+
+diff --git a/AnkiDroid/src/main/java/com/ichi2/anki/preferences/VikiSettingsFragment.kt b/AnkiDroid/src/main/java/com/ichi2/anki/preferences/VikiSettingsFragment.kt
+index df9af2d1da..20e7e87d5a 100644
+--- a/AnkiDroid/src/main/java/com/ichi2/anki/preferences/VikiSettingsFragment.kt
++++ b/AnkiDroid/src/main/java/com/ichi2/anki/preferences/VikiSettingsFragment.kt
+@@ -1,194 +1,37 @@
+ // SPDX-License-Identifier: GPL-3.0-or-later
+-// Viki Words：设置页（UI_SPEC §6.1 A 组可见项 + D 组上报异常提示）
++// Viki Words：设置页入口 Fragment —— 只负责把 Compose 版设置页挂到 PreferencesFragment 的容器里
+ package com.ichi2.anki.preferences
+ 
+-import android.content.Intent
+-import android.net.Uri
+-import android.text.InputType
+-import android.widget.EditText
+-import androidx.preference.ListPreference
+-import androidx.preference.Preference
+-import androidx.preference.PreferenceManager
+-import androidx.preference.SwitchPreferenceCompat
+-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+-import com.ichi2.anki.BuildConfig
+-import com.ichi2.anki.R
+-import com.ichi2.anki.report.WordReport
+-import timber.log.Timber
+-
+-class VikiSettingsFragment : SettingsFragment() {
+-    override val analyticsScreenNameConstant: String
+-        get() = "prefs.viki"
+-
+-    override val preferenceResource: Int
+-        get() = R.xml.preferences_viki
+-
+-    private val appPrefs
+-        get() = PreferenceManager.getDefaultSharedPreferences(requireContext())
+-
+-    override fun initSubscreen() {
+-        initDailyLimit()
+-        initParentLockedList(R.string.viki_deck_preset_key)
+-        initParentLockedList(R.string.viki_new_per_day_key)
+-        initBlockWhenDone()
+-        initDarkMode()
+-        initReportHealth()
+-        initVersionAndLicense()
+-    }
+-
+-    /** 深色模式：直接复用 Anki 的 appTheme（跟随系统/常亮/常暗），改完重建 Activity 生效 */
+-    private fun initDarkMode() {
+-        val pref = requirePreference<ListPreference>(R.string.app_theme_key)
+-        pref.setOnPreferenceChangeListener { _, newValue ->
+-            val value = newValue as? String ?: return@setOnPreferenceChangeListener false
+-            // 写完后重建当前 Activity，由 AnkiActivity 重新应用主题
+-            appPrefs.edit().putString(pref.key, value).apply()
+-            requireActivity().recreate()
+-            false
+-        }
+-    }
+-
+-    // ------------------------------------------------------------ 每日时长上限
+-
+-    private fun initDailyLimit() {
+-        val pref = requirePreference<ListPreference>(R.string.viki_daily_limit_key)
+-        // 旧的 Int 值（写在 viki_word_report 里）只在设置页首次打开时迁移一次
+-        if (!appPrefs.contains(pref.key)) {
+-            val legacy =
+-                requireContext()
+-                    .getSharedPreferences("viki_word_report", android.content.Context.MODE_PRIVATE)
+-                    .getInt(pref.key, -1)
+-            if (legacy >= 0) {
+-                pref.value = legacy.toString()
+-                Timber.i("Viki: 迁移旧每日上限 %d 分钟", legacy)
+-            }
+-        }
+-        // 家长锁：改上限也要密码
+-        pref.setOnPreferenceChangeListener { _, newValue ->
+-            val value = newValue as? String ?: return@setOnPreferenceChangeListener false
+-            askParentPin { ok ->
+-                if (ok) {
+-                    appPrefs.edit().putString(pref.key, value).apply()
+-                    pref.value = value
+-                }
+-            }
+-            false
+-        }
+-    }
+-
+-    /** 每日新词 / 三档预设同样属于「家长锁」范围（§6.1 A） */
+-    private fun initParentLockedList(
+-        keyRes: Int,
+-        onApply: (ListPreference, String) -> Unit = { p, v -> p.value = v },
+-    ) {
+-        val pref = requirePreference<ListPreference>(keyRes)
+-        pref.setOnPreferenceChangeListener { _, newValue ->
+-            val value = newValue as? String ?: return@setOnPreferenceChangeListener false
+-            askParentPin { ok ->
+-                if (ok) onApply(pref, value)
+-            }
+-            false
+-        }
+-    }
+-
+-    // ------------------------------------------------------------ 到点锁定（家长锁）
+-
+-    private fun initBlockWhenDone() {
+-        val pref = requirePreference<SwitchPreferenceCompat>(R.string.viki_block_when_done_key)
+-        pref.setOnPreferenceChangeListener { _, newValue ->
+-            val target = newValue as? Boolean ?: false
+-            // 返回 false：不让控件自己改，等密码通过后由我们写入并刷新勾选态
+-            askParentPin { ok ->
+-                if (ok) {
+-                    appPrefs.edit().putBoolean(pref.key, target).apply()
+-                    pref.isChecked = target
+-                }
+-            }
+-            false
+-        }
+-    }
+-
+-    /**
+-     * 家长密码：首次使用时要求设置 4 位数字，之后校验。
+-     * 密码存在 Anki 默认 SharedPreferences 的 `viki_parent_pin`。
+-     */
+-    private fun askParentPin(onResult: (Boolean) -> Unit) {
+-        val stored = appPrefs.getString(getString(R.string.viki_parent_pin_key), null)
+-        val setting = stored.isNullOrEmpty()
+-        val input =
+-            EditText(requireContext()).apply {
+-                inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+-                hint = if (setting) "4 位数字" else ""
+-                setPadding(48, 32, 48, 32)
+-            }
+-        MaterialAlertDialogBuilder(requireContext())
+-            .setTitle(R.string.viki_pin_title)
+-            .setMessage(if (setting) R.string.viki_pin_set_message else R.string.viki_pin_verify_message)
+-            .setView(input)
+-            .setPositiveButton(android.R.string.ok) { _, _ ->
+-                val text = input.text.toString().trim()
+-                if (!text.matches(Regex("\\d{4}"))) {
+-                    toast(getString(R.string.viki_pin_invalid))
+-                    onResult(false)
+-                    return@setPositiveButton
+-                }
+-                if (setting) {
+-                    appPrefs.edit().putString(getString(R.string.viki_parent_pin_key), text).apply()
+-                    toast("家长密码已设置")
+-                    onResult(true)
+-                } else if (text == stored) {
+-                    onResult(true)
+-                } else {
+-                    toast(getString(R.string.viki_pin_wrong))
+-                    onResult(false)
+-                }
+-            }.setNegativeButton(android.R.string.cancel) { _, _ -> onResult(false) }
+-            .setCancelable(false)
+-            .show()
+-    }
+-
+-    // ------------------------------------------------------------ 上报异常（§6.1 D）
+-
+-    private fun initReportHealth() {
+-        val pref = requirePreference<Preference>(R.string.viki_report_health_key)
+-        val streak = WordReport.unknownStreak(requireContext())
+-        pref.isVisible = streak >= 3
+-        if (!pref.isVisible) return
+-        pref.summary = "连续 $streak 次未拿到回执"
+-        pref.setOnPreferenceClickListener {
+-            val pending = WordReport.pendingCount(requireContext())
+-            MaterialAlertDialogBuilder(requireContext())
+-                .setTitle(R.string.viki_report_health_title)
+-                .setMessage("待续传会话：$pending 条\n这些数据都在本机留存，重发不影响学习记录。")
+-                .setPositiveButton("立即重发") { _, _ ->
+-                    WordReport.retryNow(requireContext())
+-                    toast("已尝试重发，稍后回到这里查看状态")
+-                    pref.isVisible = WordReport.unknownStreak(requireContext()) >= 3
+-                }.setNegativeButton(android.R.string.cancel, null)
+-                .show()
+-            true
+-        }
+-    }
+-
+-    // ------------------------------------------------------------ 版本 / 许可
+-
+-    private fun initVersionAndLicense() {
+-        requirePreference<Preference>(R.string.viki_version_key).apply {
+-            summary = "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）"
+-        }
+-        requirePreference<Preference>(R.string.viki_license_key).setOnPreferenceClickListener {
+-            runCatching {
+-                startActivity(
+-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html")),
++import android.os.Bundle
++import android.view.LayoutInflater
++import android.view.View
++import android.view.ViewGroup
++import androidx.compose.ui.platform.ComposeView
++import androidx.compose.ui.platform.ViewCompositionStrategy
++import androidx.fragment.app.Fragment
++import com.ichi2.anki.viki.ui.VikiSettingsScreen
++
++/**
++ * 原来是 PreferenceFragmentCompat（`preferences_viki.xml`）。
++ * 现在整页换成 Compose（暖橙主题），入口与导航路径不变：
++ * `preference_headers.xml` 的 HeaderPreference 带 `android:fragment`，
++ * `PreferencesFragment.onPreferenceStartFragment` 按类名加载任意 Fragment 到 `R.id.settings_container`。
++ *
++ * `res/xml/preferences_viki.xml` 仍留在仓库里，作为文案与 key 的对照，不再被加载。
++ */
++class VikiSettingsFragment : Fragment() {
++    override fun onCreateView(
++        inflater: LayoutInflater,
++        container: ViewGroup?,
++        savedInstanceState: Bundle?,
++    ): View =
++        ComposeView(requireContext()).apply {
++            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
++            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
++            setContent {
++                VikiSettingsScreen(
++                    onBack = { requireActivity().onBackPressedDispatcher.onBackPressed() },
+                 )
+-            }.onFailure { Timber.w(it, "打不开许可证页面") }
+-            true
++            }
+         }
+-    }
+-
+-    private fun toast(msg: String) {
+-        android.widget.Toast
+-            .makeText(requireContext(), msg, android.widget.Toast.LENGTH_SHORT)
+-            .show()
+-    }
+ }
+diff --git a/AnkiDroid/src/main/java/com/ichi2/anki/viki/ui/VikiSettingsScreen.kt b/AnkiDroid/src/main/java/com/ichi2/anki/viki/ui/VikiSettingsScreen.kt
+new file mode 100644
+index 0000000000..07fa647c2a
+--- /dev/null
++++ b/AnkiDroid/src/main/java/com/ichi2/anki/viki/ui/VikiSettingsScreen.kt
+@@ -0,0 +1,542 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++package com.ichi2.anki.viki.ui
++
++import android.app.Activity
++import android.content.ActivityNotFoundException
++import android.content.Context
++import android.content.Intent
++import android.net.Uri
++import androidx.compose.foundation.clickable
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.heightIn
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.text.KeyboardOptions
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material3.AlertDialog
++import androidx.compose.material3.ExperimentalMaterial3Api
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.OutlinedTextField
++import androidx.compose.material3.RadioButton
++import androidx.compose.material3.Scaffold
++import androidx.compose.material3.Switch
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.material3.TopAppBar
++import androidx.compose.material3.TopAppBarDefaults
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.input.KeyboardType
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import androidx.preference.PreferenceManager
++import com.ichi2.anki.BuildConfig
++import com.ichi2.anki.R
++import com.ichi2.anki.report.WordReport
++
++private const val DAILY_LIMIT_KEY = "viki_daily_limit_min"
++private const val PRESET_KEY = "viki_deck_preset"
++private const val NEW_PER_DAY_KEY = "viki_new_per_day"
++private const val BLOCK_KEY = "viki_block_when_done"
++private const val SOUND_KEY = "viki_sound_enabled"
++private const val PIN_KEY = "viki_parent_pin"
++private const val APP_THEME_KEY = "appTheme"
++private const val KEEP_SCREEN_ON_KEY = "keepScreenOn"
++
++private data class OptionRequest(
++    val title: String,
++    val values: Array<String>,
++    val labels: Array<String>,
++    val current: String,
++    val onPick: (String) -> Unit,
++)
++
++/**
++ * Viki 设置页（Compose 版，替换原来的 preference XML 列表）。
++ *
++ * 只放 §6.1 A 组可见项 + 关于；Anki 原始设置仍隐藏。
++ * 「评分方式」暂不出现：手动/自动两档必须等复习页支持自动映射后再上，
++ * 否则就是一个切了没效果的假开关。
++ */
++@OptIn(ExperimentalMaterial3Api::class)
++@Composable
++fun VikiSettingsScreen(onBack: () -> Unit) {
++    VikiTheme {
++        val ctx = LocalContext.current
++        val prefs = remember { PreferenceManager.getDefaultSharedPreferences(ctx) }
++        // 老版本把每日上限写成 Int 放在 viki_word_report 里，这里保留一次性迁移（只补缺）
++        remember { migrateLegacyDailyLimit(ctx, prefs) }
++        // 改完一个值 +1，触发整页重读（设置项不多，比逐项 remember 少踩漏刷新的坑）
++        var revision by remember { mutableIntStateOf(0) }
++        var optionRequest by remember { mutableStateOf<OptionRequest?>(null) }
++        var pinState by remember { mutableStateOf<PinRequest?>(null) }
++        val colors = MaterialTheme.vikiColors
++        val dims = MaterialTheme.vikiDimens
++
++        fun putString(key: String, value: String) {
++            prefs.edit().putString(key, value).apply()
++            revision++
++        }
++
++        fun putBoolean(key: String, value: Boolean) {
++            prefs.edit().putBoolean(key, value).apply()
++            revision++
++        }
++
++        /** 家长锁：密码通过（或首次设定完成）后才执行 action */
++        fun withParentPin(action: () -> Unit) {
++            pinState = PinRequest(action)
++        }
++
++        fun openOptions(
++            title: String,
++            valuesRes: Int,
++            labelsRes: Int,
++            key: String,
++            fallback: String,
++            gated: Boolean,
++        ) {
++            val values = ctx.resources.getStringArray(valuesRes)
++            val labels = ctx.resources.getStringArray(labelsRes)
++            val current = prefs.getString(key, fallback) ?: fallback
++            optionRequest =
++                OptionRequest(title, values, labels, current) { picked ->
++                    if (gated) {
++                        withParentPin { putString(key, picked) }
++                    } else {
++                        putString(key, picked)
++                    }
++                }
++        }
++
++        val streak = remember(revision) { WordReport.unknownStreak(ctx) }
++        val pendingReports = remember(revision) { WordReport.pendingCount(ctx) }
++
++        Scaffold(
++            containerColor = colors.background,
++            topBar = {
++                TopAppBar(
++                    title = {
++                        Text(
++                            text = ctx.getString(R.string.viki_settings_title),
++                            style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 22.sp),
++                            color = colors.textPrimary,
++                        )
++                    },
++                    navigationIcon = {
++                        Text(
++                            text = "‹",
++                            fontSize = 28.sp,
++                            color = colors.primary,
++                            modifier =
++                                Modifier
++                                    .clickable(onClick = onBack)
++                                    .padding(horizontal = dims.space16, vertical = dims.space4),
++                        )
++                    },
++                    colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background),
++                )
++            },
++        ) { padding ->
++            Column(
++                modifier =
++                    Modifier
++                        .fillMaxSize()
++                        .padding(padding)
++                        .verticalScroll(rememberScrollState())
++                        .padding(horizontal = dims.screenEdge, vertical = dims.space8),
++                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
++            ) {
++                SectionTitle(ctx.getString(R.string.viki_cat_study))
++
++                if (streak >= 3) {
++                    VikiCard {
++                        Row(verticalAlignment = Alignment.CenterVertically) {
++                            Column(modifier = Modifier.weight(1f)) {
++                                Text(
++                                    text = "同步异常，数据已本地留存",
++                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
++                                    color = colors.textPrimary,
++                                )
++                                Text(
++                                    text = "待续传 $pendingReports 条 · 连续 $streak 次未收到回执",
++                                    style = MaterialTheme.vikiType.caption,
++                                    color = colors.textSecondary,
++                                )
++                            }
++                            Text(
++                                text = "立即重发",
++                                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
++                                color = colors.primary,
++                                modifier =
++                                    Modifier
++                                        .clickable {
++                                            WordReport.retryNow(ctx)
++                                            revision++
++                                        }.padding(dims.space8),
++                            )
++                        }
++                    }
++                }
++
++                ValueRow(
++                    title = ctx.getString(R.string.viki_daily_limit_title),
++                    summary = ctx.getString(R.string.viki_daily_limit_summary),
++                    value = labelFor(ctx, R.array.viki_daily_limit_values, R.array.viki_daily_limit_entries, prefs.getString(DAILY_LIMIT_KEY, "30") ?: "30"),
++                    onClick = {
++                        openOptions(
++                            ctx.getString(R.string.viki_daily_limit_title),
++                            R.array.viki_daily_limit_values,
++                            R.array.viki_daily_limit_entries,
++                            DAILY_LIMIT_KEY,
++                            "30",
++                            gated = true,
++                        )
++                    },
++                )
++
++                ValueRow(
++                    title = ctx.getString(R.string.viki_deck_preset_title),
++                    summary = ctx.getString(R.string.viki_deck_preset_summary),
++                    value = labelFor(ctx, R.array.viki_preset_values, R.array.viki_preset_entries, prefs.getString(PRESET_KEY, "standard") ?: "standard"),
++                    onClick = {
++                        openOptions(
++                            ctx.getString(R.string.viki_deck_preset_title),
++                            R.array.viki_preset_values,
++                            R.array.viki_preset_entries,
++                            PRESET_KEY,
++                            "standard",
++                            gated = true,
++                        )
++                    },
++                )
++
++                ValueRow(
++                    title = ctx.getString(R.string.viki_new_per_day_title),
++                    summary = ctx.getString(R.string.viki_new_per_day_summary),
++                    value = labelFor(ctx, R.array.viki_new_per_day_values, R.array.viki_new_per_day_entries, prefs.getString(NEW_PER_DAY_KEY, "20") ?: "20"),
++                    onClick = {
++                        openOptions(
++                            ctx.getString(R.string.viki_new_per_day_title),
++                            R.array.viki_new_per_day_values,
++                            R.array.viki_new_per_day_entries,
++                            NEW_PER_DAY_KEY,
++                            "20",
++                            gated = true,
++                        )
++                    },
++                )
++
++                SwitchRow(
++                    title = ctx.getString(R.string.viki_block_when_done_title),
++                    summary = ctx.getString(R.string.viki_block_when_done_summary),
++                    checked = prefs.getBoolean(BLOCK_KEY, false),
++                    onCheckedChange = { target -> withParentPin { putBoolean(BLOCK_KEY, target) } },
++                )
++
++                SwitchRow(
++                    title = ctx.getString(R.string.viki_sound_enabled_title),
++                    summary = ctx.getString(R.string.viki_sound_enabled_summary),
++                    checked = prefs.getBoolean(SOUND_KEY, true),
++                    onCheckedChange = { target -> putBoolean(SOUND_KEY, target) },
++                )
++
++                ValueRow(
++                    title = ctx.getString(R.string.viki_dark_mode_title),
++                    summary = "只切明暗，暖橙主色不变",
++                    value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
++                    onClick = { optionRequest = themeRequest(ctx) },
++                )
++
++                SwitchRow(
++                    title = ctx.getString(R.string.viki_keep_screen_on_title),
++                    summary = ctx.getString(R.string.viki_keep_screen_on_summary),
++                    checked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
++                    onCheckedChange = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
++                )
++
++                SectionTitle(ctx.getString(R.string.viki_cat_about))
++
++                ValueRow(
++                    title = ctx.getString(R.string.viki_version_title),
++                    summary = "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）",
++                    value = null,
++                )
++
++                ValueRow(
++                    title = ctx.getString(R.string.viki_license_title),
++                    summary = ctx.getString(R.string.viki_license_summary),
++                    value = "GPL-3.0",
++                    onClick = { openLicense(ctx) },
++                )
++
++                Text(
++                    text = "学习参数（新卡/复习上限、学习步骤、间隔系数）由「学习强度预设」统一写入，不单独暴露数值。",
++                    style = MaterialTheme.vikiType.caption,
++                    color = colors.textTertiary,
++                    modifier = Modifier.padding(top = dims.space8, bottom = dims.space24),
++                )
++            }
++        }
++
++        optionRequest?.let { req ->
++            OptionDialog(
++                request = req,
++                onDismiss = { optionRequest = null },
++                onPicked = { picked ->
++                    optionRequest = null
++                    if (picked != req.current) req.onPick(picked)
++                },
++            )
++        }
++
++        pinState?.let { req ->
++            val stored = prefs.getString(PIN_KEY, null)
++            ParentPinDialog(
++                isSetup = stored.isNullOrEmpty(),
++                onDismiss = { pinState = null },
++                onConfirm = { entered ->
++                    if (stored.isNullOrEmpty()) {
++                        prefs.edit().putString(PIN_KEY, entered).apply()
++                        pinState = null
++                        req.action()
++                        true
++                    } else if (entered == stored) {
++                        pinState = null
++                        req.action()
++                        true
++                    } else {
++                        false
++                    }
++                },
++            )
++        }
++    }
++}
++
++private fun migrateLegacyDailyLimit(
++    ctx: Context,
++    prefs: android.content.SharedPreferences,
++) {
++    if (prefs.contains(DAILY_LIMIT_KEY)) return
++    val legacy = ctx.getSharedPreferences("viki_word_report", Context.MODE_PRIVATE).getInt(DAILY_LIMIT_KEY, -1)
++    if (legacy >= 0) {
++        prefs.edit().putString(DAILY_LIMIT_KEY, legacy.toString()).apply()
++    }
++}
++
++private class PinRequest(val action: () -> Unit)
++
++@Composable
++private fun SectionTitle(text: String) {
++    Text(
++        text = text,
++        style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 18.sp),
++        color = MaterialTheme.vikiColors.textSecondary,
++        modifier = Modifier.padding(top = MaterialTheme.vikiDimens.space8, start = MaterialTheme.vikiDimens.space4),
++    )
++}
++
++@Composable
++private fun SwitchRow(
++    title: String,
++    summary: String,
++    checked: Boolean,
++    onCheckedChange: (Boolean) -> Unit,
++) {
++    VikiCard {
++        Row(verticalAlignment = Alignment.CenterVertically) {
++            Column(modifier = Modifier.weight(1f)) {
++                Text(
++                    text = title,
++                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
++                    color = MaterialTheme.vikiColors.textPrimary,
++                )
++                Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
++            }
++            Switch(checked = checked, onCheckedChange = onCheckedChange)
++        }
++    }
++}
++
++@Composable
++private fun ValueRow(
++    title: String,
++    summary: String,
++    value: String?,
++    onClick: (() -> Unit)? = null,
++) {
++    VikiCard(modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier) {
++        Row(verticalAlignment = Alignment.CenterVertically) {
++            Column(modifier = Modifier.weight(1f)) {
++                Text(
++                    text = title,
++                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
++                    color = MaterialTheme.vikiColors.textPrimary,
++                )
++                Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
++            }
++            if (value != null) {
++                Text(
++                    text = value,
++                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
++                    color = MaterialTheme.vikiColors.primaryDark,
++                )
++            }
++        }
++    }
++}
++
++@Composable
++private fun ParentPinDialog(
++    isSetup: Boolean,
++    onDismiss: () -> Unit,
++    onConfirm: (String) -> Boolean,
++) {
++    var text by remember { mutableStateOf("") }
++    var error by remember { mutableStateOf(false) }
++    AlertDialog(
++        onDismissRequest = onDismiss,
++        title = {
++            Text(
++                text = if (isSetup) "设置家长密码" else "请输入家长密码",
++                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 20.sp),
++            )
++        },
++        text = {
++            Column {
++                Text(
++                    text = if (isSetup) "首次使用需要设 4 位数字密码，之后改学习设置都要验证。" else "4 位数字密码，用于保护学习设置。",
++                    style = MaterialTheme.vikiType.caption,
++                    color = MaterialTheme.vikiColors.textSecondary,
++                )
++                OutlinedTextField(
++                    value = text,
++                    onValueChange = { input ->
++                        text = input.filter { it.isDigit() }.take(4)
++                        error = false
++                    },
++                    singleLine = true,
++                    isError = error,
++                    label = { Text("4 位数字") },
++                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
++                    modifier = Modifier.padding(top = MaterialTheme.vikiDimens.space12),
++                )
++                if (error) {
++                    Text(
++                        text = "密码不对，再试一次",
++                        style = MaterialTheme.vikiType.caption,
++                        color = MaterialTheme.vikiColors.errorSoft,
++                        modifier = Modifier.padding(top = MaterialTheme.vikiDimens.space4),
++                    )
++                }
++            }
++        },
++        confirmButton = {
++            TextButton(
++                enabled = text.length == 4,
++                onClick = {
++                    if (!onConfirm(text)) {
++                        error = true
++                        text = ""
++                    }
++                },
++            ) { Text(if (isSetup) "保存" else "确认", color = MaterialTheme.vikiColors.primary) }
++        },
++        dismissButton = {
++            TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
++        },
++        containerColor = MaterialTheme.vikiColors.surface,
++    )
++}
++
++@Composable
++private fun OptionDialog(
++    request: OptionRequest,
++    onDismiss: () -> Unit,
++    onPicked: (String) -> Unit,
++) {
++    var selected by remember { mutableStateOf(request.current) }
++    AlertDialog(
++        onDismissRequest = onDismiss,
++        title = { Text(text = request.title, style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 20.sp)) },
++        text = {
++            Column(modifier = Modifier.heightIn(max = 420.dp)) {
++                request.values.forEachIndexed { index, value ->
++                    Row(
++                        verticalAlignment = Alignment.CenterVertically,
++                        modifier =
++                            Modifier
++                                .fillMaxWidth()
++                                .clickable { selected = value }
++                                .padding(vertical = MaterialTheme.vikiDimens.space4),
++                    ) {
++                        RadioButton(selected = selected == value, onClick = { selected = value })
++                        Text(text = request.labels[index], style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp))
++                    }
++                }
++            }
++        },
++        confirmButton = {
++            TextButton(onClick = { onPicked(selected) }) { Text("确定", color = MaterialTheme.vikiColors.primary) }
++        },
++        dismissButton = {
++            TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
++        },
++        containerColor = MaterialTheme.vikiColors.surface,
++    )
++}
++
++private fun themeRequest(ctx: Context): OptionRequest {
++    val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
++    val values = ctx.resources.getStringArray(R.array.app_theme_values)
++    val labels = ctx.resources.getStringArray(R.array.app_theme_labels)
++    val current = prefs.getString(APP_THEME_KEY, "0") ?: "0"
++    return OptionRequest("深色模式", values, labels, current) { picked ->
++        prefs.edit().putString(APP_THEME_KEY, picked).apply()
++        (ctx as? Activity)?.recreate()
++    }
++}
++
++private fun labelFor(
++    ctx: Context,
++    valuesRes: Int,
++    labelsRes: Int,
++    current: String,
++): String {
++    val values = ctx.resources.getStringArray(valuesRes)
++    val labels = ctx.resources.getStringArray(labelsRes)
++    val idx = values.indexOf(current)
++    return if (idx >= 0) labels[idx] else current
++}
++
++private fun themeLabel(
++    ctx: Context,
++    current: String,
++): String {
++    val values = ctx.resources.getStringArray(R.array.app_theme_values)
++    val labels = ctx.resources.getStringArray(R.array.app_theme_labels)
++    val idx = values.indexOf(current)
++    return if (idx >= 0) labels[idx] else labels.firstOrNull() ?: current
++}
++
++private fun openLicense(ctx: Context) {
++    try {
++        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html")))
++    } catch (_: ActivityNotFoundException) {
++        // 没有浏览器时静默忽略；许可链接不是必需路径
++    }
++}
+diff --git a/AnkiDroid/src/main/res/drawable/viki_ans_again.xml b/AnkiDroid/src/main/res/drawable/viki_ans_again.xml
+new file mode 100644
+index 0000000000..0cd4c35d9b
+--- /dev/null
++++ b/AnkiDroid/src/main/res/drawable/viki_ans_again.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Viki Words: 四档按钮底色（viki_ans_again） -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#FFE3DC" />
++    <corners android:radius="10dp" />
++    <stroke android:width="1dp" android:color="#E9DCD0" />
++</shape>
+diff --git a/AnkiDroid/src/main/res/drawable/viki_ans_easy.xml b/AnkiDroid/src/main/res/drawable/viki_ans_easy.xml
+new file mode 100644
+index 0000000000..d080b55dca
+--- /dev/null
++++ b/AnkiDroid/src/main/res/drawable/viki_ans_easy.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Viki Words: 四档按钮底色（viki_ans_easy） -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#DEEBF8" />
++    <corners android:radius="10dp" />
++    <stroke android:width="1dp" android:color="#E9DCD0" />
++</shape>
+diff --git a/AnkiDroid/src/main/res/drawable/viki_ans_good.xml b/AnkiDroid/src/main/res/drawable/viki_ans_good.xml
+new file mode 100644
+index 0000000000..87c0a53109
+--- /dev/null
++++ b/AnkiDroid/src/main/res/drawable/viki_ans_good.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Viki Words: 四档按钮底色（viki_ans_good） -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#DFF1DE" />
++    <corners android:radius="10dp" />
++    <stroke android:width="1dp" android:color="#E9DCD0" />
++</shape>
+diff --git a/AnkiDroid/src/main/res/drawable/viki_ans_hard.xml b/AnkiDroid/src/main/res/drawable/viki_ans_hard.xml
+new file mode 100644
+index 0000000000..7eb7baf846
+--- /dev/null
++++ b/AnkiDroid/src/main/res/drawable/viki_ans_hard.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Viki Words: 四档按钮底色（viki_ans_hard） -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#F0EAE4" />
++    <corners android:radius="10dp" />
++    <stroke android:width="1dp" android:color="#E9DCD0" />
++</shape>
+diff --git a/AnkiDroid/src/main/res/drawable/viki_show_answer_bg.xml b/AnkiDroid/src/main/res/drawable/viki_show_answer_bg.xml
+new file mode 100644
+index 0000000000..43dcb11323
+--- /dev/null
++++ b/AnkiDroid/src/main/res/drawable/viki_show_answer_bg.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Viki Words: 主操作按钮（显示答案）橙底胶囊 -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#FF8A3D" />
++    <corners android:radius="24dp" />
++</shape>
+diff --git a/AnkiDroid/src/main/res/layout/include_reviewer_answer_buttons.xml b/AnkiDroid/src/main/res/layout/include_reviewer_answer_buttons.xml
+index 8781c1c5ba..5443727997 100644
+--- a/AnkiDroid/src/main/res/layout/include_reviewer_answer_buttons.xml
++++ b/AnkiDroid/src/main/res/layout/include_reviewer_answer_buttons.xml
+@@ -59,7 +59,7 @@
+ 
+             <LinearLayout
+                 style="@style/FooterButton"
+-                android:background="?attr/answerButtonRef"
++                android:background="@drawable/viki_ans_again"
+                 android:id="@+id/flashcard_layout_ease1"
+                 android:nextFocusRight="@id/flashcard_layout_ease2"
+                 android:layout_width="0dip"
+@@ -72,17 +72,19 @@
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/nextTime1"
+                     style="@style/AgainButtonTimeStyle"
++                    android:textColor="@color/viki_ink"
+                     tools:text="&lt; 10 min" />
+ 
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/ease1"
+                     android:text="@string/ease_button_again"
+-                    style="@style/AgainButtonEaseStyle"/>
++                    style="@style/AgainButtonEaseStyle"
++                    android:textColor="@color/viki_ink"/>
+             </LinearLayout>
+ 
+             <LinearLayout
+                 style="@style/FooterButton"
+-                android:background="?attr/answerButtonRef"
++                android:background="@drawable/viki_ans_hard"
+                 android:id="@+id/flashcard_layout_ease2"
+                 android:nextFocusRight="@id/flashcard_layout_ease3"
+                 android:nextFocusLeft="@id/flashcard_layout_ease1"
+@@ -96,17 +98,19 @@
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/nextTime2"
+                     style="@style/HardButtonTimeStyle"
++                    android:textColor="@color/viki_ink"
+                     tools:text="2 d" />
+ 
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/ease2"
+                     android:text="@string/ease_button_hard"
+-                    style="@style/HardButtonEaseStyle" />
++                    style="@style/HardButtonEaseStyle"
++                    android:textColor="@color/viki_ink" />
+             </LinearLayout>
+ 
+             <LinearLayout
+                 style="@style/FooterButton"
+-                android:background="?attr/answerButtonRef"
++                android:background="@drawable/viki_ans_good"
+                 android:id="@+id/flashcard_layout_ease3"
+                 android:nextFocusRight="@id/flashcard_layout_ease4"
+                 android:nextFocusLeft="@id/flashcard_layout_ease2"
+@@ -120,17 +124,19 @@
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/nextTime3"
+                     style="@style/GoodButtonTimeStyle"
++                    android:textColor="@color/viki_ink"
+                     tools:text="3 d" />
+ 
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/ease3"
+                     android:text="@string/ease_button_good"
+-                    style="@style/GoodButtonEaseStyle"/>
++                    style="@style/GoodButtonEaseStyle"
++                    android:textColor="@color/viki_ink"/>
+             </LinearLayout>
+ 
+             <LinearLayout
+                 style="@style/FooterButton"
+-                android:background="?attr/answerButtonRef"
++                android:background="@drawable/viki_ans_easy"
+                 android:id="@+id/flashcard_layout_ease4"
+                 android:nextFocusLeft="@id/flashcard_layout_ease3"
+                 android:layout_width="0dip"
+@@ -143,12 +149,14 @@
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/nextTime4"
+                     style="@style/EasyButtonTimeStyle"
++                    android:textColor="@color/viki_ink"
+                     tools:text="4 d" />
+ 
+                 <com.ichi2.ui.FixedTextView
+                     android:id="@+id/ease4"
+                     android:text="@string/ease_button_easy"
+-                    style="@style/EasyButtonEaseStyle" />
++                    style="@style/EasyButtonEaseStyle"
++                    android:textColor="@color/viki_ink" />
+             </LinearLayout>
+         </LinearLayout>
+ 
+@@ -158,7 +166,7 @@
+             android:layout_height="?minTouchTargetSize"
+             android:orientation="vertical"
+             android:focusable="true"
+-            android:background="?attr/answerButtonRef"
++            android:background="@drawable/viki_show_answer_bg"
+             tools:visibility="visible"
+             android:theme="@style/HardButton">
+ 
+@@ -166,7 +174,7 @@
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:layout_gravity="center"
+-                android:textColor="?attr/showAnswerTextColor"
++                android:textColor="@color/white"
+                 android:text="@string/show_answer"
+                 style="@style/FooterButton" />
+         </FrameLayout>
+diff --git a/AnkiDroid/src/main/res/layout/include_reviewer_topbar.xml b/AnkiDroid/src/main/res/layout/include_reviewer_topbar.xml
+index 759069bb20..b2b3f61c81 100644
+--- a/AnkiDroid/src/main/res/layout/include_reviewer_topbar.xml
++++ b/AnkiDroid/src/main/res/layout/include_reviewer_topbar.xml
+@@ -9,7 +9,7 @@
+     android:paddingTop="2dp"
+     android:paddingBottom="3dp"
+     android:gravity="center_vertical"
+-    android:background="?attr/topBarColor">
++    android:background="@color/viki_cream">
+         <com.ichi2.ui.FixedTextView
+             android:id="@+id/new_number"
+             android:layout_width="wrap_content"
+-- 
+2.34.1
+

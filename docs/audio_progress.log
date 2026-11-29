@@ -1,0 +1,23 @@
+[14:22:16] start words=1080 voices=2 total=2160
+[14:23:06] progress 50/1080 ok=101 skip=0 fail=0 50s
+[14:23:54] progress 100/1080 ok=199 skip=2 fail=0 98s
+[14:24:41] progress 150/1080 ok=299 skip=2 fail=0 145s
+[14:25:29] progress 200/1080 ok=398 skip=2 fail=0 193s
+[14:26:18] progress 250/1080 ok=500 skip=2 fail=0 242s
+[14:27:07] progress 300/1080 ok=598 skip=2 fail=0 291s
+[14:27:53] progress 350/1080 ok=698 skip=2 fail=0 337s
+[14:28:41] progress 400/1080 ok=797 skip=4 fail=0 385s
+[14:29:28] progress 450/1080 ok=895 skip=6 fail=0 432s
+[14:30:15] progress 500/1080 ok=995 skip=6 fail=0 479s
+[14:31:04] progress 550/1080 ok=1096 skip=6 fail=0 528s
+[14:31:50] progress 600/1080 ok=1195 skip=6 fail=0 574s
+[14:32:37] progress 650/1080 ok=1290 skip=10 fail=0 621s
+[14:33:27] progress 700/1080 ok=1390 skip=10 fail=0 671s
+[14:34:16] progress 750/1080 ok=1490 skip=10 fail=0 720s
+[14:35:08] progress 800/1080 ok=1591 skip=10 fail=0 772s
+[14:35:57] progress 850/1080 ok=1690 skip=10 fail=0 821s
+[14:36:46] progress 900/1080 ok=1789 skip=12 fail=0 870s
+[14:37:35] progress 950/1080 ok=1889 skip=12 fail=0 919s
+[14:38:25] progress 1000/1080 ok=1990 skip=12 fail=0 969s
+[14:39:13] progress 1050/1080 ok=2086 skip=14 fail=0 1017s
+[14:39:44] done ok=2146 skip=14 fail=0 in 1048s

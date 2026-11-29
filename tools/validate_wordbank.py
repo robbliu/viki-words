@@ -17,7 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 CODE_RE = re.compile(r"^([A-Z]{2})-(\d)([AB])$")
-ID_RE = re.compile(r"^([A-Z]{2}-\d[AB])-u(\d+)-([a-z0-9\-'\u0020]+)$")
+# 缩写词（a.m. / p.m. / Excuse me.）带句点，故 id 与 word 允许 '.'
+ID_RE = re.compile(r"^([A-Z]{2}-\d[AB])-u(\d+)-([a-z0-9\-'.\u0020]+)$")
 LEVEL_BY_GRADE = {1: "PRE", 2: "PRE", 3: "L1", 4: "L1", 5: "L2", 6: "L2", 7: "L3", 8: "L3", 9: "L3"}
 
 errors: list[str] = []
@@ -119,7 +120,7 @@ def check_wordbank(path: Path, registry: dict, seen_ids: Counter, seen_words: di
             word = w.get("word", "")
             if not word:
                 err(f"{tag}: word 为空")
-            elif not re.match(r"^[A-Za-z][A-Za-z' -]*$", word):
+            elif not re.match(r"^[A-Za-z][A-Za-z' .-]*$", word):
                 err(f"{tag}: word 含非拉丁字符 {word!r}")
             elif word[0].isupper():
                 warn(f"{tag}: word 首字母大写（仅专有名词允许）")

@@ -1,18 +1,17 @@
-/* Viki Words · 卡片样式（M1 阶段：模板级换脸，不动 Kotlin）
-   设计 token：
-   --vw-accent  #2F6BFF   主强调色（唯一强调色，不叠加第二色）
-   --vw-bg      #FAFAFA   卡面底色（不用纯白）
-   --vw-ink     #1A1A1A   主文字（不用纯黑）
-   --vw-muted   #8A8A8E   次要文字
-   --vw-radius  16px      统一圆角
-   字号阶梯：32 / 24 / 18 / 16 / 13
-   触控：所有可点元素 ≥ 48px
+/* Viki Words · 卡片样式（暖橙童趣版）
+   设计 token 与 App 侧 VikiTheme 对齐：
+   --vw-accent  #FE8A3C   暖橙主强调
+   --vw-bg      #FFF7EC   奶油底（不用纯白）
+   --vw-ink     #3B2A1B   深棕文字（不用纯黑）
+   --vw-muted   #9A8570   次要文字
+   --vw-radius  16px
+   字号阶梯：40 / 32 / 24 / 18 / 16 / 13
 */
 
 .card {
   font-family: -apple-system, "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #FAFAFA;
-  color: #1A1A1A;
+  background: #FFF7EC;
+  color: #3B2A1B;
   margin: 0;
   padding: 0;
   text-align: center;
@@ -21,12 +20,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* 夜间模式：AnkiDroid 把 .nightMode / .night_mode 加在祖先节点，
-   Anki 桌面有时加在 .card 自身，两种都覆盖 */
+/* 夜间：与 viki_review_surface(#1E1915) 同底 */
 .card:is(.nightMode, .night_mode),
 :is(.nightMode, .night_mode) .card {
-  background: #141416;
-  color: #ECECEE;
+  background: #1E1915;
+  color: #F5E7D6;
 }
 
 /* ---------- 卡片外框 ---------- */
@@ -42,7 +40,7 @@
   min-height: 88vh;
 }
 
-/* ---------- 图片区（约 40% 高） ---------- */
+/* ---------- 图片区（约 34% 高） ---------- */
 .vw-media {
   width: 100%;
   flex: 0 0 auto;
@@ -52,8 +50,8 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 16px;
-  background: #F0F1F5;
+  border-radius: 24px;
+  background: #FFF1DE;
 }
 
 .vw-media--back {
@@ -68,9 +66,9 @@
   object-fit: contain;
 }
 
-/* 无图占位：柔和渐变 + 首字母水印，不阻断学习 */
+/* 无图占位：奶油渐变 + 橙色水印 */
 .vw-media--empty {
-  background: linear-gradient(135deg, #EAF0FF 0%, #F6F7FB 55%, #EDF1FA 100%);
+  background: linear-gradient(135deg, #FFE7CC 0%, #FFF6EA 55%, #FFEEDA 100%);
 }
 
 .vw-media--empty::after {
@@ -78,7 +76,7 @@
   font-size: 40px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: rgba(47, 107, 255, 0.16);
+  color: rgba(254, 138, 60, 0.22);
 }
 
 /* ---------- 词头 ---------- */
@@ -100,6 +98,7 @@
   letter-spacing: 0.5px;
   line-height: 1.15;
   word-break: break-word;
+  color: #3B2A1B;
 }
 
 .vw-word--back {
@@ -110,7 +109,7 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  color: #8A8A8E;
+  color: #9A8570;
   font-size: 16px;
 }
 
@@ -123,14 +122,11 @@
   font-size: 13px;
   padding: 1px 8px;
   border-radius: 8px;
-  background: rgba(47, 107, 255, 0.10);
-  color: #2F6BFF;
+  background: rgba(254, 138, 60, 0.14);
+  color: #C75A12;
 }
 
 /* ---------- 发音 ---------- */
-/* 发音：做成药丸形按钮，AnkiDroid 会把 [sound:] 渲染成播放控件放在里面。
-   无音频时整块不渲染（模板用 {{#AudioUK}}/{{#AudioUS}} 条件包裹），
-   容器用 flex，纯空白文本节点不会生成 flex item，因此不会留空占位。 */
 .vw-audios {
   display: flex;
   flex-wrap: wrap;
@@ -150,47 +146,52 @@
   justify-content: center;
   gap: 8px;
   border-radius: 999px;
-  background: rgba(47, 107, 255, 0.08);
-  color: #2F6BFF;
+  background: rgba(254, 138, 60, 0.10);
+  color: #C75A12;
   font-size: 16px;
   line-height: 48px;
 }
 
-/* 英/美 角标：替代裸控件，让人一眼知道点的是哪个音 */
 .vw-audio-lb {
   font-size: 13px;
   line-height: 1;
   padding: 3px 6px;
   border-radius: 6px;
-  background: rgba(47, 107, 255, 0.14);
-  color: #2F6BFF;
+  background: rgba(254, 138, 60, 0.18);
+  color: #C75A12;
 }
 
+/* ---------- 夜间覆盖 ---------- */
 .card:is(.nightMode, .night_mode) .vw-audio,
 :is(.nightMode, .night_mode) .vw-audio {
-  background: rgba(47, 107, 255, 0.16);
+  background: rgba(255, 178, 103, 0.14);
+  color: #FFB267;
 }
 
 .card:is(.nightMode, .night_mode) .vw-audio-lb,
 :is(.nightMode, .night_mode) .vw-audio-lb {
-  background: rgba(120, 165, 255, 0.22);
-  color: #9DBCFF;
+  background: rgba(255, 178, 103, 0.22);
+  color: #FFC48D;
 }
 
-/* 图片区夜间：浅底大色块在暗色牌桌上非常刺眼，必须一起压暗 */
 .card:is(.nightMode, .night_mode) .vw-media,
 :is(.nightMode, .night_mode) .vw-media {
-  background: #1B1E25;
+  background: #2A211A;
 }
 
 .card:is(.nightMode, .night_mode) .vw-media--empty,
 :is(.nightMode, .night_mode) .vw-media--empty {
-  background: linear-gradient(135deg, #20242E 0%, #1A1D24 55%, #1E222B 100%);
+  background: linear-gradient(135deg, #35281D 0%, #2A211A 55%, #322419 100%);
 }
 
 .card:is(.nightMode, .night_mode) .vw-media--empty::after,
 :is(.nightMode, .night_mode) .vw-media--empty::after {
-  color: rgba(140, 175, 255, 0.26);
+  color: rgba(255, 178, 103, 0.26);
+}
+
+.card:is(.nightMode, .night_mode) .vw-word,
+:is(.nightMode, .night_mode) .vw-word {
+  color: #F5E7D6;
 }
 
 /* ---------- 释义 ---------- */
@@ -199,20 +200,22 @@
   margin: 18px 0 8px;
   padding: 16px 18px;
   box-sizing: border-box;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #FFFFFF;
-  border: 1px solid #EAEBF0;
+  border: 1px solid #F3E3D2;
   font-size: 24px;
   font-weight: 600;
   line-height: 1.45;
   white-space: pre-line;
   text-align: left;
+  color: #3B2A1B;
 }
 
 .card:is(.nightMode, .night_mode) .vw-meaning,
 :is(.nightMode, .night_mode) .vw-meaning {
-  background: #1C1D21;
-  border-color: #2A2B31;
+  background: #2A211A;
+  border-color: #3A2C22;
+  color: #F5E7D6;
 }
 
 /* ---------- 例句 ---------- */
@@ -221,9 +224,9 @@
   margin: 6px 0;
   padding: 14px 16px;
   box-sizing: border-box;
-  border-left: 3px solid rgba(47, 107, 255, 0.35);
+  border-left: 3px solid rgba(254, 138, 60, 0.45);
   border-radius: 0 12px 12px 0;
-  background: rgba(47, 107, 255, 0.05);
+  background: rgba(254, 138, 60, 0.06);
   text-align: left;
 }
 
@@ -235,14 +238,14 @@
 .vw-example-cn {
   margin-top: 4px;
   font-size: 16px;
-  color: #8A8A8E;
+  color: #9A8570;
 }
 
 /* ---------- 音节 / 元信息 ---------- */
 .vw-syllable {
   margin: 10px 0 0;
   font-size: 16px;
-  color: #8A8A8E;
+  color: #9A8570;
   letter-spacing: 1px;
 }
 
@@ -254,11 +257,11 @@
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  color: #A0A0A6;
+  color: #A8947E;
 }
 
 .vw-hint {
-  color: #B0B0B6;
+  color: #B5A28E;
 }
 
 .vw-meta {
@@ -266,12 +269,6 @@
   letter-spacing: 0.3px;
 }
 
-/* ---------- 横屏说明 ----------
-   两栏布局不放模板层：CSS 的 @media 判断的是 WebView 视口，而不是卡片容器，
-   在桌面 Anki 预览窗口（宽视口）里会误触发，把卡片拆成两栏。
-   M3 由 Compose 学习页按设备实际方向切换布局，模板层只保持单栏居中。
-*/
 @media (min-aspect-ratio: 4/3) and (orientation: landscape) {
-  /* 桌面宽屏仅收窄居中，不改列结构 */
   .vw-card { max-width: 720px; }
 }
