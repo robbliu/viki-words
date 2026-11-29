@@ -38,7 +38,8 @@
             "BJ-1B"
           ],
           "audio_uk": "media/BJ-1B/audio/how_are_you_today-uk.mp3",
-          "audio_us": "media/BJ-1B/audio/how_are_you_today-us.mp3"
+          "audio_us": "media/BJ-1B/audio/how_are_you_today-us.mp3",
+          "image": "media/BJ-1B/images/how_are_you_today.jpg"
         },
         {
           "id": "BJ-1B-u1-fine",
@@ -388,7 +389,8 @@
             "BJ-1B"
           ],
           "audio_uk": "media/BJ-1B/audio/panda_house-uk.mp3",
-          "audio_us": "media/BJ-1B/audio/panda_house-us.mp3"
+          "audio_us": "media/BJ-1B/audio/panda_house-us.mp3",
+          "image": "media/BJ-1B/images/panda_house.jpg"
         },
         {
           "id": "BJ-1B-u1-run",
@@ -442,7 +444,8 @@
             "BJ-1B"
           ],
           "audio_uk": "media/BJ-1B/audio/fly_a_kite-uk.mp3",
-          "audio_us": "media/BJ-1B/audio/fly_a_kite-us.mp3"
+          "audio_us": "media/BJ-1B/audio/fly_a_kite-us.mp3",
+          "image": "media/BJ-1B/images/fly_a_kite.jpg"
         },
         {
           "id": "BJ-1B-u1-sing and dance",
@@ -468,7 +471,8 @@
             "BJ-1B"
           ],
           "audio_uk": "media/BJ-1B/audio/sing_and_dance-uk.mp3",
-          "audio_us": "media/BJ-1B/audio/sing_and_dance-us.mp3"
+          "audio_us": "media/BJ-1B/audio/sing_and_dance-us.mp3",
+          "image": "media/BJ-1B/images/sing_and_dance.jpg"
         },
         {
           "id": "BJ-1B-u1-jump",
@@ -549,7 +553,8 @@
             "BJ-1B"
           ],
           "audio_uk": "media/BJ-1B/audio/i_m_hungry-uk.mp3",
-          "audio_us": "media/BJ-1B/audio/i_m_hungry-us.mp3"
+          "audio_us": "media/BJ-1B/audio/i_m_hungry-us.mp3",
+          "image": "media/BJ-1B/images/i_m_hungry.jpg"
         },
         {
           "id": "BJ-1B-u1-grapes",
@@ -1040,7 +1045,8 @@
             "BJ-1B"
           ],
           "audio_uk": "media/BJ-1B/audio/colourful_flowers-uk.mp3",
-          "audio_us": "media/BJ-1B/audio/colourful_flowers-us.mp3"
+          "audio_us": "media/BJ-1B/audio/colourful_flowers-us.mp3",
+          "image": "media/BJ-1B/images/colourful_flowers.jpg"
         }
       ]
     }

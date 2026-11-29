@@ -92,7 +92,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/get_up-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/get_up-us.mp3"
+          "audio_us": "media/BJ-2A/audio/get_up-us.mp3",
+          "image": "media/BJ-2A/images/get_up.jpg"
         },
         {
           "id": "BJ-2A-u1-tuesday",
@@ -443,7 +444,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/go_home-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/go_home-us.mp3"
+          "audio_us": "media/BJ-2A/audio/go_home-us.mp3",
+          "image": "media/BJ-2A/images/go_home.jpg"
         },
         {
           "id": "BJ-2A-u1-weekend",
@@ -550,7 +552,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/go_shopping-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/go_shopping-us.mp3"
+          "audio_us": "media/BJ-2A/audio/go_shopping-us.mp3",
+          "image": "media/BJ-2A/images/go_shopping.jpg"
         },
         {
           "id": "BJ-2A-u1-go to bed",
@@ -576,7 +579,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/go_to_bed-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/go_to_bed-us.mp3"
+          "audio_us": "media/BJ-2A/audio/go_to_bed-us.mp3",
+          "image": "media/BJ-2A/images/go_to_bed.jpg"
         },
         {
           "id": "BJ-2A-u1-bear",
@@ -629,7 +633,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/play_ping_pong-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/play_ping_pong-us.mp3"
+          "audio_us": "media/BJ-2A/audio/play_ping_pong-us.mp3",
+          "image": "media/BJ-2A/images/play_ping_pong.jpg"
         },
         {
           "id": "BJ-2A-u1-duck",
@@ -682,7 +687,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/play_football-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/play_football-us.mp3"
+          "audio_us": "media/BJ-2A/audio/play_football-us.mp3",
+          "image": "media/BJ-2A/images/play_football.jpg"
         },
         {
           "id": "BJ-2A-u1-jump rope",
@@ -708,7 +714,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/jump_rope-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/jump_rope-us.mp3"
+          "audio_us": "media/BJ-2A/audio/jump_rope-us.mp3",
+          "image": "media/BJ-2A/images/jump_rope.jpg"
         },
         {
           "id": "BJ-2A-u1-elephant",
@@ -842,7 +849,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/run_fast-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/run_fast-us.mp3"
+          "audio_us": "media/BJ-2A/audio/run_fast-us.mp3",
+          "image": "media/BJ-2A/images/run_fast.jpg"
         },
         {
           "id": "BJ-2A-u1-cat",
@@ -949,7 +957,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/jump_high-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/jump_high-us.mp3"
+          "audio_us": "media/BJ-2A/audio/jump_high-us.mp3",
+          "image": "media/BJ-2A/images/jump_high.jpg"
         },
         {
           "id": "BJ-2A-u1-play basketball",
@@ -975,7 +984,8 @@
             "BJ-2A"
           ],
           "audio_uk": "media/BJ-2A/audio/play_basketball-uk.mp3",
-          "audio_us": "media/BJ-2A/audio/play_basketball-us.mp3"
+          "audio_us": "media/BJ-2A/audio/play_basketball-us.mp3",
+          "image": "media/BJ-2A/images/play_basketball.jpg"
         }
       ]
     }

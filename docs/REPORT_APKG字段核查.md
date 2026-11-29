@@ -77,3 +77,22 @@
 - 星期/周末卡只写中文；
 - 人物卡一律用姐弟参考图（女孩短发齐刘、不戴眼镜；男孩短寸头），动作卡按 6.2 规范标注；
 - 单张生成后逐条核对，返工了 6 张（`good_morning` 误带文字、`nice_to_meet_you`/`here_you_are`/`happy_birthday` 误加眼镜、`eyes` 框型像眼镜、`cloudy` 误画成风景）。
+
+## 7. 补充：3 年级配图完成（2026-11-30 01:40）
+
+三年级两册补图收口，**BJ-3A 157/157、BJ-3B 144/144（100%）**，本轮新落盘 185 张。
+
+| 指标 | 数值 |
+|---|---|
+| note Image 字段 | 533/1452（唯一 404 张图文件） |
+| apkg 媒体 | 3437 个（2904 音频 + 533 图） |
+| 全库包 | 75 MB（BJ-3A 11 MB、BJ-3B 11 MB） |
+| 图/音引用缺失 | 0 / 0 |
+
+仍无图 919 条：BJ-4A 113、BJ-4B 101、BJ-5A 160、BJ-5B 145、BJ-6A 142、BS-7A 258（BS-7A 已复用 16 张）。
+
+本轮处置记录：
+- 前几轮已生成但只存在于 CDN 的 173 张，按「名称→slug」人工对照表批量下载、512×512 转 webp q82 落盘，未再耗生成额度；
+- 仅剩 12 张（`nice` `me` `sport` `pool` `very` `hungry` `thirsty` `piece` `favourite` `chicken` `lovely` `healthy`）现生成，`thirsty` 首版偏写实，按「扁平矢量、纯色平涂」重做一次；
+- 修复 `tools/enrich_wordbank_media.py` 取图路径 bug：原来用 `word.lower()+".webp"`，短语（`Good morning`）永远匹配不到，改为优先按 slug 取图，四册短语补齐 45 条；
+- 全库 apkg 与 12 个单册包全部重打，图字段 533 条、媒体引用缺失 0。

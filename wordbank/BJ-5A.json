@@ -4302,7 +4302,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/miss-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/miss-us.mp3"
+          "audio_us": "media/BJ-5A/audio/miss-us.mp3",
+          "image": "media/BJ-5A/images/miss.jpg"
         },
         {
           "id": "BJ-5A-u6-british",

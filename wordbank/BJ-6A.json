@@ -2780,7 +2780,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/who-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/who-us.mp3"
+          "audio_us": "media/BJ-6A/audio/who-us.mp3",
+          "image": "media/BJ-6A/images/who.jpg"
         },
         {
           "id": "BJ-6A-u4-up to",

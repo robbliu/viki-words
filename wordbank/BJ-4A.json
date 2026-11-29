@@ -1610,7 +1610,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-4A/audio/excuse_me-uk.mp3",
-          "audio_us": "media/BJ-4A/audio/excuse_me-us.mp3"
+          "audio_us": "media/BJ-4A/audio/excuse_me-us.mp3",
+          "image": "media/BJ-4A/images/excuse_me.jpg"
         },
         {
           "id": "BJ-4A-u3-please",

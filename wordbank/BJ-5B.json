@@ -2017,7 +2017,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/go_shopping-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/go_shopping-us.mp3"
+          "audio_us": "media/BJ-5B/audio/go_shopping-us.mp3",
+          "image": "media/BJ-5B/images/go_shopping.jpg"
         },
         {
           "id": "BJ-5B-u4-toy",

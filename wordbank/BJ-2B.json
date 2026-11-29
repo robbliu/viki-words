@@ -207,7 +207,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/green_leaves-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/green_leaves-us.mp3"
+          "audio_us": "media/BJ-2B/audio/green_leaves-us.mp3",
+          "image": "media/BJ-2B/images/green_leaves.jpg"
         },
         {
           "id": "BJ-2B-u1-red leaves",
@@ -234,7 +235,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/red_leaves-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/red_leaves-us.mp3"
+          "audio_us": "media/BJ-2B/audio/red_leaves-us.mp3",
+          "image": "media/BJ-2B/images/red_leaves.jpg"
         }
       ]
     },
@@ -547,7 +549,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/t_shirt-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/t_shirt-us.mp3"
+          "audio_us": "media/BJ-2B/audio/t_shirt-us.mp3",
+          "image": "media/BJ-2B/images/t_shirt.jpg"
         },
         {
           "id": "BJ-2B-u2-hat",
@@ -1006,7 +1009,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/happy_birthday-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/happy_birthday-us.mp3"
+          "audio_us": "media/BJ-2B/audio/happy_birthday-us.mp3",
+          "image": "media/BJ-2B/images/happy_birthday.jpg"
         },
         {
           "id": "BJ-2B-u4-cake",
@@ -1061,7 +1065,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/birthday_cake-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/birthday_cake-us.mp3"
+          "audio_us": "media/BJ-2B/audio/birthday_cake-us.mp3",
+          "image": "media/BJ-2B/images/birthday_cake.jpg"
         },
         {
           "id": "BJ-2B-u4-card",
@@ -1178,7 +1183,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/thank_you-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/thank_you-us.mp3"
+          "audio_us": "media/BJ-2B/audio/thank_you-us.mp3",
+          "image": "media/BJ-2B/images/thank_you.jpg"
         },
         {
           "id": "BJ-2B-u5-excuse me.",
@@ -1205,7 +1211,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/excuse_me-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/excuse_me-us.mp3"
+          "audio_us": "media/BJ-2B/audio/excuse_me-us.mp3",
+          "image": "media/BJ-2B/images/excuse_me.jpg"
         },
         {
           "id": "BJ-2B-u5-here you are.",
@@ -1232,7 +1239,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/here_you_are-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/here_you_are-us.mp3"
+          "audio_us": "media/BJ-2B/audio/here_you_are-us.mp3",
+          "image": "media/BJ-2B/images/here_you_are.jpg"
         },
         {
           "id": "BJ-2B-u5-you're welcome.",
@@ -1259,7 +1267,8 @@
             "BJ-2B"
           ],
           "audio_uk": "media/BJ-2B/audio/you_re_welcome-uk.mp3",
-          "audio_us": "media/BJ-2B/audio/you_re_welcome-us.mp3"
+          "audio_us": "media/BJ-2B/audio/you_re_welcome-us.mp3",
+          "image": "media/BJ-2B/images/you_re_welcome.jpg"
         }
       ]
     }

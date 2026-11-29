@@ -821,7 +821,7 @@
           "example_en": "Let's play basketball this afternoon.",
           "example_cn": "我们今天下午打篮球吧。",
           "syllable": "",
-          "image": "",
+          "image": "media/BS-7A/images/play_basketball.jpg",
           "audio_uk": "media/BS-7A/audio/play_basketball-uk.mp3",
           "audio_us": "media/BS-7A/audio/play_basketball-us.mp3",
           "tags": [
@@ -1013,7 +1013,7 @@
           "example_en": "Her room is always tidy.",
           "example_cn": "她的房间总是很整洁。",
           "syllable": "tidy",
-          "image": "",
+          "image": "media/BS-7A/images/tidy.jpg",
           "audio_uk": "media/BS-7A/audio/tidy-uk.mp3",
           "audio_us": "media/BS-7A/audio/tidy-us.mp3",
           "tags": [
@@ -2798,7 +2798,7 @@
           "example_en": "Excuse me, where is the library?",
           "example_cn": "打扰一下，图书馆在哪里？",
           "syllable": "",
-          "image": "",
+          "image": "media/BS-7A/images/excuse_me.jpg",
           "audio_uk": "media/BS-7A/audio/excuse_me-uk.mp3",
           "audio_us": "media/BS-7A/audio/excuse_me-us.mp3",
           "tags": [
@@ -3316,7 +3316,7 @@
           "example_en": "The shop is next to the bank.",
           "example_cn": "这家店在银行旁边。",
           "syllable": "",
-          "image": "",
+          "image": "media/BS-7A/images/next_to.jpg",
           "audio_uk": "media/BS-7A/audio/next_to-uk.mp3",
           "audio_us": "media/BS-7A/audio/next_to-us.mp3",
           "tags": [
@@ -3769,7 +3769,7 @@
           "example_en": "The story is about a magic box.",
           "example_cn": "这个故事讲的是一个魔法盒子。",
           "syllable": "ma-gic",
-          "image": "",
+          "image": "media/BS-7A/images/magic.jpg",
           "audio_uk": "media/BS-7A/audio/magic-uk.mp3",
           "audio_us": "media/BS-7A/audio/magic-us.mp3",
           "tags": [
@@ -4024,7 +4024,7 @@
           "example_en": "Go past the bank and you will see it.",
           "example_cn": "路过银行你就会看到它。",
           "syllable": "past",
-          "image": "",
+          "image": "media/BS-7A/images/past.jpg",
           "audio_uk": "media/BS-7A/audio/past-uk.mp3",
           "audio_us": "media/BS-7A/audio/past-us.mp3",
           "tags": [
@@ -4089,7 +4089,7 @@
           "example_en": "They live in the third row of houses.",
           "example_cn": "他们住在第三排房子里。",
           "syllable": "row",
-          "image": "",
+          "image": "media/BS-7A/images/row.jpg",
           "audio_uk": "media/BS-7A/audio/row-uk.mp3",
           "audio_us": "media/BS-7A/audio/row-us.mp3",
           "tags": [
@@ -4435,7 +4435,7 @@
           "example_en": "The singer has a beautiful voice.",
           "example_cn": "这位歌手的嗓音很美。",
           "syllable": "sing-er",
-          "image": "",
+          "image": "media/BS-7A/images/singer.jpg",
           "audio_uk": "media/BS-7A/audio/singer-uk.mp3",
           "audio_us": "media/BS-7A/audio/singer-us.mp3",
           "tags": [

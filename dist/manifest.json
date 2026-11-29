@@ -11,9 +11,9 @@
         "1": "全册"
       },
       "words": 28,
-      "media": 79,
+      "media": 84,
       "apkg": "BJ-1A.apkg",
-      "sha256_16": "bb0cc5ae4909a551",
+      "sha256_16": "7fed9de99ed25395",
       "sample": false
     },
     {
@@ -25,9 +25,9 @@
         "1": "全册"
       },
       "words": 38,
-      "media": 108,
+      "media": 114,
       "apkg": "BJ-1B.apkg",
-      "sha256_16": "4e903663b72c950b",
+      "sha256_16": "cb50e2dd8168fd99",
       "sample": false
     },
     {
@@ -39,9 +39,9 @@
         "1": "全册"
       },
       "words": 36,
-      "media": 98,
+      "media": 108,
       "apkg": "BJ-2A.apkg",
-      "sha256_16": "281dd68fbc1546b6",
+      "sha256_16": "e5f36a833d61e0cd",
       "sample": false
     },
     {
@@ -57,9 +57,9 @@
         "5": "Unit Five The Five Magic Words"
       },
       "words": 44,
-      "media": 123,
+      "media": 132,
       "apkg": "BJ-2B.apkg",
-      "sha256_16": "fb629dd2f18eabac",
+      "sha256_16": "c50be043b3108114",
       "sample": false
     },
     {
@@ -76,9 +76,9 @@
         "6": "Unit Seven Meet My Family"
       },
       "words": 157,
-      "media": 378,
+      "media": 471,
       "apkg": "BJ-3A.apkg",
-      "sha256_16": "a81aba343c275656",
+      "sha256_16": "0765bd6b33090f49",
       "sample": false
     },
     {
@@ -95,9 +95,9 @@
         "6": "Unit Seven My Favourite Food"
       },
       "words": 144,
-      "media": 339,
+      "media": 432,
       "apkg": "BJ-3B.apkg",
-      "sha256_16": "b7015814d5a7f601",
+      "sha256_16": "2e3f393f068ec963",
       "sample": false
     },
     {
@@ -114,9 +114,9 @@
         "6": "Unit Seven Be Together"
       },
       "words": 134,
-      "media": 288,
+      "media": 289,
       "apkg": "BJ-4A.apkg",
-      "sha256_16": "4656128bb35a95d0",
+      "sha256_16": "55eaffcc4840ece5",
       "sample": false
     },
     {
@@ -133,9 +133,9 @@
         "6": "Unit Seven Welcome to Our Community"
       },
       "words": 126,
-      "media": 273,
+      "media": 277,
       "apkg": "BJ-4B.apkg",
-      "sha256_16": "442c1cae3961102d",
+      "sha256_16": "823c2fd48be44a34",
       "sample": false
     },
     {
@@ -152,9 +152,9 @@
         "6": "Unit Seven Sports Around the World"
       },
       "words": 169,
-      "media": 346,
+      "media": 347,
       "apkg": "BJ-5A.apkg",
-      "sha256_16": "318d59132e7ea687",
+      "sha256_16": "448b43b66674e6da",
       "sample": false
     },
     {
@@ -171,9 +171,9 @@
         "6": "Unit Seven｜第七单元"
       },
       "words": 154,
-      "media": 316,
+      "media": 317,
       "apkg": "BJ-5B.apkg",
-      "sha256_16": "1443dad6d733b459",
+      "sha256_16": "e51980dbdce65700",
       "sample": false
     },
     {
@@ -190,9 +190,9 @@
         "6": "Unit Seven The Chinese Zodiac"
       },
       "words": 148,
-      "media": 301,
+      "media": 302,
       "apkg": "BJ-6A.apkg",
-      "sha256_16": "adc19e000db4ffda",
+      "sha256_16": "c309671875d434db",
       "sample": false
     },
     {
@@ -206,7 +206,7 @@
       "words": 0,
       "media": 0,
       "apkg": "BJ-6B.apkg",
-      "sha256_16": "99c272ea4fd39d1d",
+      "sha256_16": "5a00d0c383c9d8ad",
       "sample": false
     },
     {
@@ -221,9 +221,9 @@
         "4": "Unit 4"
       },
       "words": 274,
-      "media": 556,
+      "media": 564,
       "apkg": "BS-7A.apkg",
-      "sha256_16": "7fd31efd34a9d538",
+      "sha256_16": "b1fcdc27d13376b9",
       "sample": false
     }
   ]

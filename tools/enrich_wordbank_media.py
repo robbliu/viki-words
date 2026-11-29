@@ -51,8 +51,10 @@ for f in sorted(glob.glob(os.path.join(WB, "*.json"))):
                     stats["audio"] += 1
                 else:
                     stats["noaudio"].append((code, word))
-            # 图片（只有基础库 155 个词有图）
-            img_src = os.path.join(IMG, word.lower() + ".webp")
+            # 图片（文件名统一用 slug；短语如 "Good morning" → good_morning.webp）
+            img_src = os.path.join(IMG, slug + ".webp")
+            if not os.path.exists(img_src):
+                img_src = os.path.join(IMG, word.lower() + ".webp")
             if os.path.exists(img_src):
                 rel = f"media/{code}/images/{slug}.jpg"
                 dst = os.path.join(WB, rel)

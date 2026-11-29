@@ -66,7 +66,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/kind-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/kind-us.mp3"
+          "audio_us": "media/BJ-4B/audio/kind-us.mp3",
+          "image": "media/BJ-4B/images/kind.jpg"
         },
         {
           "id": "BJ-4B-u1-folk",
@@ -367,7 +368,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/study-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/study-us.mp3"
+          "audio_us": "media/BJ-4B/audio/study-us.mp3",
+          "image": "media/BJ-4B/images/study.jpg"
         },
         {
           "id": "BJ-4B-u1-face",
@@ -1732,7 +1734,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/often-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/often-us.mp3"
+          "audio_us": "media/BJ-4B/audio/often-us.mp3",
+          "image": "media/BJ-4B/images/often.jpg"
         },
         {
           "id": "BJ-4B-u4-cinema",
@@ -2408,7 +2411,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/put-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/put-us.mp3"
+          "audio_us": "media/BJ-4B/audio/put-us.mp3",
+          "image": "media/BJ-4B/images/put.jpg"
         },
         {
           "id": "BJ-4B-u5-role",

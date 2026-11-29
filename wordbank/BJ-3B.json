@@ -40,7 +40,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/where-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/where-us.mp3"
+          "audio_us": "media/BJ-3B/audio/where-us.mp3",
+          "image": "media/BJ-3B/images/where.jpg"
         },
         {
           "id": "BJ-3B-u1-in",
@@ -68,7 +69,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/in-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/in-us.mp3"
+          "audio_us": "media/BJ-3B/audio/in-us.mp3",
+          "image": "media/BJ-3B/images/in.jpg"
         },
         {
           "id": "BJ-3B-u1-box",
@@ -96,7 +98,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/box-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/box-us.mp3"
+          "audio_us": "media/BJ-3B/audio/box-us.mp3",
+          "image": "media/BJ-3B/images/box.jpg"
         },
         {
           "id": "BJ-3B-u1-cap",
@@ -123,7 +126,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/cap-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/cap-us.mp3"
+          "audio_us": "media/BJ-3B/audio/cap-us.mp3",
+          "image": "media/BJ-3B/images/cap.jpg"
         },
         {
           "id": "BJ-3B-u1-on",
@@ -150,7 +154,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/on-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/on-us.mp3"
+          "audio_us": "media/BJ-3B/audio/on-us.mp3",
+          "image": "media/BJ-3B/images/on.jpg"
         },
         {
           "id": "BJ-3B-u1-next to",
@@ -177,7 +182,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/next_to-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/next_to-us.mp3"
+          "audio_us": "media/BJ-3B/audio/next_to-us.mp3",
+          "image": "media/BJ-3B/images/next_to.jpg"
         },
         {
           "id": "BJ-3B-u1-schoolbag",
@@ -260,7 +266,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/my-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/my-us.mp3"
+          "audio_us": "media/BJ-3B/audio/my-us.mp3",
+          "image": "media/BJ-3B/images/my.jpg"
         },
         {
           "id": "BJ-3B-u1-under",
@@ -287,7 +294,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/under-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/under-us.mp3"
+          "audio_us": "media/BJ-3B/audio/under-us.mp3",
+          "image": "media/BJ-3B/images/under.jpg"
         },
         {
           "id": "BJ-3B-u1-english",
@@ -315,7 +323,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/english-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/english-us.mp3"
+          "audio_us": "media/BJ-3B/audio/english-us.mp3",
+          "image": "media/BJ-3B/images/english.jpg"
         },
         {
           "id": "BJ-3B-u1-desk",
@@ -370,7 +379,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/the-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/the-us.mp3"
+          "audio_us": "media/BJ-3B/audio/the-us.mp3",
+          "image": "media/BJ-3B/images/the.jpg"
         },
         {
           "id": "BJ-3B-u1-in order",
@@ -398,7 +408,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/in_order-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/in_order-us.mp3"
+          "audio_us": "media/BJ-3B/audio/in_order-us.mp3",
+          "image": "media/BJ-3B/images/in_order.jpg"
         },
         {
           "id": "BJ-3B-u1-clothes",
@@ -426,7 +437,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/clothes-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/clothes-us.mp3"
+          "audio_us": "media/BJ-3B/audio/clothes-us.mp3",
+          "image": "media/BJ-3B/images/clothes.jpg"
         },
         {
           "id": "BJ-3B-u1-these",
@@ -453,7 +465,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/these-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/these-us.mp3"
+          "audio_us": "media/BJ-3B/audio/these-us.mp3",
+          "image": "media/BJ-3B/images/these.jpg"
         },
         {
           "id": "BJ-3B-u1-trousers",
@@ -481,7 +494,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/trousers-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/trousers-us.mp3"
+          "audio_us": "media/BJ-3B/audio/trousers-us.mp3",
+          "image": "media/BJ-3B/images/trousers.jpg"
         },
         {
           "id": "BJ-3B-u1-behind",
@@ -508,7 +522,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/behind-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/behind-us.mp3"
+          "audio_us": "media/BJ-3B/audio/behind-us.mp3",
+          "image": "media/BJ-3B/images/behind.jpg"
         },
         {
           "id": "BJ-3B-u1-sock",
@@ -535,7 +550,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/sock-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/sock-us.mp3"
+          "audio_us": "media/BJ-3B/audio/sock-us.mp3",
+          "image": "media/BJ-3B/images/sock.jpg"
         },
         {
           "id": "BJ-3B-u1-shorts",
@@ -562,7 +578,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/shorts-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/shorts-us.mp3"
+          "audio_us": "media/BJ-3B/audio/shorts-us.mp3",
+          "image": "media/BJ-3B/images/shorts.jpg"
         },
         {
           "id": "BJ-3B-u1-pen",
@@ -618,7 +635,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/doll-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/doll-us.mp3"
+          "audio_us": "media/BJ-3B/audio/doll-us.mp3",
+          "image": "media/BJ-3B/images/doll.jpg"
         },
         {
           "id": "BJ-3B-u1-chinese",
@@ -647,7 +665,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/chinese-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/chinese-us.mp3"
+          "audio_us": "media/BJ-3B/audio/chinese-us.mp3",
+          "image": "media/BJ-3B/images/chinese.jpg"
         },
         {
           "id": "BJ-3B-u1-tidy",
@@ -674,7 +693,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/tidy-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/tidy-us.mp3"
+          "audio_us": "media/BJ-3B/audio/tidy-us.mp3",
+          "image": "media/BJ-3B/images/tidy.jpg"
         },
         {
           "id": "BJ-3B-u1-weather",
@@ -701,7 +721,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/weather-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/weather-us.mp3"
+          "audio_us": "media/BJ-3B/audio/weather-us.mp3",
+          "image": "media/BJ-3B/images/weather.jpg"
         },
         {
           "id": "BJ-3B-u1-rainy",
@@ -814,7 +835,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/raincoat-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/raincoat-us.mp3"
+          "audio_us": "media/BJ-3B/audio/raincoat-us.mp3",
+          "image": "media/BJ-3B/images/raincoat.jpg"
         },
         {
           "id": "BJ-3B-u1-spring",
@@ -899,7 +921,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/season-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/season-us.mp3"
+          "audio_us": "media/BJ-3B/audio/season-us.mp3",
+          "image": "media/BJ-3B/images/season.jpg"
         },
         {
           "id": "BJ-3B-u1-mountain",
@@ -927,7 +950,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/mountain-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/mountain-us.mp3"
+          "audio_us": "media/BJ-3B/audio/mountain-us.mp3",
+          "image": "media/BJ-3B/images/mountain.jpg"
         },
         {
           "id": "BJ-3B-u1-ice-skating",
@@ -954,7 +978,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/ice_skating-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/ice_skating-us.mp3"
+          "audio_us": "media/BJ-3B/audio/ice_skating-us.mp3",
+          "image": "media/BJ-3B/images/ice_skating.jpg"
         },
         {
           "id": "BJ-3B-u1-monday",
@@ -1009,7 +1034,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/beijing_opera-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/beijing_opera-us.mp3"
+          "audio_us": "media/BJ-3B/audio/beijing_opera-us.mp3",
+          "image": "media/BJ-3B/images/beijing_opera.jpg"
         },
         {
           "id": "BJ-3B-u1-dinner",
@@ -1037,7 +1063,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/dinner-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/dinner-us.mp3"
+          "audio_us": "media/BJ-3B/audio/dinner-us.mp3",
+          "image": "media/BJ-3B/images/dinner.jpg"
         },
         {
           "id": "BJ-3B-u1-drink",
@@ -1098,7 +1125,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/snowy-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/snowy-us.mp3"
+          "audio_us": "media/BJ-3B/audio/snowy-us.mp3",
+          "image": "media/BJ-3B/images/snowy.jpg"
         },
         {
           "id": "BJ-3B-u2-cold",
@@ -1267,7 +1295,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/sea-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/sea-us.mp3"
+          "audio_us": "media/BJ-3B/audio/sea-us.mp3",
+          "image": "media/BJ-3B/images/sea.jpg"
         },
         {
           "id": "BJ-3B-u2-ok",
@@ -1296,7 +1325,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/ok-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/ok-us.mp3"
+          "audio_us": "media/BJ-3B/audio/ok-us.mp3",
+          "image": "media/BJ-3B/images/ok.jpg"
         },
         {
           "id": "BJ-3B-u2-kite",
@@ -1323,7 +1353,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/kite-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/kite-us.mp3"
+          "audio_us": "media/BJ-3B/audio/kite-us.mp3",
+          "image": "media/BJ-3B/images/kite.jpg"
         },
         {
           "id": "BJ-3B-u2-umbrella",
@@ -1350,7 +1381,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/umbrella-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/umbrella-us.mp3"
+          "audio_us": "media/BJ-3B/audio/umbrella-us.mp3",
+          "image": "media/BJ-3B/images/umbrella.jpg"
         },
         {
           "id": "BJ-3B-u2-wear",
@@ -1379,7 +1411,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/wear-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/wear-us.mp3"
+          "audio_us": "media/BJ-3B/audio/wear-us.mp3",
+          "image": "media/BJ-3B/images/wear.jpg"
         },
         {
           "id": "BJ-3B-u2-coat",
@@ -1463,7 +1496,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/hot_dog-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/hot_dog-us.mp3"
+          "audio_us": "media/BJ-3B/audio/hot_dog-us.mp3",
+          "image": "media/BJ-3B/images/hot_dog.jpg"
         }
       ]
     },
@@ -1668,7 +1702,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/skirt-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/skirt-us.mp3"
+          "audio_us": "media/BJ-3B/audio/skirt-us.mp3",
+          "image": "media/BJ-3B/images/skirt.jpg"
         },
         {
           "id": "BJ-3B-u3-shirt",
@@ -1725,7 +1760,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/golden-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/golden-us.mp3"
+          "audio_us": "media/BJ-3B/audio/golden-us.mp3",
+          "image": "media/BJ-3B/images/golden.jpg"
         },
         {
           "id": "BJ-3B-u3-leaf",
@@ -1752,7 +1788,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/leaf-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/leaf-us.mp3"
+          "audio_us": "media/BJ-3B/audio/leaf-us.mp3",
+          "image": "media/BJ-3B/images/leaf.jpg"
         },
         {
           "id": "BJ-3B-u3-row",
@@ -1779,7 +1816,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/row-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/row-us.mp3"
+          "audio_us": "media/BJ-3B/audio/row-us.mp3",
+          "image": "media/BJ-3B/images/row.jpg"
         },
         {
           "id": "BJ-3B-u3-boat",
@@ -1806,7 +1844,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/boat-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/boat-us.mp3"
+          "audio_us": "media/BJ-3B/audio/boat-us.mp3",
+          "image": "media/BJ-3B/images/boat.jpg"
         },
         {
           "id": "BJ-3B-u3-walk",
@@ -1862,7 +1901,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/ice-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/ice-us.mp3"
+          "audio_us": "media/BJ-3B/audio/ice-us.mp3",
+          "image": "media/BJ-3B/images/ice.jpg"
         },
         {
           "id": "BJ-3B-u3-for",
@@ -1893,7 +1933,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/for-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/for-us.mp3"
+          "audio_us": "media/BJ-3B/audio/for-us.mp3",
+          "image": "media/BJ-3B/images/for.jpg"
         },
         {
           "id": "BJ-3B-u3-climb",
@@ -1921,7 +1962,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/climb-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/climb-us.mp3"
+          "audio_us": "media/BJ-3B/audio/climb-us.mp3",
+          "image": "media/BJ-3B/images/climb.jpg"
         },
         {
           "id": "BJ-3B-u3-tree",
@@ -1948,7 +1990,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/tree-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/tree-us.mp3"
+          "audio_us": "media/BJ-3B/audio/tree-us.mp3",
+          "image": "media/BJ-3B/images/tree.jpg"
         },
         {
           "id": "BJ-3B-u3-river",
@@ -1976,7 +2019,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/river-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/river-us.mp3"
+          "audio_us": "media/BJ-3B/audio/river-us.mp3",
+          "image": "media/BJ-3B/images/river.jpg"
         },
         {
           "id": "BJ-3B-u3-fish",
@@ -2060,7 +2104,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/lot-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/lot-us.mp3"
+          "audio_us": "media/BJ-3B/audio/lot-us.mp3",
+          "image": "media/BJ-3B/images/lot.jpg"
         },
         {
           "id": "BJ-3B-u3-forty",
@@ -2087,7 +2132,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/forty-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/forty-us.mp3"
+          "audio_us": "media/BJ-3B/audio/forty-us.mp3",
+          "image": "media/BJ-3B/images/forty.jpg"
         },
         {
           "id": "BJ-3B-u3-forty-five",
@@ -2114,7 +2160,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/forty_five-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/forty_five-us.mp3"
+          "audio_us": "media/BJ-3B/audio/forty_five-us.mp3",
+          "image": "media/BJ-3B/images/forty_five.jpg"
         },
         {
           "id": "BJ-3B-u3-juice",
@@ -2204,7 +2251,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/get_up-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/get_up-us.mp3"
+          "audio_us": "media/BJ-3B/audio/get_up-us.mp3",
+          "image": "media/BJ-3B/images/get_up.jpg"
         },
         {
           "id": "BJ-3B-u4-park",
@@ -2259,7 +2307,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/time-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/time-us.mp3"
+          "audio_us": "media/BJ-3B/audio/time-us.mp3",
+          "image": "media/BJ-3B/images/time.jpg"
         },
         {
           "id": "BJ-3B-u4-up",
@@ -2288,7 +2337,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/up-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/up-us.mp3"
+          "audio_us": "media/BJ-3B/audio/up-us.mp3",
+          "image": "media/BJ-3B/images/up.jpg"
         },
         {
           "id": "BJ-3B-u4-kid",
@@ -2315,7 +2365,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/kid-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/kid-us.mp3"
+          "audio_us": "media/BJ-3B/audio/kid-us.mp3",
+          "image": "media/BJ-3B/images/kid.jpg"
         },
         {
           "id": "BJ-3B-u4-classroom",
@@ -2398,7 +2449,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/thirty-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/thirty-us.mp3"
+          "audio_us": "media/BJ-3B/audio/thirty-us.mp3",
+          "image": "media/BJ-3B/images/thirty.jpg"
         },
         {
           "id": "BJ-3B-u4-at",
@@ -2427,7 +2479,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/at-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/at-us.mp3"
+          "audio_us": "media/BJ-3B/audio/at-us.mp3",
+          "image": "media/BJ-3B/images/at.jpg"
         },
         {
           "id": "BJ-3B-u4-art",
@@ -2455,7 +2508,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/art-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/art-us.mp3"
+          "audio_us": "media/BJ-3B/audio/art-us.mp3",
+          "image": "media/BJ-3B/images/art.jpg"
         },
         {
           "id": "BJ-3B-u4-draw",
@@ -2512,7 +2566,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/hurry-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/hurry-us.mp3"
+          "audio_us": "media/BJ-3B/audio/hurry-us.mp3",
+          "image": "media/BJ-3B/images/hurry.jpg"
         },
         {
           "id": "BJ-3B-u4-half",
@@ -2540,7 +2595,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/half-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/half-us.mp3"
+          "audio_us": "media/BJ-3B/audio/half-us.mp3",
+          "image": "media/BJ-3B/images/half.jpg"
         },
         {
           "id": "BJ-3B-u4-past",
@@ -2568,7 +2624,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/past-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/past-us.mp3"
+          "audio_us": "media/BJ-3B/audio/past-us.mp3",
+          "image": "media/BJ-3B/images/past.jpg"
         },
         {
           "id": "BJ-3B-u4-go",
@@ -2597,7 +2654,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/go-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/go-us.mp3"
+          "audio_us": "media/BJ-3B/audio/go-us.mp3",
+          "image": "media/BJ-3B/images/go.jpg"
         },
         {
           "id": "BJ-3B-u4-birthday",
@@ -2624,7 +2682,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/birthday-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/birthday-us.mp3"
+          "audio_us": "media/BJ-3B/audio/birthday-us.mp3",
+          "image": "media/BJ-3B/images/birthday.jpg"
         },
         {
           "id": "BJ-3B-u4-party",
@@ -2652,7 +2711,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/party-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/party-us.mp3"
+          "audio_us": "media/BJ-3B/audio/party-us.mp3",
+          "image": "media/BJ-3B/images/party.jpg"
         },
         {
           "id": "BJ-3B-u4-happy",
@@ -2679,7 +2739,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/happy-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/happy-us.mp3"
+          "audio_us": "media/BJ-3B/audio/happy-us.mp3",
+          "image": "media/BJ-3B/images/happy.jpg"
         },
         {
           "id": "BJ-3B-u4-hand",
@@ -2735,7 +2796,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/short-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/short-us.mp3"
+          "audio_us": "media/BJ-3B/audio/short-us.mp3",
+          "image": "media/BJ-3B/images/short.jpg"
         },
         {
           "id": "BJ-3B-u4-wake",
@@ -2763,7 +2825,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/wake-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/wake-us.mp3"
+          "audio_us": "media/BJ-3B/audio/wake-us.mp3",
+          "image": "media/BJ-3B/images/wake.jpg"
         },
         {
           "id": "BJ-3B-u4-lunch",
@@ -2790,7 +2853,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/lunch-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/lunch-us.mp3"
+          "audio_us": "media/BJ-3B/audio/lunch-us.mp3",
+          "image": "media/BJ-3B/images/lunch.jpg"
         },
         {
           "id": "BJ-3B-u4-home",
@@ -2936,7 +3000,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/spacewoman-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/spacewoman-us.mp3"
+          "audio_us": "media/BJ-3B/audio/spacewoman-us.mp3",
+          "image": "media/BJ-3B/images/spacewoman.jpg"
         },
         {
           "id": "BJ-3B-u5-day",
@@ -2964,7 +3029,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/day-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/day-us.mp3"
+          "audio_us": "media/BJ-3B/audio/day-us.mp3",
+          "image": "media/BJ-3B/images/day.jpg"
         },
         {
           "id": "BJ-3B-u5-tuesday",
@@ -3048,7 +3114,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/space-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/space-us.mp3"
+          "audio_us": "media/BJ-3B/audio/space-us.mp3",
+          "image": "media/BJ-3B/images/space.jpg"
         },
         {
           "id": "BJ-3B-u5-sport",
@@ -3075,7 +3142,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/sport-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/sport-us.mp3"
+          "audio_us": "media/BJ-3B/audio/sport-us.mp3",
+          "image": "media/BJ-3B/images/sport.jpg"
         },
         {
           "id": "BJ-3B-u5-when",
@@ -3103,7 +3171,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/when-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/when-us.mp3"
+          "audio_us": "media/BJ-3B/audio/when-us.mp3",
+          "image": "media/BJ-3B/images/when.jpg"
         },
         {
           "id": "BJ-3B-u5-wednesday",
@@ -3158,7 +3227,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/film-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/film-us.mp3"
+          "audio_us": "media/BJ-3B/audio/film-us.mp3",
+          "image": "media/BJ-3B/images/film.jpg"
         },
         {
           "id": "BJ-3B-u5-museum",
@@ -3185,7 +3255,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/museum-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/museum-us.mp3"
+          "audio_us": "media/BJ-3B/audio/museum-us.mp3",
+          "image": "media/BJ-3B/images/museum.jpg"
         },
         {
           "id": "BJ-3B-u5-thursday",
@@ -3269,7 +3340,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/about-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/about-us.mp3"
+          "audio_us": "media/BJ-3B/audio/about-us.mp3",
+          "image": "media/BJ-3B/images/about.jpg"
         },
         {
           "id": "BJ-3B-u5-to",
@@ -3297,7 +3369,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/to-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/to-us.mp3"
+          "audio_us": "media/BJ-3B/audio/to-us.mp3",
+          "image": "media/BJ-3B/images/to.jpg"
         },
         {
           "id": "BJ-3B-u5-often",
@@ -3325,7 +3398,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/often-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/often-us.mp3"
+          "audio_us": "media/BJ-3B/audio/often-us.mp3",
+          "image": "media/BJ-3B/images/often.jpg"
         },
         {
           "id": "BJ-3B-u5-always",
@@ -3353,7 +3427,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/always-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/always-us.mp3"
+          "audio_us": "media/BJ-3B/audio/always-us.mp3",
+          "image": "media/BJ-3B/images/always.jpg"
         },
         {
           "id": "BJ-3B-u5-sunday",
@@ -3408,7 +3483,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/football-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/football-us.mp3"
+          "audio_us": "media/BJ-3B/audio/football-us.mp3",
+          "image": "media/BJ-3B/images/football.jpg"
         },
         {
           "id": "BJ-3B-u5-opera",
@@ -3435,7 +3511,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/opera-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/opera-us.mp3"
+          "audio_us": "media/BJ-3B/audio/opera-us.mp3",
+          "image": "media/BJ-3B/images/opera.jpg"
         },
         {
           "id": "BJ-3B-u5-week",
@@ -3491,7 +3568,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/study-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/study-us.mp3"
+          "audio_us": "media/BJ-3B/audio/study-us.mp3",
+          "image": "media/BJ-3B/images/study.jpg"
         },
         {
           "id": "BJ-3B-u5-also",
@@ -3518,7 +3596,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/also-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/also-us.mp3"
+          "audio_us": "media/BJ-3B/audio/also-us.mp3",
+          "image": "media/BJ-3B/images/also.jpg"
         },
         {
           "id": "BJ-3B-u5-not",
@@ -3545,7 +3624,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/not-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/not-us.mp3"
+          "audio_us": "media/BJ-3B/audio/not-us.mp3",
+          "image": "media/BJ-3B/images/not.jpg"
         },
         {
           "id": "BJ-3B-u5-pool",
@@ -3573,7 +3653,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/pool-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/pool-us.mp3"
+          "audio_us": "media/BJ-3B/audio/pool-us.mp3",
+          "image": "media/BJ-3B/images/pool.jpg"
         }
       ]
     },
@@ -3606,7 +3687,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/breakfast-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/breakfast-us.mp3"
+          "audio_us": "media/BJ-3B/audio/breakfast-us.mp3",
+          "image": "media/BJ-3B/images/breakfast.jpg"
         },
         {
           "id": "BJ-3B-u6-bread",
@@ -3717,7 +3799,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/fruit-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/fruit-us.mp3"
+          "audio_us": "media/BJ-3B/audio/fruit-us.mp3",
+          "image": "media/BJ-3B/images/fruit.jpg"
         },
         {
           "id": "BJ-3B-u6-very",
@@ -3745,7 +3828,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/very-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/very-us.mp3"
+          "audio_us": "media/BJ-3B/audio/very-us.mp3",
+          "image": "media/BJ-3B/images/very.jpg"
         },
         {
           "id": "BJ-3B-u6-hungry",
@@ -3772,7 +3856,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/hungry-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/hungry-us.mp3"
+          "audio_us": "media/BJ-3B/audio/hungry-us.mp3",
+          "image": "media/BJ-3B/images/hungry.jpg"
         },
         {
           "id": "BJ-3B-u6-thirsty",
@@ -3799,7 +3884,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/thirsty-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/thirsty-us.mp3"
+          "audio_us": "media/BJ-3B/audio/thirsty-us.mp3",
+          "image": "media/BJ-3B/images/thirsty.jpg"
         },
         {
           "id": "BJ-3B-u6-piece",
@@ -3828,7 +3914,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/piece-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/piece-us.mp3"
+          "audio_us": "media/BJ-3B/audio/piece-us.mp3",
+          "image": "media/BJ-3B/images/piece.jpg"
         },
         {
           "id": "BJ-3B-u6-picnic",
@@ -3855,7 +3942,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/picnic-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/picnic-us.mp3"
+          "audio_us": "media/BJ-3B/audio/picnic-us.mp3",
+          "image": "media/BJ-3B/images/picnic.jpg"
         },
         {
           "id": "BJ-3B-u6-food",
@@ -3882,7 +3970,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/food-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/food-us.mp3"
+          "audio_us": "media/BJ-3B/audio/food-us.mp3",
+          "image": "media/BJ-3B/images/food.jpg"
         },
         {
           "id": "BJ-3B-u6-favourite",
@@ -3909,7 +3998,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/favourite-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/favourite-us.mp3"
+          "audio_us": "media/BJ-3B/audio/favourite-us.mp3",
+          "image": "media/BJ-3B/images/favourite.jpg"
         },
         {
           "id": "BJ-3B-u6-chicken",
@@ -3936,7 +4026,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/chicken-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/chicken-us.mp3"
+          "audio_us": "media/BJ-3B/audio/chicken-us.mp3",
+          "image": "media/BJ-3B/images/chicken.jpg"
         },
         {
           "id": "BJ-3B-u6-lovely",
@@ -3964,7 +4055,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/lovely-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/lovely-us.mp3"
+          "audio_us": "media/BJ-3B/audio/lovely-us.mp3",
+          "image": "media/BJ-3B/images/lovely.jpg"
         },
         {
           "id": "BJ-3B-u6-noodles",
@@ -4019,7 +4111,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/healthy-uk.mp3",
-          "audio_us": "media/BJ-3B/audio/healthy-us.mp3"
+          "audio_us": "media/BJ-3B/audio/healthy-us.mp3",
+          "image": "media/BJ-3B/images/healthy.jpg"
         },
         {
           "id": "BJ-3B-u6-candy",

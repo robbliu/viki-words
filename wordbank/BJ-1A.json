@@ -38,7 +38,8 @@
             "BJ-1A"
           ],
           "audio_uk": "media/BJ-1A/audio/good_morning-uk.mp3",
-          "audio_us": "media/BJ-1A/audio/good_morning-us.mp3"
+          "audio_us": "media/BJ-1A/audio/good_morning-us.mp3",
+          "image": "media/BJ-1A/images/good_morning.jpg"
         },
         {
           "id": "BJ-1A-u1-school",
@@ -145,7 +146,8 @@
             "BJ-1A"
           ],
           "audio_uk": "media/BJ-1A/audio/hi_my_name_is_lingling-uk.mp3",
-          "audio_us": "media/BJ-1A/audio/hi_my_name_is_lingling-us.mp3"
+          "audio_us": "media/BJ-1A/audio/hi_my_name_is_lingling-us.mp3",
+          "image": "media/BJ-1A/images/hi_my_name_is_lingling.jpg"
         },
         {
           "id": "BJ-1A-u1-nice to meet you",
@@ -171,7 +173,8 @@
             "BJ-1A"
           ],
           "audio_uk": "media/BJ-1A/audio/nice_to_meet_you-uk.mp3",
-          "audio_us": "media/BJ-1A/audio/nice_to_meet_you-us.mp3"
+          "audio_us": "media/BJ-1A/audio/nice_to_meet_you-us.mp3",
+          "image": "media/BJ-1A/images/nice_to_meet_you.jpg"
         },
         {
           "id": "BJ-1A-u1-classroom",
@@ -278,7 +281,8 @@
             "BJ-1A"
           ],
           "audio_uk": "media/BJ-1A/audio/pencil_box-uk.mp3",
-          "audio_us": "media/BJ-1A/audio/pencil_box-us.mp3"
+          "audio_us": "media/BJ-1A/audio/pencil_box-us.mp3",
+          "image": "media/BJ-1A/images/pencil_box.jpg"
         },
         {
           "id": "BJ-1A-u1-schoolbag",
@@ -634,7 +638,8 @@
             "BJ-1A"
           ],
           "audio_uk": "media/BJ-1A/audio/happy_chinese_new_year-uk.mp3",
-          "audio_us": "media/BJ-1A/audio/happy_chinese_new_year-us.mp3"
+          "audio_us": "media/BJ-1A/audio/happy_chinese_new_year-us.mp3",
+          "image": "media/BJ-1A/images/happy_chinese_new_year.jpg"
         },
         {
           "id": "BJ-1A-u1-ears",
