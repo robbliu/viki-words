@@ -424,7 +424,7 @@
           "id": "BJ-2A-u1-go home",
           "word": "go home",
           "ipa": "/goʊ hoʊm/",
-          "ipa_us": "",
+          "ipa_us": "/ɡoʊ hoʊm/",
           "pos": "v.",
           "cn": [
             "回家"
@@ -445,7 +445,8 @@
           ],
           "audio_uk": "media/BJ-2A/audio/go_home-uk.mp3",
           "audio_us": "media/BJ-2A/audio/go_home-us.mp3",
-          "image": "media/BJ-2A/images/go_home.jpg"
+          "image": "media/BJ-2A/images/go_home.jpg",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-2A-u1-weekend",
@@ -559,7 +560,7 @@
           "id": "BJ-2A-u1-go to bed",
           "word": "go to bed",
           "ipa": "/goʊ tɪ bɛd/",
-          "ipa_us": "",
+          "ipa_us": "/ɡoʊ tuː; tə bed/",
           "pos": "phr.",
           "cn": [
             "去睡觉"
@@ -580,7 +581,8 @@
           ],
           "audio_uk": "media/BJ-2A/audio/go_to_bed-uk.mp3",
           "audio_us": "media/BJ-2A/audio/go_to_bed-us.mp3",
-          "image": "media/BJ-2A/images/go_to_bed.jpg"
+          "image": "media/BJ-2A/images/go_to_bed.jpg",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-2A-u1-bear",

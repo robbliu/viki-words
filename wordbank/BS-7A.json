@@ -20,7 +20,7 @@
           "id": "BS-7A-u1-grandparent",
           "word": "grandparent",
           "ipa": "/ˈɡrænpeərənt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɡrænperənt/",
           "pos": "n.",
           "cn": [
             "祖父；祖母",
@@ -36,13 +36,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-husband",
           "word": "husband",
           "ipa": "/ˈhʌzbənd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈhʌzbənd/",
           "pos": "n.",
           "cn": [
             "丈夫"
@@ -57,13 +58,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-wife",
           "word": "wife",
           "ipa": "/waɪf/",
-          "ipa_us": "",
+          "ipa_us": "/waɪf/",
           "pos": "n.",
           "cn": [
             "妻子"
@@ -78,13 +80,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-daughter",
           "word": "daughter",
           "ipa": "/ˈdɔːtə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdɔːtər/",
           "pos": "n.",
           "cn": [
             "女儿"
@@ -99,13 +102,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-son",
           "word": "son",
           "ipa": "/sʌn/",
-          "ipa_us": "",
+          "ipa_us": "/sʌn/",
           "pos": "n.",
           "cn": [
             "儿子"
@@ -120,13 +124,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-same",
           "word": "same",
           "ipa": "/seɪm/",
-          "ipa_us": "",
+          "ipa_us": "/seɪm/",
           "pos": "adj.",
           "cn": [
             "相同的",
@@ -142,13 +147,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-policeman",
           "word": "policeman",
           "ipa": "/pəˈliːsmən/",
-          "ipa_us": "",
+          "ipa_us": "/pəˈliːsmən/",
           "pos": "n.",
           "cn": [
             "警察"
@@ -163,13 +169,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-only",
           "word": "only",
           "ipa": "/ˈəʊnli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈoʊnli/",
           "pos": "adv.",
           "cn": [
             "只；仅仅",
@@ -185,13 +192,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-together",
           "word": "together",
           "ipa": "/təˈɡeðə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/təˈɡeðər/",
           "pos": "adv.",
           "cn": [
             "一起",
@@ -207,13 +215,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-member",
           "word": "member",
           "ipa": "/ˈmembə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmembər/",
           "pos": "n.",
           "cn": [
             "成员",
@@ -229,13 +238,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-sweet",
           "word": "sweet",
           "ipa": "/swiːt/",
-          "ipa_us": "",
+          "ipa_us": "/swiːt/",
           "pos": "adj.",
           "cn": [
             "甜的",
@@ -251,13 +261,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-active",
           "word": "active",
           "ipa": "/ˈæktɪv/",
-          "ipa_us": "",
+          "ipa_us": "/ˈæktɪv/",
           "pos": "adj.",
           "cn": [
             "活跃的",
@@ -273,13 +284,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-caring",
           "word": "caring",
           "ipa": "/ˈkeərɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkerɪŋ/",
           "pos": "adj.",
           "cn": [
             "体贴的",
@@ -295,13 +307,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-polite",
           "word": "polite",
           "ipa": "/pəˈlaɪt/",
-          "ipa_us": "",
+          "ipa_us": "/pəˈlaɪt/",
           "pos": "adj.",
           "cn": [
             "有礼貌的"
@@ -316,13 +329,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-noisy",
           "word": "noisy",
           "ipa": "/ˈnɔɪzi/",
-          "ipa_us": "",
+          "ipa_us": "/ˈnɔɪzi/",
           "pos": "adj.",
           "cn": [
             "吵闹的"
@@ -337,13 +351,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-violin",
           "word": "violin",
           "ipa": "/ˌvaɪəˈlɪn/",
-          "ipa_us": "",
+          "ipa_us": "/ˌvaɪəˈlɪn/",
           "pos": "n.",
           "cn": [
             "小提琴"
@@ -358,13 +373,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-hers",
           "word": "hers",
           "ipa": "/hɜːz/",
-          "ipa_us": "",
+          "ipa_us": "/hɜːrz/",
           "pos": "pron.",
           "cn": [
             "她的（东西）"
@@ -379,13 +395,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-pilot",
           "word": "pilot",
           "ipa": "/ˈpaɪlət/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpaɪlət/",
           "pos": "n.",
           "cn": [
             "飞行员"
@@ -400,13 +417,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-lots of",
           "word": "lots of",
           "ipa": "/lɒts əv/",
-          "ipa_us": "",
+          "ipa_us": "/lɑːts ʌv; əv/",
           "pos": "phr.",
           "cn": [
             "许多",
@@ -421,13 +439,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-biscuit",
           "word": "biscuit",
           "ipa": "/ˈbɪskɪt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbɪskɪt/",
           "pos": "n.",
           "cn": [
             "饼干"
@@ -442,13 +461,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-burn",
           "word": "burn",
           "ipa": "/bɜːn/",
-          "ipa_us": "",
+          "ipa_us": "/bɜːrn/",
           "pos": "v.",
           "cn": [
             "燃烧",
@@ -464,13 +484,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-chess",
           "word": "chess",
           "ipa": "/tʃes/",
-          "ipa_us": "",
+          "ipa_us": "/tʃes/",
           "pos": "n.",
           "cn": [
             "国际象棋"
@@ -485,13 +506,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-play chess",
           "word": "play chess",
           "ipa": "/pleɪ tʃes/",
-          "ipa_us": "",
+          "ipa_us": "/pleɪ tʃes/",
           "pos": "phr.",
           "cn": [
             "下国际象棋"
@@ -505,13 +527,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-really",
           "word": "really",
           "ipa": "/ˈrɪəli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈriːəli/",
           "pos": "adv.",
           "cn": [
             "真正地",
@@ -527,13 +550,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-mine",
           "word": "mine",
           "ipa": "/maɪn/",
-          "ipa_us": "",
+          "ipa_us": "/maɪn/",
           "pos": "pron.",
           "cn": [
             "我的（东西）"
@@ -548,13 +572,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-yours",
           "word": "yours",
           "ipa": "/jɔːz/",
-          "ipa_us": "",
+          "ipa_us": "/jɔːrz/",
           "pos": "pron.",
           "cn": [
             "你的（东西）"
@@ -569,13 +594,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-ours",
           "word": "ours",
           "ipa": "/aʊəz/",
-          "ipa_us": "",
+          "ipa_us": "/ˈaʊərz/",
           "pos": "pron.",
           "cn": [
             "我们的（东西）"
@@ -590,13 +616,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-theirs",
           "word": "theirs",
           "ipa": "/ðeəz/",
-          "ipa_us": "",
+          "ipa_us": "/ðerz/",
           "pos": "pron.",
           "cn": [
             "他们的（东西）"
@@ -611,13 +638,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-character",
           "word": "character",
           "ipa": "/ˈkærəktə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkærəktər/",
           "pos": "n.",
           "cn": [
             "性格",
@@ -634,13 +662,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-trait",
           "word": "trait",
           "ipa": "/treɪt/",
-          "ipa_us": "",
+          "ipa_us": "/treɪt/",
           "pos": "n.",
           "cn": [
             "特征",
@@ -656,13 +685,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-hobby",
           "word": "hobby",
           "ipa": "/ˈhɒbi/",
-          "ipa_us": "",
+          "ipa_us": "/ˈhɑːbi/",
           "pos": "n.",
           "cn": [
             "业余爱好"
@@ -677,13 +707,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-activity",
           "word": "activity",
           "ipa": "/ækˈtɪvəti/",
-          "ipa_us": "",
+          "ipa_us": "/ækˈtɪvəti/",
           "pos": "n.",
           "cn": [
             "活动"
@@ -698,13 +729,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-handsome",
           "word": "handsome",
           "ipa": "/ˈhænsəm/",
-          "ipa_us": "",
+          "ipa_us": "/ˈhænsəm/",
           "pos": "adj.",
           "cn": [
             "英俊的"
@@ -719,13 +751,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-pretty",
           "word": "pretty",
           "ipa": "/ˈpreti/",
-          "ipa_us": "",
+          "ipa_us": "/ˈprɪti/",
           "pos": "adj.",
           "cn": [
             "漂亮的",
@@ -741,13 +774,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-smart",
           "word": "smart",
           "ipa": "/smɑːt/",
-          "ipa_us": "",
+          "ipa_us": "/smɑːrt/",
           "pos": "adj.",
           "cn": [
             "聪明的",
@@ -763,13 +797,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-patient",
           "word": "patient",
           "ipa": "/ˈpeɪʃənt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpeɪʃ(ə)nt/",
           "pos": "adj./n.",
           "cn": [
             "有耐心的",
@@ -785,13 +820,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-model",
           "word": "model",
           "ipa": "/ˈmɒdl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmɑːd(ə)l/",
           "pos": "n.",
           "cn": [
             "模特",
@@ -807,13 +843,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-play basketball",
           "word": "play basketball",
           "ipa": "/pleɪ ˈbɑːskɪtbɔːl/",
-          "ipa_us": "",
+          "ipa_us": "/pleɪ ˈbæskɪtbɔːl/",
           "pos": "phr.",
           "cn": [
             "打篮球"
@@ -827,13 +864,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-housework",
           "word": "housework",
           "ipa": "/ˈhaʊswɜːk/",
-          "ipa_us": "",
+          "ipa_us": "/ˈhaʊswɜːrk/",
           "pos": "n.",
           "cn": [
             "家务劳动"
@@ -848,13 +886,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-twin",
           "word": "twin",
           "ipa": "/twɪn/",
-          "ipa_us": "",
+          "ipa_us": "/twɪn/",
           "pos": "n./adj.",
           "cn": [
             "双胞胎之一",
@@ -870,13 +909,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-different",
           "word": "different",
           "ipa": "/ˈdɪfrənt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdɪfrənt/",
           "pos": "adj.",
           "cn": [
             "不同的"
@@ -891,13 +931,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-both",
           "word": "both",
           "ipa": "/bəʊθ/",
-          "ipa_us": "",
+          "ipa_us": "/boʊθ/",
           "pos": "pron./adj.",
           "cn": [
             "两者都",
@@ -913,13 +954,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-weekend",
           "word": "weekend",
           "ipa": "/ˈwiːkend/",
-          "ipa_us": "",
+          "ipa_us": "/ˈwiːkend/",
           "pos": "n.",
           "cn": [
             "周末"
@@ -934,13 +976,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-water",
           "word": "water",
           "ipa": "/ˈwɔːtə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈwɔːtər/",
           "pos": "n./v.",
           "cn": [
             "水",
@@ -956,13 +999,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-cleaning",
           "word": "cleaning",
           "ipa": "/ˈkliːnɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkliːnɪŋ/",
           "pos": "n.",
           "cn": [
             "打扫",
@@ -978,13 +1022,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-do the cleaning",
           "word": "do the cleaning",
           "ipa": "/duː ðə ˈkliːnɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/duː; də ðə; ði ˈkliːnɪŋ/",
           "pos": "phr.",
           "cn": [
             "打扫卫生"
@@ -998,13 +1043,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-tidy",
           "word": "tidy",
           "ipa": "/ˈtaɪdi/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtaɪdi/",
           "pos": "adj./v.",
           "cn": [
             "整洁的",
@@ -1020,13 +1066,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-sunday",
           "word": "Sunday",
           "ipa": "/ˈsʌndeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsʌndeɪ/",
           "pos": "n.",
           "cn": [
             "星期日"
@@ -1041,13 +1088,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-spend",
           "word": "spend",
           "ipa": "/spend/",
-          "ipa_us": "",
+          "ipa_us": "/spend/",
           "pos": "v.",
           "cn": [
             "花费（时间、钱）",
@@ -1063,13 +1111,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-fun",
           "word": "fun",
           "ipa": "/fʌn/",
-          "ipa_us": "",
+          "ipa_us": "/fʌn/",
           "pos": "n./adj.",
           "cn": [
             "乐趣",
@@ -1085,13 +1134,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-usually",
           "word": "usually",
           "ipa": "/ˈjuːʒuəli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈjuːʒuəli; ˈjuːʒəli/",
           "pos": "adv.",
           "cn": [
             "通常"
@@ -1106,13 +1156,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-yard",
           "word": "yard",
           "ipa": "/jɑːd/",
-          "ipa_us": "",
+          "ipa_us": "/jɑːrd/",
           "pos": "n.",
           "cn": [
             "院子"
@@ -1127,13 +1178,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-dumpling",
           "word": "dumpling",
           "ipa": "/ˈdʌmplɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdʌmplɪŋ/",
           "pos": "n.",
           "cn": [
             "饺子"
@@ -1148,13 +1200,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-delicious",
           "word": "delicious",
           "ipa": "/dɪˈlɪʃəs/",
-          "ipa_us": "",
+          "ipa_us": "/dɪˈlɪʃəs/",
           "pos": "adj.",
           "cn": [
             "美味的"
@@ -1169,13 +1222,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-chat",
           "word": "chat",
           "ipa": "/tʃæt/",
-          "ipa_us": "",
+          "ipa_us": "/tʃæt/",
           "pos": "v./n.",
           "cn": [
             "聊天",
@@ -1191,13 +1245,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-introduce",
           "word": "introduce",
           "ipa": "/ɪnˈtrəʊdjuːs/",
-          "ipa_us": "",
+          "ipa_us": "/ˌɪntrəˈduːs/",
           "pos": "v.",
           "cn": [
             "介绍"
@@ -1212,13 +1267,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-number",
           "word": "number",
           "ipa": "/ˈnʌmbə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈnʌmbər/",
           "pos": "n.",
           "cn": [
             "号码",
@@ -1234,13 +1290,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-teach",
           "word": "teach",
           "ipa": "/tiːtʃ/",
-          "ipa_us": "",
+          "ipa_us": "/tiːtʃ/",
           "pos": "v.",
           "cn": [
             "教",
@@ -1256,13 +1313,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-engineer",
           "word": "engineer",
           "ipa": "/ˌendʒɪˈnɪə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˌendʒɪˈnɪr/",
           "pos": "n.",
           "cn": [
             "工程师"
@@ -1277,13 +1335,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-be good at",
           "word": "be good at",
           "ipa": "/biː ɡʊd æt/",
-          "ipa_us": "",
+          "ipa_us": "/biː; bi ɡʊd æt; ət/",
           "pos": "phr.",
           "cn": [
             "擅长"
@@ -1297,13 +1356,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-funny",
           "word": "funny",
           "ipa": "/ˈfʌni/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfʌni/",
           "pos": "adj.",
           "cn": [
             "有趣的",
@@ -1319,13 +1379,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-forward",
           "word": "forward",
           "ipa": "/ˈfɔːwəd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfɔːrwərd/",
           "pos": "adv.",
           "cn": [
             "向前"
@@ -1340,13 +1401,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-look forward to",
           "word": "look forward to",
           "ipa": "/lʊk ˈfɔːwəd tuː/",
-          "ipa_us": "",
+          "ipa_us": "/lʊk ˈfɔːrwərd tuː; tə/",
           "pos": "phr.",
           "cn": [
             "期待",
@@ -1361,13 +1423,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-classmate",
           "word": "classmate",
           "ipa": "/ˈklɑːsmeɪt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈklæsmeɪt/",
           "pos": "n.",
           "cn": [
             "同班同学"
@@ -1382,13 +1445,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-pleased",
           "word": "pleased",
           "ipa": "/ˈpliːzd/",
-          "ipa_us": "",
+          "ipa_us": "/pliːzd/",
           "pos": "adj.",
           "cn": [
             "高兴的",
@@ -1404,13 +1468,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u1-have a good time",
           "word": "have a good time",
           "ipa": "/hæv ə ɡʊd taɪm/",
-          "ipa_us": "",
+          "ipa_us": "/hæv; həv ə; eɪ ɡʊd taɪm/",
           "pos": "phr.",
           "cn": [
             "玩得开心",
@@ -1425,13 +1490,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u1-over there",
           "word": "over there",
           "ipa": "/ˈəʊvə ðeə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈoʊvər ðer; ðər/",
           "pos": "phr.",
           "cn": [
             "在那边"
@@ -1445,7 +1511,8 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         }
       ]
     },
@@ -1457,7 +1524,7 @@
           "id": "BS-7A-u2-life",
           "word": "life",
           "ipa": "/laɪf/",
-          "ipa_us": "",
+          "ipa_us": "/laɪf/",
           "pos": "n.",
           "cn": [
             "生活",
@@ -1473,13 +1540,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-history",
           "word": "history",
           "ipa": "/ˈhɪstri/",
-          "ipa_us": "",
+          "ipa_us": "/ˈhɪstri; ˈhɪstəri/",
           "pos": "n.",
           "cn": [
             "历史"
@@ -1494,13 +1562,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-geography",
           "word": "geography",
           "ipa": "/dʒiˈɒɡrəfi/",
-          "ipa_us": "",
+          "ipa_us": "/dʒiˈɑːɡrəfi/",
           "pos": "n.",
           "cn": [
             "地理"
@@ -1515,13 +1584,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-information",
           "word": "information",
           "ipa": "/ˌɪnfəˈmeɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/ˌɪnfərˈmeɪʃ(ə)n/",
           "pos": "n.",
           "cn": [
             "信息",
@@ -1537,13 +1607,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-communication",
           "word": "communication",
           "ipa": "/kəˌmjuːnɪˈkeɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/kəˌmjuːnɪˈkeɪʃn/",
           "pos": "n.",
           "cn": [
             "交流",
@@ -1559,13 +1630,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-technology",
           "word": "technology",
           "ipa": "/tekˈnɒlədʒi/",
-          "ipa_us": "",
+          "ipa_us": "/tekˈnɑːlədʒi/",
           "pos": "n.",
           "cn": [
             "技术",
@@ -1581,13 +1653,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-ict",
           "word": "ICT",
           "ipa": "/ˌaɪ siː ˈtiː/",
-          "ipa_us": "",
+          "ipa_us": "/ˌaɪ siː ˈtiː/",
           "pos": "abbr.",
           "cn": [
             "信息技术（信息与通信技术）"
@@ -1602,13 +1675,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-chemistry",
           "word": "chemistry",
           "ipa": "/ˈkemɪstri/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkemɪstri/",
           "pos": "n.",
           "cn": [
             "化学"
@@ -1623,13 +1697,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-biology",
           "word": "biology",
           "ipa": "/baɪˈɒlədʒi/",
-          "ipa_us": "",
+          "ipa_us": "/baɪˈɑːlədʒi/",
           "pos": "n.",
           "cn": [
             "生物（学）"
@@ -1644,13 +1719,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-physics",
           "word": "physics",
           "ipa": "/ˈfɪzɪks/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfɪzɪks/",
           "pos": "n.",
           "cn": [
             "物理"
@@ -1665,13 +1741,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-paint",
           "word": "paint",
           "ipa": "/peɪnt/",
-          "ipa_us": "",
+          "ipa_us": "/peɪnt/",
           "pos": "v./n.",
           "cn": [
             "画",
@@ -1688,13 +1765,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-gymnastics",
           "word": "gymnastics",
           "ipa": "/dʒɪmˈnæstɪks/",
-          "ipa_us": "",
+          "ipa_us": "/dʒɪmˈnæstɪks/",
           "pos": "n.",
           "cn": [
             "体操"
@@ -1709,13 +1787,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-more",
           "word": "more",
           "ipa": "/mɔː(r)/",
-          "ipa_us": "",
+          "ipa_us": "/mɔːr/",
           "pos": "adv./adj.",
           "cn": [
             "更多",
@@ -1731,13 +1810,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-quite",
           "word": "quite",
           "ipa": "/kwaɪt/",
-          "ipa_us": "",
+          "ipa_us": "/kwaɪt/",
           "pos": "adv.",
           "cn": [
             "相当",
@@ -1753,13 +1833,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-after-school",
           "word": "after-school",
           "ipa": "/ˈɑːftə skuːl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈæftər skuːl/",
           "pos": "adj.",
           "cn": [
             "课外的",
@@ -1775,13 +1856,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-break",
           "word": "break",
           "ipa": "/breɪk/",
-          "ipa_us": "",
+          "ipa_us": "/breɪk/",
           "pos": "n./v.",
           "cn": [
             "休息",
@@ -1797,13 +1879,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-practice",
           "word": "practice",
           "ipa": "/ˈpræktɪs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpræktɪs/",
           "pos": "n./v.",
           "cn": [
             "练习"
@@ -1818,13 +1901,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-club",
           "word": "club",
           "ipa": "/klʌb/",
-          "ipa_us": "",
+          "ipa_us": "/klʌb/",
           "pos": "n.",
           "cn": [
             "俱乐部",
@@ -1840,13 +1924,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-start",
           "word": "start",
           "ipa": "/stɑːt/",
-          "ipa_us": "",
+          "ipa_us": "/stɑːrt/",
           "pos": "v.",
           "cn": [
             "开始"
@@ -1861,13 +1946,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-a.m.",
           "word": "a.m.",
           "ipa": "/ˌeɪ ˈem/",
-          "ipa_us": "",
+          "ipa_us": "/ə; eɪ em/",
           "pos": "adv.",
           "cn": [
             "上午"
@@ -1882,13 +1968,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-end",
           "word": "end",
           "ipa": "/end/",
-          "ipa_us": "",
+          "ipa_us": "/end/",
           "pos": "n./v.",
           "cn": [
             "结束",
@@ -1904,13 +1991,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-p.m.",
           "word": "p.m.",
           "ipa": "/ˌpiː ˈem/",
-          "ipa_us": "",
+          "ipa_us": "/piː em/",
           "pos": "adv.",
           "cn": [
             "下午"
@@ -1925,13 +2013,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-exciting",
           "word": "exciting",
           "ipa": "/ɪkˈsaɪtɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ɪkˈsaɪtɪŋ/",
           "pos": "adj.",
           "cn": [
             "令人兴奋的"
@@ -1946,13 +2035,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-country",
           "word": "country",
           "ipa": "/ˈkʌntri/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkʌntri/",
           "pos": "n.",
           "cn": [
             "国家",
@@ -1968,13 +2058,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-noon",
           "word": "noon",
           "ipa": "/nuːn/",
-          "ipa_us": "",
+          "ipa_us": "/nuːn/",
           "pos": "n.",
           "cn": [
             "正午",
@@ -1990,13 +2081,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-until",
           "word": "until",
           "ipa": "/ənˈtɪl/",
-          "ipa_us": "",
+          "ipa_us": "/ənˈtɪl/",
           "pos": "prep./conj.",
           "cn": [
             "直到"
@@ -2011,13 +2103,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-finish",
           "word": "finish",
           "ipa": "/ˈfɪnɪʃ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfɪnɪʃ/",
           "pos": "v.",
           "cn": [
             "完成",
@@ -2033,13 +2126,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-preparation",
           "word": "preparation",
           "ipa": "/ˌprepəˈreɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/ˌprepəˈreɪʃ(ə)n/",
           "pos": "n.",
           "cn": [
             "准备",
@@ -2055,13 +2149,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-prepare",
           "word": "prepare",
           "ipa": "/prɪˈpeə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/prɪˈper/",
           "pos": "v.",
           "cn": [
             "准备"
@@ -2076,13 +2171,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-notebook",
           "word": "notebook",
           "ipa": "/ˈnəʊtbʊk/",
-          "ipa_us": "",
+          "ipa_us": "/ˈnoʊtbʊk/",
           "pos": "n.",
           "cn": [
             "笔记本"
@@ -2097,13 +2193,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-textbook",
           "word": "textbook",
           "ipa": "/ˈtekstbʊk/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtekstbʊk/",
           "pos": "n.",
           "cn": [
             "教科书",
@@ -2119,13 +2216,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-tape",
           "word": "tape",
           "ipa": "/teɪp/",
-          "ipa_us": "",
+          "ipa_us": "/teɪp/",
           "pos": "n.",
           "cn": [
             "磁带",
@@ -2141,13 +2239,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-bottle",
           "word": "bottle",
           "ipa": "/ˈbɒtl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbɑːt(ə)l/",
           "pos": "n.",
           "cn": [
             "瓶子"
@@ -2162,13 +2261,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-snack",
           "word": "snack",
           "ipa": "/snæk/",
-          "ipa_us": "",
+          "ipa_us": "/snæk/",
           "pos": "n.",
           "cn": [
             "零食",
@@ -2184,13 +2284,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-case",
           "word": "case",
           "ipa": "/keɪs/",
-          "ipa_us": "",
+          "ipa_us": "/keɪs/",
           "pos": "n.",
           "cn": [
             "箱子",
@@ -2207,13 +2308,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-pencil case",
           "word": "pencil case",
           "ipa": "/ˈpensl keɪs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpens(ə)l keɪs/",
           "pos": "phr.",
           "cn": [
             "铅笔盒"
@@ -2227,13 +2329,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-everything",
           "word": "everything",
           "ipa": "/ˈevriθɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈevriθɪŋ/",
           "pos": "pron.",
           "cn": [
             "每件事",
@@ -2249,13 +2352,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-ready",
           "word": "ready",
           "ipa": "/ˈredi/",
-          "ipa_us": "",
+          "ipa_us": "/ˈredi/",
           "pos": "adj.",
           "cn": [
             "准备好的"
@@ -2270,13 +2374,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-check",
           "word": "check",
           "ipa": "/tʃek/",
-          "ipa_us": "",
+          "ipa_us": "/tʃek/",
           "pos": "v./n.",
           "cn": [
             "检查",
@@ -2292,13 +2397,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-dining",
           "word": "dining",
           "ipa": "/ˈdaɪnɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdaɪnɪŋ/",
           "pos": "n.",
           "cn": [
             "用餐",
@@ -2314,13 +2420,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-hall",
           "word": "hall",
           "ipa": "/hɔːl/",
-          "ipa_us": "",
+          "ipa_us": "/hɔːl/",
           "pos": "n.",
           "cn": [
             "大厅",
@@ -2336,13 +2443,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-dining hall",
           "word": "dining hall",
           "ipa": "/ˈdaɪnɪŋ hɔːl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdaɪnɪŋ hɔːl/",
           "pos": "phr.",
           "cn": [
             "餐厅",
@@ -2357,13 +2465,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-lab",
           "word": "lab",
           "ipa": "/læb/",
-          "ipa_us": "",
+          "ipa_us": "/læb/",
           "pos": "n.",
           "cn": [
             "实验室"
@@ -2378,13 +2487,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-field",
           "word": "field",
           "ipa": "/fiːld/",
-          "ipa_us": "",
+          "ipa_us": "/fiːld/",
           "pos": "n.",
           "cn": [
             "场地",
@@ -2401,13 +2511,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-playing field",
           "word": "playing field",
           "ipa": "/ˈpleɪɪŋ fiːld/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpleɪɪŋ fiːld/",
           "pos": "phr.",
           "cn": [
             "操场",
@@ -2422,13 +2533,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-gym",
           "word": "gym",
           "ipa": "/dʒɪm/",
-          "ipa_us": "",
+          "ipa_us": "/dʒɪm/",
           "pos": "n.",
           "cn": [
             "体育馆",
@@ -2444,13 +2556,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-head teacher",
           "word": "head teacher",
           "ipa": "/hed ˈtiːtʃə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/hed ˈtiːtʃər/",
           "pos": "phr.",
           "cn": [
             "校长",
@@ -2465,13 +2578,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-experiment",
           "word": "experiment",
           "ipa": "/ɪkˈsperɪmənt/",
-          "ipa_us": "",
+          "ipa_us": "/ɪkˈsperɪmənt/",
           "pos": "n.",
           "cn": [
             "实验"
@@ -2486,13 +2600,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-skill",
           "word": "skill",
           "ipa": "/skɪl/",
-          "ipa_us": "",
+          "ipa_us": "/skɪl/",
           "pos": "n.",
           "cn": [
             "技能",
@@ -2508,13 +2623,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-special",
           "word": "special",
           "ipa": "/ˈspeʃl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈspeʃ(ə)l/",
           "pos": "adj.",
           "cn": [
             "特别的",
@@ -2530,13 +2646,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-monday",
           "word": "Monday",
           "ipa": "/ˈmʌndeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmʌndeɪ; ˈmʌndi/",
           "pos": "n.",
           "cn": [
             "星期一"
@@ -2551,13 +2668,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-tuesday",
           "word": "Tuesday",
           "ipa": "/ˈtjuːzdeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtuːzdeɪ/",
           "pos": "n.",
           "cn": [
             "星期二"
@@ -2572,13 +2690,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-friday",
           "word": "Friday",
           "ipa": "/ˈfraɪdeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfraɪdeɪ/",
           "pos": "n.",
           "cn": [
             "星期五"
@@ -2593,13 +2712,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-outside",
           "word": "outside",
           "ipa": "/ˌaʊtˈsaɪd/",
-          "ipa_us": "",
+          "ipa_us": "/ˌaʊtˈsaɪd/",
           "pos": "adv./n.",
           "cn": [
             "在外面",
@@ -2615,13 +2735,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-during",
           "word": "during",
           "ipa": "/ˈdjʊərɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdʊrɪŋ/",
           "pos": "prep.",
           "cn": [
             "在……期间"
@@ -2636,13 +2757,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-enjoy",
           "word": "enjoy",
           "ipa": "/ɪnˈdʒɔɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ɪnˈdʒɔɪ/",
           "pos": "v.",
           "cn": [
             "享受",
@@ -2658,13 +2780,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-blog",
           "word": "blog",
           "ipa": "/blɒɡ/",
-          "ipa_us": "",
+          "ipa_us": "/blɑːɡ/",
           "pos": "n.",
           "cn": [
             "博客"
@@ -2679,13 +2802,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-post",
           "word": "post",
           "ipa": "/pəʊst/",
-          "ipa_us": "",
+          "ipa_us": "/poʊst/",
           "pos": "n./v.",
           "cn": [
             "帖子",
@@ -2701,13 +2825,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-how many",
           "word": "how many",
           "ipa": "/haʊ ˈmeni/",
-          "ipa_us": "",
+          "ipa_us": "/haʊ ˈmeni/",
           "pos": "phr.",
           "cn": [
             "多少（可数）"
@@ -2721,13 +2846,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-every day",
           "word": "every day",
           "ipa": "/ˈevri deɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈevri deɪ/",
           "pos": "phr.",
           "cn": [
             "每天"
@@ -2741,13 +2867,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-tennis",
           "word": "tennis",
           "ipa": "/ˈtenɪs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtenɪs/",
           "pos": "n.",
           "cn": [
             "网球"
@@ -2762,13 +2889,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-excuse",
           "word": "excuse",
           "ipa": "/ɪkˈskjuːz/",
-          "ipa_us": "",
+          "ipa_us": "/ɪkˈskjuːs/",
           "pos": "v./n.",
           "cn": [
             "原谅",
@@ -2784,13 +2912,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-excuse me.",
           "word": "Excuse me.",
           "ipa": "/ɪkˈskjuːz miː/",
-          "ipa_us": "",
+          "ipa_us": "/ɪkˈskjuːs miː; mi/",
           "pos": "phr.",
           "cn": [
             "对不起，打扰一下"
@@ -2804,13 +2933,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u2-carry",
           "word": "carry",
           "ipa": "/ˈkæri/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkæri/",
           "pos": "v.",
           "cn": [
             "携带",
@@ -2826,13 +2956,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u2-weekday",
           "word": "weekday",
           "ipa": "/ˈwiːkdeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈwiːkdeɪ/",
           "pos": "n.",
           "cn": [
             "工作日"
@@ -2847,7 +2978,8 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         }
       ]
     },
@@ -2859,7 +2991,7 @@
           "id": "BS-7A-u3-furniture",
           "word": "furniture",
           "ipa": "/ˈfɜːnɪtʃə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfɜːrnɪtʃər/",
           "pos": "n.",
           "cn": [
             "家具"
@@ -2874,13 +3006,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-equipment",
           "word": "equipment",
           "ipa": "/ɪˈkwɪpmənt/",
-          "ipa_us": "",
+          "ipa_us": "/ɪˈkwɪpmənt/",
           "pos": "n.",
           "cn": [
             "设备",
@@ -2896,13 +3029,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-living room",
           "word": "living room",
           "ipa": "/ˈlɪvɪŋ ruːm/",
-          "ipa_us": "",
+          "ipa_us": "/ˈlɪvɪŋ ruːm/",
           "pos": "phr.",
           "cn": [
             "客厅"
@@ -2916,13 +3050,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-bathroom",
           "word": "bathroom",
           "ipa": "/ˈbɑːθruːm/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbæθruːm/",
           "pos": "n.",
           "cn": [
             "浴室",
@@ -2938,13 +3073,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-bedroom",
           "word": "bedroom",
           "ipa": "/ˈbedruːm/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbedruːm; ˈbedrʊm/",
           "pos": "n.",
           "cn": [
             "卧室"
@@ -2959,13 +3095,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-bookcase",
           "word": "bookcase",
           "ipa": "/ˈbʊkkeɪs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbʊkkeɪs/",
           "pos": "n.",
           "cn": [
             "书柜",
@@ -2981,13 +3118,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-machine",
           "word": "machine",
           "ipa": "/məˈʃiːn/",
-          "ipa_us": "",
+          "ipa_us": "/məˈʃiːn/",
           "pos": "n.",
           "cn": [
             "机器"
@@ -3002,13 +3140,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-washing machine",
           "word": "washing machine",
           "ipa": "/ˈwɒʃɪŋ məˌʃiːn/",
-          "ipa_us": "",
+          "ipa_us": "/ˈwɑːʃɪŋ məˈʃiːn/",
           "pos": "phr.",
           "cn": [
             "洗衣机"
@@ -3022,13 +3161,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-fridge",
           "word": "fridge",
           "ipa": "/frɪdʒ/",
-          "ipa_us": "",
+          "ipa_us": "/frɪdʒ/",
           "pos": "n.",
           "cn": [
             "冰箱"
@@ -3043,13 +3183,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-cooker",
           "word": "cooker",
           "ipa": "/ˈkʊkə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkʊkər/",
           "pos": "n.",
           "cn": [
             "炊具",
@@ -3065,13 +3206,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-sofa",
           "word": "sofa",
           "ipa": "/ˈsəʊfə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsoʊfə/",
           "pos": "n.",
           "cn": [
             "沙发"
@@ -3086,13 +3228,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-flat",
           "word": "flat",
           "ipa": "/flæt/",
-          "ipa_us": "",
+          "ipa_us": "/flæt/",
           "pos": "n./adj.",
           "cn": [
             "公寓",
@@ -3108,13 +3251,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-sound",
           "word": "sound",
           "ipa": "/saʊnd/",
-          "ipa_us": "",
+          "ipa_us": "/saʊnd/",
           "pos": "n./v.",
           "cn": [
             "声音",
@@ -3130,13 +3274,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-thing",
           "word": "thing",
           "ipa": "/θɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/θɪŋ/",
           "pos": "n.",
           "cn": [
             "东西",
@@ -3152,13 +3297,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-shower",
           "word": "shower",
           "ipa": "/ˈʃaʊə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈʃaʊər/",
           "pos": "n.",
           "cn": [
             "淋浴",
@@ -3174,13 +3320,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-comfortable",
           "word": "comfortable",
           "ipa": "/ˈkʌmftəbl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkʌmftəbl; ˈkʌmfərtəbl/",
           "pos": "adj.",
           "cn": [
             "舒适的"
@@ -3195,13 +3342,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-cream",
           "word": "cream",
           "ipa": "/kriːm/",
-          "ipa_us": "",
+          "ipa_us": "/kriːm/",
           "pos": "n.",
           "cn": [
             "奶油",
@@ -3217,13 +3365,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-all kinds of",
           "word": "all kinds of",
           "ipa": "/ɔːl kaɪndz əv/",
-          "ipa_us": "",
+          "ipa_us": "/ɔːl kaɪndz ʌv; əv/",
           "pos": "phr.",
           "cn": [
             "各种各样的"
@@ -3237,13 +3386,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-inside",
           "word": "inside",
           "ipa": "/ˌɪnˈsaɪd/",
-          "ipa_us": "",
+          "ipa_us": "/ˌɪnˈsaɪd/",
           "pos": "adv./prep.",
           "cn": [
             "在里面",
@@ -3259,13 +3409,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-dictionary",
           "word": "dictionary",
           "ipa": "/ˈdɪkʃənri/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdɪkʃəneri/",
           "pos": "n.",
           "cn": [
             "词典",
@@ -3281,13 +3432,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-bookshelf",
           "word": "bookshelf",
           "ipa": "/ˈbʊkʃelf/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbʊkʃelf/",
           "pos": "n.",
           "cn": [
             "书架"
@@ -3302,13 +3454,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-next to",
           "word": "next to",
           "ipa": "/nekst tuː/",
-          "ipa_us": "",
+          "ipa_us": "/nekst tuː; tə/",
           "pos": "phr.",
           "cn": [
             "在……旁边"
@@ -3322,13 +3475,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-need",
           "word": "need",
           "ipa": "/niːd/",
-          "ipa_us": "",
+          "ipa_us": "/niːd/",
           "pos": "v./n.",
           "cn": [
             "需要",
@@ -3344,13 +3498,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-either",
           "word": "either",
           "ipa": "/ˈaɪðə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈiːðər/",
           "pos": "adv./conj.",
           "cn": [
             "也（用于否定）",
@@ -3366,13 +3521,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-messy",
           "word": "messy",
           "ipa": "/ˈmesi/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmesi/",
           "pos": "adj.",
           "cn": [
             "凌乱的"
@@ -3387,13 +3543,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-guess",
           "word": "guess",
           "ipa": "/ɡes/",
-          "ipa_us": "",
+          "ipa_us": "/ɡes/",
           "pos": "v./n.",
           "cn": [
             "猜",
@@ -3409,13 +3566,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-easily",
           "word": "easily",
           "ipa": "/ˈiːzəli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈiːzəli/",
           "pos": "adv.",
           "cn": [
             "容易地"
@@ -3430,13 +3588,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-building",
           "word": "building",
           "ipa": "/ˈbɪldɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbɪldɪŋ/",
           "pos": "n.",
           "cn": [
             "建筑物",
@@ -3452,13 +3611,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-crop",
           "word": "crop",
           "ipa": "/krɒp/",
-          "ipa_us": "",
+          "ipa_us": "/krɑːp/",
           "pos": "n.",
           "cn": [
             "庄稼",
@@ -3474,13 +3634,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-mall",
           "word": "mall",
           "ipa": "/mɔːl/",
-          "ipa_us": "",
+          "ipa_us": "/mɔːl/",
           "pos": "n.",
           "cn": [
             "购物中心"
@@ -3495,13 +3656,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-e-pal",
           "word": "e-pal",
           "ipa": "/ˈiː pæl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈiː pæl/",
           "pos": "n.",
           "cn": [
             "网友",
@@ -3517,13 +3679,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-central",
           "word": "central",
           "ipa": "/ˈsentrəl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsentrəl/",
           "pos": "adj.",
           "cn": [
             "中心的",
@@ -3539,13 +3702,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-community",
           "word": "community",
           "ipa": "/kəˈmjuːnəti/",
-          "ipa_us": "",
+          "ipa_us": "/kəˈmjuːnəti/",
           "pos": "n.",
           "cn": [
             "社区",
@@ -3561,13 +3725,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-around",
           "word": "around",
           "ipa": "/əˈraʊnd/",
-          "ipa_us": "",
+          "ipa_us": "/əˈraʊnd/",
           "pos": "prep./adv.",
           "cn": [
             "在……周围",
@@ -3583,13 +3748,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-friendly",
           "word": "friendly",
           "ipa": "/ˈfrendli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfrendli/",
           "pos": "adj.",
           "cn": [
             "友好的"
@@ -3604,13 +3770,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-neighbourhood",
           "word": "neighbourhood",
           "ipa": "/ˈneɪbəhʊd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈneɪbərhʊd/",
           "pos": "n.",
           "cn": [
             "街区",
@@ -3626,13 +3793,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-luckily",
           "word": "luckily",
           "ipa": "/ˈlʌkɪli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈlʌkɪli/",
           "pos": "adv.",
           "cn": [
             "幸运地"
@@ -3647,13 +3815,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-describe",
           "word": "describe",
           "ipa": "/dɪˈskraɪb/",
-          "ipa_us": "",
+          "ipa_us": "/dɪˈskraɪb/",
           "pos": "v.",
           "cn": [
             "描述"
@@ -3668,13 +3837,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-dream",
           "word": "dream",
           "ipa": "/driːm/",
-          "ipa_us": "",
+          "ipa_us": "/driːm/",
           "pos": "n./v.",
           "cn": [
             "梦",
@@ -3690,13 +3860,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-forest",
           "word": "forest",
           "ipa": "/ˈfɒrɪst/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfɔːrɪst/",
           "pos": "n.",
           "cn": [
             "森林"
@@ -3711,13 +3882,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-fresh",
           "word": "fresh",
           "ipa": "/freʃ/",
-          "ipa_us": "",
+          "ipa_us": "/freʃ/",
           "pos": "adj.",
           "cn": [
             "新鲜的"
@@ -3732,13 +3904,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-view",
           "word": "view",
           "ipa": "/vjuː/",
-          "ipa_us": "",
+          "ipa_us": "/vjuː/",
           "pos": "n.",
           "cn": [
             "景色",
@@ -3754,13 +3927,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-magic",
           "word": "magic",
           "ipa": "/ˈmædʒɪk/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmædʒɪk/",
           "pos": "n./adj.",
           "cn": [
             "魔法",
@@ -3776,13 +3950,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-cloud",
           "word": "cloud",
           "ipa": "/klaʊd/",
-          "ipa_us": "",
+          "ipa_us": "/klaʊd/",
           "pos": "n.",
           "cn": [
             "云"
@@ -3797,13 +3972,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-fantastic",
           "word": "fantastic",
           "ipa": "/fænˈtæstɪk/",
-          "ipa_us": "",
+          "ipa_us": "/fænˈtæstɪk/",
           "pos": "adj.",
           "cn": [
             "极好的",
@@ -3819,13 +3995,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-office",
           "word": "office",
           "ipa": "/ˈɒfɪs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɑːfɪs/",
           "pos": "n.",
           "cn": [
             "办公室"
@@ -3840,13 +4017,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-post office",
           "word": "post office",
           "ipa": "/ˈpəʊst ɒfɪs/",
-          "ipa_us": "",
+          "ipa_us": "/poʊst ˈɑːfɪs/",
           "pos": "phr.",
           "cn": [
             "邮局"
@@ -3860,13 +4038,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-of course",
           "word": "of course",
           "ipa": "/əv kɔːs/",
-          "ipa_us": "",
+          "ipa_us": "/ʌv; əv kɔːrs/",
           "pos": "phr.",
           "cn": [
             "当然"
@@ -3880,13 +4059,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-onto",
           "word": "onto",
           "ipa": "/ˈɒntə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɑːntə/",
           "pos": "prep.",
           "cn": [
             "到……上面"
@@ -3901,13 +4081,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-road",
           "word": "road",
           "ipa": "/rəʊd/",
-          "ipa_us": "",
+          "ipa_us": "/roʊd/",
           "pos": "n.",
           "cn": [
             "路",
@@ -3923,13 +4104,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-opposite",
           "word": "opposite",
           "ipa": "/ˈɒpəzɪt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɑːpəzɪt/",
           "pos": "prep./adj.",
           "cn": [
             "在……对面",
@@ -3945,13 +4127,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-station",
           "word": "station",
           "ipa": "/ˈsteɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsteɪʃ(ə)n/",
           "pos": "n.",
           "cn": [
             "车站"
@@ -3966,13 +4149,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-police station",
           "word": "police station",
           "ipa": "/pəˈliːs ˌsteɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/pəˈliːs ˈsteɪʃ(ə)n/",
           "pos": "phr.",
           "cn": [
             "派出所",
@@ -3987,13 +4171,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u3-along",
           "word": "along",
           "ipa": "/əˈlɒŋ/",
-          "ipa_us": "",
+          "ipa_us": "/əˈlɔːŋ/",
           "pos": "prep./adv.",
           "cn": [
             "沿着",
@@ -4009,13 +4194,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-past",
           "word": "past",
           "ipa": "/pɑːst/",
-          "ipa_us": "",
+          "ipa_us": "/pæst/",
           "pos": "prep./n.",
           "cn": [
             "经过",
@@ -4031,13 +4217,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-bookshop",
           "word": "bookshop",
           "ipa": "/ˈbʊkʃɒp/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbʊkʃɑːp/",
           "pos": "n.",
           "cn": [
             "书店"
@@ -4052,13 +4239,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-block",
           "word": "block",
           "ipa": "/blɒk/",
-          "ipa_us": "",
+          "ipa_us": "/blɑːk/",
           "pos": "n.",
           "cn": [
             "街区",
@@ -4074,13 +4262,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-row",
           "word": "row",
           "ipa": "/rəʊ/",
-          "ipa_us": "",
+          "ipa_us": "/roʊ/",
           "pos": "n.",
           "cn": [
             "一排",
@@ -4096,13 +4285,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u3-shape",
           "word": "shape",
           "ipa": "/ʃeɪp/",
-          "ipa_us": "",
+          "ipa_us": "/ʃeɪp/",
           "pos": "n.",
           "cn": [
             "形状"
@@ -4117,7 +4307,8 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         }
       ]
     },
@@ -4129,7 +4320,7 @@
           "id": "BS-7A-u4-practise",
           "word": "practise",
           "ipa": "/ˈpræktɪs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpræktɪs/",
           "pos": "v.",
           "cn": [
             "练习"
@@ -4144,13 +4335,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-guitar",
           "word": "guitar",
           "ipa": "/ɡɪˈtɑː(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ɡɪˈtɑːr/",
           "pos": "n.",
           "cn": [
             "吉他"
@@ -4165,13 +4357,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-interested",
           "word": "interested",
           "ipa": "/ˈɪntrəstɪd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɪntrəstɪd/",
           "pos": "adj.",
           "cn": [
             "感兴趣的"
@@ -4186,13 +4379,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-be interested in",
           "word": "be interested in",
           "ipa": "/biː ˈɪntrəstɪd ɪn/",
-          "ipa_us": "",
+          "ipa_us": "/biː; bi ˈɪntrəstɪd ɪn/",
           "pos": "phr.",
           "cn": [
             "对……感兴趣"
@@ -4206,13 +4400,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-crazy",
           "word": "crazy",
           "ipa": "/ˈkreɪzi/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkreɪzi/",
           "pos": "adj.",
           "cn": [
             "狂热的",
@@ -4228,13 +4423,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-be crazy about",
           "word": "be crazy about",
           "ipa": "/biː ˈkreɪzi əˈbaʊt/",
-          "ipa_us": "",
+          "ipa_us": "/biː; bi ˈkreɪzi əˈbaʊt/",
           "pos": "phr.",
           "cn": [
             "对……着迷"
@@ -4248,13 +4444,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-future",
           "word": "future",
           "ipa": "/ˈfjuːtʃə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfjuːtʃər/",
           "pos": "n.",
           "cn": [
             "未来",
@@ -4270,13 +4467,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-ice-skate",
           "word": "ice-skate",
           "ipa": "/ˈaɪs skeɪt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈaɪs skeɪt/",
           "pos": "v.",
           "cn": [
             "滑冰"
@@ -4291,13 +4489,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-ski",
           "word": "ski",
           "ipa": "/skiː/",
-          "ipa_us": "",
+          "ipa_us": "/skiː/",
           "pos": "v./n.",
           "cn": [
             "滑雪",
@@ -4313,13 +4512,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-swimmer",
           "word": "swimmer",
           "ipa": "/ˈswɪmə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈswɪmər/",
           "pos": "n.",
           "cn": [
             "游泳者",
@@ -4335,13 +4535,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-writer",
           "word": "writer",
           "ipa": "/ˈraɪtə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈraɪtər/",
           "pos": "n.",
           "cn": [
             "作家",
@@ -4357,13 +4558,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-artist",
           "word": "artist",
           "ipa": "/ˈɑːtɪst/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɑːrtɪst/",
           "pos": "n.",
           "cn": [
             "艺术家",
@@ -4379,13 +4581,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-scientist",
           "word": "scientist",
           "ipa": "/ˈsaɪəntɪst/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsaɪəntɪst/",
           "pos": "n.",
           "cn": [
             "科学家"
@@ -4400,13 +4603,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-musician",
           "word": "musician",
           "ipa": "/mjuːˈzɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/mjuˈzɪʃ(ə)n/",
           "pos": "n.",
           "cn": [
             "音乐家"
@@ -4421,13 +4625,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-singer",
           "word": "singer",
           "ipa": "/ˈsɪŋɡə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsɪŋər/",
           "pos": "n.",
           "cn": [
             "歌手"
@@ -4442,13 +4647,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-energetic",
           "word": "energetic",
           "ipa": "/ˌenəˈdʒetɪk/",
-          "ipa_us": "",
+          "ipa_us": "/ˌenərˈdʒetɪk/",
           "pos": "adj.",
           "cn": [
             "精力充沛的"
@@ -4463,13 +4669,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-hope",
           "word": "hope",
           "ipa": "/həʊp/",
-          "ipa_us": "",
+          "ipa_us": "/hoʊp/",
           "pos": "v./n.",
           "cn": [
             "希望"
@@ -4484,13 +4691,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-olympic",
           "word": "Olympic",
           "ipa": "/ˈɒlɪmpɪk/",
-          "ipa_us": "",
+          "ipa_us": "/əˈlɪmpɪk/",
           "pos": "adj.",
           "cn": [
             "奥运会的"
@@ -4505,13 +4713,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-amazing",
           "word": "amazing",
           "ipa": "/əˈmeɪzɪŋ/",
-          "ipa_us": "",
+          "ipa_us": "/əˈmeɪzɪŋ/",
           "pos": "adj.",
           "cn": [
             "令人惊奇的",
@@ -4527,13 +4736,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-voice",
           "word": "voice",
           "ipa": "/vɔɪs/",
-          "ipa_us": "",
+          "ipa_us": "/vɔɪs/",
           "pos": "n.",
           "cn": [
             "嗓音",
@@ -4549,13 +4759,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-relaxed",
           "word": "relaxed",
           "ipa": "/rɪˈlækst/",
-          "ipa_us": "",
+          "ipa_us": "/rɪˈlækst/",
           "pos": "adj.",
           "cn": [
             "放松的"
@@ -4570,13 +4781,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-curious",
           "word": "curious",
           "ipa": "/ˈkjʊəriəs/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkjʊriəs/",
           "pos": "adj.",
           "cn": [
             "好奇的"
@@ -4591,13 +4803,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-especially",
           "word": "especially",
           "ipa": "/ɪˈspeʃəli/",
-          "ipa_us": "",
+          "ipa_us": "/ɪˈspeʃəli/",
           "pos": "adv.",
           "cn": [
             "尤其",
@@ -4613,13 +4826,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-nature",
           "word": "nature",
           "ipa": "/ˈneɪtʃə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈneɪtʃər/",
           "pos": "n.",
           "cn": [
             "自然",
@@ -4635,13 +4849,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-join",
           "word": "join",
           "ipa": "/dʒɔɪn/",
-          "ipa_us": "",
+          "ipa_us": "/dʒɔɪn/",
           "pos": "v.",
           "cn": [
             "加入",
@@ -4657,13 +4872,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-drama",
           "word": "drama",
           "ipa": "/ˈdrɑːmə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdrɑːmə/",
           "pos": "n.",
           "cn": [
             "戏剧",
@@ -4679,13 +4895,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-dragon",
           "word": "dragon",
           "ipa": "/ˈdræɡən/",
-          "ipa_us": "",
+          "ipa_us": "/ˈdræɡən/",
           "pos": "n.",
           "cn": [
             "龙"
@@ -4700,13 +4917,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-matter",
           "word": "matter",
           "ipa": "/ˈmætə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmætər/",
           "pos": "n./v.",
           "cn": [
             "事情",
@@ -4722,13 +4940,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-disability",
           "word": "disability",
           "ipa": "/ˌdɪsəˈbɪləti/",
-          "ipa_us": "",
+          "ipa_us": "/ˌdɪsəˈbɪləti/",
           "pos": "n.",
           "cn": [
             "残疾",
@@ -4744,13 +4963,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-type",
           "word": "type",
           "ipa": "/taɪp/",
-          "ipa_us": "",
+          "ipa_us": "/taɪp/",
           "pos": "n./v.",
           "cn": [
             "类型",
@@ -4766,13 +4986,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-language",
           "word": "language",
           "ipa": "/ˈlæŋɡwɪdʒ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈlæŋɡwɪdʒ/",
           "pos": "n.",
           "cn": [
             "语言"
@@ -4787,13 +5008,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-still",
           "word": "still",
           "ipa": "/stɪl/",
-          "ipa_us": "",
+          "ipa_us": "/stɪl/",
           "pos": "adv.",
           "cn": [
             "仍然",
@@ -4809,13 +5031,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-manage",
           "word": "manage",
           "ipa": "/ˈmænɪdʒ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈmænɪdʒ/",
           "pos": "v.",
           "cn": [
             "设法做到",
@@ -4831,13 +5054,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-own",
           "word": "own",
           "ipa": "/əʊn/",
-          "ipa_us": "",
+          "ipa_us": "/oʊn/",
           "pos": "adj./v.",
           "cn": [
             "自己的",
@@ -4853,13 +5077,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-on one's own",
           "word": "on one's own",
           "ipa": "/ɒn wʌnz əʊn/",
-          "ipa_us": "",
+          "ipa_us": "/ɑːn wʌnz oʊn/",
           "pos": "phr.",
           "cn": [
             "独自",
@@ -4874,13 +5099,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-songwriter",
           "word": "songwriter",
           "ipa": "/ˈsɒŋraɪtə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈsɔːŋraɪtər/",
           "pos": "n.",
           "cn": [
             "词曲作者"
@@ -4895,13 +5121,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-key",
           "word": "key",
           "ipa": "/kiː/",
-          "ipa_us": "",
+          "ipa_us": "/kiː/",
           "pos": "n./adj.",
           "cn": [
             "钥匙",
@@ -4918,13 +5145,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-each",
           "word": "each",
           "ipa": "/iːtʃ/",
-          "ipa_us": "",
+          "ipa_us": "/iːtʃ/",
           "pos": "pron./adj.",
           "cn": [
             "每个",
@@ -4940,13 +5168,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-other",
           "word": "other",
           "ipa": "/ˈʌðə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈʌðər/",
           "pos": "pron./adj.",
           "cn": [
             "其他的",
@@ -4962,13 +5191,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-each other",
           "word": "each other",
           "ipa": "/iːtʃ ˈʌðə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/iːtʃ ˈʌðər/",
           "pos": "phr.",
           "cn": [
             "互相",
@@ -4983,13 +5213,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-all over",
           "word": "all over",
           "ipa": "/ɔːl ˈəʊvə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ɔːl ˈoʊvər/",
           "pos": "phr.",
           "cn": [
             "遍及",
@@ -5004,13 +5235,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-record",
           "word": "record",
           "ipa": "/ˈrekɔːd; rɪˈkɔːd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈrekərd; rɪˈkɔːrd/",
           "pos": "n./v.",
           "cn": [
             "记录",
@@ -5026,13 +5258,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-winner",
           "word": "winner",
           "ipa": "/ˈwɪnə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˈwɪnər/",
           "pos": "n.",
           "cn": [
             "获胜者",
@@ -5048,13 +5281,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-talent",
           "word": "talent",
           "ipa": "/ˈtælənt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtælənt/",
           "pos": "n.",
           "cn": [
             "天赋",
@@ -5070,13 +5304,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-himself",
           "word": "himself",
           "ipa": "/hɪmˈself/",
-          "ipa_us": "",
+          "ipa_us": "/hɪmˈself/",
           "pos": "pron.",
           "cn": [
             "他自己"
@@ -5091,13 +5326,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-just",
           "word": "just",
           "ipa": "/dʒʌst/",
-          "ipa_us": "",
+          "ipa_us": "/dʒʌst/",
           "pos": "adv.",
           "cn": [
             "只是",
@@ -5113,13 +5349,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-effort",
           "word": "effort",
           "ipa": "/ˈefət/",
-          "ipa_us": "",
+          "ipa_us": "/ˈefərt/",
           "pos": "n.",
           "cn": [
             "努力",
@@ -5135,13 +5372,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-application",
           "word": "application",
           "ipa": "/ˌæplɪˈkeɪʃn/",
-          "ipa_us": "",
+          "ipa_us": "/ˌæplɪˈkeɪʃ(ə)n/",
           "pos": "n.",
           "cn": [
             "申请",
@@ -5157,13 +5395,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-festival",
           "word": "festival",
           "ipa": "/ˈfestɪvl/",
-          "ipa_us": "",
+          "ipa_us": "/ˈfestɪvl; ˈfestəvəl/",
           "pos": "n.",
           "cn": [
             "节日",
@@ -5179,13 +5418,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-volunteer",
           "word": "volunteer",
           "ipa": "/ˌvɒlənˈtɪə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/ˌvɑːlənˈtɪr/",
           "pos": "n./v.",
           "cn": [
             "志愿者",
@@ -5201,13 +5441,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-grade",
           "word": "grade",
           "ipa": "/ɡreɪd/",
-          "ipa_us": "",
+          "ipa_us": "/ɡreɪd/",
           "pos": "n.",
           "cn": [
             "年级",
@@ -5223,13 +5464,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-personality",
           "word": "personality",
           "ipa": "/ˌpɜːsəˈnæləti/",
-          "ipa_us": "",
+          "ipa_us": "/ˌpɜːrsəˈnæləti/",
           "pos": "n.",
           "cn": [
             "个性",
@@ -5245,13 +5487,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-creative",
           "word": "creative",
           "ipa": "/kriˈeɪtɪv/",
-          "ipa_us": "",
+          "ipa_us": "/kriˈeɪtɪv/",
           "pos": "adj.",
           "cn": [
             "有创造力的"
@@ -5266,13 +5509,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-teamwork",
           "word": "teamwork",
           "ipa": "/ˈtiːmwɜːk/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtiːmwɜːrk/",
           "pos": "n.",
           "cn": [
             "团队合作"
@@ -5287,13 +5531,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-apply",
           "word": "apply",
           "ipa": "/əˈplaɪ/",
-          "ipa_us": "",
+          "ipa_us": "/əˈplaɪ/",
           "pos": "v.",
           "cn": [
             "申请",
@@ -5309,13 +5554,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-as",
           "word": "as",
           "ipa": "/æz/",
-          "ipa_us": "",
+          "ipa_us": "/æz; əz/",
           "pos": "prep./conj.",
           "cn": [
             "作为",
@@ -5331,13 +5577,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-consider",
           "word": "consider",
           "ipa": "/kənˈsɪdə(r)/",
-          "ipa_us": "",
+          "ipa_us": "/kənˈsɪdər/",
           "pos": "v.",
           "cn": [
             "考虑",
@@ -5353,13 +5600,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-instrument",
           "word": "instrument",
           "ipa": "/ɪnˈstrəmənt/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɪnstrəmənt/",
           "pos": "n.",
           "cn": [
             "乐器",
@@ -5375,13 +5623,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-afraid",
           "word": "afraid",
           "ipa": "/əˈfreɪd/",
-          "ipa_us": "",
+          "ipa_us": "/əˈfreɪd/",
           "pos": "adj.",
           "cn": [
             "害怕的"
@@ -5396,13 +5645,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-guinness book of world records",
           "word": "Guinness Book of World Records",
           "ipa": "/ˈɡɪnɪs bʊk əv wɜːld rɪˈkɔːdz/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɡɪnɪs bʊk ʌv; əv wɜːrld ˈrekərdz/",
           "pos": "n.",
           "cn": [
             "《吉尼斯世界纪录大全》"
@@ -5416,13 +5666,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-the olympic games",
           "word": "the Olympic Games",
           "ipa": "/ði ˈɒlɪmpɪk ɡeɪmz/",
-          "ipa_us": "",
+          "ipa_us": "/ðə; ði əˈlɪmpɪk ɡeɪmz/",
           "pos": "n.",
           "cn": [
             "奥运会"
@@ -5436,13 +5687,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-traditional chinese medicine",
           "word": "Traditional Chinese Medicine",
           "ipa": "/trəˈdɪʃənl tʃaɪˈniːz ˈmedɪsn/",
-          "ipa_us": "",
+          "ipa_us": "/trəˈdɪʃən(ə)l ˌtʃaɪˈniːz ˈmedɪs(ə)n/",
           "pos": "n.",
           "cn": [
             "中医",
@@ -5457,13 +5709,14 @@
           "tags": [
             "BS-7A",
             "L3"
-          ]
+          ],
+          "ipa_us_source": "composed"
         },
         {
           "id": "BS-7A-u4-africa",
           "word": "Africa",
           "ipa": "/ˈæfrɪkə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈæfrɪkə/",
           "pos": "n.",
           "cn": [
             "非洲"
@@ -5478,13 +5731,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-argentina",
           "word": "Argentina",
           "ipa": "/ɑːdʒənˈtiːnə/",
-          "ipa_us": "",
+          "ipa_us": "/ˌɑːrdʒənˈtiːnə/",
           "pos": "n.",
           "cn": [
             "阿根廷"
@@ -5499,13 +5753,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-australia",
           "word": "Australia",
           "ipa": "/ɔːˈstreɪliə/",
-          "ipa_us": "",
+          "ipa_us": "/ɔːˈstreɪliə/",
           "pos": "n.",
           "cn": [
             "澳大利亚"
@@ -5520,13 +5775,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-brazil",
           "word": "Brazil",
           "ipa": "/brəˈzɪl/",
-          "ipa_us": "",
+          "ipa_us": "/brəˈzɪl/",
           "pos": "n.",
           "cn": [
             "巴西"
@@ -5541,13 +5797,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-british",
           "word": "British",
           "ipa": "/ˈbrɪtɪʃ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈbrɪtɪʃ/",
           "pos": "adj.",
           "cn": [
             "英国的",
@@ -5563,13 +5820,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-canada",
           "word": "Canada",
           "ipa": "/ˈkænədə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkænədə/",
           "pos": "n.",
           "cn": [
             "加拿大"
@@ -5584,13 +5842,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-china",
           "word": "China",
           "ipa": "/ˈtʃaɪnə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈtʃaɪnə/",
           "pos": "n.",
           "cn": [
             "中国"
@@ -5605,13 +5864,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-england",
           "word": "England",
           "ipa": "/ˈɪŋɡlənd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɪŋɡlənd/",
           "pos": "n.",
           "cn": [
             "英格兰",
@@ -5627,13 +5887,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-florida",
           "word": "Florida",
           "ipa": "/flɒˈrɪdə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈflɔːrɪdə; ˈflɑːrədə/",
           "pos": "n.",
           "cn": [
             "佛罗里达（美国州名）"
@@ -5648,13 +5909,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-france",
           "word": "France",
           "ipa": "/frɑːns/",
-          "ipa_us": "",
+          "ipa_us": "/fræns/",
           "pos": "n.",
           "cn": [
             "法国"
@@ -5669,13 +5931,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-glasgow",
           "word": "Glasgow",
           "ipa": "/ˈɡlɑːzɡəʊ/",
-          "ipa_us": "",
+          "ipa_us": "/ˈglæˌskoʊ/",
           "pos": "n.",
           "cn": [
             "格拉斯哥（英国城市）"
@@ -5690,13 +5953,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "cmu"
         },
         {
           "id": "BS-7A-u4-italian",
           "word": "Italian",
           "ipa": "/ɪˈtæliən/",
-          "ipa_us": "",
+          "ipa_us": "/ɪˈtæliən/",
           "pos": "adj./n.",
           "cn": [
             "意大利的",
@@ -5712,13 +5976,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-italy",
           "word": "Italy",
           "ipa": "/ˈɪtəli/",
-          "ipa_us": "",
+          "ipa_us": "/ˈɪtəli/",
           "pos": "n.",
           "cn": [
             "意大利"
@@ -5733,13 +5998,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-kenya",
           "word": "Kenya",
           "ipa": "/ˈkenjə/",
-          "ipa_us": "",
+          "ipa_us": "/ˈkinjə/",
           "pos": "n.",
           "cn": [
             "肯尼亚"
@@ -5754,13 +6020,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-london",
           "word": "London",
           "ipa": "/ˈlʌndən/",
-          "ipa_us": "",
+          "ipa_us": "/ˈlʌndən/",
           "pos": "n.",
           "cn": [
             "伦敦"
@@ -5775,13 +6042,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-malawi",
           "word": "Malawi",
           "ipa": "/məˈlɑːwi/",
-          "ipa_us": "",
+          "ipa_us": "/məˈlɑːwi/",
           "pos": "n.",
           "cn": [
             "马拉维"
@@ -5796,13 +6064,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "manual"
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-ohio",
           "word": "Ohio",
           "ipa": "/əʊˈhaɪəʊ/",
-          "ipa_us": "",
+          "ipa_us": "/oʊˈhaɪoʊ/",
           "pos": "n.",
           "cn": [
             "俄亥俄（美国州名）"
@@ -5817,13 +6086,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-poland",
           "word": "Poland",
           "ipa": "/ˈpəʊlənd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈpoʊlənd/",
           "pos": "n.",
           "cn": [
             "波兰"
@@ -5838,13 +6108,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-scotland",
           "word": "Scotland",
           "ipa": "/ˈskɒtlənd/",
-          "ipa_us": "",
+          "ipa_us": "/ˈskɑːtlənd/",
           "pos": "n.",
           "cn": [
             "苏格兰"
@@ -5859,13 +6130,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-uk",
           "word": "UK",
           "ipa": "/ˌjuː ˈkeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˌjuː ˈkeɪ/",
           "pos": "n.",
           "cn": [
             "英国"
@@ -5880,13 +6152,14 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BS-7A-u4-usa",
           "word": "USA",
           "ipa": "/ˌjuː es ˈeɪ/",
-          "ipa_us": "",
+          "ipa_us": "/ˌjuː es ˈeɪ/",
           "pos": "n.",
           "cn": [
             "美国"
@@ -5901,7 +6174,8 @@
             "BS-7A",
             "L3"
           ],
-          "syllable_source": "machine"
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
         }
       ]
     }

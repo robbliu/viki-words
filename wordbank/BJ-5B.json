@@ -395,7 +395,7 @@
           "id": "BJ-5B-u1-ms",
           "word": "Ms",
           "ipa": "/mɪz eɪm mɪz/",
-          "ipa_us": "",
+          "ipa_us": "/mɪz/",
           "pos": "n.",
           "cn": [
             "女士"
@@ -415,7 +415,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/ms-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/ms-us.mp3"
+          "audio_us": "media/BJ-5B/audio/ms-us.mp3",
+          "ipa_us_source": "youdao"
         },
         {
           "id": "BJ-5B-u1-card",
@@ -1832,7 +1833,7 @@
           "id": "BJ-5B-u3-in short",
           "word": "in short",
           "ipa": "/ɪn ʃɔrt/",
-          "ipa_us": "",
+          "ipa_us": "/ɪn ʃɔːrt/",
           "pos": "adv.",
           "cn": [
             "简而言之"
@@ -1852,7 +1853,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/in_short-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/in_short-us.mp3"
+          "audio_us": "media/BJ-5B/audio/in_short-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u3-medicine",
@@ -1965,7 +1967,7 @@
           "id": "BJ-5B-u3-step on",
           "word": "step on",
           "ipa": "/stɛp ɔn/",
-          "ipa_us": "",
+          "ipa_us": "/step ɑːn/",
           "pos": "v.",
           "cn": [
             "踩在……上"
@@ -1985,7 +1987,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/step_on-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/step_on-us.mp3"
+          "audio_us": "media/BJ-5B/audio/step_on-us.mp3",
+          "ipa_us_source": "composed"
         }
       ]
     },
@@ -2077,7 +2080,7 @@
           "id": "BJ-5B-u4-go well with ...",
           "word": "go well with ...",
           "ipa": "/goʊ wɛl wɪθ/",
-          "ipa_us": "",
+          "ipa_us": "/ɡoʊ wel wɪð; wɪθ/",
           "pos": "phr.",
           "cn": [
             "跟……搭配得好"
@@ -2097,13 +2100,14 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/go_well_with-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/go_well_with-us.mp3"
+          "audio_us": "media/BJ-5B/audio/go_well_with-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u4-try ... on",
           "word": "try ... on",
           "ipa": "/traɪ ɔn/",
-          "ipa_us": "",
+          "ipa_us": "/traɪ ɑːn/",
           "pos": "v.",
           "cn": [
             "试一试"
@@ -2123,7 +2127,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/try_on-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/try_on-us.mp3"
+          "audio_us": "media/BJ-5B/audio/try_on-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u4-pair",
@@ -2911,7 +2916,7 @@
           "id": "BJ-5B-u5-from then on",
           "word": "from then on",
           "ipa": "/frəm ðɛn ɔn/",
-          "ipa_us": "",
+          "ipa_us": "/frʌm; frəm ðen ɑːn/",
           "pos": "phr.",
           "cn": [
             "从那时起"
@@ -2931,7 +2936,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/from_then_on-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/from_then_on-us.mp3"
+          "audio_us": "media/BJ-5B/audio/from_then_on-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u5-come true",
@@ -3634,7 +3640,7 @@
           "id": "BJ-5B-u6-hot pot",
           "word": "hot pot",
           "ipa": "/hɑt pɑt/",
-          "ipa_us": "",
+          "ipa_us": "/hɑːt pɑːt/",
           "pos": "n.",
           "cn": [
             "火锅"
@@ -3654,7 +3660,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/hot_pot-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/hot_pot-us.mp3"
+          "audio_us": "media/BJ-5B/audio/hot_pot-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u6-central axis",
@@ -3686,7 +3693,7 @@
           "id": "BJ-5B-u6-bell and drum towers",
           "word": "Bell and Drum Towers",
           "ipa": "/bɛl ənd drəm taʊərz/",
-          "ipa_us": "",
+          "ipa_us": "/bel ænd; ənd drʌm ˈtaʊərz/",
           "pos": "phr.",
           "cn": [
             "钟鼓楼"
@@ -3706,7 +3713,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/bell_and_drum_towers-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/bell_and_drum_towers-us.mp3"
+          "audio_us": "media/BJ-5B/audio/bell_and_drum_towers-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u6-northern",
@@ -4060,7 +4068,7 @@
           "id": "BJ-5B-u6-bird's nest",
           "word": "Bird's Nest",
           "ipa": "/bərdz nɛst/",
-          "ipa_us": "",
+          "ipa_us": "/bərdz nest/",
           "pos": "n.",
           "cn": [
             "鸟巢"
@@ -4080,7 +4088,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/bird_s_nest-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/bird_s_nest-us.mp3"
+          "audio_us": "media/BJ-5B/audio/bird_s_nest-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5B-u6-well-known",

@@ -451,7 +451,7 @@
           "id": "BJ-1B-u1-sing and dance",
           "word": "sing and dance",
           "ipa": "/sɪŋ ənd dæns/",
-          "ipa_us": "",
+          "ipa_us": "/sɪŋ ænd; ənd dæns/",
           "pos": "phr.",
           "cn": [
             "唱歌跳舞"
@@ -472,7 +472,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/sing_and_dance-uk.mp3",
           "audio_us": "media/BJ-1B/audio/sing_and_dance-us.mp3",
-          "image": "media/BJ-1B/images/sing_and_dance.jpg"
+          "image": "media/BJ-1B/images/sing_and_dance.jpg",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-1B-u1-jump",

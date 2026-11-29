@@ -96,3 +96,22 @@
 - 仅剩 12 张（`nice` `me` `sport` `pool` `very` `hungry` `thirsty` `piece` `favourite` `chicken` `lovely` `healthy`）现生成，`thirsty` 首版偏写实，按「扁平矢量、纯色平涂」重做一次；
 - 修复 `tools/enrich_wordbank_media.py` 取图路径 bug：原来用 `word.lower()+".webp"`，短语（`Good morning`）永远匹配不到，改为优先按 slug 取图，四册短语补齐 45 条；
 - 全库 apkg 与 12 个单册包全部重打，图字段 533 条、媒体引用缺失 0。
+
+## 8. 补充：美式音标字段上线（2026-11-30 03:10）
+
+note 模型由 12 字段扩到 **13** 字段，新增 `IPAUS`（追加在末尾，不打乱原有索引）。
+
+| 项 | 结果 |
+|---|---|
+| 字段顺序 | Word / IPA / POS / CN / ExampleEn / ExampleCn / Image / AudioUK / AudioUS / Syllable / BookCode / Unit / **IPAUS** |
+| `ipa_us` 覆盖 | 1452 / 1452（原 1154，补 298） |
+| 补齐来源 | 有道 usphone 242 条；短语按词拼装 54 条（标注 `composed`）；CMU 兜底 2 条 |
+| 卡片显示 | 背面 IPA 行后追加「美 /.../」标签，`IPAUS` 为空时不显示 |
+| apkg | 全库 76.2 MB，12 单册包同步重打，媒体 3437，引用缺失 0 |
+
+复用规则（写进 `tools/fill_ipa_us.py`）：
+1. 单词查有道 `usphone`，与既有 1055 条同源，保证风格一致（`/skuːl/` 而非 CMU 的 `skul`）；
+2. 短语拆词，优先取同库已有单词的美音，再查有道，最后 CMU，用空格连接并保留词序；
+3. 全部失败留空并写入 `docs/wordbank/ipa_us_fill.log`，不编造。
+
+**升级注意**：模型字段数变化，旧设备上已有 deck 若直接增量导入可能出现字段错位，建议删除旧 deck 后重新导入新版 apkg。

@@ -155,7 +155,7 @@
           "id": "BJ-6A-u1-on foot",
           "word": "on foot",
           "ipa": "/ɔn fʊt/",
-          "ipa_us": "",
+          "ipa_us": "/ɑːn fʊt/",
           "pos": "phr.",
           "cn": [
             "走路",
@@ -177,7 +177,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/on_foot-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/on_foot-us.mp3"
+          "audio_us": "media/BJ-6A/audio/on_foot-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-6A-u1-china science and technology museum",
@@ -210,7 +211,7 @@
           "id": "BJ-6A-u1-far from",
           "word": "far from",
           "ipa": "/fɑr frəm/",
-          "ipa_us": "",
+          "ipa_us": "/fɑːr frʌm; frəm/",
           "pos": "phr.",
           "cn": [
             "离⋯⋯远"
@@ -231,7 +232,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/far_from-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/far_from-us.mp3"
+          "audio_us": "media/BJ-6A/audio/far_from-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-6A-u1-baby",
@@ -1740,7 +1742,7 @@
           "id": "BJ-6A-u3-in the past",
           "word": "in the past",
           "ipa": "/ɪn ðə pæst/",
-          "ipa_us": "",
+          "ipa_us": "/ɪn ðə; ði pæst/",
           "pos": "phr.",
           "cn": [
             "在过去"
@@ -1761,7 +1763,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/in_the_past-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/in_the_past-us.mp3"
+          "audio_us": "media/BJ-6A/audio/in_the_past-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-6A-u3-change",
@@ -3150,7 +3153,7 @@
           "id": "BJ-6A-u5-a pair of",
           "word": "a pair of",
           "ipa": "/ə pɛr əv/",
-          "ipa_us": "",
+          "ipa_us": "/ə; eɪ per ʌv; əv/",
           "pos": "phr.",
           "cn": [
             "一双",
@@ -3172,7 +3175,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/a_pair_of-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/a_pair_of-us.mp3"
+          "audio_us": "media/BJ-6A/audio/a_pair_of-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-6A-u5-reuse",
@@ -3206,7 +3210,7 @@
           "id": "BJ-6A-u5-cut down on",
           "word": "cut down on",
           "ipa": "/kət daʊn ɔn/",
-          "ipa_us": "",
+          "ipa_us": "/kʌt daʊn ɑːn/",
           "pos": "phr.",
           "cn": [
             "减少",
@@ -3228,7 +3232,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/cut_down_on-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/cut_down_on-us.mp3"
+          "audio_us": "media/BJ-6A/audio/cut_down_on-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-6A-u5-in need",

@@ -118,6 +118,23 @@
   letter-spacing: 0.5px;
 }
 
+.vw-ipa--us {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.vw-ipa--us em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-right: 4px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(254, 138, 60, 0.12);
+  color: #C75A12;
+  vertical-align: middle;
+}
+
 .vw-pos {
   font-size: 13px;
   padding: 1px 8px;

@@ -60,6 +60,7 @@ def main() -> int:
                         f"[sound:{Path(w['audio_uk']).name}]" if w.get("audio_uk") else "",
                         f"[sound:{Path(w['audio_us']).name}]" if w.get("audio_us") else "",
                         w.get("syllable", ""), code, str(unit["unit"]),
+                        w.get("ipa_us", ""),
                     ],
                     guid=genanki.guid_for(code, w.get("id", "")),
                     tags=[t for t in (w.get("tags") or []) if isinstance(t, str)],

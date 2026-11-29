@@ -2040,7 +2040,7 @@
           "id": "BJ-3A-u3-take care of",
           "word": "take care of",
           "ipa": "/teɪk kɛr əv/",
-          "ipa_us": "",
+          "ipa_us": "/teɪk ker ʌv; əv/",
           "pos": "phr.",
           "cn": [
             "照顾"
@@ -2062,7 +2062,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/take_care_of-uk.mp3",
           "audio_us": "media/BJ-3A/audio/take_care_of-us.mp3",
-          "image": "media/BJ-3A/images/take_care_of.jpg"
+          "image": "media/BJ-3A/images/take_care_of.jpg",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-3A-u3-pet",
@@ -3651,7 +3652,7 @@
           "id": "BJ-3A-u5-red scarf",
           "word": "red scarf",
           "ipa": "/rɛd skɑrf/",
-          "ipa_us": "",
+          "ipa_us": "/red skɑːrf/",
           "pos": "n.",
           "cn": [
             "红领巾"
@@ -3673,7 +3674,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/red_scarf-uk.mp3",
           "audio_us": "media/BJ-3A/audio/red_scarf-us.mp3",
-          "image": "media/BJ-3A/images/red_scarf.jpg"
+          "image": "media/BJ-3A/images/red_scarf.jpg",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-3A-u5-pink",

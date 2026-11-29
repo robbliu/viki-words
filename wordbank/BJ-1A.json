@@ -99,7 +99,7 @@
           "id": "BJ-1A-u1-girls",
           "word": "girls",
           "ipa": "/gərlz/",
-          "ipa_us": "",
+          "ipa_us": "/gərlz/",
           "pos": "n.",
           "cn": [
             "女孩们"
@@ -120,7 +120,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/girls-uk.mp3",
           "audio_us": "media/BJ-1A/audio/girls-us.mp3",
-          "image": "media/BJ-1A/images/girls.jpg"
+          "image": "media/BJ-1A/images/girls.jpg",
+          "ipa_us_source": "cmu"
         },
         {
           "id": "BJ-1A-u1-hi my name is lingling.",
@@ -153,7 +154,7 @@
           "id": "BJ-1A-u1-nice to meet you",
           "word": "Nice to meet you",
           "ipa": "/nis tɪ mit ju/",
-          "ipa_us": "",
+          "ipa_us": "/naɪs tuː; tə miːt juː; jʊ/",
           "pos": "phr.",
           "cn": [
             "很高兴认识你！"
@@ -174,7 +175,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/nice_to_meet_you-uk.mp3",
           "audio_us": "media/BJ-1A/audio/nice_to_meet_you-us.mp3",
-          "image": "media/BJ-1A/images/nice_to_meet_you.jpg"
+          "image": "media/BJ-1A/images/nice_to_meet_you.jpg",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-1A-u1-classroom",

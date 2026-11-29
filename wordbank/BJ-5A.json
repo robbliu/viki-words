@@ -1791,7 +1791,7 @@
           "id": "BJ-5A-u3-store up",
           "word": "store up",
           "ipa": "/stɔr əp/",
-          "ipa_us": "",
+          "ipa_us": "/stɔːr ʌp/",
           "pos": "v.",
           "cn": [
             "储存"
@@ -1812,7 +1812,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/store_up-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/store_up-us.mp3"
+          "audio_us": "media/BJ-5A/audio/store_up-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5A-u3-camp",
@@ -3645,7 +3646,7 @@
           "id": "BJ-5A-u5-big ben",
           "word": "Big Ben",
           "ipa": "/bɪg bɛn/",
-          "ipa_us": "",
+          "ipa_us": "/bɪɡ ben/",
           "pos": "n.",
           "cn": [
             "大本钟"
@@ -3666,7 +3667,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/big_ben-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/big_ben-us.mp3"
+          "audio_us": "media/BJ-5A/audio/big_ben-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5A-u5-clock",
@@ -4112,7 +4114,7 @@
           "id": "BJ-5A-u5-new york",
           "word": "New York",
           "ipa": "/nu jɔrk/",
-          "ipa_us": "",
+          "ipa_us": "/nuː jɔːk/",
           "pos": "phr.",
           "cn": [
             "纽约"
@@ -4133,7 +4135,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/new_york-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/new_york-us.mp3"
+          "audio_us": "media/BJ-5A/audio/new_york-us.mp3",
+          "ipa_us_source": "composed"
         },
         {
           "id": "BJ-5A-u5-work",
