@@ -1,0 +1,1935 @@
+{
+  "schema_version": "1.0",
+  "kind": "syllable_patch",
+  "generated": "2026-11-29",
+  "note": "补齐缺少 Syllable 字段的词条；短语不切分",
+  "count": 244,
+  "skipped_count": 43,
+  "items": {
+    "grandparent": {
+      "syllable": "grand-par-ent",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "husband": {
+      "syllable": "hus-band",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "wife": {
+      "syllable": "wife",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "daughter": {
+      "syllable": "daugh-ter",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "son": {
+      "syllable": "son",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "same": {
+      "syllable": "same",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "policeman": {
+      "syllable": "po-lice-man",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "only": {
+      "syllable": "only",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "together": {
+      "syllable": "to-geth-er",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "member": {
+      "syllable": "mem-ber",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "sweet": {
+      "syllable": "sweet",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "active": {
+      "syllable": "act-ive",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "caring": {
+      "syllable": "car-ing",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "polite": {
+      "syllable": "po-lite",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "noisy": {
+      "syllable": "noi-sy",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "violin": {
+      "syllable": "vi-ol-in",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "hers": {
+      "syllable": "hers",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "pilot": {
+      "syllable": "pi-lot",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "biscuit": {
+      "syllable": "bis-cuit",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "burn": {
+      "syllable": "burn",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "chess": {
+      "syllable": "chess",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "really": {
+      "syllable": "re-al-ly",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "mine": {
+      "syllable": "mine",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "yours": {
+      "syllable": "yours",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "ours": {
+      "syllable": "ours",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "theirs": {
+      "syllable": "theirs",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "character": {
+      "syllable": "char-ac-ter",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "trait": {
+      "syllable": "trait",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "hobby": {
+      "syllable": "hob-by",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "activity": {
+      "syllable": "activ-ity",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "handsome": {
+      "syllable": "hand-some",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "pretty": {
+      "syllable": "pret-ty",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "smart": {
+      "syllable": "smart",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "patient": {
+      "syllable": "pa-tient",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "model": {
+      "syllable": "mod-el",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "housework": {
+      "syllable": "house-work",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "twin": {
+      "syllable": "twin",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "different": {
+      "syllable": "dif-fer-ent",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "both": {
+      "syllable": "both",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "weekend": {
+      "syllable": "week-end",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "water": {
+      "syllable": "wa-ter",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "cleaning": {
+      "syllable": "clean-ing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "tidy": {
+      "syllable": "tidy",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Sunday": {
+      "syllable": "Sun-day",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "spend": {
+      "syllable": "spend",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "fun": {
+      "syllable": "fun",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "usually": {
+      "syllable": "usu-ally",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "yard": {
+      "syllable": "yard",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "dumpling": {
+      "syllable": "dump-ling",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "delicious": {
+      "syllable": "de-li-cious",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "chat": {
+      "syllable": "chat",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "introduce": {
+      "syllable": "in-tro-duce",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "number": {
+      "syllable": "num-ber",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "teach": {
+      "syllable": "teach",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "engineer": {
+      "syllable": "en-gin-eer",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "funny": {
+      "syllable": "fun-ny",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "forward": {
+      "syllable": "for-ward",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "classmate": {
+      "syllable": "class-mate",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "pleased": {
+      "syllable": "pleased",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "life": {
+      "syllable": "life",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "history": {
+      "syllable": "his-tory",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "geography": {
+      "syllable": "ge-og-ra-phy",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "information": {
+      "syllable": "in-form-a-tion",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "communication": {
+      "syllable": "com-mu-nic-a-tion",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "technology": {
+      "syllable": "tech-no-lo-gy",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "ICT": {
+      "syllable": "ict",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "chemistry": {
+      "syllable": "chem-istry",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "biology": {
+      "syllable": "bi-ol-ogy",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "physics": {
+      "syllable": "phys-ics",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "paint": {
+      "syllable": "paint",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "gymnastics": {
+      "syllable": "gym-nastics",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "more": {
+      "syllable": "more",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "quite": {
+      "syllable": "quite",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "after-school": {
+      "syllable": "af-ter--school",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "break": {
+      "syllable": "break",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "practice": {
+      "syllable": "prac-tice",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "club": {
+      "syllable": "club",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "start": {
+      "syllable": "start",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "a.m.": {
+      "syllable": "a.m.",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "end": {
+      "syllable": "end",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "p.m.": {
+      "syllable": "p.m.",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "exciting": {
+      "syllable": "ex-cit-ing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "country": {
+      "syllable": "coun-try",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "noon": {
+      "syllable": "noon",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "until": {
+      "syllable": "un-til",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "finish": {
+      "syllable": "fin-ish",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "preparation": {
+      "syllable": "pre-par-a-tion",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "prepare": {
+      "syllable": "pre-pare",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "notebook": {
+      "syllable": "note-book",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "textbook": {
+      "syllable": "text-book",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "tape": {
+      "syllable": "tape",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "bottle": {
+      "syllable": "bot-tle",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "snack": {
+      "syllable": "snack",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "case": {
+      "syllable": "case",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "everything": {
+      "syllable": "ev-ery-thing",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "ready": {
+      "syllable": "read-y",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "check": {
+      "syllable": "check",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "dining": {
+      "syllable": "din-ing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "hall": {
+      "syllable": "hall",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "lab": {
+      "syllable": "lab",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "field": {
+      "syllable": "field",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "gym": {
+      "syllable": "gym",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "experiment": {
+      "syllable": "ex-per-i-ment",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "skill": {
+      "syllable": "skill",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "special": {
+      "syllable": "spe-cial",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Monday": {
+      "syllable": "Mon-day",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Tuesday": {
+      "syllable": "tues-day",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Friday": {
+      "syllable": "fri-day",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "outside": {
+      "syllable": "out-side",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "during": {
+      "syllable": "dur-ing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "enjoy": {
+      "syllable": "en-joy",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "blog": {
+      "syllable": "blog",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "post": {
+      "syllable": "post",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "tennis": {
+      "syllable": "ten-nis",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "excuse": {
+      "syllable": "ex-cuse",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "carry": {
+      "syllable": "car-ry",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "weekday": {
+      "syllable": "week-day",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "furniture": {
+      "syllable": "fur-niture",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "equipment": {
+      "syllable": "equip-ment",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "bathroom": {
+      "syllable": "bath-room",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "bedroom": {
+      "syllable": "bed-room",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "bookcase": {
+      "syllable": "book-case",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "machine": {
+      "syllable": "ma-chine",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "fridge": {
+      "syllable": "fridge",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "cooker": {
+      "syllable": "cook-er",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "sofa": {
+      "syllable": "sofa",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "flat": {
+      "syllable": "flat",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "sound": {
+      "syllable": "sound",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "thing": {
+      "syllable": "thing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "shower": {
+      "syllable": "show-er",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "comfortable": {
+      "syllable": "com-fort-a-ble",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "cream": {
+      "syllable": "cream",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "inside": {
+      "syllable": "in-side",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "dictionary": {
+      "syllable": "dic-tion-ary",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "bookshelf": {
+      "syllable": "book-shelf",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "need": {
+      "syllable": "need",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "either": {
+      "syllable": "ei-ther",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "messy": {
+      "syllable": "mess-y",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "guess": {
+      "syllable": "guess",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "easily": {
+      "syllable": "eas-ily",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "building": {
+      "syllable": "build-ing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "crop": {
+      "syllable": "crop",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "mall": {
+      "syllable": "mall",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "e-pal": {
+      "syllable": "e-pal",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "central": {
+      "syllable": "cent-ral",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "community": {
+      "syllable": "com-munity",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "around": {
+      "syllable": "a-round",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "friendly": {
+      "syllable": "friend-ly",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "neighbourhood": {
+      "syllable": "neigh-bour-hood",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "luckily": {
+      "syllable": "luck-ily",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "describe": {
+      "syllable": "de-scribe",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "dream": {
+      "syllable": "dream",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "forest": {
+      "syllable": "for-est",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "fresh": {
+      "syllable": "fresh",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "view": {
+      "syllable": "view",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "magic": {
+      "syllable": "ma-gic",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "cloud": {
+      "syllable": "cloud",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "fantastic": {
+      "syllable": "fant-ast-ic",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "office": {
+      "syllable": "of-fice",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "onto": {
+      "syllable": "onto",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "road": {
+      "syllable": "road",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "opposite": {
+      "syllable": "op-pos-ite",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "station": {
+      "syllable": "sta-tion",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "along": {
+      "syllable": "a-long",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "past": {
+      "syllable": "past",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "bookshop": {
+      "syllable": "book-shop",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "block": {
+      "syllable": "block",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "row": {
+      "syllable": "row",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "shape": {
+      "syllable": "shape",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "practise": {
+      "syllable": "prac-tise",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "guitar": {
+      "syllable": "gui-tar",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "interested": {
+      "syllable": "in-ter-ested",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "crazy": {
+      "syllable": "cra-zy",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "future": {
+      "syllable": "fu-ture",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "ice-skate": {
+      "syllable": "ice-skate",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "ski": {
+      "syllable": "ski",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "swimmer": {
+      "syllable": "swim-mer",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "writer": {
+      "syllable": "writ-er",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "artist": {
+      "syllable": "art-ist",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "scientist": {
+      "syllable": "sci-ent-ist",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "musician": {
+      "syllable": "mu-si-cian",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "singer": {
+      "syllable": "sing-er",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "energetic": {
+      "syllable": "en-er-get-ic",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "hope": {
+      "syllable": "hope",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Olympic": {
+      "syllable": "O-lym-pic",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "amazing": {
+      "syllable": "amaz-ing",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "voice": {
+      "syllable": "voice",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "relaxed": {
+      "syllable": "re-laxed",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "curious": {
+      "syllable": "curi-ous",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "especially": {
+      "syllable": "es-pe-cially",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "nature": {
+      "syllable": "na-ture",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "join": {
+      "syllable": "join",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "drama": {
+      "syllable": "dra-ma",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "dragon": {
+      "syllable": "dra-gon",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "matter": {
+      "syllable": "mat-ter",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "disability": {
+      "syllable": "dis-ab-il-ity",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "type": {
+      "syllable": "type",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "language": {
+      "syllable": "lan-guage",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "still": {
+      "syllable": "still",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "manage": {
+      "syllable": "man-age",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "own": {
+      "syllable": "own",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "songwriter": {
+      "syllable": "song-writer",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "key": {
+      "syllable": "key",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "each": {
+      "syllable": "each",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "other": {
+      "syllable": "oth-er",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "record": {
+      "syllable": "re-cord",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "winner": {
+      "syllable": "win-ner",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "talent": {
+      "syllable": "tal-ent",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "himself": {
+      "syllable": "him-self",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "just": {
+      "syllable": "just",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "effort": {
+      "syllable": "ef-fort",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "application": {
+      "syllable": "ap-plic-a-tion",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "festival": {
+      "syllable": "fest-iv-al",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "volunteer": {
+      "syllable": "vol-un-teer",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "grade": {
+      "syllable": "grade",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "personality": {
+      "syllable": "per-son-al-ity",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "creative": {
+      "syllable": "cre-at-ive",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "teamwork": {
+      "syllable": "team-work",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "apply": {
+      "syllable": "ap-ply",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "as": {
+      "syllable": "as",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "consider": {
+      "syllable": "con-sider",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "instrument": {
+      "syllable": "in-stru-ment",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "afraid": {
+      "syllable": "a-fraid",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Africa": {
+      "syllable": "Af-ri-ca",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Argentina": {
+      "syllable": "ar-gen-tina",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Australia": {
+      "syllable": "aus-tralia",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Brazil": {
+      "syllable": "Bra-zil",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "British": {
+      "syllable": "brit-ish",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Canada": {
+      "syllable": "Can-a-da",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "China": {
+      "syllable": "Chi-na",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "England": {
+      "syllable": "eng-land",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Florida": {
+      "syllable": "flor-ida",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "France": {
+      "syllable": "france",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Glasgow": {
+      "syllable": "glas-gow",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Italian": {
+      "syllable": "itali-an",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Italy": {
+      "syllable": "I-tal-y",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Kenya": {
+      "syllable": "Ken-ya",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "London": {
+      "syllable": "lon-don",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Malawi": {
+      "syllable": "Ma-la-wi",
+      "source": "manual",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Ohio": {
+      "syllable": "ohio",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Poland": {
+      "syllable": "po-land",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "Scotland": {
+      "syllable": "scot-land",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "UK": {
+      "syllable": "UK",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    },
+    "USA": {
+      "syllable": "usa",
+      "source": "machine",
+      "books": [
+        "BS-7A"
+      ]
+    }
+  },
+  "skipped": [
+    {
+      "word": "Hi My name is Lingling.",
+      "book": "BJ-1A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Nice to meet you",
+      "book": "BJ-1A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Happy Chinese New Year",
+      "book": "BJ-1A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "how are you today",
+      "book": "BJ-1B",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "go well with ...",
+      "book": "BJ-5B",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "be interested in ...",
+      "book": "BJ-5B",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "the Medal of the Republic",
+      "book": "BJ-5B",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Bell and Drum Towers",
+      "book": "BJ-5B",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "National Library of China",
+      "book": "BJ-6A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "China Science and Technology Museum",
+      "book": "BJ-6A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Smart Education of China",
+      "book": "BJ-6A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "BeiDou Navigation Satellite System",
+      "book": "BJ-6A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "March of the Volunteers",
+      "book": "BJ-6A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "lots of",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "play chess",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "play basketball",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "do the cleaning",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "be good at",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "look forward to",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "have a good time",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "over there",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "pencil case",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "dining hall",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "playing field",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "head teacher",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "how many",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "every day",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Excuse me.",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "living room",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "washing machine",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "all kinds of",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "next to",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "post office",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "of course",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "police station",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "be interested in",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "be crazy about",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "on one's own",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "each other",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "all over",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Guinness Book of World Records",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "the Olympic Games",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    },
+    {
+      "word": "Traditional Chinese Medicine",
+      "book": "BS-7A",
+      "reason": "短语不切音节"
+    }
+  ]
+}
