@@ -198,6 +198,17 @@ note 模型由 12 字段扩到 **13** 字段，新增 `IPAUS`（追加在末尾�
 - 复验（`viki-1130-1030`，装机）：一组学习后首页「新词 20/复习 15」→ 连点两次「新词」不再重建（logcat 只有一条「筛牌组已重建」），数字稳定；再学一组后首页「21 张（新词 6 · 复习 15）」与结果页「今天还剩 21 张」完全一致。
 - 附带发现（未修）：报告页「学习时长 0 分钟」而同一页「本周学习时长」今天柱有 14 分钟。`WordReport.todayUsedSec` 只统计**走 WordReport 会话**的时长，Viki 学习会话没有 start/end 埋点，所以恒为 0；周柱用的是 `revlog.time`（每次作答记 60 秒的估算）。两者口径要统一，待定方案（接 WordReport 会话埋点，或今日时长也直接用 revlog）。
 
+**10.2.3 已修：学习时长口径统一（真值，不再估算）**
+
+- 根因：`WordReport.todayUsedSec` 只在 WordReport 会话结束时累加，Viki 学习会话从来没调 `begin/onAnswer/end`，所以报告页「学习时长」恒 0；周柱用 `revlog.time`（每次作答固定记 60 秒）估算，于是今天柱子 14 分钟、学习时长 0 分钟。
+- 不采用「今日时长也取 revlog」的做法：那样每日 30 分钟限额和家长「到点锁定」会按假时间触发（快答 30 张 = 记 30 分钟），是拿正确性换表面一致。
+- 修法（commit `50a3ffbbb2`）：
+  1. `VikiStudyScreen` 进入时 `WordReport.begin(ctx, "study")`，每题检测 `onAnswer(ctx, isNew, isCorrect)`，「退出学习/回首页」和 `DisposableEffect` 兜底都走 `WordReport.end`（end 幂等）。计时按答题间隔累加、空闲超过 2 分钟只计 2 分钟，含看卡时间。
+  2. `WordReport.buildPayload` 除今天的 `day_sec` 外，再按日落一份 `daysec_<yyyy-MM-dd>`，只保留最近 45 天。
+  3. `VikiStats` 画周柱时优先读 `WordReport.usedSecOn(ctx, day)`，没有记录的旧日子才回落 `revlog.time` 估算。
+- 复验（`viki-1130-1044`）：学一组（7 张看卡 + 1 题答对）退出 → 首页「已学 2 分钟」、目标环 2/30、首页「20 张卡：新词 5 · 复习 15」；报告页「学习时长 2 分钟」，本周柱今天 2、其余 0，两个数字同源同值；`viki_word_report.xml` 里 `day_sec=127`、`daysec_2026-11-30=127`。logcat `VikiWordReport: session begin type=study` → `end reason=back answers=1` → `accepted`。
+- 附带观察（未改）：守护端回执里的 `today_sec=412`（约 6.9 分钟）与本地 127 秒不一致，当前只存成 `last_today_sec`，不覆盖 `day_sec`。是否以守护端口径为准需再定。
+
 **10.3 仍未能验的**
 
 - 跨天毕业（第二次输出型拼对要隔天，需要明天再拼一次 school）。
