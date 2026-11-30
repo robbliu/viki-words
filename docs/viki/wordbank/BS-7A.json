@@ -1,0 +1,6183 @@
+{
+  "schema_version": "1.0",
+  "_note": "北师大版七年级上册，274 词（4 个单元）。单词与单元归属来自用户提供的单词表截图；释义/例句本地撰写；英音/美音由本地 Piper TTS 生成。",
+  "book": {
+    "code": "BS-7A",
+    "publisher": "北师大版",
+    "grade": 7,
+    "term": 1,
+    "level": "L3",
+    "year": 2024,
+    "note_type": "Viki Words Basic",
+    "sample": false
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1",
+      "words": [
+        {
+          "id": "BS-7A-u1-grandparent",
+          "word": "grandparent",
+          "ipa": "/ˈɡrænpeərənt/",
+          "ipa_us": "/ˈɡrænperənt/",
+          "pos": "n.",
+          "cn": [
+            "祖父；祖母",
+            "外祖父；外祖母"
+          ],
+          "example_en": "My grandparents live in the countryside.",
+          "example_cn": "我的祖父母住在乡下。",
+          "syllable": "grand-par-ent",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/grandparent-uk.mp3",
+          "audio_us": "media/BS-7A/audio/grandparent-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-husband",
+          "word": "husband",
+          "ipa": "/ˈhʌzbənd/",
+          "ipa_us": "/ˈhʌzbənd/",
+          "pos": "n.",
+          "cn": [
+            "丈夫"
+          ],
+          "example_en": "Her husband is a doctor.",
+          "example_cn": "她的丈夫是一名医生。",
+          "syllable": "hus-band",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/husband-uk.mp3",
+          "audio_us": "media/BS-7A/audio/husband-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-wife",
+          "word": "wife",
+          "ipa": "/waɪf/",
+          "ipa_us": "/waɪf/",
+          "pos": "n.",
+          "cn": [
+            "妻子"
+          ],
+          "example_en": "His wife is a teacher.",
+          "example_cn": "他的妻子是一名老师。",
+          "syllable": "wife",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/wife-uk.mp3",
+          "audio_us": "media/BS-7A/audio/wife-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-daughter",
+          "word": "daughter",
+          "ipa": "/ˈdɔːtə(r)/",
+          "ipa_us": "/ˈdɔːtər/",
+          "pos": "n.",
+          "cn": [
+            "女儿"
+          ],
+          "example_en": "My aunt has a daughter.",
+          "example_cn": "我姑姑有一个女儿。",
+          "syllable": "daugh-ter",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/daughter-uk.mp3",
+          "audio_us": "media/BS-7A/audio/daughter-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-son",
+          "word": "son",
+          "ipa": "/sʌn/",
+          "ipa_us": "/sʌn/",
+          "pos": "n.",
+          "cn": [
+            "儿子"
+          ],
+          "example_en": "Their son is only six.",
+          "example_cn": "他们的儿子才六岁。",
+          "syllable": "son",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/son-uk.mp3",
+          "audio_us": "media/BS-7A/audio/son-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-same",
+          "word": "same",
+          "ipa": "/seɪm/",
+          "ipa_us": "/seɪm/",
+          "pos": "adj.",
+          "cn": [
+            "相同的",
+            "同一个"
+          ],
+          "example_en": "We are in the same class.",
+          "example_cn": "我们在同一个班。",
+          "syllable": "same",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/same-uk.mp3",
+          "audio_us": "media/BS-7A/audio/same-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-policeman",
+          "word": "policeman",
+          "ipa": "/pəˈliːsmən/",
+          "ipa_us": "/pəˈliːsmən/",
+          "pos": "n.",
+          "cn": [
+            "警察"
+          ],
+          "example_en": "The policeman helps people every day.",
+          "example_cn": "警察每天都帮助人们。",
+          "syllable": "po-lice-man",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/policeman-uk.mp3",
+          "audio_us": "media/BS-7A/audio/policeman-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-only",
+          "word": "only",
+          "ipa": "/ˈəʊnli/",
+          "ipa_us": "/ˈoʊnli/",
+          "pos": "adv.",
+          "cn": [
+            "只；仅仅",
+            "唯一"
+          ],
+          "example_en": "I have only one brother.",
+          "example_cn": "我只有一个兄弟。",
+          "syllable": "only",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/only-uk.mp3",
+          "audio_us": "media/BS-7A/audio/only-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-together",
+          "word": "together",
+          "ipa": "/təˈɡeðə(r)/",
+          "ipa_us": "/təˈɡeðər/",
+          "pos": "adv.",
+          "cn": [
+            "一起",
+            "共同"
+          ],
+          "example_en": "We have dinner together.",
+          "example_cn": "我们一起吃晚饭。",
+          "syllable": "to-geth-er",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/together-uk.mp3",
+          "audio_us": "media/BS-7A/audio/together-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-member",
+          "word": "member",
+          "ipa": "/ˈmembə(r)/",
+          "ipa_us": "/ˈmembər/",
+          "pos": "n.",
+          "cn": [
+            "成员",
+            "会员"
+          ],
+          "example_en": "He is a member of the music club.",
+          "example_cn": "他是音乐俱乐部的成员。",
+          "syllable": "mem-ber",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/member-uk.mp3",
+          "audio_us": "media/BS-7A/audio/member-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-sweet",
+          "word": "sweet",
+          "ipa": "/swiːt/",
+          "ipa_us": "/swiːt/",
+          "pos": "adj.",
+          "cn": [
+            "甜的",
+            "可爱的"
+          ],
+          "example_en": "This cake is very sweet.",
+          "example_cn": "这块蛋糕很甜。",
+          "syllable": "sweet",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/sweet-uk.mp3",
+          "audio_us": "media/BS-7A/audio/sweet-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-active",
+          "word": "active",
+          "ipa": "/ˈæktɪv/",
+          "ipa_us": "/ˈæktɪv/",
+          "pos": "adj.",
+          "cn": [
+            "活跃的",
+            "积极的"
+          ],
+          "example_en": "My sister is active in class.",
+          "example_cn": "我妹妹在课堂上很活跃。",
+          "syllable": "act-ive",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/active-uk.mp3",
+          "audio_us": "media/BS-7A/audio/active-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-caring",
+          "word": "caring",
+          "ipa": "/ˈkeərɪŋ/",
+          "ipa_us": "/ˈkerɪŋ/",
+          "pos": "adj.",
+          "cn": [
+            "体贴的",
+            "关心他人的"
+          ],
+          "example_en": "She is a caring mother.",
+          "example_cn": "她是一位体贴的母亲。",
+          "syllable": "car-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/caring-uk.mp3",
+          "audio_us": "media/BS-7A/audio/caring-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-polite",
+          "word": "polite",
+          "ipa": "/pəˈlaɪt/",
+          "ipa_us": "/pəˈlaɪt/",
+          "pos": "adj.",
+          "cn": [
+            "有礼貌的"
+          ],
+          "example_en": "It is polite to say thank you.",
+          "example_cn": "说谢谢是有礼貌的。",
+          "syllable": "po-lite",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/polite-uk.mp3",
+          "audio_us": "media/BS-7A/audio/polite-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-noisy",
+          "word": "noisy",
+          "ipa": "/ˈnɔɪzi/",
+          "ipa_us": "/ˈnɔɪzi/",
+          "pos": "adj.",
+          "cn": [
+            "吵闹的"
+          ],
+          "example_en": "The classroom is noisy today.",
+          "example_cn": "今天的教室很吵。",
+          "syllable": "noi-sy",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/noisy-uk.mp3",
+          "audio_us": "media/BS-7A/audio/noisy-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-violin",
+          "word": "violin",
+          "ipa": "/ˌvaɪəˈlɪn/",
+          "ipa_us": "/ˌvaɪəˈlɪn/",
+          "pos": "n.",
+          "cn": [
+            "小提琴"
+          ],
+          "example_en": "She plays the violin very well.",
+          "example_cn": "她小提琴拉得很好。",
+          "syllable": "vi-ol-in",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/violin-uk.mp3",
+          "audio_us": "media/BS-7A/audio/violin-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-hers",
+          "word": "hers",
+          "ipa": "/hɜːz/",
+          "ipa_us": "/hɜːrz/",
+          "pos": "pron.",
+          "cn": [
+            "她的（东西）"
+          ],
+          "example_en": "This schoolbag is mine, and that one is hers.",
+          "example_cn": "这个书包是我的，那个是她的。",
+          "syllable": "hers",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/hers-uk.mp3",
+          "audio_us": "media/BS-7A/audio/hers-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-pilot",
+          "word": "pilot",
+          "ipa": "/ˈpaɪlət/",
+          "ipa_us": "/ˈpaɪlət/",
+          "pos": "n.",
+          "cn": [
+            "飞行员"
+          ],
+          "example_en": "My uncle is a pilot.",
+          "example_cn": "我叔叔是一名飞行员。",
+          "syllable": "pi-lot",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/pilot-uk.mp3",
+          "audio_us": "media/BS-7A/audio/pilot-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-lots of",
+          "word": "lots of",
+          "ipa": "/lɒts əv/",
+          "ipa_us": "/lɑːts ʌv; əv/",
+          "pos": "phr.",
+          "cn": [
+            "许多",
+            "大量"
+          ],
+          "example_en": "There are lots of books in the library.",
+          "example_cn": "图书馆里有许多书。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/lots_of-uk.mp3",
+          "audio_us": "media/BS-7A/audio/lots_of-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-biscuit",
+          "word": "biscuit",
+          "ipa": "/ˈbɪskɪt/",
+          "ipa_us": "/ˈbɪskɪt/",
+          "pos": "n.",
+          "cn": [
+            "饼干"
+          ],
+          "example_en": "I would like two biscuits.",
+          "example_cn": "我想要两块饼干。",
+          "syllable": "bis-cuit",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/biscuit-uk.mp3",
+          "audio_us": "media/BS-7A/audio/biscuit-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-burn",
+          "word": "burn",
+          "ipa": "/bɜːn/",
+          "ipa_us": "/bɜːrn/",
+          "pos": "v.",
+          "cn": [
+            "燃烧",
+            "烧焦"
+          ],
+          "example_en": "Be careful not to burn the bread.",
+          "example_cn": "小心别把面包烤焦。",
+          "syllable": "burn",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/burn-uk.mp3",
+          "audio_us": "media/BS-7A/audio/burn-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-chess",
+          "word": "chess",
+          "ipa": "/tʃes/",
+          "ipa_us": "/tʃes/",
+          "pos": "n.",
+          "cn": [
+            "国际象棋"
+          ],
+          "example_en": "My father likes playing chess.",
+          "example_cn": "我爸爸喜欢下国际象棋。",
+          "syllable": "chess",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/chess-uk.mp3",
+          "audio_us": "media/BS-7A/audio/chess-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-play chess",
+          "word": "play chess",
+          "ipa": "/pleɪ tʃes/",
+          "ipa_us": "/pleɪ tʃes/",
+          "pos": "phr.",
+          "cn": [
+            "下国际象棋"
+          ],
+          "example_en": "Let's play chess after school.",
+          "example_cn": "放学后我们下棋吧。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/play_chess-uk.mp3",
+          "audio_us": "media/BS-7A/audio/play_chess-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-really",
+          "word": "really",
+          "ipa": "/ˈrɪəli/",
+          "ipa_us": "/ˈriːəli/",
+          "pos": "adv.",
+          "cn": [
+            "真正地",
+            "确实"
+          ],
+          "example_en": "I really like this song.",
+          "example_cn": "我真的很喜欢这首歌。",
+          "syllable": "re-al-ly",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/really-uk.mp3",
+          "audio_us": "media/BS-7A/audio/really-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-mine",
+          "word": "mine",
+          "ipa": "/maɪn/",
+          "ipa_us": "/maɪn/",
+          "pos": "pron.",
+          "cn": [
+            "我的（东西）"
+          ],
+          "example_en": "That blue bag is mine.",
+          "example_cn": "那个蓝色的包是我的。",
+          "syllable": "mine",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/mine-uk.mp3",
+          "audio_us": "media/BS-7A/audio/mine-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-yours",
+          "word": "yours",
+          "ipa": "/jɔːz/",
+          "ipa_us": "/jɔːrz/",
+          "pos": "pron.",
+          "cn": [
+            "你的（东西）"
+          ],
+          "example_en": "Is this pen yours?",
+          "example_cn": "这支笔是你的吗？",
+          "syllable": "yours",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/yours-uk.mp3",
+          "audio_us": "media/BS-7A/audio/yours-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-ours",
+          "word": "ours",
+          "ipa": "/aʊəz/",
+          "ipa_us": "/ˈaʊərz/",
+          "pos": "pron.",
+          "cn": [
+            "我们的（东西）"
+          ],
+          "example_en": "This classroom is ours.",
+          "example_cn": "这个教室是我们的。",
+          "syllable": "ours",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/ours-uk.mp3",
+          "audio_us": "media/BS-7A/audio/ours-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-theirs",
+          "word": "theirs",
+          "ipa": "/ðeəz/",
+          "ipa_us": "/ðerz/",
+          "pos": "pron.",
+          "cn": [
+            "他们的（东西）"
+          ],
+          "example_en": "Those seats are theirs.",
+          "example_cn": "那些座位是他们的。",
+          "syllable": "theirs",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/theirs-uk.mp3",
+          "audio_us": "media/BS-7A/audio/theirs-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-character",
+          "word": "character",
+          "ipa": "/ˈkærəktə(r)/",
+          "ipa_us": "/ˈkærəktər/",
+          "pos": "n.",
+          "cn": [
+            "性格",
+            "特点",
+            "人物"
+          ],
+          "example_en": "She has a kind character.",
+          "example_cn": "她性格善良。",
+          "syllable": "char-ac-ter",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/character-uk.mp3",
+          "audio_us": "media/BS-7A/audio/character-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-trait",
+          "word": "trait",
+          "ipa": "/treɪt/",
+          "ipa_us": "/treɪt/",
+          "pos": "n.",
+          "cn": [
+            "特征",
+            "特点"
+          ],
+          "example_en": "Being friendly is a good trait.",
+          "example_cn": "友善是一种好品质。",
+          "syllable": "trait",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/trait-uk.mp3",
+          "audio_us": "media/BS-7A/audio/trait-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-hobby",
+          "word": "hobby",
+          "ipa": "/ˈhɒbi/",
+          "ipa_us": "/ˈhɑːbi/",
+          "pos": "n.",
+          "cn": [
+            "业余爱好"
+          ],
+          "example_en": "My hobby is drawing.",
+          "example_cn": "我的爱好是画画。",
+          "syllable": "hob-by",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/hobby-uk.mp3",
+          "audio_us": "media/BS-7A/audio/hobby-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-activity",
+          "word": "activity",
+          "ipa": "/ækˈtɪvəti/",
+          "ipa_us": "/ækˈtɪvəti/",
+          "pos": "n.",
+          "cn": [
+            "活动"
+          ],
+          "example_en": "We have many activities after class.",
+          "example_cn": "我们课后有很多活动。",
+          "syllable": "activ-ity",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/activity-uk.mp3",
+          "audio_us": "media/BS-7A/audio/activity-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-handsome",
+          "word": "handsome",
+          "ipa": "/ˈhænsəm/",
+          "ipa_us": "/ˈhænsəm/",
+          "pos": "adj.",
+          "cn": [
+            "英俊的"
+          ],
+          "example_en": "My brother is tall and handsome.",
+          "example_cn": "我哥哥又高又英俊。",
+          "syllable": "hand-some",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/handsome-uk.mp3",
+          "audio_us": "media/BS-7A/audio/handsome-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-pretty",
+          "word": "pretty",
+          "ipa": "/ˈpreti/",
+          "ipa_us": "/ˈprɪti/",
+          "pos": "adj.",
+          "cn": [
+            "漂亮的",
+            "可爱的"
+          ],
+          "example_en": "What a pretty garden!",
+          "example_cn": "多么漂亮的花园啊！",
+          "syllable": "pret-ty",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/pretty-uk.mp3",
+          "audio_us": "media/BS-7A/audio/pretty-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-smart",
+          "word": "smart",
+          "ipa": "/smɑːt/",
+          "ipa_us": "/smɑːrt/",
+          "pos": "adj.",
+          "cn": [
+            "聪明的",
+            "整洁的"
+          ],
+          "example_en": "Tom is a smart boy.",
+          "example_cn": "汤姆是个聪明的男孩。",
+          "syllable": "smart",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/smart-uk.mp3",
+          "audio_us": "media/BS-7A/audio/smart-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-patient",
+          "word": "patient",
+          "ipa": "/ˈpeɪʃənt/",
+          "ipa_us": "/ˈpeɪʃ(ə)nt/",
+          "pos": "adj./n.",
+          "cn": [
+            "有耐心的",
+            "病人"
+          ],
+          "example_en": "Our teacher is patient with us.",
+          "example_cn": "我们的老师对我们很有耐心。",
+          "syllable": "pa-tient",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/patient-uk.mp3",
+          "audio_us": "media/BS-7A/audio/patient-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-model",
+          "word": "model",
+          "ipa": "/ˈmɒdl/",
+          "ipa_us": "/ˈmɑːd(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "模特",
+            "模型"
+          ],
+          "example_en": "She wants to be a model.",
+          "example_cn": "她想成为一名模特。",
+          "syllable": "mod-el",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/model-uk.mp3",
+          "audio_us": "media/BS-7A/audio/model-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-play basketball",
+          "word": "play basketball",
+          "ipa": "/pleɪ ˈbɑːskɪtbɔːl/",
+          "ipa_us": "/pleɪ ˈbæskɪtbɔːl/",
+          "pos": "phr.",
+          "cn": [
+            "打篮球"
+          ],
+          "example_en": "Let's play basketball this afternoon.",
+          "example_cn": "我们今天下午打篮球吧。",
+          "syllable": "",
+          "image": "media/BS-7A/images/play_basketball.jpg",
+          "audio_uk": "media/BS-7A/audio/play_basketball-uk.mp3",
+          "audio_us": "media/BS-7A/audio/play_basketball-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-housework",
+          "word": "housework",
+          "ipa": "/ˈhaʊswɜːk/",
+          "ipa_us": "/ˈhaʊswɜːrk/",
+          "pos": "n.",
+          "cn": [
+            "家务劳动"
+          ],
+          "example_en": "I help my mother with the housework.",
+          "example_cn": "我帮妈妈做家务。",
+          "syllable": "house-work",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/housework-uk.mp3",
+          "audio_us": "media/BS-7A/audio/housework-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-twin",
+          "word": "twin",
+          "ipa": "/twɪn/",
+          "ipa_us": "/twɪn/",
+          "pos": "n./adj.",
+          "cn": [
+            "双胞胎之一",
+            "孪生的"
+          ],
+          "example_en": "The twins look the same.",
+          "example_cn": "这对双胞胎看起来一样。",
+          "syllable": "twin",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/twin-uk.mp3",
+          "audio_us": "media/BS-7A/audio/twin-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-different",
+          "word": "different",
+          "ipa": "/ˈdɪfrənt/",
+          "ipa_us": "/ˈdɪfrənt/",
+          "pos": "adj.",
+          "cn": [
+            "不同的"
+          ],
+          "example_en": "We have different hobbies.",
+          "example_cn": "我们有不同的爱好。",
+          "syllable": "dif-fer-ent",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/different-uk.mp3",
+          "audio_us": "media/BS-7A/audio/different-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-both",
+          "word": "both",
+          "ipa": "/bəʊθ/",
+          "ipa_us": "/boʊθ/",
+          "pos": "pron./adj.",
+          "cn": [
+            "两者都",
+            "两个都"
+          ],
+          "example_en": "Both of my parents are teachers.",
+          "example_cn": "我父母两人都是老师。",
+          "syllable": "both",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/both-uk.mp3",
+          "audio_us": "media/BS-7A/audio/both-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-weekend",
+          "word": "weekend",
+          "ipa": "/ˈwiːkend/",
+          "ipa_us": "/ˈwiːkend/",
+          "pos": "n.",
+          "cn": [
+            "周末"
+          ],
+          "example_en": "I visit my grandparents at the weekend.",
+          "example_cn": "周末我去看望祖父母。",
+          "syllable": "week-end",
+          "image": "media/BS-7A/images/weekend.jpg",
+          "audio_uk": "media/BS-7A/audio/weekend-uk.mp3",
+          "audio_us": "media/BS-7A/audio/weekend-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-water",
+          "word": "water",
+          "ipa": "/ˈwɔːtə(r)/",
+          "ipa_us": "/ˈwɔːtər/",
+          "pos": "n./v.",
+          "cn": [
+            "水",
+            "浇水"
+          ],
+          "example_en": "Please give me a glass of water.",
+          "example_cn": "请给我一杯水。",
+          "syllable": "wa-ter",
+          "image": "media/BS-7A/images/water.jpg",
+          "audio_uk": "media/BS-7A/audio/water-uk.mp3",
+          "audio_us": "media/BS-7A/audio/water-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-cleaning",
+          "word": "cleaning",
+          "ipa": "/ˈkliːnɪŋ/",
+          "ipa_us": "/ˈkliːnɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "打扫",
+            "清洁"
+          ],
+          "example_en": "The cleaning takes half an hour.",
+          "example_cn": "打扫需要半个小时。",
+          "syllable": "clean-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/cleaning-uk.mp3",
+          "audio_us": "media/BS-7A/audio/cleaning-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-do the cleaning",
+          "word": "do the cleaning",
+          "ipa": "/duː ðə ˈkliːnɪŋ/",
+          "ipa_us": "/duː; də ðə; ði ˈkliːnɪŋ/",
+          "pos": "phr.",
+          "cn": [
+            "打扫卫生"
+          ],
+          "example_en": "I do the cleaning on Sundays.",
+          "example_cn": "我每个星期天打扫卫生。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/do_the_cleaning-uk.mp3",
+          "audio_us": "media/BS-7A/audio/do_the_cleaning-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-tidy",
+          "word": "tidy",
+          "ipa": "/ˈtaɪdi/",
+          "ipa_us": "/ˈtaɪdi/",
+          "pos": "adj./v.",
+          "cn": [
+            "整洁的",
+            "整理"
+          ],
+          "example_en": "Her room is always tidy.",
+          "example_cn": "她的房间总是很整洁。",
+          "syllable": "tidy",
+          "image": "media/BS-7A/images/tidy.jpg",
+          "audio_uk": "media/BS-7A/audio/tidy-uk.mp3",
+          "audio_us": "media/BS-7A/audio/tidy-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-sunday",
+          "word": "Sunday",
+          "ipa": "/ˈsʌndeɪ/",
+          "ipa_us": "/ˈsʌndeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期日"
+          ],
+          "example_en": "We go to the park on Sunday.",
+          "example_cn": "我们星期天去公园。",
+          "syllable": "Sun-day",
+          "image": "media/BS-7A/images/sunday.jpg",
+          "audio_uk": "media/BS-7A/audio/sunday-uk.mp3",
+          "audio_us": "media/BS-7A/audio/sunday-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-spend",
+          "word": "spend",
+          "ipa": "/spend/",
+          "ipa_us": "/spend/",
+          "pos": "v.",
+          "cn": [
+            "花费（时间、钱）",
+            "度过"
+          ],
+          "example_en": "I spend an hour on my homework.",
+          "example_cn": "我花一个小时做作业。",
+          "syllable": "spend",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/spend-uk.mp3",
+          "audio_us": "media/BS-7A/audio/spend-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-fun",
+          "word": "fun",
+          "ipa": "/fʌn/",
+          "ipa_us": "/fʌn/",
+          "pos": "n./adj.",
+          "cn": [
+            "乐趣",
+            "有趣的"
+          ],
+          "example_en": "We had a lot of fun at the party.",
+          "example_cn": "我们在聚会上玩得很开心。",
+          "syllable": "fun",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/fun-uk.mp3",
+          "audio_us": "media/BS-7A/audio/fun-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-usually",
+          "word": "usually",
+          "ipa": "/ˈjuːʒuəli/",
+          "ipa_us": "/ˈjuːʒuəli; ˈjuːʒəli/",
+          "pos": "adv.",
+          "cn": [
+            "通常"
+          ],
+          "example_en": "I usually get up at six.",
+          "example_cn": "我通常六点起床。",
+          "syllable": "usu-ally",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/usually-uk.mp3",
+          "audio_us": "media/BS-7A/audio/usually-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-yard",
+          "word": "yard",
+          "ipa": "/jɑːd/",
+          "ipa_us": "/jɑːrd/",
+          "pos": "n.",
+          "cn": [
+            "院子"
+          ],
+          "example_en": "There are some flowers in the yard.",
+          "example_cn": "院子里有一些花。",
+          "syllable": "yard",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/yard-uk.mp3",
+          "audio_us": "media/BS-7A/audio/yard-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-dumpling",
+          "word": "dumpling",
+          "ipa": "/ˈdʌmplɪŋ/",
+          "ipa_us": "/ˈdʌmplɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "饺子"
+          ],
+          "example_en": "My mother makes dumplings on Sunday.",
+          "example_cn": "我妈妈星期天包饺子。",
+          "syllable": "dump-ling",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/dumpling-uk.mp3",
+          "audio_us": "media/BS-7A/audio/dumpling-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-delicious",
+          "word": "delicious",
+          "ipa": "/dɪˈlɪʃəs/",
+          "ipa_us": "/dɪˈlɪʃəs/",
+          "pos": "adj.",
+          "cn": [
+            "美味的"
+          ],
+          "example_en": "The noodles are delicious.",
+          "example_cn": "这碗面条很美味。",
+          "syllable": "de-li-cious",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/delicious-uk.mp3",
+          "audio_us": "media/BS-7A/audio/delicious-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-chat",
+          "word": "chat",
+          "ipa": "/tʃæt/",
+          "ipa_us": "/tʃæt/",
+          "pos": "v./n.",
+          "cn": [
+            "聊天",
+            "闲聊"
+          ],
+          "example_en": "We chat with each other after class.",
+          "example_cn": "我们课后互相聊天。",
+          "syllable": "chat",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/chat-uk.mp3",
+          "audio_us": "media/BS-7A/audio/chat-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-introduce",
+          "word": "introduce",
+          "ipa": "/ɪnˈtrəʊdjuːs/",
+          "ipa_us": "/ˌɪntrəˈduːs/",
+          "pos": "v.",
+          "cn": [
+            "介绍"
+          ],
+          "example_en": "Let me introduce my friend to you.",
+          "example_cn": "让我把我的朋友介绍给你。",
+          "syllable": "in-tro-duce",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/introduce-uk.mp3",
+          "audio_us": "media/BS-7A/audio/introduce-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-number",
+          "word": "number",
+          "ipa": "/ˈnʌmbə(r)/",
+          "ipa_us": "/ˈnʌmbər/",
+          "pos": "n.",
+          "cn": [
+            "号码",
+            "数量"
+          ],
+          "example_en": "What is your phone number?",
+          "example_cn": "你的电话号码是多少？",
+          "syllable": "num-ber",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/number-uk.mp3",
+          "audio_us": "media/BS-7A/audio/number-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-teach",
+          "word": "teach",
+          "ipa": "/tiːtʃ/",
+          "ipa_us": "/tiːtʃ/",
+          "pos": "v.",
+          "cn": [
+            "教",
+            "讲授"
+          ],
+          "example_en": "Mr Li teaches us English.",
+          "example_cn": "李老师教我们英语。",
+          "syllable": "teach",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/teach-uk.mp3",
+          "audio_us": "media/BS-7A/audio/teach-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-engineer",
+          "word": "engineer",
+          "ipa": "/ˌendʒɪˈnɪə(r)/",
+          "ipa_us": "/ˌendʒɪˈnɪr/",
+          "pos": "n.",
+          "cn": [
+            "工程师"
+          ],
+          "example_en": "My father is an engineer.",
+          "example_cn": "我爸爸是一名工程师。",
+          "syllable": "en-gin-eer",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/engineer-uk.mp3",
+          "audio_us": "media/BS-7A/audio/engineer-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-be good at",
+          "word": "be good at",
+          "ipa": "/biː ɡʊd æt/",
+          "ipa_us": "/biː; bi ɡʊd æt; ət/",
+          "pos": "phr.",
+          "cn": [
+            "擅长"
+          ],
+          "example_en": "She is good at singing.",
+          "example_cn": "她擅长唱歌。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/be_good_at-uk.mp3",
+          "audio_us": "media/BS-7A/audio/be_good_at-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-funny",
+          "word": "funny",
+          "ipa": "/ˈfʌni/",
+          "ipa_us": "/ˈfʌni/",
+          "pos": "adj.",
+          "cn": [
+            "有趣的",
+            "滑稽的"
+          ],
+          "example_en": "He tells funny stories.",
+          "example_cn": "他讲有趣的故事。",
+          "syllable": "fun-ny",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/funny-uk.mp3",
+          "audio_us": "media/BS-7A/audio/funny-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-forward",
+          "word": "forward",
+          "ipa": "/ˈfɔːwəd/",
+          "ipa_us": "/ˈfɔːrwərd/",
+          "pos": "adv.",
+          "cn": [
+            "向前"
+          ],
+          "example_en": "Please go forward two steps.",
+          "example_cn": "请向前走两步。",
+          "syllable": "for-ward",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/forward-uk.mp3",
+          "audio_us": "media/BS-7A/audio/forward-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-look forward to",
+          "word": "look forward to",
+          "ipa": "/lʊk ˈfɔːwəd tuː/",
+          "ipa_us": "/lʊk ˈfɔːrwərd tuː; tə/",
+          "pos": "phr.",
+          "cn": [
+            "期待",
+            "盼望"
+          ],
+          "example_en": "I look forward to your letter.",
+          "example_cn": "我期待你的来信。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/look_forward_to-uk.mp3",
+          "audio_us": "media/BS-7A/audio/look_forward_to-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-classmate",
+          "word": "classmate",
+          "ipa": "/ˈklɑːsmeɪt/",
+          "ipa_us": "/ˈklæsmeɪt/",
+          "pos": "n.",
+          "cn": [
+            "同班同学"
+          ],
+          "example_en": "My classmate is very friendly.",
+          "example_cn": "我的同班同学很友好。",
+          "syllable": "class-mate",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/classmate-uk.mp3",
+          "audio_us": "media/BS-7A/audio/classmate-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-pleased",
+          "word": "pleased",
+          "ipa": "/ˈpliːzd/",
+          "ipa_us": "/pliːzd/",
+          "pos": "adj.",
+          "cn": [
+            "高兴的",
+            "满意的"
+          ],
+          "example_en": "I am pleased to see you.",
+          "example_cn": "见到你我很高兴。",
+          "syllable": "pleased",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/pleased-uk.mp3",
+          "audio_us": "media/BS-7A/audio/pleased-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u1-have a good time",
+          "word": "have a good time",
+          "ipa": "/hæv ə ɡʊd taɪm/",
+          "ipa_us": "/hæv; həv ə; eɪ ɡʊd taɪm/",
+          "pos": "phr.",
+          "cn": [
+            "玩得开心",
+            "过得愉快"
+          ],
+          "example_en": "We had a good time at the zoo.",
+          "example_cn": "我们在动物园玩得很开心。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/have_a_good_time-uk.mp3",
+          "audio_us": "media/BS-7A/audio/have_a_good_time-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u1-over there",
+          "word": "over there",
+          "ipa": "/ˈəʊvə ðeə(r)/",
+          "ipa_us": "/ˈoʊvər ðer; ðər/",
+          "pos": "phr.",
+          "cn": [
+            "在那边"
+          ],
+          "example_en": "My bag is over there.",
+          "example_cn": "我的包在那边。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/over_there-uk.mp3",
+          "audio_us": "media/BS-7A/audio/over_there-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2",
+      "words": [
+        {
+          "id": "BS-7A-u2-life",
+          "word": "life",
+          "ipa": "/laɪf/",
+          "ipa_us": "/laɪf/",
+          "pos": "n.",
+          "cn": [
+            "生活",
+            "生命"
+          ],
+          "example_en": "School life is busy but happy.",
+          "example_cn": "学校生活忙碌但快乐。",
+          "syllable": "life",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/life-uk.mp3",
+          "audio_us": "media/BS-7A/audio/life-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-history",
+          "word": "history",
+          "ipa": "/ˈhɪstri/",
+          "ipa_us": "/ˈhɪstri; ˈhɪstəri/",
+          "pos": "n.",
+          "cn": [
+            "历史"
+          ],
+          "example_en": "I like history very much.",
+          "example_cn": "我很喜欢历史。",
+          "syllable": "his-tory",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/history-uk.mp3",
+          "audio_us": "media/BS-7A/audio/history-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-geography",
+          "word": "geography",
+          "ipa": "/dʒiˈɒɡrəfi/",
+          "ipa_us": "/dʒiˈɑːɡrəfi/",
+          "pos": "n.",
+          "cn": [
+            "地理"
+          ],
+          "example_en": "Geography is my favourite subject.",
+          "example_cn": "地理是我最喜欢的科目。",
+          "syllable": "ge-og-ra-phy",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/geography-uk.mp3",
+          "audio_us": "media/BS-7A/audio/geography-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-information",
+          "word": "information",
+          "ipa": "/ˌɪnfəˈmeɪʃn/",
+          "ipa_us": "/ˌɪnfərˈmeɪʃ(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "信息",
+            "资料"
+          ],
+          "example_en": "The Internet gives us a lot of information.",
+          "example_cn": "互联网给我们提供了很多信息。",
+          "syllable": "in-form-a-tion",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/information-uk.mp3",
+          "audio_us": "media/BS-7A/audio/information-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-communication",
+          "word": "communication",
+          "ipa": "/kəˌmjuːnɪˈkeɪʃn/",
+          "ipa_us": "/kəˌmjuːnɪˈkeɪʃn/",
+          "pos": "n.",
+          "cn": [
+            "交流",
+            "通信"
+          ],
+          "example_en": "Good communication makes friends closer.",
+          "example_cn": "良好的交流让朋友更亲近。",
+          "syllable": "com-mu-nic-a-tion",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/communication-uk.mp3",
+          "audio_us": "media/BS-7A/audio/communication-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-technology",
+          "word": "technology",
+          "ipa": "/tekˈnɒlədʒi/",
+          "ipa_us": "/tekˈnɑːlədʒi/",
+          "pos": "n.",
+          "cn": [
+            "技术",
+            "科技"
+          ],
+          "example_en": "Technology changes our life.",
+          "example_cn": "科技改变我们的生活。",
+          "syllable": "tech-no-lo-gy",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/technology-uk.mp3",
+          "audio_us": "media/BS-7A/audio/technology-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-ict",
+          "word": "ICT",
+          "ipa": "/ˌaɪ siː ˈtiː/",
+          "ipa_us": "/ˌaɪ siː ˈtiː/",
+          "pos": "abbr.",
+          "cn": [
+            "信息技术（信息与通信技术）"
+          ],
+          "example_en": "We have an ICT lesson on Friday.",
+          "example_cn": "我们星期五有一节信息技术课。",
+          "syllable": "ict",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/ict-uk.mp3",
+          "audio_us": "media/BS-7A/audio/ict-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-chemistry",
+          "word": "chemistry",
+          "ipa": "/ˈkemɪstri/",
+          "ipa_us": "/ˈkemɪstri/",
+          "pos": "n.",
+          "cn": [
+            "化学"
+          ],
+          "example_en": "We do experiments in chemistry class.",
+          "example_cn": "我们在化学课上做实验。",
+          "syllable": "chem-istry",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/chemistry-uk.mp3",
+          "audio_us": "media/BS-7A/audio/chemistry-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-biology",
+          "word": "biology",
+          "ipa": "/baɪˈɒlədʒi/",
+          "ipa_us": "/baɪˈɑːlədʒi/",
+          "pos": "n.",
+          "cn": [
+            "生物（学）"
+          ],
+          "example_en": "Biology helps us know plants and animals.",
+          "example_cn": "生物帮助我们了解动植物。",
+          "syllable": "bi-ol-ogy",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/biology-uk.mp3",
+          "audio_us": "media/BS-7A/audio/biology-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-physics",
+          "word": "physics",
+          "ipa": "/ˈfɪzɪks/",
+          "ipa_us": "/ˈfɪzɪks/",
+          "pos": "n.",
+          "cn": [
+            "物理"
+          ],
+          "example_en": "Physics is a little difficult for me.",
+          "example_cn": "物理对我来说有点难。",
+          "syllable": "phys-ics",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/physics-uk.mp3",
+          "audio_us": "media/BS-7A/audio/physics-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-paint",
+          "word": "paint",
+          "ipa": "/peɪnt/",
+          "ipa_us": "/peɪnt/",
+          "pos": "v./n.",
+          "cn": [
+            "画",
+            "油漆",
+            "颜料"
+          ],
+          "example_en": "She likes to paint pictures of flowers.",
+          "example_cn": "她喜欢画花的图画。",
+          "syllable": "paint",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/paint-uk.mp3",
+          "audio_us": "media/BS-7A/audio/paint-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-gymnastics",
+          "word": "gymnastics",
+          "ipa": "/dʒɪmˈnæstɪks/",
+          "ipa_us": "/dʒɪmˈnæstɪks/",
+          "pos": "n.",
+          "cn": [
+            "体操"
+          ],
+          "example_en": "We do gymnastics in PE class.",
+          "example_cn": "我们在体育课上做体操。",
+          "syllable": "gym-nastics",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/gymnastics-uk.mp3",
+          "audio_us": "media/BS-7A/audio/gymnastics-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-more",
+          "word": "more",
+          "ipa": "/mɔː(r)/",
+          "ipa_us": "/mɔːr/",
+          "pos": "adv./adj.",
+          "cn": [
+            "更多",
+            "更多地"
+          ],
+          "example_en": "I want to read more books.",
+          "example_cn": "我想读更多的书。",
+          "syllable": "more",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/more-uk.mp3",
+          "audio_us": "media/BS-7A/audio/more-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-quite",
+          "word": "quite",
+          "ipa": "/kwaɪt/",
+          "ipa_us": "/kwaɪt/",
+          "pos": "adv.",
+          "cn": [
+            "相当",
+            "十分"
+          ],
+          "example_en": "The film is quite interesting.",
+          "example_cn": "这部电影相当有趣。",
+          "syllable": "quite",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/quite-uk.mp3",
+          "audio_us": "media/BS-7A/audio/quite-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-after-school",
+          "word": "after-school",
+          "ipa": "/ˈɑːftə skuːl/",
+          "ipa_us": "/ˈæftər skuːl/",
+          "pos": "adj.",
+          "cn": [
+            "课外的",
+            "放学后的"
+          ],
+          "example_en": "I join an after-school club.",
+          "example_cn": "我参加了一个课外社团。",
+          "syllable": "af-ter--school",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/after_school-uk.mp3",
+          "audio_us": "media/BS-7A/audio/after_school-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-break",
+          "word": "break",
+          "ipa": "/breɪk/",
+          "ipa_us": "/breɪk/",
+          "pos": "n./v.",
+          "cn": [
+            "休息",
+            "打破"
+          ],
+          "example_en": "We have a ten-minute break.",
+          "example_cn": "我们有十分钟的休息时间。",
+          "syllable": "break",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/break-uk.mp3",
+          "audio_us": "media/BS-7A/audio/break-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-practice",
+          "word": "practice",
+          "ipa": "/ˈpræktɪs/",
+          "ipa_us": "/ˈpræktɪs/",
+          "pos": "n./v.",
+          "cn": [
+            "练习"
+          ],
+          "example_en": "Practice makes perfect.",
+          "example_cn": "熟能生巧。",
+          "syllable": "prac-tice",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/practice-uk.mp3",
+          "audio_us": "media/BS-7A/audio/practice-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-club",
+          "word": "club",
+          "ipa": "/klʌb/",
+          "ipa_us": "/klʌb/",
+          "pos": "n.",
+          "cn": [
+            "俱乐部",
+            "社团"
+          ],
+          "example_en": "There are many clubs in our school.",
+          "example_cn": "我们学校有很多社团。",
+          "syllable": "club",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/club-uk.mp3",
+          "audio_us": "media/BS-7A/audio/club-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-start",
+          "word": "start",
+          "ipa": "/stɑːt/",
+          "ipa_us": "/stɑːrt/",
+          "pos": "v.",
+          "cn": [
+            "开始"
+          ],
+          "example_en": "Our lessons start at eight.",
+          "example_cn": "我们的课八点开始。",
+          "syllable": "start",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/start-uk.mp3",
+          "audio_us": "media/BS-7A/audio/start-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-a.m.",
+          "word": "a.m.",
+          "ipa": "/ˌeɪ ˈem/",
+          "ipa_us": "/ə; eɪ em/",
+          "pos": "adv.",
+          "cn": [
+            "上午"
+          ],
+          "example_en": "We have four classes in the a.m.",
+          "example_cn": "我们上午有四节课。",
+          "syllable": "a.m.",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/a_m-uk.mp3",
+          "audio_us": "media/BS-7A/audio/a_m-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-end",
+          "word": "end",
+          "ipa": "/end/",
+          "ipa_us": "/end/",
+          "pos": "n./v.",
+          "cn": [
+            "结束",
+            "末尾"
+          ],
+          "example_en": "The class ends at eleven.",
+          "example_cn": "这节课十一点结束。",
+          "syllable": "end",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/end-uk.mp3",
+          "audio_us": "media/BS-7A/audio/end-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-p.m.",
+          "word": "p.m.",
+          "ipa": "/ˌpiː ˈem/",
+          "ipa_us": "/piː em/",
+          "pos": "adv.",
+          "cn": [
+            "下午"
+          ],
+          "example_en": "We play sports at three p.m.",
+          "example_cn": "我们下午三点做运动。",
+          "syllable": "p.m.",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/p_m-uk.mp3",
+          "audio_us": "media/BS-7A/audio/p_m-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-exciting",
+          "word": "exciting",
+          "ipa": "/ɪkˈsaɪtɪŋ/",
+          "ipa_us": "/ɪkˈsaɪtɪŋ/",
+          "pos": "adj.",
+          "cn": [
+            "令人兴奋的"
+          ],
+          "example_en": "The football match is exciting.",
+          "example_cn": "这场足球赛很激动人心。",
+          "syllable": "ex-cit-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/exciting-uk.mp3",
+          "audio_us": "media/BS-7A/audio/exciting-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-country",
+          "word": "country",
+          "ipa": "/ˈkʌntri/",
+          "ipa_us": "/ˈkʌntri/",
+          "pos": "n.",
+          "cn": [
+            "国家",
+            "乡村"
+          ],
+          "example_en": "China is a big country.",
+          "example_cn": "中国是一个大国。",
+          "syllable": "coun-try",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/country-uk.mp3",
+          "audio_us": "media/BS-7A/audio/country-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-noon",
+          "word": "noon",
+          "ipa": "/nuːn/",
+          "ipa_us": "/nuːn/",
+          "pos": "n.",
+          "cn": [
+            "正午",
+            "中午"
+          ],
+          "example_en": "We have lunch at noon.",
+          "example_cn": "我们中午吃午饭。",
+          "syllable": "noon",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/noon-uk.mp3",
+          "audio_us": "media/BS-7A/audio/noon-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-until",
+          "word": "until",
+          "ipa": "/ənˈtɪl/",
+          "ipa_us": "/ənˈtɪl/",
+          "pos": "prep./conj.",
+          "cn": [
+            "直到"
+          ],
+          "example_en": "We study until five o'clock.",
+          "example_cn": "我们学习到五点。",
+          "syllable": "un-til",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/until-uk.mp3",
+          "audio_us": "media/BS-7A/audio/until-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-finish",
+          "word": "finish",
+          "ipa": "/ˈfɪnɪʃ/",
+          "ipa_us": "/ˈfɪnɪʃ/",
+          "pos": "v.",
+          "cn": [
+            "完成",
+            "结束"
+          ],
+          "example_en": "I finish my homework before dinner.",
+          "example_cn": "我在晚饭前完成作业。",
+          "syllable": "fin-ish",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/finish-uk.mp3",
+          "audio_us": "media/BS-7A/audio/finish-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-preparation",
+          "word": "preparation",
+          "ipa": "/ˌprepəˈreɪʃn/",
+          "ipa_us": "/ˌprepəˈreɪʃ(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "准备",
+            "准备工作"
+          ],
+          "example_en": "Good preparation helps us learn better.",
+          "example_cn": "充分的准备帮我们学得更好。",
+          "syllable": "pre-par-a-tion",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/preparation-uk.mp3",
+          "audio_us": "media/BS-7A/audio/preparation-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-prepare",
+          "word": "prepare",
+          "ipa": "/prɪˈpeə(r)/",
+          "ipa_us": "/prɪˈper/",
+          "pos": "v.",
+          "cn": [
+            "准备"
+          ],
+          "example_en": "We prepare for the exam together.",
+          "example_cn": "我们一起为考试做准备。",
+          "syllable": "pre-pare",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/prepare-uk.mp3",
+          "audio_us": "media/BS-7A/audio/prepare-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-notebook",
+          "word": "notebook",
+          "ipa": "/ˈnəʊtbʊk/",
+          "ipa_us": "/ˈnoʊtbʊk/",
+          "pos": "n.",
+          "cn": [
+            "笔记本"
+          ],
+          "example_en": "Write the new words in your notebook.",
+          "example_cn": "把新单词写在笔记本上。",
+          "syllable": "note-book",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/notebook-uk.mp3",
+          "audio_us": "media/BS-7A/audio/notebook-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-textbook",
+          "word": "textbook",
+          "ipa": "/ˈtekstbʊk/",
+          "ipa_us": "/ˈtekstbʊk/",
+          "pos": "n.",
+          "cn": [
+            "教科书",
+            "课本"
+          ],
+          "example_en": "Open your textbook, please.",
+          "example_cn": "请打开课本。",
+          "syllable": "text-book",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/textbook-uk.mp3",
+          "audio_us": "media/BS-7A/audio/textbook-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-tape",
+          "word": "tape",
+          "ipa": "/teɪp/",
+          "ipa_us": "/teɪp/",
+          "pos": "n.",
+          "cn": [
+            "磁带",
+            "胶带"
+          ],
+          "example_en": "The teacher plays the tape.",
+          "example_cn": "老师放录音带。",
+          "syllable": "tape",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/tape-uk.mp3",
+          "audio_us": "media/BS-7A/audio/tape-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-bottle",
+          "word": "bottle",
+          "ipa": "/ˈbɒtl/",
+          "ipa_us": "/ˈbɑːt(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "瓶子"
+          ],
+          "example_en": "There is a bottle of water on the desk.",
+          "example_cn": "桌上有一瓶水。",
+          "syllable": "bot-tle",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/bottle-uk.mp3",
+          "audio_us": "media/BS-7A/audio/bottle-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-snack",
+          "word": "snack",
+          "ipa": "/snæk/",
+          "ipa_us": "/snæk/",
+          "pos": "n.",
+          "cn": [
+            "零食",
+            "点心"
+          ],
+          "example_en": "I have a snack after school.",
+          "example_cn": "放学后我吃点零食。",
+          "syllable": "snack",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/snack-uk.mp3",
+          "audio_us": "media/BS-7A/audio/snack-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-case",
+          "word": "case",
+          "ipa": "/keɪs/",
+          "ipa_us": "/keɪs/",
+          "pos": "n.",
+          "cn": [
+            "箱子",
+            "盒子",
+            "情况"
+          ],
+          "example_en": "My glasses are in the case.",
+          "example_cn": "我的眼镜在眼镜盒里。",
+          "syllable": "case",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/case-uk.mp3",
+          "audio_us": "media/BS-7A/audio/case-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-pencil case",
+          "word": "pencil case",
+          "ipa": "/ˈpensl keɪs/",
+          "ipa_us": "/ˈpens(ə)l keɪs/",
+          "pos": "phr.",
+          "cn": [
+            "铅笔盒"
+          ],
+          "example_en": "There are two pens in my pencil case.",
+          "example_cn": "我的铅笔盒里有两支笔。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/pencil_case-uk.mp3",
+          "audio_us": "media/BS-7A/audio/pencil_case-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-everything",
+          "word": "everything",
+          "ipa": "/ˈevriθɪŋ/",
+          "ipa_us": "/ˈevriθɪŋ/",
+          "pos": "pron.",
+          "cn": [
+            "每件事",
+            "一切"
+          ],
+          "example_en": "Everything is ready for the trip.",
+          "example_cn": "旅行的一切都准备好了。",
+          "syllable": "ev-ery-thing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/everything-uk.mp3",
+          "audio_us": "media/BS-7A/audio/everything-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-ready",
+          "word": "ready",
+          "ipa": "/ˈredi/",
+          "ipa_us": "/ˈredi/",
+          "pos": "adj.",
+          "cn": [
+            "准备好的"
+          ],
+          "example_en": "Are you ready for the lesson?",
+          "example_cn": "你准备好上课了吗？",
+          "syllable": "read-y",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/ready-uk.mp3",
+          "audio_us": "media/BS-7A/audio/ready-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-check",
+          "word": "check",
+          "ipa": "/tʃek/",
+          "ipa_us": "/tʃek/",
+          "pos": "v./n.",
+          "cn": [
+            "检查",
+            "核对"
+          ],
+          "example_en": "Check your answers again.",
+          "example_cn": "再检查一遍你的答案。",
+          "syllable": "check",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/check-uk.mp3",
+          "audio_us": "media/BS-7A/audio/check-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-dining",
+          "word": "dining",
+          "ipa": "/ˈdaɪnɪŋ/",
+          "ipa_us": "/ˈdaɪnɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "用餐",
+            "吃饭"
+          ],
+          "example_en": "The dining room is clean.",
+          "example_cn": "餐厅很干净。",
+          "syllable": "din-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/dining-uk.mp3",
+          "audio_us": "media/BS-7A/audio/dining-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-hall",
+          "word": "hall",
+          "ipa": "/hɔːl/",
+          "ipa_us": "/hɔːl/",
+          "pos": "n.",
+          "cn": [
+            "大厅",
+            "礼堂"
+          ],
+          "example_en": "The meeting is in the school hall.",
+          "example_cn": "会议在学校礼堂举行。",
+          "syllable": "hall",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/hall-uk.mp3",
+          "audio_us": "media/BS-7A/audio/hall-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-dining hall",
+          "word": "dining hall",
+          "ipa": "/ˈdaɪnɪŋ hɔːl/",
+          "ipa_us": "/ˈdaɪnɪŋ hɔːl/",
+          "pos": "phr.",
+          "cn": [
+            "餐厅",
+            "食堂"
+          ],
+          "example_en": "We have lunch in the dining hall.",
+          "example_cn": "我们在食堂吃午饭。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/dining_hall-uk.mp3",
+          "audio_us": "media/BS-7A/audio/dining_hall-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-lab",
+          "word": "lab",
+          "ipa": "/læb/",
+          "ipa_us": "/læb/",
+          "pos": "n.",
+          "cn": [
+            "实验室"
+          ],
+          "example_en": "Don't run in the lab.",
+          "example_cn": "不要在实验室里跑。",
+          "syllable": "lab",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/lab-uk.mp3",
+          "audio_us": "media/BS-7A/audio/lab-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-field",
+          "word": "field",
+          "ipa": "/fiːld/",
+          "ipa_us": "/fiːld/",
+          "pos": "n.",
+          "cn": [
+            "场地",
+            "田地",
+            "领域"
+          ],
+          "example_en": "The children are playing in the field.",
+          "example_cn": "孩子们在操场上玩。",
+          "syllable": "field",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/field-uk.mp3",
+          "audio_us": "media/BS-7A/audio/field-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-playing field",
+          "word": "playing field",
+          "ipa": "/ˈpleɪɪŋ fiːld/",
+          "ipa_us": "/ˈpleɪɪŋ fiːld/",
+          "pos": "phr.",
+          "cn": [
+            "操场",
+            "运动场"
+          ],
+          "example_en": "Our playing field is very big.",
+          "example_cn": "我们的操场很大。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/playing_field-uk.mp3",
+          "audio_us": "media/BS-7A/audio/playing_field-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-gym",
+          "word": "gym",
+          "ipa": "/dʒɪm/",
+          "ipa_us": "/dʒɪm/",
+          "pos": "n.",
+          "cn": [
+            "体育馆",
+            "健身房"
+          ],
+          "example_en": "We have PE class in the gym.",
+          "example_cn": "我们在体育馆上体育课。",
+          "syllable": "gym",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/gym-uk.mp3",
+          "audio_us": "media/BS-7A/audio/gym-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-head teacher",
+          "word": "head teacher",
+          "ipa": "/hed ˈtiːtʃə(r)/",
+          "ipa_us": "/hed ˈtiːtʃər/",
+          "pos": "phr.",
+          "cn": [
+            "校长",
+            "班主任"
+          ],
+          "example_en": "Our head teacher is very kind.",
+          "example_cn": "我们的校长（班主任）很和蔼。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/head_teacher-uk.mp3",
+          "audio_us": "media/BS-7A/audio/head_teacher-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-experiment",
+          "word": "experiment",
+          "ipa": "/ɪkˈsperɪmənt/",
+          "ipa_us": "/ɪkˈsperɪmənt/",
+          "pos": "n.",
+          "cn": [
+            "实验"
+          ],
+          "example_en": "We do an experiment in the lab.",
+          "example_cn": "我们在实验室做一个实验。",
+          "syllable": "ex-per-i-ment",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/experiment-uk.mp3",
+          "audio_us": "media/BS-7A/audio/experiment-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-skill",
+          "word": "skill",
+          "ipa": "/skɪl/",
+          "ipa_us": "/skɪl/",
+          "pos": "n.",
+          "cn": [
+            "技能",
+            "技巧"
+          ],
+          "example_en": "Reading is an important skill.",
+          "example_cn": "阅读是一项重要的技能。",
+          "syllable": "skill",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/skill-uk.mp3",
+          "audio_us": "media/BS-7A/audio/skill-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-special",
+          "word": "special",
+          "ipa": "/ˈspeʃl/",
+          "ipa_us": "/ˈspeʃ(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "特别的",
+            "特殊的"
+          ],
+          "example_en": "Today is a special day for me.",
+          "example_cn": "今天对我来说是个特别的日子。",
+          "syllable": "spe-cial",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/special-uk.mp3",
+          "audio_us": "media/BS-7A/audio/special-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-monday",
+          "word": "Monday",
+          "ipa": "/ˈmʌndeɪ/",
+          "ipa_us": "/ˈmʌndeɪ; ˈmʌndi/",
+          "pos": "n.",
+          "cn": [
+            "星期一"
+          ],
+          "example_en": "We have an English test on Monday.",
+          "example_cn": "我们星期一有英语测验。",
+          "syllable": "Mon-day",
+          "image": "media/BS-7A/images/monday.jpg",
+          "audio_uk": "media/BS-7A/audio/monday-uk.mp3",
+          "audio_us": "media/BS-7A/audio/monday-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-tuesday",
+          "word": "Tuesday",
+          "ipa": "/ˈtjuːzdeɪ/",
+          "ipa_us": "/ˈtuːzdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期二"
+          ],
+          "example_en": "There is a music class on Tuesday.",
+          "example_cn": "星期二有一节音乐课。",
+          "syllable": "tues-day",
+          "image": "media/BS-7A/images/tuesday.jpg",
+          "audio_uk": "media/BS-7A/audio/tuesday-uk.mp3",
+          "audio_us": "media/BS-7A/audio/tuesday-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-friday",
+          "word": "Friday",
+          "ipa": "/ˈfraɪdeɪ/",
+          "ipa_us": "/ˈfraɪdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "星期五"
+          ],
+          "example_en": "We are free on Friday afternoon.",
+          "example_cn": "我们星期五下午没课。",
+          "syllable": "fri-day",
+          "image": "media/BS-7A/images/friday.jpg",
+          "audio_uk": "media/BS-7A/audio/friday-uk.mp3",
+          "audio_us": "media/BS-7A/audio/friday-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-outside",
+          "word": "outside",
+          "ipa": "/ˌaʊtˈsaɪd/",
+          "ipa_us": "/ˌaʊtˈsaɪd/",
+          "pos": "adv./n.",
+          "cn": [
+            "在外面",
+            "外部"
+          ],
+          "example_en": "The children are playing outside.",
+          "example_cn": "孩子们在外面玩。",
+          "syllable": "out-side",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/outside-uk.mp3",
+          "audio_us": "media/BS-7A/audio/outside-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-during",
+          "word": "during",
+          "ipa": "/ˈdjʊərɪŋ/",
+          "ipa_us": "/ˈdʊrɪŋ/",
+          "pos": "prep.",
+          "cn": [
+            "在……期间"
+          ],
+          "example_en": "Don't talk during the class.",
+          "example_cn": "上课期间不要讲话。",
+          "syllable": "dur-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/during-uk.mp3",
+          "audio_us": "media/BS-7A/audio/during-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-enjoy",
+          "word": "enjoy",
+          "ipa": "/ɪnˈdʒɔɪ/",
+          "ipa_us": "/ɪnˈdʒɔɪ/",
+          "pos": "v.",
+          "cn": [
+            "享受",
+            "喜欢"
+          ],
+          "example_en": "I enjoy reading English stories.",
+          "example_cn": "我喜欢读英语故事。",
+          "syllable": "en-joy",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/enjoy-uk.mp3",
+          "audio_us": "media/BS-7A/audio/enjoy-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-blog",
+          "word": "blog",
+          "ipa": "/blɒɡ/",
+          "ipa_us": "/blɑːɡ/",
+          "pos": "n.",
+          "cn": [
+            "博客"
+          ],
+          "example_en": "She writes a blog about her school life.",
+          "example_cn": "她写博客记录学校生活。",
+          "syllable": "blog",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/blog-uk.mp3",
+          "audio_us": "media/BS-7A/audio/blog-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-post",
+          "word": "post",
+          "ipa": "/pəʊst/",
+          "ipa_us": "/poʊst/",
+          "pos": "n./v.",
+          "cn": [
+            "帖子",
+            "邮寄"
+          ],
+          "example_en": "He posts a photo on his blog.",
+          "example_cn": "他在博客上发了一张照片。",
+          "syllable": "post",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/post-uk.mp3",
+          "audio_us": "media/BS-7A/audio/post-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-how many",
+          "word": "how many",
+          "ipa": "/haʊ ˈmeni/",
+          "ipa_us": "/haʊ ˈmeni/",
+          "pos": "phr.",
+          "cn": [
+            "多少（可数）"
+          ],
+          "example_en": "How many classes do you have today?",
+          "example_cn": "你今天有几节课？",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/how_many-uk.mp3",
+          "audio_us": "media/BS-7A/audio/how_many-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-every day",
+          "word": "every day",
+          "ipa": "/ˈevri deɪ/",
+          "ipa_us": "/ˈevri deɪ/",
+          "pos": "phr.",
+          "cn": [
+            "每天"
+          ],
+          "example_en": "I read English every day.",
+          "example_cn": "我每天读英语。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/every_day-uk.mp3",
+          "audio_us": "media/BS-7A/audio/every_day-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-tennis",
+          "word": "tennis",
+          "ipa": "/ˈtenɪs/",
+          "ipa_us": "/ˈtenɪs/",
+          "pos": "n.",
+          "cn": [
+            "网球"
+          ],
+          "example_en": "They play tennis after school.",
+          "example_cn": "他们放学后打网球。",
+          "syllable": "ten-nis",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/tennis-uk.mp3",
+          "audio_us": "media/BS-7A/audio/tennis-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-excuse",
+          "word": "excuse",
+          "ipa": "/ɪkˈskjuːz/",
+          "ipa_us": "/ɪkˈskjuːs/",
+          "pos": "v./n.",
+          "cn": [
+            "原谅",
+            "借口"
+          ],
+          "example_en": "Please excuse me for being late.",
+          "example_cn": "请原谅我迟到了。",
+          "syllable": "ex-cuse",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/excuse-uk.mp3",
+          "audio_us": "media/BS-7A/audio/excuse-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-excuse me.",
+          "word": "Excuse me.",
+          "ipa": "/ɪkˈskjuːz miː/",
+          "ipa_us": "/ɪkˈskjuːs miː; mi/",
+          "pos": "phr.",
+          "cn": [
+            "对不起，打扰一下"
+          ],
+          "example_en": "Excuse me, where is the library?",
+          "example_cn": "打扰一下，图书馆在哪里？",
+          "syllable": "",
+          "image": "media/BS-7A/images/excuse_me.jpg",
+          "audio_uk": "media/BS-7A/audio/excuse_me-uk.mp3",
+          "audio_us": "media/BS-7A/audio/excuse_me-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u2-carry",
+          "word": "carry",
+          "ipa": "/ˈkæri/",
+          "ipa_us": "/ˈkæri/",
+          "pos": "v.",
+          "cn": [
+            "携带",
+            "搬运"
+          ],
+          "example_en": "Let me carry the box for you.",
+          "example_cn": "让我帮你搬这个箱子。",
+          "syllable": "car-ry",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/carry-uk.mp3",
+          "audio_us": "media/BS-7A/audio/carry-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u2-weekday",
+          "word": "weekday",
+          "ipa": "/ˈwiːkdeɪ/",
+          "ipa_us": "/ˈwiːkdeɪ/",
+          "pos": "n.",
+          "cn": [
+            "工作日"
+          ],
+          "example_en": "I get up early on weekdays.",
+          "example_cn": "工作日我起得很早。",
+          "syllable": "week-day",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/weekday-uk.mp3",
+          "audio_us": "media/BS-7A/audio/weekday-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3",
+      "words": [
+        {
+          "id": "BS-7A-u3-furniture",
+          "word": "furniture",
+          "ipa": "/ˈfɜːnɪtʃə(r)/",
+          "ipa_us": "/ˈfɜːrnɪtʃər/",
+          "pos": "n.",
+          "cn": [
+            "家具"
+          ],
+          "example_en": "There is a lot of furniture in the room.",
+          "example_cn": "房间里有很多家具。",
+          "syllable": "fur-niture",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/furniture-uk.mp3",
+          "audio_us": "media/BS-7A/audio/furniture-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-equipment",
+          "word": "equipment",
+          "ipa": "/ɪˈkwɪpmənt/",
+          "ipa_us": "/ɪˈkwɪpmənt/",
+          "pos": "n.",
+          "cn": [
+            "设备",
+            "器材"
+          ],
+          "example_en": "The lab has new equipment.",
+          "example_cn": "实验室有新设备。",
+          "syllable": "equip-ment",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/equipment-uk.mp3",
+          "audio_us": "media/BS-7A/audio/equipment-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-living room",
+          "word": "living room",
+          "ipa": "/ˈlɪvɪŋ ruːm/",
+          "ipa_us": "/ˈlɪvɪŋ ruːm/",
+          "pos": "phr.",
+          "cn": [
+            "客厅"
+          ],
+          "example_en": "We watch TV in the living room.",
+          "example_cn": "我们在客厅看电视。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/living_room-uk.mp3",
+          "audio_us": "media/BS-7A/audio/living_room-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-bathroom",
+          "word": "bathroom",
+          "ipa": "/ˈbɑːθruːm/",
+          "ipa_us": "/ˈbæθruːm/",
+          "pos": "n.",
+          "cn": [
+            "浴室",
+            "卫生间"
+          ],
+          "example_en": "The bathroom is next to my bedroom.",
+          "example_cn": "浴室在我的卧室旁边。",
+          "syllable": "bath-room",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/bathroom-uk.mp3",
+          "audio_us": "media/BS-7A/audio/bathroom-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-bedroom",
+          "word": "bedroom",
+          "ipa": "/ˈbedruːm/",
+          "ipa_us": "/ˈbedruːm; ˈbedrʊm/",
+          "pos": "n.",
+          "cn": [
+            "卧室"
+          ],
+          "example_en": "My bedroom is small but nice.",
+          "example_cn": "我的卧室不大但很好。",
+          "syllable": "bed-room",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/bedroom-uk.mp3",
+          "audio_us": "media/BS-7A/audio/bedroom-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-bookcase",
+          "word": "bookcase",
+          "ipa": "/ˈbʊkkeɪs/",
+          "ipa_us": "/ˈbʊkkeɪs/",
+          "pos": "n.",
+          "cn": [
+            "书柜",
+            "书架"
+          ],
+          "example_en": "The books are on the bookcase.",
+          "example_cn": "书在书柜上。",
+          "syllable": "book-case",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/bookcase-uk.mp3",
+          "audio_us": "media/BS-7A/audio/bookcase-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-machine",
+          "word": "machine",
+          "ipa": "/məˈʃiːn/",
+          "ipa_us": "/məˈʃiːn/",
+          "pos": "n.",
+          "cn": [
+            "机器"
+          ],
+          "example_en": "This machine can wash clothes.",
+          "example_cn": "这台机器能洗衣服。",
+          "syllable": "ma-chine",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/machine-uk.mp3",
+          "audio_us": "media/BS-7A/audio/machine-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-washing machine",
+          "word": "washing machine",
+          "ipa": "/ˈwɒʃɪŋ məˌʃiːn/",
+          "ipa_us": "/ˈwɑːʃɪŋ məˈʃiːn/",
+          "pos": "phr.",
+          "cn": [
+            "洗衣机"
+          ],
+          "example_en": "Mum is using the washing machine.",
+          "example_cn": "妈妈在用洗衣机。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/washing_machine-uk.mp3",
+          "audio_us": "media/BS-7A/audio/washing_machine-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-fridge",
+          "word": "fridge",
+          "ipa": "/frɪdʒ/",
+          "ipa_us": "/frɪdʒ/",
+          "pos": "n.",
+          "cn": [
+            "冰箱"
+          ],
+          "example_en": "There is milk in the fridge.",
+          "example_cn": "冰箱里有牛奶。",
+          "syllable": "fridge",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/fridge-uk.mp3",
+          "audio_us": "media/BS-7A/audio/fridge-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-cooker",
+          "word": "cooker",
+          "ipa": "/ˈkʊkə(r)/",
+          "ipa_us": "/ˈkʊkər/",
+          "pos": "n.",
+          "cn": [
+            "炊具",
+            "炉灶"
+          ],
+          "example_en": "The cooker is in the kitchen.",
+          "example_cn": "炉灶在厨房里。",
+          "syllable": "cook-er",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/cooker-uk.mp3",
+          "audio_us": "media/BS-7A/audio/cooker-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-sofa",
+          "word": "sofa",
+          "ipa": "/ˈsəʊfə/",
+          "ipa_us": "/ˈsoʊfə/",
+          "pos": "n.",
+          "cn": [
+            "沙发"
+          ],
+          "example_en": "The cat is sleeping on the sofa.",
+          "example_cn": "猫在沙发上睡觉。",
+          "syllable": "sofa",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/sofa-uk.mp3",
+          "audio_us": "media/BS-7A/audio/sofa-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-flat",
+          "word": "flat",
+          "ipa": "/flæt/",
+          "ipa_us": "/flæt/",
+          "pos": "n./adj.",
+          "cn": [
+            "公寓",
+            "平的"
+          ],
+          "example_en": "They live in a flat near the park.",
+          "example_cn": "他们住在公园附近的一套公寓里。",
+          "syllable": "flat",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/flat-uk.mp3",
+          "audio_us": "media/BS-7A/audio/flat-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-sound",
+          "word": "sound",
+          "ipa": "/saʊnd/",
+          "ipa_us": "/saʊnd/",
+          "pos": "n./v.",
+          "cn": [
+            "声音",
+            "听起来"
+          ],
+          "example_en": "I hear the sound of the rain.",
+          "example_cn": "我听到雨声。",
+          "syllable": "sound",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/sound-uk.mp3",
+          "audio_us": "media/BS-7A/audio/sound-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-thing",
+          "word": "thing",
+          "ipa": "/θɪŋ/",
+          "ipa_us": "/θɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "东西",
+            "事情"
+          ],
+          "example_en": "Put your things in the box.",
+          "example_cn": "把你的东西放进盒子里。",
+          "syllable": "thing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/thing-uk.mp3",
+          "audio_us": "media/BS-7A/audio/thing-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-shower",
+          "word": "shower",
+          "ipa": "/ˈʃaʊə(r)/",
+          "ipa_us": "/ˈʃaʊər/",
+          "pos": "n.",
+          "cn": [
+            "淋浴",
+            "阵雨"
+          ],
+          "example_en": "I take a shower every evening.",
+          "example_cn": "我每天晚上洗淋浴。",
+          "syllable": "show-er",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/shower-uk.mp3",
+          "audio_us": "media/BS-7A/audio/shower-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-comfortable",
+          "word": "comfortable",
+          "ipa": "/ˈkʌmftəbl/",
+          "ipa_us": "/ˈkʌmftəbl; ˈkʌmfərtəbl/",
+          "pos": "adj.",
+          "cn": [
+            "舒适的"
+          ],
+          "example_en": "This chair is very comfortable.",
+          "example_cn": "这把椅子很舒服。",
+          "syllable": "com-fort-a-ble",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/comfortable-uk.mp3",
+          "audio_us": "media/BS-7A/audio/comfortable-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-cream",
+          "word": "cream",
+          "ipa": "/kriːm/",
+          "ipa_us": "/kriːm/",
+          "pos": "n.",
+          "cn": [
+            "奶油",
+            "乳霜"
+          ],
+          "example_en": "I like cakes with cream.",
+          "example_cn": "我喜欢带奶油的蛋糕。",
+          "syllable": "cream",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/cream-uk.mp3",
+          "audio_us": "media/BS-7A/audio/cream-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-all kinds of",
+          "word": "all kinds of",
+          "ipa": "/ɔːl kaɪndz əv/",
+          "ipa_us": "/ɔːl kaɪndz ʌv; əv/",
+          "pos": "phr.",
+          "cn": [
+            "各种各样的"
+          ],
+          "example_en": "The shop sells all kinds of toys.",
+          "example_cn": "这家店卖各种各样的玩具。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/all_kinds_of-uk.mp3",
+          "audio_us": "media/BS-7A/audio/all_kinds_of-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-inside",
+          "word": "inside",
+          "ipa": "/ˌɪnˈsaɪd/",
+          "ipa_us": "/ˌɪnˈsaɪd/",
+          "pos": "adv./prep.",
+          "cn": [
+            "在里面",
+            "内部"
+          ],
+          "example_en": "It is warm inside the house.",
+          "example_cn": "屋子里很暖和。",
+          "syllable": "in-side",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/inside-uk.mp3",
+          "audio_us": "media/BS-7A/audio/inside-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-dictionary",
+          "word": "dictionary",
+          "ipa": "/ˈdɪkʃənri/",
+          "ipa_us": "/ˈdɪkʃəneri/",
+          "pos": "n.",
+          "cn": [
+            "词典",
+            "字典"
+          ],
+          "example_en": "Look up the word in your dictionary.",
+          "example_cn": "在词典里查这个词。",
+          "syllable": "dic-tion-ary",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/dictionary-uk.mp3",
+          "audio_us": "media/BS-7A/audio/dictionary-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-bookshelf",
+          "word": "bookshelf",
+          "ipa": "/ˈbʊkʃelf/",
+          "ipa_us": "/ˈbʊkʃelf/",
+          "pos": "n.",
+          "cn": [
+            "书架"
+          ],
+          "example_en": "There is a bookshelf beside the window.",
+          "example_cn": "窗边有一个书架。",
+          "syllable": "book-shelf",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/bookshelf-uk.mp3",
+          "audio_us": "media/BS-7A/audio/bookshelf-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-next to",
+          "word": "next to",
+          "ipa": "/nekst tuː/",
+          "ipa_us": "/nekst tuː; tə/",
+          "pos": "phr.",
+          "cn": [
+            "在……旁边"
+          ],
+          "example_en": "The shop is next to the bank.",
+          "example_cn": "这家店在银行旁边。",
+          "syllable": "",
+          "image": "media/BS-7A/images/next_to.jpg",
+          "audio_uk": "media/BS-7A/audio/next_to-uk.mp3",
+          "audio_us": "media/BS-7A/audio/next_to-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-need",
+          "word": "need",
+          "ipa": "/niːd/",
+          "ipa_us": "/niːd/",
+          "pos": "v./n.",
+          "cn": [
+            "需要",
+            "需求"
+          ],
+          "example_en": "We need some water.",
+          "example_cn": "我们需要一些水。",
+          "syllable": "need",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/need-uk.mp3",
+          "audio_us": "media/BS-7A/audio/need-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-either",
+          "word": "either",
+          "ipa": "/ˈaɪðə(r)/",
+          "ipa_us": "/ˈiːðər/",
+          "pos": "adv./conj.",
+          "cn": [
+            "也（用于否定）",
+            "两者之一"
+          ],
+          "example_en": "I don't like coffee, and he doesn't either.",
+          "example_cn": "我不喜欢咖啡，他也不喜欢。",
+          "syllable": "ei-ther",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/either-uk.mp3",
+          "audio_us": "media/BS-7A/audio/either-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-messy",
+          "word": "messy",
+          "ipa": "/ˈmesi/",
+          "ipa_us": "/ˈmesi/",
+          "pos": "adj.",
+          "cn": [
+            "凌乱的"
+          ],
+          "example_en": "His desk is very messy.",
+          "example_cn": "他的书桌很乱。",
+          "syllable": "mess-y",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/messy-uk.mp3",
+          "audio_us": "media/BS-7A/audio/messy-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-guess",
+          "word": "guess",
+          "ipa": "/ɡes/",
+          "ipa_us": "/ɡes/",
+          "pos": "v./n.",
+          "cn": [
+            "猜",
+            "猜测"
+          ],
+          "example_en": "Can you guess what is in the box?",
+          "example_cn": "你能猜到盒子里是什么吗？",
+          "syllable": "guess",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/guess-uk.mp3",
+          "audio_us": "media/BS-7A/audio/guess-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-easily",
+          "word": "easily",
+          "ipa": "/ˈiːzəli/",
+          "ipa_us": "/ˈiːzəli/",
+          "pos": "adv.",
+          "cn": [
+            "容易地"
+          ],
+          "example_en": "She can find her way easily.",
+          "example_cn": "她能轻松找到路。",
+          "syllable": "eas-ily",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/easily-uk.mp3",
+          "audio_us": "media/BS-7A/audio/easily-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-building",
+          "word": "building",
+          "ipa": "/ˈbɪldɪŋ/",
+          "ipa_us": "/ˈbɪldɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "建筑物",
+            "大楼"
+          ],
+          "example_en": "There is a tall building near my home.",
+          "example_cn": "我家附近有一栋高楼。",
+          "syllable": "build-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/building-uk.mp3",
+          "audio_us": "media/BS-7A/audio/building-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-crop",
+          "word": "crop",
+          "ipa": "/krɒp/",
+          "ipa_us": "/krɑːp/",
+          "pos": "n.",
+          "cn": [
+            "庄稼",
+            "作物"
+          ],
+          "example_en": "Farmers grow crops in the field.",
+          "example_cn": "农民在田里种庄稼。",
+          "syllable": "crop",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/crop-uk.mp3",
+          "audio_us": "media/BS-7A/audio/crop-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-mall",
+          "word": "mall",
+          "ipa": "/mɔːl/",
+          "ipa_us": "/mɔːl/",
+          "pos": "n.",
+          "cn": [
+            "购物中心"
+          ],
+          "example_en": "We go shopping in the mall.",
+          "example_cn": "我们去购物中心买东西。",
+          "syllable": "mall",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/mall-uk.mp3",
+          "audio_us": "media/BS-7A/audio/mall-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-e-pal",
+          "word": "e-pal",
+          "ipa": "/ˈiː pæl/",
+          "ipa_us": "/ˈiː pæl/",
+          "pos": "n.",
+          "cn": [
+            "网友",
+            "电子笔友"
+          ],
+          "example_en": "I have an e-pal in Canada.",
+          "example_cn": "我在加拿大有一个网友。",
+          "syllable": "e-pal",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/e_pal-uk.mp3",
+          "audio_us": "media/BS-7A/audio/e_pal-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-central",
+          "word": "central",
+          "ipa": "/ˈsentrəl/",
+          "ipa_us": "/ˈsentrəl/",
+          "pos": "adj.",
+          "cn": [
+            "中心的",
+            "中央的"
+          ],
+          "example_en": "The school is in the central part of the city.",
+          "example_cn": "学校在城市的中心地带。",
+          "syllable": "cent-ral",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/central-uk.mp3",
+          "audio_us": "media/BS-7A/audio/central-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-community",
+          "word": "community",
+          "ipa": "/kəˈmjuːnəti/",
+          "ipa_us": "/kəˈmjuːnəti/",
+          "pos": "n.",
+          "cn": [
+            "社区",
+            "群体"
+          ],
+          "example_en": "Everyone in the community is friendly.",
+          "example_cn": "社区里每个人都很友好。",
+          "syllable": "com-munity",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/community-uk.mp3",
+          "audio_us": "media/BS-7A/audio/community-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-around",
+          "word": "around",
+          "ipa": "/əˈraʊnd/",
+          "ipa_us": "/əˈraʊnd/",
+          "pos": "prep./adv.",
+          "cn": [
+            "在……周围",
+            "大约"
+          ],
+          "example_en": "There are trees around the lake.",
+          "example_cn": "湖边四周都是树。",
+          "syllable": "a-round",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/around-uk.mp3",
+          "audio_us": "media/BS-7A/audio/around-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-friendly",
+          "word": "friendly",
+          "ipa": "/ˈfrendli/",
+          "ipa_us": "/ˈfrendli/",
+          "pos": "adj.",
+          "cn": [
+            "友好的"
+          ],
+          "example_en": "Our neighbours are friendly.",
+          "example_cn": "我们的邻居很友好。",
+          "syllable": "friend-ly",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/friendly-uk.mp3",
+          "audio_us": "media/BS-7A/audio/friendly-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-neighbourhood",
+          "word": "neighbourhood",
+          "ipa": "/ˈneɪbəhʊd/",
+          "ipa_us": "/ˈneɪbərhʊd/",
+          "pos": "n.",
+          "cn": [
+            "街区",
+            "社区"
+          ],
+          "example_en": "The neighbourhood is quiet at night.",
+          "example_cn": "这个街区夜里很安静。",
+          "syllable": "neigh-bour-hood",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/neighbourhood-uk.mp3",
+          "audio_us": "media/BS-7A/audio/neighbourhood-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-luckily",
+          "word": "luckily",
+          "ipa": "/ˈlʌkɪli/",
+          "ipa_us": "/ˈlʌkɪli/",
+          "pos": "adv.",
+          "cn": [
+            "幸运地"
+          ],
+          "example_en": "Luckily, I caught the last bus.",
+          "example_cn": "幸运的是，我赶上了末班车。",
+          "syllable": "luck-ily",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/luckily-uk.mp3",
+          "audio_us": "media/BS-7A/audio/luckily-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-describe",
+          "word": "describe",
+          "ipa": "/dɪˈskraɪb/",
+          "ipa_us": "/dɪˈskraɪb/",
+          "pos": "v.",
+          "cn": [
+            "描述"
+          ],
+          "example_en": "Can you describe your new school?",
+          "example_cn": "你能描述一下你的新学校吗？",
+          "syllable": "de-scribe",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/describe-uk.mp3",
+          "audio_us": "media/BS-7A/audio/describe-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-dream",
+          "word": "dream",
+          "ipa": "/driːm/",
+          "ipa_us": "/driːm/",
+          "pos": "n./v.",
+          "cn": [
+            "梦",
+            "梦想"
+          ],
+          "example_en": "My dream is to be a writer.",
+          "example_cn": "我的梦想是成为一名作家。",
+          "syllable": "dream",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/dream-uk.mp3",
+          "audio_us": "media/BS-7A/audio/dream-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-forest",
+          "word": "forest",
+          "ipa": "/ˈfɒrɪst/",
+          "ipa_us": "/ˈfɔːrɪst/",
+          "pos": "n.",
+          "cn": [
+            "森林"
+          ],
+          "example_en": "There is a big forest near the village.",
+          "example_cn": "村子附近有一片大森林。",
+          "syllable": "for-est",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/forest-uk.mp3",
+          "audio_us": "media/BS-7A/audio/forest-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-fresh",
+          "word": "fresh",
+          "ipa": "/freʃ/",
+          "ipa_us": "/freʃ/",
+          "pos": "adj.",
+          "cn": [
+            "新鲜的"
+          ],
+          "example_en": "We can buy fresh vegetables here.",
+          "example_cn": "我们能在这里买到新鲜蔬菜。",
+          "syllable": "fresh",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/fresh-uk.mp3",
+          "audio_us": "media/BS-7A/audio/fresh-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-view",
+          "word": "view",
+          "ipa": "/vjuː/",
+          "ipa_us": "/vjuː/",
+          "pos": "n.",
+          "cn": [
+            "景色",
+            "看法"
+          ],
+          "example_en": "The view from the hill is beautiful.",
+          "example_cn": "从山上看到的景色很美。",
+          "syllable": "view",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/view-uk.mp3",
+          "audio_us": "media/BS-7A/audio/view-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-magic",
+          "word": "magic",
+          "ipa": "/ˈmædʒɪk/",
+          "ipa_us": "/ˈmædʒɪk/",
+          "pos": "n./adj.",
+          "cn": [
+            "魔法",
+            "神奇的"
+          ],
+          "example_en": "The story is about a magic box.",
+          "example_cn": "这个故事讲的是一个魔法盒子。",
+          "syllable": "ma-gic",
+          "image": "media/BS-7A/images/magic.jpg",
+          "audio_uk": "media/BS-7A/audio/magic-uk.mp3",
+          "audio_us": "media/BS-7A/audio/magic-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-cloud",
+          "word": "cloud",
+          "ipa": "/klaʊd/",
+          "ipa_us": "/klaʊd/",
+          "pos": "n.",
+          "cn": [
+            "云"
+          ],
+          "example_en": "There are some white clouds in the sky.",
+          "example_cn": "天上有一些白云。",
+          "syllable": "cloud",
+          "image": "media/BS-7A/images/cloud.jpg",
+          "audio_uk": "media/BS-7A/audio/cloud-uk.mp3",
+          "audio_us": "media/BS-7A/audio/cloud-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-fantastic",
+          "word": "fantastic",
+          "ipa": "/fænˈtæstɪk/",
+          "ipa_us": "/fænˈtæstɪk/",
+          "pos": "adj.",
+          "cn": [
+            "极好的",
+            "了不起的"
+          ],
+          "example_en": "What a fantastic idea!",
+          "example_cn": "多么棒的主意啊！",
+          "syllable": "fant-ast-ic",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/fantastic-uk.mp3",
+          "audio_us": "media/BS-7A/audio/fantastic-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-office",
+          "word": "office",
+          "ipa": "/ˈɒfɪs/",
+          "ipa_us": "/ˈɑːfɪs/",
+          "pos": "n.",
+          "cn": [
+            "办公室"
+          ],
+          "example_en": "My mother works in an office.",
+          "example_cn": "我妈妈在办公室工作。",
+          "syllable": "of-fice",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/office-uk.mp3",
+          "audio_us": "media/BS-7A/audio/office-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-post office",
+          "word": "post office",
+          "ipa": "/ˈpəʊst ɒfɪs/",
+          "ipa_us": "/poʊst ˈɑːfɪs/",
+          "pos": "phr.",
+          "cn": [
+            "邮局"
+          ],
+          "example_en": "The post office is on Green Street.",
+          "example_cn": "邮局在格林街上。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/post_office-uk.mp3",
+          "audio_us": "media/BS-7A/audio/post_office-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-of course",
+          "word": "of course",
+          "ipa": "/əv kɔːs/",
+          "ipa_us": "/ʌv; əv kɔːrs/",
+          "pos": "phr.",
+          "cn": [
+            "当然"
+          ],
+          "example_en": "Of course you can come with us.",
+          "example_cn": "你当然可以和我们一起来。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/of_course-uk.mp3",
+          "audio_us": "media/BS-7A/audio/of_course-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-onto",
+          "word": "onto",
+          "ipa": "/ˈɒntə/",
+          "ipa_us": "/ˈɑːntə/",
+          "pos": "prep.",
+          "cn": [
+            "到……上面"
+          ],
+          "example_en": "Put the cup onto the table.",
+          "example_cn": "把杯子放到桌子上。",
+          "syllable": "onto",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/onto-uk.mp3",
+          "audio_us": "media/BS-7A/audio/onto-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-road",
+          "word": "road",
+          "ipa": "/rəʊd/",
+          "ipa_us": "/roʊd/",
+          "pos": "n.",
+          "cn": [
+            "路",
+            "道路"
+          ],
+          "example_en": "Be careful when you cross the road.",
+          "example_cn": "过马路时要小心。",
+          "syllable": "road",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/road-uk.mp3",
+          "audio_us": "media/BS-7A/audio/road-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-opposite",
+          "word": "opposite",
+          "ipa": "/ˈɒpəzɪt/",
+          "ipa_us": "/ˈɑːpəzɪt/",
+          "pos": "prep./adj.",
+          "cn": [
+            "在……对面",
+            "相反的"
+          ],
+          "example_en": "The bank is opposite the school.",
+          "example_cn": "银行在学校对面。",
+          "syllable": "op-pos-ite",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/opposite-uk.mp3",
+          "audio_us": "media/BS-7A/audio/opposite-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-station",
+          "word": "station",
+          "ipa": "/ˈsteɪʃn/",
+          "ipa_us": "/ˈsteɪʃ(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "车站"
+          ],
+          "example_en": "We meet at the bus station.",
+          "example_cn": "我们在公交车站见面。",
+          "syllable": "sta-tion",
+          "image": "media/BS-7A/images/station.jpg",
+          "audio_uk": "media/BS-7A/audio/station-uk.mp3",
+          "audio_us": "media/BS-7A/audio/station-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-police station",
+          "word": "police station",
+          "ipa": "/pəˈliːs ˌsteɪʃn/",
+          "ipa_us": "/pəˈliːs ˈsteɪʃ(ə)n/",
+          "pos": "phr.",
+          "cn": [
+            "派出所",
+            "警察局"
+          ],
+          "example_en": "The police station is near the park.",
+          "example_cn": "派出所离公园很近。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/police_station-uk.mp3",
+          "audio_us": "media/BS-7A/audio/police_station-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u3-along",
+          "word": "along",
+          "ipa": "/əˈlɒŋ/",
+          "ipa_us": "/əˈlɔːŋ/",
+          "pos": "prep./adv.",
+          "cn": [
+            "沿着",
+            "向前"
+          ],
+          "example_en": "Walk along this street and turn left.",
+          "example_cn": "沿着这条街走，然后向左转。",
+          "syllable": "a-long",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/along-uk.mp3",
+          "audio_us": "media/BS-7A/audio/along-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-past",
+          "word": "past",
+          "ipa": "/pɑːst/",
+          "ipa_us": "/pæst/",
+          "pos": "prep./n.",
+          "cn": [
+            "经过",
+            "过去"
+          ],
+          "example_en": "Go past the bank and you will see it.",
+          "example_cn": "路过银行你就会看到它。",
+          "syllable": "past",
+          "image": "media/BS-7A/images/past.jpg",
+          "audio_uk": "media/BS-7A/audio/past-uk.mp3",
+          "audio_us": "media/BS-7A/audio/past-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-bookshop",
+          "word": "bookshop",
+          "ipa": "/ˈbʊkʃɒp/",
+          "ipa_us": "/ˈbʊkʃɑːp/",
+          "pos": "n.",
+          "cn": [
+            "书店"
+          ],
+          "example_en": "There is a bookshop near my home.",
+          "example_cn": "我家附近有一家书店。",
+          "syllable": "book-shop",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/bookshop-uk.mp3",
+          "audio_us": "media/BS-7A/audio/bookshop-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-block",
+          "word": "block",
+          "ipa": "/blɒk/",
+          "ipa_us": "/blɑːk/",
+          "pos": "n.",
+          "cn": [
+            "街区",
+            "一块（楼）"
+          ],
+          "example_en": "Our school is two blocks away.",
+          "example_cn": "我们学校在两个街区之外。",
+          "syllable": "block",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/block-uk.mp3",
+          "audio_us": "media/BS-7A/audio/block-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-row",
+          "word": "row",
+          "ipa": "/rəʊ/",
+          "ipa_us": "/roʊ/",
+          "pos": "n.",
+          "cn": [
+            "一排",
+            "一排房子"
+          ],
+          "example_en": "They live in the third row of houses.",
+          "example_cn": "他们住在第三排房子里。",
+          "syllable": "row",
+          "image": "media/BS-7A/images/row.jpg",
+          "audio_uk": "media/BS-7A/audio/row-uk.mp3",
+          "audio_us": "media/BS-7A/audio/row-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u3-shape",
+          "word": "shape",
+          "ipa": "/ʃeɪp/",
+          "ipa_us": "/ʃeɪp/",
+          "pos": "n.",
+          "cn": [
+            "形状"
+          ],
+          "example_en": "The cake is in the shape of a heart.",
+          "example_cn": "这个蛋糕是心形的。",
+          "syllable": "shape",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/shape-uk.mp3",
+          "audio_us": "media/BS-7A/audio/shape-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4",
+      "words": [
+        {
+          "id": "BS-7A-u4-practise",
+          "word": "practise",
+          "ipa": "/ˈpræktɪs/",
+          "ipa_us": "/ˈpræktɪs/",
+          "pos": "v.",
+          "cn": [
+            "练习"
+          ],
+          "example_en": "She practises the piano every day.",
+          "example_cn": "她每天练钢琴。",
+          "syllable": "prac-tise",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/practise-uk.mp3",
+          "audio_us": "media/BS-7A/audio/practise-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-guitar",
+          "word": "guitar",
+          "ipa": "/ɡɪˈtɑː(r)/",
+          "ipa_us": "/ɡɪˈtɑːr/",
+          "pos": "n.",
+          "cn": [
+            "吉他"
+          ],
+          "example_en": "He can play the guitar.",
+          "example_cn": "他会弹吉他。",
+          "syllable": "gui-tar",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/guitar-uk.mp3",
+          "audio_us": "media/BS-7A/audio/guitar-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-interested",
+          "word": "interested",
+          "ipa": "/ˈɪntrəstɪd/",
+          "ipa_us": "/ˈɪntrəstɪd/",
+          "pos": "adj.",
+          "cn": [
+            "感兴趣的"
+          ],
+          "example_en": "I am interested in science.",
+          "example_cn": "我对科学感兴趣。",
+          "syllable": "in-ter-ested",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/interested-uk.mp3",
+          "audio_us": "media/BS-7A/audio/interested-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-be interested in",
+          "word": "be interested in",
+          "ipa": "/biː ˈɪntrəstɪd ɪn/",
+          "ipa_us": "/biː; bi ˈɪntrəstɪd ɪn/",
+          "pos": "phr.",
+          "cn": [
+            "对……感兴趣"
+          ],
+          "example_en": "She is interested in learning Chinese.",
+          "example_cn": "她对学中文感兴趣。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/be_interested_in-uk.mp3",
+          "audio_us": "media/BS-7A/audio/be_interested_in-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-crazy",
+          "word": "crazy",
+          "ipa": "/ˈkreɪzi/",
+          "ipa_us": "/ˈkreɪzi/",
+          "pos": "adj.",
+          "cn": [
+            "狂热的",
+            "疯狂的"
+          ],
+          "example_en": "My brother is crazy about football.",
+          "example_cn": "我弟弟对足球非常狂热。",
+          "syllable": "cra-zy",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/crazy-uk.mp3",
+          "audio_us": "media/BS-7A/audio/crazy-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-be crazy about",
+          "word": "be crazy about",
+          "ipa": "/biː ˈkreɪzi əˈbaʊt/",
+          "ipa_us": "/biː; bi ˈkreɪzi əˈbaʊt/",
+          "pos": "phr.",
+          "cn": [
+            "对……着迷"
+          ],
+          "example_en": "They are crazy about pop music.",
+          "example_cn": "他们对流行音乐着迷。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/be_crazy_about-uk.mp3",
+          "audio_us": "media/BS-7A/audio/be_crazy_about-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-future",
+          "word": "future",
+          "ipa": "/ˈfjuːtʃə(r)/",
+          "ipa_us": "/ˈfjuːtʃər/",
+          "pos": "n.",
+          "cn": [
+            "未来",
+            "将来"
+          ],
+          "example_en": "I want to be a doctor in the future.",
+          "example_cn": "我将来想当医生。",
+          "syllable": "fu-ture",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/future-uk.mp3",
+          "audio_us": "media/BS-7A/audio/future-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-ice-skate",
+          "word": "ice-skate",
+          "ipa": "/ˈaɪs skeɪt/",
+          "ipa_us": "/ˈaɪs skeɪt/",
+          "pos": "v.",
+          "cn": [
+            "滑冰"
+          ],
+          "example_en": "We ice-skate on the lake in winter.",
+          "example_cn": "冬天我们在湖上滑冰。",
+          "syllable": "ice-skate",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/ice_skate-uk.mp3",
+          "audio_us": "media/BS-7A/audio/ice_skate-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-ski",
+          "word": "ski",
+          "ipa": "/skiː/",
+          "ipa_us": "/skiː/",
+          "pos": "v./n.",
+          "cn": [
+            "滑雪",
+            "滑雪板"
+          ],
+          "example_en": "They go to Harbin to ski.",
+          "example_cn": "他们去哈尔滨滑雪。",
+          "syllable": "ski",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/ski-uk.mp3",
+          "audio_us": "media/BS-7A/audio/ski-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-swimmer",
+          "word": "swimmer",
+          "ipa": "/ˈswɪmə(r)/",
+          "ipa_us": "/ˈswɪmər/",
+          "pos": "n.",
+          "cn": [
+            "游泳者",
+            "游泳运动员"
+          ],
+          "example_en": "She is a very good swimmer.",
+          "example_cn": "她是一位很好的游泳者。",
+          "syllable": "swim-mer",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/swimmer-uk.mp3",
+          "audio_us": "media/BS-7A/audio/swimmer-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-writer",
+          "word": "writer",
+          "ipa": "/ˈraɪtə(r)/",
+          "ipa_us": "/ˈraɪtər/",
+          "pos": "n.",
+          "cn": [
+            "作家",
+            "作者"
+          ],
+          "example_en": "Lu Xun is a famous writer.",
+          "example_cn": "鲁迅是一位著名的作家。",
+          "syllable": "writ-er",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/writer-uk.mp3",
+          "audio_us": "media/BS-7A/audio/writer-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-artist",
+          "word": "artist",
+          "ipa": "/ˈɑːtɪst/",
+          "ipa_us": "/ˈɑːrtɪst/",
+          "pos": "n.",
+          "cn": [
+            "艺术家",
+            "画家"
+          ],
+          "example_en": "The artist draws beautiful pictures.",
+          "example_cn": "这位艺术家画漂亮的画。",
+          "syllable": "art-ist",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/artist-uk.mp3",
+          "audio_us": "media/BS-7A/audio/artist-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-scientist",
+          "word": "scientist",
+          "ipa": "/ˈsaɪəntɪst/",
+          "ipa_us": "/ˈsaɪəntɪst/",
+          "pos": "n.",
+          "cn": [
+            "科学家"
+          ],
+          "example_en": "Yuan Longping was a great scientist.",
+          "example_cn": "袁隆平是一位伟大的科学家。",
+          "syllable": "sci-ent-ist",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/scientist-uk.mp3",
+          "audio_us": "media/BS-7A/audio/scientist-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-musician",
+          "word": "musician",
+          "ipa": "/mjuːˈzɪʃn/",
+          "ipa_us": "/mjuˈzɪʃ(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "音乐家"
+          ],
+          "example_en": "He wants to be a musician.",
+          "example_cn": "他想成为一名音乐家。",
+          "syllable": "mu-si-cian",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/musician-uk.mp3",
+          "audio_us": "media/BS-7A/audio/musician-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-singer",
+          "word": "singer",
+          "ipa": "/ˈsɪŋɡə(r)/",
+          "ipa_us": "/ˈsɪŋər/",
+          "pos": "n.",
+          "cn": [
+            "歌手"
+          ],
+          "example_en": "The singer has a beautiful voice.",
+          "example_cn": "这位歌手的嗓音很美。",
+          "syllable": "sing-er",
+          "image": "media/BS-7A/images/singer.jpg",
+          "audio_uk": "media/BS-7A/audio/singer-uk.mp3",
+          "audio_us": "media/BS-7A/audio/singer-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-energetic",
+          "word": "energetic",
+          "ipa": "/ˌenəˈdʒetɪk/",
+          "ipa_us": "/ˌenərˈdʒetɪk/",
+          "pos": "adj.",
+          "cn": [
+            "精力充沛的"
+          ],
+          "example_en": "Children are usually energetic.",
+          "example_cn": "孩子们通常精力充沛。",
+          "syllable": "en-er-get-ic",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/energetic-uk.mp3",
+          "audio_us": "media/BS-7A/audio/energetic-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-hope",
+          "word": "hope",
+          "ipa": "/həʊp/",
+          "ipa_us": "/hoʊp/",
+          "pos": "v./n.",
+          "cn": [
+            "希望"
+          ],
+          "example_en": "I hope you have a good trip.",
+          "example_cn": "希望你旅途愉快。",
+          "syllable": "hope",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/hope-uk.mp3",
+          "audio_us": "media/BS-7A/audio/hope-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-olympic",
+          "word": "Olympic",
+          "ipa": "/ˈɒlɪmpɪk/",
+          "ipa_us": "/əˈlɪmpɪk/",
+          "pos": "adj.",
+          "cn": [
+            "奥运会的"
+          ],
+          "example_en": "She is an Olympic swimmer.",
+          "example_cn": "她是一名奥运会游泳运动员。",
+          "syllable": "O-lym-pic",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/olympic-uk.mp3",
+          "audio_us": "media/BS-7A/audio/olympic-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-amazing",
+          "word": "amazing",
+          "ipa": "/əˈmeɪzɪŋ/",
+          "ipa_us": "/əˈmeɪzɪŋ/",
+          "pos": "adj.",
+          "cn": [
+            "令人惊奇的",
+            "了不起的"
+          ],
+          "example_en": "The show was amazing.",
+          "example_cn": "这场演出令人惊叹。",
+          "syllable": "amaz-ing",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/amazing-uk.mp3",
+          "audio_us": "media/BS-7A/audio/amazing-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-voice",
+          "word": "voice",
+          "ipa": "/vɔɪs/",
+          "ipa_us": "/vɔɪs/",
+          "pos": "n.",
+          "cn": [
+            "嗓音",
+            "声音"
+          ],
+          "example_en": "Please speak in a low voice.",
+          "example_cn": "请小声说话。",
+          "syllable": "voice",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/voice-uk.mp3",
+          "audio_us": "media/BS-7A/audio/voice-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-relaxed",
+          "word": "relaxed",
+          "ipa": "/rɪˈlækst/",
+          "ipa_us": "/rɪˈlækst/",
+          "pos": "adj.",
+          "cn": [
+            "放松的"
+          ],
+          "example_en": "I feel relaxed after running.",
+          "example_cn": "跑步后我感到很放松。",
+          "syllable": "re-laxed",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/relaxed-uk.mp3",
+          "audio_us": "media/BS-7A/audio/relaxed-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-curious",
+          "word": "curious",
+          "ipa": "/ˈkjʊəriəs/",
+          "ipa_us": "/ˈkjʊriəs/",
+          "pos": "adj.",
+          "cn": [
+            "好奇的"
+          ],
+          "example_en": "Children are curious about the world.",
+          "example_cn": "孩子们对世界充满好奇。",
+          "syllable": "curi-ous",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/curious-uk.mp3",
+          "audio_us": "media/BS-7A/audio/curious-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-especially",
+          "word": "especially",
+          "ipa": "/ɪˈspeʃəli/",
+          "ipa_us": "/ɪˈspeʃəli/",
+          "pos": "adv.",
+          "cn": [
+            "尤其",
+            "特别"
+          ],
+          "example_en": "I like fruit, especially apples.",
+          "example_cn": "我喜欢水果，尤其是苹果。",
+          "syllable": "es-pe-cially",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/especially-uk.mp3",
+          "audio_us": "media/BS-7A/audio/especially-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-nature",
+          "word": "nature",
+          "ipa": "/ˈneɪtʃə(r)/",
+          "ipa_us": "/ˈneɪtʃər/",
+          "pos": "n.",
+          "cn": [
+            "自然",
+            "本性"
+          ],
+          "example_en": "We should protect nature.",
+          "example_cn": "我们应该保护自然。",
+          "syllable": "na-ture",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/nature-uk.mp3",
+          "audio_us": "media/BS-7A/audio/nature-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-join",
+          "word": "join",
+          "ipa": "/dʒɔɪn/",
+          "ipa_us": "/dʒɔɪn/",
+          "pos": "v.",
+          "cn": [
+            "加入",
+            "参加"
+          ],
+          "example_en": "Would you like to join us?",
+          "example_cn": "你愿意加入我们吗？",
+          "syllable": "join",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/join-uk.mp3",
+          "audio_us": "media/BS-7A/audio/join-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-drama",
+          "word": "drama",
+          "ipa": "/ˈdrɑːmə/",
+          "ipa_us": "/ˈdrɑːmə/",
+          "pos": "n.",
+          "cn": [
+            "戏剧",
+            "戏剧表演"
+          ],
+          "example_en": "She is in the school drama club.",
+          "example_cn": "她在学校戏剧社。",
+          "syllable": "dra-ma",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/drama-uk.mp3",
+          "audio_us": "media/BS-7A/audio/drama-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-dragon",
+          "word": "dragon",
+          "ipa": "/ˈdræɡən/",
+          "ipa_us": "/ˈdræɡən/",
+          "pos": "n.",
+          "cn": [
+            "龙"
+          ],
+          "example_en": "People dance with a dragon at the festival.",
+          "example_cn": "节日里人们舞龙。",
+          "syllable": "dra-gon",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/dragon-uk.mp3",
+          "audio_us": "media/BS-7A/audio/dragon-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-matter",
+          "word": "matter",
+          "ipa": "/ˈmætə(r)/",
+          "ipa_us": "/ˈmætər/",
+          "pos": "n./v.",
+          "cn": [
+            "事情",
+            "要紧"
+          ],
+          "example_en": "It doesn't matter. Try again.",
+          "example_cn": "没关系，再试一次。",
+          "syllable": "mat-ter",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/matter-uk.mp3",
+          "audio_us": "media/BS-7A/audio/matter-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-disability",
+          "word": "disability",
+          "ipa": "/ˌdɪsəˈbɪləti/",
+          "ipa_us": "/ˌdɪsəˈbɪləti/",
+          "pos": "n.",
+          "cn": [
+            "残疾",
+            "缺陷"
+          ],
+          "example_en": "He never gives up because of his disability.",
+          "example_cn": "他从不因为残疾而放弃。",
+          "syllable": "dis-ab-il-ity",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/disability-uk.mp3",
+          "audio_us": "media/BS-7A/audio/disability-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-type",
+          "word": "type",
+          "ipa": "/taɪp/",
+          "ipa_us": "/taɪp/",
+          "pos": "n./v.",
+          "cn": [
+            "类型",
+            "打字"
+          ],
+          "example_en": "What type of music do you like?",
+          "example_cn": "你喜欢哪种类型的音乐？",
+          "syllable": "type",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/type-uk.mp3",
+          "audio_us": "media/BS-7A/audio/type-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-language",
+          "word": "language",
+          "ipa": "/ˈlæŋɡwɪdʒ/",
+          "ipa_us": "/ˈlæŋɡwɪdʒ/",
+          "pos": "n.",
+          "cn": [
+            "语言"
+          ],
+          "example_en": "English is a useful language.",
+          "example_cn": "英语是一门有用的语言。",
+          "syllable": "lan-guage",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/language-uk.mp3",
+          "audio_us": "media/BS-7A/audio/language-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-still",
+          "word": "still",
+          "ipa": "/stɪl/",
+          "ipa_us": "/stɪl/",
+          "pos": "adv.",
+          "cn": [
+            "仍然",
+            "还"
+          ],
+          "example_en": "He is still working at ten o'clock.",
+          "example_cn": "他十点了还在工作。",
+          "syllable": "still",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/still-uk.mp3",
+          "audio_us": "media/BS-7A/audio/still-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-manage",
+          "word": "manage",
+          "ipa": "/ˈmænɪdʒ/",
+          "ipa_us": "/ˈmænɪdʒ/",
+          "pos": "v.",
+          "cn": [
+            "设法做到",
+            "管理"
+          ],
+          "example_en": "She manages to finish the work on time.",
+          "example_cn": "她设法按时完成了工作。",
+          "syllable": "man-age",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/manage-uk.mp3",
+          "audio_us": "media/BS-7A/audio/manage-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-own",
+          "word": "own",
+          "ipa": "/əʊn/",
+          "ipa_us": "/oʊn/",
+          "pos": "adj./v.",
+          "cn": [
+            "自己的",
+            "拥有"
+          ],
+          "example_en": "I have my own room.",
+          "example_cn": "我有自己的房间。",
+          "syllable": "own",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/own-uk.mp3",
+          "audio_us": "media/BS-7A/audio/own-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-on one's own",
+          "word": "on one's own",
+          "ipa": "/ɒn wʌnz əʊn/",
+          "ipa_us": "/ɑːn wʌnz oʊn/",
+          "pos": "phr.",
+          "cn": [
+            "独自",
+            "靠自己"
+          ],
+          "example_en": "He finished the work on his own.",
+          "example_cn": "他独自完成了这项工作。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/on_one_s_own-uk.mp3",
+          "audio_us": "media/BS-7A/audio/on_one_s_own-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-songwriter",
+          "word": "songwriter",
+          "ipa": "/ˈsɒŋraɪtə(r)/",
+          "ipa_us": "/ˈsɔːŋraɪtər/",
+          "pos": "n.",
+          "cn": [
+            "词曲作者"
+          ],
+          "example_en": "The songwriter wrote many famous songs.",
+          "example_cn": "这位词曲作者写了很多名曲。",
+          "syllable": "song-writer",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/songwriter-uk.mp3",
+          "audio_us": "media/BS-7A/audio/songwriter-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-key",
+          "word": "key",
+          "ipa": "/kiː/",
+          "ipa_us": "/kiː/",
+          "pos": "n./adj.",
+          "cn": [
+            "钥匙",
+            "关键",
+            "关键的"
+          ],
+          "example_en": "I can't find my key.",
+          "example_cn": "我找不到我的钥匙。",
+          "syllable": "key",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/key-uk.mp3",
+          "audio_us": "media/BS-7A/audio/key-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-each",
+          "word": "each",
+          "ipa": "/iːtʃ/",
+          "ipa_us": "/iːtʃ/",
+          "pos": "pron./adj.",
+          "cn": [
+            "每个",
+            "各自"
+          ],
+          "example_en": "Each student has a book.",
+          "example_cn": "每个学生都有一本书。",
+          "syllable": "each",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/each-uk.mp3",
+          "audio_us": "media/BS-7A/audio/each-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-other",
+          "word": "other",
+          "ipa": "/ˈʌðə(r)/",
+          "ipa_us": "/ˈʌðər/",
+          "pos": "pron./adj.",
+          "cn": [
+            "其他的",
+            "另一个"
+          ],
+          "example_en": "Where are the other students?",
+          "example_cn": "其他学生在哪里？",
+          "syllable": "oth-er",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/other-uk.mp3",
+          "audio_us": "media/BS-7A/audio/other-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-each other",
+          "word": "each other",
+          "ipa": "/iːtʃ ˈʌðə(r)/",
+          "ipa_us": "/iːtʃ ˈʌðər/",
+          "pos": "phr.",
+          "cn": [
+            "互相",
+            "彼此"
+          ],
+          "example_en": "We should help each other.",
+          "example_cn": "我们应该互相帮助。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/each_other-uk.mp3",
+          "audio_us": "media/BS-7A/audio/each_other-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-all over",
+          "word": "all over",
+          "ipa": "/ɔːl ˈəʊvə(r)/",
+          "ipa_us": "/ɔːl ˈoʊvər/",
+          "pos": "phr.",
+          "cn": [
+            "遍及",
+            "到处"
+          ],
+          "example_en": "People all over the world love music.",
+          "example_cn": "全世界的人都喜欢音乐。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/all_over-uk.mp3",
+          "audio_us": "media/BS-7A/audio/all_over-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-record",
+          "word": "record",
+          "ipa": "/ˈrekɔːd; rɪˈkɔːd/",
+          "ipa_us": "/ˈrekərd; rɪˈkɔːrd/",
+          "pos": "n./v.",
+          "cn": [
+            "记录",
+            "录制"
+          ],
+          "example_en": "He broke the world record.",
+          "example_cn": "他打破了世界纪录。",
+          "syllable": "re-cord",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/record-uk.mp3",
+          "audio_us": "media/BS-7A/audio/record-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-winner",
+          "word": "winner",
+          "ipa": "/ˈwɪnə(r)/",
+          "ipa_us": "/ˈwɪnər/",
+          "pos": "n.",
+          "cn": [
+            "获胜者",
+            "优胜者"
+          ],
+          "example_en": "The winner gets a gold medal.",
+          "example_cn": "获胜者得到一枚金牌。",
+          "syllable": "win-ner",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/winner-uk.mp3",
+          "audio_us": "media/BS-7A/audio/winner-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-talent",
+          "word": "talent",
+          "ipa": "/ˈtælənt/",
+          "ipa_us": "/ˈtælənt/",
+          "pos": "n.",
+          "cn": [
+            "天赋",
+            "才艺"
+          ],
+          "example_en": "She has a talent for singing.",
+          "example_cn": "她有唱歌的天赋。",
+          "syllable": "tal-ent",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/talent-uk.mp3",
+          "audio_us": "media/BS-7A/audio/talent-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-himself",
+          "word": "himself",
+          "ipa": "/hɪmˈself/",
+          "ipa_us": "/hɪmˈself/",
+          "pos": "pron.",
+          "cn": [
+            "他自己"
+          ],
+          "example_en": "He made the model plane himself.",
+          "example_cn": "他自己做了这架模型飞机。",
+          "syllable": "him-self",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/himself-uk.mp3",
+          "audio_us": "media/BS-7A/audio/himself-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-just",
+          "word": "just",
+          "ipa": "/dʒʌst/",
+          "ipa_us": "/dʒʌst/",
+          "pos": "adv.",
+          "cn": [
+            "只是",
+            "刚刚"
+          ],
+          "example_en": "I just want to help.",
+          "example_cn": "我只是想帮忙。",
+          "syllable": "just",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/just-uk.mp3",
+          "audio_us": "media/BS-7A/audio/just-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-effort",
+          "word": "effort",
+          "ipa": "/ˈefət/",
+          "ipa_us": "/ˈefərt/",
+          "pos": "n.",
+          "cn": [
+            "努力",
+            "尝试"
+          ],
+          "example_en": "Success comes from hard effort.",
+          "example_cn": "成功来自艰苦的努力。",
+          "syllable": "ef-fort",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/effort-uk.mp3",
+          "audio_us": "media/BS-7A/audio/effort-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-application",
+          "word": "application",
+          "ipa": "/ˌæplɪˈkeɪʃn/",
+          "ipa_us": "/ˌæplɪˈkeɪʃ(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "申请",
+            "申请表"
+          ],
+          "example_en": "Please fill in the application form.",
+          "example_cn": "请填写申请表。",
+          "syllable": "ap-plic-a-tion",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/application-uk.mp3",
+          "audio_us": "media/BS-7A/audio/application-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-festival",
+          "word": "festival",
+          "ipa": "/ˈfestɪvl/",
+          "ipa_us": "/ˈfestɪvl; ˈfestəvəl/",
+          "pos": "n.",
+          "cn": [
+            "节日",
+            "音乐节"
+          ],
+          "example_en": "The Spring Festival is coming.",
+          "example_cn": "春节就要到了。",
+          "syllable": "fest-iv-al",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/festival-uk.mp3",
+          "audio_us": "media/BS-7A/audio/festival-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-volunteer",
+          "word": "volunteer",
+          "ipa": "/ˌvɒlənˈtɪə(r)/",
+          "ipa_us": "/ˌvɑːlənˈtɪr/",
+          "pos": "n./v.",
+          "cn": [
+            "志愿者",
+            "自愿做"
+          ],
+          "example_en": "She works as a volunteer in the library.",
+          "example_cn": "她在图书馆当志愿者。",
+          "syllable": "vol-un-teer",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/volunteer-uk.mp3",
+          "audio_us": "media/BS-7A/audio/volunteer-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-grade",
+          "word": "grade",
+          "ipa": "/ɡreɪd/",
+          "ipa_us": "/ɡreɪd/",
+          "pos": "n.",
+          "cn": [
+            "年级",
+            "成绩"
+          ],
+          "example_en": "I am in Grade Seven.",
+          "example_cn": "我在七年级。",
+          "syllable": "grade",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/grade-uk.mp3",
+          "audio_us": "media/BS-7A/audio/grade-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-personality",
+          "word": "personality",
+          "ipa": "/ˌpɜːsəˈnæləti/",
+          "ipa_us": "/ˌpɜːrsəˈnæləti/",
+          "pos": "n.",
+          "cn": [
+            "个性",
+            "性格"
+          ],
+          "example_en": "She has a warm personality.",
+          "example_cn": "她性格热情。",
+          "syllable": "per-son-al-ity",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/personality-uk.mp3",
+          "audio_us": "media/BS-7A/audio/personality-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-creative",
+          "word": "creative",
+          "ipa": "/kriˈeɪtɪv/",
+          "ipa_us": "/kriˈeɪtɪv/",
+          "pos": "adj.",
+          "cn": [
+            "有创造力的"
+          ],
+          "example_en": "He is a creative student.",
+          "example_cn": "他是个有创造力的学生。",
+          "syllable": "cre-at-ive",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/creative-uk.mp3",
+          "audio_us": "media/BS-7A/audio/creative-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-teamwork",
+          "word": "teamwork",
+          "ipa": "/ˈtiːmwɜːk/",
+          "ipa_us": "/ˈtiːmwɜːrk/",
+          "pos": "n.",
+          "cn": [
+            "团队合作"
+          ],
+          "example_en": "Teamwork makes us stronger.",
+          "example_cn": "团队合作让我们更强大。",
+          "syllable": "team-work",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/teamwork-uk.mp3",
+          "audio_us": "media/BS-7A/audio/teamwork-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-apply",
+          "word": "apply",
+          "ipa": "/əˈplaɪ/",
+          "ipa_us": "/əˈplaɪ/",
+          "pos": "v.",
+          "cn": [
+            "申请",
+            "应用"
+          ],
+          "example_en": "You can apply for the club online.",
+          "example_cn": "你可以在网上申请加入这个社团。",
+          "syllable": "ap-ply",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/apply-uk.mp3",
+          "audio_us": "media/BS-7A/audio/apply-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-as",
+          "word": "as",
+          "ipa": "/æz/",
+          "ipa_us": "/æz; əz/",
+          "pos": "prep./conj.",
+          "cn": [
+            "作为",
+            "像……一样"
+          ],
+          "example_en": "She works as a teacher.",
+          "example_cn": "她当老师。",
+          "syllable": "as",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/as-uk.mp3",
+          "audio_us": "media/BS-7A/audio/as-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-consider",
+          "word": "consider",
+          "ipa": "/kənˈsɪdə(r)/",
+          "ipa_us": "/kənˈsɪdər/",
+          "pos": "v.",
+          "cn": [
+            "考虑",
+            "认为"
+          ],
+          "example_en": "We are considering joining the team.",
+          "example_cn": "我们正在考虑加入这个队。",
+          "syllable": "con-sider",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/consider-uk.mp3",
+          "audio_us": "media/BS-7A/audio/consider-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-instrument",
+          "word": "instrument",
+          "ipa": "/ɪnˈstrəmənt/",
+          "ipa_us": "/ˈɪnstrəmənt/",
+          "pos": "n.",
+          "cn": [
+            "乐器",
+            "仪器"
+          ],
+          "example_en": "Can you play any instrument?",
+          "example_cn": "你会演奏什么乐器吗？",
+          "syllable": "in-stru-ment",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/instrument-uk.mp3",
+          "audio_us": "media/BS-7A/audio/instrument-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-afraid",
+          "word": "afraid",
+          "ipa": "/əˈfreɪd/",
+          "ipa_us": "/əˈfreɪd/",
+          "pos": "adj.",
+          "cn": [
+            "害怕的"
+          ],
+          "example_en": "Don't be afraid of making mistakes.",
+          "example_cn": "不要害怕犯错。",
+          "syllable": "a-fraid",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/afraid-uk.mp3",
+          "audio_us": "media/BS-7A/audio/afraid-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-guinness book of world records",
+          "word": "Guinness Book of World Records",
+          "ipa": "/ˈɡɪnɪs bʊk əv wɜːld rɪˈkɔːdz/",
+          "ipa_us": "/ˈɡɪnɪs bʊk ʌv; əv wɜːrld ˈrekərdz/",
+          "pos": "n.",
+          "cn": [
+            "《吉尼斯世界纪录大全》"
+          ],
+          "example_en": "His name is in the Guinness Book of World Records.",
+          "example_cn": "他的名字被收入《吉尼斯世界纪录大全》。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/guinness_book_of_world_records-uk.mp3",
+          "audio_us": "media/BS-7A/audio/guinness_book_of_world_records-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-the olympic games",
+          "word": "the Olympic Games",
+          "ipa": "/ði ˈɒlɪmpɪk ɡeɪmz/",
+          "ipa_us": "/ðə; ði əˈlɪmpɪk ɡeɪmz/",
+          "pos": "n.",
+          "cn": [
+            "奥运会"
+          ],
+          "example_en": "The Olympic Games take place every four years.",
+          "example_cn": "奥运会每四年举办一次。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/the_olympic_games-uk.mp3",
+          "audio_us": "media/BS-7A/audio/the_olympic_games-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-traditional chinese medicine",
+          "word": "Traditional Chinese Medicine",
+          "ipa": "/trəˈdɪʃənl tʃaɪˈniːz ˈmedɪsn/",
+          "ipa_us": "/trəˈdɪʃən(ə)l ˌtʃaɪˈniːz ˈmedɪs(ə)n/",
+          "pos": "n.",
+          "cn": [
+            "中医",
+            "中医药"
+          ],
+          "example_en": "Traditional Chinese Medicine is very popular.",
+          "example_cn": "中医很受欢迎。",
+          "syllable": "",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/traditional_chinese_medicine-uk.mp3",
+          "audio_us": "media/BS-7A/audio/traditional_chinese_medicine-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BS-7A-u4-africa",
+          "word": "Africa",
+          "ipa": "/ˈæfrɪkə/",
+          "ipa_us": "/ˈæfrɪkə/",
+          "pos": "n.",
+          "cn": [
+            "非洲"
+          ],
+          "example_en": "The Nile is in Africa.",
+          "example_cn": "尼罗河在非洲。",
+          "syllable": "Af-ri-ca",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/africa-uk.mp3",
+          "audio_us": "media/BS-7A/audio/africa-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-argentina",
+          "word": "Argentina",
+          "ipa": "/ɑːdʒənˈtiːnə/",
+          "ipa_us": "/ˌɑːrdʒənˈtiːnə/",
+          "pos": "n.",
+          "cn": [
+            "阿根廷"
+          ],
+          "example_en": "Argentina won the World Cup in 2022.",
+          "example_cn": "阿根廷队在2022年赢得世界杯。",
+          "syllable": "ar-gen-tina",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/argentina-uk.mp3",
+          "audio_us": "media/BS-7A/audio/argentina-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-australia",
+          "word": "Australia",
+          "ipa": "/ɔːˈstreɪliə/",
+          "ipa_us": "/ɔːˈstreɪliə/",
+          "pos": "n.",
+          "cn": [
+            "澳大利亚"
+          ],
+          "example_en": "Kangaroos live in Australia.",
+          "example_cn": "袋鼠生活在澳大利亚。",
+          "syllable": "aus-tralia",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/australia-uk.mp3",
+          "audio_us": "media/BS-7A/audio/australia-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-brazil",
+          "word": "Brazil",
+          "ipa": "/brəˈzɪl/",
+          "ipa_us": "/brəˈzɪl/",
+          "pos": "n.",
+          "cn": [
+            "巴西"
+          ],
+          "example_en": "Brazil is famous for football.",
+          "example_cn": "巴西以足球闻名。",
+          "syllable": "Bra-zil",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/brazil-uk.mp3",
+          "audio_us": "media/BS-7A/audio/brazil-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-british",
+          "word": "British",
+          "ipa": "/ˈbrɪtɪʃ/",
+          "ipa_us": "/ˈbrɪtɪʃ/",
+          "pos": "adj.",
+          "cn": [
+            "英国的",
+            "英国人的"
+          ],
+          "example_en": "She is a British writer.",
+          "example_cn": "她是一位英国作家。",
+          "syllable": "brit-ish",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/british-uk.mp3",
+          "audio_us": "media/BS-7A/audio/british-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-canada",
+          "word": "Canada",
+          "ipa": "/ˈkænədə/",
+          "ipa_us": "/ˈkænədə/",
+          "pos": "n.",
+          "cn": [
+            "加拿大"
+          ],
+          "example_en": "My e-pal lives in Canada.",
+          "example_cn": "我的网友住在加拿大。",
+          "syllable": "Can-a-da",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/canada-uk.mp3",
+          "audio_us": "media/BS-7A/audio/canada-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-china",
+          "word": "China",
+          "ipa": "/ˈtʃaɪnə/",
+          "ipa_us": "/ˈtʃaɪnə/",
+          "pos": "n.",
+          "cn": [
+            "中国"
+          ],
+          "example_en": "China has a long history.",
+          "example_cn": "中国历史悠久。",
+          "syllable": "Chi-na",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/china-uk.mp3",
+          "audio_us": "media/BS-7A/audio/china-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-england",
+          "word": "England",
+          "ipa": "/ˈɪŋɡlənd/",
+          "ipa_us": "/ˈɪŋɡlənd/",
+          "pos": "n.",
+          "cn": [
+            "英格兰",
+            "英国"
+          ],
+          "example_en": "London is the capital of England.",
+          "example_cn": "伦敦是英格兰的首府。",
+          "syllable": "eng-land",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/england-uk.mp3",
+          "audio_us": "media/BS-7A/audio/england-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-florida",
+          "word": "Florida",
+          "ipa": "/flɒˈrɪdə/",
+          "ipa_us": "/ˈflɔːrɪdə; ˈflɑːrədə/",
+          "pos": "n.",
+          "cn": [
+            "佛罗里达（美国州名）"
+          ],
+          "example_en": "It is warm in Florida in winter.",
+          "example_cn": "佛罗里达冬天很暖和。",
+          "syllable": "flor-ida",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/florida-uk.mp3",
+          "audio_us": "media/BS-7A/audio/florida-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-france",
+          "word": "France",
+          "ipa": "/frɑːns/",
+          "ipa_us": "/fræns/",
+          "pos": "n.",
+          "cn": [
+            "法国"
+          ],
+          "example_en": "Paris is the capital of France.",
+          "example_cn": "巴黎是法国的首都。",
+          "syllable": "france",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/france-uk.mp3",
+          "audio_us": "media/BS-7A/audio/france-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-glasgow",
+          "word": "Glasgow",
+          "ipa": "/ˈɡlɑːzɡəʊ/",
+          "ipa_us": "/ˈglæˌskoʊ/",
+          "pos": "n.",
+          "cn": [
+            "格拉斯哥（英国城市）"
+          ],
+          "example_en": "Glasgow is a city in Scotland.",
+          "example_cn": "格拉斯哥是苏格兰的一座城市。",
+          "syllable": "glas-gow",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/glasgow-uk.mp3",
+          "audio_us": "media/BS-7A/audio/glasgow-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "cmu"
+        },
+        {
+          "id": "BS-7A-u4-italian",
+          "word": "Italian",
+          "ipa": "/ɪˈtæliən/",
+          "ipa_us": "/ɪˈtæliən/",
+          "pos": "adj./n.",
+          "cn": [
+            "意大利的",
+            "意大利人"
+          ],
+          "example_en": "I love Italian food.",
+          "example_cn": "我喜欢意大利菜。",
+          "syllable": "itali-an",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/italian-uk.mp3",
+          "audio_us": "media/BS-7A/audio/italian-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-italy",
+          "word": "Italy",
+          "ipa": "/ˈɪtəli/",
+          "ipa_us": "/ˈɪtəli/",
+          "pos": "n.",
+          "cn": [
+            "意大利"
+          ],
+          "example_en": "Rome is the capital of Italy.",
+          "example_cn": "罗马是意大利的首都。",
+          "syllable": "I-tal-y",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/italy-uk.mp3",
+          "audio_us": "media/BS-7A/audio/italy-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-kenya",
+          "word": "Kenya",
+          "ipa": "/ˈkenjə/",
+          "ipa_us": "/ˈkinjə/",
+          "pos": "n.",
+          "cn": [
+            "肯尼亚"
+          ],
+          "example_en": "Kenya is in Africa.",
+          "example_cn": "肯尼亚在非洲。",
+          "syllable": "Ken-ya",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/kenya-uk.mp3",
+          "audio_us": "media/BS-7A/audio/kenya-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-london",
+          "word": "London",
+          "ipa": "/ˈlʌndən/",
+          "ipa_us": "/ˈlʌndən/",
+          "pos": "n.",
+          "cn": [
+            "伦敦"
+          ],
+          "example_en": "London is a big city in the UK.",
+          "example_cn": "伦敦是英国的一座大城市。",
+          "syllable": "lon-don",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/london-uk.mp3",
+          "audio_us": "media/BS-7A/audio/london-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-malawi",
+          "word": "Malawi",
+          "ipa": "/məˈlɑːwi/",
+          "ipa_us": "/məˈlɑːwi/",
+          "pos": "n.",
+          "cn": [
+            "马拉维"
+          ],
+          "example_en": "Malawi is a country in Africa.",
+          "example_cn": "马拉维是非洲的一个国家。",
+          "syllable": "Ma-la-wi",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/malawi-uk.mp3",
+          "audio_us": "media/BS-7A/audio/malawi-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "manual",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-ohio",
+          "word": "Ohio",
+          "ipa": "/əʊˈhaɪəʊ/",
+          "ipa_us": "/oʊˈhaɪoʊ/",
+          "pos": "n.",
+          "cn": [
+            "俄亥俄（美国州名）"
+          ],
+          "example_en": "Ohio is a state in the USA.",
+          "example_cn": "俄亥俄是美国的一个州。",
+          "syllable": "ohio",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/ohio-uk.mp3",
+          "audio_us": "media/BS-7A/audio/ohio-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-poland",
+          "word": "Poland",
+          "ipa": "/ˈpəʊlənd/",
+          "ipa_us": "/ˈpoʊlənd/",
+          "pos": "n.",
+          "cn": [
+            "波兰"
+          ],
+          "example_en": "Poland is in Europe.",
+          "example_cn": "波兰在欧洲。",
+          "syllable": "po-land",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/poland-uk.mp3",
+          "audio_us": "media/BS-7A/audio/poland-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-scotland",
+          "word": "Scotland",
+          "ipa": "/ˈskɒtlənd/",
+          "ipa_us": "/ˈskɑːtlənd/",
+          "pos": "n.",
+          "cn": [
+            "苏格兰"
+          ],
+          "example_en": "Scotland is part of the UK.",
+          "example_cn": "苏格兰是英国的一部分。",
+          "syllable": "scot-land",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/scotland-uk.mp3",
+          "audio_us": "media/BS-7A/audio/scotland-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-uk",
+          "word": "UK",
+          "ipa": "/ˌjuː ˈkeɪ/",
+          "ipa_us": "/ˌjuː ˈkeɪ/",
+          "pos": "n.",
+          "cn": [
+            "英国"
+          ],
+          "example_en": "The UK has four parts.",
+          "example_cn": "英国由四部分组成。",
+          "syllable": "UK",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/uk-uk.mp3",
+          "audio_us": "media/BS-7A/audio/uk-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        },
+        {
+          "id": "BS-7A-u4-usa",
+          "word": "USA",
+          "ipa": "/ˌjuː es ˈeɪ/",
+          "ipa_us": "/ˌjuː es ˈeɪ/",
+          "pos": "n.",
+          "cn": [
+            "美国"
+          ],
+          "example_en": "The USA is in North America.",
+          "example_cn": "美国在北美洲。",
+          "syllable": "usa",
+          "image": "",
+          "audio_uk": "media/BS-7A/audio/usa-uk.mp3",
+          "audio_us": "media/BS-7A/audio/usa-us.mp3",
+          "tags": [
+            "BS-7A",
+            "L3"
+          ],
+          "syllable_source": "machine",
+          "ipa_us_source": "youdao"
+        }
+      ]
+    }
+  ]
+}

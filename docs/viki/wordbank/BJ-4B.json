@@ -1,0 +1,3413 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-4B",
+    "publisher": "北京版",
+    "grade": 4,
+    "term": 2,
+    "level": "L1",
+    "year": 2024,
+    "title": "4年级下"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit One My Hobbies",
+      "words": [
+        {
+          "id": "BJ-4B-u1-hobby",
+          "word": "hobby",
+          "ipa": "/ˈhɒbi/",
+          "ipa_us": "/ˈhɑːbi/",
+          "pos": "n.",
+          "cn": [
+            "爱好"
+          ],
+          "example_en": "My hobby is reading.",
+          "example_cn": "我的爱好是读书。",
+          "syllable": "hob-by",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/hobby-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/hobby-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-kind",
+          "word": "kind",
+          "ipa": "/kaɪnd/",
+          "ipa_us": "/kaɪnd/",
+          "pos": "n.",
+          "cn": [
+            "种类"
+          ],
+          "example_en": "What kind of music do you like?",
+          "example_cn": "你喜欢哪种音乐？",
+          "syllable": "kind",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/kind-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/kind-us.mp3",
+          "image": "media/BJ-4B/images/kind.jpg"
+        },
+        {
+          "id": "BJ-4B-u1-folk",
+          "word": "folk",
+          "ipa": "/fəʊk/",
+          "ipa_us": "/foʊk/",
+          "pos": "n.",
+          "cn": [
+            "民间的",
+            "民俗的"
+          ],
+          "example_en": "I like folk songs.",
+          "example_cn": "我喜欢民歌。",
+          "syllable": "folk",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/folk-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/folk-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-club",
+          "word": "club",
+          "ipa": "/klʌb/",
+          "ipa_us": "/klʌb/",
+          "pos": "n.",
+          "cn": [
+            "俱乐部",
+            "社团"
+          ],
+          "example_en": "We have a chess club.",
+          "example_cn": "我们有一个象棋俱乐部。",
+          "syllable": "club",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/club-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/club-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-join",
+          "word": "join",
+          "ipa": "/dʒɔɪn/",
+          "ipa_us": "/dʒɔɪn/",
+          "pos": "v.",
+          "cn": [
+            "参加"
+          ],
+          "example_en": "Can I join your club?",
+          "example_cn": "我可以加入你们的俱乐部吗？",
+          "syllable": "join",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/join-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/join-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-because",
+          "word": "because",
+          "ipa": "/bɪˈkəz; bɪˈkɒz/",
+          "ipa_us": "/bɪˈkəz, bɪˈkɔːz/",
+          "pos": "conj.",
+          "cn": [
+            "因为"
+          ],
+          "example_en": "I like it because it is fun.",
+          "example_cn": "我喜欢它因为它很有趣。",
+          "syllable": "be-cause",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/because-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/because-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-science",
+          "word": "science",
+          "ipa": "/ˈsaɪəns/",
+          "ipa_us": "/ˈsaɪəns/",
+          "pos": "n.",
+          "cn": [
+            "科学"
+          ],
+          "example_en": "Science is my favourite subject.",
+          "example_cn": "科学是我最喜欢的科目。",
+          "syllable": "sci-ence",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/science-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/science-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-chess",
+          "word": "chess",
+          "ipa": "/tʃes/",
+          "ipa_us": "/tʃes/",
+          "pos": "n.",
+          "cn": [
+            "国际象棋"
+          ],
+          "example_en": "He plays chess very well.",
+          "example_cn": "他下棋下得很好。",
+          "syllable": "chess",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/chess-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/chess-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-well",
+          "word": "well",
+          "ipa": "/wel/",
+          "ipa_us": "/wel/",
+          "pos": "adv.",
+          "cn": [
+            "好"
+          ],
+          "example_en": "She sings well.",
+          "example_cn": "她唱得很好。",
+          "syllable": "well",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/well-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/well-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-why",
+          "word": "why",
+          "ipa": "/waɪ/",
+          "ipa_us": "/waɪ/",
+          "pos": "adv.",
+          "cn": [
+            "为什么"
+          ],
+          "example_en": "Why do you like drawing?",
+          "example_cn": "你为什么喜欢画画？",
+          "syllable": "why",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/why-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/why-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-fan",
+          "word": "fan",
+          "ipa": "/fæn/",
+          "ipa_us": "/fæn/",
+          "pos": "n.",
+          "cn": [
+            "狂热爱好者",
+            "迷"
+          ],
+          "example_en": "I am a football fan.",
+          "example_cn": "我是个足球迷。",
+          "syllable": "fan",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/fan-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/fan-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-travel",
+          "word": "travel",
+          "ipa": "/ˈtræv(ə)l/",
+          "ipa_us": "/ˈtræv(ə)l/",
+          "pos": "v.",
+          "cn": [
+            "旅游"
+          ],
+          "example_en": "We travel by train.",
+          "example_cn": "我们坐火车旅行。",
+          "syllable": "trav-el",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/travel-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/travel-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u1-study",
+          "word": "study",
+          "ipa": "/ˈstʌdi/",
+          "ipa_us": "/ˈstʌdi/",
+          "pos": "v.",
+          "cn": [
+            "研究",
+            "观察"
+          ],
+          "example_en": "I study birds in the park.",
+          "example_cn": "我在公园观察鸟类。",
+          "syllable": "stud-y",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/study-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/study-us.mp3",
+          "image": "media/BJ-4B/images/study.jpg"
+        },
+        {
+          "id": "BJ-4B-u1-face",
+          "word": "face",
+          "ipa": "/feɪs/",
+          "ipa_us": "/feɪs/",
+          "pos": "n.",
+          "cn": [
+            "脸"
+          ],
+          "example_en": "Wash your face, please.",
+          "example_cn": "请洗脸。",
+          "syllable": "face",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/face-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/face-us.mp3",
+          "image": "media/BJ-4B/images/face.jpg"
+        },
+        {
+          "id": "BJ-4B-u1-feeling",
+          "word": "feeling",
+          "ipa": "/ˈfiːlɪŋ/",
+          "ipa_us": "/ˈfiːlɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "情绪"
+          ],
+          "example_en": "I know your feeling.",
+          "example_cn": "我懂你的感受。",
+          "syllable": "feel-ing",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/feeling-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/feeling-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit Two Keep Safe",
+      "words": [
+        {
+          "id": "BJ-4B-u2-throw",
+          "word": "throw",
+          "ipa": "/θrəʊ/",
+          "ipa_us": "/θroʊ/",
+          "pos": "v.",
+          "cn": [
+            "扔",
+            "随手扔下（某物）"
+          ],
+          "example_en": "Don't throw the ball in the room.",
+          "example_cn": "不要在房间里扔球。",
+          "syllable": "throw",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/throw-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/throw-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-thing",
+          "word": "thing",
+          "ipa": "/θɪŋ/",
+          "ipa_us": "/θɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "东西",
+            "事情"
+          ],
+          "example_en": "Put your things in the bag.",
+          "example_cn": "把你的东西放进包里。",
+          "syllable": "thing",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/thing-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/thing-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-out",
+          "word": "out",
+          "ipa": "/aʊt/",
+          "ipa_us": "/aʊt/",
+          "pos": "adv.",
+          "cn": [
+            "在……之外"
+          ],
+          "example_en": "Don't go out alone.",
+          "example_cn": "不要独自出去。",
+          "syllable": "out",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/out-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/out-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-safe",
+          "word": "safe",
+          "ipa": "/seɪf/",
+          "ipa_us": "/seɪf/",
+          "pos": "adj.",
+          "cn": [
+            "安全的"
+          ],
+          "example_en": "The playground is safe.",
+          "example_cn": "这个操场很安全。",
+          "syllable": "safe",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/safe-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/safe-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-down",
+          "word": "down",
+          "ipa": "/daʊn/",
+          "ipa_us": "/daʊn/",
+          "pos": "adv.",
+          "cn": [
+            "向下"
+          ],
+          "example_en": "Walk down the stairs slowly.",
+          "example_cn": "慢慢走下楼梯。",
+          "syllable": "down",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/down-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/down-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-stair",
+          "word": "stair",
+          "ipa": "/steə(r)/",
+          "ipa_us": "/ster/",
+          "pos": "n.",
+          "cn": [
+            "楼梯"
+          ],
+          "example_en": "Be careful on the stair.",
+          "example_cn": "在楼梯上要小心。",
+          "syllable": "stair",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/stair-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/stair-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-skate",
+          "word": "skate",
+          "ipa": "/skeɪt/",
+          "ipa_us": "/skeɪt/",
+          "pos": "n.",
+          "cn": [
+            "滑冰"
+          ],
+          "example_en": "We skate on the ice.",
+          "example_cn": "我们在冰上滑冰。",
+          "syllable": "skate",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/skate-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/skate-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-fall",
+          "word": "fall",
+          "ipa": "/fɔːl/",
+          "ipa_us": "/fɔːl/",
+          "pos": "v.",
+          "cn": [
+            "掉进"
+          ],
+          "example_en": "Don't let the cup fall.",
+          "example_cn": "别让杯子掉下来。",
+          "syllable": "fall",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/fall-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/fall-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-march",
+          "word": "March",
+          "ipa": "/mɑːtʃ/",
+          "ipa_us": "/mɑːrtʃ/",
+          "pos": "v.",
+          "cn": [
+            "三月"
+          ],
+          "example_en": "It is warm in March.",
+          "example_cn": "三月很暖和。",
+          "syllable": "March",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/march-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/march-us.mp3",
+          "image": "media/BJ-4B/images/march.jpg"
+        },
+        {
+          "id": "BJ-4B-u2-thin",
+          "word": "thin",
+          "ipa": "/θɪn/",
+          "ipa_us": "/θɪn/",
+          "pos": "adj.",
+          "cn": [
+            "薄的"
+          ],
+          "example_en": "The ice is thin.",
+          "example_cn": "这冰很薄。",
+          "syllable": "thin",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/thin-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/thin-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-dangerous",
+          "word": "dangerous",
+          "ipa": "/ˈdeɪndʒərəs/",
+          "ipa_us": "/ˈdeɪndʒərəs/",
+          "pos": "adj.",
+          "cn": [
+            "危险的"
+          ],
+          "example_en": "It is dangerous to play here.",
+          "example_cn": "在这里玩很危险。",
+          "syllable": "dan-ger-ous",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/dangerous-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/dangerous-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-board",
+          "word": "board",
+          "ipa": "/bɔːd/",
+          "ipa_us": "/bɔːrd/",
+          "pos": "n.",
+          "cn": [
+            "告示牌"
+          ],
+          "example_en": "Read the board first.",
+          "example_cn": "先看告示牌。",
+          "syllable": "board",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/board-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/board-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-lake",
+          "word": "lake",
+          "ipa": "/leɪk/",
+          "ipa_us": "/leɪk/",
+          "pos": "n.",
+          "cn": [
+            "湖",
+            "湖泊"
+          ],
+          "example_en": "The lake is very big.",
+          "example_cn": "这个湖很大。",
+          "syllable": "lake",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/lake-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/lake-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-careful",
+          "word": "careful",
+          "ipa": "/ˈkeəf(ə)l/",
+          "ipa_us": "/ˈkerf(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "小心的"
+          ],
+          "example_en": "Be careful with the knife.",
+          "example_cn": "小心刀。",
+          "syllable": "care-ful",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/careful-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/careful-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-push",
+          "word": "push",
+          "ipa": "/pʊʃ/",
+          "ipa_us": "/pʊʃ/",
+          "pos": "v.",
+          "cn": [
+            "推",
+            "搡"
+          ],
+          "example_en": "Don't push others.",
+          "example_cn": "不要推别人。",
+          "syllable": "push",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/push-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/push-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-crowd",
+          "word": "crowd",
+          "ipa": "/kraʊd/",
+          "ipa_us": "/kraʊd/",
+          "pos": "n.",
+          "cn": [
+            "人群"
+          ],
+          "example_en": "There is a big crowd here.",
+          "example_cn": "这里人群很多。",
+          "syllable": "crowd",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/crowd-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/crowd-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-slowly",
+          "word": "slowly",
+          "ipa": "/ˈsləʊli/",
+          "ipa_us": "/ˈsloʊli/",
+          "pos": "adv.",
+          "cn": [
+            "缓慢地"
+          ],
+          "example_en": "Please walk slowly.",
+          "example_cn": "请慢慢走。",
+          "syllable": "slow-ly",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/slowly-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/slowly-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-fast",
+          "word": "fast",
+          "ipa": "/fɑːst/",
+          "ipa_us": "/fæst/",
+          "pos": "adv.",
+          "cn": [
+            "快速地"
+          ],
+          "example_en": "Don't run too fast.",
+          "example_cn": "不要跑太快。",
+          "syllable": "fast",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/fast-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/fast-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-street",
+          "word": "street",
+          "ipa": "/striːt/",
+          "ipa_us": "/striːt/",
+          "pos": "n.",
+          "cn": [
+            "街道"
+          ],
+          "example_en": "We cross the street here.",
+          "example_cn": "我们在这里过马路。",
+          "syllable": "street",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/street-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/street-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-light",
+          "word": "light",
+          "ipa": "/laɪt/",
+          "ipa_us": "/laɪt/",
+          "pos": "n.",
+          "cn": [
+            "灯",
+            "光线"
+          ],
+          "example_en": "Wait for the green light.",
+          "example_cn": "等绿灯。",
+          "syllable": "light",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/light-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/light-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u2-again",
+          "word": "again",
+          "ipa": "/əˈɡen/",
+          "ipa_us": "/əˈɡen/",
+          "pos": "adv.",
+          "cn": [
+            "再一次"
+          ],
+          "example_en": "Please say it again.",
+          "example_cn": "请再说一遍。",
+          "syllable": "a-gain",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/again-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/again-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit Three Do Sports",
+      "words": [
+        {
+          "id": "BJ-4B-u3-fun",
+          "word": "fun",
+          "ipa": "/fʌn/",
+          "ipa_us": "/fʌn/",
+          "pos": "adj.",
+          "cn": [
+            "有趣的"
+          ],
+          "example_en": "The game is fun.",
+          "example_cn": "这个游戏很有趣。",
+          "syllable": "fun",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/fun-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/fun-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-game",
+          "word": "game",
+          "ipa": "/ɡeɪm/",
+          "ipa_us": "/ɡeɪm/",
+          "pos": "n.",
+          "cn": [
+            "游戏",
+            "比赛"
+          ],
+          "example_en": "Let's play a game.",
+          "example_cn": "我们来玩个游戏吧。",
+          "syllable": "game",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/game-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/game-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-be good at",
+          "word": "be good at",
+          "ipa": "/bi gʊd æt/",
+          "ipa_us": "/bi ɡʊd æt/",
+          "pos": "phr.",
+          "cn": [
+            "擅长"
+          ],
+          "example_en": "He is good at kung fu.",
+          "example_cn": "他擅长功夫。",
+          "syllable": "be good at",
+          "unit": 3,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/be_good_at-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/be_good_at-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-seventy",
+          "word": "seventy",
+          "ipa": "/ˈsev(ə)nti/",
+          "ipa_us": "/ˈsev(ə)nti/",
+          "pos": "num.",
+          "cn": [
+            "七十"
+          ],
+          "example_en": "My grandpa is seventy.",
+          "example_cn": "我爷爷七十岁。",
+          "syllable": "sev-en-ty",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/seventy-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/seventy-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-eighty",
+          "word": "eighty",
+          "ipa": "/ˈeɪti/",
+          "ipa_us": "/ˈeɪti/",
+          "pos": "n.",
+          "cn": [
+            "八十"
+          ],
+          "example_en": "There are eighty students.",
+          "example_cn": "有八十个学生。",
+          "syllable": "eight-y",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/eighty-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/eighty-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-ninety",
+          "word": "ninety",
+          "ipa": "/ˈnaɪnti/",
+          "ipa_us": "/ˈnaɪnti/",
+          "pos": "num.",
+          "cn": [
+            "九十"
+          ],
+          "example_en": "The book has ninety pages.",
+          "example_cn": "这本书有九十页。",
+          "syllable": "nine-ty",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/ninety-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/ninety-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-tired",
+          "word": "tired",
+          "ipa": "/ˈtaɪəd/",
+          "ipa_us": "/ˈtaɪərd/",
+          "pos": "adj.",
+          "cn": [
+            "疲惫的"
+          ],
+          "example_en": "I am tired after running.",
+          "example_cn": "跑完我累了。",
+          "syllable": "tir-ed",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/tired-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/tired-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-win",
+          "word": "win",
+          "ipa": "/wɪn/",
+          "ipa_us": "/wɪn/",
+          "pos": "v.",
+          "cn": [
+            "赢",
+            "获胜"
+          ],
+          "example_en": "Our team can win.",
+          "example_cn": "我们队能赢。",
+          "syllable": "win",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/win-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/win-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-hundred",
+          "word": "hundred",
+          "ipa": "/ˈhʌndrəd/",
+          "ipa_us": "/ˈhʌndrəd/",
+          "pos": "n.",
+          "cn": [
+            "一百"
+          ],
+          "example_en": "I can count to one hundred.",
+          "example_cn": "我能数到一百。",
+          "syllable": "hun-dred",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/hundred-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/hundred-us.mp3",
+          "image": "media/BJ-4B/images/hundred.jpg"
+        },
+        {
+          "id": "BJ-4B-u3-kung fu",
+          "word": "kung fu",
+          "ipa": "/,kʌŋ'fu:/",
+          "ipa_us": "/ˌkʌŋ ˈfuː/",
+          "pos": "n.",
+          "cn": [
+            "功夫"
+          ],
+          "example_en": "He does kung fu every day.",
+          "example_cn": "他每天练功夫。",
+          "syllable": "kung fu",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/kung_fu-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/kung_fu-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-leg",
+          "word": "leg",
+          "ipa": "/leɡ/",
+          "ipa_us": "/leɡ/",
+          "pos": "n.",
+          "cn": [
+            "腿"
+          ],
+          "example_en": "My leg hurts.",
+          "example_cn": "我的腿疼。",
+          "syllable": "leg",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/leg-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/leg-us.mp3",
+          "image": "media/BJ-4B/images/leg.jpg"
+        },
+        {
+          "id": "BJ-4B-u3-hurt",
+          "word": "hurt",
+          "ipa": "/hɜːt/",
+          "ipa_us": "/hɜːrt/",
+          "pos": "v.",
+          "cn": [
+            "受伤"
+          ],
+          "example_en": "My hand hurts.",
+          "example_cn": "我的手受伤了。",
+          "syllable": "hurt",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/hurt-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/hurt-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-badly",
+          "word": "badly",
+          "ipa": "/ˈbædli/",
+          "ipa_us": "/ˈbædli/",
+          "pos": "adv.",
+          "cn": [
+            "严重地"
+          ],
+          "example_en": "He fell badly.",
+          "example_cn": "他摔得很重。",
+          "syllable": "bad-ly",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/badly-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/badly-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-king",
+          "word": "king",
+          "ipa": "/kɪŋ/",
+          "ipa_us": "/kɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "国王",
+            "大王"
+          ],
+          "example_en": "The king is kind.",
+          "example_cn": "这位国王很善良。",
+          "syllable": "king",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/king-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/king-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-visit",
+          "word": "visit",
+          "ipa": "/ˈvɪzɪt/",
+          "ipa_us": "/ˈvɪzɪt/",
+          "pos": "v.",
+          "cn": [
+            "拜访",
+            "参观"
+          ],
+          "example_en": "Let's visit the Great Wall.",
+          "example_cn": "我们去游览长城吧。",
+          "syllable": "vis-it",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/visit-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/visit-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-the great wall",
+          "word": "the Great Wall",
+          "ipa": "/ðə greɪt wɔl/",
+          "ipa_us": "/ðə ɡreɪt wɔːl/",
+          "pos": "phr.",
+          "cn": [
+            "长城"
+          ],
+          "example_en": "The Great Wall is very long.",
+          "example_cn": "长城很长。",
+          "syllable": "the Great Wall",
+          "unit": 3,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/the_great_wall-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/the_great_wall-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-hero",
+          "word": "hero",
+          "ipa": "/ˈhɪərəʊ/",
+          "ipa_us": "/ˈhɪroʊ/",
+          "pos": "n.",
+          "cn": [
+            "英雄",
+            "崇拜的对象"
+          ],
+          "example_en": "He is my hero.",
+          "example_cn": "他是我的英雄。",
+          "syllable": "hero",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/hero-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/hero-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u3-him",
+          "word": "him",
+          "ipa": "/hɪm/",
+          "ipa_us": "/hɪm; ɪm/",
+          "pos": "pron.",
+          "cn": [
+            "他（宾格）"
+          ],
+          "example_en": "Give the ball to him.",
+          "example_cn": "把球给他。",
+          "syllable": "him",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/him-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/him-us.mp3"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit Five Celebrate Special Holidays",
+      "words": [
+        {
+          "id": "BJ-4B-u4-labour day",
+          "word": "Labour Day",
+          "ipa": "/ˈleɪbə(r) deɪ/",
+          "ipa_us": "/ˈleɪbər deɪ/",
+          "pos": "phr.",
+          "cn": [
+            "劳动节"
+          ],
+          "example_en": "We have a holiday on Labour Day.",
+          "example_cn": "劳动节我们放假。",
+          "syllable": "Labour Day",
+          "unit": 4,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/labour_day-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/labour_day-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-holiday",
+          "word": "holiday",
+          "ipa": "/ˈhɒlədeɪ/",
+          "ipa_us": "/ˈhɑːlədeɪ/",
+          "pos": "n.",
+          "cn": [
+            "假期",
+            "节日"
+          ],
+          "example_en": "I like the summer holiday.",
+          "example_cn": "我喜欢暑假。",
+          "syllable": "hol-i-day",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/holiday-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/holiday-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-may",
+          "word": "May",
+          "ipa": "/meɪ/",
+          "ipa_us": "/meɪ/",
+          "pos": "n.",
+          "cn": [
+            "五月"
+          ],
+          "example_en": "May is a warm month.",
+          "example_cn": "五月很暖和。",
+          "syllable": "May",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/may-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/may-us.mp3",
+          "image": "media/BJ-4B/images/may.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-chore",
+          "word": "chore",
+          "ipa": "/tʃɔː(r)/",
+          "ipa_us": "/tʃɔːr/",
+          "pos": "n.",
+          "cn": [
+            "家务"
+          ],
+          "example_en": "I do chores at home.",
+          "example_cn": "我在家做家务。",
+          "syllable": "chore",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/chore-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/chore-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-the usa",
+          "word": "the USA",
+          "ipa": "/ðə ˌjuː es ˈeɪ/",
+          "ipa_us": "/ðə ˌjuː es ˈeɪ/",
+          "pos": "phr.",
+          "cn": [
+            "美国"
+          ],
+          "example_en": "My uncle lives in the USA.",
+          "example_cn": "我叔叔住在美国。",
+          "syllable": "the USA",
+          "unit": 4,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/the_usa-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/the_usa-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-september",
+          "word": "September",
+          "ipa": "/sepˈtembə(r)/",
+          "ipa_us": "/sepˈtembər/",
+          "pos": "n.",
+          "cn": [
+            "九月"
+          ],
+          "example_en": "School begins in September.",
+          "example_cn": "九月开学。",
+          "syllable": "Sep-tem-ber",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/september-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/september-us.mp3",
+          "image": "media/BJ-4B/images/september.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-june",
+          "word": "June",
+          "ipa": "/dʒuːn/",
+          "ipa_us": "/dʒuːn/",
+          "pos": "n.",
+          "cn": [
+            "六月"
+          ],
+          "example_en": "June has thirty days.",
+          "example_cn": "六月有三十天。",
+          "syllable": "June",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/june-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/june-us.mp3",
+          "image": "media/BJ-4B/images/june.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-november",
+          "word": "November",
+          "ipa": "/nəʊˈvembə(r)/",
+          "ipa_us": "/noʊˈvembər/",
+          "pos": "n.",
+          "cn": [
+            "十一月"
+          ],
+          "example_en": "It is cold in November.",
+          "example_cn": "十一月很冷。",
+          "syllable": "No-vem-ber",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/november-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/november-us.mp3",
+          "image": "media/BJ-4B/images/november.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-canada",
+          "word": "Canada",
+          "ipa": "/ˈkænədə/",
+          "ipa_us": "/ˈkænədə/",
+          "pos": "n.",
+          "cn": [
+            "加拿大"
+          ],
+          "example_en": "Canada is a big country.",
+          "example_cn": "加拿大是个大国。",
+          "syllable": "Cana-da",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/canada-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/canada-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-often",
+          "word": "often",
+          "ipa": "/ˈɒf(ə)n/",
+          "ipa_us": "/ˈɔːf(ə)n/",
+          "pos": "adv.",
+          "cn": [
+            "经常"
+          ],
+          "example_en": "We often go to the cinema.",
+          "example_cn": "我们经常去看电影。",
+          "syllable": "of-ten",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/often-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/often-us.mp3",
+          "image": "media/BJ-4B/images/often.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-cinema",
+          "word": "cinema",
+          "ipa": "/ˈsɪnəmə/",
+          "ipa_us": "/ˈsɪnəmə/",
+          "pos": "n.",
+          "cn": [
+            "电影院"
+          ],
+          "example_en": "The cinema is near my home.",
+          "example_cn": "电影院离我家很近。",
+          "syllable": "cin-e-ma",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/cinema-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/cinema-us.mp3",
+          "image": "media/BJ-4B/images/cinema.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-zoo",
+          "word": "zoo",
+          "ipa": "/zuː/",
+          "ipa_us": "/zuː/",
+          "pos": "n.",
+          "cn": [
+            "动物园"
+          ],
+          "example_en": "We see pandas at the zoo.",
+          "example_cn": "我们在动物园看熊猫。",
+          "syllable": "zoo",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/zoo-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/zoo-us.mp3",
+          "image": "media/BJ-4B/images/zoo.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-national day",
+          "word": "National Day",
+          "ipa": "/ˈnæʃnəl deɪ/",
+          "ipa_us": "/ˈnæʃənəl deɪ/",
+          "pos": "n.",
+          "cn": [
+            "国庆节"
+          ],
+          "example_en": "National Day is on October 1st.",
+          "example_cn": "国庆节在十月一日。",
+          "syllable": "Na-tion-al Day",
+          "unit": 4,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/national_day-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/national_day-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-october",
+          "word": "October",
+          "ipa": "/ɒkˈtəʊbə(r)/",
+          "ipa_us": "/ɑːkˈtoʊbər/",
+          "pos": "n.",
+          "cn": [
+            "十月"
+          ],
+          "example_en": "We fly kites in October.",
+          "example_cn": "十月我们放风筝。",
+          "syllable": "Oc-to-ber",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/october-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/october-us.mp3",
+          "image": "media/BJ-4B/images/october.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-flag",
+          "word": "flag",
+          "ipa": "/flæɡ/",
+          "ipa_us": "/flæɡ/",
+          "pos": "n.",
+          "cn": [
+            "旗",
+            "旗帜"
+          ],
+          "example_en": "I see a red flag.",
+          "example_cn": "我看见一面红旗。",
+          "syllable": "flag",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/flag-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/flag-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-watch",
+          "word": "watch",
+          "ipa": "/wɒtʃ/",
+          "ipa_us": "/wɑːtʃ/",
+          "pos": "v.",
+          "cn": [
+            "看",
+            "观看"
+          ],
+          "example_en": "We watch a film at home.",
+          "example_cn": "我们在家看电影。",
+          "syllable": "watch",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/watch-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/watch-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-early",
+          "word": "early",
+          "ipa": "/ˈɜːli/",
+          "ipa_us": "/ˈɜːrli/",
+          "pos": "adj.",
+          "cn": [
+            "早的",
+            "早期的"
+          ],
+          "example_en": "I get up early every day.",
+          "example_cn": "我每天起得很早。",
+          "syllable": "ear-ly",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/early-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/early-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-special",
+          "word": "special",
+          "ipa": "/ˈspeʃ(ə)l/",
+          "ipa_us": "/ˈspeʃ(ə)l/",
+          "pos": "adj.",
+          "cn": [
+            "特别的"
+          ],
+          "example_en": "Today is a special day.",
+          "example_cn": "今天是特别的一天。",
+          "syllable": "spe-cial",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/special-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/special-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-water-splashing festival",
+          "word": "Water-Splashing Festival",
+          "ipa": "/ˈwɔːtə(r) ˈsplæʃɪŋ ˈfestɪvl/",
+          "ipa_us": "/ˈwɔːtər ˈsplæʃɪŋ ˈfestəvəl/",
+          "pos": "phr.",
+          "cn": [
+            "泼水节"
+          ],
+          "example_en": "We sing and dance at the Water-Splashing Festival.",
+          "example_cn": "泼水节我们唱歌跳舞。",
+          "syllable": "Wa-ter-Splash-ing Fes-ti-val",
+          "unit": 4,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/water_splashing_festival-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/water_splashing_festival-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-april",
+          "word": "April",
+          "ipa": "/ˈeɪprəl/",
+          "ipa_us": "/ˈeɪprəl/",
+          "pos": "n.",
+          "cn": [
+            "四月"
+          ],
+          "example_en": "It often rains in April.",
+          "example_cn": "四月经常下雨。",
+          "syllable": "A-pril",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/april-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/april-us.mp3",
+          "image": "media/BJ-4B/images/april.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-inner mongolia",
+          "word": "Inner Mongolia",
+          "ipa": "/ˈɪnə(r) mɒŋˈɡəʊliə/",
+          "ipa_us": "/ˈɪnər mɑːŋˈɡoʊliə/",
+          "pos": "n.",
+          "cn": [
+            "内蒙古"
+          ],
+          "example_en": "We visit Inner Mongolia in July.",
+          "example_cn": "七月我们去内蒙古。",
+          "syllable": "In-ner Mon-go-lia",
+          "unit": 4,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/inner_mongolia-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/inner_mongolia-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-naadam",
+          "word": "Naadam",
+          "ipa": "/ˈnɑːdəm/",
+          "ipa_us": "/ˈnɑːdəm/",
+          "pos": "n.",
+          "cn": [
+            "那达慕"
+          ],
+          "example_en": "Naadam is a big festival.",
+          "example_cn": "那达慕是个大节日。",
+          "syllable": "Na-dam",
+          "unit": 4,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/naadam-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/naadam-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u4-july",
+          "word": "July",
+          "ipa": "/dʒʊˈlaɪ/",
+          "ipa_us": "/dʒʊˈlaɪ/",
+          "pos": "n.",
+          "cn": [
+            "七月"
+          ],
+          "example_en": "July is hot here.",
+          "example_cn": "这里七月很热。",
+          "syllable": "Ju-ly",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/july-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/july-us.mp3",
+          "image": "media/BJ-4B/images/july.jpg"
+        },
+        {
+          "id": "BJ-4B-u4-august",
+          "word": "August",
+          "ipa": "/ɔːˈɡʌst/",
+          "ipa_us": "/ɔːˈɡʌst/",
+          "pos": "n.",
+          "cn": [
+            "八月"
+          ],
+          "example_en": "We go swimming in August.",
+          "example_cn": "八月我们去游泳。",
+          "syllable": "Au-gust",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/august-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/august-us.mp3",
+          "image": "media/BJ-4B/images/august.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit Six Enjoy a Happy Life",
+      "words": [
+        {
+          "id": "BJ-4B-u5-grandma",
+          "word": "grandma",
+          "ipa": "/ˈɡrænmɑː/",
+          "ipa_us": "/ˈɡrænmɑː/",
+          "pos": "n.",
+          "cn": [
+            "奶奶",
+            "外婆"
+          ],
+          "example_en": "My grandma makes tea for us.",
+          "example_cn": "我奶奶给我们泡茶。",
+          "syllable": "grand-ma",
+          "unit": 5,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/grandma-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/grandma-us.mp3",
+          "image": "media/BJ-4B/images/grandma.jpg"
+        },
+        {
+          "id": "BJ-4B-u5-dear",
+          "word": "dear",
+          "ipa": "/dɪə(r)/",
+          "ipa_us": "/dɪr/",
+          "pos": "adj.",
+          "cn": [
+            "亲爱的"
+          ],
+          "example_en": "Dear Mum, thank you for your help.",
+          "example_cn": "亲爱的妈妈，谢谢你的帮助。",
+          "syllable": "dear",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/dear-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/dear-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-grandpa",
+          "word": "grandpa",
+          "ipa": "/ˈɡrænpɑː/",
+          "ipa_us": "/ˈɡrænpɑː/",
+          "pos": "n.",
+          "cn": [
+            "爷爷",
+            "外公"
+          ],
+          "example_en": "My grandpa likes planting flowers.",
+          "example_cn": "我爷爷喜欢种花。",
+          "syllable": "grand-pa",
+          "unit": 5,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/grandpa-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/grandpa-us.mp3",
+          "image": "media/BJ-4B/images/grandpa.jpg"
+        },
+        {
+          "id": "BJ-4B-u5-plant",
+          "word": "plant",
+          "ipa": "/plɑːnt/",
+          "ipa_us": "/plænt/",
+          "pos": "n.",
+          "cn": [
+            "植物",
+            "种植"
+          ],
+          "example_en": "We plant trees in spring.",
+          "example_cn": "我们春天种树。",
+          "syllable": "plant",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/plant-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/plant-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-kitchen",
+          "word": "kitchen",
+          "ipa": "/ˈkɪtʃɪn/",
+          "ipa_us": "/ˈkɪtʃɪn/",
+          "pos": "n.",
+          "cn": [
+            "厨房"
+          ],
+          "example_en": "Mum is in the kitchen.",
+          "example_cn": "妈妈在厨房里。",
+          "syllable": "kit-chen",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/kitchen-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/kitchen-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-weekend",
+          "word": "weekend",
+          "ipa": "/ˌwiːkˈend; ˈwiːkend/",
+          "ipa_us": "/ˈwiːkend/",
+          "pos": "n.",
+          "cn": [
+            "周末"
+          ],
+          "example_en": "We visit my grandma on the weekend.",
+          "example_cn": "周末我们去看奶奶。",
+          "syllable": "week-end",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/weekend-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/weekend-us.mp3",
+          "image": "media/BJ-4B/images/weekend.jpg"
+        },
+        {
+          "id": "BJ-4B-u5-people",
+          "word": "people",
+          "ipa": "/ˈpiːp(ə)l/",
+          "ipa_us": "/ˈpiːp(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "人们",
+            "人"
+          ],
+          "example_en": "Many people like tea.",
+          "example_cn": "很多人喜欢茶。",
+          "syllable": "peo-ple",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/people-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/people-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-they",
+          "word": "they",
+          "ipa": "/ðeɪ/",
+          "ipa_us": "/ðeɪ/",
+          "pos": "pron.",
+          "cn": [
+            "他们",
+            "她们"
+          ],
+          "example_en": "They are my parents.",
+          "example_cn": "他们是我的父母。",
+          "syllable": "they",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/they-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/they-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-sky",
+          "word": "sky",
+          "ipa": "/skaɪ/",
+          "ipa_us": "/skaɪ/",
+          "pos": "n.",
+          "cn": [
+            "天空",
+            "天"
+          ],
+          "example_en": "The sky is blue today.",
+          "example_cn": "今天天空很蓝。",
+          "syllable": "sky",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/sky-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/sky-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-fly",
+          "word": "fly",
+          "ipa": "/flaɪ/",
+          "ipa_us": "/flaɪ/",
+          "pos": "v.",
+          "cn": [
+            "飞",
+            "飞行"
+          ],
+          "example_en": "Birds fly in the sky.",
+          "example_cn": "鸟在天上飞。",
+          "syllable": "fly",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/fly-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/fly-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-put",
+          "word": "put",
+          "ipa": "/pʊt/",
+          "ipa_us": "/pʊt/",
+          "pos": "v.",
+          "cn": [
+            "放",
+            "安置"
+          ],
+          "example_en": "Put the tea on the table.",
+          "example_cn": "把茶放在桌上。",
+          "syllable": "put",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/put-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/put-us.mp3",
+          "image": "media/BJ-4B/images/put.jpg"
+        },
+        {
+          "id": "BJ-4B-u5-role",
+          "word": "role",
+          "ipa": "/rəʊl/",
+          "ipa_us": "/roʊl/",
+          "pos": "n.",
+          "cn": [
+            "角色",
+            "作用"
+          ],
+          "example_en": "She plays the role of a rabbit.",
+          "example_cn": "她扮演兔子的角色。",
+          "syllable": "role",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/role-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/role-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-paint",
+          "word": "paint",
+          "ipa": "/peɪnt/",
+          "ipa_us": "/peɪnt/",
+          "pos": "v.",
+          "cn": [
+            "画",
+            "描绘"
+          ],
+          "example_en": "He paints a picture of the sky.",
+          "example_cn": "他画了一幅天空的画。",
+          "syllable": "paint",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/paint-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/paint-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-funny",
+          "word": "funny",
+          "ipa": "/ˈfʌni/",
+          "ipa_us": "/ˈfʌni/",
+          "pos": "adj.",
+          "cn": [
+            "滑稽的",
+            "好笑的"
+          ],
+          "example_en": "The story is funny.",
+          "example_cn": "这个故事很滑稽。",
+          "syllable": "fun-ny",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/funny-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/funny-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-brave",
+          "word": "brave",
+          "ipa": "/breɪv/",
+          "ipa_us": "/breɪv/",
+          "pos": "adj.",
+          "cn": [
+            "勇敢的"
+          ],
+          "example_en": "The boy is brave.",
+          "example_cn": "这个男孩很勇敢。",
+          "syllable": "brave",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/brave-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/brave-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-enjoy",
+          "word": "enjoy",
+          "ipa": "/ɪnˈdʒɔɪ/",
+          "ipa_us": "/ɪnˈdʒɔɪ/",
+          "pos": "v.",
+          "cn": [
+            "喜爱",
+            "享受"
+          ],
+          "example_en": "We enjoy the tea together.",
+          "example_cn": "我们一起享受茶。",
+          "syllable": "en-joy",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/enjoy-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/enjoy-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-world",
+          "word": "world",
+          "ipa": "/wɜːld/",
+          "ipa_us": "/wɜːrld/",
+          "pos": "n.",
+          "cn": [
+            "世界"
+          ],
+          "example_en": "Tea is popular in the world.",
+          "example_cn": "茶在世界上很受欢迎。",
+          "syllable": "world",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/world-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/world-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-woman",
+          "word": "woman",
+          "ipa": "/ˈwʊmən/",
+          "ipa_us": "/ˈwʊmən/",
+          "pos": "n.",
+          "cn": [
+            "成年女子",
+            "女人"
+          ],
+          "example_en": "The woman is my aunt.",
+          "example_cn": "那位女士是我姑姑。",
+          "syllable": "wom-an",
+          "unit": 5,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/woman-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/woman-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u5-tea",
+          "word": "tea",
+          "ipa": "/tiː/",
+          "ipa_us": "/tiː/",
+          "pos": "n.",
+          "cn": [
+            "茶",
+            "茶叶"
+          ],
+          "example_en": "I drink tea after dinner.",
+          "example_cn": "晚饭后我喝茶。",
+          "syllable": "tea",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/tea-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/tea-us.mp3",
+          "image": "media/BJ-4B/images/tea.jpg"
+        },
+        {
+          "id": "BJ-4B-u5-rabbit",
+          "word": "rabbit",
+          "ipa": "/ˈræbɪt/",
+          "ipa_us": "/ˈræbɪt/",
+          "pos": "n.",
+          "cn": [
+            "兔子"
+          ],
+          "example_en": "The rabbit is white.",
+          "example_cn": "兔子是白色的。",
+          "syllable": "rab-bit",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/rabbit-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/rabbit-us.mp3",
+          "image": "media/BJ-4B/images/rabbit.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit Seven Welcome to Our Community",
+      "words": [
+        {
+          "id": "BJ-4B-u6-glad",
+          "word": "glad",
+          "ipa": "/ɡlæd/",
+          "ipa_us": "/ɡlæd/",
+          "pos": "adj.",
+          "cn": [
+            "高兴的",
+            "满意的"
+          ],
+          "example_en": "I am glad to see you.",
+          "example_cn": "见到你我很高兴。",
+          "syllable": "glad",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/glad-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/glad-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-need",
+          "word": "need",
+          "ipa": "/niːd/",
+          "ipa_us": "/niːd/",
+          "pos": "v.",
+          "cn": [
+            "需要"
+          ],
+          "example_en": "I need a new pen.",
+          "example_cn": "我需要一支新笔。",
+          "syllable": "need",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/need-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/need-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-buy",
+          "word": "buy",
+          "ipa": "/baɪ/",
+          "ipa_us": "/baɪ/",
+          "pos": "v.",
+          "cn": [
+            "买",
+            "购买"
+          ],
+          "example_en": "Let's buy some fruit.",
+          "example_cn": "我们买些水果吧。",
+          "syllable": "buy",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/buy-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/buy-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-tell",
+          "word": "tell",
+          "ipa": "/tel/",
+          "ipa_us": "/tel/",
+          "pos": "v.",
+          "cn": [
+            "告诉",
+            "讲述"
+          ],
+          "example_en": "Tell me the way, please.",
+          "example_cn": "请告诉我去路怎么走。",
+          "syllable": "tell",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/tell-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/tell-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-way",
+          "word": "way",
+          "ipa": "/weɪ/",
+          "ipa_us": "/weɪ/",
+          "pos": "n.",
+          "cn": [
+            "路",
+            "道路",
+            "方法"
+          ],
+          "example_en": "This way goes to the shop.",
+          "example_cn": "这条路通向商店。",
+          "syllable": "way",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/way-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/way-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-shop",
+          "word": "shop",
+          "ipa": "/ʃɒp/",
+          "ipa_us": "/ʃɑːp/",
+          "pos": "n.",
+          "cn": [
+            "商店"
+          ],
+          "example_en": "The shop is near my home.",
+          "example_cn": "商店在我家附近。",
+          "syllable": "shop",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/shop-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/shop-us.mp3",
+          "image": "media/BJ-4B/images/shop.jpg"
+        },
+        {
+          "id": "BJ-4B-u6-near",
+          "word": "near",
+          "ipa": "/nɪə(r)/",
+          "ipa_us": "/nɪr/",
+          "pos": "adv.",
+          "cn": [
+            "在……附近"
+          ],
+          "example_en": "My school is near.",
+          "example_cn": "我的学校很近。",
+          "syllable": "near",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/near-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/near-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-front",
+          "word": "front",
+          "ipa": "/frʌnt/",
+          "ipa_us": "/frʌnt/",
+          "pos": "n.",
+          "cn": [
+            "前面的",
+            "前面"
+          ],
+          "example_en": "There is a big tree in front.",
+          "example_cn": "前面有一棵大树。",
+          "syllable": "front",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/front-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/front-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-in front of",
+          "word": "in front of",
+          "ipa": "/ɪn frʌnt əv/",
+          "ipa_us": "/ɪn frʌnt ʌv/",
+          "pos": "phr.",
+          "cn": [
+            "在……前面"
+          ],
+          "example_en": "The shop is in front of the school.",
+          "example_cn": "商店在学校前面。",
+          "syllable": "in front of",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/in_front_of-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/in_front_of-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-building",
+          "word": "building",
+          "ipa": "/ˈbɪldɪŋ/",
+          "ipa_us": "/ˈbɪldɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "房子"
+          ],
+          "example_en": "That building is tall.",
+          "example_cn": "那座楼很高。",
+          "syllable": "build-ing",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/building-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/building-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-far",
+          "word": "far",
+          "ipa": "/fɑː(r)/",
+          "ipa_us": "/fɑːr/",
+          "pos": "adv.",
+          "cn": [
+            "较远的"
+          ],
+          "example_en": "The zoo is far from here.",
+          "example_cn": "动物园离这里很远。",
+          "syllable": "far",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/far-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/far-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-robot",
+          "word": "robot",
+          "ipa": "/ˈrəʊbɒt/",
+          "ipa_us": "/ˈroʊbɑːt/",
+          "pos": "n.",
+          "cn": [
+            "机器人"
+          ],
+          "example_en": "The robot can help us.",
+          "example_cn": "机器人能帮我们。",
+          "syllable": "ro-bot",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/robot-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/robot-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-know",
+          "word": "know",
+          "ipa": "/nəʊ/",
+          "ipa_us": "/noʊ/",
+          "pos": "v.",
+          "cn": [
+            "知道",
+            "认识到"
+          ],
+          "example_en": "I know the way.",
+          "example_cn": "我知道怎么走。",
+          "syllable": "know",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/know-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/know-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-third",
+          "word": "third",
+          "ipa": "/θɜːd/",
+          "ipa_us": "/θɜːrd/",
+          "pos": "num.",
+          "cn": [
+            "第三",
+            "第三的"
+          ],
+          "example_en": "My classroom is on the third floor.",
+          "example_cn": "我的教室在三楼。",
+          "syllable": "third",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/third-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/third-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-shelf",
+          "word": "shelf",
+          "ipa": "/ʃelf/",
+          "ipa_us": "/ʃelf/",
+          "pos": "n.",
+          "cn": [
+            "架子"
+          ],
+          "example_en": "The books are on the shelf.",
+          "example_cn": "书在架子上。",
+          "syllable": "shelf",
+          "unit": 6,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/shelf-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/shelf-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-letter",
+          "word": "letter",
+          "ipa": "/ˈletə(r)/",
+          "ipa_us": "/ˈletər/",
+          "pos": "n.",
+          "cn": [
+            "字母",
+            "信"
+          ],
+          "example_en": "The word has six letters.",
+          "example_cn": "这个词有六个字母。",
+          "syllable": "let-ter",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/letter-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/letter-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-second",
+          "word": "second",
+          "ipa": "/ˈsekənd/",
+          "ipa_us": "/ˈsekənd/",
+          "pos": "num.",
+          "cn": [
+            "第二",
+            "第二的"
+          ],
+          "example_en": "My room is on the second floor.",
+          "example_cn": "我的房间在二楼。",
+          "syllable": "sec-ond",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/second-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/second-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-beside",
+          "word": "beside",
+          "ipa": "/bɪˈsaɪd/",
+          "ipa_us": "/bɪˈsaɪd/",
+          "pos": "prep.",
+          "cn": [
+            "在……旁边"
+          ],
+          "example_en": "The bank is beside the shop.",
+          "example_cn": "银行在商店旁边。",
+          "syllable": "be-side",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/beside-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/beside-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-playground",
+          "word": "playground",
+          "ipa": "/ˈpleɪɡraʊnd/",
+          "ipa_us": "/ˈpleɪɡraʊnd/",
+          "pos": "n.",
+          "cn": [
+            "操场",
+            "活动场所"
+          ],
+          "example_en": "We play on the playground.",
+          "example_cn": "我们在操场上玩。",
+          "syllable": "play-ground",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/playground-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/playground-us.mp3",
+          "image": "media/BJ-4B/images/playground.jpg"
+        },
+        {
+          "id": "BJ-4B-u6-centre",
+          "word": "centre",
+          "ipa": "/ˈsentə(r)/",
+          "ipa_us": "/ˈsentər/",
+          "pos": "n.",
+          "cn": [
+            "中心"
+          ],
+          "example_en": "The shop is in the centre of the community.",
+          "example_cn": "商店在社区中心。",
+          "syllable": "cen-tre",
+          "unit": 6,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/centre-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/centre-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-smart",
+          "word": "smart",
+          "ipa": "/smɑːt/",
+          "ipa_us": "/smɑːrt/",
+          "pos": "adj.",
+          "cn": [
+            "智能的",
+            "聪明的"
+          ],
+          "example_en": "This is a smart robot.",
+          "example_cn": "这是一个智能机器人。",
+          "syllable": "smart",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/smart-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/smart-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-community",
+          "word": "community",
+          "ipa": "/kəˈmjuːnəti/",
+          "ipa_us": "/kəˈmjuːnəti/",
+          "pos": "n.",
+          "cn": [
+            "社区"
+          ],
+          "example_en": "Our community is clean.",
+          "example_cn": "我们社区很干净。",
+          "syllable": "com-mu-ni-ty",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/community-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/community-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-themselves",
+          "word": "themselves",
+          "ipa": "/ðəmˈselvz/",
+          "ipa_us": "/ðəmˈselvz/",
+          "pos": "pron.",
+          "cn": [
+            "他（她",
+            "它）们自己"
+          ],
+          "example_en": "They do the chores themselves.",
+          "example_cn": "他们自己做家务。",
+          "syllable": "them-selves",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/themselves-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/themselves-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-dark",
+          "word": "dark",
+          "ipa": "/dɑːk/",
+          "ipa_us": "/dɑːrk/",
+          "pos": "adj.",
+          "cn": [
+            "黑暗的"
+          ],
+          "example_en": "It is dark at night.",
+          "example_cn": "夜里很黑。",
+          "syllable": "dark",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/dark-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/dark-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-toilet",
+          "word": "toilet",
+          "ipa": "/ˈtɔɪlət/",
+          "ipa_us": "/ˈtɔɪlət/",
+          "pos": "n.",
+          "cn": [
+            "马桶",
+            "卫生间"
+          ],
+          "example_en": "The toilet is clean.",
+          "example_cn": "厕所很干净。",
+          "syllable": "toi-let",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/toilet-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/toilet-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-between",
+          "word": "between",
+          "ipa": "/bɪˈtwiːn/",
+          "ipa_us": "/bɪˈtwiːn/",
+          "pos": "prep.",
+          "cn": [
+            "在……之间"
+          ],
+          "example_en": "The shop is between the bank and the school.",
+          "example_cn": "商店在银行和学校之间。",
+          "syllable": "be-tween",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/between-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/between-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-supermarket",
+          "word": "supermarket",
+          "ipa": "/ˈsuːpəmɑːkɪt/",
+          "ipa_us": "/ˈsuːpərmɑːrkɪt/",
+          "pos": "n.",
+          "cn": [
+            "超市"
+          ],
+          "example_en": "We buy food in the supermarket.",
+          "example_cn": "我们在超市买食物。",
+          "syllable": "su-per-mar-ket",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/supermarket-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/supermarket-us.mp3"
+        },
+        {
+          "id": "BJ-4B-u6-quickly",
+          "word": "quickly",
+          "ipa": "/ˈkwɪkli/",
+          "ipa_us": "/ˈkwɪkli/",
+          "pos": "adv.",
+          "cn": [
+            "快速地"
+          ],
+          "example_en": "He walks quickly.",
+          "example_cn": "他走得很快。",
+          "syllable": "quick-ly",
+          "unit": 6,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "4年级下",
+            "L1",
+            "词表",
+            "BJ-4B"
+          ],
+          "audio_uk": "media/BJ-4B/audio/quickly-uk.mp3",
+          "audio_us": "media/BJ-4B/audio/quickly-us.mp3"
+        }
+      ]
+    }
+  ],
+  "_note": "源：英语朗读宝 bjb_danci 页面（含 Unit 标记，已据此分组）+ Youdao jsonapi 补音标/词性/例句；词典无词条时用 CMU 词典按词拼读（ipa_source=cmu）。"
+}

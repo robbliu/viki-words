@@ -1,0 +1,1056 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-1B",
+    "publisher": "北京版",
+    "grade": 1,
+    "term": 2,
+    "level": "PRE",
+    "year": 2024,
+    "title": "1年级下"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "全册",
+      "words": [
+        {
+          "id": "BJ-1B-u1-how are you today",
+          "word": "how are you today",
+          "ipa": "/haʊ ɑː(r) juː təˈdeɪ/",
+          "ipa_us": "/haʊ ɑː(r) juː təˈdeɪ/",
+          "pos": "phr.",
+          "cn": [
+            "今天还好吗"
+          ],
+          "example_en": "How are you today?",
+          "example_cn": "你今天好吗？",
+          "syllable": "",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/how_are_you_today-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/how_are_you_today-us.mp3",
+          "image": "media/BJ-1B/images/how_are_you_today.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-fine",
+          "word": "fine",
+          "ipa": "/faɪn/",
+          "ipa_us": "/faɪn/",
+          "pos": "adj.",
+          "cn": [
+            "很好"
+          ],
+          "example_en": "I'm fine, thank you.",
+          "example_cn": "我很好，谢谢。",
+          "syllable": "fine",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/fine-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/fine-us.mp3",
+          "image": "media/BJ-1B/images/fine.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-one",
+          "word": "one",
+          "ipa": "/wʌn/",
+          "ipa_us": "/wʌn/",
+          "pos": "num.",
+          "cn": [
+            "一"
+          ],
+          "example_en": "I can see one bird.",
+          "example_cn": "我能看见一只鸟。",
+          "syllable": "one",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/one-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/one-us.mp3",
+          "image": "media/BJ-1B/images/one.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-two",
+          "word": "two",
+          "ipa": "/tuː/",
+          "ipa_us": "/tuː/",
+          "pos": "num.",
+          "cn": [
+            "二"
+          ],
+          "example_en": "I can see two cats.",
+          "example_cn": "我能看见两只猫。",
+          "syllable": "two",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/two-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/two-us.mp3",
+          "image": "media/BJ-1B/images/two.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-three",
+          "word": "three",
+          "ipa": "/θriː/",
+          "ipa_us": "/θriː/",
+          "pos": "num.",
+          "cn": [
+            "三"
+          ],
+          "example_en": "I have three books.",
+          "example_cn": "我有三本书。",
+          "syllable": "three",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/three-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/three-us.mp3",
+          "image": "media/BJ-1B/images/three.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-four",
+          "word": "four",
+          "ipa": "/fɔː(r)/",
+          "ipa_us": "/fɔːr/",
+          "pos": "num.",
+          "cn": [
+            "四"
+          ],
+          "example_en": "There are four balls.",
+          "example_cn": "这里有四个球。",
+          "syllable": "four",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/four-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/four-us.mp3",
+          "image": "media/BJ-1B/images/four.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-five",
+          "word": "five",
+          "ipa": "/faɪv/",
+          "ipa_us": "/faɪv/",
+          "pos": "num.",
+          "cn": [
+            "五"
+          ],
+          "example_en": "I have five fingers.",
+          "example_cn": "我有五根手指。",
+          "syllable": "five",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/five-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/five-us.mp3",
+          "image": "media/BJ-1B/images/five.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-six",
+          "word": "six",
+          "ipa": "/sɪks/",
+          "ipa_us": "/sɪks/",
+          "pos": "num.",
+          "cn": [
+            "六"
+          ],
+          "example_en": "My sister is six.",
+          "example_cn": "我妹妹六岁。",
+          "syllable": "six",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/six-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/six-us.mp3",
+          "image": "media/BJ-1B/images/six.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-seven",
+          "word": "seven",
+          "ipa": "/ˈsev(ə)n/",
+          "ipa_us": "/ˈsev(ə)n/",
+          "pos": "num.",
+          "cn": [
+            "七"
+          ],
+          "example_en": "We have seven apples.",
+          "example_cn": "我们有七个苹果。",
+          "syllable": "sev-en",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/seven-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/seven-us.mp3",
+          "image": "media/BJ-1B/images/seven.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-eight",
+          "word": "eight",
+          "ipa": "/eɪt/",
+          "ipa_us": "/eɪt/",
+          "pos": "num.",
+          "cn": [
+            "八"
+          ],
+          "example_en": "The cake has eight candles.",
+          "example_cn": "蛋糕上有八根蜡烛。",
+          "syllable": "eight",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/eight-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/eight-us.mp3",
+          "image": "media/BJ-1B/images/eight.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-nine",
+          "word": "nine",
+          "ipa": "/naɪn/",
+          "ipa_us": "/naɪn/",
+          "pos": "n.",
+          "cn": [
+            "九"
+          ],
+          "example_en": "I go to bed at nine.",
+          "example_cn": "我九点睡觉。",
+          "syllable": "nine",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/nine-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/nine-us.mp3",
+          "image": "media/BJ-1B/images/nine.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-ten",
+          "word": "ten",
+          "ipa": "/ten/",
+          "ipa_us": "/ten/",
+          "pos": "num.",
+          "cn": [
+            "十"
+          ],
+          "example_en": "Let's count to ten.",
+          "example_cn": "我们数到十吧。",
+          "syllable": "ten",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/ten-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/ten-us.mp3",
+          "image": "media/BJ-1B/images/ten.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-panda",
+          "word": "panda",
+          "ipa": "/ˈpændə/",
+          "ipa_us": "/ˈpændə/",
+          "pos": "n.",
+          "cn": [
+            "熊猫"
+          ],
+          "example_en": "The panda is black and white.",
+          "example_cn": "熊猫是黑白相间的。",
+          "syllable": "pan-da",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/panda-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/panda-us.mp3",
+          "image": "media/BJ-1B/images/panda.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-panda house",
+          "word": "Panda House",
+          "ipa": "/ˈpændə haʊs/",
+          "ipa_us": "/ˈpændə haʊs/",
+          "pos": "phr.",
+          "cn": [
+            "熊猫馆"
+          ],
+          "example_en": "Let's go to the Panda House.",
+          "example_cn": "我们去熊猫馆吧。",
+          "syllable": "Pan-da House",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/panda_house-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/panda_house-us.mp3",
+          "image": "media/BJ-1B/images/panda_house.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-run",
+          "word": "run",
+          "ipa": "/rʌn/",
+          "ipa_us": "/rʌn/",
+          "pos": "v.",
+          "cn": [
+            "跑",
+            "奔跑"
+          ],
+          "example_en": "I can run fast.",
+          "example_cn": "我跑得很快。",
+          "syllable": "run",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/run-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/run-us.mp3",
+          "image": "media/BJ-1B/images/run.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-fly a kite",
+          "word": "fly a kite",
+          "ipa": "/flaɪ ə kaɪt/",
+          "ipa_us": "/flaɪ ə kaɪt/",
+          "pos": "phr.",
+          "cn": [
+            "放风筝"
+          ],
+          "example_en": "Let's fly a kite in the park.",
+          "example_cn": "我们去公园放风筝吧。",
+          "syllable": "fly a kite",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/fly_a_kite-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/fly_a_kite-us.mp3",
+          "image": "media/BJ-1B/images/fly_a_kite.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-sing and dance",
+          "word": "sing and dance",
+          "ipa": "/sɪŋ ənd dæns/",
+          "ipa_us": "/sɪŋ ænd; ənd dæns/",
+          "pos": "phr.",
+          "cn": [
+            "唱歌跳舞"
+          ],
+          "example_en": "We sing and dance at the party.",
+          "example_cn": "我们在聚会上唱歌跳舞。",
+          "syllable": "sing and dance",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/sing_and_dance-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/sing_and_dance-us.mp3",
+          "image": "media/BJ-1B/images/sing_and_dance.jpg",
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BJ-1B-u1-jump",
+          "word": "jump",
+          "ipa": "/dʒʌmp/",
+          "ipa_us": "/dʒʌmp/",
+          "pos": "v.",
+          "cn": [
+            "跳",
+            "跃"
+          ],
+          "example_en": "The rabbit can jump.",
+          "example_cn": "兔子会跳。",
+          "syllable": "jump",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/jump-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/jump-us.mp3",
+          "image": "media/BJ-1B/images/jump.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-swim",
+          "word": "swim",
+          "ipa": "/swɪm/",
+          "ipa_us": "/swɪm/",
+          "pos": "v.",
+          "cn": [
+            "游泳"
+          ],
+          "example_en": "I can swim in the river.",
+          "example_cn": "我会在河里游泳。",
+          "syllable": "swim",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/swim-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/swim-us.mp3",
+          "image": "media/BJ-1B/images/swim.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-i'm hungry",
+          "word": "I'm hungry",
+          "ipa": "/aɪm ˈhʌŋɡri/",
+          "ipa_us": "/aɪm ˈhʌŋɡri/",
+          "pos": "phr.",
+          "cn": [
+            "我饿了"
+          ],
+          "example_en": "I'm hungry. Let's eat!",
+          "example_cn": "我饿了，我们吃饭吧！",
+          "syllable": "I'm hun-gry",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/i_m_hungry-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/i_m_hungry-us.mp3",
+          "image": "media/BJ-1B/images/i_m_hungry.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-grapes",
+          "word": "grapes",
+          "ipa": "/ɡreɪps/",
+          "ipa_us": "/ɡreɪps/",
+          "pos": "n.",
+          "cn": [
+            "葡萄"
+          ],
+          "example_en": "These grapes are sweet.",
+          "example_cn": "这些葡萄很甜。",
+          "syllable": "grapes",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/grapes-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/grapes-us.mp3",
+          "image": "media/BJ-1B/images/grapes.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-cake",
+          "word": "cake",
+          "ipa": "/keɪk/",
+          "ipa_us": "/keɪk/",
+          "pos": "n.",
+          "cn": [
+            "蛋糕"
+          ],
+          "example_en": "Mum made a cake for me.",
+          "example_cn": "妈妈给我做了一个蛋糕。",
+          "syllable": "cake",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/cake-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/cake-us.mp3",
+          "image": "media/BJ-1B/images/cake.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-fish",
+          "word": "fish",
+          "ipa": "/fɪʃ/",
+          "ipa_us": "/fɪʃ/",
+          "pos": "n.",
+          "cn": [
+            "鱼",
+            "鱼肉"
+          ],
+          "example_en": "The fish is in the water.",
+          "example_cn": "鱼在水里。",
+          "syllable": "fish",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/fish-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/fish-us.mp3",
+          "image": "media/BJ-1B/images/fish.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-rice",
+          "word": "rice",
+          "ipa": "/raɪs/",
+          "ipa_us": "/raɪs/",
+          "pos": "n.",
+          "cn": [
+            "米饭"
+          ],
+          "example_en": "I like rice and eggs.",
+          "example_cn": "我喜欢米饭和鸡蛋。",
+          "syllable": "rice",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/rice-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/rice-us.mp3",
+          "image": "media/BJ-1B/images/rice.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-noodles",
+          "word": "noodles",
+          "ipa": "/ˈnuːd(ə)lz/",
+          "ipa_us": "/ˈnuːd(ə)lz/",
+          "pos": "n.",
+          "cn": [
+            "面条"
+          ],
+          "example_en": "These noodles are hot.",
+          "example_cn": "这碗面条很烫。",
+          "syllable": "noo-dles",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/noodles-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/noodles-us.mp3",
+          "image": "media/BJ-1B/images/noodles.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-bread",
+          "word": "bread",
+          "ipa": "/bred/",
+          "ipa_us": "/bred/",
+          "pos": "n.",
+          "cn": [
+            "面包"
+          ],
+          "example_en": "I eat bread in the morning.",
+          "example_cn": "我早上吃面包。",
+          "syllable": "bread",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/bread-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/bread-us.mp3",
+          "image": "media/BJ-1B/images/bread.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-eggs",
+          "word": "eggs",
+          "ipa": "/eɡz/",
+          "ipa_us": "/eɡz/",
+          "pos": "n.",
+          "cn": [
+            "鸡蛋"
+          ],
+          "example_en": "I have two eggs.",
+          "example_cn": "我有两个鸡蛋。",
+          "syllable": "eggs",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/eggs-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/eggs-us.mp3",
+          "image": "media/BJ-1B/images/eggs.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-pears",
+          "word": "pears",
+          "ipa": "/peəz/",
+          "ipa_us": "/perz/",
+          "pos": "n.",
+          "cn": [
+            "梨"
+          ],
+          "example_en": "The pears are yellow.",
+          "example_cn": "这些梨是黄色的。",
+          "syllable": "pears",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/pears-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/pears-us.mp3",
+          "image": "media/BJ-1B/images/pears.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-apples",
+          "word": "apples",
+          "ipa": "/ˈæplz/",
+          "ipa_us": "/ˈæplz/",
+          "pos": "n.",
+          "cn": [
+            "苹果"
+          ],
+          "example_en": "I like red apples.",
+          "example_cn": "我喜欢红苹果。",
+          "syllable": "ap-ples",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/apples-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/apples-us.mp3",
+          "image": "media/BJ-1B/images/apples.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-watermelon",
+          "word": "watermelon",
+          "ipa": "/ˈwɔːtəmelən/",
+          "ipa_us": "/ˈwɔːtərmelən/",
+          "pos": "n.",
+          "cn": [
+            "西瓜"
+          ],
+          "example_en": "This watermelon is big.",
+          "example_cn": "这个西瓜很大。",
+          "syllable": "wa-ter-mel-on",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/watermelon-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/watermelon-us.mp3",
+          "image": "media/BJ-1B/images/watermelon.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-bananas",
+          "word": "bananas",
+          "ipa": "/bəˈnɑːnəz/",
+          "ipa_us": "/bəˈnænəz/",
+          "pos": "n.",
+          "cn": [
+            "香蕉"
+          ],
+          "example_en": "The bananas are yellow.",
+          "example_cn": "香蕉是黄色的。",
+          "syllable": "ba-na-nas",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/bananas-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/bananas-us.mp3",
+          "image": "media/BJ-1B/images/bananas.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-oranges",
+          "word": "oranges",
+          "ipa": "/ˈɒrɪndʒɪz/",
+          "ipa_us": "/ˈɔːrɪndʒɪz/",
+          "pos": "n.",
+          "cn": [
+            "橙子"
+          ],
+          "example_en": "These oranges are sweet.",
+          "example_cn": "这些橙子很甜。",
+          "syllable": "or-an-ges",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/oranges-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/oranges-us.mp3",
+          "image": "media/BJ-1B/images/oranges.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-yellow",
+          "word": "yellow",
+          "ipa": "/ˈjeləʊ/",
+          "ipa_us": "/ˈjeloʊ/",
+          "pos": "adj.",
+          "cn": [
+            "黄色",
+            "黄色的"
+          ],
+          "example_en": "The leaf is yellow.",
+          "example_cn": "树叶是黄色的。",
+          "syllable": "yel-low",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/yellow-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/yellow-us.mp3",
+          "image": "media/BJ-1B/images/yellow.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-green",
+          "word": "green",
+          "ipa": "/ɡriːn/",
+          "ipa_us": "/ɡriːn/",
+          "pos": "adj.",
+          "cn": [
+            "绿色",
+            "绿色的"
+          ],
+          "example_en": "The tree is green.",
+          "example_cn": "树是绿色的。",
+          "syllable": "green",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/green-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/green-us.mp3",
+          "image": "media/BJ-1B/images/green.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-blue",
+          "word": "blue",
+          "ipa": "/bluː/",
+          "ipa_us": "/bluː/",
+          "pos": "adj.",
+          "cn": [
+            "蓝色",
+            "蓝色的"
+          ],
+          "example_en": "The sky is blue.",
+          "example_cn": "天空是蓝色的。",
+          "syllable": "blue",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/blue-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/blue-us.mp3",
+          "image": "media/BJ-1B/images/blue.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-orange",
+          "word": "orange",
+          "ipa": "/ˈɒrɪndʒ/",
+          "ipa_us": "/ˈɔːrɪndʒ/",
+          "pos": "n.",
+          "cn": [
+            "橙色",
+            "橙色的"
+          ],
+          "example_en": "This orange is sweet.",
+          "example_cn": "这个橙子很甜。",
+          "syllable": "or-ange",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/orange-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/orange-us.mp3",
+          "image": "media/BJ-1B/images/orange.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-red",
+          "word": "red",
+          "ipa": "/red/",
+          "ipa_us": "/red/",
+          "pos": "adj.",
+          "cn": [
+            "红色",
+            "红色的"
+          ],
+          "example_en": "I have a red bag.",
+          "example_cn": "我有一个红色的包。",
+          "syllable": "red",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/red-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/red-us.mp3",
+          "image": "media/BJ-1B/images/red.jpg"
+        },
+        {
+          "id": "BJ-1B-u1-colourful flowers",
+          "word": "colourful flowers",
+          "ipa": "/ˈkʌləfl ˈflaʊəz/",
+          "ipa_us": "/ˈkʌləfl ˈflaʊəz/",
+          "pos": "phr.",
+          "cn": [
+            "五颜六色的花朵"
+          ],
+          "example_en": "I see colourful flowers in the garden.",
+          "example_cn": "我在花园里看到五颜六色的花。",
+          "syllable": "colour-ful flow-ers",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/colourful_flowers-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/colourful_flowers-us.mp3",
+          "image": "media/BJ-1B/images/colourful_flowers.jpg"
+        }
+      ]
+    }
+  ],
+  "_note": "源：英语朗读宝 bjb_danci 页面（含 Unit 标记，已据此分组）+ Youdao jsonapi 补音标/词性/例句；词典无词条时用 CMU 词典按词拼读（ipa_source=cmu）。"
+}

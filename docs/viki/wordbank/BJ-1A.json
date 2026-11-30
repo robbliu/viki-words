@@ -1,0 +1,785 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-1A",
+    "publisher": "北京版",
+    "grade": 1,
+    "term": 1,
+    "level": "PRE",
+    "year": 2024,
+    "title": "1年级上"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "全册",
+      "words": [
+        {
+          "id": "BJ-1A-u1-good morning",
+          "word": "Good morning",
+          "ipa": "/ˌɡʊd ˈmɔːnɪŋ/",
+          "ipa_us": "/ˌɡʊd ˈmɔːrnɪŋ/",
+          "pos": "int.",
+          "cn": [
+            "早上好！"
+          ],
+          "example_en": "Good morning, Miss Wang!",
+          "example_cn": "早上好，王老师！",
+          "syllable": "Good morn-ing",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/good_morning-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/good_morning-us.mp3",
+          "image": "media/BJ-1A/images/good_morning.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-school",
+          "word": "school",
+          "ipa": "/skuːl/",
+          "ipa_us": "/skuːl/",
+          "pos": "n.",
+          "cn": [
+            "学校"
+          ],
+          "example_en": "I go to school every day.",
+          "example_cn": "我每天去学校。",
+          "syllable": "school",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/school-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/school-us.mp3",
+          "image": "media/BJ-1A/images/school.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-boys",
+          "word": "boys",
+          "ipa": "/bɔɪz/",
+          "ipa_us": "/bɔɪz/",
+          "pos": "n.",
+          "cn": [
+            "男孩们"
+          ],
+          "example_en": "The boys are playing.",
+          "example_cn": "男孩们在玩。",
+          "syllable": "boys",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/boys-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/boys-us.mp3",
+          "image": "media/BJ-1A/images/boys.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-girls",
+          "word": "girls",
+          "ipa": "/gərlz/",
+          "ipa_us": "/gərlz/",
+          "pos": "n.",
+          "cn": [
+            "女孩们"
+          ],
+          "example_en": "The girls are singing.",
+          "example_cn": "女孩们在唱歌。",
+          "syllable": "girls",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/girls-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/girls-us.mp3",
+          "image": "media/BJ-1A/images/girls.jpg",
+          "ipa_us_source": "cmu"
+        },
+        {
+          "id": "BJ-1A-u1-hi my name is lingling.",
+          "word": "Hi My name is Lingling.",
+          "ipa": "/haɪ maɪ neɪm ɪz ˈlɪŋlɪŋ/",
+          "ipa_us": "/haɪ maɪ neɪm ɪz ˈlɪŋlɪŋ/",
+          "pos": "phr.",
+          "cn": [
+            "嗨！我的名字是玲玲。"
+          ],
+          "example_en": "Hi, my name is Lingling.",
+          "example_cn": "嗨，我叫玲玲。",
+          "syllable": "",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/hi_my_name_is_lingling-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/hi_my_name_is_lingling-us.mp3",
+          "image": "media/BJ-1A/images/hi_my_name_is_lingling.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-nice to meet you",
+          "word": "Nice to meet you",
+          "ipa": "/nis tɪ mit ju/",
+          "ipa_us": "/naɪs tuː; tə miːt juː; jʊ/",
+          "pos": "phr.",
+          "cn": [
+            "很高兴认识你！"
+          ],
+          "example_en": "Nice to meet you, Tom!",
+          "example_cn": "很高兴认识你，汤姆！",
+          "syllable": "",
+          "unit": 1,
+          "ipa_source": "cmu",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/nice_to_meet_you-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/nice_to_meet_you-us.mp3",
+          "image": "media/BJ-1A/images/nice_to_meet_you.jpg",
+          "ipa_us_source": "composed"
+        },
+        {
+          "id": "BJ-1A-u1-classroom",
+          "word": "classroom",
+          "ipa": "/ˈklɑːsruːm/",
+          "ipa_us": "/ˈklæsruːm/",
+          "pos": "n.",
+          "cn": [
+            "教室"
+          ],
+          "example_en": "Our classroom is big.",
+          "example_cn": "我们的教室很大。",
+          "syllable": "class-room",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/classroom-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/classroom-us.mp3",
+          "image": "media/BJ-1A/images/classroom.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-ruler",
+          "word": "ruler",
+          "ipa": "/ˈruːlə(r)/",
+          "ipa_us": "/ˈruːlər/",
+          "pos": "n.",
+          "cn": [
+            "尺子"
+          ],
+          "example_en": "This is my ruler.",
+          "example_cn": "这是我的尺子。",
+          "syllable": "ru-ler",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/ruler-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/ruler-us.mp3",
+          "image": "media/BJ-1A/images/ruler.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-book",
+          "word": "book",
+          "ipa": "/bʊk/",
+          "ipa_us": "/bʊk/",
+          "pos": "n.",
+          "cn": [
+            "书"
+          ],
+          "example_en": "I have a new book.",
+          "example_cn": "我有一本新书。",
+          "syllable": "book",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/book-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/book-us.mp3",
+          "image": "media/BJ-1A/images/book.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-pencil box",
+          "word": "pencil box",
+          "ipa": "/ˈpensl bɒks/",
+          "ipa_us": "/ˈpensl bɒks/",
+          "pos": "n.",
+          "cn": [
+            "文具盒"
+          ],
+          "example_en": "My pencil box is pink.",
+          "example_cn": "我的文具盒是粉色的。",
+          "syllable": "pen-cil box",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/pencil_box-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/pencil_box-us.mp3",
+          "image": "media/BJ-1A/images/pencil_box.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-schoolbag",
+          "word": "schoolbag",
+          "ipa": "/ˈskuːlbæɡ/",
+          "ipa_us": "/ˈskuːlˌbæɡ/",
+          "pos": "n.",
+          "cn": [
+            "书包"
+          ],
+          "example_en": "I like my schoolbag.",
+          "example_cn": "我喜欢我的书包。",
+          "syllable": "school-bag",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/schoolbag-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/schoolbag-us.mp3",
+          "image": "media/BJ-1A/images/schoolbag.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-pencil",
+          "word": "pencil",
+          "ipa": "/ˈpens(ə)l/",
+          "ipa_us": "/ˈpens(ə)l/",
+          "pos": "n.",
+          "cn": [
+            "铅笔"
+          ],
+          "example_en": "I have a red pencil.",
+          "example_cn": "我有一支红铅笔。",
+          "syllable": "pen-cil",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/pencil-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/pencil-us.mp3",
+          "image": "media/BJ-1A/images/pencil.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-eraser",
+          "word": "eraser",
+          "ipa": "/ɪˈreɪzə(r)/",
+          "ipa_us": "/ɪˈreɪsər/",
+          "pos": "n.",
+          "cn": [
+            "橡皮擦"
+          ],
+          "example_en": "Can I use your eraser?",
+          "example_cn": "我可以用你的橡皮吗？",
+          "syllable": "e-ras-er",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/eraser-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/eraser-us.mp3",
+          "image": "media/BJ-1A/images/eraser.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-family",
+          "word": "family",
+          "ipa": "/ˈfæməli/",
+          "ipa_us": "/ˈfæməli/",
+          "pos": "n.",
+          "cn": [
+            "家庭"
+          ],
+          "example_en": "This is my family.",
+          "example_cn": "这是我的家人。",
+          "syllable": "fam-i-ly",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/family-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/family-us.mp3",
+          "image": "media/BJ-1A/images/family.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-grandma",
+          "word": "grandma",
+          "ipa": "/ˈɡrænmɑː/",
+          "ipa_us": "/ˈɡrænmɑː/",
+          "pos": "n.",
+          "cn": [
+            "（外）祖母",
+            "奶奶",
+            "外婆"
+          ],
+          "example_en": "My grandma is kind.",
+          "example_cn": "我的奶奶很和蔼。",
+          "syllable": "grand-ma",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/grandma-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/grandma-us.mp3",
+          "image": "media/BJ-1A/images/grandma.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-grandpa",
+          "word": "grandpa",
+          "ipa": "/ˈɡrænpɑː/",
+          "ipa_us": "/ˈɡrænpɑː/",
+          "pos": "n.",
+          "cn": [
+            "（外）祖父",
+            "爷爷",
+            "外公"
+          ],
+          "example_en": "My grandpa likes tea.",
+          "example_cn": "我爷爷喜欢喝茶。",
+          "syllable": "grand-pa",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/grandpa-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/grandpa-us.mp3",
+          "image": "media/BJ-1A/images/grandpa.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-mother",
+          "word": "mother",
+          "ipa": "/ˈmʌðə(r)/",
+          "ipa_us": "/ˈmʌðər/",
+          "pos": "n.",
+          "cn": [
+            "母亲",
+            "妈妈"
+          ],
+          "example_en": "My mother is a teacher.",
+          "example_cn": "我妈妈是老师。",
+          "syllable": "moth-er",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/mother-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/mother-us.mp3",
+          "image": "media/BJ-1A/images/mother.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-father",
+          "word": "father",
+          "ipa": "/ˈfɑːðə(r)/",
+          "ipa_us": "/ˈfɑːðər/",
+          "pos": "n.",
+          "cn": [
+            "父亲",
+            "爸爸"
+          ],
+          "example_en": "My father is tall.",
+          "example_cn": "我爸爸很高。",
+          "syllable": "fa-ther",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/father-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/father-us.mp3",
+          "image": "media/BJ-1A/images/father.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-sister",
+          "word": "sister",
+          "ipa": "/ˈsɪstə(r)/",
+          "ipa_us": "/ˈsɪstər/",
+          "pos": "n.",
+          "cn": [
+            "姐妹"
+          ],
+          "example_en": "My sister is six.",
+          "example_cn": "我妹妹六岁。",
+          "syllable": "sis-ter",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/sister-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/sister-us.mp3",
+          "image": "media/BJ-1A/images/sister.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-brother",
+          "word": "brother",
+          "ipa": "/ˈbrʌðə(r)/",
+          "ipa_us": "/ˈbrʌðər/",
+          "pos": "n.",
+          "cn": [
+            "兄弟"
+          ],
+          "example_en": "My brother likes football.",
+          "example_cn": "我哥哥喜欢足球。",
+          "syllable": "broth-er",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/brother-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/brother-us.mp3",
+          "image": "media/BJ-1A/images/brother.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-fish",
+          "word": "fish",
+          "ipa": "/fɪʃ/",
+          "ipa_us": "/fɪʃ/",
+          "pos": "n.",
+          "cn": [
+            "鱼"
+          ],
+          "example_en": "The fish is in the water.",
+          "example_cn": "鱼在水里。",
+          "syllable": "fish",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/fish-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/fish-us.mp3",
+          "image": "media/BJ-1A/images/fish.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-jiaozi",
+          "word": "jiaozi",
+          "ipa": "/ˌdʒiːaʊˈziː/",
+          "ipa_us": "/ˌdʒiːaʊˈziː/",
+          "pos": "n.",
+          "cn": [
+            "饺子"
+          ],
+          "example_en": "I like jiaozi very much.",
+          "example_cn": "我很喜欢吃饺子。",
+          "syllable": "jiao-zi",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/jiaozi-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/jiaozi-us.mp3",
+          "image": "media/BJ-1A/images/jiaozi.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-happy chinese new year",
+          "word": "Happy Chinese New Year",
+          "ipa": "/ˈhæpi ˌtʃaɪˈniːz njuː ˈjɪə/",
+          "ipa_us": "/ˈhæpi ˌtʃaɪˈniːz njuː ˈjɪə/",
+          "pos": "phr.",
+          "cn": [
+            "春节快乐！"
+          ],
+          "example_en": "Happy Chinese New Year!",
+          "example_cn": "春节快乐！",
+          "syllable": "",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/happy_chinese_new_year-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/happy_chinese_new_year-us.mp3",
+          "image": "media/BJ-1A/images/happy_chinese_new_year.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-ears",
+          "word": "ears",
+          "ipa": "/ɪəz/",
+          "ipa_us": "/ɪrz/",
+          "pos": "n.",
+          "cn": [
+            "耳朵"
+          ],
+          "example_en": "I have two ears.",
+          "example_cn": "我有两只耳朵。",
+          "syllable": "ears",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/ears-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/ears-us.mp3",
+          "image": "media/BJ-1A/images/ears.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-face",
+          "word": "face",
+          "ipa": "/feɪs/",
+          "ipa_us": "/feɪs/",
+          "pos": "n.",
+          "cn": [
+            "脸"
+          ],
+          "example_en": "Wash your face, please.",
+          "example_cn": "请洗洗脸。",
+          "syllable": "face",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/face-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/face-us.mp3",
+          "image": "media/BJ-1A/images/face.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-eyes",
+          "word": "eyes",
+          "ipa": "/aɪz/",
+          "ipa_us": "/aɪz/",
+          "pos": "n.",
+          "cn": [
+            "眼睛"
+          ],
+          "example_en": "My eyes are black.",
+          "example_cn": "我的眼睛是黑色的。",
+          "syllable": "eyes",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/eyes-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/eyes-us.mp3",
+          "image": "media/BJ-1A/images/eyes.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-nose",
+          "word": "nose",
+          "ipa": "/nəʊz/",
+          "ipa_us": "/noʊz/",
+          "pos": "n.",
+          "cn": [
+            "鼻子"
+          ],
+          "example_en": "My nose is small.",
+          "example_cn": "我的鼻子很小。",
+          "syllable": "nose",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/nose-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/nose-us.mp3",
+          "image": "media/BJ-1A/images/nose.jpg"
+        },
+        {
+          "id": "BJ-1A-u1-mouth",
+          "word": "mouth",
+          "ipa": "/maʊθ/",
+          "ipa_us": "/maʊθ/",
+          "pos": "n.",
+          "cn": [
+            "嘴巴"
+          ],
+          "example_en": "Open your mouth, please.",
+          "example_cn": "请张开嘴。",
+          "syllable": "mouth",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/mouth-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/mouth-us.mp3",
+          "image": "media/BJ-1A/images/mouth.jpg"
+        }
+      ]
+    }
+  ],
+  "_note": "源：英语朗读宝 bjb_danci 页面（含 Unit 标记，已据此分组）+ Youdao jsonapi 补音标/词性/例句；词典无词条时用 CMU 词典按词拼读（ipa_source=cmu）。"
+}

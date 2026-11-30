@@ -1,0 +1,275 @@
+﻿unit,seq,word
+1,1,grandparent
+1,2,husband
+1,3,wife
+1,4,daughter
+1,5,son
+1,6,same
+1,7,policeman
+1,8,only
+1,9,together
+1,10,member
+1,11,sweet
+1,12,active
+1,13,caring
+1,14,polite
+1,15,noisy
+1,16,violin
+1,17,hers
+1,18,pilot
+1,19,lots of
+1,20,biscuit
+1,21,burn
+1,22,chess
+1,23,play chess
+1,24,really
+1,25,mine
+1,26,yours
+1,27,ours
+1,28,theirs
+1,29,character
+1,30,trait
+1,31,hobby
+1,32,activity
+1,33,handsome
+1,34,pretty
+1,35,smart
+1,36,patient
+1,37,model
+1,38,play basketball
+1,39,housework
+1,40,twin
+1,41,different
+1,42,both
+1,43,weekend
+1,44,water
+1,45,cleaning
+1,46,do the cleaning
+1,47,tidy
+1,48,Sunday
+1,49,spend
+1,50,fun
+1,51,usually
+1,52,yard
+1,53,dumpling
+1,54,delicious
+1,55,chat
+1,56,introduce
+1,57,number
+1,58,teach
+1,59,engineer
+1,60,be good at
+1,61,funny
+1,62,forward
+1,63,look forward to
+1,64,classmate
+1,65,pleased
+1,66,have a good time
+1,67,over there
+2,1,life
+2,2,history
+2,3,geography
+2,4,information
+2,5,communication
+2,6,technology
+2,7,ICT
+2,8,chemistry
+2,9,biology
+2,10,physics
+2,11,paint
+2,12,gymnastics
+2,13,more
+2,14,quite
+2,15,after-school
+2,16,break
+2,17,practice
+2,18,club
+2,19,start
+2,20,a.m.
+2,21,end
+2,22,p.m.
+2,23,exciting
+2,24,country
+2,25,noon
+2,26,until
+2,27,finish
+2,28,preparation
+2,29,prepare
+2,30,notebook
+2,31,textbook
+2,32,tape
+2,33,bottle
+2,34,snack
+2,35,case
+2,36,pencil case
+2,37,everything
+2,38,ready
+2,39,check
+2,40,dining
+2,41,hall
+2,42,dining hall
+2,43,lab
+2,44,field
+2,45,playing field
+2,46,gym
+2,47,head teacher
+2,48,experiment
+2,49,skill
+2,50,special
+2,51,Monday
+2,52,Tuesday
+2,53,Friday
+2,54,outside
+2,55,during
+2,56,enjoy
+2,57,blog
+2,58,post
+2,59,how many
+2,60,every day
+2,61,tennis
+2,62,excuse
+2,63,Excuse me.
+2,64,carry
+2,65,weekday
+3,1,furniture
+3,2,equipment
+3,3,living room
+3,4,bathroom
+3,5,bedroom
+3,6,bookcase
+3,7,machine
+3,8,washing machine
+3,9,fridge
+3,10,cooker
+3,11,sofa
+3,12,flat
+3,13,sound
+3,14,thing
+3,15,shower
+3,16,comfortable
+3,17,cream
+3,18,all kinds of
+3,19,inside
+3,20,dictionary
+3,21,bookshelf
+3,22,next to
+3,23,need
+3,24,either
+3,25,messy
+3,26,guess
+3,27,easily
+3,28,building
+3,29,crop
+3,30,mall
+3,31,e-pal
+3,32,central
+3,33,community
+3,34,around
+3,35,friendly
+3,36,neighbourhood
+3,37,luckily
+3,38,describe
+3,39,dream
+3,40,forest
+3,41,fresh
+3,42,view
+3,43,magic
+3,44,cloud
+3,45,fantastic
+3,46,office
+3,47,post office
+3,48,of course
+3,49,onto
+3,50,road
+3,51,opposite
+3,52,station
+3,53,police station
+3,54,along
+3,55,past
+3,56,bookshop
+3,57,block
+3,58,row
+3,59,shape
+4,1,practise
+4,2,guitar
+4,3,interested
+4,4,be interested in
+4,5,crazy
+4,6,be crazy about
+4,7,future
+4,8,ice-skate
+4,9,ski
+4,10,swimmer
+4,11,writer
+4,12,artist
+4,13,scientist
+4,14,musician
+4,15,singer
+4,16,energetic
+4,17,hope
+4,18,Olympic
+4,19,amazing
+4,20,voice
+4,21,relaxed
+4,22,curious
+4,23,especially
+4,24,nature
+4,25,join
+4,26,drama
+4,27,dragon
+4,28,matter
+4,29,disability
+4,30,type
+4,31,language
+4,32,still
+4,33,manage
+4,34,own
+4,35,on one's own
+4,36,songwriter
+4,37,key
+4,38,each
+4,39,other
+4,40,each other
+4,41,all over
+4,42,record
+4,43,winner
+4,44,talent
+4,45,himself
+4,46,just
+4,47,effort
+4,48,application
+4,49,festival
+4,50,volunteer
+4,51,grade
+4,52,personality
+4,53,creative
+4,54,teamwork
+4,55,apply
+4,56,as
+4,57,consider
+4,58,instrument
+4,59,afraid
+4,60,Guinness Book of World Records
+4,61,the Olympic Games
+4,62,Traditional Chinese Medicine
+4,63,Africa
+4,64,Argentina
+4,65,Australia
+4,66,Brazil
+4,67,British
+4,68,Canada
+4,69,China
+4,70,England
+4,71,Florida
+4,72,France
+4,73,Glasgow
+4,74,Italian
+4,75,Italy
+4,76,Kenya
+4,77,London
+4,78,Malawi
+4,79,Ohio
+4,80,Poland
+4,81,Scotland
+4,82,UK
+4,83,USA
