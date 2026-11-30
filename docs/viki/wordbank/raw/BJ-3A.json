@@ -1,0 +1,787 @@
+[
+ {
+  "word": "what",
+  "cn": "什么",
+  "ipa_src": ""
+ },
+ {
+  "word": "your",
+  "cn": "你的；你们的",
+  "ipa_src": ""
+ },
+ {
+  "word": "name",
+  "cn": "名字",
+  "ipa_src": ""
+ },
+ {
+  "word": "nice",
+  "cn": "令人愉快的，令人高兴的",
+  "ipa_src": ""
+ },
+ {
+  "word": "meet",
+  "cn": "见到，看到",
+  "ipa_src": ""
+ },
+ {
+  "word": "from",
+  "cn": "来自，从……来",
+  "ipa_src": ""
+ },
+ {
+  "word": "you",
+  "cn": "你；你们(主格或宾格)",
+  "ipa_src": ""
+ },
+ {
+  "word": "this",
+  "cn": "这，这个",
+  "ipa_src": ""
+ },
+ {
+  "word": "he",
+  "cn": "他(主格)",
+  "ipa_src": ""
+ },
+ {
+  "word": "good",
+  "cn": "好的",
+  "ipa_src": ""
+ },
+ {
+  "word": "morning",
+  "cn": "早晨，上午",
+  "ipa_src": ""
+ },
+ {
+  "word": "Miss",
+  "cn": "小姐，女士，年轻未婚女士",
+  "ipa_src": ""
+ },
+ {
+  "word": "how",
+  "cn": "多么；多少；如何",
+  "ipa_src": ""
+ },
+ {
+  "word": "fine",
+  "cn": "好的；令人愉快的",
+  "ipa_src": ""
+ },
+ {
+  "word": "afternoon",
+  "cn": "下午",
+  "ipa_src": ""
+ },
+ {
+  "word": "Mr",
+  "cn": "先生",
+  "ipa_src": ""
+ },
+ {
+  "word": "friend",
+  "cn": "朋友",
+  "ipa_src": ""
+ },
+ {
+  "word": "help",
+  "cn": "帮助",
+  "ipa_src": ""
+ },
+ {
+  "word": "evening",
+  "cn": "傍晚",
+  "ipa_src": ""
+ },
+ {
+  "word": "night",
+  "cn": "夜晚",
+  "ipa_src": ""
+ },
+ {
+  "word": "new",
+  "cn": "新的",
+  "ipa_src": ""
+ },
+ {
+  "word": "many",
+  "cn": "许多；许多的",
+  "ipa_src": ""
+ },
+ {
+  "word": "class",
+  "cn": "课",
+  "ipa_src": ""
+ },
+ {
+  "word": "one",
+  "cn": "一",
+  "ipa_src": ""
+ },
+ {
+  "word": "two",
+  "cn": "二",
+  "ipa_src": ""
+ },
+ {
+  "word": "three",
+  "cn": "三",
+  "ipa_src": ""
+ },
+ {
+  "word": "six",
+  "cn": "六",
+  "ipa_src": ""
+ },
+ {
+  "word": "pencil",
+  "cn": "铅笔",
+  "ipa_src": ""
+ },
+ {
+  "word": "old",
+  "cn": "年老的；古老的",
+  "ipa_src": ""
+ },
+ {
+  "word": "seven",
+  "cn": "七",
+  "ipa_src": ""
+ },
+ {
+  "word": "eight",
+  "cn": "八",
+  "ipa_src": ""
+ },
+ {
+  "word": "nine",
+  "cn": "九",
+  "ipa_src": ""
+ },
+ {
+  "word": "yes",
+  "cn": "是；同意",
+  "ipa_src": ""
+ },
+ {
+  "word": "sit",
+  "cn": "坐",
+  "ipa_src": ""
+ },
+ {
+  "word": "four",
+  "cn": "四",
+  "ipa_src": ""
+ },
+ {
+  "word": "five",
+  "cn": "五",
+  "ipa_src": ""
+ },
+ {
+  "word": "there",
+  "cn": "在那里，在那边",
+  "ipa_src": ""
+ },
+ {
+  "word": "basketball",
+  "cn": "篮球",
+  "ipa_src": ""
+ },
+ {
+  "word": "ten",
+  "cn": "十",
+  "ipa_src": ""
+ },
+ {
+  "word": "eleven",
+  "cn": "十一",
+  "ipa_src": ""
+ },
+ {
+  "word": "twelve",
+  "cn": "十二",
+  "ipa_src": ""
+ },
+ {
+  "word": "star",
+  "cn": "星星",
+  "ipa_src": ""
+ },
+ {
+  "word": "thirteen",
+  "cn": "十三",
+  "ipa_src": ""
+ },
+ {
+  "word": "fourteen",
+  "cn": "十四",
+  "ipa_src": ""
+ },
+ {
+  "word": "great",
+  "cn": "非凡的，绝妙的，了不起的",
+  "ipa_src": ""
+ },
+ {
+  "word": "fifteen",
+  "cn": "十五",
+  "ipa_src": ""
+ },
+ {
+  "word": "panda",
+  "cn": "熊猫",
+  "ipa_src": ""
+ },
+ {
+  "word": "family",
+  "cn": "家庭",
+  "ipa_src": ""
+ },
+ {
+  "word": "duck",
+  "cn": "鸭子",
+  "ipa_src": ""
+ },
+ {
+  "word": "hen",
+  "cn": "母鸡",
+  "ipa_src": ""
+ },
+ {
+  "word": "cow",
+  "cn": "奶牛",
+  "ipa_src": ""
+ },
+ {
+  "word": "horse",
+  "cn": "马",
+  "ipa_src": ""
+ },
+ {
+  "word": "sheep",
+  "cn": "(pl. sheep )绵羊",
+  "ipa_src": ""
+ },
+ {
+  "word": "cute",
+  "cn": "可爱的",
+  "ipa_src": ""
+ },
+ {
+  "word": "that",
+  "cn": "那，那个",
+  "ipa_src": ""
+ },
+ {
+  "word": "big",
+  "cn": "大的",
+  "ipa_src": ""
+ },
+ {
+  "word": "elephant",
+  "cn": "大象",
+  "ipa_src": ""
+ },
+ {
+  "word": "ear",
+  "cn": "耳朵",
+  "ipa_src": ""
+ },
+ {
+  "word": "long",
+  "cn": "长的",
+  "ipa_src": ""
+ },
+ {
+  "word": "nose",
+  "cn": "鼻子",
+  "ipa_src": ""
+ },
+ {
+  "word": "lion",
+  "cn": "狮子",
+  "ipa_src": ""
+ },
+ {
+  "word": "tiger",
+  "cn": "老虎",
+  "ipa_src": ""
+ },
+ {
+  "word": "cat",
+  "cn": "猫",
+  "ipa_src": ""
+ },
+ {
+  "word": "bird",
+  "cn": "鸟",
+  "ipa_src": ""
+ },
+ {
+  "word": "take care of",
+  "cn": "照顾",
+  "ipa_src": ""
+ },
+ {
+  "word": "pet",
+  "cn": "宠物",
+  "ipa_src": ""
+ },
+ {
+  "word": "tail",
+  "cn": "尾巴",
+  "ipa_src": ""
+ },
+ {
+  "word": "beautiful",
+  "cn": "漂亮的",
+  "ipa_src": ""
+ },
+ {
+  "word": "goodbye",
+  "cn": "再见",
+  "ipa_src": ""
+ },
+ {
+  "word": "tall",
+  "cn": "高的",
+  "ipa_src": ""
+ },
+ {
+  "word": "neck",
+  "cn": "脖子",
+  "ipa_src": ""
+ },
+ {
+  "word": "arm",
+  "cn": "手臂，胳膊",
+  "ipa_src": ""
+ },
+ {
+  "word": "wing",
+  "cn": "翅膀",
+  "ipa_src": ""
+ },
+ {
+  "word": "school",
+  "cn": "学校",
+  "ipa_src": ""
+ },
+ {
+  "word": "show",
+  "cn": "演出；展出；显示",
+  "ipa_src": ""
+ },
+ {
+  "word": "can",
+  "cn": "可以，能够",
+  "ipa_src": ""
+ },
+ {
+  "word": "do",
+  "cn": "做，干；从事",
+  "ipa_src": ""
+ },
+ {
+  "word": "dance",
+  "cn": "舞蹈；跳舞",
+  "ipa_src": ""
+ },
+ {
+  "word": "play",
+  "cn": "参加(体育运动或比赛)；演奏(乐器等)；玩耍",
+  "ipa_src": ""
+ },
+ {
+  "word": "piano",
+  "cn": "钢琴",
+  "ipa_src": ""
+ },
+ {
+  "word": "sing",
+  "cn": "唱(歌)",
+  "ipa_src": ""
+ },
+ {
+  "word": "we",
+  "cn": "我们(主格)",
+  "ipa_src": ""
+ },
+ {
+  "word": "ping-pong",
+  "cn": "乒乓球",
+  "ipa_src": ""
+ },
+ {
+  "word": "let",
+  "cn": "让；使",
+  "ipa_src": ""
+ },
+ {
+  "word": "jump",
+  "cn": "跳跃",
+  "ipa_src": ""
+ },
+ {
+  "word": "rope",
+  "cn": "绳，绳索",
+  "ipa_src": ""
+ },
+ {
+  "word": "no",
+  "cn": "不；没有；不是",
+  "ipa_src": ""
+ },
+ {
+  "word": "easy",
+  "cn": "容易的",
+  "ipa_src": ""
+ },
+ {
+  "word": "child",
+  "cn": "(pl. children )儿童",
+  "ipa_src": ""
+ },
+ {
+  "word": "our",
+  "cn": "我们的",
+  "ipa_src": ""
+ },
+ {
+  "word": "clean",
+  "cn": "清理干净",
+  "ipa_src": ""
+ },
+ {
+  "word": "put",
+  "cn": "放；移动；安置",
+  "ipa_src": ""
+ },
+ {
+  "word": "sweep",
+  "cn": "打扫",
+  "ipa_src": ""
+ },
+ {
+  "word": "floor",
+  "cn": "层；地板",
+  "ipa_src": ""
+ },
+ {
+  "word": "blackboard",
+  "cn": "黑板",
+  "ipa_src": ""
+ },
+ {
+  "word": "book",
+  "cn": "书",
+  "ipa_src": ""
+ },
+ {
+  "word": "girt",
+  "cn": "女孩",
+  "ipa_src": ""
+ },
+ {
+  "word": "room",
+  "cn": "房间",
+  "ipa_src": ""
+ },
+ {
+  "word": "wash",
+  "cn": "洗，洗涤",
+  "ipa_src": ""
+ },
+ {
+  "word": "dish",
+  "cn": "盘，碟",
+  "ipa_src": ""
+ },
+ {
+  "word": "read",
+  "cn": "读；阅读",
+  "ipa_src": ""
+ },
+ {
+  "word": "see",
+  "cn": "看，看见",
+  "ipa_src": ""
+ },
+ {
+  "word": "black",
+  "cn": "黑色；黑色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "me",
+  "cn": "我(宾格)",
+  "ipa_src": ""
+ },
+ {
+  "word": "yellow",
+  "cn": "黄色；黄色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "bee",
+  "cn": "蜜蜂",
+  "ipa_src": ""
+ },
+ {
+  "word": "blue",
+  "cn": "蓝色；蓝色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "green",
+  "cn": "绿色；绿色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "red",
+  "cn": "红色；红色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "look",
+  "cn": "看",
+  "ipa_src": ""
+ },
+ {
+  "word": "colour",
+  "cn": "颜色",
+  "ipa_src": ""
+ },
+ {
+  "word": "mix",
+  "cn": "使混合；配置",
+  "ipa_src": ""
+ },
+ {
+  "word": "now",
+  "cn": "现在；立刻",
+  "ipa_src": ""
+ },
+ {
+  "word": "orange",
+  "cn": "橙色；橙色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "purple",
+  "cn": "紫色；紫色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "magic",
+  "cn": "魔法；不可思议的，有魔力的",
+  "ipa_src": ""
+ },
+ {
+  "word": "like",
+  "cn": "喜欢",
+  "ipa_src": ""
+ },
+ {
+  "word": "brown",
+  "cn": "棕色；棕色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "bear",
+  "cn": "帷",
+  "ipa_src": ""
+ },
+ {
+  "word": "grape",
+  "cn": "葡萄",
+  "ipa_src": ""
+ },
+ {
+  "word": "red scarf",
+  "cn": "红领巾",
+  "ipa_src": ""
+ },
+ {
+  "word": "pink",
+  "cn": "粉色；粉色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "flower",
+  "cn": "花",
+  "ipa_src": ""
+ },
+ {
+  "word": "rainbow",
+  "cn": "彩虹",
+  "ipa_src": ""
+ },
+ {
+  "word": "and",
+  "cn": "和，与",
+  "ipa_src": ""
+ },
+ {
+  "word": "indigo",
+  "cn": "靛蓝色；靛蓝色的",
+  "ipa_src": ""
+ },
+ {
+  "word": "make",
+  "cn": "做，制作",
+  "ipa_src": ""
+ },
+ {
+  "word": "butterfly",
+  "cn": "蝴蝶",
+  "ipa_src": ""
+ },
+ {
+  "word": "everywhere",
+  "cn": "处处，到处",
+  "ipa_src": ""
+ },
+ {
+  "word": "who",
+  "cn": "谁",
+  "ipa_src": ""
+ },
+ {
+  "word": "boy",
+  "cn": "男孩",
+  "ipa_src": ""
+ },
+ {
+  "word": "brother",
+  "cn": "兄弟",
+  "ipa_src": ""
+ },
+ {
+  "word": "sister",
+  "cn": "姐妹",
+  "ipa_src": ""
+ },
+ {
+  "word": "too",
+  "cn": "也；太；非常",
+  "ipa_src": ""
+ },
+ {
+  "word": "mum",
+  "cn": "(mother AmE mom )妈妈",
+  "ipa_src": ""
+ },
+ {
+  "word": "dad",
+  "cn": "(father)爸爸",
+  "ipa_src": ""
+ },
+ {
+  "word": "photo",
+  "cn": "(=photograph)照片",
+  "ipa_src": ""
+ },
+ {
+  "word": "eye",
+  "cn": "眼睛",
+  "ipa_src": ""
+ },
+ {
+  "word": "man",
+  "cn": "(pl.men)男人；人",
+  "ipa_src": ""
+ },
+ {
+  "word": "strong",
+  "cn": "强壮的",
+  "ipa_src": ""
+ },
+ {
+  "word": "uncle",
+  "cn": "舅舅；叔叔；姨父；姑父",
+  "ipa_src": ""
+ },
+ {
+  "word": "aunt",
+  "cn": "舅母；婶母；姨母；姑母",
+  "ipa_src": ""
+ },
+ {
+  "word": "hair",
+  "cn": "头发",
+  "ipa_src": ""
+ },
+ {
+  "word": "cousin",
+  "cn": "堂(表)兄弟；堂(表)姐妹",
+  "ipa_src": ""
+ },
+ {
+  "word": "super",
+  "cn": "极好的；特级的",
+  "ipa_src": ""
+ },
+ {
+  "word": "cook",
+  "cn": "厨师",
+  "ipa_src": ""
+ },
+ {
+  "word": "she",
+  "cn": "她(主格)",
+  "ipa_src": ""
+ },
+ {
+  "word": "driver",
+  "cn": "司机，驾驶员",
+  "ipa_src": ""
+ },
+ {
+  "word": "nurse",
+  "cn": "护士",
+  "ipa_src": ""
+ },
+ {
+  "word": "singer",
+  "cn": "歌手；歌唱家",
+  "ipa_src": ""
+ },
+ {
+  "word": "bed",
+  "cn": "床",
+  "ipa_src": ""
+ },
+ {
+  "word": "parent",
+  "cn": "父母亲；父亲(或母亲)",
+  "ipa_src": ""
+ },
+ {
+  "word": "doctor",
+  "cn": "医生",
+  "ipa_src": ""
+ },
+ {
+  "word": "teacher",
+  "cn": "教师",
+  "ipa_src": ""
+ },
+ {
+  "word": "kind",
+  "cn": "和蔼的",
+  "ipa_src": ""
+ },
+ {
+  "word": "student",
+  "cn": "学生",
+  "ipa_src": ""
+ },
+ {
+  "word": "love",
+  "cn": "爱",
+  "ipa_src": ""
+ }
+]

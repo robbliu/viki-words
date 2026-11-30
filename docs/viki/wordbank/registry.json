@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "_note": "教材分册登记表。status: pending=未录入 / partial=部分单元 / complete=完整。level 按课标：1-2 年级 PRE（预备级，无课标词汇表），3-4 年级 L1，5-6 年级 L2，7-9 年级 L3。",
+  "series": [
+    { "id": "BJ", "name": "北京版", "publisher": "北京出版社", "segment": "小学", "grades": [1, 2, 3, 4, 5, 6] },
+    { "id": "BS", "name": "北师大版", "publisher": "北京师范大学出版社", "segment": "初中", "grades": [7, 8, 9], "edition": "2024 版课标教材体系" }
+  ],
+  "books": [
+    { "code": "BJ-1A", "publisher": "北京版", "grade": 1, "term": 1, "level": "PRE", "year": 2024, "status": "pending" },
+    { "code": "BJ-1B", "publisher": "北京版", "grade": 1, "term": 2, "level": "PRE", "year": 2024, "status": "pending" },
+    { "code": "BJ-2A", "publisher": "北京版", "grade": 2, "term": 1, "level": "PRE", "year": 2024, "status": "pending" },
+    { "code": "BJ-2B", "publisher": "北京版", "grade": 2, "term": 2, "level": "PRE", "year": 2024, "status": "pending" },
+    { "code": "BJ-3A", "publisher": "北京版", "grade": 3, "term": 1, "level": "L1", "year": 2024, "status": "pending" },
+    { "code": "BJ-3B", "publisher": "北京版", "grade": 3, "term": 2, "level": "L1", "year": 2024, "status": "pending" },
+    { "code": "BJ-4A", "publisher": "北京版", "grade": 4, "term": 1, "level": "L1", "year": 2024, "status": "pending" },
+    { "code": "BJ-4B", "publisher": "北京版", "grade": 4, "term": 2, "level": "L1", "year": 2024, "status": "pending" },
+    { "code": "BJ-5A", "publisher": "北京版", "grade": 5, "term": 1, "level": "L2", "year": 2024, "status": "pending" },
+    { "code": "BJ-5B", "publisher": "北京版", "grade": 5, "term": 2, "level": "L2", "year": 2024, "status": "pending" },
+    { "code": "BJ-6A", "publisher": "北京版", "grade": 6, "term": 1, "level": "L2", "year": 2024, "status": "pending" },
+    { "code": "BJ-6B", "publisher": "北京版", "grade": 6, "term": 2, "level": "L2", "year": 2024, "status": "pending" },
+    { "code": "BS-7A", "publisher": "北师大版", "grade": 7, "term": 1, "level": "L3", "year": 2024, "status": "pending" },
+    { "code": "BS-7B", "publisher": "北师大版", "grade": 7, "term": 2, "level": "L3", "year": 2024, "status": "pending" },
+    { "code": "BS-8A", "publisher": "北师大版", "grade": 8, "term": 1, "level": "L3", "year": 2024, "status": "pending" },
+    { "code": "BS-8B", "publisher": "北师大版", "grade": 8, "term": 2, "level": "L3", "year": 2024, "status": "pending" },
+    { "code": "BS-9A", "publisher": "北师大版", "grade": 9, "term": 1, "level": "L3", "year": 2024, "status": "pending" },
+    { "code": "BS-9B", "publisher": "北师大版", "grade": 9, "term": 2, "level": "L3", "year": 2024, "status": "pending" }
+  ]
+}

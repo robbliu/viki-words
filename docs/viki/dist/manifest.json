@@ -1,0 +1,230 @@
+{
+  "model": "Viki Words Basic",
+  "model_id": 1604000001,
+  "books": [
+    {
+      "code": "BJ-1A",
+      "deck": "Viki Words::北京版::一年级上",
+      "deck_id": 2548768334,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 28,
+      "media": 84,
+      "apkg": "BJ-1A.apkg",
+      "sha256_16": "7dbc0598bf24367a",
+      "sample": false
+    },
+    {
+      "code": "BJ-1B",
+      "deck": "Viki Words::北京版::一年级下",
+      "deck_id": 2163462132,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 38,
+      "media": 114,
+      "apkg": "BJ-1B.apkg",
+      "sha256_16": "50c700ff3464e4e9",
+      "sample": false
+    },
+    {
+      "code": "BJ-2A",
+      "deck": "Viki Words::北京版::二年级上",
+      "deck_id": 3004682637,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 36,
+      "media": 108,
+      "apkg": "BJ-2A.apkg",
+      "sha256_16": "4000ac7e16d837d3",
+      "sample": false
+    },
+    {
+      "code": "BJ-2B",
+      "deck": "Viki Words::北京版::二年级下",
+      "deck_id": 2853118007,
+      "units": 5,
+      "unit_titles": {
+        "1": "Unit One Lovely Seasons",
+        "2": "Unit Two Weather",
+        "3": "Unit Three Hello, Months!",
+        "4": "Unit Four Happy Birthday!",
+        "5": "Unit Five The Five Magic Words"
+      },
+      "words": 44,
+      "media": 132,
+      "apkg": "BJ-2B.apkg",
+      "sha256_16": "6f7352f394faa42f",
+      "sample": false
+    },
+    {
+      "code": "BJ-3A",
+      "deck": "Viki Words::北京版::三年级上",
+      "deck_id": 2852192460,
+      "units": 6,
+      "unit_titles": {
+        "1": "Unit One Hello, New Friends!",
+        "2": "Unit Two Numbers Around Us",
+        "3": "Unit Three Lovely Animals",
+        "4": "Unit Five I Can Do Many Things",
+        "5": "Unit Six Colours, Colours",
+        "6": "Unit Seven Meet My Family"
+      },
+      "words": 157,
+      "media": 471,
+      "apkg": "BJ-3A.apkg",
+      "sha256_16": "701f85f0f2c9672e",
+      "sample": false
+    },
+    {
+      "code": "BJ-3B",
+      "deck": "Viki Words::北京版::三年级下",
+      "deck_id": 3003789686,
+      "units": 6,
+      "unit_titles": {
+        "1": "Unit One Keep Things in Order",
+        "2": "Unit Two Get to Know the Weather",
+        "3": "Unit Three Seasons in My Eyes",
+        "4": "Unit Five This Is My Day",
+        "5": "Unit Six Get to Know My Week",
+        "6": "Unit Seven My Favourite Food"
+      },
+      "words": 144,
+      "media": 432,
+      "apkg": "BJ-3B.apkg",
+      "sha256_16": "668489f975e72abb",
+      "sample": false
+    },
+    {
+      "code": "BJ-4A",
+      "deck": "Viki Words::北京版::四年级上",
+      "deck_id": 1556245003,
+      "units": 6,
+      "unit_titles": {
+        "1": "Unit One Share and Care",
+        "2": "Unit Two Be Good Friends",
+        "3": "Unit Three Be a Nice Person",
+        "4": "Unit Five Enjoy Eating",
+        "5": "Unit Six Get Close to Nature",
+        "6": "Unit Seven Be Together"
+      },
+      "words": 134,
+      "media": 289,
+      "apkg": "BJ-4A.apkg",
+      "sha256_16": "6bcabb69cecff666",
+      "sample": false
+    },
+    {
+      "code": "BJ-4B",
+      "deck": "Viki Words::北京版::四年级下",
+      "deck_id": 1942600625,
+      "units": 6,
+      "unit_titles": {
+        "1": "Unit One My Hobbies",
+        "2": "Unit Two Keep Safe",
+        "3": "Unit Three Do Sports",
+        "4": "Unit Five Celebrate Special Holidays",
+        "5": "Unit Six Enjoy a Happy Life",
+        "6": "Unit Seven Welcome to Our Community"
+      },
+      "words": 126,
+      "media": 277,
+      "apkg": "BJ-4B.apkg",
+      "sha256_16": "c58f7be988c09808",
+      "sample": false
+    },
+    {
+      "code": "BJ-5A",
+      "deck": "Viki Words::北京版::五年级上",
+      "deck_id": 1943493450,
+      "units": 6,
+      "unit_titles": {
+        "1": "Unit One My Favourite Things",
+        "2": "Unit Two Traditional Festivals and Culture",
+        "3": "Unit Three Grow up in Labour",
+        "4": "Unit Five Travel Around China",
+        "5": "Unit Six Our World",
+        "6": "Unit Seven Sports Around the World"
+      },
+      "words": 169,
+      "media": 347,
+      "apkg": "BJ-5A.apkg",
+      "sha256_16": "39498fe2c2a0c4b3",
+      "sample": false
+    },
+    {
+      "code": "BJ-5B",
+      "deck": "Viki Words::北京版::五年级下",
+      "deck_id": 1557170928,
+      "units": 6,
+      "unit_titles": {
+        "1": "全册",
+        "2": "Unit Two｜第二单元",
+        "3": "Unit Three｜第三单元",
+        "4": "Unit Five｜第五单元",
+        "5": "Unit Six｜第六单元",
+        "6": "Unit Seven｜第七单元"
+      },
+      "words": 154,
+      "media": 317,
+      "apkg": "BJ-5B.apkg",
+      "sha256_16": "f0ebc57f84e1d01b",
+      "sample": false
+    },
+    {
+      "code": "BJ-6A",
+      "deck": "Viki Words::北京版::六年级上",
+      "deck_id": 1319931017,
+      "units": 6,
+      "unit_titles": {
+        "1": "Unit One A Wonderful Summer Holiday",
+        "2": "Unit Two Stay Safe and Healthy",
+        "3": "Unit Three Technology and Our Lives",
+        "4": "Unit Five Famous People",
+        "5": "Unit Six Our Clothes",
+        "6": "Unit Seven The Chinese Zodiac"
+      },
+      "words": 148,
+      "media": 302,
+      "apkg": "BJ-6A.apkg",
+      "sha256_16": "55256cd84e27cd35",
+      "sample": false
+    },
+    {
+      "code": "BJ-6B",
+      "deck": "Viki Words::北京版::六年级下",
+      "deck_id": 1169382707,
+      "units": 1,
+      "unit_titles": {
+        "1": "待补（2024 新版未出版）"
+      },
+      "words": 0,
+      "media": 0,
+      "apkg": "BJ-6B.apkg",
+      "sha256_16": "6f881d3a236f0c0c",
+      "sample": false
+    },
+    {
+      "code": "BS-7A",
+      "deck": "Viki Words::北师大版::七年级上",
+      "deck_id": 1656141277,
+      "units": 4,
+      "unit_titles": {
+        "1": "Unit 1",
+        "2": "Unit 2",
+        "3": "Unit 3",
+        "4": "Unit 4"
+      },
+      "words": 274,
+      "media": 564,
+      "apkg": "BS-7A.apkg",
+      "sha256_16": "ea8c6c1c45bb4c90",
+      "sample": false
+    }
+  ]
+}

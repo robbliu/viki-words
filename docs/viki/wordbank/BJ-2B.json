@@ -1,0 +1,1277 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "code": "BJ-2B",
+    "publisher": "北京版",
+    "grade": 2,
+    "term": 2,
+    "level": "PRE",
+    "year": 2024,
+    "title": "2年级下"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit One Lovely Seasons",
+      "words": [
+        {
+          "id": "BJ-2B-u1-spring",
+          "word": "spring",
+          "ipa": "/sprɪŋ/",
+          "ipa_us": "/sprɪŋ/",
+          "pos": "n.",
+          "cn": [
+            "春天"
+          ],
+          "example_en": "Spring is warm.",
+          "example_cn": "春天是暖和的。",
+          "syllable": "spring",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/spring-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/spring-us.mp3",
+          "image": "media/BJ-2B/images/spring.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-summer",
+          "word": "summer",
+          "ipa": "/ˈsʌmə(r)/",
+          "ipa_us": "/ˈsʌmər/",
+          "pos": "n.",
+          "cn": [
+            "夏天"
+          ],
+          "example_en": "Summer is hot.",
+          "example_cn": "夏天很热。",
+          "syllable": "sum-mer",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/summer-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/summer-us.mp3",
+          "image": "media/BJ-2B/images/summer.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-autumn",
+          "word": "autumn",
+          "ipa": "/ˈɔːtəm/",
+          "ipa_us": "/ˈɔːtəm/",
+          "pos": "n.",
+          "cn": [
+            "秋天"
+          ],
+          "example_en": "Autumn is cool.",
+          "example_cn": "秋天很凉爽。",
+          "syllable": "au-tumn",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/autumn-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/autumn-us.mp3",
+          "image": "media/BJ-2B/images/autumn.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-winter",
+          "word": "winter",
+          "ipa": "/ˈwɪntə(r)/",
+          "ipa_us": "/ˈwɪntər/",
+          "pos": "n.",
+          "cn": [
+            "冬天"
+          ],
+          "example_en": "Winter is cold.",
+          "example_cn": "冬天很冷。",
+          "syllable": "win-ter",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/winter-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/winter-us.mp3",
+          "image": "media/BJ-2B/images/winter.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-trees",
+          "word": "trees",
+          "ipa": "/triːz/",
+          "ipa_us": "/triːz/",
+          "pos": "n.",
+          "cn": [
+            "树木"
+          ],
+          "example_en": "The trees are tall.",
+          "example_cn": "这些树很高。",
+          "syllable": "trees",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/trees-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/trees-us.mp3",
+          "image": "media/BJ-2B/images/trees.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-flowers",
+          "word": "flowers",
+          "ipa": "/ˈflaʊəz/",
+          "ipa_us": "/ˈflaʊərz/",
+          "pos": "n.",
+          "cn": [
+            "花儿"
+          ],
+          "example_en": "The flowers are red.",
+          "example_cn": "花儿是红色的。",
+          "syllable": "flow-ers",
+          "unit": 1,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/flowers-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/flowers-us.mp3",
+          "image": "media/BJ-2B/images/flowers.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-green leaves",
+          "word": "green leaves",
+          "ipa": "/ɡriːn liːvz/",
+          "ipa_us": "/ɡriːn liːvz/",
+          "pos": "phr.",
+          "cn": [
+            "绿叶"
+          ],
+          "example_en": "The trees have green leaves.",
+          "example_cn": "树上有绿叶。",
+          "syllable": "green leaves",
+          "unit": 1,
+          "ipa_source": "manual",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/green_leaves-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/green_leaves-us.mp3",
+          "image": "media/BJ-2B/images/green_leaves.jpg"
+        },
+        {
+          "id": "BJ-2B-u1-red leaves",
+          "word": "red leaves",
+          "ipa": "/red liːvz/",
+          "ipa_us": "/red liːvz/",
+          "pos": "phr.",
+          "cn": [
+            "红叶"
+          ],
+          "example_en": "I see red leaves in autumn.",
+          "example_cn": "秋天我看到红叶。",
+          "syllable": "red leaves",
+          "unit": 1,
+          "ipa_source": "manual",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/red_leaves-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/red_leaves-us.mp3",
+          "image": "media/BJ-2B/images/red_leaves.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit Two Weather",
+      "words": [
+        {
+          "id": "BJ-2B-u2-rainy",
+          "word": "rainy",
+          "ipa": "/ˈreɪni/",
+          "ipa_us": "/ˈreɪni/",
+          "pos": "adj.",
+          "cn": [
+            "下雨的"
+          ],
+          "example_en": "It is rainy today.",
+          "example_cn": "今天下雨。",
+          "syllable": "rain-y",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/rainy-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/rainy-us.mp3",
+          "image": "media/BJ-2B/images/rainy.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-sunny",
+          "word": "sunny",
+          "ipa": "/ˈsʌni/",
+          "ipa_us": "/ˈsʌni/",
+          "pos": "adj.",
+          "cn": [
+            "晴朗的"
+          ],
+          "example_en": "It is sunny today.",
+          "example_cn": "今天晴天。",
+          "syllable": "sun-ny",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/sunny-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/sunny-us.mp3",
+          "image": "media/BJ-2B/images/sunny.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-windy",
+          "word": "windy",
+          "ipa": "/ˈwɪndi/",
+          "ipa_us": "/ˈwɪndi/",
+          "pos": "adj.",
+          "cn": [
+            "多风的"
+          ],
+          "example_en": "It is windy outside.",
+          "example_cn": "外面刮风。",
+          "syllable": "wind-y",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/windy-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/windy-us.mp3",
+          "image": "media/BJ-2B/images/windy.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-cloudy",
+          "word": "cloudy",
+          "ipa": "/ˈklaʊdi/",
+          "ipa_us": "/ˈklaʊdi/",
+          "pos": "adj.",
+          "cn": [
+            "多云的"
+          ],
+          "example_en": "It is cloudy today.",
+          "example_cn": "今天多云。",
+          "syllable": "cloud-y",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/cloudy-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/cloudy-us.mp3",
+          "image": "media/BJ-2B/images/cloudy.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-hot",
+          "word": "hot",
+          "ipa": "/hɒt/",
+          "ipa_us": "/hɑːt/",
+          "pos": "adj.",
+          "cn": [
+            "炎热的"
+          ],
+          "example_en": "It is hot in summer.",
+          "example_cn": "夏天很热。",
+          "syllable": "hot",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/hot-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/hot-us.mp3",
+          "image": "media/BJ-2B/images/hot.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-cold",
+          "word": "cold",
+          "ipa": "/kəʊld/",
+          "ipa_us": "/koʊld/",
+          "pos": "adj.",
+          "cn": [
+            "寒冷的"
+          ],
+          "example_en": "The snow is cold.",
+          "example_cn": "雪是冰凉的。",
+          "syllable": "cold",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/cold-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/cold-us.mp3",
+          "image": "media/BJ-2B/images/cold.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-warm",
+          "word": "warm",
+          "ipa": "/wɔːm/",
+          "ipa_us": "/wɔːrm/",
+          "pos": "adj.",
+          "cn": [
+            "温暖的"
+          ],
+          "example_en": "The water is warm.",
+          "example_cn": "水是暖的。",
+          "syllable": "warm",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/warm-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/warm-us.mp3",
+          "image": "media/BJ-2B/images/warm.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-cool",
+          "word": "cool",
+          "ipa": "/kuːl/",
+          "ipa_us": "/kuːl/",
+          "pos": "adj.",
+          "cn": [
+            "凉爽的"
+          ],
+          "example_en": "The wind is cool.",
+          "example_cn": "风很凉爽。",
+          "syllable": "cool",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/cool-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/cool-us.mp3",
+          "image": "media/BJ-2B/images/cool.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-snow",
+          "word": "snow",
+          "ipa": "/snəʊ/",
+          "ipa_us": "/snoʊ/",
+          "pos": "n.",
+          "cn": [
+            "雪"
+          ],
+          "example_en": "I like playing in the snow.",
+          "example_cn": "我喜欢在雪里玩。",
+          "syllable": "snow",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/snow-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/snow-us.mp3",
+          "image": "media/BJ-2B/images/snow.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-shirt",
+          "word": "shirt",
+          "ipa": "/ʃɜːt/",
+          "ipa_us": "/ʃɜːrt/",
+          "pos": "n.",
+          "cn": [
+            "衬衫"
+          ],
+          "example_en": "My shirt is white.",
+          "example_cn": "我的衬衫是白色的。",
+          "syllable": "shirt",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/shirt-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/shirt-us.mp3",
+          "image": "media/BJ-2B/images/shirt.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-t-shirt",
+          "word": "T-shirt",
+          "ipa": "/ˈtiː ʃɜːt/",
+          "ipa_us": "/ˈtiː ʃɜːrt/",
+          "pos": "n.",
+          "cn": [
+            "T恤衫"
+          ],
+          "example_en": "He wears a blue T-shirt.",
+          "example_cn": "他穿着一件蓝色T恤衫。",
+          "syllable": "T-shirt",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/t_shirt-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/t_shirt-us.mp3",
+          "image": "media/BJ-2B/images/t_shirt.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-hat",
+          "word": "hat",
+          "ipa": "/hæt/",
+          "ipa_us": "/hæt/",
+          "pos": "n.",
+          "cn": [
+            "帽子"
+          ],
+          "example_en": "I have a new hat.",
+          "example_cn": "我有一顶新帽子。",
+          "syllable": "hat",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/hat-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/hat-us.mp3",
+          "image": "media/BJ-2B/images/hat.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-coat",
+          "word": "coat",
+          "ipa": "/kəʊt/",
+          "ipa_us": "/koʊt/",
+          "pos": "n.",
+          "cn": [
+            "外套"
+          ],
+          "example_en": "Put on your coat.",
+          "example_cn": "穿上你的外套。",
+          "syllable": "coat",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/coat-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/coat-us.mp3",
+          "image": "media/BJ-2B/images/coat.jpg"
+        },
+        {
+          "id": "BJ-2B-u2-sweater",
+          "word": "sweater",
+          "ipa": "/ˈswetə(r)/",
+          "ipa_us": "/ˈswetər/",
+          "pos": "n.",
+          "cn": [
+            "毛衣"
+          ],
+          "example_en": "Mum buys me a sweater.",
+          "example_cn": "妈妈给我买了一件毛衣。",
+          "syllable": "sweat-er",
+          "unit": 2,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/sweater-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/sweater-us.mp3",
+          "image": "media/BJ-2B/images/sweater.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit Three Hello, Months!",
+      "words": [
+        {
+          "id": "BJ-2B-u3-january",
+          "word": "January",
+          "ipa": "/ˈdʒænjuəri/",
+          "ipa_us": "/ˈdʒænjueri/",
+          "pos": "n.",
+          "cn": [
+            "一月"
+          ],
+          "example_en": "January is the first month.",
+          "example_cn": "一月是第一个月。",
+          "syllable": "Jan-u-ary",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/january-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/january-us.mp3",
+          "image": "media/BJ-2B/images/january.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-february",
+          "word": "February",
+          "ipa": "/ˈfebruəri/",
+          "ipa_us": "/ˈfebrueri/",
+          "pos": "n.",
+          "cn": [
+            "二月"
+          ],
+          "example_en": "My birthday is in February.",
+          "example_cn": "我的生日在二月。",
+          "syllable": "Feb-ru-ary",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/february-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/february-us.mp3",
+          "image": "media/BJ-2B/images/february.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-march",
+          "word": "March",
+          "ipa": "/mɑːtʃ/",
+          "ipa_us": "/mɑːrtʃ/",
+          "pos": "v.",
+          "cn": [
+            "三月"
+          ],
+          "example_en": "March comes after February.",
+          "example_cn": "三月在二月之后。",
+          "syllable": "March",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/march-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/march-us.mp3",
+          "image": "media/BJ-2B/images/march.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-april",
+          "word": "April",
+          "ipa": "/ˈeɪprəl/",
+          "ipa_us": "/ˈeɪprəl/",
+          "pos": "n.",
+          "cn": [
+            "四月"
+          ],
+          "example_en": "It rains a lot in April.",
+          "example_cn": "四月经常下雨。",
+          "syllable": "A-pril",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/april-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/april-us.mp3",
+          "image": "media/BJ-2B/images/april.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-may",
+          "word": "May",
+          "ipa": "/meɪ/",
+          "ipa_us": "/meɪ/",
+          "pos": "n.",
+          "cn": [
+            "五月"
+          ],
+          "example_en": "May has thirty-one days.",
+          "example_cn": "五月有三十一天。",
+          "syllable": "May",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/may-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/may-us.mp3",
+          "image": "media/BJ-2B/images/may.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-june",
+          "word": "June",
+          "ipa": "/dʒuːn/",
+          "ipa_us": "/dʒuːn/",
+          "pos": "n.",
+          "cn": [
+            "六月"
+          ],
+          "example_en": "Children's Day is in June.",
+          "example_cn": "儿童节在六月。",
+          "syllable": "June",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/june-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/june-us.mp3",
+          "image": "media/BJ-2B/images/june.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-july",
+          "word": "July",
+          "ipa": "/dʒʊˈlaɪ/",
+          "ipa_us": "/dʒʊˈlaɪ/",
+          "pos": "n.",
+          "cn": [
+            "七月"
+          ],
+          "example_en": "We go swimming in July.",
+          "example_cn": "我们在七月去游泳。",
+          "syllable": "Ju-ly",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/july-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/july-us.mp3",
+          "image": "media/BJ-2B/images/july.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-august",
+          "word": "August",
+          "ipa": "/ɔːˈɡʌst/",
+          "ipa_us": "/ɔːˈɡʌst/",
+          "pos": "adj.",
+          "cn": [
+            "八月"
+          ],
+          "example_en": "August is very hot.",
+          "example_cn": "八月非常热。",
+          "syllable": "Au-gust",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/august-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/august-us.mp3",
+          "image": "media/BJ-2B/images/august.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-september",
+          "word": "September",
+          "ipa": "/sepˈtembə(r)/",
+          "ipa_us": "/sepˈtembər/",
+          "pos": "n.",
+          "cn": [
+            "九月"
+          ],
+          "example_en": "School begins in September.",
+          "example_cn": "九月开学。",
+          "syllable": "Sep-tem-ber",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/september-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/september-us.mp3",
+          "image": "media/BJ-2B/images/september.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-october",
+          "word": "October",
+          "ipa": "/ɒkˈtəʊbə(r)/",
+          "ipa_us": "/ɑːkˈtoʊbər/",
+          "pos": "n.",
+          "cn": [
+            "十月"
+          ],
+          "example_en": "The leaves turn red in October.",
+          "example_cn": "十月树叶变红。",
+          "syllable": "Oc-to-ber",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/october-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/october-us.mp3",
+          "image": "media/BJ-2B/images/october.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-november",
+          "word": "November",
+          "ipa": "/nəʊˈvembə(r)/",
+          "ipa_us": "/noʊˈvembər/",
+          "pos": "n.",
+          "cn": [
+            "十一月"
+          ],
+          "example_en": "November is cool.",
+          "example_cn": "十一月很凉爽。",
+          "syllable": "No-vem-ber",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/november-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/november-us.mp3",
+          "image": "media/BJ-2B/images/november.jpg"
+        },
+        {
+          "id": "BJ-2B-u3-december",
+          "word": "December",
+          "ipa": "/dɪˈsembə(r)/",
+          "ipa_us": "/dɪˈsembər/",
+          "pos": "n.",
+          "cn": [
+            "十二月"
+          ],
+          "example_en": "December is the last month.",
+          "example_cn": "十二月是最后一个月。",
+          "syllable": "De-cem-ber",
+          "unit": 3,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/december-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/december-us.mp3",
+          "image": "media/BJ-2B/images/december.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit Four Happy Birthday!",
+      "words": [
+        {
+          "id": "BJ-2B-u4-happy birthday",
+          "word": "happy birthday",
+          "ipa": "/ˈhæpi ˈbɜːθdeɪ/",
+          "ipa_us": "/ˈhæpi ˈbɜːrθdeɪ/",
+          "pos": "phr.",
+          "cn": [
+            "生日快乐"
+          ],
+          "example_en": "Happy birthday to you!",
+          "example_cn": "祝你生日快乐！",
+          "syllable": "hap-py birth-day",
+          "unit": 4,
+          "ipa_source": "manual",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/happy_birthday-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/happy_birthday-us.mp3",
+          "image": "media/BJ-2B/images/happy_birthday.jpg"
+        },
+        {
+          "id": "BJ-2B-u4-cake",
+          "word": "cake",
+          "ipa": "/keɪk/",
+          "ipa_us": "/keɪk/",
+          "pos": "n.",
+          "cn": [
+            "蛋糕"
+          ],
+          "example_en": "The cake is sweet.",
+          "example_cn": "这个蛋糕很甜。",
+          "syllable": "cake",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/cake-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/cake-us.mp3",
+          "image": "media/BJ-2B/images/cake.jpg"
+        },
+        {
+          "id": "BJ-2B-u4-birthday cake",
+          "word": "birthday cake",
+          "ipa": "/ˈbɜːθdeɪ keɪk/",
+          "ipa_us": "/ˈbɜːrθdeɪ keɪk/",
+          "pos": "phr.",
+          "cn": [
+            "生日蛋糕"
+          ],
+          "example_en": "This birthday cake is big.",
+          "example_cn": "这个生日蛋糕很大。",
+          "syllable": "birth-day cake",
+          "unit": 4,
+          "ipa_source": "manual",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/birthday_cake-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/birthday_cake-us.mp3",
+          "image": "media/BJ-2B/images/birthday_cake.jpg"
+        },
+        {
+          "id": "BJ-2B-u4-card",
+          "word": "card",
+          "ipa": "/kɑːd/",
+          "ipa_us": "/kɑːrd/",
+          "pos": "n.",
+          "cn": [
+            "卡片"
+          ],
+          "example_en": "I make a card for Mum.",
+          "example_cn": "我给妈妈做了一张卡片。",
+          "syllable": "card",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/card-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/card-us.mp3",
+          "image": "media/BJ-2B/images/card.jpg"
+        },
+        {
+          "id": "BJ-2B-u4-mum",
+          "word": "mum",
+          "ipa": "/mʌm/",
+          "ipa_us": "/mʌm/",
+          "pos": "n.",
+          "cn": [
+            "妈妈"
+          ],
+          "example_en": "Mum makes a cake for me.",
+          "example_cn": "妈妈给我做了一个蛋糕。",
+          "syllable": "mum",
+          "unit": 4,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/mum-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/mum-us.mp3",
+          "image": "media/BJ-2B/images/mum.jpg"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit Five The Five Magic Words",
+      "words": [
+        {
+          "id": "BJ-2B-u5-please",
+          "word": "please",
+          "ipa": "/pliːz/",
+          "ipa_us": "/pliːz/",
+          "pos": "int.",
+          "cn": [
+            "请"
+          ],
+          "example_en": "Sit down, please.",
+          "example_cn": "请坐。",
+          "syllable": "please",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/please-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/please-us.mp3",
+          "image": "media/BJ-2B/images/please.jpg"
+        },
+        {
+          "id": "BJ-2B-u5-thank you",
+          "word": "thank you",
+          "ipa": "/ˈθæŋk juː/",
+          "ipa_us": "/ˈθæŋk juː/",
+          "pos": "n.",
+          "cn": [
+            "谢谢你"
+          ],
+          "example_en": "Thank you for your card.",
+          "example_cn": "谢谢你的卡片。",
+          "syllable": "thank you",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/thank_you-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/thank_you-us.mp3",
+          "image": "media/BJ-2B/images/thank_you.jpg"
+        },
+        {
+          "id": "BJ-2B-u5-excuse me.",
+          "word": "Excuse me.",
+          "ipa": "/ɪk'skjʊs mi/",
+          "ipa_us": "/ɪkˈskjuːz mi/",
+          "pos": "phr.",
+          "cn": [
+            "对不起，打扰一下。"
+          ],
+          "example_en": "Excuse me, is this your bag?",
+          "example_cn": "打扰一下，这是你的包吗？",
+          "syllable": "Ex-cuse me.",
+          "unit": 5,
+          "ipa_source": "youdao",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/excuse_me-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/excuse_me-us.mp3",
+          "image": "media/BJ-2B/images/excuse_me.jpg"
+        },
+        {
+          "id": "BJ-2B-u5-here you are.",
+          "word": "Here you are.",
+          "ipa": "/hɪə(r) juː ɑː(r)/",
+          "ipa_us": "/hɪr juː ɑːr/",
+          "pos": "phr.",
+          "cn": [
+            "给你。"
+          ],
+          "example_en": "Here you are, a red card.",
+          "example_cn": "给你，一张红卡片。",
+          "syllable": "Here you are.",
+          "unit": 5,
+          "ipa_source": "manual",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/here_you_are-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/here_you_are-us.mp3",
+          "image": "media/BJ-2B/images/here_you_are.jpg"
+        },
+        {
+          "id": "BJ-2B-u5-you're welcome.",
+          "word": "You're welcome.",
+          "ipa": "/jɔː(r) ˈwelkəm/",
+          "ipa_us": "/jʊr ˈwelkəm/",
+          "pos": "phr.",
+          "cn": [
+            "不客气。"
+          ],
+          "example_en": "—Thank you. —You're welcome.",
+          "example_cn": "——谢谢你。——不客气。",
+          "syllable": "You're wel-come.",
+          "unit": 5,
+          "ipa_source": "manual",
+          "example_source": "manual",
+          "source": "user-screenshot(二下单词列表)",
+          "unit_inferred": true,
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/you_re_welcome-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/you_re_welcome-us.mp3",
+          "image": "media/BJ-2B/images/you_re_welcome.jpg"
+        }
+      ]
+    }
+  ],
+  "_note": "来源：用户提供的百词斩『二下 单词列表』截图（44 词）。单元分组为按单元主题推断（unit_inferred=true），依据朗读宝二下单元标题；截图本身只给默认顺序，未标单元。音标/词性 Youdao 补齐，例句人工撰写。"
+}
