@@ -225,3 +225,14 @@ note 模型由 12 字段扩到 **13** 字段，新增 `IPAUS`（追加在末尾�
 - 附带修：设置页 `ValueRow` 值文本超过 10 字（如复习节奏「常规：忘了 1 分钟、10 分钟各回来一次，第二天再复习」）会把标题挤成竖排一列字（「复/习/节/奏」），改为超过 10 字换到标题下一行。
 - 复验（`viki-1130-1159`，真机 192.168.31.78:45687）：新词组 7 张看卡 → 检测 7 题，进度 `1/7 → 7/7`；答对显示绿色「答对啦」，答错显示「再试一次，正确答案已标绿」；走完出「这一组过完啦｜看了 7 个词，检测通过 3 个，错了 4 个｜错的已进错题本 cook · Tuesday · car · walk｜今天还剩 19 张」；全程无 crash buffer 记录，退出按钮只剩一个。
 - 仍待验：复习（非新词）路径的检测阶段、词组（`pencil box`）在检测里的选项形态。
+
+**10.2.5 已修：发音可控（音色/速度/音效语义）＋ 退出钮收口 ＋ 答错反馈定稿**
+
+- TTS 引擎实测（先说清，免得以后又猜）：`settings get secure tts_default_synth` = `com.baidu.duersdk.opensdk`（百度，未被 App 使用）；代码 bind 顺序是 `com.xiaomi.mibrain.speech` → `com.google.android.tts` → 系统默认，实机日志 `bind engine=com.xiaomi.mibrain.speech`、`ready engine=com.xiaomi.mibrain.speech locale=en_US`。即**实际出声的小米小爱 TTS**（Google TTS 未安装）。内置 mp3 优先，命中就不进 TTS。
+- 音色（commit `bf65f999ee`）：新增 `viki_voice_accent`（`us`/`uk`，默认 `us`）。`playBundled()` 按音色取 `manifest.json` 里 `us`/`uk` 对应版本，缺一版自动用另一版；TTS 的 locale 顺序随音色走（uk → en-GB 优先）。设置新增「发音音色」。复验日志 `play bundled 'brother' <- audio/uk/brother.mp3 x0.5` / `audio/us/...`。
+- 音效语义反转（本轮关键定义）：开关（`viki_sound_enabled`）**只管「进题自动读」**；用户主动点喇叭一律走 `speak(force = true)`，无视开关。所有手动喇叭（听一听、大喇叭、读整句、音节喇叭）都已改 `force = true`；LISTEN/DICTATION 进题自动读仍 `force = false`，且音效关时这两种题型照旧从检测池剔除。复验：`viki_sound_enabled=false` 下手点 🔊 仍 `play bundled 'brother'`。
+- 播放速度：新增 `viki_speech_rate`，11 档 ×0.5–×1.5（步进 0.1，默认 ×1.0）。内置 mp3 在 `prepare()` 后 `playbackParams.speed = rate`；TTS 每次 `setSpeechRate(rate)`。设置新增「播放速度」，弹窗 11 行可滚动。
+- 退出钮：撤掉底部整宽「退出学习/退出小测」，改成顶栏左侧灰字小钮 `VikiQuitChip`（40dp 可点高、18dp 圆角），文案**统一为「退出」**（commit `612b58c6da`）。学习与检测两处共用一个，不再出现两个同名按钮。
+- 答错反馈定稿（同 `612b58c6da`）：三种样式对比后选「不写字、正确项绿底+✓、选错项红底+✗」，不再出现「再试一次」也不要求重选；A（「正确答案已标绿」文字版）与 C（左侧色条版）已删除，临时设置项 `viki_feedback_style` 连同字符串一起移除（残留旧 pref 不再读取）。
+- 复验（`viki-1130-1448`，真机 192.168.31.78:45687）：设置页只剩「发音音色 美音 / 播放速度 ×1.0」两行，无「答错提示样式」；小测题 Thursday 选「星期三」→ ①红底+✗、③绿底+✓、无提示文字、只出「下一题」；顶栏显示「× 退出 1/10」，点它回首页正常。
+- 设备状态还原：音效开、音色美音、速度 ×1.0、`/data/local/tmp/t` 已清、旋转未动（user_rotation=0）、回桌面。
