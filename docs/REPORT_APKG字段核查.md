@@ -181,11 +181,22 @@ note 模型由 12 字段扩到 **13** 字段，新增 `IPAUS`（追加在末尾�
 - 现象：报告页正确率 0%、新学单词 0、复习单词 0，但同一页「本周学习时长」当天柱子有 7 分钟；库里 `revlog` 当天确有 12 行（7 条 type=0、5 条 type=4）。
 - 根因：`libanki` 的 `Scheduler.dayCutoff` 语义是**明天 4 点的边界**（`timingToday().nextDayAt`），核心代码里也是拿 `dayCutoff - 10 * SECONDS_PER_DAY` 反推历史。`VikiStats` 直接把它当「今天起点」用，`id > dayCutoff*1000` 就把今天所有作答全挡在外面；周柱图与连续打卡因为用 `(dayCutoff - id)/DAY_MS` 的索引偏移，恰好没暴露。
 - 修法：`todayStartMs = (sched.dayCutoff - DAY_SEC) * 1000L`（commit `c599e72da8`）。重编 `viki-1130-1003` 装机复验：正确率 16%（2/12）、新学 7、复习 5，与 revlog 对得上。
-- 遗留观感：AGAIN 会额外写一条 type=4 的 relearn 行，所以正确率按「ease>1 / 全部行」算会偏低（7 个词答对 2 个显示 16%）。是否需要按 cid 去重计口径，待定。
+- 修正后的口径问题：答错时 `VikiWeak.markRecognizedWrong → dueNow → sched.setDueDate(SetDueDateDays("0"))` 会额外写一条 `type=4`（manual，`ease=0`）流水，正确率按「ease>1 / 全部行」会被这条流水稀释（7 词对 2 个显示 16%）。
+- 修法：统计查询加 `and type <> 4`（commit `c5ce6c2ca7`）。`type` 是作答前卡片类型（0 新卡 / 1 学习 / 2 复习 / 3 重学），4 只表示「手动改到期」，不是一次作答。复验：2/7 → 28%，完成一组后 5/14 → 35%。
 
-**10.2.2 待跟进：冷启动后首页剩余量回弹**
+**10.2.2 已修：首页「今天还剩多少」回弹，与结果页对不上**
 
-- 现象：同一会话内答完一组后首页显示「新词 17 · 复习 10」，装包/冷启动后变「新词 20 · 复习 15」，与结果页「还剩 27 张」不一致；`revlog` 与卡片队列（queue0 1429 / queue1 7 / queue2 14）都没丢数据，说明是 `counts` 重算时没有扣掉当天已学的新卡量。未定位到具体代码点，留待下一轮。
+- 现象：答完一组后首页「新词 17 · 复习 10」，再点一次「新词/复习」后变 20/15，而结果页明明写着「还剩 27 张」。库里 revlog、卡片队列都没丢数据。
+- 根因两个叠在一起：
+
+  1. 首页与结果页的数字来自 `sched.counts()`，而学习队列是筛牌组「Viki Words::今日学习」。筛牌组每次 `addOrUpdateFilteredDeck` 都按 `limit` 重新收卡，剩下的 1429 张新卡永远能把每日上限收满 20，所以每重建一次「新词」就回到 20。`prepareStudyDeck` 原本在每次「开始学习/新词/复习」点击时都重建，于是 17→20。
+  2. 筛牌组本身不吃「今天已学多少新卡」的账，重建后 20 就是 20，和真实日配额脱钩。
+
+- 修法（commit `c5ce6c2ca7`）：
+  - `VikiPlan.prepareStudyDeck` 加「配方指纹」`日期|计划册|new上限|rev上限`，指纹没变就只 `decks.select`，不重建（`VikiPlan.prefs` 记 `viki_study_deck_sig`）。
+  - `VikiStats.dueNew` 与 `VikiStudy.remaining(ctx)` 都改成 `min(counts.new, newPerDay - 今天已答新卡数)`，其中「今天已答新卡数」= 今天 `revlog` 里 `type=0` 的行数（一行一次新卡作答）。
+- 复验（`viki-1130-1030`，装机）：一组学习后首页「新词 20/复习 15」→ 连点两次「新词」不再重建（logcat 只有一条「筛牌组已重建」），数字稳定；再学一组后首页「21 张（新词 6 · 复习 15）」与结果页「今天还剩 21 张」完全一致。
+- 附带发现（未修）：报告页「学习时长 0 分钟」而同一页「本周学习时长」今天柱有 14 分钟。`WordReport.todayUsedSec` 只统计**走 WordReport 会话**的时长，Viki 学习会话没有 start/end 埋点，所以恒为 0；周柱用的是 `revlog.time`（每次作答记 60 秒的估算）。两者口径要统一，待定方案（接 WordReport 会话埋点，或今日时长也直接用 revlog）。
 
 **10.3 仍未能验的**
 
