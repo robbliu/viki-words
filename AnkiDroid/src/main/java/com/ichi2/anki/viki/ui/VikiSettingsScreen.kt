@@ -81,7 +81,7 @@ private data class OptionRequest(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VikiSettingsScreen(onBack: () -> Unit) {
+fun VikiSettingsScreen(onBack: () -> Unit, onOpenAdmin: (() -> Unit)? = null) {
     VikiTheme {
         val ctx = LocalContext.current
         val prefs = remember { PreferenceManager.getDefaultSharedPreferences(ctx) }
@@ -476,10 +476,24 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
 
                 SectionTitle(ctx.getString(R.string.viki_cat_about))
 
+                // 暗门：连点版本号 5 次进入 Anki 管理界面（家长/孩子不会去点版本号）
+                var versionTaps by remember { mutableStateOf(0) }
                 ValueRow(
                     title = ctx.getString(R.string.viki_version_title),
-                    summary = "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）",
+                    summary =
+                        if (versionTaps in 1..4) {
+                            "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）· 还差 ${5 - versionTaps} 次"
+                        } else {
+                            "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）"
+                        },
                     value = null,
+                    onClick = {
+                        versionTaps++
+                        if (versionTaps >= 5) {
+                            versionTaps = 0
+                            onOpenAdmin?.invoke()
+                        }
+                    },
                 )
 
                 ValueRow(

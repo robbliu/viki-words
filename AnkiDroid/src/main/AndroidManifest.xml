@@ -124,11 +124,7 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:exported="true"
             >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
-            </intent-filter>
+            <!-- 不再是桌面入口：launcher 交给 VikiHomeActivity，这里只保留导入/同步等外部入口 -->
             <!-- Match local imports by extension.
                  NOTE: when pathPattern is used, host and scheme must also be specified. -->
             <intent-filter>
@@ -247,13 +243,20 @@
             android:configChanges="keyboardHidden|orientation|screenSize"
             />
 
-        <!-- Viki 首页 / 报告（Compose），入口在 DeckPicker 溢出菜单；暂不设为 launcher，避免绕开首启引导 -->
+        <!-- Viki 首页 / 报告（Compose）：桌面唯一入口。Anki 的管理界面（DeckPicker）只能从
+             设置 → 关于 → 连点版本号 5 次进入（暗门），外部 apkg 导入仍走 IntentHandler。 -->
         <activity
             android:name="com.ichi2.anki.viki.VikiHomeActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/viki_home_title"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            />
+            >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name="com.ichi2.anki.StudyOptionsActivity"
             android:exported="false"

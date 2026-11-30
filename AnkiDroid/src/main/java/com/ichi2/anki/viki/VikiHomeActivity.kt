@@ -5,6 +5,7 @@ package com.ichi2.anki.viki
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.widget.Toast
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -12,6 +13,10 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
+import com.ichi2.anki.common.preferences.sharedPrefs
+import com.ichi2.anki.common.storage.CollectionHelper
+import com.ichi2.anki.common.storage.StorageDecision
+import com.ichi2.anki.common.storage.grantedStoragePermissions
 import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.anki.preferences.VikiSettingsFragment
 import com.ichi2.anki.settings.Prefs
@@ -41,9 +46,9 @@ import java.time.LocalDate
 /**
  * 首页与报告共用一个 Activity，底部导航切换。
  *
- * 入口目前挂在 DeckPicker 的溢出菜单（`action_viki_home`），**不改 launcher**：
- * 直接换成 launcher 会绕开 `IntentHandler` 的首启引导与 SAFl 导入流程，
- * 等真机验证过再谈提升为默认首页。
+ * 本页是应用的桌面入口（launcher）。Anki 的管理界面（DeckPicker）不再暴露：
+ * 只在 设置 → 关于 → 连点版本号 5 次 的暗门里打开，外部 apkg 导入仍由 `IntentHandler` 处理。
+ * 首启（未选存储位置 / 无存储权限）时会主动跳一次 DeckPicker 完成配置，之后不再打扰。
  */
 class VikiHomeActivity : AnkiActivity() {
     private val tab = mutableStateOf(VikiTab.HOME)
@@ -73,9 +78,17 @@ class VikiHomeActivity : AnkiActivity() {
     private val newBadges = mutableStateOf<List<VikiBadge>>(emptyList())
     /** 首次刷新只灌数据、不弹窗（否则老用户每次启动都会被弹一遍） */
     private var badgesPrimed = false
+    /** 首启配置只在本次进程里引导一遍 */
+    private var setupPrompted = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 首启还没选存储位置 / 没有存储权限时，先把人送去 Anki 的配置流程一次：
+        // 这时词库是读不出来的，直接渲染首页只会像白屏
+        if (!setupPrompted && needsAnkiSetup()) {
+            setupPrompted = true
+            startActivity(Intent(this, DeckPicker::class.java))
+        }
         planCodes.value = VikiPlan.books(this).toSet()
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
@@ -182,7 +195,14 @@ class VikiHomeActivity : AnkiActivity() {
                                         },
                                         onSeriesChange = { librarySeries.value = it },
                                         onQueryChange = { libraryQuery.value = it },
-                                        onOpenBook = { openDecks() },
+                                        onOpenBook = { book ->
+                                            // 没导入的册：不再直接甩进 DeckPicker（那是暗门），只告诉怎么导
+                                            Toast.makeText(
+                                                this@VikiHomeActivity,
+                                                "「${book.title}」还没导入：设置 → 关于 → 连点版本号 5 次，进入高级模式后导入 apkg",
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                        },
                                         onTogglePlan = { book ->
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
                                             planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()
@@ -250,6 +270,11 @@ class VikiHomeActivity : AnkiActivity() {
             library.value = loaded
         }
     }
+
+    /** 首启判定：存储位置没定、或存储权限没给，都要先走一遍 Anki 的引导 */
+    private fun needsAnkiSetup(): Boolean =
+        CollectionHelper.storageDecision(sharedPrefs()) != StorageDecision.Decided ||
+            !grantedStoragePermissions(this, showToast = false)
 
     private fun openDecks() {
         startActivity(Intent(this, DeckPicker::class.java))

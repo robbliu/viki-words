@@ -203,12 +203,12 @@ private fun BookRow(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
-    // 已导入的册：点一下 = 加入/移出学习计划；未导入：点开去 DeckPicker 导入 apkg
+    // 已导入的册：点一下 = 加入/移出学习计划；未导入：点一下给「怎么导入」的提示（Anki 界面已收进暗门）
     val clickable = if (book.imported) onTogglePlan else onOpen
     VikiCard(
         modifier =
             Modifier
-                .clickable(enabled = book.imported || book.total > 0, onClick = clickable)
+                .clickable(onClick = clickable)
                 .border(
                     width = if (inPlan) 2.dp else 0.dp,
                     color = if (inPlan) colors.primary else Color.Transparent,

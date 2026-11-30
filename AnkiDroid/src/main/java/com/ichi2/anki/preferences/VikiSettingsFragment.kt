@@ -2,6 +2,7 @@
 // Viki Words：设置页入口 Fragment —— 只负责把 Compose 版设置页挂到 PreferencesFragment 的容器里
 package com.ichi2.anki.preferences
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import android.view.ViewGroup
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
+import com.ichi2.anki.DeckPicker
 import com.ichi2.anki.viki.ui.VikiSettingsScreen
 
 /**
@@ -31,6 +33,10 @@ class VikiSettingsFragment : Fragment() {
             setContent {
                 VikiSettingsScreen(
                     onBack = { requireActivity().onBackPressedDispatcher.onBackPressed() },
+                    onOpenAdmin = {
+                        // 暗门：换成 Anki 管理界面（DeckPicker），给导入 apkg / 备份 / 模板调试用
+                        startActivity(Intent(requireContext(), DeckPicker::class.java))
+                    },
                 )
             }
         }
