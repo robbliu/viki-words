@@ -258,6 +258,13 @@
             </intent-filter>
         </activity>
         <!-- LeakCanary 的 'Leaks' 桌面图标在 LeakCanaryConfiguration 里运行时禁用，避免跟 Viki 首页争桌面入口 -->
+        <!-- 设置页：自建 Compose 宿主（原来挂在 Anki 的 PreferencesActivity 里），暗门仍在本页「关于」 -->
+        <activity
+            android:name="com.ichi2.anki.viki.VikiSettingsActivity"
+            android:exported="false"
+            android:label="@string/viki_settings_title"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            />
         <activity
             android:name="com.ichi2.anki.StudyOptionsActivity"
             android:exported="false"

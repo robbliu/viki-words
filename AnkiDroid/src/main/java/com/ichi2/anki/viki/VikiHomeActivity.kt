@@ -17,8 +17,6 @@ import com.ichi2.anki.common.preferences.sharedPrefs
 import com.ichi2.anki.common.storage.CollectionHelper
 import com.ichi2.anki.common.storage.StorageDecision
 import com.ichi2.anki.common.storage.grantedStoragePermissions
-import com.ichi2.anki.preferences.PreferencesActivity
-import com.ichi2.anki.preferences.VikiSettingsFragment
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiHomeScreen
@@ -305,8 +303,8 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     private fun openSettings() {
-        // 不能直接 new Intent：PreferencesActivity 走 SingleFragmentActivity，缺 EXTRA_FRAGMENT_NAME 会 toast「出错了，请重试」然后 finish
-        startActivity(PreferencesActivity.getIntent(this, VikiSettingsFragment::class))
+        // 设置页是自己的 Activity（VikiSettingsActivity），不经过 Anki 的 PreferencesActivity 外壳
+        startActivity(Intent(this, VikiSettingsActivity::class.java))
     }
 
     private fun dateLabel(): String {
