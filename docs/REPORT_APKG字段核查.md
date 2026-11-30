@@ -215,3 +215,13 @@ note 模型由 12 字段扩到 **13** 字段，新增 `IPAUS`（追加在末尾�
 - 学习会话里词组（`pencil box`）的检测选项质量。
 
 **10.4 设备状态还原**：`/data/local/tmp/t` 已清、`wm size` 覆写未动、旋转与输入法未改动，App 正常退出到桌面。
+
+**10.2.4 已修：学习/复习检测阶段必崩（嵌套滚动）＋ 设置页长值挤字**
+
+- 现象：`viki-1130-1133` 装机后进「复习」走完看卡、切到检测阶段必弹 AnkiDroid 错误报告框。`logcat -b crash` 为 `java.lang.IllegalStateException: Vertically scrollable component was measured with an infinity maximum height constraints`。
+- 根因：`VikiStudyScreen` 外层是 `Column(Modifier.fillMaxSize().verticalScroll(...))`，而复用的 `QuizRunner` 自己也带 `Column(fillMaxSize().verticalScroll(rememberScrollState()))`，Compose 不允许嵌套两个同向滚动容器。
+- 修法：`QuizRunner` 新增 `scrollable: Boolean = true`；`scrollable = false` 时该列只 `fillMaxWidth()` 不加 `verticalScroll`。学习会话调用处传 `false`（独立「小测」页面仍传默认 `true`）。
+- 附带修：检测阶段 `QuizRunner` 自带「退出学习」按钮，外层又渲染了一个，出现两个同名按钮 —— 外层按 `phase != QUIZ` 条件跳过。
+- 附带修：设置页 `ValueRow` 值文本超过 10 字（如复习节奏「常规：忘了 1 分钟、10 分钟各回来一次，第二天再复习」）会把标题挤成竖排一列字（「复/习/节/奏」），改为超过 10 字换到标题下一行。
+- 复验（`viki-1130-1159`，真机 192.168.31.78:45687）：新词组 7 张看卡 → 检测 7 题，进度 `1/7 → 7/7`；答对显示绿色「答对啦」，答错显示「再试一次，正确答案已标绿」；走完出「这一组过完啦｜看了 7 个词，检测通过 3 个，错了 4 个｜错的已进错题本 cook · Tuesday · car · walk｜今天还剩 19 张」；全程无 crash buffer 记录，退出按钮只剩一个。
+- 仍待验：复习（非新词）路径的检测阶段、词组（`pencil box`）在检测里的选项形态。
