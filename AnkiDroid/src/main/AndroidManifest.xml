@@ -257,6 +257,7 @@
                 <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- LeakCanary 的 'Leaks' 桌面图标在 LeakCanaryConfiguration 里运行时禁用，避免跟 Viki 首页争桌面入口 -->
         <activity
             android:name="com.ichi2.anki.StudyOptionsActivity"
             android:exported="false"

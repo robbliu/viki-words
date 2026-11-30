@@ -38,7 +38,7 @@ object LeakCanaryConfiguration {
         if (!isInstalled) {
             manualInstall(application)
         }
-        // Show 'Leaks' app launcher. It has been removed by default via constants.xml.
-        showLeakDisplayActivityLauncherIcon(true)
+        // Viki：不显示 'Leaks' 桌面图标，避免和 Viki 首页争桌面入口（泄漏仍会通过通知报告）。
+        showLeakDisplayActivityLauncherIcon(false)
     }
 }
