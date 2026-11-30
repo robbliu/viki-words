@@ -245,10 +245,11 @@
 
         <!-- Viki 首页 / 报告（Compose）：桌面唯一入口。Anki 的管理界面（DeckPicker）只能从
              设置 → 关于 → 连点版本号 5 次进入（暗门），外部 apkg 导入仍走 IntentHandler。 -->
+        <!-- 不要在这里写 android:label：activity 的 label 会盖掉 application 的 app_name，
+             桌面图标就会从「Viki Words」变成「Viki 首页」 -->
         <activity
             android:name="com.ichi2.anki.viki.VikiHomeActivity"
             android:exported="true"
-            android:label="@string/viki_home_title"
             android:configChanges="keyboardHidden|orientation|screenSize"
             >
             <intent-filter>
@@ -262,7 +263,6 @@
         <activity
             android:name="com.ichi2.anki.viki.VikiSettingsActivity"
             android:exported="false"
-            android:label="@string/viki_settings_title"
             android:configChanges="keyboardHidden|orientation|screenSize"
             />
         <activity
