@@ -345,7 +345,7 @@ fun VikiWordbookDetailScreen(
                 )
                 Text(
                     if (allSelected) "全不选" else "全选",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                     color = colors.primary,
                     modifier =
                         Modifier
@@ -353,11 +353,11 @@ fun VikiWordbookDetailScreen(
                             .clickable {
                                 touched = true
                                 selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                            }.padding(horizontal = 10.dp, vertical = 6.dp),
+                            }.padding(horizontal = 6.dp, vertical = 6.dp),
                 )
                 Text(
                     "粘贴导入",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                     color = colors.primary,
                     modifier =
                         Modifier
@@ -365,7 +365,21 @@ fun VikiWordbookDetailScreen(
                             .clickable {
                                 input = ""
                                 importOpen = true
-                            }.padding(horizontal = 10.dp, vertical = 6.dp),
+                            }.padding(horizontal = 6.dp, vertical = 6.dp),
+                )
+                Text(
+                    "移出选中",
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                    color = colors.primary,
+                    modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(dims.buttonCorner))
+                            .clickable(enabled = picked.isNotEmpty()) {
+                                picked.forEach { w -> VikiWordbook.removeWord(ctx, bookId, w) }
+                                touched = true
+                                selected = emptySet()
+                                tick++
+                            }.padding(horizontal = 6.dp, vertical = 6.dp),
                 )
             }
             Spacer(Modifier.height(dims.space8))
@@ -383,31 +397,12 @@ fun VikiWordbookDetailScreen(
                     modifier = Modifier.weight(1f),
                 )
             }
-            Row(
+            Text(
+                "照首页那套练：新词看卡，学过的直接考。",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                color = colors.textTertiary,
                 modifier = Modifier.padding(top = dims.space8),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    "照首页那套练：新词看卡，学过的直接考。",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                    color = colors.textTertiary,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    "移出选中",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.primary,
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(dims.buttonCorner))
-                            .clickable(enabled = picked.isNotEmpty()) {
-                                picked.forEach { w -> VikiWordbook.removeWord(ctx, bookId, w) }
-                                touched = true
-                                selected = emptySet()
-                                tick++
-                            }.padding(horizontal = 8.dp, vertical = 4.dp),
-                )
-            }
+            )
         }
         Spacer(Modifier.height(dims.cardGap))
 
@@ -559,13 +554,12 @@ private fun WordRow(
         Checkbox(checked = checked, onCheckedChange = { onToggle() })
         Spacer(Modifier.width(dims.space4))
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // 长词整条折行、不省略；词性跟在后面同一行顶部对齐
+            Row(verticalAlignment = Alignment.Top) {
                 Text(
                     entry.word,
                     style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
                     color = colors.textPrimary,
-                    maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (entry.pos.isNotBlank()) {
@@ -573,14 +567,14 @@ private fun WordRow(
                     Text(entry.pos, style = MaterialTheme.vikiType.caption, color = colors.textTertiary, maxLines = 1)
                 }
             }
+            Spacer(Modifier.height(2.dp))
+            // 第二行：中文释义铺满折行；来源册钉在右侧，不再抢词的位置
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.cn,
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                     color = colors.textSecondary,
-                    maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f),
                 )
                 if (bookTitle.isNotBlank()) {
                     Spacer(Modifier.width(dims.space8))

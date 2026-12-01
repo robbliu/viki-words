@@ -256,7 +256,6 @@ private fun WeakRow(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
-    val need = (gradLimit - entry.progress).coerceAtLeast(0)
     Row(
         modifier =
             Modifier
@@ -265,62 +264,66 @@ private fun WeakRow(
                 .background(colors.surface)
                 .combinedClickable(onClick = onToggle, onLongClick = onLongPress)
                 .padding(horizontal = dims.space8, vertical = dims.space12),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
         Checkbox(checked = checked, onCheckedChange = { onToggle() })
         Spacer(Modifier.width(dims.space4))
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // 长词（整句 note / 短语）整条铺开折行，不省略；词性跟在词后面一行内对齐
+            Row(verticalAlignment = Alignment.Top) {
                 Text(
                     entry.word,
                     style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
                     color = colors.textPrimary,
-                    // 长词条（整句 note）不能把词性挤成竖排：单词占满宽度后就省略，词性保持一行
-                    maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (entry.pos.isNotBlank()) {
                     Spacer(Modifier.width(dims.space8))
                     Text(entry.pos, style = MaterialTheme.vikiType.caption, color = colors.textTertiary, maxLines = 1)
                 }
+                if (entry.recognized) {
+                    Spacer(Modifier.width(dims.space8))
+                    Box(
+                        modifier =
+                            Modifier
+                                .clip(RoundedCornerShape(dims.tagCorner))
+                                .background(colors.accentGreen.copy(alpha = 0.18f))
+                                .padding(horizontal = 6.dp, vertical = 1.dp),
+                    ) {
+                        Text("认出 ✓", style = MaterialTheme.vikiType.caption.copy(fontSize = 12.sp), color = colors.accentGreen)
+                    }
+                }
             }
-            Text(
-                entry.cn,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                color = colors.textSecondary,
-            )
-        }
-        if (entry.recognized) {
-            Box(
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(dims.tagCorner))
-                        .background(colors.accentGreen.copy(alpha = 0.18f))
-                        .padding(horizontal = dims.space8, vertical = 2.dp),
-            ) {
-                Text("认出 ✓", style = MaterialTheme.vikiType.caption, color = colors.accentGreen)
-            }
-            Spacer(Modifier.width(dims.space8))
-        }
-        // 进度：毕业次数那么多格，填满几格就是已经拼对几天
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            repeat(gradLimit) { i ->
-                Box(
-                    modifier =
-                        Modifier
-                            .width(20.dp)
-                            .height(8.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(if (i < entry.progress) colors.primary else colors.primarySoft),
+            Spacer(Modifier.height(2.dp))
+            // 第二行：中文释义铺满宽度折行；右侧只留进度格子和「1/2」，不再挤占词的位置
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    entry.cn,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                    color = colors.textSecondary,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(dims.space8))
+                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    repeat(gradLimit) { i ->
+                        Box(
+                            modifier =
+                                Modifier
+                                    .width(16.dp)
+                                    .height(7.dp)
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(if (i < entry.progress) colors.primary else colors.primarySoft),
+                        )
+                    }
+                }
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    "${entry.progress}/${gradLimit}",
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                    color = colors.textTertiary,
+                    maxLines = 1,
                 )
             }
         }
-        Spacer(Modifier.width(dims.space8))
-        Text(
-            "还差 $need 次",
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-            color = colors.textTertiary,
-        )
     }
 }

@@ -815,7 +815,21 @@ private fun QuizChooser(
             }
         }
         Text(
-            if (poolSize == 0) "词书还没导入，先去词书页看看" else "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
+            if (poolSize > 0) {
+                "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题"
+            } else {
+                // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
+                when (scope) {
+                    QuizScope.WORDBOOK ->
+                        if (scopeBookId == null) {
+                            "还没有词本，先去「词书 → 我的词本」建一本"
+                        } else {
+                            "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
+                        }
+                    QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
+                    else -> "词书还没导入，先去词书页看看"
+                }
+            },
             style = MaterialTheme.vikiType.caption,
             color = colors.textSecondary,
         )
