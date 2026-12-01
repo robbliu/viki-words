@@ -27,6 +27,5 @@ object VikiBeep {
         }
     }
 
-    private fun enabled(ctx: Context): Boolean =
-        PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(SOUND_KEY, true)
+    private fun enabled(ctx: Context): Boolean = PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(SOUND_KEY, true)
 }

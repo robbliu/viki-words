@@ -26,6 +26,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,10 +39,13 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.viki.Wordbook
 
 @Composable
 fun VikiLibraryScreen(
     library: VikiLibrary?,
+    /** 当前学段（PRI/JUN/SEN/UNI），决定下面列出哪些体系与词书 */
+    stageId: String = "JUN",
     seriesId: String,
     query: String,
     planCodes: Set<String>,
@@ -46,7 +53,13 @@ fun VikiLibraryScreen(
     onOpenWeak: () -> Unit = {},
     wordbookCount: Int = 0,
     onOpenWordbook: () -> Unit = {},
+    /** 我的词本：当前选中的那一本（null = 还没选过）与可选项，用于卡片上的 ▾ 切换 */
+    wordbooks: List<Wordbook> = emptyList(),
+    currentBookId: String? = null,
+    onPickWordbook: (String) -> Unit = {},
+    onOpenWordbookDetail: (String) -> Unit = {},
     onTab: (VikiTab) -> Unit,
+    onStageChange: (String) -> Unit = {},
     onSeriesChange: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onOpenBook: (VikiBook) -> Unit,
@@ -77,6 +90,8 @@ fun VikiLibraryScreen(
 
             // 两个本子并排：错题本（系统自动收的）在左，我的词本（用户自己收的）在右。
             // 都是次要入口，占一行就够，别各占一整行。
+            // 2026-12-01 改：我的词本卡片右侧加 ▾，点 ▾ 弹浮层换本；点卡片文字 = 进当前这一本。
+            var pickerOpen by remember { mutableStateOf(false) }
             Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
                 Surface(
                     modifier =
@@ -101,43 +116,106 @@ fun VikiLibraryScreen(
                         )
                     }
                 }
+                val currentBook = wordbooks.firstOrNull { it.id == currentBookId }
                 Surface(
                     modifier =
                         Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(dims.buttonCorner))
-                            .clickable(onClick = onOpenWordbook),
+                            .clickable {
+                                // 选过本 → 点文字直接进这一本；还没选过 → 先让用户挑一本
+                                if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
+                            },
                     shape = RoundedCornerShape(dims.buttonCorner),
-                    color = if (wordbookCount > 0) colors.primarySoft else Color.Transparent,
+                    color = if (wordbooks.isNotEmpty()) colors.primarySoft else Color.Transparent,
                     border = androidx.compose.foundation.BorderStroke(1.dp, colors.outline),
                 ) {
-                    Column(modifier = Modifier.fillMaxWidth().heightIn(min = dims.touchMin).padding(dims.space12)) {
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = dims.touchMin)
+                                .padding(start = dims.space12, top = dims.space8, bottom = dims.space8, end = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                currentBook?.name ?: "我的词本",
+                                style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                                color = colors.textPrimary,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                when {
+                                    currentBook != null -> "${currentBook.words.size} 词 · 点 ▾ 换本"
+                                    wordbooks.isNotEmpty() -> "${wordbooks.size} 本 · 点 ▾ 选一本"
+                                    wordbookCount > 0 -> "$wordbookCount 个词 · 收藏或导入"
+                                    else -> "还没收藏过词"
+                                },
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                color = if (wordbooks.isNotEmpty()) colors.primary else colors.textTertiary,
+                                maxLines = 1,
+                            )
+                        }
+                        // ▾ 只有这一个入口会弹浮层；点卡片其它位置不会
                         Text(
-                            "我的词本",
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
-                            color = colors.textPrimary,
-                        )
-                        Text(
-                            if (wordbookCount > 0) "$wordbookCount 个词 · 收藏或导入" else "还没收藏过词",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                            color = if (wordbookCount > 0) colors.primary else colors.textTertiary,
+                            "▾",
+                            style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                            color = colors.primary,
+                            modifier =
+                                Modifier
+                                    .heightIn(min = 56.dp)
+                                    .clip(RoundedCornerShape(dims.buttonCorner))
+                                    .clickable { pickerOpen = true }
+                                    .padding(horizontal = dims.space12),
                         )
                     }
                 }
             }
 
-            SeriesSwitcher(
-                series = library?.series.orEmpty(),
-                selected = seriesId,
-                onSelect = onSeriesChange,
+            if (pickerOpen) {
+                VikiWordbookPickerSheet(
+                    books = wordbooks,
+                    selectedId = currentBookId,
+                    onPick = { id ->
+                        pickerOpen = false
+                        onPickWordbook(id)
+                    },
+                    onDismiss = { pickerOpen = false },
+                    onCreateNew = {
+                        pickerOpen = false
+                        onOpenWordbook()
+                    },
+                )
+            }
+
+            StageTabs(
+                stages = library?.stages.orEmpty(),
+                selected = stageId,
+                onSelect = onStageChange,
             )
+
+            val seriesOfStage = library?.seriesOf(stageId).orEmpty()
+            if (seriesOfStage.isNotEmpty()) {
+                SeriesSwitcher(
+                    series = seriesOfStage,
+                    books = library?.booksOfStage(stageId).orEmpty(),
+                    selected = seriesId,
+                    onSelect = onSeriesChange,
+                )
+            }
 
             SearchField(query = query, onQueryChange = onQueryChange)
 
             if (query.isBlank()) {
-                val books = library?.booksOf(seriesId).orEmpty()
+                val books = library?.booksOfStage(stageId).orEmpty()
                 if (books.isEmpty()) {
-                    Text("正在读取词库…", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                    Text(
+                        if (library == null) "正在读取词库…" else "这个学段还没有词书",
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textSecondary,
+                    )
                 }
                 books.forEach { book ->
                     BookRow(
@@ -148,13 +226,22 @@ fun VikiLibraryScreen(
                     )
                 }
             } else {
-                val hits = library?.search(query, seriesId).orEmpty()
+                // 搜索是全库的：学段只影响排序，别的学段的词也照样能搜到
+                val hits = library?.search(query, stageId).orEmpty()
                 if (hits.isEmpty()) {
                     Text("没找到「$query」，换个词试试", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
                 } else {
                     Text("找到 ${hits.size} 个词", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
                     hits.forEach { word ->
-                        WordRow(word = word, bookLabel = library?.bookTitle(word.bookCode).orEmpty())
+                        WordRow(
+                            word = word,
+                            bookLabel =
+                                if (word.bookCodes.size > 1) {
+                                    "${word.bookCodes.size} 本书"
+                                } else {
+                                    library?.bookTitle(word.bookCodes.firstOrNull() ?: word.bookCode).orEmpty()
+                                },
+                        )
                     }
                 }
             }
@@ -163,9 +250,48 @@ fun VikiLibraryScreen(
     }
 }
 
+/** 四个学段一排：小学 / 初中 / 高中 / 大学（和百词斩分层一致） */
+@Composable
+private fun StageTabs(
+    stages: List<VikiStage>,
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        stages.forEach { stage ->
+            val isSelected = stage.id == selected
+            Box(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 56.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(if (isSelected) colors.primary else colors.surface)
+                        .border(
+                            width = if (isSelected) 0.dp else 1.dp,
+                            color = if (isSelected) Color.Transparent else colors.outline,
+                            shape = RoundedCornerShape(16.dp),
+                        ).clickable { onSelect(stage.id) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    stage.name,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
+                    color = if (isSelected) Color.White else colors.textPrimary,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun SeriesSwitcher(
     series: List<VikiSeries>,
+    books: List<VikiBook>,
     selected: String,
     onSelect: (String) -> Unit,
 ) {
@@ -193,7 +319,7 @@ private fun SeriesSwitcher(
                     color = if (isSelected) Color.White else colors.textPrimary,
                 )
                 Text(
-                    item.segment,
+                    "${books.count { it.seriesId == item.id }} 册",
                     style = MaterialTheme.vikiType.ratingHint,
                     color = if (isSelected) Color.White.copy(alpha = 0.85f) else colors.textSecondary,
                 )

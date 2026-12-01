@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：词库页数据层。分册登记表打进 res/raw（离线可用），进度来自本地集合统计。
+// Viki Words：词库页数据层（schema 2）。
+// 结构：学段（小学/初中/高中/大学）→ 体系（北京版/北师大版/百词斩词书）→ 词书 → 词条池。
+// 词条池全库唯一（同一拼写只有一条），词书只记「本册包含哪些词条 + 书内顺序 + 课次」，
+// 因此同一个词出现在多本书里也只有一张卡、一套进度。数据打进 res/raw 离线可用。
 package com.ichi2.anki.viki.ui
 
 import android.content.Context
@@ -7,68 +10,154 @@ import com.ichi2.anki.CollectionManager.withCol
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** 教材版本（小学=北京版 / 初中=北师大版） */
+/** 学段：顶层的四个 tab */
+data class VikiStage(
+    val id: String,
+    val name: String,
+)
+
+/** 体系：挂在学段下面的一排（北京版 / 北师大版 / 百词斩词书） */
 data class VikiSeries(
     val id: String,
     val name: String,
-    val segment: String,
+    val stageId: String,
 )
 
 /**
- * 一册教材。
+ * 一本词书。
  *
- * @param total 该册词条总数（0 = 还没录入词表）
- * @param learned 已学词数（集合里 `reps > 0` 的卡）
- * @param deckNames 命中的牌组名（用来判断是否已导入）
+ * @param total 词条数（0 = 还没有词表，占位）
+ * @param kind textbook = 教材分册，wordlist = 词书/考试词表
+ * @param units 与 entries 等长的课次号（全 0 = 这本书不分课）
  */
 data class VikiBook(
     val code: String,
-    val publisher: String,
-    val grade: Int,
-    val term: Int,
-    val level: String,
+    val name: String,
+    val stageId: String,
+    val seriesId: String,
+    val kind: String,
     val total: Int,
     val learned: Int = 0,
     val deckNames: List<String> = emptyList(),
+    val entries: List<Int> = emptyList(),
+    val units: List<Int> = emptyList(),
 ) {
     val imported: Boolean get() = deckNames.isNotEmpty() && total > 0
 
-    val title: String get() = "${gradeLabel(grade)}${if (term == 1) "上" else "下"}"
+    val title: String get() = name
 
     val progress: Float get() = if (total <= 0) 0f else (learned.toFloat() / total).coerceIn(0f, 1f)
 }
 
-/** 词条索引：只留搜索需要的字段，避免把整本词表打进包 */
+/** 词条（全库唯一）。搜索和卡片都从这里取正文。 */
+data class VikiEntry(
+    val word: String,
+    val ipa: String,
+    val cn: String,
+    val pos: String,
+    val en: String,
+    val sent: String,
+    val sentCn: String,
+    val syllable: String,
+    val image: String,
+)
+
+/** 一条命中：词条 + 它出现在哪些书里 */
 data class VikiWord(
     val word: String,
     val cn: String,
     val pos: String,
+    /** 主要归属（第一本） */
     val bookCode: String,
+    /** 出现的全部词书 */
+    val bookCodes: List<String> = listOf(bookCode),
 )
 
 data class VikiLibrary(
+    val stages: List<VikiStage>,
     val series: List<VikiSeries>,
     val books: List<VikiBook>,
+    val entries: List<VikiEntry>,
+    /** 兼容旧逻辑的展平词表：一本书一行（同词跨书会重复，用词拼写去重） */
     val words: List<VikiWord>,
 ) {
-    fun booksOf(seriesId: String): List<VikiBook> = books.filter { it.code.startsWith("$seriesId-") }
+    private val booksByCode by lazy { books.associateBy { it.code } }
 
-    fun bookTitle(code: String): String = books.firstOrNull { it.code == code }?.let { "${it.publisher} ${it.title}" } ?: code
+    fun seriesOf(stageId: String): List<VikiSeries> = series.filter { it.stageId == stageId }
 
+    fun booksOfSeries(seriesId: String): List<VikiBook> = books.filter { it.seriesId == seriesId }
+
+    /** 兼容旧调用：按 code 前缀取书 */
+    fun booksOf(seriesId: String): List<VikiBook> = books.filter { it.seriesId == seriesId || it.code.startsWith("$seriesId-") }
+
+    fun booksOfStage(stageId: String): List<VikiBook> = books.filter { it.stageId == stageId }
+
+    fun bookTitle(code: String): String = booksByCode[code]?.title ?: code
+
+    fun stageName(code: String): String = booksByCode[code]?.stageId ?: ""
+
+    /**
+     * 全库搜索：先按拼写，再按中文释义。
+     * [stageId] 只影响排序（同学段的命中排前面），不再是过滤条件——跨书跨学段都能搜到。
+     */
     fun search(
         query: String,
-        seriesId: String,
+        stageId: String? = null,
         limit: Int = 40,
     ): List<VikiWord> {
-        val q = query.trim().lowercase()
-        if (q.isEmpty()) return emptyList()
-        return words
-            .asSequence()
-            .filter { it.bookCode.startsWith("$seriesId-") }
-            .filter { it.word.lowercase().contains(q) || it.cn.contains(query.trim()) }
-            .take(limit)
-            .toList()
+        val raw = query.trim()
+        if (raw.isEmpty()) return emptyList()
+        val q = raw.lowercase()
+        val owners = entryOwners()
+        val hits = mutableListOf<Pair<Int, VikiWord>>()
+        entries.forEachIndexed { i, e ->
+            val w = e.word.lowercase()
+            val rank =
+                when {
+                    w == q -> 0
+                    w.startsWith(q) -> 1
+                    w.contains(q) -> 2
+                    e.cn.contains(raw) -> 3
+                    else -> return@forEachIndexed
+                }
+            val codes = owners[i] ?: return@forEachIndexed
+            val sameStage = stageId != null && codes.any { booksByCode[it]?.stageId == stageId }
+            val r = if (sameStage) rank else rank + 4
+            hits.add(r to VikiWord(e.word, e.cn, e.pos, codes.first(), codes))
+        }
+        return hits.sortedBy { it.first }.take(limit).map { it.second }
     }
+
+    /** 本书内搜索：只在这本书的 memberships 里找 */
+    fun searchInBook(
+        query: String,
+        bookCode: String,
+        limit: Int = 40,
+    ): List<VikiWord> {
+        val raw = query.trim()
+        if (raw.isEmpty()) return emptyList()
+        val book = booksByCode[bookCode] ?: return emptyList()
+        val q = raw.lowercase()
+        return book.entries
+            .mapNotNull { entries.getOrNull(it) }
+            .filter { it.word.lowercase().contains(q) || it.cn.contains(raw) }
+            .take(limit)
+            .map { VikiWord(it.word, it.cn, it.pos, bookCode, listOf(bookCode)) }
+    }
+
+    /** 词条 → 所属词书（懒建，只在搜索时用） */
+    private fun entryOwners(): Map<Int, List<String>> {
+        ownersCache?.let { return it }
+        val m = HashMap<Int, MutableList<String>>()
+        books.forEach { b ->
+            b.entries.forEach { idx -> m.getOrPut(idx) { mutableListOf() }.add(b.code) }
+        }
+        val frozen: Map<Int, List<String>> = m
+        ownersCache = frozen
+        return frozen
+    }
+
+    private var ownersCache: Map<Int, List<String>>? = null
 
     companion object {
         private var cached: VikiLibrary? = null
@@ -81,31 +170,61 @@ data class VikiLibrary(
                     .bufferedReader()
                     .use { it.readText() }
             val root = JSONObject(text)
+            val stages =
+                root.getJSONArray("stages").mapObjects { VikiStage(it.getString("id"), it.getString("name")) }
             val series =
                 root.getJSONArray("series").mapObjects {
-                    VikiSeries(it.getString("id"), it.getString("name"), it.getString("segment"))
+                    VikiSeries(it.getString("id"), it.getString("name"), it.getString("stage"))
+                }
+            val entries =
+                root.getJSONArray("entries").mapObjects {
+                    VikiEntry(
+                        word = it.getString("w"),
+                        ipa = it.optString("ipa"),
+                        cn = it.optString("cn"),
+                        pos = posOf(it.optString("cn")),
+                        en = it.optString("en"),
+                        sent = it.optString("st"),
+                        sentCn = it.optString("sc"),
+                        syllable = it.optString("syl"),
+                        image = it.optString("img"),
+                    )
                 }
             val books =
                 root.getJSONArray("books").mapObjects {
+                    val refs = it.optJSONArray("entries")?.mapInts().orEmpty()
                     VikiBook(
                         code = it.getString("code"),
-                        publisher = it.getString("publisher"),
-                        grade = it.getInt("grade"),
-                        term = it.getInt("term"),
-                        level = it.getString("level"),
-                        total = it.optInt("total", 0),
+                        name = it.getString("name"),
+                        stageId = it.optString("stage"),
+                        seriesId = it.optString("seriesId"),
+                        kind = it.optString("kind"),
+                        total = it.optInt("total", refs.size),
+                        entries = refs,
+                        units = it.optJSONArray("units")?.mapInts().orEmpty(),
                     )
                 }
-            val words =
-                root.getJSONArray("words").mapObjects {
-                    VikiWord(it.getString("w"), it.getString("c"), it.getString("p"), it.getString("b"))
+            val flat =
+                books.flatMap { b ->
+                    b.entries.mapNotNull { idx ->
+                        entries.getOrNull(idx)?.let { e -> VikiWord(e.word, e.cn, e.pos, b.code, listOf(b.code)) }
+                    }
                 }
-            return VikiLibrary(series, books, words).also { cached = it }
+            return VikiLibrary(stages, series, books, entries, flat).also { cached = it }
         }
     }
 }
 
 private fun <T> JSONArray.mapObjects(transform: (JSONObject) -> T): List<T> = (0 until length()).map { transform(getJSONObject(it)) }
+
+private fun JSONArray.mapInts(): List<Int> = (0 until length()).map { optInt(it, 0) }
+
+/** 从「n.蜜，蜂蜜」这类释义里取词性前缀，没有就空串 */
+internal fun posOf(cn: String): String {
+    val t = cn.trim()
+    val head = t.substringBefore(' ').trim()
+    return if (head.length in 2..6 && head.endsWith('.') && head.first().isLetter()) head else ""
+}
 
 /** 一年级 → 七年级；教材的「年级」在界面上直接用中文 */
 fun gradeLabel(grade: Int): String =
@@ -122,18 +241,14 @@ fun gradeLabel(grade: Int): String =
     }
 
 /**
- * 把集合里的牌组和分册对上，算「已学 / 总数」。
- * 匹配规则：牌组名同时含版本名与该册标题（如「北京版」「一年级上」），
- * 兼容 `Viki Words::北师大版::七年级上` 与 `Viki Words北京版一年级上` 两种命名。
+ * 把集合里的牌组和词书对上，算「已学 / 总数」。
+ * 已学的唯一口径：全库任意一张 type != 0 的卡 = 这个词学过一遍（一张卡共享进度）。
  */
 suspend fun loadVikiLibraryWithProgress(ctx: Context): VikiLibrary? =
     runCatching {
         val base = VikiLibrary.read(ctx)
         val decks = mutableListOf<Pair<Long, String>>()
         val cardCounts = mutableMapOf<Long, Pair<Int, Int>>()
-        // 已学的唯一口径（2026-12-01 统一）：全库任意一张 type != 0 的卡 = 这个词学过一遍。
-        // 不再数「本册自己的牌组里 reps > 0 的卡」——学习时词会被搬进「今日学习」牌组，
-        // 按牌组数会把搬走的词漏掉（一年级上只数出 13/28，其实 28 个都学过）。
         val learnedWords = mutableSetOf<String>()
         withCol {
             db.query("select id, name from decks").use { cur ->
@@ -151,18 +266,23 @@ suspend fun loadVikiLibraryWithProgress(ctx: Context): VikiLibrary? =
                     }
                 }
         }
-        val wordsByBook = base.words.groupBy { it.bookCode }
         val matched = decks.filter { it.first != 1L }
         val books =
             base.books.map { book ->
+                // 牌组名带书码（Viki Words::BS-7A）或带「书名」都认
                 val names =
                     matched.filter { (_, name) ->
-                        name.contains(book.title) && (name.contains(book.publisher) || name.contains(book.code))
+                        name.contains(book.code) || (book.title.isNotBlank() && name.contains(book.title))
                     }
                 var cards = 0
                 names.forEach { (id, _) -> cardCounts[id]?.let { cards += it.first } }
-                // 按词条归属统计：这本里的词，只要在全库任意卡上 type != 0 就算学过
-                val learnedWordsOfBook = wordsByBook[book.code].orEmpty().count { it.word.lowercase() in learnedWords }
+                val learnedWordsOfBook =
+                    book.entries.count { idx ->
+                        base.entries
+                            .getOrNull(idx)
+                            ?.word
+                            ?.lowercase() in learnedWords
+                    }
                 val learned = if (book.total > 0) learnedWordsOfBook.coerceAtMost(book.total) else learnedWordsOfBook
                 book.copy(
                     learned = learned,

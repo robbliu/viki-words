@@ -10,7 +10,6 @@ package com.ichi2.anki.viki.ui
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,7 +32,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -50,7 +48,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
@@ -65,7 +62,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import kotlin.random.Random
 
 /**
  * @param order 取词顺序：新词格 NEW_FIRST / 复习格 QUEUE_AS_IS / 开始学习 DUE_FIRST
@@ -99,14 +95,17 @@ fun VikiStudyScreen(
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
+
     /** 这一组里当场「学会啦」移出错题本的词（拼写类答对凑够次数时才有） */
     var graduatedWords by remember { mutableStateOf<List<String>>(emptyList()) }
     var remaining by remember { mutableStateOf(0) }
     var loadedOnce by remember { mutableStateOf(false) }
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
+
     /** 答错回炉：先看一遍这个词的卡，再换一档考一次（一组里每个词只回炉一次） */
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
+
     /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停；触控本身也同步给计时器 */
     val idleTracker = rememberVikiIdleTracker(onTouch = { WordReport.touch() })
     var idleDialog by remember { mutableStateOf(false) }
@@ -245,246 +244,246 @@ fun VikiStudyScreen(
 
             // 内容区占满剩余高度：滚动交给内部，底部按钮因此固定不动
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            when (phase) {
-                StudyPhase.LOADING ->
-                    Text(
-                        "正在取今天的词…",
-                        style = MaterialTheme.vikiType.exampleCn,
-                        color = colors.textSecondary,
-                    )
+                when (phase) {
+                    StudyPhase.LOADING ->
+                        Text(
+                            "正在取今天的词…",
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.textSecondary,
+                        )
 
-                // 学习卡只给新词（第一次见）；复习词不看卡，直接进检测，避免开卷
-                StudyPhase.LEARN -> {
-                    val word = learnWords.getOrNull(learnIndex)
-                    if (word == null) {
-                        phase = StudyPhase.PREP
-                    } else {
-                        LearnPanel(
-                            word = word,
-                            title = title,
-                            onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
-                            onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
-                            onNext = {
-                                // 翻卡算一次学习动作：结算看这一张卡的时长（同样 60 秒封顶）
-                                WordReport.tick()
-                                if (learnIndex + 1 >= learnWords.size) {
-                                    phase = StudyPhase.PREP
-                                } else {
-                                    learnIndex += 1
-                                }
-                            },
-                            wordbookWords = wordbookWords,
-                            wordbooks = wordbooks,
-                            onToggleWordbook = onToggleWordbook,
+                    // 学习卡只给新词（第一次见）；复习词不看卡，直接进检测，避免开卷
+                    StudyPhase.LEARN -> {
+                        val word = learnWords.getOrNull(learnIndex)
+                        if (word == null) {
+                            phase = StudyPhase.PREP
+                        } else {
+                            LearnPanel(
+                                word = word,
+                                title = title,
+                                onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
+                                onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
+                                onNext = {
+                                    // 翻卡算一次学习动作：结算看这一张卡的时长（同样 60 秒封顶）
+                                    WordReport.tick()
+                                    if (learnIndex + 1 >= learnWords.size) {
+                                        phase = StudyPhase.PREP
+                                    } else {
+                                        learnIndex += 1
+                                    }
+                                },
+                                wordbookWords = wordbookWords,
+                                wordbooks = wordbooks,
+                                onToggleWordbook = onToggleWordbook,
+                            )
+                        }
+                    }
+
+                    // 看卡阶段结束（或整组都是复习词）→ 组内检测
+                    StudyPhase.PREP -> {
+                        LaunchedEffect(Unit) { beginQuiz() }
+                        Text(
+                            "准备检查…",
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.textSecondary,
                         )
                     }
-                }
 
-                // 看卡阶段结束（或整组都是复习词）→ 组内检测
-                StudyPhase.PREP -> {
-                    LaunchedEffect(Unit) { beginQuiz() }
-                    Text(
-                        "准备检查…",
-                        style = MaterialTheme.vikiType.exampleCn,
-                        color = colors.textSecondary,
-                    )
-                }
-
-                StudyPhase.QUIZ -> {
-                    val lb = lookBack
-                    val item = quizPlan.getOrNull(index)
-                    if (lb != null && !lb.asked) {
-                        VikiLookBackCard(
-                            word = lb.word,
-                            cn = lb.cn,
-                            pos = lb.pos,
-                            syllable = lb.syllable,
-                            exampleEn = lb.exampleEn,
-                            exampleCn = lb.exampleCn,
-                            progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
-                            speaker = speaker,
-                            onContinue = { lookBack = lb.copy(asked = true) },
-                            onQuit = { confirmExit = true },
-                        )
-                    } else if (lb != null) {
-                        // 回炉重考：换一档更容易的题，答完回到原进度
-                        QuizRunner(
-                            question = lb.retryQuestion,
-                            mode = lb.retryMode,
-                            index = lb.index,
-                            total = lb.total,
-                            speaker = speaker,
-                            showProgress = false,
-                            quitLabel = "退出",
-                            onAnswer = {
-                                lookBack = null
-                                index += 1
-                                if (index >= quizPlan.size) {
-                                    scope.launch {
-                                        remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-                                        phase = StudyPhase.DONE
-                                    }
-                                }
-                            },
-                            onQuit = { confirmExit = true },
-                        )
-                    } else if (item == null) {
-                        phase = StudyPhase.DONE
-                    } else {
-                        QuizRunner(
-                            question = item.question,
-                            mode = item.mode,
-                            index = index,
-                            total = quizPlan.size,
-                            speaker = speaker,
-                            showProgress = false,
-                            quitLabel = "退出",
-                            onAnswer =
-                                { ok ->
-                                    val word = item.word
-                                    WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
-                                    if (ok) correct += 1 else wrongWords = wrongWords + word.word
-                                    scope.launch {
-                                        withContext(Dispatchers.IO) {
-                                            // 学习会话里出了拼写 / 听写 / 乱序拼词且拼对，
-                                            // 和在小测里一样推进「移出错题本」的次数（同天只算一次在 VikiWeak 里管）
-                                            if (ok && item.mode.countsForWeakProgress()) {
-                                                if (VikiWeak.markOutputRight(ctx, word.word)) {
-                                                    graduatedWords = graduatedWords + word.word
-                                                }
-                                            }
-                                            VikiStudy.settle(ctx, word, ok)
-                                        }
-                                        // 答错先回炉：看一遍这个词，再换一档考一次
-                                        var retried = false
-                                        if (!ok && word.word.lowercase() !in retriedWords) {
-                                            val vw = library?.words?.firstOrNull { it.word.equals(word.word, ignoreCase = true) }
-                                            if (vw != null) {
-                                                val v = vw
-                                                val tables = withContext(Dispatchers.IO) { loadQuizTables() }
-                                                val retry =
-                                                    buildLookBackRetry(
-                                                        v,
-                                                        tables,
-                                                        VikiQuizLevel.optionCount(ctx),
-                                                        item.mode,
-                                                        library.words,
-                                                    )
-                                                if (retry != null) {
-                                                    retriedWords = retriedWords + word.word.lowercase()
-                                                    lookBack =
-                                                        LookBackState(
-                                                            word = v.word,
-                                                            cn = v.cn,
-                                                            pos = v.pos,
-                                                            syllable = tables.syllables[v.word.lowercase()].orEmpty(),
-                                                            exampleEn = tables.examples[v.word.lowercase()]?.first.orEmpty(),
-                                                            exampleCn = tables.examples[v.word.lowercase()]?.second.orEmpty(),
-                                                            retryMode = retry.first,
-                                                            retryQuestion = retry.second,
-                                                            index = index,
-                                                            total = quizPlan.size,
-                                                        )
-                                                    retried = true
-                                                }
-                                            }
-                                        }
-                                        if (retried) return@launch
-                                        index += 1
-                                        if (index >= quizPlan.size) {
+                    StudyPhase.QUIZ -> {
+                        val lb = lookBack
+                        val item = quizPlan.getOrNull(index)
+                        if (lb != null && !lb.asked) {
+                            VikiLookBackCard(
+                                word = lb.word,
+                                cn = lb.cn,
+                                pos = lb.pos,
+                                syllable = lb.syllable,
+                                exampleEn = lb.exampleEn,
+                                exampleCn = lb.exampleCn,
+                                progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
+                                speaker = speaker,
+                                onContinue = { lookBack = lb.copy(asked = true) },
+                                onQuit = { confirmExit = true },
+                            )
+                        } else if (lb != null) {
+                            // 回炉重考：换一档更容易的题，答完回到原进度
+                            QuizRunner(
+                                question = lb.retryQuestion,
+                                mode = lb.retryMode,
+                                index = lb.index,
+                                total = lb.total,
+                                speaker = speaker,
+                                showProgress = false,
+                                quitLabel = "退出",
+                                onAnswer = {
+                                    lookBack = null
+                                    index += 1
+                                    if (index >= quizPlan.size) {
+                                        scope.launch {
                                             remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
                                             phase = StudyPhase.DONE
                                         }
                                     }
                                 },
-                            onQuit = { confirmExit = true },
-                        )
+                                onQuit = { confirmExit = true },
+                            )
+                        } else if (item == null) {
+                            phase = StudyPhase.DONE
+                        } else {
+                            QuizRunner(
+                                question = item.question,
+                                mode = item.mode,
+                                index = index,
+                                total = quizPlan.size,
+                                speaker = speaker,
+                                showProgress = false,
+                                quitLabel = "退出",
+                                onAnswer =
+                                    { ok ->
+                                        val word = item.word
+                                        WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
+                                        if (ok) correct += 1 else wrongWords = wrongWords + word.word
+                                        scope.launch {
+                                            withContext(Dispatchers.IO) {
+                                                // 学习会话里出了拼写 / 听写 / 乱序拼词且拼对，
+                                                // 和在小测里一样推进「移出错题本」的次数（同天只算一次在 VikiWeak 里管）
+                                                if (ok && item.mode.countsForWeakProgress()) {
+                                                    if (VikiWeak.markOutputRight(ctx, word.word)) {
+                                                        graduatedWords = graduatedWords + word.word
+                                                    }
+                                                }
+                                                VikiStudy.settle(ctx, word, ok)
+                                            }
+                                            // 答错先回炉：看一遍这个词，再换一档考一次
+                                            var retried = false
+                                            if (!ok && word.word.lowercase() !in retriedWords) {
+                                                val vw = library?.words?.firstOrNull { it.word.equals(word.word, ignoreCase = true) }
+                                                if (vw != null) {
+                                                    val v = vw
+                                                    val tables = withContext(Dispatchers.IO) { loadQuizTables() }
+                                                    val retry =
+                                                        buildLookBackRetry(
+                                                            v,
+                                                            tables,
+                                                            VikiQuizLevel.optionCount(ctx),
+                                                            item.mode,
+                                                            library.words,
+                                                        )
+                                                    if (retry != null) {
+                                                        retriedWords = retriedWords + word.word.lowercase()
+                                                        lookBack =
+                                                            LookBackState(
+                                                                word = v.word,
+                                                                cn = v.cn,
+                                                                pos = v.pos,
+                                                                syllable = tables.syllables[v.word.lowercase()].orEmpty(),
+                                                                exampleEn = tables.examples[v.word.lowercase()]?.first.orEmpty(),
+                                                                exampleCn = tables.examples[v.word.lowercase()]?.second.orEmpty(),
+                                                                retryMode = retry.first,
+                                                                retryQuestion = retry.second,
+                                                                index = index,
+                                                                total = quizPlan.size,
+                                                            )
+                                                        retried = true
+                                                    }
+                                                }
+                                            }
+                                            if (retried) return@launch
+                                            index += 1
+                                            if (index >= quizPlan.size) {
+                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                                                phase = StudyPhase.DONE
+                                            }
+                                        }
+                                    },
+                                onQuit = { confirmExit = true },
+                            )
+                        }
                     }
-                }
 
-                StudyPhase.DONE -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-                    ) {
+                    StudyPhase.DONE -> {
                         Column(
-                            modifier =
-                                Modifier
-                                    .weight(1f)
-                                    .fillMaxWidth()
-                                    .verticalScroll(rememberScrollState()),
+                            modifier = Modifier.fillMaxSize(),
                             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
                         ) {
-                            Text(
-                                when {
-                                    batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有可练的"
-                                    batch.isEmpty() -> "今天没有要学的词了"
-                                    else -> "这一组过完啦"
-                                },
-                                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
-                                color = colors.textPrimary,
-                            )
-                            if (batch.isNotEmpty()) {
-                                Text(
-                                    "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），刚才检查对了 $correct 个" +
-                                        if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
-                                    style = MaterialTheme.vikiType.exampleCn,
-                                    color = colors.textSecondary,
-                                )
-                                if (wrongWords.isNotEmpty()) {
-                                    VikiCard {
-                                        Text(
-                                            "错的已进错题本",
-                                            style = MaterialTheme.vikiType.caption,
-                                            color = colors.textTertiary,
-                                        )
-                                        Text(
-                                            wrongWords.joinToString(" · "),
-                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
-                                            color = colors.textPrimary,
-                                        )
-                                    }
-                                }
-                                if (graduatedWords.isNotEmpty()) {
-                                    VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
-                                        Text(
-                                            "拼对够了，已移出错题本",
-                                            style = MaterialTheme.vikiType.caption,
-                                            color = colors.primaryDark,
-                                        )
-                                        Text(
-                                            graduatedWords.joinToString(" · "),
-                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
-                                            color = colors.textPrimary,
-                                        )
-                                    }
-                                }
+                            Column(
+                                modifier =
+                                    Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                        .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                            ) {
                                 Text(
                                     when {
-                                        scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
-                                        remaining > 0 -> "今天还剩 $remaining 个"
-                                        else -> "今天的队列清空了"
+                                        batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有可练的"
+                                        batch.isEmpty() -> "今天没有要学的词了"
+                                        else -> "这一组过完啦"
                                     },
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                                    color = colors.textTertiary,
+                                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
+                                    color = colors.textPrimary,
+                                )
+                                if (batch.isNotEmpty()) {
+                                    Text(
+                                        "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），刚才检查对了 $correct 个" +
+                                            if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
+                                        style = MaterialTheme.vikiType.exampleCn,
+                                        color = colors.textSecondary,
+                                    )
+                                    if (wrongWords.isNotEmpty()) {
+                                        VikiCard {
+                                            Text(
+                                                "错的已进错题本",
+                                                style = MaterialTheme.vikiType.caption,
+                                                color = colors.textTertiary,
+                                            )
+                                            Text(
+                                                wrongWords.joinToString(" · "),
+                                                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                                                color = colors.textPrimary,
+                                            )
+                                        }
+                                    }
+                                    if (graduatedWords.isNotEmpty()) {
+                                        VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
+                                            Text(
+                                                "拼对够了，已移出错题本",
+                                                style = MaterialTheme.vikiType.caption,
+                                                color = colors.primaryDark,
+                                            )
+                                            Text(
+                                                graduatedWords.joinToString(" · "),
+                                                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                                                color = colors.textPrimary,
+                                            )
+                                        }
+                                    }
+                                    Text(
+                                        when {
+                                            scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
+                                            remaining > 0 -> "今天还剩 $remaining 个"
+                                            else -> "今天的队列清空了"
+                                        },
+                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                        color = colors.textTertiary,
+                                    )
+                                }
+                            }
+                            if (batch.isNotEmpty()) {
+                                VikiPrimaryButton(
+                                    text = if (scopeLabel != null || remaining > 0) "再来一组" else "回首页",
+                                    onClick = {
+                                        if (scopeLabel != null || remaining > 0) {
+                                            scope.launch { load() }
+                                        } else {
+                                            onExit()
+                                        }
+                                    },
                                 )
                             }
                         }
-                        if (batch.isNotEmpty()) {
-                            VikiPrimaryButton(
-                                text = if (scopeLabel != null || remaining > 0) "再来一组" else "回首页",
-                                onClick = {
-                                    if (scopeLabel != null || remaining > 0) {
-                                        scope.launch { load() }
-                                    } else {
-                                        onExit()
-                                    }
-                                },
-                            )
-                        }
                     }
                 }
-            }
             }
         }
     }
@@ -500,16 +499,15 @@ fun VikiStudyScreen(
                     if (doneWords > 0) "已经学了 $doneWords 个词，走了下次接着来。" else "走了下次接着来。",
                 )
             },
-            confirmButton = {
-                TextButton(
+            confirmButton = { VikiDialogPrimaryButton(text = "继续", onClick = { confirmExit = false }) },
+            dismissButton = {
+                VikiDialogSecondaryButton(
+                    text = "退出",
                     onClick = {
                         confirmExit = false
                         exitStudy()
                     },
-                ) { Text("退出") }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmExit = false }) { Text("继续") }
+                )
             },
         )
     }
@@ -571,127 +569,127 @@ private fun LearnPanel(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
         ) {
-    VikiCard {
-        var pickOpen by remember(word) { mutableStateOf(false) }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
-            Spacer(Modifier.weight(1f))
-            if (word.isNew) {
-                Text("新词", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
-            }
-            // 收藏：只收词、不改调度。每次点都先问收进哪一本（B 方案），
-            // 弹窗里已经在这一本的点一下就是取消
-            val inBook = wordbookWords.contains(word.word.lowercase())
-            Text(
-                if (inBook) "★" else "☆",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp),
-                color = if (inBook) colors.primary else colors.textTertiary,
-                modifier =
-                    Modifier
-                        .padding(start = dims.space12)
-                        .clip(CircleShape)
-                        .clickable { pickOpen = true }
-                        .padding(horizontal = 6.dp),
-            )
-        }
-        if (pickOpen) {
-            VikiWordbookPickDialog(
-                word = word.word,
-                books = wordbooks,
-                onPick = { bookId ->
-                    pickOpen = false
-                    onToggleWordbook(bookId, word)
-                },
-                onDismiss = { pickOpen = false },
-            )
-        }
-        Spacer(Modifier.height(dims.space12))
-        Text(
-            word.word,
-            style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 52.sp, fontWeight = FontWeight.Bold),
-            color = colors.textPrimary,
-        )
-        val ipaText =
-            listOfNotNull(
-                word.ipa.takeIf { it.isNotBlank() }?.let { "英 $it" },
-                word.ipaUs.takeIf { it.isNotBlank() }?.let { "美 $it" },
-            ).joinToString("  ")
-        if (ipaText.isNotBlank()) {
-            Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
-        }
-        // 音节：能拆才显示（Mon · day），点一下重走「整词→音节→整词」
-        val chunkList = splitSyllableChunks(word.word, word.syllable)
-        if (chunkList.size >= 2) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier =
-                    Modifier
-                        .padding(top = dims.space4)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable { onSpeak() }
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
-            ) {
-                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    "音节 " + chunkList.joinToString(" · "),
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                    color = colors.primaryDark,
-                )
-            }
-        }
-        Spacer(Modifier.height(dims.space12))
-        Row(horizontalArrangement = Arrangement.spacedBy(dims.space12), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .background(colors.primarySoft)
-                        .clickable(onClick = onSpeak),
-            ) {
-                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp))
-            }
-            if (!revealed) {
-                Text("点下面按钮看意思", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
-            }
-        }
-        if (revealed) {
-            Spacer(Modifier.height(dims.space12))
-            if (word.pos.isNotBlank() || word.cn.isNotBlank()) {
-                Text(
-                    listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString("  "),
-                    style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 24.sp),
-                    color = colors.textPrimary,
-                )
-            }
-            bitmap?.let { bmp ->
-                Spacer(Modifier.height(dims.space12))
-                Image(
-                    bitmap = bmp,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
-                )
-            }
-            if (word.exampleEn.isNotBlank()) {
-                Spacer(Modifier.height(dims.space12))
-                Text(
-                    word.exampleEn,
-                    style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp),
-                    color = colors.textPrimary,
-                )
-                if (word.exampleCn.isNotBlank()) {
+            VikiCard {
+                var pickOpen by remember(word) { mutableStateOf(false) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                    Spacer(Modifier.weight(1f))
+                    if (word.isNew) {
+                        Text("新词", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
+                    }
+                    // 收藏：只收词、不改调度。每次点都先问收进哪一本（B 方案），
+                    // 弹窗里已经在这一本的点一下就是取消
+                    val inBook = wordbookWords.contains(word.word.lowercase())
                     Text(
-                        word.exampleCn,
-                        style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp),
-                        color = colors.textSecondary,
+                        if (inBook) "★" else "☆",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp),
+                        color = if (inBook) colors.primary else colors.textTertiary,
+                        modifier =
+                            Modifier
+                                .padding(start = dims.space12)
+                                .clip(CircleShape)
+                                .clickable { pickOpen = true }
+                                .padding(horizontal = 6.dp),
                     )
                 }
+                if (pickOpen) {
+                    VikiWordbookPickDialog(
+                        word = word.word,
+                        books = wordbooks,
+                        onPick = { bookId ->
+                            pickOpen = false
+                            onToggleWordbook(bookId, word)
+                        },
+                        onDismiss = { pickOpen = false },
+                    )
+                }
+                Spacer(Modifier.height(dims.space12))
+                Text(
+                    word.word,
+                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 52.sp, fontWeight = FontWeight.Bold),
+                    color = colors.textPrimary,
+                )
+                val ipaText =
+                    listOfNotNull(
+                        word.ipa.takeIf { it.isNotBlank() }?.let { "英 $it" },
+                        word.ipaUs.takeIf { it.isNotBlank() }?.let { "美 $it" },
+                    ).joinToString("  ")
+                if (ipaText.isNotBlank()) {
+                    Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
+                }
+                // 音节：能拆才显示（Mon · day），点一下重走「整词→音节→整词」
+                val chunkList = splitSyllableChunks(word.word, word.syllable)
+                if (chunkList.size >= 2) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier =
+                            Modifier
+                                .padding(top = dims.space4)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onSpeak() }
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            "音节 " + chunkList.joinToString(" · "),
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                            color = colors.primaryDark,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(dims.space12))
+                Row(horizontalArrangement = Arrangement.spacedBy(dims.space12), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(56.dp)
+                                .clip(CircleShape)
+                                .background(colors.primarySoft)
+                                .clickable(onClick = onSpeak),
+                    ) {
+                        Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp))
+                    }
+                    if (!revealed) {
+                        Text("点下面按钮看意思", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                    }
+                }
+                if (revealed) {
+                    Spacer(Modifier.height(dims.space12))
+                    if (word.pos.isNotBlank() || word.cn.isNotBlank()) {
+                        Text(
+                            listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString("  "),
+                            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 24.sp),
+                            color = colors.textPrimary,
+                        )
+                    }
+                    bitmap?.let { bmp ->
+                        Spacer(Modifier.height(dims.space12))
+                        Image(
+                            bitmap = bmp,
+                            contentDescription = null,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
+                        )
+                    }
+                    if (word.exampleEn.isNotBlank()) {
+                        Spacer(Modifier.height(dims.space12))
+                        Text(
+                            word.exampleEn,
+                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp),
+                            color = colors.textPrimary,
+                        )
+                        if (word.exampleCn.isNotBlank()) {
+                            Text(
+                                word.exampleCn,
+                                style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp),
+                                color = colors.textSecondary,
+                            )
+                        }
+                    }
+                }
             }
-        }
-    }
         }
         if (!revealed) {
             VikiPrimaryButton(text = "看释义", onClick = { revealed = true })
@@ -700,4 +698,3 @@ private fun LearnPanel(
         }
     }
 }
-

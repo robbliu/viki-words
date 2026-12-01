@@ -8,7 +8,6 @@ package com.ichi2.anki.viki
 
 import android.content.Context
 import androidx.preference.PreferenceManager
-import anki.collection.OpChangesWithId
 import anki.decks.Deck.Filtered.SearchTerm.Order
 import anki.decks.DeckKt.FilteredKt.searchTerm
 import anki.decks.DeckKt.filtered
@@ -96,10 +95,9 @@ object VikiPlan {
         return books
             .flatMap { book ->
                 deckNames.filter { name ->
-                    name.contains(book.title) && (name.contains(book.publisher) || name.contains(book.code))
+                    name.contains(book.code) || (book.title.isNotBlank() && name.contains(book.title))
                 }
-            }
-            .distinct()
+            }.distinct()
     }
 
     /**
@@ -115,10 +113,11 @@ object VikiPlan {
             if (names.isEmpty()) return@withCol null
 
             val newSearch =
-                "is:new (" + names.joinToString(" or ") {
-                    // decks 表里的层级分隔符是 \u001f，搜索语法要用 "::"
-                    "deck:\"" + it.replace("\u001f", "::") + "\""
-                } + ")"
+                "is:new (" +
+                    names.joinToString(" or ") {
+                        // decks 表里的层级分隔符是 \u001f，搜索语法要用 "::"
+                        "deck:\"" + it.replace("\u001f", "::") + "\""
+                    } + ")"
             val newCountLimit = newPerDay(ctx)
             val revLimit = revPerDay(ctx)
             val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$newCountLimit|$revLimit"
@@ -175,11 +174,12 @@ object VikiPlan {
                 val codes = books(ctx)
                 val names = deckNamesForPlan(ctx, codes)
                 if (names.isEmpty()) return@withCol 0
-                db.query(
-                    "select count(*) from cards c join decks d on c.did = d.id " +
-                        "where c.type = 0 and d.name in (" +
-                        names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" } + ")",
-                ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
+                db
+                    .query(
+                        "select count(*) from cards c join decks d on c.did = d.id " +
+                            "where c.type = 0 and d.name in (" +
+                            names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" } + ")",
+                    ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
             }
         }.getOrNull()
 

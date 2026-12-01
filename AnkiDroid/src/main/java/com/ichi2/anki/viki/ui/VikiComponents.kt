@@ -21,7 +21,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -119,6 +118,88 @@ fun VikiSecondaryButton(
 }
 
 /**
+ * 工具条里的小一号按钮（高 48dp）：一行要塞得下「练这 N 个」+「选题型再练」。
+ */
+@Composable
+fun VikiCompactButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    primary: Boolean = true,
+    enabled: Boolean = true,
+) {
+    val colors = MaterialTheme.vikiColors
+    val bg = if (primary) colors.primary else Color.Transparent
+    Surface(
+        modifier =
+            modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .clickable(enabled = enabled, onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
+        color = if (enabled) bg else colors.ratingHard,
+        border = if (primary) null else BorderStroke(1.dp, colors.outline),
+    ) {
+        Box(modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+            Text(
+                text = text,
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                color =
+                    when {
+                        !enabled -> colors.textTertiary
+                        primary -> Color.White
+                        else -> colors.textSecondary
+                    },
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/**
+ * 对话框按钮规范（2026-12-01 定）：**一个对话框只允许一个实心主色按钮**。
+ * 主操作（继续 / 确定 / 收下 / 取消一次误操作）用 [VikiDialogPrimaryButton]；
+ * 结束类、破坏类（退出 / 删除 / 移除）一律用 [VikiDialogSecondaryButton]（描边灰字，danger=true 时红字红边）。
+ */
+@Composable
+fun VikiDialogPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Surface(
+        modifier = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).clickable(onClick = onClick),
+        shape = RoundedCornerShape(26.dp),
+        color = colors.primary,
+    ) {
+        Box(modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+            Text(text, style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp), color = Color.White)
+        }
+    }
+}
+
+@Composable
+fun VikiDialogSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    danger: Boolean = false,
+) {
+    val colors = MaterialTheme.vikiColors
+    val tint = if (danger) colors.errorSoft else colors.textSecondary
+    Surface(
+        modifier = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).clickable(onClick = onClick),
+        shape = RoundedCornerShape(26.dp),
+        color = Color.Transparent,
+        border = BorderStroke(1.dp, if (danger) colors.errorSoft else colors.outline),
+    ) {
+        Box(modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+            Text(text, style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp), color = tint)
+        }
+    }
+}
+
+/**
  * 轻量退出钮（参考百词斩/万词王）：顶栏左侧一个「× 退出」，不占主操作位、不做成显眼大按钮。
  * 视觉淡（灰字），但可点区域仍留 40dp 高，孩子点得到。
  */
@@ -134,8 +215,8 @@ fun VikiQuitChip(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier =
             modifier
-                .heightIn(min = 40.dp)
-                .clip(RoundedCornerShape(18.dp))
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(22.dp))
                 .clickable(onClick = onClick)
                 .padding(start = 4.dp, end = 10.dp),
     ) {
@@ -299,7 +380,6 @@ private fun RowScope.RatingButton(
     }
 }
 
-
 // ---------------------------------------------------------------- 空闲守护（学习 / 小测）
 
 /** 空闲阈值：30 秒没有触控就弹「还在学习吗？」（学习页同时停表，空转的这 30 秒不计入时长） */
@@ -332,8 +412,7 @@ class VikiIdleTracker internal constructor(
 }
 
 @Composable
-fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker =
-    androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
+fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker = androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
 
 /**
  * 空闲判定：连续 [timeoutMs] 没有触控就回调一次，回调后自己停下，等 [enabled] 重新变 true 才有下一次。
@@ -382,15 +461,7 @@ fun VikiIdleDialog(
                 color = MaterialTheme.vikiColors.textSecondary,
             )
         },
-        confirmButton = {
-            TextButton(onClick = onContinue) {
-                Text("继续", style = MaterialTheme.vikiType.definition, color = MaterialTheme.vikiColors.primary)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onQuit) {
-                Text("退出", style = MaterialTheme.vikiType.definition, color = MaterialTheme.vikiColors.textSecondary)
-            }
-        },
+        confirmButton = { VikiDialogPrimaryButton(text = "继续", onClick = onContinue) },
+        dismissButton = { VikiDialogSecondaryButton(text = "退出", onClick = onQuit) },
     )
 }

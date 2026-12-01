@@ -8,6 +8,7 @@ package com.ichi2.anki.viki.ui
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,17 +20,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -110,67 +111,47 @@ fun VikiWeakScreen(
         )
         Spacer(Modifier.height(dims.cardGap))
 
-        // 工具条：选词与练习都在列表上方，列表再长也不用往下翻
+        // 工具条（2026-12-01 压缩）：选词与练习压成一行，说明行去掉（页头副标题已经讲清楚了）。
+        // 原版「已选/全选」一行 + 两个 64dp 大按钮一行 + 一段说明，卡片吃掉近 1/4 屏。
         if (list.isNotEmpty()) {
             VikiCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(dims.space8),
+                ) {
                     Text(
-                        "已选 ${picked.size} 个",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        "已选 ${picked.size}",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                         color = colors.textSecondary,
+                        maxLines = 1,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
                         if (allSelected) "全不选" else "全选",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                         color = colors.primary,
+                        maxLines = 1,
                         modifier =
                             Modifier
-                                .clip(RoundedCornerShape(dims.buttonCorner))
-                                // 文字链也要撑到 56dp，孩子手指点得准
                                 .heightIn(min = 56.dp)
+                                .clip(RoundedCornerShape(dims.buttonCorner))
                                 .clickable {
                                     touched = true
                                     selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                                }.padding(horizontal = 10.dp, vertical = 6.dp),
+                                }.padding(horizontal = 8.dp),
                     )
-                    if (defaultN < list.size) {
-                        Text(
-                            "选前 $defaultN 个",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                            color = colors.primary,
-                            modifier =
-                                Modifier
-                                    .clip(RoundedCornerShape(dims.buttonCorner))
-                                    .heightIn(min = 56.dp)
-                                    .clickable {
-                                        touched = true
-                                        selected = list.take(defaultN).map { it.word }.toSet()
-                                    }.padding(horizontal = 10.dp, vertical = 6.dp),
-                        )
-                    }
-                }
-                Spacer(Modifier.height(dims.space8))
-                Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
-                    VikiPrimaryButton(
+                    VikiCompactButton(
                         text = "练这 ${picked.size} 个",
                         enabled = picked.isNotEmpty(),
                         onClick = { onStartStudy(picked) },
-                        modifier = Modifier.weight(1.2f),
                     )
-                    VikiSecondaryButton(
-                        text = "选择题型再练",
+                    VikiCompactButton(
+                        text = "选题型",
+                        primary = false,
                         enabled = picked.isNotEmpty(),
                         onClick = { onStartPractice(picked) },
-                        modifier = Modifier.weight(1f),
                     )
                 }
-                Text(
-                    "「练这 ${picked.size} 个」和首页一样：新词先看卡，学过的直接检查；「选择题型再练」去小测，拼写拼对才算学会。",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                    color = colors.textTertiary,
-                    modifier = Modifier.padding(top = dims.space8),
-                )
             }
             Spacer(Modifier.height(dims.cardGap))
         }
@@ -229,8 +210,11 @@ fun VikiWeakScreen(
             onDismissRequest = { pendingRemove = null },
             title = { Text("从错题本移除？") },
             text = { Text("「${target.word}」会被摘掉错题标，进度和「记住 ✓」一起清空。适合家长手动放行已掌握的词。") },
-            confirmButton = {
-                TextButton(
+            confirmButton = { VikiDialogPrimaryButton(text = "取消", onClick = { pendingRemove = null }) },
+            dismissButton = {
+                VikiDialogSecondaryButton(
+                    text = "移除",
+                    danger = true,
                     onClick = {
                         val w = target.word
                         pendingRemove = null
@@ -239,10 +223,7 @@ fun VikiWeakScreen(
                             reload()
                         }
                     },
-                ) { Text("移除") }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingRemove = null }) { Text("取消") }
+                )
             },
         )
     }
@@ -269,7 +250,13 @@ private fun WeakRow(
                 .padding(horizontal = dims.space8, vertical = dims.space12),
         verticalAlignment = Alignment.Top,
     ) {
-        Checkbox(checked = checked, onCheckedChange = { onToggle() })
+        // Material 默认 48dp，孩子点不准：外面套一个 56dp 的点击区
+        Box(
+            modifier = Modifier.size(56.dp).clip(CircleShape).clickable { onToggle() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Checkbox(checked = checked, onCheckedChange = { onToggle() })
+        }
         Spacer(Modifier.width(dims.space4))
         Column(modifier = Modifier.weight(1f)) {
             // 长词（整句 note / 短语）整条铺开折行，不省略；词性跟在词后面一行内对齐
@@ -321,7 +308,7 @@ private fun WeakRow(
                 }
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    "${entry.progress}/${gradLimit}",
+                    "${entry.progress}/$gradLimit",
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
                     color = colors.textTertiary,
                     maxLines = 1,

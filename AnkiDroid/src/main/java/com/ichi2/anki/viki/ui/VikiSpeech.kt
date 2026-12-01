@@ -61,6 +61,7 @@ class VikiSpeaker(
     private var tts: TextToSpeech? = null
     private var ready = false
     private var pending: Pair<String, Boolean>? = null
+
     /** 音节序列念完后要回读的词 */
     private var seqReplayWord: String? = null
     private var engineIndex = -1
@@ -270,7 +271,11 @@ class VikiSpeaker(
 
     private fun loadManifest(): Map<String, Pair<String?, String?>> =
         runCatching {
-            val json = appContext.assets.open("audio/manifest.json").bufferedReader().use { it.readText() }
+            val json =
+                appContext.assets
+                    .open("audio/manifest.json")
+                    .bufferedReader()
+                    .use { it.readText() }
             val items = JSONObject(json).optJSONObject("items") ?: return@runCatching emptyMap()
             buildMap {
                 items.keys().forEach { word ->

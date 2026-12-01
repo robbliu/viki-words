@@ -19,23 +19,23 @@ import com.ichi2.anki.common.storage.StorageDecision
 import com.ichi2.anki.common.storage.grantedStoragePermissions
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
+import com.ichi2.anki.viki.ui.QuizMode
+import com.ichi2.anki.viki.ui.VikiBadge
+import com.ichi2.anki.viki.ui.VikiBadgesScreen
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiLibrary
-import com.ichi2.anki.viki.ui.VikiStudyScreen
 import com.ichi2.anki.viki.ui.VikiLibraryScreen
-import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiQuizScreen
+import com.ichi2.anki.viki.ui.VikiReportScreen
+import com.ichi2.anki.viki.ui.VikiStats
+import com.ichi2.anki.viki.ui.VikiStudyScreen
+import com.ichi2.anki.viki.ui.VikiTab
+import com.ichi2.anki.viki.ui.VikiTheme
 import com.ichi2.anki.viki.ui.VikiWeakScreen
 import com.ichi2.anki.viki.ui.VikiWordbookDetailScreen
 import com.ichi2.anki.viki.ui.VikiWordbooksScreen
-import com.ichi2.anki.viki.ui.VikiReportScreen
-import com.ichi2.anki.viki.ui.VikiBadgesScreen
-import com.ichi2.anki.viki.ui.VikiStats
-import com.ichi2.anki.viki.ui.VikiTab
-import com.ichi2.anki.viki.ui.VikiTheme
 import com.ichi2.anki.viki.ui.loadVikiLibraryWithProgress
 import com.ichi2.anki.viki.ui.loadVikiStats
-import com.ichi2.anki.viki.ui.VikiBadge
 import com.ichi2.anki.viki.ui.refreshBadges
 import com.ichi2.anki.viki.ui.vikiBadgeOf
 import kotlinx.coroutines.Dispatchers
@@ -55,39 +55,60 @@ class VikiHomeActivity : AnkiActivity() {
     private val stats = mutableStateOf<VikiStats?>(null)
     private val library = mutableStateOf<VikiLibrary?>(null)
     private val librarySeries = mutableStateOf("BJ")
+
+    /** 词书页当前学段：小学 / 初中 / 高中 / 大学 */
+    private val libraryStage = mutableStateOf("PRI")
     private val libraryQuery = mutableStateOf("")
+
     /** 学习计划：选中的册 code 集合（存在 pref 里，重启后仍在）。构造期不能读 Context，onCreate 再填 */
     private val planCodes = mutableStateOf<Set<String>>(emptySet())
+
     /** 学习会话：首页「开始学习/新词/复习」进入的临时页，替代原来的纯 Reviewer */
     private val studyOpen = mutableStateOf(false)
     private val studyMode = mutableStateOf(StudyMode.NORMAL)
+
     /** 小测是首页卡片区进入的临时页，不占底部导航的四个格 */
     private val quizOpen = mutableStateOf(false)
+
     /** 错题本是首页之上的临时页，也不占底部导航 */
     private val weakOpen = mutableStateOf(false)
+
     /** 错题本「拼一拼」带出来的词与题型：进小测后直接开考 */
     private val drillWords = mutableStateOf<List<String>>(emptyList())
     private val drillMode = mutableStateOf<QuizMode?>(null)
+
     /** 错题本词数（词库页胶囊 / 报告页格子都要显示） */
     private val weakCount = mutableStateOf(0)
+
     /** 我的词本：一级列表页开关 + 二级某本的 id（null = 不在二级） */
     private val wordbooksOpen = mutableStateOf(false)
     private val openBookId = mutableStateOf<String?>(null)
+
+    /** 词书页「我的词本」当前选中的那一本（持久化在 prefs 的 last 键里） */
+    private val currentBookId = mutableStateOf<String?>(null)
+
     /** 所有词本里出现过的词（学习卡上决定 ☆ 还是 ★） */
     private val wordbookWords = mutableStateOf<Set<String>>(emptySet())
+
     /** 词本列表：学习卡的收藏弹窗与小测范围选择器都要用 */
     private val wordbooks = mutableStateOf<List<Wordbook>>(emptyList())
+
     /** 本次学习会话的限定范围：null = 首页今日队列；非空 = 错题本 / 某本词本 */
     private val studyScope = mutableStateOf<Set<String>?>(null)
     private val studyScopeLabel = mutableStateOf<String?>(null)
+
     /** 成就徽章：已点亮的 id 集合（持久化在 prefs，这里只做本次会话的镜像） */
     private val unlockedBadges = mutableStateOf<Set<String>>(emptySet())
+
     /** 徽章墙是报告页之上的临时页 */
     private val badgesOpen = mutableStateOf(false)
+
     /** 刚解锁、还没跟用户说过的徽章：首页弹一次「收下」就清空 */
     private val newBadges = mutableStateOf<List<VikiBadge>>(emptyList())
+
     /** 首次刷新只灌数据、不弹窗（否则老用户每次启动都会被弹一遍） */
     private var badgesPrimed = false
+
     /** 首启配置只在本次进程里引导一遍 */
     private var setupPrompted = false
 
@@ -100,6 +121,7 @@ class VikiHomeActivity : AnkiActivity() {
             startActivity(Intent(this, DeckPicker::class.java))
         }
         planCodes.value = VikiPlan.books(this).toSet()
+        currentBookId.value = VikiWordbook.lastBookId(this)
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
             when (Prefs.appTheme) {
@@ -239,6 +261,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 VikiTab.DECKS ->
                                     VikiLibraryScreen(
                                         library = library.value,
+                                        stageId = libraryStage.value,
                                         seriesId = librarySeries.value,
                                         query = libraryQuery.value,
                                         planCodes = planCodes.value,
@@ -246,6 +269,13 @@ class VikiHomeActivity : AnkiActivity() {
                                         onOpenWeak = { weakOpen.value = true },
                                         wordbookCount = wordbookWords.value.size,
                                         onOpenWordbook = { wordbooksOpen.value = true },
+                                        wordbooks = wordbooks.value,
+                                        currentBookId = currentBookId.value,
+                                        onPickWordbook = { id ->
+                                            VikiWordbook.setLastBookId(this@VikiHomeActivity, id)
+                                            currentBookId.value = id
+                                        },
+                                        onOpenWordbookDetail = { id -> openBookId.value = id },
                                         onTab = { target ->
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
@@ -253,15 +283,24 @@ class VikiHomeActivity : AnkiActivity() {
                                                 else -> tab.value = target
                                             }
                                         },
+                                        onStageChange = { id ->
+                                            libraryStage.value = id
+                                            // 切学段时顺手把体系切到该学段的第一套，避免停在不存在的系列上
+                                            library.value
+                                                ?.seriesOf(id)
+                                                ?.firstOrNull()
+                                                ?.let { librarySeries.value = it.id }
+                                        },
                                         onSeriesChange = { librarySeries.value = it },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = { book ->
                                             // 没导入的册：不再直接甩进 DeckPicker（那是暗门），只告诉怎么导
-                                            Toast.makeText(
-                                                this@VikiHomeActivity,
-                                                "「${book.title}」还没导入：去「设置 → 关于」连点版本号 5 次，进入高级模式后再导入词书文件",
-                                                Toast.LENGTH_LONG,
-                                            ).show()
+                                            Toast
+                                                .makeText(
+                                                    this@VikiHomeActivity,
+                                                    "「${book.title}」还没导入：去「设置 → 关于」连点版本号 5 次，进入高级模式后再导入词书文件",
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
                                         },
                                         onTogglePlan = { book ->
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
@@ -291,6 +330,7 @@ class VikiHomeActivity : AnkiActivity() {
         super.onResume()
         // 计划可能在别的页面被改过，回来同步一次
         planCodes.value = VikiPlan.books(this).toSet()
+        currentBookId.value = VikiWordbook.lastBookId(this)
         // 从复习页回来要刷新进度条与统计，否则会显示上一次的旧数字
         refreshStats()
         refreshLibrary()

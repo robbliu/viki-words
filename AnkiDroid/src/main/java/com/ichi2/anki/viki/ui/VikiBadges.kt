@@ -85,7 +85,11 @@ fun refreshBadges(
     val now = VIKI_BADGES.filter { it.current(stats) >= it.target }.map { it.id }.toSet()
     val merged = old + now
     if (merged.size != old.size) {
-        PreferenceManager.getDefaultSharedPreferences(ctx).edit().putStringSet(KEY_UNLOCKED, merged).apply()
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .edit()
+            .putStringSet(KEY_UNLOCKED, merged)
+            .apply()
     }
     return merged
 }

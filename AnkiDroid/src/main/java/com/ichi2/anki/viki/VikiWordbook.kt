@@ -156,6 +156,12 @@ object VikiWordbook {
         prefs(ctx).edit { putString(KEY_LAST, id) }
     }
 
+    /** 词书页「我的词本」卡片：用户点 ▾ 换本后记住这一本，下次进来还停在这本 */
+    fun setLastBookId(
+        ctx: Context,
+        id: String,
+    ) = rememberLast(ctx, id)
+
     // ---------------- 写 ----------------
 
     /** 新建一本空词本；重名不拦，用户自己认 */
@@ -253,7 +259,8 @@ object VikiWordbook {
     ): WordbookImportResult {
         val target = book(ctx, bookId) ?: return WordbookImportResult(0, 0, text.lines().filter { it.isNotBlank() })
         val index =
-            library?.words
+            library
+                ?.words
                 .orEmpty()
                 .groupBy { it.word.lowercase() }
         val list = target.words.toMutableList()

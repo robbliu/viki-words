@@ -25,6 +25,7 @@ object VikiDeckPreset {
             .getString(PREF_NEW_PER_DAY, null)
             ?.toIntOrNull()
             ?: DEFAULT_NEW_PER_DAY
+
     private const val PREF_APPLIED = "viki_deck_preset_applied"
 
     const val PRESET_LIGHT = "light"

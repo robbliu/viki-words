@@ -2,11 +2,9 @@
 // Viki Words：首页（今日目标环 + 继续学习 + 三格入口）
 package com.ichi2.anki.viki.ui
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,18 +21,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -103,11 +98,7 @@ fun VikiHomeScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // 只报真实学习时长，不再有「每日 30 分钟」这种目标：环只做数字徽标，
                     // 不画进度弧（progress = null），避免孩子把环读成「还差多少」。
-                    GoalRing(
-                        progress = null,
-                        top = if (stats == null) "—" else "${(stats.todaySeconds / 60).toInt()}",
-                        bottom = if (stats == null) "分钟" else "分钟",
-                    )
+                    VikiTodayBadge(minutes = stats?.let { (it.todaySeconds / 60).toInt() })
                     Spacer(Modifier.size(dims.space16))
                     Column(verticalArrangement = Arrangement.spacedBy(dims.space8)) {
                         Text(
@@ -214,44 +205,38 @@ fun VikiHomeScreen(
     }
 }
 
-/** 目标环：轨道 + 进度弧 + 中心数字（不接图片素材，纯 Canvas） */
+/**
+ * 今天学了多久（2026-12-01 改）：圆角浅底徽标，不再画进度环。
+ * 环里只有数字没有弧，孩子会读成「进度停在 0%，今天白学了」——取消每日目标后环没有语义了。
+ */
 @Composable
-private fun GoalRing(
-    progress: Float?,
-    top: String,
-    bottom: String,
-) {
+private fun VikiTodayBadge(minutes: Int?) {
     val colors = MaterialTheme.vikiColors
-    Box(contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(118.dp)) {
-            val stroke = 14.dp.toPx()
-            val inset = stroke / 2
-            val arcSize = Size(size.width - stroke, size.height - stroke)
-            drawArc(
-                color = colors.primarySoft,
-                startAngle = 0f,
-                sweepAngle = 360f,
-                useCenter = false,
-                topLeft = Offset(inset, inset),
-                size = arcSize,
-                style = Stroke(width = stroke),
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier =
+            Modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(colors.surface)
+                .padding(horizontal = 18.dp, vertical = 12.dp),
+    ) {
+        Text(
+            "今天学了",
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+            color = colors.textTertiary,
+        )
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = minutes?.toString() ?: "—",
+                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 34.sp),
+                color = colors.textPrimary,
             )
-            val sweep = progress?.let { 360f * it.coerceIn(0f, 1f) } ?: 0f
-            if (sweep > 0f) {
-                drawArc(
-                    color = colors.primary,
-                    startAngle = -90f,
-                    sweepAngle = sweep,
-                    useCenter = false,
-                    topLeft = Offset(inset, inset),
-                    size = arcSize,
-                    style = Stroke(width = stroke),
-                )
-            }
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(text = top, style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.textPrimary)
-            Text(text = bottom, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+            Text(
+                text = " 分钟",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                color = colors.textSecondary,
+                modifier = Modifier.padding(bottom = 6.dp),
+            )
         }
     }
 }
@@ -314,7 +299,7 @@ fun VikiBottomBar(
                 modifier =
                     Modifier
                         .clickable { onSelect(tab) }
-                        .heightIn(min = 48.dp, max = 56.dp)
+                        .heightIn(min = 56.dp)
                         .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Text(

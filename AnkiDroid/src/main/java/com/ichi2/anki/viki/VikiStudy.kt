@@ -147,7 +147,12 @@ object VikiStudy {
                 val noteIds = mutableListOf<Long>()
                 db.query("select id, flds from notes").use { cur ->
                     while (cur.moveToNext()) {
-                        val head = (cur.getString(1) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
+                        val head =
+                            (cur.getString(1) ?: "")
+                                .split('\u001f')
+                                .firstOrNull()
+                                .orEmpty()
+                                .trim()
                         if (head.lowercase() in keys) noteIds.add(cur.getLong(0))
                     }
                 }
@@ -191,7 +196,12 @@ object VikiStudy {
                 var notes = 0
                 db.query("select flds from notes").use { cur ->
                     while (cur.moveToNext()) {
-                        val head = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
+                        val head =
+                            (cur.getString(0) ?: "")
+                                .split('\u001f')
+                                .firstOrNull()
+                                .orEmpty()
+                                .trim()
                         if (head.lowercase() in keys) notes++
                     }
                 }

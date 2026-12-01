@@ -36,7 +36,6 @@ object VikiWeak {
     /** 一次「拼一拼」最多带几个词（§3.4） */
     const val BATCH_LIMIT = 10
 
-    /** 历史常量，保留兼容，不再使用 */
     /** 输出型题跨天拼对几次算毕业（默认 2，设置项 viki_weak_limit 可改） */
     const val SESSION_LIMIT = 2
 
@@ -270,26 +269,27 @@ object VikiWeak {
                     val out = mutableListOf<Triple<String, String, String>>()
                     // 同一个词可能在多册各有一张 note，错题本按「词」展示，重复的只留最早到期的那条
                     val seen = mutableSetOf<String>()
-                    db.query(
-                        """
-                        select n.flds, min(c.due) as d from notes n
-                        left join cards c on c.nid = n.id
-                        where n.tags like '%$TAG%'
-                        group by n.id
-                        order by d asc, n.id asc
-                        """.trimIndent(),
-                    ).use { cur ->
-                        while (cur.moveToNext() && out.size < limit) {
-                            val f = (cur.getString(0) ?: "").split('\u001f')
-                            val word = f.firstOrNull().orEmpty()
-                            if (word.isBlank()) continue
-                            if (!seen.add(word.lowercase())) continue
-                            // 字段序：Word / IPA / POS / CN ...
-                            val pos = f.getOrNull(2).orEmpty()
-                            val cn = f.getOrNull(3).orEmpty()
-                            out.add(Triple(word, pos, cn))
+                    db
+                        .query(
+                            """
+                            select n.flds, min(c.due) as d from notes n
+                            left join cards c on c.nid = n.id
+                            where n.tags like '%$TAG%'
+                            group by n.id
+                            order by d asc, n.id asc
+                            """.trimIndent(),
+                        ).use { cur ->
+                            while (cur.moveToNext() && out.size < limit) {
+                                val f = (cur.getString(0) ?: "").split('\u001f')
+                                val word = f.firstOrNull().orEmpty()
+                                if (word.isBlank()) continue
+                                if (!seen.add(word.lowercase())) continue
+                                // 字段序：Word / IPA / POS / CN ...
+                                val pos = f.getOrNull(2).orEmpty()
+                                val cn = f.getOrNull(3).orEmpty()
+                                out.add(Triple(word, pos, cn))
+                            }
                         }
-                    }
                     out
                 }
             }.getOrDefault(emptyList())

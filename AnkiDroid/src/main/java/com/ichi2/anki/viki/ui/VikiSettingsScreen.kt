@@ -81,7 +81,10 @@ private data class OptionRequest(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VikiSettingsScreen(onBack: () -> Unit, onOpenAdmin: (() -> Unit)? = null) {
+fun VikiSettingsScreen(
+    onBack: () -> Unit,
+    onOpenAdmin: (() -> Unit)? = null,
+) {
     VikiTheme {
         val ctx = LocalContext.current
         val prefs = remember { PreferenceManager.getDefaultSharedPreferences(ctx) }

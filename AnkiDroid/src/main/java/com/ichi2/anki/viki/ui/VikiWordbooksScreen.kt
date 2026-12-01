@@ -13,7 +13,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -169,15 +168,16 @@ fun VikiWordbooksScreen(
                 )
             },
             confirmButton = {
-                TextButton(
+                VikiDialogPrimaryButton(
+                    text = "建",
                     onClick = {
                         VikiWordbook.create(ctx, nameInput)
                         creating = false
                         tick++
                     },
-                ) { Text("建") }
+                )
             },
-            dismissButton = { TextButton(onClick = { creating = false }) { Text("取消") } },
+            dismissButton = { VikiDialogSecondaryButton(text = "取消", onClick = { creating = false }) },
         )
     }
 
@@ -193,15 +193,16 @@ fun VikiWordbooksScreen(
                 )
             },
             confirmButton = {
-                TextButton(
+                VikiDialogPrimaryButton(
+                    text = "改",
                     onClick = {
                         VikiWordbook.rename(ctx, b.id, nameInput)
                         renaming = null
                         tick++
                     },
-                ) { Text("改") }
+                )
             },
-            dismissButton = { TextButton(onClick = { renaming = null }) { Text("取消") } },
+            dismissButton = { VikiDialogSecondaryButton(text = "取消", onClick = { renaming = null }) },
         )
     }
 
@@ -211,16 +212,24 @@ fun VikiWordbooksScreen(
             title = { Text(b.name) },
             text = { Text("${b.words.size} 个词 · 长按可以改名或删掉整本。删掉只影响词本，不影响学习进度。") },
             confirmButton = {
-                TextButton(
+                VikiDialogPrimaryButton(
+                    text = "改名",
                     onClick = {
                         nameInput = b.name
                         renaming = b
                         pendingMenu = null
                     },
-                ) { Text("改名") }
+                )
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = b; pendingMenu = null }) { Text("删除") }
+                VikiDialogSecondaryButton(
+                    text = "删除",
+                    danger = true,
+                    onClick = {
+                        pendingDelete = b
+                        pendingMenu = null
+                    },
+                )
             },
         )
     }
@@ -230,16 +239,18 @@ fun VikiWordbooksScreen(
             onDismissRequest = { pendingDelete = null },
             title = { Text("删除「${b.name}」？") },
             text = { Text("这 ${b.words.size} 个词会从词本里消失；其它词本和学习进度不受影响。") },
-            confirmButton = {
-                TextButton(
+            confirmButton = { VikiDialogPrimaryButton(text = "取消", onClick = { pendingDelete = null }) },
+            dismissButton = {
+                VikiDialogSecondaryButton(
+                    text = "删除",
+                    danger = true,
                     onClick = {
                         VikiWordbook.delete(ctx, b.id)
                         pendingDelete = null
                         tick++
                     },
-                ) { Text("删除") }
+                )
             },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text("取消") } },
         )
     }
 }
@@ -318,7 +329,15 @@ fun VikiWordbookDetailScreen(
     val list = book?.words.orEmpty()
     val picked = list.filter { it.word in selected }.map { it.word }
     val allSelected = list.isNotEmpty() && picked.size == list.size
-    val importedCodes = remember(library) { library?.books?.filter { it.imported }?.map { it.code }?.toSet().orEmpty() }
+    val importedCodes =
+        remember(library) {
+            library
+                ?.books
+                ?.filter { it.imported }
+                ?.map { it.code }
+                ?.toSet()
+                .orEmpty()
+        }
 
     Column(
         modifier =
@@ -481,15 +500,16 @@ fun VikiWordbookDetailScreen(
                 }
             },
             confirmButton = {
-                TextButton(
+                VikiDialogPrimaryButton(
+                    text = "导入",
                     onClick = {
                         result = VikiWordbook.importLines(ctx, bookId, input, library)
                         importOpen = false
                         tick++
                     },
-                ) { Text("导入") }
+                )
             },
-            dismissButton = { TextButton(onClick = { importOpen = false }) { Text("取消") } },
+            dismissButton = { VikiDialogSecondaryButton(text = "取消", onClick = { importOpen = false }) },
         )
     }
 
@@ -527,7 +547,7 @@ fun VikiWordbookDetailScreen(
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { result = null }) { Text("知道了") } },
+            confirmButton = { VikiDialogPrimaryButton(text = "知道了", onClick = { result = null }) },
         )
     }
 }
@@ -663,7 +683,7 @@ fun VikiWordbookPickDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+        confirmButton = { VikiDialogSecondaryButton(text = "取消", onClick = onDismiss) },
     )
 }
 
@@ -679,6 +699,7 @@ fun VikiWordbookPickerSheet(
     selectedId: String?,
     onPick: (String) -> Unit,
     onDismiss: () -> Unit,
+    onCreateNew: (() -> Unit)? = null,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -753,7 +774,10 @@ fun VikiWordbookPickerSheet(
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) { Text("关闭") }
+                if (onCreateNew != null) {
+                    TextButton(onClick = onCreateNew) { Text("管理我的词本", color = colors.primary) }
+                }
+                TextButton(onClick = onDismiss) { Text("关闭", color = colors.textSecondary) }
             }
         }
     }
