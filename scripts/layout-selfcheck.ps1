@@ -1,0 +1,236 @@
+# Viki Words 版式自检（layout_audit）—— 2026-12-01
+#
+# 用途：交付前把「截图目测」换成可复现的机器核对。对每一屏做 uiautomator dump，
+# 解析控件 bounds 换成 dp，逐条报四类问题：
+#   1. TOUCH_SMALL  可点控件短边 < 44dp（规范：≥ 56dp，44 作硬失败线）
+#   2. OUT_OF_SCREEN 控件超出屏幕可视区
+#   3. TEXT_CLIP    文案里出现 … / ... （疑似被截断）
+#   4. OVERLAP      两个可点控件的点击区重叠（误触风险）
+# 结果写到 layout_audit.txt，一行一条；L0 = 硬失败，L1 = 提醒。
+#
+# 用法：
+#   pwsh -File scripts/layout-selfcheck.ps1 -Serial 192.168.31.80:45947 -All
+#   pwsh -File scripts/layout-selfcheck.ps1 -Serial <ip:port> -Page home     # 只查当前屏
+#   pwsh -File scripts/layout-selfcheck.ps1 -Serial <ip:port> -All -KeepXml  # 保留每屏 ui.xml
+
+param(
+    [string]$Serial = "",
+    [string]$Page = "",
+    [switch]$All,
+    [string]$Out = "C:\Users\robb\viki-build\out\layout_audit.txt",
+    [string]$Adb = "C:\Users\robb\WorkBuddy\2026-10-30-00-08-27\adb-tools\platform-tools\adb.exe",
+    [string]$Package = "com.robb.vikiwords.debug",
+    [string]$Activity = "com.robb.vikiwords.debug/com.ichi2.anki.viki.VikiHomeActivity",
+    [switch]$KeepXml,
+    [int]$TouchMinDp = 56,
+    [int]$TouchFailDp = 44
+)
+
+$ErrorActionPreference = "Stop"
+if (-not (Test-Path $Adb)) { throw "找不到 adb：$Adb" }
+
+function Adb {
+    # 注意：参数名不能叫 $Args —— 那是 PowerShell 的自动变量，splat 出来是空的。
+    param([string[]]$ArgList)
+    $o = & $Adb -s $script:Dev @ArgList 2>&1
+    return ($o -join "`n")
+}
+
+# ---------- 设备参数 ----------
+if ([string]::IsNullOrWhiteSpace($Serial)) {
+    $line = (& $Adb devices | Select-String "device$" | Select-Object -First 1)
+    if (-not $line) { throw "没有在线设备，请用 -Serial 指定（adb devices）" }
+    $script:Dev = ($line -split "\s+")[0]
+} else { $script:Dev = $Serial }
+
+$densityText = Adb @("shell", "wm", "density")
+$density = 420
+foreach ($l in $densityText -split "`n") { if ($l -match "Override density:\s*(\d+)") { $density = [int]$Matches[1] } }
+if ($densityText -match "Physical density:\s*(\d+)" -and $density -eq 420 -and $densityText -notmatch "Override density") { $density = [int]$Matches[1] }
+
+$sizeText = Adb @("shell", "wm", "size")
+$screenW = 1080; $screenH = 2400
+foreach ($l in $sizeText -split "`n") {
+    if ($l -match "Override size:\s*(\d+)x(\d+)") { $screenW = [int]$Matches[1]; $screenH = [int]$Matches[2] }
+    elseif ($l -match "Physical size:\s*(\d+)x(\d+)") { if ($screenW -eq 1080 -and $screenH -eq 2400) { $screenW = [int]$Matches[1]; $screenH = [int]$Matches[2] } }
+}
+
+$script:scale = 160.0 / $density
+function Dp([double]$px) { return [math]::Round($px * $script:scale, 1) }
+
+# ---------- dump & parse ----------
+$script:lines = New-Object System.Collections.Generic.List[string]
+$script:findings = New-Object System.Collections.Generic.List[string]
+$script:pageCount = 0
+
+function Get-UiNodes {
+    # uiautomator 在界面还没 idle（动画、刚启动）时会直接报错，所以要重试；
+    # 判定成功用「文件有没有更新」，不依赖那句带拼写错误的提示文案。
+    $tmp = Join-Path (Split-Path $Out) "ui.xml"
+    $ok = $false
+    for ($i = 0; $i -lt 6 -and -not $ok; $i++) {
+        Adb @("shell", "rm", "-f", "/sdcard/ui.xml") | Out-Null
+        $r = Adb @("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        Start-Sleep -Milliseconds 600
+        $sz = Adb @("shell", "stat", "-c", "%s", "/sdcard/ui.xml")
+        if ($sz -match "^\s*(\d+)\s*$") { $ok = $true }
+        else { Start-Sleep -Milliseconds ((800 * ($i + 1))) }
+    }
+    if (-not $ok) { return $null }
+    Adb @("pull", "/sdcard/ui.xml", $tmp) | Out-Null
+    if (-not (Test-Path $tmp)) { return $null }
+    $doc = New-Object System.Xml.XmlDocument
+    $doc.Load($tmp)
+    $nodes = @()
+    foreach ($n in $doc.SelectNodes("//node")) {
+        $b = $n.bounds
+        if (-not $b) { continue }
+        if ($b -match "\[(\-?\d+),(\-?\d+)\]\[(\-?\d+),(\-?\d+)\]") {
+            $nodes += [pscustomobject]@{
+                Text     = [string]$n.text
+                Desc     = [string]$n.'content-desc'
+                Cls      = [string]$n.class
+                Clickable= [string]$n.clickable -eq "true"
+                X1       = [int]$Matches[1]; Y1 = [int]$Matches[2]
+                X2       = [int]$Matches[3]; Y2 = [int]$Matches[4]
+            }
+        }
+    }
+    if (-not $KeepXml) { Remove-Item $tmp -ErrorAction SilentlyContinue }
+    return $nodes
+}
+
+function Add-Finding {
+    param([string]$PageName, [string]$Level, [string]$What, [string]$Why, [string]$Bounds)
+    $line = "{0}`t{1}`t{2}`t{3}`t{4}`t{5}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $script:Dev, $PageName, $Level, $What, $Why
+    if ($Bounds) { $line = "$line`t$Bounds" }
+    $script:findings.Add($line)
+}
+
+function Test-Page {
+    param([string]$PageName)
+    $nodes = Get-UiNodes
+    if (-not $nodes -or $nodes.Count -eq 0) {
+        Add-Finding $PageName "L0" "（整屏）" "uiautomator dump 失败，无法自检" ""
+        return
+    }
+    $script:pageCount++
+    $clickables = @($nodes | Where-Object { $_.Clickable -and ($_.X2 - $_.X1) -gt 0 -and ($_.Y2 - $_.Y1) -gt 0 })
+
+    # 1/2. 触控尺寸 & 越界
+    foreach ($n in $nodes) {
+        $w = $n.X2 - $n.X1; $h = $n.Y2 - $n.Y1
+        $label = if ($n.Text) { $n.Text } elseif ($n.Desc) { "[$($n.Desc)]" } else { $n.Cls.Split(".")[-1] }
+        $bounds = "[$($n.X1),$($n.Y1)][$($n.X2),$($n.Y2)]"
+        if ($n.Clickable) {
+            # 贴着屏幕底边被裁的控件是「列表还能继续滚」，不是触控缺陷，跳过
+            if ($n.Y2 -ge ($screenH - 48)) { continue }
+            $minSide = [math]::Min((Dp $w), (Dp $h))
+            if ($minSide -lt $TouchFailDp) {
+                Add-Finding $PageName "L0" $label ("触控区仅 {0}dp（硬失败线 {1}dp / 规范 {2}dp）" -f $minSide, $TouchFailDp, $TouchMinDp) $bounds
+            } elseif ($minSide -lt ($TouchMinDp - 2)) {
+                # 留 2dp 容差：px→dp 换算会四舍五入（56dp 常常报成 55.2dp）
+                Add-Finding $PageName "L1" $label ("触控区 {0}dp，低于规范 {1}dp" -f $minSide, $TouchMinDp) $bounds
+            }
+        }
+        if ($n.X1 -lt 0 -or $n.Y1 -lt 0 -or $n.X2 -gt $screenW -or $n.Y2 -gt $screenH) {
+            Add-Finding $PageName "L0" $label "控件越出屏幕（屏幕 ${screenW}x${screenH}）" $bounds
+        }
+        if ($n.Text -match "…|\.\.\.") {
+            Add-Finding $PageName "L1" $n.Text "文案出现省略号，疑似截断（规范：整词折行不加省略号）" $bounds
+        }
+    }
+
+    # 4. 可点控件互相覆盖
+    for ($i = 0; $i -lt $clickables.Count; $i++) {
+        for ($j = $i + 1; $j -lt $clickables.Count; $j++) {
+            $a = $clickables[$i]; $b = $clickables[$j]
+            $ix = [math]::Min($a.X2, $b.X2) - [math]::Max($a.X1, $b.X1)
+            $iy = [math]::Min($a.Y2, $b.Y2) - [math]::Max($a.Y1, $b.Y1)
+            if ($ix -le 0 -or $iy -le 0) { continue }
+            $inter = $ix * $iy
+            $sa = ($a.X2 - $a.X1) * ($a.Y2 - $a.Y1)
+            $sb = ($b.X2 - $b.X1) * ($b.Y2 - $b.Y1)
+            # 父子嵌套不算重叠：行本身可点、里面的 Checkbox 也可点，属于正常结构
+            $nested = ($inter / [math]::Min($sa, $sb)) -gt 0.95
+            if ($nested) { continue }
+            $over = $inter / [math]::Min($sa, $sb)
+            if ($over -gt 0.5) {
+                $la = if ($a.Text) { $a.Text } elseif ($a.Desc) { "[$($a.Desc)]" } else { $a.Cls.Split(".")[-1] }
+                $lb = if ($b.Text) { $b.Text } elseif ($b.Desc) { "[$($b.Desc)]" } else { $b.Cls.Split(".")[-1] }
+                Add-Finding $PageName "L1" ("「{0}」与「{1}」点击区重叠 {2:P0}" -f $la, $lb, $over) "两个可点控件压在同一个位置" ""
+            }
+        }
+    }
+}
+
+function Tap-Text {
+    param([string]$Find, [int]$Index = 0)
+    $nodes = Get-UiNodes
+    if (-not $nodes) { return $false }
+    $hits = @($nodes | Where-Object { ($_.Text -like "*$Find*") -or ($_.Desc -like "*$Find*") })
+    if ($hits.Count -eq 0) { return $false }
+    $n = $hits[[math]::Min($Index, $hits.Count - 1)]
+    $x = [int](($n.X1 + $n.X2) / 2); $y = [int](($n.Y1 + $n.Y2) / 2)
+    Adb @("shell", "input", "tap", "$x", "$y") | Out-Null
+    Start-Sleep -Milliseconds 1200
+    return $true
+}
+
+# ---------- 跑 ----------
+$header = @(
+    "# layout_audit —— Viki Words 版式自检",
+    "# 时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
+    "# 设备：$script:Dev  屏幕：${screenW}x${screenH}px  density：${density}dpi（1dp=$([math]::Round($script:scale,3))px）",
+    "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）",
+    "# 备查：48dp 的底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（≥44dp），列 L1 但不在本批修",
+    "# 备查：贴着屏幕底边被裁的控件按「列表可继续滚」处理，不报",
+    "# 列：时间  设备  页面  级别  控件  原因  bounds",
+    ""
+)
+$script:lines.AddRange([string[]]$header)
+
+if ($All) {
+    # 亮屏 + 解键盘锁后再起 App，并且确认真的在前台（否则会 dump 到桌面，量出一堆系统控件）
+    Adb @("shell", "input", "keyevent", "224") | Out-Null      # WAKEUP
+    Adb @("shell", "wm", "dismiss-keyguard") | Out-Null
+    $fg = $false
+    for ($i = 0; $i -lt 5 -and -not $fg; $i++) {
+        Adb @("shell", "am", "start", "-S", "-W", "-n", $Activity) | Out-Null
+        Start-Sleep -Seconds 3
+        $top = Adb @("shell", "dumpsys", "activity", "activities")
+        if ($top -match "topResumedActivity=.*$([regex]::Escape($Package))") { $fg = $true }
+    }
+    if (-not $fg) {
+        Add-Finding "home" "L0" "（导航）" "App 没进前台（可能被家长锁屏/宽限界面挡住），整轮自检作废" ""
+        $script:findings | ForEach-Object { Write-Host $_ }
+        throw "App 无法进入前台，自检中止"
+    }
+    Start-Sleep -Milliseconds 1200
+    Test-Page "home"
+    if (Tap-Text "词书") { Test-Page "library" }
+    if (Tap-Text "错题本") { Test-Page "weak" } else { Add-Finding "weak" "L1" "（导航）" "首页没找到「错题本」入口" "" }
+    if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
+    if (Tap-Text "我的词本") { Test-Page "wordbooks" } else { Add-Finding "wordbooks" "L1" "（导航）" "词书页没找到「我的词本」入口" "" }
+    if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
+    if (Tap-Text "首页") { Start-Sleep -Milliseconds 800 }
+    if (Tap-Text "小测") { Test-Page "quiz" } else { Add-Finding "quiz" "L1" "（导航）" "首页没找到「小测」入口" "" }
+    if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
+    if (Tap-Text "开始学习") { Start-Sleep -Milliseconds 2500; Test-Page "study" } else { Add-Finding "study" "L1" "（导航）" "首页没找到「开始学习」" "" }
+    Adb @("shell", "am", "force-stop", $Package) | Out-Null
+} elseif ($Page) {
+    Test-Page $Page
+} else {
+    throw "要么 -All 跑全流程，要么 -Page <名字> 只查当前屏"
+}
+
+$script:lines.AddRange([string[]]$script:findings)
+$summary = $script:findings.Count
+if ($summary -eq 0) { $script:lines.Add("__OK__`t$script:pageCount 屏全部通过，无 L0/L1 问题") }
+$script:lines.Add("__SUMMARY__`t页面数=$script:pageCount`t问题数=$summary")
+
+$outDir = Split-Path $Out
+if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir | Out-Null }
+$script:lines | Set-Content -Path $Out -Encoding UTF8
+Write-Host "已写入 $Out（$script:pageCount 屏，$summary 条问题）"
+$script:findings | ForEach-Object { Write-Host $_ }

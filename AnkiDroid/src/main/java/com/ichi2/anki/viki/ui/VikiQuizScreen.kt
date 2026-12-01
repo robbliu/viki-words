@@ -716,8 +716,8 @@ fun VikiQuizScreen(
         if (confirmQuit) {
             AlertDialog(
                 onDismissRequest = { confirmQuit = false },
-                title = { Text("还没考完，要走吗？") },
-                text = { Text(if (index > 0) "已经做了 $index 题，走了这次成绩就不算了。" else "走了这次就不算了。") },
+                title = { Text("还没做完，要走吗？") },
+                text = { Text(if (index > 0) "已经做了 $index 道题，走了这次成绩就不算。" else "走了这次就不算了。") },
                 confirmButton = {
                     TextButton(
                         onClick = {
@@ -726,7 +726,7 @@ fun VikiQuizScreen(
                         },
                     ) { Text("退出") }
                 },
-                dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("接着做") } },
+                dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("继续") } },
             )
         }
 
@@ -745,7 +745,7 @@ fun VikiQuizScreen(
                         .background(colors.accentGreen)
                         .padding(horizontal = dims.space16, vertical = dims.space8),
             ) {
-                Text("「$word」毕业啦", style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = Color.White)
+                Text("「$word」学会啦", style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = Color.White)
             }
         }
     }
@@ -821,7 +821,7 @@ private fun QuizChooser(
         }
         Text(
             if (poolSize > 0) {
-                "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题"
+                "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 道题"
             } else {
                 // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
                 when (scope) {
@@ -839,7 +839,7 @@ private fun QuizChooser(
             color = colors.textSecondary,
         )
         Text(
-            "小测只练习：不计学习时长，也不改复习时间",
+            "小测只练不算成绩：不算学习时长，也不动复习计划",
             style = MaterialTheme.vikiType.caption,
             color = colors.textTertiary,
         )
@@ -871,7 +871,7 @@ private fun ScopeChip(
         contentAlignment = Alignment.Center,
         modifier =
             modifier
-                .heightIn(min = 48.dp)
+                .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(if (selected) colors.primary else colors.surface)
                 .border(1.dp, colors.outline, RoundedCornerShape(16.dp))
@@ -902,7 +902,7 @@ private fun WordbookScopeChip(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
             modifier
-                .heightIn(min = 48.dp)
+                .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(if (selected) colors.primary else colors.surface)
                 .border(1.dp, colors.outline, RoundedCornerShape(16.dp)),
@@ -912,7 +912,7 @@ private fun WordbookScopeChip(
             modifier =
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = 56.dp)
                     .clickable { onSelectText() },
         ) {
             Text(
@@ -929,7 +929,7 @@ private fun WordbookScopeChip(
             modifier =
                 Modifier
                     .width(38.dp)
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = 56.dp)
                     .clickable { onOpenPicker() },
         ) {
             Text(
@@ -1994,7 +1994,7 @@ private fun QuizResult(
                     modifier = Modifier.padding(top = dims.space8),
                 )
                 Text(
-                    "已经记进错题本，下次学习会安排复习；连对两次就自动划掉",
+                    "已经记进错题本，下次学习会复习；拼写题拼对 2 次就自动移出",
                     style = MaterialTheme.vikiType.caption,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = dims.space8),
@@ -2005,12 +2005,12 @@ private fun QuizResult(
             VikiPrimaryButton(text = "只练这几个", onClick = onRetryWrong)
         }
         Text(
-            "小测不影响复习安排：考对的词也会按计划回来复习",
+            "小测不影响复习计划：答对的词照样按计划复习",
             style = MaterialTheme.vikiType.caption,
             color = colors.textTertiary,
         )
         VikiSecondaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)
-        VikiSecondaryButton(text = "回首页", onClick = onExit)
+        VikiSecondaryButton(text = "返回首页", onClick = onExit)
         Spacer(Modifier.height(dims.space24))
     }
 }

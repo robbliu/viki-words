@@ -131,8 +131,8 @@ class VikiHomeActivity : AnkiActivity() {
                                     },
                                 title =
                                     studyScopeLabel.value ?: when (studyMode.value) {
-                                        StudyMode.NEW_FIRST -> "先啃新词"
-                                        StudyMode.REVIEW_FIRST -> "先把到期的复习清掉"
+                                        StudyMode.NEW_FIRST -> "先学新词"
+                                        StudyMode.REVIEW_FIRST -> "先清今天到期的复习"
                                         StudyMode.NORMAL -> "先清复习，再学新词"
                                     },
                                 onExit = {
@@ -259,7 +259,7 @@ class VikiHomeActivity : AnkiActivity() {
                                             // 没导入的册：不再直接甩进 DeckPicker（那是暗门），只告诉怎么导
                                             Toast.makeText(
                                                 this@VikiHomeActivity,
-                                                "「${book.title}」还没导入：设置 → 关于 → 连点版本号 5 次，进入高级模式后导入 apkg",
+                                                "「${book.title}」还没导入：去「设置 → 关于」连点版本号 5 次，进入高级模式后再导入词书文件",
                                                 Toast.LENGTH_LONG,
                                             ).show()
                                         },

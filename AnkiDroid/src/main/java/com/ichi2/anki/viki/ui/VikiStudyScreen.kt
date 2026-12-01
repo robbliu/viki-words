@@ -254,7 +254,7 @@ fun VikiStudyScreen(
                 StudyPhase.PREP -> {
                     LaunchedEffect(Unit) { beginQuiz() }
                     Text(
-                        "准备检测…",
+                        "准备检查…",
                         style = MaterialTheme.vikiType.exampleCn,
                         color = colors.textSecondary,
                     )
@@ -307,8 +307,8 @@ fun VikiStudyScreen(
                         ) {
                             Text(
                                 when {
-                                    batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有卡可练"
-                                    batch.isEmpty() -> "今天没有要学的卡了"
+                                    batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有可练的"
+                                    batch.isEmpty() -> "今天没有要学的词了"
                                     else -> "这一组过完啦"
                                 },
                                 style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
@@ -316,7 +316,7 @@ fun VikiStudyScreen(
                             )
                             if (batch.isNotEmpty()) {
                                 Text(
-                                    "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），检测通过 $correct 个" +
+                                    "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），刚才检查对了 $correct 个" +
                                         if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
                                     style = MaterialTheme.vikiType.exampleCn,
                                     color = colors.textSecondary,
@@ -338,7 +338,7 @@ fun VikiStudyScreen(
                                 Text(
                                     when {
                                         scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
-                                        remaining > 0 -> "今天还剩 $remaining 张"
+                                        remaining > 0 -> "今天还剩 $remaining 个"
                                         else -> "今天的队列清空了"
                                     },
                                     style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
@@ -385,7 +385,7 @@ fun VikiStudyScreen(
                 ) { Text("退出") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmExit = false }) { Text("接着学") }
+                TextButton(onClick = { confirmExit = false }) { Text("继续") }
             },
         )
     }

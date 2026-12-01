@@ -70,7 +70,7 @@ fun VikiLibraryScreen(
             Spacer(Modifier.height(dims.space8))
             Text("词书", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
             Text(
-                "勾选要背的册：新词只从勾选的册出，复习会带上以前学过的册",
+                "勾选要背的词书：新词只从勾选的出，复习会带上以前学过的",
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                 color = colors.textSecondary,
             )
@@ -95,7 +95,7 @@ fun VikiLibraryScreen(
                             color = colors.textPrimary,
                         )
                         Text(
-                            if (weakCount > 0) "$weakCount 词 · 拼一拼 →" else "还没有错题",
+                            if (weakCount > 0) "$weakCount 个词 · 去练 →" else "还没有错题",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
                             color = if (weakCount > 0) colors.primary else colors.textTertiary,
                         )
@@ -118,7 +118,7 @@ fun VikiLibraryScreen(
                             color = colors.textPrimary,
                         )
                         Text(
-                            if (wordbookCount > 0) "$wordbookCount 词 · 收藏+导入" else "还没收藏过词",
+                            if (wordbookCount > 0) "$wordbookCount 个词 · 收藏或导入" else "还没收藏过词",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
                             color = if (wordbookCount > 0) colors.primary else colors.textTertiary,
                         )
@@ -266,9 +266,9 @@ private fun BookRow(
                 Text(
                     text =
                         when {
-                            !book.imported && book.total > 0 -> "共 ${book.total} 词 · 点开导入"
-                            !book.imported -> "词表还没录入"
-                            else -> "已学 ${book.learned} / ${book.total} 词"
+                            !book.imported && book.total > 0 -> "共 ${book.total} 个词 · 点开导入"
+                            !book.imported -> "这个词书还没录词"
+                            else -> "已学 ${book.learned} / ${book.total} 个"
                         },
                     modifier = if (book.imported) Modifier else Modifier.weight(1f),
                     style = MaterialTheme.vikiType.caption,
@@ -285,7 +285,7 @@ private fun BookRow(
             }
             if (book.imported) {
                 Text(
-                    if (inPlan) "再点一下移出计划" else "点一下加入计划",
+                    if (inPlan) "再点一下取消勾选" else "点一下加入计划",
                     style = MaterialTheme.vikiType.ratingHint,
                     color = if (inPlan) colors.primary else colors.textTertiary,
                 )
@@ -300,8 +300,8 @@ private fun StatusChip(book: VikiBook) {
     val colors = MaterialTheme.vikiColors
     val (label, tint) =
         when {
-            !book.imported && book.total > 0 -> "待导入" to colors.primarySoft
-            !book.imported -> "未收录" to colors.outline
+            !book.imported && book.total > 0 -> "未导入" to colors.primarySoft
+            !book.imported -> "不在词库" to colors.outline
             book.learned >= book.total && book.total > 0 -> "已学完" to colors.accentGreen
             book.learned > 0 -> "在学" to colors.accentYellow
             else -> "未开始" to colors.primarySoft

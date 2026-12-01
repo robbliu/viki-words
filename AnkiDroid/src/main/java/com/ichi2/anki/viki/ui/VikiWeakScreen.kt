@@ -106,7 +106,7 @@ fun VikiWeakScreen(
         VikiPageHeader(
             title = "错题本",
             onBack = onBack,
-            subtitle = "${list.size} 词 · 拼对 $gradLimit 次（每天算一次）就学会",
+            subtitle = "${list.size} 个词 · 拼写题拼对 $gradLimit 次（每天算一次）就算学会",
         )
         Spacer(Modifier.height(dims.cardGap))
 
@@ -127,6 +127,8 @@ fun VikiWeakScreen(
                         modifier =
                             Modifier
                                 .clip(RoundedCornerShape(dims.buttonCorner))
+                                // 文字链也要撑到 56dp，孩子手指点得准
+                                .heightIn(min = 56.dp)
                                 .clickable {
                                     touched = true
                                     selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
@@ -140,6 +142,7 @@ fun VikiWeakScreen(
                             modifier =
                                 Modifier
                                     .clip(RoundedCornerShape(dims.buttonCorner))
+                                    .heightIn(min = 56.dp)
                                     .clickable {
                                         touched = true
                                         selected = list.take(defaultN).map { it.word }.toSet()
@@ -163,7 +166,7 @@ fun VikiWeakScreen(
                     )
                 }
                 Text(
-                    "「练这 ${picked.size} 个」照首页那套来：新词先看卡，学过的直接考；「选择题型再练」去小测，拼写拼对才算学会。",
+                    "「练这 ${picked.size} 个」和首页一样：新词先看卡，学过的直接检查；「选择题型再练」去小测，拼写拼对才算学会。",
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = dims.space8),
@@ -183,7 +186,7 @@ fun VikiWeakScreen(
                         color = colors.textPrimary,
                     )
                     Text(
-                        "小测里答错的词会自动到这里。拼写或乱序拼对 $gradLimit 次（每天算一次）就自动划掉。",
+                        "小测里答错的词会自动到这里。拼写类题拼对 $gradLimit 次（每天算一次）就自动移出错题本。",
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                         color = colors.textSecondary,
                         modifier = Modifier.padding(top = 4.dp),
@@ -225,7 +228,7 @@ fun VikiWeakScreen(
         AlertDialog(
             onDismissRequest = { pendingRemove = null },
             title = { Text("从错题本移除？") },
-            text = { Text("「${target.word}」会被摘掉错题标，进度与「认出 ✓」一起清空。适合家长手动放行已掌握的词。") },
+            text = { Text("「${target.word}」会被摘掉错题标，进度和「记住 ✓」一起清空。适合家长手动放行已掌握的词。") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -290,7 +293,7 @@ private fun WeakRow(
                                 .background(colors.accentGreen.copy(alpha = 0.18f))
                                 .padding(horizontal = 6.dp, vertical = 1.dp),
                     ) {
-                        Text("认出 ✓", style = MaterialTheme.vikiType.caption.copy(fontSize = 12.sp), color = colors.accentGreen)
+                        Text("记住 ✓", style = MaterialTheme.vikiType.caption.copy(fontSize = 12.sp), color = colors.accentGreen)
                     }
                 }
             }

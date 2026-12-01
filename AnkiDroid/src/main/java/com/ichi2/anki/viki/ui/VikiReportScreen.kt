@@ -114,13 +114,13 @@ fun VikiReportScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text("错题本", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
                         Text(
-                            if (weakCount > 0) "$weakCount 词等着拼一拼" else "还没有错题，继续保持",
+                            if (weakCount > 0) "$weakCount 个词等着练" else "还没有错题，继续保持",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                             color = colors.textSecondary,
                         )
                     }
                     Text(
-                        if (weakCount > 0) "$weakCount 词 →" else "去看看 →",
+                        if (weakCount > 0) "$weakCount 个词 →" else "去看看 →",
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                         color = colors.primary,
                     )

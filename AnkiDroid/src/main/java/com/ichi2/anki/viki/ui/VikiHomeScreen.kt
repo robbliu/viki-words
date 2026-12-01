@@ -120,13 +120,13 @@ fun VikiHomeScreen(
                                 } else if (stats.dueNew + stats.dueLrn + stats.dueRev == 0) {
                                     "今天的词已经清空了，明天见"
                                 } else {
-                                    "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 张卡"
+                                    "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
                                 },
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                             color = colors.textPrimary,
                         )
                         Text(
-                            text = "连续打卡 ${stats?.streakDays ?: 0} 天 · ⭐ ${stats?.todayStars ?: 0} 颗",
+                            text = "连续学了 ${stats?.streakDays ?: 0} 天 · ⭐ ${stats?.todayStars ?: 0} 颗",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                             color = colors.primaryDark,
                         )
@@ -134,7 +134,7 @@ fun VikiHomeScreen(
                 }
                 if (stats != null && stats.dueNew + stats.dueLrn + stats.dueRev > 0) {
                     Text(
-                        text = "新词先看一遍卡，复习直接考",
+                        text = "新词先看一遍卡，复习直接检查",
                         style = MaterialTheme.vikiType.caption,
                         color = colors.textTertiary,
                         modifier = Modifier.padding(top = dims.space12),
@@ -167,7 +167,7 @@ fun VikiHomeScreen(
                     icon = "🔁",
                     title = "复习",
                     caption = "今天到期",
-                    value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 张卡",
+                    value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
                     tint = colors.accentYellow,
                     modifier = Modifier.weight(1f),
                     onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
@@ -176,7 +176,7 @@ fun VikiHomeScreen(
                     icon = "✅",
                     title = "小测",
                     caption = "不计时长",
-                    value = "${VikiQuizLevel.quizCount(ctx)} 题",
+                    value = "${VikiQuizLevel.quizCount(ctx)} 道题",
                     tint = colors.accentBlue,
                     modifier = Modifier.weight(1f),
                     onClick = onOpenQuiz,

@@ -60,7 +60,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private fun bookCountLabel(n: Int) = "$n 词"
+private fun bookCountLabel(n: Int) = "$n 个词"
 
 private fun dayLabel(ts: Long): String {
     if (ts <= 0L) return ""
@@ -107,7 +107,7 @@ fun VikiWordbooksScreen(
         VikiPageHeader(
             title = "我的词本",
             onBack = onBack,
-            subtitle = "${books.size} 本 · 共 $total 词 · 自己收藏或整批导入的都在这里",
+            subtitle = "${books.size} 本 · 共 $total 个词 · 自己收藏或整批导入的都在这里",
         )
         Spacer(Modifier.height(dims.cardGap))
 
@@ -209,7 +209,7 @@ fun VikiWordbooksScreen(
         AlertDialog(
             onDismissRequest = { pendingMenu = null },
             title = { Text(b.name) },
-            text = { Text("${b.words.size} 词 · 长按可以改名或删掉整本。删掉只影响词本，不影响学习进度。") },
+            text = { Text("${b.words.size} 个词 · 长按可以改名或删掉整本。删掉只影响词本，不影响学习进度。") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -333,7 +333,7 @@ fun VikiWordbookDetailScreen(
         VikiPageHeader(
             title = book?.name ?: "词本",
             onBack = onBack,
-            subtitle = "${list.size} 词 · 自己收的词，和错题本分开管",
+            subtitle = "${list.size} 个词 · 自己收的词，和错题本分开管",
         )
         Spacer(Modifier.height(dims.cardGap))
 
@@ -400,7 +400,7 @@ fun VikiWordbookDetailScreen(
                 )
             }
             Text(
-                "照首页那套练：新词看卡，学过的直接考。",
+                "照首页那套练：新词看卡，学过的直接检查。",
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
                 color = colors.textTertiary,
                 modifier = Modifier.padding(top = dims.space8),
@@ -500,7 +500,7 @@ fun VikiWordbookDetailScreen(
             text = {
                 Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                     Text(
-                        "成功 ${r.added} 个" + if (r.already > 0) "，已经有 ${r.already} 个在这本里" else "",
+                        "成功 ${r.added} 个词" + if (r.already > 0) "，已经有 ${r.already} 个在这本里" else "",
                         style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
                         color = colors.textPrimary,
                     )
@@ -513,7 +513,7 @@ fun VikiWordbookDetailScreen(
                         )
                     } else {
                         Text(
-                            "失败 ${r.failed.size} 个，这些不在基础词库里，没有导入：",
+                            "失败 ${r.failed.size} 个，这些词不在基础词库里，没有导入：",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                             color = colors.textSecondary,
                             modifier = Modifier.padding(top = dims.space8),
@@ -663,7 +663,7 @@ fun VikiWordbookPickDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("算了") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
