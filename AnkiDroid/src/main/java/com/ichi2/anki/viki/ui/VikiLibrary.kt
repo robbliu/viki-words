@@ -145,12 +145,38 @@ data class VikiLibrary(
             .map { VikiWord(it.word, it.cn, it.pos, bookCode, listOf(bookCode)) }
     }
 
-    /** 某本册的全部词（按书内顺序）。词书详情页用，不再走搜索。 */
-    fun wordsOfBook(bookCode: String): List<VikiWord> {
+    /**
+     * 某本册的全部词（按书内顺序）。
+     * [unit] 非空时只取该课次的词（0 = 未标单元）；本书不分课或数据长度不一致时忽略该参数。
+     */
+    fun wordsOfBook(
+        bookCode: String,
+        unit: Int? = null,
+    ): List<VikiWord> {
         val book = booksByCode[bookCode] ?: return emptyList()
-        return book.entries.mapNotNull { idx ->
+        val indexes =
+            if (unit == null || book.units.size != book.entries.size) {
+                book.entries
+            } else {
+                book.entries.filterIndexed { i, _ -> book.units[i] == unit }
+            }
+        return indexes.mapNotNull { idx ->
             entries.getOrNull(idx)?.let { VikiWord(it.word, it.cn, it.pos, bookCode, listOf(bookCode)) }
         }
+    }
+
+    /**
+     * 某本册的课次分布：返回 (课次, 词数)，课次升序，0（未标单元）排最后。
+     * 书不分课或 units 与 entries 不等长时返回空表，调用方据此不显示课次筛选。
+     */
+    fun unitCountsOfBook(bookCode: String): List<Pair<Int, Int>> {
+        val book = booksByCode[bookCode] ?: return emptyList()
+        if (book.units.size != book.entries.size || book.units.isEmpty()) return emptyList()
+        val counts = LinkedHashMap<Int, Int>()
+        book.units.forEach { counts[it] = (counts[it] ?: 0) + 1 }
+        return counts.entries
+            .sortedWith(compareBy({ it.key == 0 }, { it.key }))
+            .map { it.key to it.value }
     }
 
     /** 词条 → 所属词书（懒建，只在搜索时用） */
