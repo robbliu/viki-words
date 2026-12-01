@@ -96,8 +96,10 @@ fun VikiHomeScreen(
                 color = colors.primary,
             )
 
-            // 今日目标
-            VikiCard {
+            // 今天：一张卡说清「今天要做什么 + 做到哪儿了」。
+            // 原来拆成「今日目标」「今天的任务」两张卡，标题都是「今天X」，孩子分不出区别，
+            // 还各占一屏高度；合并后环给进度、右侧给任务数、底部给唯一入口。
+            VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     GoalRing(
                         progress = stats?.goalProgress ?: 0f,
@@ -106,54 +108,43 @@ fun VikiHomeScreen(
                     )
                     Spacer(Modifier.size(dims.space16))
                     Column(verticalArrangement = Arrangement.spacedBy(dims.space8)) {
-                        Text("今日目标", style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp), color = colors.textPrimary)
-                        Spacer(Modifier.height(dims.space4))
                         Text(
-                            text = "已学 ${((stats?.todaySeconds ?: 0L) / 60).toInt()} 分钟",
+                            text = "今天",
+                            style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
+                            color = colors.textPrimary,
+                        )
+                        Text(
+                            text =
+                                if (stats == null) {
+                                    "集合还没准备好，稍后再试"
+                                } else if (stats.dueNew + stats.dueLrn + stats.dueRev == 0) {
+                                    "今天的词已经清空了，明天见"
+                                } else {
+                                    "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
+                                },
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                             color = colors.textPrimary,
                         )
                         Text(
-                            text = "连续打卡 ${stats?.streakDays ?: 0} 天",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
-                            color = colors.textPrimary,
-                        )
-                        Text(
-                            text = "⭐ 今天攒了 ${stats?.todayStars ?: 0} 颗星",
+                            text = "连续打卡 ${stats?.streakDays ?: 0} 天 · ⭐ ${stats?.todayStars ?: 0} 颗",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                             color = colors.primaryDark,
                         )
                     }
                 }
-            }
-
-            // 今日任务：一个入口把“今天要做什么”说完，别让人在四个按钮之间猜
-            VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
-                Text(
-                    text = "今天的任务",
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
-                    color = colors.textPrimary,
+                if (stats != null && stats.dueNew + stats.dueLrn + stats.dueRev > 0) {
+                    Text(
+                        text = "新词先看一遍卡，复习直接考",
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textTertiary,
+                        modifier = Modifier.padding(top = dims.space12),
+                    )
+                }
+                VikiPrimaryButton(
+                    text = "开始学习",
+                    onClick = { onStartStudy(StudyMode.NORMAL) },
+                    modifier = Modifier.padding(top = dims.space12),
                 )
-                Text(
-                    text =
-                        if (stats == null) {
-                            "集合还没准备好，稍后再试"
-                        } else if (stats.dueNew + stats.dueLrn + stats.dueRev == 0) {
-                            "今天的词已经清空了，明天见"
-                        } else {
-                            "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
-                        },
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
-                    color = colors.textSecondary,
-                    modifier = Modifier.padding(top = dims.space4),
-                )
-                Text(
-                    text = "新词先看一遍卡，复习直接考",
-                    style = MaterialTheme.vikiType.caption,
-                    color = colors.textTertiary,
-                    modifier = Modifier.padding(top = 2.dp, bottom = dims.space12),
-                )
-                VikiPrimaryButton(text = "开始学习", onClick = { onStartStudy(StudyMode.NORMAL) })
             }
 
             // 次要入口：只想单独练某一类时用
