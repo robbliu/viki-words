@@ -6,6 +6,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import anki.import_export.ImportAnkiPackageOptions
+import com.google.protobuf.ByteString
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.observability.undoableOp
 import kotlinx.coroutines.Dispatchers
@@ -72,6 +73,7 @@ object VikiImport {
                 input.use { src -> dest.outputStream().use { src.copyTo(it) } }
             }
             return importFile(context, dest, dedupeKey = dest.name + ":" + dest.length())
+                .also { runCatching { addMediaFromPackage(dest) }.onFailure { e -> Timber.w(e, "VikiImport: media import failed") } }
         } catch (e: Exception) {
             Timber.w(e, "VikiImport: failed to import $uri")
             return e.message?.takeIf { it.isNotBlank() } ?: "导入失败"
@@ -88,6 +90,7 @@ object VikiImport {
         val files = apkgFilesIn(dir)
         var imported = 0
         var skipped = 0
+        var media = 0
         val failures = mutableListOf<String>()
         files.forEach { file ->
             val key = file.name + ":" + file.length()
@@ -96,9 +99,36 @@ object VikiImport {
                 ALREADY_IMPORTED -> skipped++
                 else -> failures.add("${file.name}：$error")
             }
+            // 后端 import_anki_package 只搬笔记不搬媒体（实测 media 目录始终为空），
+            // 配图得自己从 apkg 里读出来写进 collection.media
+            runCatching { media += addMediaFromPackage(file) }
+                .onFailure { Timber.w(it, "VikiImport: media import failed for ${file.name}") }
         }
+        Timber.i("VikiImport: imported=$imported skipped=$skipped media=$media")
         return VikiImportOutcome(imported = imported, skipped = skipped, failures = failures)
     }
+
+    /** 把 apkg 里的媒体写进媒体库（已存在的不重复写）。返回新写入的文件数。 */
+    private suspend fun addMediaFromPackage(file: File): Int =
+        withCol {
+            var added = 0
+            java.util.zip.ZipFile(file).use { zip ->
+                val mediaEntry = zip.getEntry("media") ?: return@use
+                val mapping =
+                    org.json.JSONObject(
+                        String(zip.getInputStream(mediaEntry).readBytes(), Charsets.UTF_8),
+                    )
+                mapping.keys().forEach { key ->
+                    val name = mapping.optString(key)
+                    if (name.isBlank() || media.have(name)) return@forEach
+                    val entry = zip.getEntry(key) ?: return@forEach
+                    val bytes = ByteString.copyFrom(zip.getInputStream(entry).use { it.readBytes() })
+                    media.writeData(name, bytes)
+                    added++
+                }
+            }
+            added
+        }
 
     const val ALREADY_IMPORTED = "已经导入过"
 
