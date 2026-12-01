@@ -107,6 +107,9 @@ fun VikiStudyScreen(
     /** 答错回炉：先看一遍这个词的卡，再换一档考一次（一组里每个词只回炉一次） */
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
+    /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停 */
+    val idleTracker = rememberVikiIdleTracker()
+    var idleDialog by remember { mutableStateOf(false) }
     // 只有新词走「看卡」阶段；复习词直接进检测，避免开卷
     var learnIndex by remember { mutableStateOf(0) }
     // 退出要确认：小孩很容易蹭到左上角，别一碰就把学了一半的一组丢掉
@@ -184,11 +187,22 @@ fun VikiStudyScreen(
         onExit()
     }
 
+    // 30 秒没有任何触控 → 弹层并停表；完成页、加载页、确认退出时不打扰
+    VikiIdleWatch(
+        tracker = idleTracker,
+        enabled = !idleDialog && !confirmExit && phase != StudyPhase.DONE && phase != StudyPhase.LOADING,
+        onIdle = {
+            WordReport.pause(ctx, idleSkipMs = VIKI_IDLE_TIMEOUT_MS)
+            idleDialog = true
+        },
+    )
+
     Box(
         modifier =
             Modifier
                 .fillMaxSize()
                 .background(colors.background)
+                .then(idleTracker.modifier)
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .padding(horizontal = dims.screenEdge),
@@ -489,6 +503,20 @@ fun VikiStudyScreen(
             },
             dismissButton = {
                 TextButton(onClick = { confirmExit = false }) { Text("继续") }
+            },
+        )
+    }
+
+    // 空闲浮层：暂停中退出 → 只结算弹层之前的时间，然后回到进来的那一页
+    if (idleDialog) {
+        VikiIdleDialog(
+            onContinue = {
+                idleDialog = false
+                WordReport.resume()
+            },
+            onQuit = {
+                idleDialog = false
+                exitStudy()
             },
         )
     }

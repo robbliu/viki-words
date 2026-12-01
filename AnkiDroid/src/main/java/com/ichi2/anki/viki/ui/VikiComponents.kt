@@ -17,17 +17,24 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * 暖橙卡片：白底 + 1dp 描边（§4：卡片用描边替代阴影），圆角 24dp，内边 20dp。
@@ -231,8 +238,7 @@ fun VikiPillProgress(
 }
 
 /**
- * 四档调度条（§5.3）：等宽四钮「重来 / 困难 / 良好 / 简单」，底色浅红/浅灰/浅绿/浅蓝，
- * 每钮下方小字显示间隔。仅在「手动选择」评分方式下显示。
+ * 四档调度条（§5.3）：等宽四钮「重来 / 困难 / 良好 / 简单」，底色浅红/浅灰/浅绿/浅蓝， * 每钮下方小字显示间隔。仅在「手动选择」评分方式下显示。
  *
  * @param ratings 固定为 Again / Hard / Good / Easy 四档，索引 0..3
  */
@@ -291,4 +297,95 @@ private fun RowScope.RatingButton(
             Text(text = hint, style = MaterialTheme.vikiType.ratingHint, color = colors.textSecondary, textAlign = TextAlign.Center)
         }
     }
+}
+
+
+// ---------------------------------------------------------------- 空闲守护（学习 / 小测）
+
+/** 空闲阈值：30 秒没有触控就弹「还在学习吗？」（学习页同时停表，空转的这 30 秒不计入时长） */
+const val VIKI_IDLE_TIMEOUT_MS = 30_000L
+
+/** 空闲守护的触控时间戳：任何落在本页根容器内的触摸都会刷新，窗口模式里别处的触控不算 */
+class VikiIdleTracker internal constructor() {
+    internal val last = AtomicLong(android.os.SystemClock.elapsedRealtime())
+
+    fun bump() {
+        last.set(android.os.SystemClock.elapsedRealtime())
+    }
+
+    /** 挂在学习 / 小测根容器上：Initial 阶段就能收到事件，子组件的点击同样会经过这里 */
+    val modifier: Modifier =
+        Modifier.pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    awaitPointerEvent(PointerEventPass.Initial)
+                    bump()
+                }
+            }
+        }
+
+    internal fun idleMs(): Long = android.os.SystemClock.elapsedRealtime() - last.get()
+}
+
+@Composable
+fun rememberVikiIdleTracker(): VikiIdleTracker = androidx.compose.runtime.remember { VikiIdleTracker() }
+
+/**
+ * 空闲判定：连续 [timeoutMs] 没有触控就回调一次，回调后自己停下，等 [enabled] 重新变 true 才有下一次。
+ * 浮层弹出期间把 [enabled] 置 false，就不会重复触发。
+ */
+@Composable
+fun VikiIdleWatch(
+    tracker: VikiIdleTracker,
+    enabled: Boolean,
+    timeoutMs: Long = VIKI_IDLE_TIMEOUT_MS,
+    onIdle: () -> Unit,
+) {
+    LaunchedEffect(enabled, timeoutMs) {
+        if (!enabled) return@LaunchedEffect
+        tracker.bump()
+        while (true) {
+            delay(500)
+            if (tracker.idleMs() >= timeoutMs) {
+                onIdle()
+                break
+            }
+        }
+    }
+}
+
+/**
+ * 「还在学习吗？」浮层：只有两个出路，接着干或退出。
+ * 不用确认式对话框，避免孩子连点「×」把它划掉继续挂机。
+ *
+ * @param verb 接着做的事情，学习页传「学」，小测传「做」
+ */
+@Composable
+fun VikiIdleDialog(
+    onContinue: () -> Unit,
+    onQuit: () -> Unit,
+    idleSeconds: Long = VIKI_IDLE_TIMEOUT_MS / 1000,
+    verb: String = "学",
+) {
+    AlertDialog(
+        onDismissRequest = { },
+        title = { Text("还在学习吗？", style = MaterialTheme.vikiType.definition) },
+        text = {
+            Text(
+                "已经有 $idleSeconds 秒没动了。接着${verb}就点「继续」，不想${verb}了就点「退出」。",
+                style = MaterialTheme.vikiType.exampleCn,
+                color = MaterialTheme.vikiColors.textSecondary,
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onContinue) {
+                Text("继续", style = MaterialTheme.vikiType.definition, color = MaterialTheme.vikiColors.primary)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onQuit) {
+                Text("退出", style = MaterialTheme.vikiType.definition, color = MaterialTheme.vikiColors.textSecondary)
+            }
+        },
+    )
 }

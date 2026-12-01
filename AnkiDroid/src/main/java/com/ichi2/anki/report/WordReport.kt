@@ -44,10 +44,12 @@ object WordReport {
     private const val PREF_BLOCK = "viki_block_when_done"
     private const val DEFAULT_LIMIT_MIN = 30
     private const val KEY_GOAL_NOTIFIED = "goal_notified_day"
-    private const val GAP_CAP_MS = 120_000L
+    private const val GAP_CAP_MS = 60_000L
     private const val ACK_TIMEOUT_MS = 10_000L
 
     private var current: Session? = null
+    /** 空闲浮层弹出期间暂停计时：暂停时段一律不计入，恢复后从恢复时刻重新起算 */
+    private var paused = false
 
     private data class Session(
         val id: String,
@@ -82,14 +84,45 @@ object WordReport {
         isCorrect: Boolean,
     ) {
         val s = current ?: return
+        // 浮层期间如果有了作答（正常不会，防御一下）：先按恢复处理，暂停时段不计
+        if (paused) resume()
         val now = System.currentTimeMillis()
-        // 有效时长：两次作答间隔超过 2 分钟视为离开，只按 2 分钟计
+        // 有效时长：两次作答间隔超过 1 分钟视为离开，只按 1 分钟计
         val gap = now - s.lastTick
         s.durationMs += if (gap > GAP_CAP_MS) GAP_CAP_MS else gap
         s.lastTick = now
         s.answerCount++
         s.correctCount += if (isCorrect) 1 else 0
         if (isNew) s.newCount++ else s.reviewCount++
+    }
+
+    /**
+     * 暂停计时（空闲浮层弹出时调用）：先把「到弹层这一刻」的有效时间结算进会话，再停表。
+     * 结算同样受 [GAP_CAP_MS] 单题上限约束。
+     *
+     * @param idleSkipMs 已经空转掉、不该计入的那段（浮层阈值，学习页传 30 秒）；从间隔里先扣掉
+     */
+    fun pause(
+        ctx: Context,
+        idleSkipMs: Long = 0L,
+    ) {
+        val s = current ?: return
+        if (paused) return
+        val now = System.currentTimeMillis()
+        val gap = (now - s.lastTick - idleSkipMs.coerceAtLeast(0L)).coerceAtLeast(0L)
+        s.durationMs += if (gap > GAP_CAP_MS) GAP_CAP_MS else gap
+        s.lastTick = now
+        paused = true
+        Log.i(TAG, "session ${s.id} pause used=${s.durationMs}ms skip=${idleSkipMs}ms")
+    }
+
+    /** 恢复计时：从当前时刻重新起算，弹层停留的时间整段丢弃 */
+    fun resume() {
+        val s = current ?: return
+        if (!paused) return
+        paused = false
+        s.lastTick = System.currentTimeMillis()
+        Log.i(TAG, "session ${s.id} resume")
     }
 
     /** 会话结束：正常返回 / 息屏 / 被杀前回调 */
@@ -104,8 +137,11 @@ object WordReport {
     ) {
         val s = current ?: return
         current = null
+        val wasPaused = paused
+        paused = false
         val now = System.currentTimeMillis()
-        val tail = now - s.lastTick
+        // 暂停中退出：弹层期间的停留一点不算，只留 pause 时已结算的部分
+        val tail = if (wasPaused) 0L else now - s.lastTick
         s.durationMs += if (tail > GAP_CAP_MS) GAP_CAP_MS else tail
         if (s.answerCount == 0) {
             Log.i(TAG, "session ${s.id} 无作答，丢弃")

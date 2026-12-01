@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
@@ -777,11 +778,24 @@ fun VikiQuizScreen(
         if (index + 1 >= questions.size) finished = true else index++
     }
 
+    // 空闲守护：30 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
+    val idleTracker = rememberVikiIdleTracker()
+    var idleDialog by remember { mutableStateOf(false) }
+    VikiIdleWatch(
+        tracker = idleTracker,
+        enabled = !idleDialog && !confirmQuit && mode != null && !finished,
+        onIdle = {
+            WordReport.pause(ctx)
+            idleDialog = true
+        },
+    )
+
     Box(
         modifier =
             Modifier
                 .fillMaxSize()
                 .background(colors.background)
+                .then(idleTracker.modifier)
                 // 小测没有 Scaffold，必须自己让开状态栏与手势条，否则进度条会跑到状态栏后面
                 .statusBarsPadding()
                 .navigationBarsPadding()
@@ -938,6 +952,21 @@ fun VikiQuizScreen(
                 Text("「$word」学会啦", style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = Color.White)
             }
         }
+    }
+
+    // 空闲浮层：接着做或退出（小测不计时长，pause/resume 对没有会话的情况是空操作）
+    if (idleDialog) {
+        VikiIdleDialog(
+            onContinue = {
+                idleDialog = false
+                WordReport.resume()
+            },
+            onQuit = {
+                idleDialog = false
+                onExit()
+            },
+            verb = "做",
+        )
     }
 }
 
