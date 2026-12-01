@@ -68,11 +68,10 @@ fun VikiBadgesScreen(
             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
         ) {
             Spacer(Modifier.height(dims.space8))
-            Text("成就徽章", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
-            Text(
-                "七个维度各三档 · 已点亮 $lightCount / $total（点亮的永久保留）",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                color = colors.textSecondary,
+            VikiPageHeader(
+                title = "成就徽章",
+                onBack = onBack,
+                subtitle = "七个维度各三档 · 已点亮 $lightCount / $total（点亮的永久保留）",
             )
 
             VIKI_BADGE_GROUPS.forEach { group ->
@@ -100,7 +99,7 @@ fun VikiBadgesScreen(
             }
 
             Spacer(Modifier.height(dims.space8))
-            VikiSecondaryButton(text = "回上一页", onClick = onBack)
+
             Spacer(Modifier.height(dims.space24))
         }
     }
