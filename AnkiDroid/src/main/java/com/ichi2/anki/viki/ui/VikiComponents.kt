@@ -138,6 +138,59 @@ fun VikiQuitChip(
 }
 
 /**
+ * 二次页面的统一页头（2026-12-01 定）：**左上角固定「‹ 返回」**，右边是标题 + 一行副标题。
+ *
+ * 全 App 所有从首页或其它页跳进来的二级页面（错题本、我的词本、词本详情、小测选型、徽章、设置）
+ * 都用这一个页头：返回永远在同一处，不要有的放左上、有的放页底——页底那个位置已经被主操作占了。
+ */
+@Composable
+fun VikiPageHeader(
+    title: String,
+    onBack: () -> Unit,
+    subtitle: String? = null,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
+) {
+    val dims = MaterialTheme.vikiDimens
+    val colors = MaterialTheme.vikiColors
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dims.space8),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier =
+                Modifier
+                    .heightIn(min = dims.touchMin)
+                    .clip(RoundedCornerShape(dims.buttonCorner))
+                    .clickable(onClick = onBack)
+                    .padding(start = 2.dp, end = 10.dp),
+        ) {
+            Text("‹", style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp), color = colors.primary)
+            Text("返回", style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.primary)
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 28.sp),
+                color = colors.primary,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                    color = colors.textSecondary,
+                )
+            }
+        }
+        trailing?.invoke(this)
+    }
+}
+
+/**
  * 胶囊进度条（§5.1）：轨道 [VikiColors.primarySoft]，填充 [VikiColors.primary]，右侧跟随 `7/20` 数字。
  */
 @Composable

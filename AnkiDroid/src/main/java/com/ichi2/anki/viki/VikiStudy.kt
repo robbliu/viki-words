@@ -87,32 +87,117 @@ object VikiStudy {
                     if (!seenNotes.add(qc.card.noteId)) continue
                     val card = Card(qc.card)
                     val f = card.note(this).fields
-                    val word = f.getOrNull(0).orEmpty().trim()
-                    if (word.isBlank()) continue
-                    // 整句词条（如「Hi My name is Lingling.」）没有中文释义，组内检测出不了 4 个选项，
-                    // 这类卡不放进学习会话，留给复习卡自己翻
-                    val cn = f.getOrNull(3).orEmpty().trim()
-                    if (cn.isBlank()) continue
-                    out.add(
-                        StudyWord(
-                            cardId = qc.card.id,
-                            word = word,
-                            ipa = f.getOrNull(1).orEmpty().trim(),
-                            ipaUs = if (f.size > 12) f[12].trim() else "",
-                            syllable = f.getOrNull(9).orEmpty().trim(),
-                            pos = f.getOrNull(2).orEmpty().trim(),
-                            cn = cn,
-                            exampleEn = f.getOrNull(4).orEmpty().trim(),
-                            exampleCn = f.getOrNull(5).orEmpty().trim(),
-                            image = f.getOrNull(6).orEmpty().trim(),
-                            bookCode = f.getOrNull(10).orEmpty().trim(),
-                            isNew = qc.queue == QueuedCards.Queue.NEW,
-                        ),
-                    )
+                    out.add(studyWordOf(qc.card.id, f, qc.queue == QueuedCards.Queue.NEW) ?: continue)
                 }
                 out
             }
         }.getOrElse { emptyList() }
+
+    /**
+     * 把一张卡解成 [StudyWord]。抽出来给「今日队列」和「指定词集」两条取词路径共用，
+     * 字段口径只有这一处，别各写一份。
+     *
+     * 整句词条（如「Hi My name is Lingling.」）没有中文释义，组内检测出不了选项，
+     * 这类卡不放进学习会话，留给复习卡自己翻——返回 null。
+     */
+    private fun com.ichi2.anki.libanki.Collection.studyWordOf(
+        cardId: Long,
+        f: List<String>,
+        isNew: Boolean,
+    ): StudyWord? {
+        val word = f.getOrNull(0).orEmpty().trim()
+        if (word.isBlank()) return null
+        val cn = f.getOrNull(3).orEmpty().trim()
+        if (cn.isBlank()) return null
+        return StudyWord(
+            cardId = cardId,
+            word = word,
+            ipa = f.getOrNull(1).orEmpty().trim(),
+            ipaUs = if (f.size > 12) f[12].trim() else "",
+            syllable = f.getOrNull(9).orEmpty().trim(),
+            pos = f.getOrNull(2).orEmpty().trim(),
+            cn = cn,
+            exampleEn = f.getOrNull(4).orEmpty().trim(),
+            exampleCn = f.getOrNull(5).orEmpty().trim(),
+            image = f.getOrNull(6).orEmpty().trim(),
+            bookCode = f.getOrNull(10).orEmpty().trim(),
+            isNew = isNew,
+        )
+    }
+
+    /**
+     * 指定词集里取下一组词（错题本 / 我的词本用）。
+     *
+     * 和首页取词走同一套口径：卡是 new 的进「看卡」阶段，学过的（learn/review）直接进检测；
+     * 顺序按 DUE_FIRST，先安排已学的、新词垫底。范围外的词一律不取。
+     *
+     * @param words 范围内的词（大小写不敏感）
+     */
+    suspend fun nextBatchInWords(
+        words: Set<String>,
+        order: BatchOrder = BatchOrder.DUE_FIRST,
+        size: Int = BATCH_SIZE,
+    ): List<StudyWord> =
+        runCatching {
+            withCol {
+                val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
+                if (keys.isEmpty()) return@withCol emptyList<StudyWord>()
+
+                // 按 Word 字段（flds 的第一段）挑 note：一个词可能出现在多册里，所以是复数的
+                val noteIds = mutableListOf<Long>()
+                db.query("select id, flds from notes").use { cur ->
+                    while (cur.moveToNext()) {
+                        val head = (cur.getString(1) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
+                        if (head.lowercase() in keys) noteIds.add(cur.getLong(0))
+                    }
+                }
+                if (noteIds.isEmpty()) return@withCol emptyList<StudyWord>()
+
+                // cardId / due / 是否新卡（type == 0）
+                val rows = mutableListOf<Triple<Long, Long, Boolean>>()
+                db.query("select id, type, due from cards where nid in (${noteIds.joinToString(",")})").use { cur ->
+                    while (cur.moveToNext()) {
+                        rows.add(Triple(cur.getLong(0), cur.getLong(2), cur.getInt(1) == 0))
+                    }
+                }
+                if (rows.isEmpty()) return@withCol emptyList<StudyWord>()
+
+                val ordered =
+                    when (order) {
+                        BatchOrder.NEW_FIRST -> rows.sortedWith(compareBy({ if (it.third) 0 else 1 }, { it.second }))
+                        BatchOrder.QUEUE_AS_IS -> rows.sortedBy { it.second }
+                        BatchOrder.DUE_FIRST -> rows.sortedWith(compareBy({ if (it.third) 1 else 0 }, { it.second }))
+                    }
+
+                val seenNotes = HashSet<Long>()
+                val out = mutableListOf<StudyWord>()
+                for (row in ordered) {
+                    if (out.size >= size) break
+                    val card = Card(this, row.first)
+                    val note = card.note(this)
+                    if (!seenNotes.add(note.id)) continue
+                    out.add(studyWordOf(row.first, note.fields, row.third) ?: continue)
+                }
+                out
+            }
+        }.getOrElse { emptyList() }
+
+    /** 指定词集里有几条词条（界面上「本范围共 N 个词」用） */
+    suspend fun countInWords(words: Set<String>): Int =
+        runCatching {
+            withCol {
+                val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
+                if (keys.isEmpty()) return@withCol 0
+                var notes = 0
+                db.query("select flds from notes").use { cur ->
+                    while (cur.moveToNext()) {
+                        val head = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
+                        if (head.lowercase() in keys) notes++
+                    }
+                }
+                notes
+            }
+        }.getOrDefault(0)
 
     /**
      * 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」。

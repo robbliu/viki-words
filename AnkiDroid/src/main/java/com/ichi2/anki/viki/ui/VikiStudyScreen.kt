@@ -59,6 +59,7 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiStudy
+import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -75,9 +76,16 @@ fun VikiStudyScreen(
     order: BatchOrder,
     title: String,
     onExit: () -> Unit,
-    /** 已在「我的词本」里的词（小写）：决定卡右上角是 ☆ 还是 ★ */
+    /** 所有词本里出现过的词（小写）：决定卡右上角是 ☆ 还是 ★ */
     wordbookWords: Set<String> = emptySet(),
-    onToggleWordbook: (StudyWord) -> Unit = {},
+    /** 这次会话限定在这些词里取（错题本 / 我的词本）；null = 走首页今日队列 */
+    scopeWords: Set<String>? = null,
+    /** 限定范围的来源说明，例如「错题本」「我的收藏」 */
+    scopeLabel: String? = null,
+    /** 收藏弹窗里可选的词本 */
+    wordbooks: List<Wordbook> = emptyList(),
+    /** 把某个词收进 / 移出某一本词本 */
+    onToggleWordbook: (String, StudyWord) -> Unit = { _, _ -> },
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -120,12 +128,18 @@ fun VikiStudyScreen(
     }
 
     suspend fun load() {
-        val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(order, VikiStudy.batchSize(ctx)) }
+        val size = VikiStudy.batchSize(ctx)
+        val next =
+            withContext(Dispatchers.IO) {
+                // 错题本 / 词本：范围是用户挑的那批词；首页：今日队列
+                val scope = scopeWords
+                if (scope != null) VikiStudy.nextBatchInWords(scope, order, size) else VikiStudy.nextBatch(order, size)
+            }
         batch = next
         index = 0
         correct = 0
         wrongWords = emptyList()
-        remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+        remaining = if (scopeWords != null) 0 else withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
         quizPlan = emptyList()
         learnIndex = 0
         // 一组里没有新词（纯复习）就直接进检测，不给看卡
@@ -230,6 +244,7 @@ fun VikiStudyScreen(
                                 }
                             },
                             wordbookWords = wordbookWords,
+                            wordbooks = wordbooks,
                             onToggleWordbook = onToggleWordbook,
                         )
                     }
@@ -291,7 +306,11 @@ fun VikiStudyScreen(
                             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
                         ) {
                             Text(
-                                if (batch.isEmpty()) "今天没有要学的卡了" else "这一组过完啦",
+                                when {
+                                    batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有卡可练"
+                                    batch.isEmpty() -> "今天没有要学的卡了"
+                                    else -> "这一组过完啦"
+                                },
                                 style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
                                 color = colors.textPrimary,
                             )
@@ -317,7 +336,11 @@ fun VikiStudyScreen(
                                     }
                                 }
                                 Text(
-                                    if (remaining > 0) "今天还剩 $remaining 张" else "今天的队列清空了",
+                                    when {
+                                        scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
+                                        remaining > 0 -> "今天还剩 $remaining 张"
+                                        else -> "今天的队列清空了"
+                                    },
                                     style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
                                     color = colors.textTertiary,
                                 )
@@ -325,9 +348,9 @@ fun VikiStudyScreen(
                         }
                         if (batch.isNotEmpty()) {
                             VikiPrimaryButton(
-                                text = if (remaining > 0) "再来一组" else "回首页",
+                                text = if (scopeLabel != null || remaining > 0) "再来一组" else "回首页",
                                 onClick = {
-                                    if (remaining > 0) {
+                                    if (scopeLabel != null || remaining > 0) {
                                         scope.launch { load() }
                                     } else {
                                         onExit()
@@ -379,7 +402,8 @@ private fun LearnPanel(
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     wordbookWords: Set<String>,
-    onToggleWordbook: (StudyWord) -> Unit,
+    wordbooks: List<Wordbook>,
+    onToggleWordbook: (String, StudyWord) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -410,13 +434,15 @@ private fun LearnPanel(
                     .verticalScroll(rememberScrollState()),
         ) {
     VikiCard {
+        var pickOpen by remember(word) { mutableStateOf(false) }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
             Spacer(Modifier.weight(1f))
             if (word.isNew) {
                 Text("新词", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
             }
-            // 收藏：只收词、不改调度；放右上角，跟「新词」标签同一行，不去挤下面的读音按钮
+            // 收藏：只收词、不改调度。每次点都先问收进哪一本（B 方案），
+            // 弹窗里已经在这一本的点一下就是取消
             val inBook = wordbookWords.contains(word.word.lowercase())
             Text(
                 if (inBook) "★" else "☆",
@@ -426,8 +452,19 @@ private fun LearnPanel(
                     Modifier
                         .padding(start = dims.space12)
                         .clip(CircleShape)
-                        .clickable { onToggleWordbook(word) }
+                        .clickable { pickOpen = true }
                         .padding(horizontal = 6.dp),
+            )
+        }
+        if (pickOpen) {
+            VikiWordbookPickDialog(
+                word = word.word,
+                books = wordbooks,
+                onPick = { bookId ->
+                    pickOpen = false
+                    onToggleWordbook(bookId, word)
+                },
+                onDismiss = { pickOpen = false },
             )
         }
         Spacer(Modifier.height(dims.space12))

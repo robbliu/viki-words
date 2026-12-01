@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：错题本页面（§3.4）——列表 + 出本进度 + 「拼一拼这 N 个」+ 家长移除
+// Viki Words：错题本页面（§3.4）——列表 + 出本进度 + 顶部工具条（全选/练这 N 个/选择题型再练）。
+//
+// 2026-12-01 改版：选词与练习按钮全部搬到列表**上方**。原来按钮在列表尾部，错题攒到几十条以后
+// 要找「练这 N 个」得滚半天；现在页头 + 工具条固定，只有中间列表自己滚。
 package com.ichi2.anki.viki.ui
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,15 +16,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -48,13 +52,13 @@ import kotlinx.coroutines.launch
  * 错题本。
  *
  * @param onBack 回上一页
- * @param onStartDrill 点「拼一拼这 N 个」：带上这批词进拼写小测（唯一出本路径）
+ * @param onStartStudy 点「练这 N 个」：带上选中的词进学习会话（和首页「开始学习」同一套逻辑，只是限定范围）
+ * @param onStartPractice 「选择题型再练」：这批词进小测选型页，题型由用户挑（拼写拼对才毕业）
  */
 @Composable
 fun VikiWeakScreen(
     onBack: () -> Unit,
-    onStartDrill: (List<String>) -> Unit,
-    /** 「只练这几个」：这批词进小测选型页，题型由用户挑 */
+    onStartStudy: (List<String>) -> Unit,
     onStartPractice: (List<String>) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -89,7 +93,7 @@ fun VikiWeakScreen(
     val allSelected = list.isNotEmpty() && picked.size == list.size
     val defaultN = if (batchPref <= 0) list.size else batchPref.coerceAtMost(list.size)
 
-    Box(
+    Column(
         modifier =
             Modifier
                 .fillMaxSize()
@@ -98,39 +102,103 @@ fun VikiWeakScreen(
                 .navigationBarsPadding()
                 .padding(horizontal = dims.screenEdge),
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-        ) {
-            Spacer(Modifier.height(dims.space8))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("错题本", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
-                    Text(
-                        "${list.size} 词 · 拼对 $gradLimit 次（每天算一次）就学会",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                        color = colors.textSecondary,
-                    )
-                }
-            }
+        Spacer(Modifier.height(dims.space8))
+        VikiPageHeader(
+            title = "错题本",
+            onBack = onBack,
+            subtitle = "${list.size} 词 · 拼对 $gradLimit 次（每天算一次）就学会",
+        )
+        Spacer(Modifier.height(dims.cardGap))
 
-            when {
-                entries == null ->
-                    Text("正在读取错题本…", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
-                list.isEmpty() ->
-                    VikiCard {
+        // 工具条：选词与练习都在列表上方，列表再长也不用往下翻
+        if (list.isNotEmpty()) {
+            VikiCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "已选 ${picked.size} 个",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.textSecondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (allSelected) "全不选" else "全选",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.primary,
+                        modifier =
+                            Modifier
+                                .clip(RoundedCornerShape(dims.buttonCorner))
+                                .clickable {
+                                    touched = true
+                                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
+                                }.padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                    if (defaultN < list.size) {
                         Text(
-                            "错题本是空的",
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
-                            color = colors.textPrimary,
-                        )
-                        Text(
-                            "小测里答错的词会自动到这里。拼写或乱序拼对 $gradLimit 次（每天算一次）就自动划掉。",
+                            "选前 $defaultN 个",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                            color = colors.textSecondary,
+                            color = colors.primary,
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(dims.buttonCorner))
+                                    .clickable {
+                                        touched = true
+                                        selected = list.take(defaultN).map { it.word }.toSet()
+                                    }.padding(horizontal = 10.dp, vertical = 6.dp),
                         )
                     }
-                else ->
+                }
+                Spacer(Modifier.height(dims.space8))
+                Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
+                    VikiPrimaryButton(
+                        text = "练这 ${picked.size} 个",
+                        enabled = picked.isNotEmpty(),
+                        onClick = { onStartStudy(picked) },
+                        modifier = Modifier.weight(1.2f),
+                    )
+                    VikiSecondaryButton(
+                        text = "选择题型再练",
+                        enabled = picked.isNotEmpty(),
+                        onClick = { onStartPractice(picked) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Text(
+                    "「练这 ${picked.size} 个」照首页那套来：新词先看卡，学过的直接考；「选择题型再练」去小测，拼写拼对才算学会。",
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(top = dims.space8),
+                )
+            }
+            Spacer(Modifier.height(dims.cardGap))
+        }
+
+        when {
+            entries == null ->
+                Text("正在读取错题本…", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+            list.isEmpty() ->
+                VikiCard {
+                    Text(
+                        "错题本是空的",
+                        style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                        color = colors.textPrimary,
+                    )
+                    Text(
+                        "小测里答错的词会自动到这里。拼写或乱序拼对 $gradLimit 次（每天算一次）就自动划掉。",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.textSecondary,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+            else ->
+                // 列表自己滚：工具条与页头钉在上面，长列表也不会把按钮推走
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(dims.space4),
+                ) {
                     list.forEach { entry ->
                         WeakRow(
                             entry = entry,
@@ -148,63 +216,8 @@ fun VikiWeakScreen(
                             onLongPress = { pendingRemove = entry },
                         )
                     }
-            }
-
-            if (list.isNotEmpty()) {
-                // 选词条：默认前 10 个，随时可改
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "已选 ${picked.size} 个",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                        color = colors.textSecondary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        if (allSelected) "全不选" else "全选",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                        color = colors.primary,
-                        modifier =
-                            Modifier
-                                .clickable {
-                                    touched = true
-                                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                                }.padding(dims.space8),
-                    )
-                    if (defaultN < list.size) {
-                        Text(
-                            "选前 $defaultN 个",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                            color = colors.primary,
-                            modifier =
-                                Modifier
-                                    .clickable {
-                                        touched = true
-                                        selected = list.take(defaultN).map { it.word }.toSet()
-                                    }.padding(dims.space8),
-                        )
-                    }
+                    Spacer(Modifier.height(dims.space16))
                 }
-                Text(
-                    "「练这 N 个」直接练拼写（拼对才算学会）；「选择题型再练」去小测，题型自己挑。",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.textTertiary,
-                )
-                Spacer(Modifier.height(dims.space8))
-                VikiPrimaryButton(
-                    text = "练这 ${picked.size} 个",
-                    enabled = picked.isNotEmpty(),
-                    onClick = { onStartDrill(picked) },
-                )
-                VikiSecondaryButton(
-                    text = "选择题型再练",
-                    enabled = picked.isNotEmpty(),
-                    onClick = { onStartPractice(picked) },
-                )
-                VikiSecondaryButton(text = "回上一页", onClick = onBack)
-            } else {
-                VikiSecondaryButton(text = "回上一页", onClick = onBack)
-            }
-            Spacer(Modifier.height(dims.space24))
         }
     }
 

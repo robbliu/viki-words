@@ -26,7 +26,8 @@ import com.ichi2.anki.viki.ui.VikiLibraryScreen
 import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiQuizScreen
 import com.ichi2.anki.viki.ui.VikiWeakScreen
-import com.ichi2.anki.viki.ui.VikiWordbookScreen
+import com.ichi2.anki.viki.ui.VikiWordbookDetailScreen
+import com.ichi2.anki.viki.ui.VikiWordbooksScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiBadgesScreen
 import com.ichi2.anki.viki.ui.VikiStats
@@ -69,9 +70,16 @@ class VikiHomeActivity : AnkiActivity() {
     private val drillMode = mutableStateOf<QuizMode?>(null)
     /** 错题本词数（词库页胶囊 / 报告页格子都要显示） */
     private val weakCount = mutableStateOf(0)
-    /** 我的词本：页面开关 + 词集合（学习卡 ☆ 与词书页胶囊都读它） */
-    private val wordbookOpen = mutableStateOf(false)
+    /** 我的词本：一级列表页开关 + 二级某本的 id（null = 不在二级） */
+    private val wordbooksOpen = mutableStateOf(false)
+    private val openBookId = mutableStateOf<String?>(null)
+    /** 所有词本里出现过的词（学习卡上决定 ☆ 还是 ★） */
     private val wordbookWords = mutableStateOf<Set<String>>(emptySet())
+    /** 词本列表：学习卡的收藏弹窗与小测范围选择器都要用 */
+    private val wordbooks = mutableStateOf<List<Wordbook>>(emptyList())
+    /** 本次学习会话的限定范围：null = 首页今日队列；非空 = 错题本 / 某本词本 */
+    private val studyScope = mutableStateOf<Set<String>?>(null)
+    private val studyScopeLabel = mutableStateOf<String?>(null)
     /** 成就徽章：已点亮的 id 集合（持久化在 prefs，这里只做本次会话的镜像） */
     private val unlockedBadges = mutableStateOf<Set<String>>(emptySet())
     /** 徽章墙是报告页之上的临时页 */
@@ -110,39 +118,50 @@ class VikiHomeActivity : AnkiActivity() {
                         if (studyOpen.value) {
                             VikiStudyScreen(
                                 library = library.value,
+                                // 限定范围时统一按「先清已学、再补新词」，和首页「开始学习」同一口径
                                 order =
-                                    when (studyMode.value) {
-                                        StudyMode.NEW_FIRST -> BatchOrder.NEW_FIRST
-                                        StudyMode.REVIEW_FIRST -> BatchOrder.QUEUE_AS_IS
-                                        StudyMode.NORMAL -> BatchOrder.DUE_FIRST
+                                    if (studyScope.value != null) {
+                                        BatchOrder.DUE_FIRST
+                                    } else {
+                                        when (studyMode.value) {
+                                            StudyMode.NEW_FIRST -> BatchOrder.NEW_FIRST
+                                            StudyMode.REVIEW_FIRST -> BatchOrder.QUEUE_AS_IS
+                                            StudyMode.NORMAL -> BatchOrder.DUE_FIRST
+                                        }
                                     },
                                 title =
-                                    when (studyMode.value) {
+                                    studyScopeLabel.value ?: when (studyMode.value) {
                                         StudyMode.NEW_FIRST -> "先啃新词"
                                         StudyMode.REVIEW_FIRST -> "先把到期的复习清掉"
                                         StudyMode.NORMAL -> "先清复习，再学新词"
                                     },
                                 onExit = {
                                     studyOpen.value = false
+                                    studyScope.value = null
+                                    studyScopeLabel.value = null
                                     refreshStats()
                                     refreshLibrary()
                                     refreshWeakCount()
                                     refreshWordbook()
                                 },
                                 wordbookWords = wordbookWords.value,
-                                onToggleWordbook = { w ->
-                                    VikiWordbook.toggle(this@VikiHomeActivity, w.word, w.cn, w.pos, w.bookCode)
+                                scopeWords = studyScope.value,
+                                scopeLabel = studyScopeLabel.value,
+                                wordbooks = wordbooks.value,
+                                onToggleWordbook = { bookId, w ->
+                                    VikiWordbook.toggle(this@VikiHomeActivity, bookId, w.word, w.cn, w.pos, w.bookCode)
                                     refreshWordbook()
                                 },
                             )
                         } else if (weakOpen.value) {
                             VikiWeakScreen(
                                 onBack = { weakOpen.value = false },
-                                onStartDrill = { words ->
-                                    drillWords.value = words
-                                    drillMode.value = QuizMode.SPELL
+                                onStartStudy = { words ->
+                                    // 和首页「开始学习」同一套逻辑，只是把范围限定在这批错题
+                                    studyScope.value = words.map { it.lowercase() }.toSet()
+                                    studyScopeLabel.value = "错题本"
                                     weakOpen.value = false
-                                    quizOpen.value = true
+                                    studyOpen.value = true
                                 },
                                 onStartPractice = { words ->
                                     // 不预设题型：进选型页，池子只有这几个词
@@ -152,13 +171,35 @@ class VikiHomeActivity : AnkiActivity() {
                                     quizOpen.value = true
                                 },
                             )
-                        } else if (wordbookOpen.value) {
-                            VikiWordbookScreen(
+                        } else if (openBookId.value != null) {
+                            val bookId = openBookId.value!!
+                            VikiWordbookDetailScreen(
+                                bookId = bookId,
                                 library = library.value,
                                 onBack = {
-                                    wordbookOpen.value = false
+                                    openBookId.value = null
                                     refreshWordbook()
                                 },
+                                onStartStudy = { words ->
+                                    studyScope.value = words.map { it.lowercase() }.toSet()
+                                    studyScopeLabel.value = wordbooks.value.firstOrNull { it.id == bookId }?.name ?: "我的词本"
+                                    openBookId.value = null
+                                    studyOpen.value = true
+                                },
+                                onStartPractice = { words ->
+                                    drillWords.value = words
+                                    drillMode.value = null
+                                    openBookId.value = null
+                                    quizOpen.value = true
+                                },
+                            )
+                        } else if (wordbooksOpen.value) {
+                            VikiWordbooksScreen(
+                                onBack = {
+                                    wordbooksOpen.value = false
+                                    refreshWordbook()
+                                },
+                                onOpenBook = { id -> openBookId.value = id },
                             )
                         } else if (badgesOpen.value) {
                             VikiBadgesScreen(
@@ -179,6 +220,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 },
                                 startWords = drillWords.value,
                                 startMode = drillMode.value,
+                                wordbooks = wordbooks.value,
                             )
                         } else {
                             when (tab.value) {
@@ -203,7 +245,7 @@ class VikiHomeActivity : AnkiActivity() {
                                         weakCount = weakCount.value,
                                         onOpenWeak = { weakOpen.value = true },
                                         wordbookCount = wordbookWords.value.size,
-                                        onOpenWordbook = { wordbookOpen.value = true },
+                                        onOpenWordbook = { wordbooksOpen.value = true },
                                         onTab = { target ->
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
@@ -285,7 +327,9 @@ class VikiHomeActivity : AnkiActivity() {
 
     /** 词本只存在 prefs 里，读一次就够快，直接在主线程读（一行 JSON） */
     private fun refreshWordbook() {
-        wordbookWords.value = VikiWordbook.words(this)
+        val all = VikiWordbook.books(this)
+        wordbooks.value = all
+        wordbookWords.value = all.flatMap { b -> b.words.map { it.word.lowercase() } }.toSet()
     }
 
     private fun refreshLibrary() {

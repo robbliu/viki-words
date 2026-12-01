@@ -59,11 +59,25 @@ import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.viki.VikiWeak
+import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.random.Random
+
+/**
+ * 小测范围（四选一）：当前计划 / 全部已学 / 错题本 / 我的词本。
+ *
+ * 前两个按「已经学过」筛（小测只练熟词，不拿没学过的词考人）；
+ * 后两个是用户显式指定的集合，**不再按学过筛**——词本里可能还有没学过的词，用户就是要练它们。
+ */
+internal enum class QuizScope(val label: String) {
+    PLAN("当前计划"),
+    ALL("全部已学"),
+    WEAK("错题本"),
+    WORDBOOK("我的词本"),
+}
 
 /**
  * 小测范围：只考**已经学过**的词（卡不再是新卡）。
@@ -499,6 +513,8 @@ fun VikiQuizScreen(
     /** 错题本「拼一拼」：直接带这批词进指定题型，不走选型页 */
     startWords: List<String> = emptyList(),
     startMode: QuizMode? = null,
+    /** 我的词本：范围选择器里可以点名哪一本 */
+    wordbooks: List<Wordbook> = emptyList(),
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -512,8 +528,11 @@ fun VikiQuizScreen(
     var syllables by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var images by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var examples by remember { mutableStateOf<Map<String, Pair<String, String>>>(emptyMap()) }
-    // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学
-    var scopeAll by remember { mutableStateOf(planCodes.isEmpty()) }
+    // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学。
+    // 错题本 / 我的词本两个范围是用户显式点名要练的集合。
+    var quizScope by remember { mutableStateOf(if (planCodes.isEmpty()) QuizScope.ALL else QuizScope.PLAN) }
+    var scopeBookId by remember { mutableStateOf(wordbooks.firstOrNull()?.id) }
+    var weakWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
 
     /** 本轮答错的词，结果页给「再练这几个」用 */
@@ -523,8 +542,21 @@ fun VikiQuizScreen(
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
     val fullPool =
-        remember(library, planCodes, scopeAll, learnedWords) {
-            quizPool(library, if (scopeAll) null else planCodes, learnedWords)
+        remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks) {
+            when (quizScope) {
+                QuizScope.PLAN -> quizPool(library, planCodes, learnedWords)
+                QuizScope.ALL -> quizPool(library, null, learnedWords)
+                QuizScope.WEAK -> quizPool(library, null, null).filter { it.word.lowercase() in weakWords }
+                QuizScope.WORDBOOK -> {
+                    val words =
+                        wordbooks
+                            .firstOrNull { it.id == scopeBookId }
+                            ?.words
+                            ?.map { it.word.lowercase() }
+                            .orEmpty()
+                    quizPool(library, null, null).filter { it.word.lowercase() in words }
+                }
+            }
         }
     // 错题本「只练这几个」：池子收到这批词，但仍旧先展示选型页，让用户挑题型
     val pool =
@@ -542,6 +574,9 @@ fun VikiQuizScreen(
         if (images.isEmpty()) images = loadImages()
         if (examples.isEmpty()) examples = loadExamples()
         learnedWords = loadLearnedWords()
+        weakWords =
+            runCatching { withContext(Dispatchers.IO) { VikiWeak.entries(ctx).map { it.word.lowercase() }.toSet() } }
+                .getOrDefault(emptySet())
     }
 
     fun start(
@@ -618,8 +653,12 @@ fun VikiQuizScreen(
                 QuizChooser(
                     poolSize = pool.size,
                     hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
-                    scopeAll = scopeAll,
-                    onScopeAll = { scopeAll = it },
+                    scope = quizScope,
+                    onScope = { quizScope = it },
+                    wordbooks = wordbooks,
+                    scopeBookId = scopeBookId,
+                    onScopeBook = { scopeBookId = it },
+                    weakCount = weakWords.size,
                     onPick = ::start,
                     onBack = onExit,
                 )
@@ -712,8 +751,12 @@ fun VikiQuizScreen(
 private fun QuizChooser(
     poolSize: Int,
     hasPlan: Boolean,
-    scopeAll: Boolean,
-    onScopeAll: (Boolean) -> Unit,
+    scope: QuizScope,
+    onScope: (QuizScope) -> Unit,
+    wordbooks: List<Wordbook>,
+    scopeBookId: String?,
+    onScopeBook: (String) -> Unit,
+    weakCount: Int,
     onPick: (QuizMode) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -725,11 +768,50 @@ private fun QuizChooser(
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),
     ) {
         Spacer(Modifier.height(dims.space24))
-        Text("小测", style = MaterialTheme.vikiType.pageTitle, color = colors.primary)
-        if (hasPlan) {
+        // 页头：返回固定在左上角（全 App 二级页统一）
+        VikiPageHeader(title = "小测", onBack = onBack)
+        // 范围四选一：两行两列，不做横向滚动——孩子不该为了选范围去划屏幕
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                ScopeChip("当前计划", selected = !scopeAll, modifier = Modifier.weight(1f)) { onScopeAll(false) }
-                ScopeChip("全部已学", selected = scopeAll, modifier = Modifier.weight(1f)) { onScopeAll(true) }
+                ScopeChip(
+                    if (hasPlan) "当前计划" else "当前计划（没选册）",
+                    selected = scope == QuizScope.PLAN,
+                    modifier = Modifier.weight(1f),
+                ) { onScope(QuizScope.PLAN) }
+                ScopeChip("全部已学", selected = scope == QuizScope.ALL, modifier = Modifier.weight(1f)) {
+                    onScope(QuizScope.ALL)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                ScopeChip("错题本 · $weakCount", selected = scope == QuizScope.WEAK, modifier = Modifier.weight(1f)) {
+                    onScope(QuizScope.WEAK)
+                }
+                ScopeChip("我的词本", selected = scope == QuizScope.WORDBOOK, modifier = Modifier.weight(1f)) {
+                    onScope(QuizScope.WORDBOOK)
+                }
+            }
+            // 选了「我的词本」再展开一行，选具体是哪一本
+            if (scope == QuizScope.WORDBOOK) {
+                if (wordbooks.isEmpty()) {
+                    Text(
+                        "还没有词本，先去「词书 → 我的词本」建一本",
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textTertiary,
+                    )
+                } else {
+                    wordbooks.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                            pair.forEach { b ->
+                                ScopeChip(
+                                    "${b.name} · ${b.words.size}",
+                                    selected = b.id == scopeBookId,
+                                    modifier = Modifier.weight(1f),
+                                ) { onScopeBook(b.id) }
+                            }
+                            if (pair.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
             }
         }
         Text(
@@ -754,7 +836,6 @@ private fun QuizChooser(
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        VikiSecondaryButton(text = "回首页", onClick = onBack)
         Spacer(Modifier.height(dims.space24))
     }
 }
