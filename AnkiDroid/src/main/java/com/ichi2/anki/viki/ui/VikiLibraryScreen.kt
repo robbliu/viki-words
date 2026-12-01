@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -63,6 +64,8 @@ fun VikiLibraryScreen(
     onSeriesChange: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onOpenBook: (VikiBook) -> Unit,
+    /** 每行的「查词」入口：进词书详情页（词表 + 本册内搜索） */
+    onOpenBookWords: (VikiBook) -> Unit = {},
     onTogglePlan: (VikiBook) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -222,6 +225,7 @@ fun VikiLibraryScreen(
                         book = book,
                         inPlan = book.code in planCodes,
                         onOpen = { onOpenBook(book) },
+                        onOpenWords = { onOpenBookWords(book) },
                         onTogglePlan = { onTogglePlan(book) },
                     )
                 }
@@ -350,6 +354,7 @@ private fun BookRow(
     book: VikiBook,
     inPlan: Boolean,
     onOpen: () -> Unit,
+    onOpenWords: () -> Unit,
     onTogglePlan: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -387,6 +392,22 @@ private fun BookRow(
                     Spacer(Modifier.width(8.dp))
                 }
                 if (!inPlan) StatusChip(book)
+                if (book.imported) {
+                    Spacer(Modifier.width(4.dp))
+                    // 查词：进本册详情页（词表 + 本册内搜索）。单独一块触控区，不抢主区域「加入计划」
+                    Text(
+                        "查词 ›",
+                        style = MaterialTheme.vikiType.ratingHint.copy(fontSize = 14.sp),
+                        color = colors.primary,
+                        modifier =
+                            Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(onClick = onOpenWords)
+                                .padding(horizontal = 8.dp)
+                                .wrapContentHeight(Alignment.CenterVertically),
+                    )
+                }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

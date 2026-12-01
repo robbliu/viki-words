@@ -93,15 +93,17 @@ class VikiSpeaker(
                     }
                     ready = true
                     tts?.language = available
-                    // 有些编译目标上的 TextToSpeech 桩没有这个方法，走反射挂回调，失败也不影响发音
+                    // 音节序列念完后要回读整词，靠这个回调串起来。
+                    // 这个编译目标里的 TextToSpeech 桩没有该方法（直接调用编译不过），只能反射挂，
+                    // 挂不上就静默降级：音节念完后不再回读整词。
                     tts?.let { engineTts ->
                         runCatching {
                             val listener =
-                                object : android.speech.tts.UtteranceProgressListener() {
-                                    @Suppress("OVERRIDE_DEPRECATION")
+                                object : UtteranceProgressListener() {
+                                    @Deprecated("Deprecated in Java")
                                     override fun onStart(utteranceId: String?) = Unit
 
-                                    @Suppress("OVERRIDE_DEPRECATION")
+                                    @Deprecated("Deprecated in Java")
                                     override fun onDone(utteranceId: String?) {
                                         if (utteranceId != SEQ_UTTERANCE) return
                                         val word = seqReplayWord ?: return
@@ -111,18 +113,15 @@ class VikiSpeaker(
                                         speak(word, force = true)
                                     }
 
-                                    @Suppress("OVERRIDE_DEPRECATION")
+                                    @Deprecated("Deprecated in Java")
                                     override fun onError(utteranceId: String?) {
                                         seqReplayWord = null
                                     }
                                 }
                             val m =
-                                android.speech.tts.TextToSpeech::class
+                                TextToSpeech::class
                                     .java
-                                    .getMethod(
-                                        "setUtteranceProgressListener",
-                                        android.speech.tts.UtteranceProgressListener::class.java,
-                                    )
+                                    .getMethod("setUtteranceProgressListener", UtteranceProgressListener::class.java)
                             m.invoke(engineTts, listener)
                         }.onFailure { Log.w(TAG, "hook utterance listener failed: " + it.message) }
                     }

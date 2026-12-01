@@ -145,6 +145,14 @@ data class VikiLibrary(
             .map { VikiWord(it.word, it.cn, it.pos, bookCode, listOf(bookCode)) }
     }
 
+    /** 某本册的全部词（按书内顺序）。词书详情页用，不再走搜索。 */
+    fun wordsOfBook(bookCode: String): List<VikiWord> {
+        val book = booksByCode[bookCode] ?: return emptyList()
+        return book.entries.mapNotNull { idx ->
+            entries.getOrNull(idx)?.let { VikiWord(it.word, it.cn, it.pos, bookCode, listOf(bookCode)) }
+        }
+    }
+
     /** 词条 → 所属词书（懒建，只在搜索时用） */
     private fun entryOwners(): Map<Int, List<String>> {
         ownersCache?.let { return it }

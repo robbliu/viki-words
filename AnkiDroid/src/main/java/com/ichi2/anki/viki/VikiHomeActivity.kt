@@ -23,6 +23,8 @@ import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiBadge
 import com.ichi2.anki.viki.ui.VikiBadgesScreen
+import com.ichi2.anki.viki.ui.VikiBook
+import com.ichi2.anki.viki.ui.VikiBookWordsScreen
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiLibrary
 import com.ichi2.anki.viki.ui.VikiLibraryScreen
@@ -85,6 +87,9 @@ class VikiHomeActivity : AnkiActivity() {
     /** 我的词本：一级列表页开关 + 二级某本的 id（null = 不在二级） */
     private val wordbooksOpen = mutableStateOf(false)
     private val openBookId = mutableStateOf<String?>(null)
+
+    /** 词书详情页（某册词表 + 本册内搜索）：非 null 时盖在词库页之上 */
+    private val bookWords = mutableStateOf<VikiBook?>(null)
 
     /** 词书页「我的词本」当前选中的那一本（持久化在 prefs 的 last 键里） */
     private val currentBookId = mutableStateOf<String?>(null)
@@ -202,6 +207,20 @@ class VikiHomeActivity : AnkiActivity() {
                                     quizOpen.value = true
                                 },
                             )
+                        } else if (bookWords.value != null) {
+                            val book = bookWords.value!!
+                            VikiBookWordsScreen(
+                                book = book,
+                                library = library.value,
+                                onBack = { bookWords.value = null },
+                                onStartStudy = { words ->
+                                    // 和首页同一套会话，只是把范围限定成这一册
+                                    studyScope.value = words.map { it.lowercase() }.toSet()
+                                    studyScopeLabel.value = book.title
+                                    bookWords.value = null
+                                    studyOpen.value = true
+                                },
+                            )
                         } else if (openBookId.value != null) {
                             val bookId = openBookId.value!!
                             VikiWordbookDetailScreen(
@@ -312,6 +331,7 @@ class VikiHomeActivity : AnkiActivity() {
                                                 importApkgLauncher.launch(arrayOf("*/*"))
                                             }
                                         },
+                                        onOpenBookWords = { book -> bookWords.value = book },
                                         onTogglePlan = { book ->
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
                                             planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()
