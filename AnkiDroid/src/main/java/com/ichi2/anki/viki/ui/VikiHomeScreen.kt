@@ -120,7 +120,7 @@ fun VikiHomeScreen(
                                 } else if (stats.dueNew + stats.dueLrn + stats.dueRev == 0) {
                                     "今天的词已经清空了，明天见"
                                 } else {
-                                    "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
+                                    "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 张卡"
                                 },
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                             color = colors.textPrimary,
@@ -166,8 +166,8 @@ fun VikiHomeScreen(
                 EntryTile(
                     icon = "🔁",
                     title = "复习",
-                    caption = "只清复习",
-                    value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
+                    caption = "今天到期",
+                    value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 张卡",
                     tint = colors.accentYellow,
                     modifier = Modifier.weight(1f),
                     onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },

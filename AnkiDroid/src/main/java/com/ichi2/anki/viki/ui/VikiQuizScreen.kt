@@ -54,6 +54,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
@@ -97,8 +98,10 @@ private fun quizPool(
             .toSet()
     if (imported.isEmpty()) return emptyList()
     val words = library.words.filter { it.bookCode in imported }
-    if (learnedWords == null) return words
-    return words.filter { it.word.lowercase() in learnedWords }
+    val filtered = if (learnedWords == null) words else words.filter { it.word.lowercase() in learnedWords }
+    // 同一个词可能在两册里各出现一次（fish 一年级上/下册都有），池子按词去重，
+    // 免得「共 N 个词」比实际能考的词多，也免得同一轮里抽到同一个词两遍
+    return filtered.distinctBy { it.word.lowercase() }
 }
 
 /** 从集合里读「已经不是新卡」的单词（type != 0），失败就返回空集，不影响小测。 */
@@ -531,7 +534,8 @@ fun VikiQuizScreen(
     // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学。
     // 错题本 / 我的词本两个范围是用户显式点名要练的集合。
     var quizScope by remember { mutableStateOf(if (planCodes.isEmpty()) QuizScope.ALL else QuizScope.PLAN) }
-    var scopeBookId by remember { mutableStateOf(wordbooks.firstOrNull()?.id) }
+    // 没选过词本（null）时，点「我的词本」先弹浮层挑一本，而不是默认拿第一本
+    var scopeBookId by remember { mutableStateOf<String?>(null) }
     var weakWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
 
@@ -763,6 +767,8 @@ private fun QuizChooser(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
+    // 「我的词本」换本浮层（点 ▾ 或还没选过词本时点文本）
+    var pickerOpen by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),
@@ -786,32 +792,31 @@ private fun QuizChooser(
                 ScopeChip("错题本 · $weakCount", selected = scope == QuizScope.WEAK, modifier = Modifier.weight(1f)) {
                     onScope(QuizScope.WEAK)
                 }
-                ScopeChip("我的词本", selected = scope == QuizScope.WORDBOOK, modifier = Modifier.weight(1f)) {
-                    onScope(QuizScope.WORDBOOK)
-                }
+                // 「我的词本」：文本区点一下就用当前这本，右边 ▾ 单独一块才弹换本浮层。
+                // 文字和箭头拆成两个点击区（和选项/小喇叭同一套做法），免得想换本却把范围切走。
+                val currentBook = wordbooks.firstOrNull { it.id == scopeBookId }
+                WordbookScopeChip(
+                    label = currentBook?.name ?: "我的词本",
+                    selected = scope == QuizScope.WORDBOOK,
+                    onSelectText = {
+                        if (currentBook == null) pickerOpen = true else onScope(QuizScope.WORDBOOK)
+                    },
+                    onOpenPicker = { pickerOpen = true },
+                    modifier = Modifier.weight(1f),
+                )
             }
-            // 选了「我的词本」再展开一行，选具体是哪一本
-            if (scope == QuizScope.WORDBOOK) {
-                if (wordbooks.isEmpty()) {
-                    Text(
-                        "还没有词本，先去「词书 → 我的词本」建一本",
-                        style = MaterialTheme.vikiType.caption,
-                        color = colors.textTertiary,
-                    )
-                } else {
-                    wordbooks.chunked(2).forEach { pair ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                            pair.forEach { b ->
-                                ScopeChip(
-                                    "${b.name} · ${b.words.size}",
-                                    selected = b.id == scopeBookId,
-                                    modifier = Modifier.weight(1f),
-                                ) { onScopeBook(b.id) }
-                            }
-                            if (pair.size == 1) Spacer(Modifier.weight(1f))
-                        }
-                    }
-                }
+            // 第一次点（或还没选过词本时）：直接弹浮层挑一本，挑完顺手把范围切到「我的词本」
+            if (pickerOpen) {
+                VikiWordbookPickerSheet(
+                    books = wordbooks,
+                    selectedId = scopeBookId,
+                    onPick = { id ->
+                        pickerOpen = false
+                        onScopeBook(id)
+                        onScope(QuizScope.WORDBOOK)
+                    },
+                    onDismiss = { pickerOpen = false },
+                )
             }
         }
         Text(
@@ -821,10 +826,10 @@ private fun QuizChooser(
                 // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
                 when (scope) {
                     QuizScope.WORDBOOK ->
-                        if (scopeBookId == null) {
-                            "还没有词本，先去「词书 → 我的词本」建一本"
-                        } else {
-                            "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
+                        when {
+                            wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
+                            scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
+                            else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
                         }
                     QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
                     else -> "词书还没导入，先去词书页看看"
@@ -877,6 +882,62 @@ private fun ScopeChip(
             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
             color = if (selected) Color.White else colors.textPrimary,
         )
+    }
+}
+
+/**
+ * 「我的词本」范围芯片：左边文字（点一下 = 用当前这本），右边 ▾（点一下 = 弹浮层换本）。
+ * 两块是独立点击区，跟「选项 / 小喇叭」同一个做法，避免换本时误把范围切走。
+ */
+@Composable
+private fun WordbookScopeChip(
+    label: String,
+    selected: Boolean,
+    onSelectText: () -> Unit,
+    onOpenPicker: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.vikiColors
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (selected) colors.primary else colors.surface)
+                .border(1.dp, colors.outline, RoundedCornerShape(16.dp)),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .clickable { onSelectText() },
+        ) {
+            Text(
+                label,
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                color = if (selected) Color.White else colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
+        }
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .width(38.dp)
+                    .heightIn(min = 48.dp)
+                    .clickable { onOpenPicker() },
+        ) {
+            Text(
+                "▾",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                color = if (selected) Color.White else colors.primary,
+            )
+        }
     }
 }
 

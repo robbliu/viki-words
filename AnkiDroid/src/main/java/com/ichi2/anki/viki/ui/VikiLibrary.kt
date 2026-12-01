@@ -131,14 +131,27 @@ suspend fun loadVikiLibraryWithProgress(ctx: Context): VikiLibrary? =
         val base = VikiLibrary.read(ctx)
         val decks = mutableListOf<Pair<Long, String>>()
         val cardCounts = mutableMapOf<Long, Pair<Int, Int>>()
+        // 已学的唯一口径（2026-12-01 统一）：全库任意一张 type != 0 的卡 = 这个词学过一遍。
+        // 不再数「本册自己的牌组里 reps > 0 的卡」——学习时词会被搬进「今日学习」牌组，
+        // 按牌组数会把搬走的词漏掉（一年级上只数出 13/28，其实 28 个都学过）。
+        val learnedWords = mutableSetOf<String>()
         withCol {
             db.query("select id, name from decks").use { cur ->
                 while (cur.moveToNext()) decks.add(cur.getLong(0) to (cur.getString(1) ?: ""))
             }
-            db.query("select did, count(*), sum(case when reps > 0 then 1 else 0 end) from cards group by did").use { cur ->
-                while (cur.moveToNext()) cardCounts[cur.getLong(0)] = cur.getInt(1) to cur.getInt(2)
+            db.query("select did, count(*) from cards group by did").use { cur ->
+                while (cur.moveToNext()) cardCounts[cur.getLong(0)] = cur.getInt(1) to 0
             }
+            db
+                .query("select n.flds from notes n join cards c on c.nid = n.id where c.type != 0")
+                .use { cur ->
+                    while (cur.moveToNext()) {
+                        val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty()
+                        if (word.isNotBlank()) learnedWords.add(word.trim().lowercase())
+                    }
+                }
         }
+        val wordsByBook = base.words.groupBy { it.bookCode }
         val matched = decks.filter { it.first != 1L }
         val books =
             base.books.map { book ->
@@ -147,15 +160,12 @@ suspend fun loadVikiLibraryWithProgress(ctx: Context): VikiLibrary? =
                         name.contains(book.title) && (name.contains(book.publisher) || name.contains(book.code))
                     }
                 var cards = 0
-                var learned = 0
-                names.forEach { (id, _) ->
-                    cardCounts[id]?.let {
-                        cards += it.first
-                        learned += it.second
-                    }
-                }
+                names.forEach { (id, _) -> cardCounts[id]?.let { cards += it.first } }
+                // 按词条归属统计：这本里的词，只要在全库任意卡上 type != 0 就算学过
+                val learnedWordsOfBook = wordsByBook[book.code].orEmpty().count { it.word.lowercase() in learnedWords }
+                val learned = if (book.total > 0) learnedWordsOfBook.coerceAtMost(book.total) else learnedWordsOfBook
                 book.copy(
-                    learned = learned.coerceAtMost(book.total.coerceAtLeast(learned)),
+                    learned = learned,
                     deckNames = names.map { it.second },
                     total = if (book.total > 0) book.total else cards,
                 )
