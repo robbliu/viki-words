@@ -9,6 +9,8 @@ import android.content.res.AssetFileDescriptor
 import android.media.MediaPlayer
 import android.media.PlaybackParams
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeech.OnInitListener
 import android.speech.tts.UtteranceProgressListener
@@ -28,6 +30,9 @@ private const val TAG = "VikiSpeech"
 
 /** 音节朗读序列的 TTS 语句 id：念完音节后回读整词 */
 private const val SEQ_UTTERANCE = "viki-syllable-seq"
+
+/** 音节片段之间的静默间隔（毫秒），太紧凑会糊成一串 */
+private const val SYLLABLE_GAP_MS = 180L
 
 /**
  * 把 `Mon-day` 拆成 [Mon, day]。
@@ -240,19 +245,24 @@ class VikiSpeaker(
         }
         val r = rate()
         val sayChunks = {
-            val engine = tts
-            if (engine == null || !ready) {
-                speak(word, force)
+            // 优先：音节片段也有内置神经音色音频，逐块串起来播，末尾回读整词
+            if (playSyllableChain(chunks, 0, r) { speak(word, force = true) }) {
+                Log.i(TAG, "say syllables bundled '${chunks.joinToString("-")}' x$r")
             } else {
-                seqReplayWord = word
-                runCatching { engine.setSpeechRate(r) }
-                // 音节之间用逗号制造停顿，连读成一句，避免逐块排队抖动
-                val line = chunks.joinToString(", ")
-                val result = engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, SEQ_UTTERANCE)
-                Log.i(TAG, "say syllables '$line' result=$result x$r")
-                if (result != TextToSpeech.SUCCESS) {
-                    seqReplayWord = null
-                    speak(word, force = true)
+                val engine = tts
+                if (engine == null || !ready) {
+                    speak(word, force)
+                } else {
+                    seqReplayWord = word
+                    runCatching { engine.setSpeechRate(r) }
+                    // 音节之间用逗号制造停顿，连读成一句，避免逐块排队抖动
+                    val line = chunks.joinToString(", ")
+                    val result = engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, SEQ_UTTERANCE)
+                    Log.i(TAG, "say syllables tts '$line' result=$result x$r")
+                    if (result != TextToSpeech.SUCCESS) {
+                        seqReplayWord = null
+                        speak(word, force = true)
+                    }
                 }
             }
             Unit
@@ -260,6 +270,60 @@ class VikiSpeaker(
         // 有内置音频先播整词，音频播完接音节；没有就直接音节→回读整词
         if (!playBundled(word, accent(), r, onDone = sayChunks)) {
             sayChunks()
+        }
+    }
+
+    /** 内置音节片段音频：片段小写 -> 资源路径；缺任何一个片段就退回 TTS */
+    private val bundledSyllables: Map<String, String> by lazy { loadSyllables() }
+
+    private fun loadSyllables(): Map<String, String> =
+        runCatching {
+            val json =
+                appContext.assets
+                    .open("audio/manifest.json")
+                    .bufferedReader()
+                    .use { it.readText() }
+            val o = JSONObject(json).optJSONObject("syllables") ?: return@runCatching emptyMap()
+            buildMap {
+                o.keys().forEach { k ->
+                    val p = o.optString(k)
+                    if (p.isNotBlank()) put(k.lowercase(Locale.US), p)
+                }
+            }
+        }.getOrElse {
+            Log.w(TAG, "syllable manifest load failed: ${it.message}")
+            emptyMap()
+        }
+
+    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+
+    /**
+     * 逐块播音节片段音频，块间留 [SYLLABLE_GAP_MS] 静默，全部播完回调。
+     * 只要有任何一块缺音频就返回 false，交给调用方走 TTS。
+     */
+    private fun playSyllableChain(
+        chunks: List<String>,
+        index: Int,
+        rate: Float,
+        onDone: () -> Unit,
+    ): Boolean {
+        val paths = chunks.map { bundledSyllables[it.lowercase(Locale.US)] ?: return false }
+        return playChain(paths, 0, rate, onDone) { idx -> "syl:${chunks[idx]}" }
+    }
+
+    private fun playChain(
+        paths: List<String>,
+        index: Int,
+        rate: Float,
+        onDone: () -> Unit,
+        label: (Int) -> String,
+    ): Boolean {
+        if (index >= paths.size) {
+            onDone()
+            return true
+        }
+        return playAudio(paths[index], label(index), rate) {
+            mainHandler.postDelayed({ playChain(paths, index + 1, rate, onDone, label) }, SYLLABLE_GAP_MS)
         }
     }
 
@@ -305,7 +369,17 @@ class VikiSpeaker(
             } else {
                 pair.first ?: pair.second
             } ?: return false
-        return runCatching {
+        return playAudio(path, text, rate, onDone)
+    }
+
+    /** 播一个 assets 下的音频文件；成功返回 true。 */
+    private fun playAudio(
+        path: String,
+        label: String,
+        rate: Float,
+        onDone: (() -> Unit)? = null,
+    ): Boolean =
+        runCatching {
             runCatching { player?.release() }
             player =
                 MediaPlayer().apply {
@@ -320,13 +394,12 @@ class VikiSpeaker(
                     applyRate(rate)
                     start()
                 }
-            Log.i(TAG, "play bundled '$text' <- $path x$rate")
+            Log.i(TAG, "play bundled '$label' <- $path x$rate")
             true
         }.getOrElse {
-            Log.w(TAG, "bundled play failed '$text': ${it.message}, fallback TTS")
+            Log.w(TAG, "bundled play failed '$label': ${it.message}, fallback TTS")
             false
         }
-    }
 
     /** 变速：Android 6 起支持；个别机型不支持就按原速播，不影响出声。 */
     private fun MediaPlayer.applyRate(rate: Float) {
