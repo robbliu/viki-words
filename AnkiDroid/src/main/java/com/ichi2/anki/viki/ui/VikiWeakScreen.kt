@@ -106,7 +106,7 @@ fun VikiWeakScreen(
         VikiPageHeader(
             title = "错题本",
             onBack = onBack,
-            subtitle = "${list.size} 个词 · 拼写题拼对 $gradLimit 次（每天算一次）就算学会",
+            subtitle = "${list.size} 个词 · 拼写、听写或乱序拼词答对 $gradLimit 次（每天算一次）就算学会",
         )
         Spacer(Modifier.height(dims.cardGap))
 

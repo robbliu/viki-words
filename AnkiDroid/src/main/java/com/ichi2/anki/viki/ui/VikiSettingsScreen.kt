@@ -206,27 +206,7 @@ fun VikiSettingsScreen(onBack: () -> Unit, onOpenAdmin: (() -> Unit)? = null) {
                     }
                 }
 
-                ValueRow(
-                    title = ctx.getString(R.string.viki_daily_limit_title),
-                    summary = ctx.getString(R.string.viki_daily_limit_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_daily_limit_values,
-                            R.array.viki_daily_limit_entries,
-                            prefs.getString(DAILY_LIMIT_KEY, "30") ?: "30",
-                        ),
-                    onClick = {
-                        openOptions(
-                            ctx.getString(R.string.viki_daily_limit_title),
-                            R.array.viki_daily_limit_values,
-                            R.array.viki_daily_limit_entries,
-                            DAILY_LIMIT_KEY,
-                            "30",
-                            gated = true,
-                        )
-                    },
-                )
+                // 原「每日时长上限」项已下线（见上）。
 
                 ValueRow(
                     title = ctx.getString(R.string.viki_deck_preset_title),
@@ -294,12 +274,7 @@ fun VikiSettingsScreen(onBack: () -> Unit, onOpenAdmin: (() -> Unit)? = null) {
                     },
                 )
 
-                SwitchRow(
-                    title = ctx.getString(R.string.viki_block_when_done_title),
-                    summary = ctx.getString(R.string.viki_block_when_done_summary),
-                    checked = prefs.getBoolean(BLOCK_KEY, false),
-                    onCheckedChange = { target -> withParentPin { putBoolean(BLOCK_KEY, target) } },
-                )
+                // 「每日 30 分钟」目标与「到点锁定」已按产品口径下线：只记录真实学习时长，不设上限、不锁使用。
 
                 SectionTitle(ctx.getString(R.string.viki_cat_quiz))
 

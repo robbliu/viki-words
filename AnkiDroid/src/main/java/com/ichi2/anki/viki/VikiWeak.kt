@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Viki Words：错题本（薄弱词）——方案 A：
-// 打标 `viki_weak` 后，只有「输出型题」（拼写 / 听写 / 乱序拼词 / 词形变化）答对才推进度，
+// 打标 `viki_weak` 后，只有「输出型题」（拼写 / 听写 / 乱序拼词）答对才推进度，
 // 同一 Anki day 只计 1 次，答错清零，跨天再拼对一次即毕业摘标。
-// 识别型（选择 / 听音 / 看图 / 例句填空）答对只点亮「认出 ✓」，不推进出本进度。
+// 识别型（选择 / 听音 / 看图 / 例句填空 / 看中文选词）及「音节拼词」答对只点亮「记住 ✓」，不推进出本进度。
 package com.ichi2.anki.viki
 
 import android.content.Context
@@ -167,7 +167,7 @@ object VikiWeak {
     private suspend fun today(): Int = runCatching { withCol { sched.today } }.getOrDefault(0)
 
     /**
-     * 输出型题（拼写 / 听写 / 乱序拼词 / 词形变化）答错：打标 + 进度清零 + 卡片改到今天到期。
+     * 输出型题（拼写 / 听写 / 乱序拼词）答错：打标 + 进度清零 + 卡片改到今天到期。
      */
     suspend fun markOutputWrong(
         ctx: Context,

@@ -456,6 +456,14 @@ enum class QuizMode(
 }
 
 /**
+ * 这个题型答对算不算「真的会写了」——只有自己把词产出出来的题型才算，
+ * 也就是错题本推进「移出错题本」次数的那几种。学习会话与小测共用这一条口径。
+ * 音节拼词按音节点选，本质仍是识别（2026-12-01 起不算输出型）。
+ */
+internal fun QuizMode.countsForWeakProgress(): Boolean =
+    this == QuizMode.SPELL || this == QuizMode.DICTATION || this == QuizMode.UNSCRAMBLE
+
+/**
  * 从集合里读 note 的图片字段（Word → Image 文件名），没有图的词不进这张表。
  * 失败返回空表：看图选词那档就自动没有题可出，不影响别的题型。
  */
@@ -684,11 +692,8 @@ fun VikiQuizScreen(
                     speaker = speaker,
                     onAnswer = { ok ->
                         val word = questions[index].word
-                        val output =
-                            mode == QuizMode.SPELL ||
-                                mode == QuizMode.UNSCRAMBLE ||
-                                mode == QuizMode.DICTATION ||
-                                mode == QuizMode.SYLLABLE
+                        // 推进「移出错题本」次数的只有真·产出型：拼写 / 听写 / 乱序拼词，见 countsForWeakProgress()
+                        val output = mode?.countsForWeakProgress() == true
                         if (ok) {
                             correct++
                             scope.launch {
@@ -1994,7 +1999,7 @@ private fun QuizResult(
                     modifier = Modifier.padding(top = dims.space8),
                 )
                 Text(
-                    "已经记进错题本，下次学习会复习；拼写题拼对 2 次就自动移出",
+                    "已经记进错题本，下次学习会复习；拼写、听写或乱序拼词答对 2 次就自动移出",
                     style = MaterialTheme.vikiType.caption,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = dims.space8),

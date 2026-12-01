@@ -101,10 +101,12 @@ fun VikiHomeScreen(
             // 还各占一屏高度；合并后环给进度、右侧给任务数、底部给唯一入口。
             VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    // 只报真实学习时长，不再有「每日 30 分钟」这种目标：环只做数字徽标，
+                    // 不画进度弧（progress = null），避免孩子把环读成「还差多少」。
                     GoalRing(
-                        progress = stats?.goalProgress ?: 0f,
+                        progress = null,
                         top = if (stats == null) "—" else "${(stats.todaySeconds / 60).toInt()}",
-                        bottom = if (stats == null || stats.targetMinutes <= 0) "分钟" else "/${stats.targetMinutes} 分钟",
+                        bottom = if (stats == null) "分钟" else "分钟",
                     )
                     Spacer(Modifier.size(dims.space16))
                     Column(verticalArrangement = Arrangement.spacedBy(dims.space8)) {
@@ -215,7 +217,7 @@ fun VikiHomeScreen(
 /** 目标环：轨道 + 进度弧 + 中心数字（不接图片素材，纯 Canvas） */
 @Composable
 private fun GoalRing(
-    progress: Float,
+    progress: Float?,
     top: String,
     bottom: String,
 ) {
@@ -234,7 +236,7 @@ private fun GoalRing(
                 size = arcSize,
                 style = Stroke(width = stroke),
             )
-            val sweep = 360f * progress.coerceIn(0f, 1f)
+            val sweep = progress?.let { 360f * it.coerceIn(0f, 1f) } ?: 0f
             if (sweep > 0f) {
                 drawArc(
                     color = colors.primary,

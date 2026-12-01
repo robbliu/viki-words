@@ -15,20 +15,18 @@ import java.util.Locale
 
 private const val DAY_MS = 86_400_000L
 private const val DAY_SEC = 86_400L
-private const val KEY_DAILY_LIMIT = "viki_daily_limit_min"
 
 /**
  * 首页与报告页共用的一份快照。
  *
  * 口径（与 SPEC §9 上报口径一致）：
- * - 时长取 [WordReport.todayUsedSec]，即已封顶后的"计入时长"，不是停留时长；
+ * - 时长取 [WordReport.todayUsedSec]，即真实累计的学习时长（2026-12-01 起不再有每日目标、不再封顶）；
  * - 周柱今天及已上报过的日子取 [WordReport.usedSecOn] 的真实累计，更早的日子回落到 revlog 估算；
  * - 正确率 = ease > 1 的作答 / 总作答；
  * - 新词 = 今天首次作答且 `type = New` 的卡；复习 = 今天其余作答。
  */
 data class VikiStats(
     val todaySeconds: Long,
-    val targetMinutes: Int,
     val dueNew: Int,
     val dueLrn: Int,
     val dueRev: Int,
@@ -51,11 +49,6 @@ data class VikiStats(
     /** 今天答对攒的星数（纯本地计数，见 VikiStars） */
     val todayStars: Int = 0,
 ) {
-    val targetSeconds: Long get() = targetMinutes.toLong() * 60L
-
-    val goalProgress: Float
-        get() = if (targetMinutes <= 0) 1f else (todaySeconds.toFloat() / targetSeconds).coerceIn(0f, 1f)
-
     val accuracy: Float
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
 
@@ -66,20 +59,12 @@ data class VikiStats(
         get() = if (todayAnswered > 0 && todayCorrect == todayAnswered) todayAnswered else 0
 }
 
-private fun dailyLimitMinutes(ctx: Context): Int =
-    PreferenceManager
-        .getDefaultSharedPreferences(ctx)
-        .getString(KEY_DAILY_LIMIT, "30")
-        ?.toIntOrNull()
-        ?: 30
-
 /**
  * 在 IO 侧读集合。集合没打开时 [CollectionManager.withCol] 会负责打开；任何异常都返回 null，
  * 让界面显示占位而不是崩。
  */
 suspend fun loadVikiStats(ctx: Context): VikiStats? =
     runCatching {
-        val limit = dailyLimitMinutes(ctx)
         val usedSec = WordReport.todayUsedSec(ctx)
         CollectionManager.withCol {
             val counts = sched.counts()
@@ -192,7 +177,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             }
 
             VikiStats(
-                todaySeconds = usedSec,                targetMinutes = limit,
+                todaySeconds = usedSec,
                 dueNew = newLeft,
                 dueLrn = counts.lrn,
                 dueRev = counts.rev,

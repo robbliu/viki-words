@@ -59,6 +59,7 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiStudy
+import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -98,6 +99,8 @@ fun VikiStudyScreen(
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
+    /** 这一组里当场「学会啦」移出错题本的词（拼写类答对凑够次数时才有） */
+    var graduatedWords by remember { mutableStateOf<List<String>>(emptyList()) }
     var remaining by remember { mutableStateOf(0) }
     var loadedOnce by remember { mutableStateOf(false) }
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
@@ -139,6 +142,7 @@ fun VikiStudyScreen(
         index = 0
         correct = 0
         wrongWords = emptyList()
+        graduatedWords = emptyList()
         remaining = if (scopeWords != null) 0 else withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
         quizPlan = emptyList()
         learnIndex = 0
@@ -279,7 +283,16 @@ fun VikiStudyScreen(
                                     WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
                                     if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                     scope.launch {
-                                        withContext(Dispatchers.IO) { VikiStudy.settle(ctx, word, ok) }
+                                        withContext(Dispatchers.IO) {
+                                            // 学习会话里出了拼写 / 听写 / 乱序拼词且拼对，
+                                            // 和在小测里一样推进「移出错题本」的次数（同天只算一次在 VikiWeak 里管）
+                                            if (ok && item.mode.countsForWeakProgress()) {
+                                                if (VikiWeak.markOutputRight(ctx, word.word)) {
+                                                    graduatedWords = graduatedWords + word.word
+                                                }
+                                            }
+                                            VikiStudy.settle(ctx, word, ok)
+                                        }
                                         index += 1
                                         if (index >= quizPlan.size) {
                                             remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
@@ -330,6 +343,20 @@ fun VikiStudyScreen(
                                         )
                                         Text(
                                             wrongWords.joinToString(" · "),
+                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                                            color = colors.textPrimary,
+                                        )
+                                    }
+                                }
+                                if (graduatedWords.isNotEmpty()) {
+                                    VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
+                                        Text(
+                                            "拼对够了，已移出错题本",
+                                            style = MaterialTheme.vikiType.caption,
+                                            color = colors.primaryDark,
+                                        )
+                                        Text(
+                                            graduatedWords.joinToString(" · "),
                                             style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
                                             color = colors.textPrimary,
                                         )

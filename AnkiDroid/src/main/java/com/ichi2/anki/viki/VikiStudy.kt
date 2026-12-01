@@ -236,7 +236,8 @@ object VikiStudy {
                 sched.answerCard(card, if (correct) Rating.GOOD else Rating.AGAIN)
             }
             if (!correct) {
-                // 识别型答错只打标、不动出本进度（错题本进度只认输出型，见规格 §3）
+                // 答错只打标、不动出本进度；答对若出的是拼写 / 听写 / 乱序拼词，
+                // 由界面侧调 VikiWeak.markOutputRight 推进「移出错题本」次数（与小测同一口径，见规格 §3）
                 VikiWeak.markRecognizedWrong(ctx, word.word)
             }
             true

@@ -134,9 +134,8 @@ object WordReport {
                 .apply()
         }
         val usedSec = prefs.getLong(KEY_DAY_SEC, 0L)
-        val limitSec = dailyLimitSec(ctx)
-        val remaining = if (limitSec <= 0) Long.MAX_VALUE else (limitSec - usedSec).coerceAtLeast(0)
-        val cappedMs = (s.durationMs / 1000).coerceAtMost(remaining).let { it * 1000 }
+        // 2026-12-01：取消「每日 30 分钟」目标与计分封顶，只记录真实学习时长。
+        val cappedMs = s.durationMs
         val totalSec = usedSec + cappedMs / 1000
         prefs
             .edit()
@@ -164,22 +163,12 @@ object WordReport {
             }.toString()
     }
 
-    /** 每日计分时长上限（秒）；0 表示不限。只封顶计分，不锁使用 */
-    fun dailyLimitSec(ctx: Context): Long {
-        // 设置页（Viki 设置）写的是 Anki 默认 SharedPreferences，值为字符串 "10".."60"/"0"
-        val appPrefs = PreferenceManager.getDefaultSharedPreferences(ctx)
-        val raw = appPrefs.getString(PREF_LIMIT_MIN, null)
-        val min =
-            if (raw != null) {
-                raw.toIntOrNull() ?: DEFAULT_LIMIT_MIN
-            } else {
-                // 兼容旧版本：值写在 viki_word_report 里的 Int
-                ctx
-                    .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                    .getInt(PREF_LIMIT_MIN, DEFAULT_LIMIT_MIN)
-            }
-        return if (min <= 0) 0 else min.toLong() * 60
-    }
+    /**
+     * 每日时长上限：已废弃（2026-12-01 起产品不再设每日时长目标，只记录真实时长）。
+     * 恒返回 0，让 [consumeGoalNotification] / [goalLocked] 自然失效，同时保留函数签名给调用方。
+     */
+    @Suppress("UNUSED_PARAMETER")
+    fun dailyLimitSec(ctx: Context): Long = 0
 
     /** 某一天（yyyy-MM-dd，学习日按自然日）的计分秒数；没有记录返回 0 */
     fun usedSecOn(
