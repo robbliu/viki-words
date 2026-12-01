@@ -63,6 +63,8 @@ object WordReport {
         var reviewCount: Int = 0,
         var answerCount: Int = 0,
         var correctCount: Int = 0,
+        /** 翻卡结算次数（看新词卡点「下一篇」）：证明确实在看，不算作答 */
+        var tickCount: Int = 0,
     )
 
     // ---------------------------------------------------------------- 会话
@@ -107,6 +109,24 @@ object WordReport {
         val s = current ?: return
         if (paused) return
         s.lastTouch = System.currentTimeMillis()
+    }
+    /**
+     * 翻卡结算：看新词卡点「下一篇」/「看完了」时调用。
+     *
+     * 翻卡不是作答（不增加 answerCount、不写调度），但它是真实的学习动作：
+     * 结算后本会话就算「看过内容」，不会因为 0 作答被整条丢弃；单段同样受 [GAP_CAP_MS] 封顶。
+     * 空闲仍由 30 秒浮层兜底——超过 30 秒没触控会先 [pause]，所以这里只结算真实阅读段。
+     */
+    fun tick() {
+        val s = current ?: return
+        if (paused) return
+        val now = System.currentTimeMillis()
+        val gap = (now - s.lastTick).coerceAtLeast(0L)
+        s.durationMs += if (gap > GAP_CAP_MS) GAP_CAP_MS else gap
+        s.lastTick = now
+        s.lastTouch = now
+        s.tickCount++
+        Log.i(TAG, "session ${s.id} tick gap=${gap}ms used=${s.durationMs}ms cards=${s.tickCount}")
     }
 
     /**
@@ -158,12 +178,13 @@ object WordReport {
         // 暂停中退出：弹层期间的停留一点不算，只留 pause 时已结算的部分
         val tail = if (wasPaused) 0L else now - s.lastTick
         s.durationMs += if (tail > GAP_CAP_MS) GAP_CAP_MS else tail
-        if (s.answerCount == 0) {
-            Log.i(TAG, "session ${s.id} 无作答，丢弃")
+        // 只看卡没答题也算学过（翻卡会 tick），只有既没作答也没翻卡才丢弃
+        if (s.answerCount == 0 && s.tickCount == 0) {
+            Log.i(TAG, "session ${s.id} 无学习动作，丢弃")
             return
         }
         val payload = buildPayload(ctx, s, exitReason)
-        Log.i(TAG, "session ${s.id} end reason=$exitReason answers=${s.answerCount}")
+        Log.i(TAG, "session ${s.id} end reason=$exitReason answers=${s.answerCount} cards=${s.tickCount} used=${s.durationMs}ms")
         enqueue(ctx, s.id, payload)
         send(ctx, s.id, payload)
     }

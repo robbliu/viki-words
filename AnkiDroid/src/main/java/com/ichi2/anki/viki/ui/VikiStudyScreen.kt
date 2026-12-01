@@ -179,10 +179,14 @@ fun VikiStudyScreen(
 
     // 兜底：任何原因离开本页都结束会话（end 幂等，重复调用无副作用）
     DisposableEffect(Unit) {
-        onDispose { WordReport.end(ctx, "back") }
+        onDispose {
+            WordReport.tick()
+            WordReport.end(ctx, "back")
+        }
     }
 
     val exitStudy = {
+        WordReport.tick()
         WordReport.end(ctx, "back")
         onExit()
     }
@@ -261,6 +265,8 @@ fun VikiStudyScreen(
                             onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
                             onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
                             onNext = {
+                                // 翻卡算一次学习动作：结算看这一张卡的时长（同样 60 秒封顶）
+                                WordReport.tick()
                                 if (learnIndex + 1 >= learnWords.size) {
                                     phase = StudyPhase.PREP
                                 } else {
