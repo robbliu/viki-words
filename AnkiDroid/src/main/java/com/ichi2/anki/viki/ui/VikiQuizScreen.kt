@@ -300,6 +300,123 @@ internal class QuizTables(
 internal suspend fun loadQuizTables(): QuizTables =
     QuizTables(loadSyllables(), loadImages(), loadExamples())
 
+/**
+ * 答错回炉的现场状态：看卡 + 随后那道降档重考题。
+ * asked=false 表示还停在看卡；true 表示正在重考。
+ */
+internal data class LookBackState(
+    val word: String,
+    val cn: String,
+    val pos: String,
+    val syllable: String,
+    val exampleEn: String,
+    val exampleCn: String,
+    val retryMode: QuizMode,
+    val retryQuestion: QuizQuestion,
+    val index: Int,
+    val total: Int,
+    val asked: Boolean = false,
+)
+
+/**
+ * 答错回炉：给同一个词换一个「更容易的认知型」题型再出一题。
+ * 顺序固定 四选一 → 看中文选英文 → 听音辨义，跳过刚答错的那种；全都出不来就返回 null（直接放过）。
+ */
+internal fun buildLookBackRetry(
+    word: VikiWord,
+    tables: QuizTables,
+    options: Int,
+    avoid: QuizMode,
+    fallbackPool: List<VikiWord>,
+): Pair<QuizMode, QuizQuestion>? {
+    val modes =
+        listOf(QuizMode.CHOICE, QuizMode.CN_EN, QuizMode.LISTEN)
+            .filter { it != avoid && (word.word.all { c -> c.isLetter() } || it != QuizMode.LISTEN) }
+    for (m in modes) {
+        val q =
+            buildQuestions(
+                listOf(word),
+                m,
+                tables.syllables,
+                tables.images,
+                tables.examples,
+                count = 1,
+                options = options,
+                fallbackPool = fallbackPool,
+            ).firstOrNull()
+        if (q != null) return m to q
+    }
+    return null
+}
+
+/**
+ * 答错后的「看一遍这个词」卡：只讲清楚这个词是什么，不给做题入口之外的花活。
+ * 看完必须点「看完了，再考一次」才继续，避免孩子直接跳过。
+ */
+@Composable
+internal fun VikiLookBackCard(
+    word: String,
+    cn: String,
+    pos: String,
+    syllable: String,
+    exampleEn: String,
+    exampleCn: String,
+    progressLabel: String,
+    speaker: VikiSpeaker,
+    onContinue: () -> Unit,
+    onQuit: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    val ctx = LocalContext.current
+    LaunchedEffect(word) { speaker.speak(word) }
+    Column(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(colors.background)
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(horizontal = dims.screenEdge, vertical = dims.space8),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onQuit) { Text("退出", color = colors.textSecondary) }
+            Spacer(Modifier.weight(1f))
+            Text(progressLabel, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+        }
+        Column(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(dims.space8),
+        ) {
+            Text("刚才这题答错了，先看一遍再考一次", style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.textTertiary)
+            Text(word, style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 46.sp), color = colors.textPrimary)
+            if (syllable.isNotBlank()) {
+                Text(syllable, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp), color = colors.textSecondary)
+            }
+            Text(
+                listOf(pos, cn).filter { it.isNotBlank() }.joinToString("  "),
+                style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
+                color = colors.textPrimary,
+            )
+            if (exampleEn.isNotBlank()) {
+                VikiCard {
+                    Text(exampleEn, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp), color = colors.textPrimary)
+                    if (exampleCn.isNotBlank()) {
+                        Text(exampleCn, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp), color = colors.textSecondary)
+                    }
+                }
+            }
+            TextButton(onClick = { speaker.speak(word, force = true) }) { Text("再听一遍", color = colors.primary) }
+        }
+        VikiPrimaryButton(text = "看完了，再考一次", onClick = onContinue, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(dims.space8))
+    }
+}
+
 /** 学习会话里的一道检测题 */
 internal data class StudyQuizItem(
     val word: com.ichi2.anki.viki.StudyWord,
@@ -551,6 +668,9 @@ fun VikiQuizScreen(
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
     /** 刚毕业的词：拼一拼里跨天拼对第 2 次时轻提示一次 */
     var graduatedWord by remember { mutableStateOf<String?>(null) }
+    /** 答错回炉：先看一遍这个词的卡，再换一档考一次（每个词每轮只回炉一次） */
+    var lookBack by remember { mutableStateOf<LookBackState?>(null) }
+    var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
     val fullPool =
@@ -614,6 +734,8 @@ fun VikiQuizScreen(
                 fallbackPool = library?.words.orEmpty(),
             )
         wrongWords = emptyList()
+        lookBack = null
+        retriedWords = emptySet()
         mode = next
         questions = qs
         index = 0
@@ -650,6 +772,11 @@ fun VikiQuizScreen(
         finished = qs.isEmpty()
     }
 
+    /** 进入下一题（回炉、正常答完都走这里，避免两处各写一遍边界判断） */
+    fun advance() {
+        if (index + 1 >= questions.size) finished = true else index++
+    }
+
     Box(
         modifier =
             Modifier
@@ -660,6 +787,7 @@ fun VikiQuizScreen(
                 .navigationBarsPadding()
                 .padding(horizontal = dims.screenEdge),
     ) {
+        val lb = lookBack
         when {
             mode == null ->
                 QuizChooser(
@@ -673,6 +801,33 @@ fun VikiQuizScreen(
                     weakCount = weakWords.size,
                     onPick = ::start,
                     onBack = onExit,
+                )
+            lb != null && !lb.asked ->
+                VikiLookBackCard(
+                    word = lb.word,
+                    cn = lb.cn,
+                    pos = lb.pos,
+                    syllable = lb.syllable,
+                    exampleEn = lb.exampleEn,
+                    exampleCn = lb.exampleCn,
+                    progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
+                    speaker = speaker,
+                    onContinue = { lookBack = lb.copy(asked = true) },
+                    onQuit = { confirmQuit = true },
+                )
+            lb != null ->
+                // 回炉重考：换了一档更容易的题，答对答错都收工，回到原来的进度
+                QuizRunner(
+                    question = lb.retryQuestion,
+                    mode = lb.retryMode,
+                    index = lb.index,
+                    total = lb.total,
+                    speaker = speaker,
+                    onAnswer = {
+                        lookBack = null
+                        advance()
+                    },
+                    onQuit = { confirmQuit = true },
                 )
             finished ->
                 QuizResult(
@@ -709,10 +864,40 @@ fun VikiQuizScreen(
                                 if (output) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
                             }
                         }
-                        if (index + 1 >= questions.size) {
-                            finished = true
+                        // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）
+                        val vw = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }
+                        val untouched = word.lowercase() !in retriedWords
+                        val retry =
+                            if (!ok && vw != null && untouched) {
+                                val v = vw
+                                buildLookBackRetry(
+                                    v,
+                                    QuizTables(syllables, images, examples),
+                                    VikiQuizLevel.optionCount(ctx),
+                                    mode ?: QuizMode.CHOICE,
+                                    library.words,
+                                )
+                            } else {
+                                null
+                            }
+                        if (retry != null && vw != null) {
+                            val v = vw
+                            retriedWords = retriedWords + word.lowercase()
+                            lookBack =
+                                LookBackState(
+                                    word = v.word,
+                                    cn = v.cn,
+                                    pos = v.pos,
+                                    syllable = syllables[v.word.lowercase()].orEmpty(),
+                                    exampleEn = examples[v.word.lowercase()]?.first.orEmpty(),
+                                    exampleCn = examples[v.word.lowercase()]?.second.orEmpty(),
+                                    retryMode = retry.first,
+                                    retryQuestion = retry.second,
+                                    index = index,
+                                    total = questions.size,
+                                )
                         } else {
-                            index++
+                            advance()
                         }
                     },
                     onQuit = { confirmQuit = true },

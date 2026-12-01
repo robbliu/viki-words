@@ -104,6 +104,9 @@ fun VikiStudyScreen(
     var remaining by remember { mutableStateOf(0) }
     var loadedOnce by remember { mutableStateOf(false) }
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
+    /** 答错回炉：先看一遍这个词的卡，再换一档考一次（一组里每个词只回炉一次） */
+    var lookBack by remember { mutableStateOf<LookBackState?>(null) }
+    var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     // 只有新词走「看卡」阶段；复习词直接进检测，避免开卷
     var learnIndex by remember { mutableStateOf(0) }
     // 退出要确认：小孩很容易蹭到左上角，别一碰就把学了一半的一组丢掉
@@ -143,6 +146,8 @@ fun VikiStudyScreen(
         correct = 0
         wrongWords = emptyList()
         graduatedWords = emptyList()
+        lookBack = null
+        retriedWords = emptySet()
         remaining = if (scopeWords != null) 0 else withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
         quizPlan = emptyList()
         learnIndex = 0
@@ -265,8 +270,44 @@ fun VikiStudyScreen(
                 }
 
                 StudyPhase.QUIZ -> {
+                    val lb = lookBack
                     val item = quizPlan.getOrNull(index)
-                    if (item == null) {
+                    if (lb != null && !lb.asked) {
+                        VikiLookBackCard(
+                            word = lb.word,
+                            cn = lb.cn,
+                            pos = lb.pos,
+                            syllable = lb.syllable,
+                            exampleEn = lb.exampleEn,
+                            exampleCn = lb.exampleCn,
+                            progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
+                            speaker = speaker,
+                            onContinue = { lookBack = lb.copy(asked = true) },
+                            onQuit = { confirmExit = true },
+                        )
+                    } else if (lb != null) {
+                        // 回炉重考：换一档更容易的题，答完回到原进度
+                        QuizRunner(
+                            question = lb.retryQuestion,
+                            mode = lb.retryMode,
+                            index = lb.index,
+                            total = lb.total,
+                            speaker = speaker,
+                            showProgress = false,
+                            quitLabel = "退出",
+                            onAnswer = {
+                                lookBack = null
+                                index += 1
+                                if (index >= quizPlan.size) {
+                                    scope.launch {
+                                        remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                                        phase = StudyPhase.DONE
+                                    }
+                                }
+                            },
+                            onQuit = { confirmExit = true },
+                        )
+                    } else if (item == null) {
                         phase = StudyPhase.DONE
                     } else {
                         QuizRunner(
@@ -293,6 +334,41 @@ fun VikiStudyScreen(
                                             }
                                             VikiStudy.settle(ctx, word, ok)
                                         }
+                                        // 答错先回炉：看一遍这个词，再换一档考一次
+                                        var retried = false
+                                        if (!ok && word.word.lowercase() !in retriedWords) {
+                                            val vw = library?.words?.firstOrNull { it.word.equals(word.word, ignoreCase = true) }
+                                            if (vw != null) {
+                                                val v = vw
+                                                val tables = withContext(Dispatchers.IO) { loadQuizTables() }
+                                                val retry =
+                                                    buildLookBackRetry(
+                                                        v,
+                                                        tables,
+                                                        VikiQuizLevel.optionCount(ctx),
+                                                        item.mode,
+                                                        library.words,
+                                                    )
+                                                if (retry != null) {
+                                                    retriedWords = retriedWords + word.word.lowercase()
+                                                    lookBack =
+                                                        LookBackState(
+                                                            word = v.word,
+                                                            cn = v.cn,
+                                                            pos = v.pos,
+                                                            syllable = tables.syllables[v.word.lowercase()].orEmpty(),
+                                                            exampleEn = tables.examples[v.word.lowercase()]?.first.orEmpty(),
+                                                            exampleCn = tables.examples[v.word.lowercase()]?.second.orEmpty(),
+                                                            retryMode = retry.first,
+                                                            retryQuestion = retry.second,
+                                                            index = index,
+                                                            total = quizPlan.size,
+                                                        )
+                                                    retried = true
+                                                }
+                                            }
+                                        }
+                                        if (retried) return@launch
                                         index += 1
                                         if (index >= quizPlan.size) {
                                             remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
