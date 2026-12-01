@@ -26,6 +26,7 @@ import com.ichi2.anki.viki.ui.VikiLibraryScreen
 import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiQuizScreen
 import com.ichi2.anki.viki.ui.VikiWeakScreen
+import com.ichi2.anki.viki.ui.VikiWordbookScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiBadgesScreen
 import com.ichi2.anki.viki.ui.VikiStats
@@ -68,6 +69,9 @@ class VikiHomeActivity : AnkiActivity() {
     private val drillMode = mutableStateOf<QuizMode?>(null)
     /** 错题本词数（词库页胶囊 / 报告页格子都要显示） */
     private val weakCount = mutableStateOf(0)
+    /** 我的词本：页面开关 + 词集合（学习卡 ☆ 与词书页胶囊都读它） */
+    private val wordbookOpen = mutableStateOf(false)
+    private val wordbookWords = mutableStateOf<Set<String>>(emptySet())
     /** 成就徽章：已点亮的 id 集合（持久化在 prefs，这里只做本次会话的镜像） */
     private val unlockedBadges = mutableStateOf<Set<String>>(emptySet())
     /** 徽章墙是报告页之上的临时页 */
@@ -123,6 +127,12 @@ class VikiHomeActivity : AnkiActivity() {
                                     refreshStats()
                                     refreshLibrary()
                                     refreshWeakCount()
+                                    refreshWordbook()
+                                },
+                                wordbookWords = wordbookWords.value,
+                                onToggleWordbook = { w ->
+                                    VikiWordbook.toggle(this@VikiHomeActivity, w.word, w.cn, w.pos, w.bookCode)
+                                    refreshWordbook()
                                 },
                             )
                         } else if (weakOpen.value) {
@@ -140,6 +150,14 @@ class VikiHomeActivity : AnkiActivity() {
                                     drillMode.value = null
                                     weakOpen.value = false
                                     quizOpen.value = true
+                                },
+                            )
+                        } else if (wordbookOpen.value) {
+                            VikiWordbookScreen(
+                                library = library.value,
+                                onBack = {
+                                    wordbookOpen.value = false
+                                    refreshWordbook()
                                 },
                             )
                         } else if (badgesOpen.value) {
@@ -184,6 +202,8 @@ class VikiHomeActivity : AnkiActivity() {
                                         planCodes = planCodes.value,
                                         weakCount = weakCount.value,
                                         onOpenWeak = { weakOpen.value = true },
+                                        wordbookCount = wordbookWords.value.size,
+                                        onOpenWordbook = { wordbookOpen.value = true },
                                         onTab = { target ->
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
@@ -233,6 +253,7 @@ class VikiHomeActivity : AnkiActivity() {
         refreshStats()
         refreshLibrary()
         refreshWeakCount()
+        refreshWordbook()
     }
 
     private fun refreshStats() {
@@ -260,6 +281,11 @@ class VikiHomeActivity : AnkiActivity() {
         lifecycleScope.launch {
             weakCount.value = withContext(Dispatchers.IO) { VikiWeak.count() }
         }
+    }
+
+    /** 词本只存在 prefs 里，读一次就够快，直接在主线程读（一行 JSON） */
+    private fun refreshWordbook() {
+        wordbookWords.value = VikiWordbook.words(this)
     }
 
     private fun refreshLibrary() {

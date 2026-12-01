@@ -44,6 +44,8 @@ fun VikiLibraryScreen(
     planCodes: Set<String>,
     weakCount: Int = 0,
     onOpenWeak: () -> Unit = {},
+    wordbookCount: Int = 0,
+    onOpenWordbook: () -> Unit = {},
     onTab: (VikiTab) -> Unit,
     onSeriesChange: (String) -> Unit,
     onQueryChange: (String) -> Unit,
@@ -73,31 +75,54 @@ fun VikiLibraryScreen(
                 color = colors.textSecondary,
             )
 
-            // 错题本胶囊（§3.4 入口之一）：有错题才显眼，没错题也留着入口
-            Surface(
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(dims.buttonCorner))
-                        .clickable(onClick = onOpenWeak),
-                shape = RoundedCornerShape(dims.buttonCorner),
-                color = if (weakCount > 0) colors.primarySoft else Color.Transparent,
-                border = androidx.compose.foundation.BorderStroke(1.dp, colors.outline),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = dims.touchMin).padding(horizontal = dims.space16),
-                    verticalAlignment = Alignment.CenterVertically,
+            // 两个本子并排：错题本（系统自动收的）在左，我的词本（用户自己收的）在右。
+            // 都是次要入口，占一行就够，别各占一整行。
+            Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
+                Surface(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(dims.buttonCorner))
+                            .clickable(onClick = onOpenWeak),
+                    shape = RoundedCornerShape(dims.buttonCorner),
+                    color = if (weakCount > 0) colors.primarySoft else Color.Transparent,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, colors.outline),
                 ) {
-                    Text(
-                        "错题本 · $weakCount 词",
-                        style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
-                        color = colors.textPrimary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        if (weakCount > 0) "拼一拼 →" else "还没有错题 →",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                        color = colors.primary,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth().heightIn(min = dims.touchMin).padding(dims.space12)) {
+                        Text(
+                            "错题本",
+                            style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                            color = colors.textPrimary,
+                        )
+                        Text(
+                            if (weakCount > 0) "$weakCount 词 · 拼一拼 →" else "还没有错题",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                            color = if (weakCount > 0) colors.primary else colors.textTertiary,
+                        )
+                    }
+                }
+                Surface(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(dims.buttonCorner))
+                            .clickable(onClick = onOpenWordbook),
+                    shape = RoundedCornerShape(dims.buttonCorner),
+                    color = if (wordbookCount > 0) colors.primarySoft else Color.Transparent,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, colors.outline),
+                ) {
+                    Column(modifier = Modifier.fillMaxWidth().heightIn(min = dims.touchMin).padding(dims.space12)) {
+                        Text(
+                            "我的词本",
+                            style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                            color = colors.textPrimary,
+                        )
+                        Text(
+                            if (wordbookCount > 0) "$wordbookCount 词 · 收藏+导入" else "还没收藏过词",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                            color = if (wordbookCount > 0) colors.primary else colors.textTertiary,
+                        )
+                    }
                 }
             }
 

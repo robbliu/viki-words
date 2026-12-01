@@ -75,6 +75,9 @@ fun VikiStudyScreen(
     order: BatchOrder,
     title: String,
     onExit: () -> Unit,
+    /** 已在「我的词本」里的词（小写）：决定卡右上角是 ☆ 还是 ★ */
+    wordbookWords: Set<String> = emptySet(),
+    onToggleWordbook: (StudyWord) -> Unit = {},
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -226,6 +229,8 @@ fun VikiStudyScreen(
                                     learnIndex += 1
                                 }
                             },
+                            wordbookWords = wordbookWords,
+                            onToggleWordbook = onToggleWordbook,
                         )
                     }
                 }
@@ -373,6 +378,8 @@ private fun LearnPanel(
     onSpeak: () -> Unit,
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
+    wordbookWords: Set<String>,
+    onToggleWordbook: (StudyWord) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -409,6 +416,19 @@ private fun LearnPanel(
             if (word.isNew) {
                 Text("新词", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
             }
+            // 收藏：只收词、不改调度；放右上角，跟「新词」标签同一行，不去挤下面的读音按钮
+            val inBook = wordbookWords.contains(word.word.lowercase())
+            Text(
+                if (inBook) "★" else "☆",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp),
+                color = if (inBook) colors.primary else colors.textTertiary,
+                modifier =
+                    Modifier
+                        .padding(start = dims.space12)
+                        .clip(CircleShape)
+                        .clickable { onToggleWordbook(word) }
+                        .padding(horizontal = 6.dp),
+            )
         }
         Spacer(Modifier.height(dims.space12))
         Text(
