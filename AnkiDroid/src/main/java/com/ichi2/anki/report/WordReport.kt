@@ -56,6 +56,8 @@ object WordReport {
         val type: String,
         val startedAt: Long,
         var lastTick: Long,
+        /** 最后一次真实触控（点选项、点喇叭、翻页都算）：只用来扣空转，不参与作答间隔 */
+        var lastTouch: Long,
         var durationMs: Long = 0,
         var newCount: Int = 0,
         var reviewCount: Int = 0,
@@ -73,7 +75,7 @@ object WordReport {
         if (existing != null && existing.type == type) return
         close(ctx, "back")
         val now = System.currentTimeMillis()
-        current = Session(id = newSessionId(now), type = type, startedAt = now, lastTick = now)
+        current = Session(id = newSessionId(now), type = type, startedAt = now, lastTick = now, lastTouch = now)
         Log.i(TAG, "session begin id=${current!!.id} type=$type")
     }
 
@@ -91,29 +93,40 @@ object WordReport {
         val gap = now - s.lastTick
         s.durationMs += if (gap > GAP_CAP_MS) GAP_CAP_MS else gap
         s.lastTick = now
+        s.lastTouch = now
         s.answerCount++
         s.correctCount += if (isCorrect) 1 else 0
         if (isNew) s.newCount++ else s.reviewCount++
     }
 
     /**
-     * 暂停计时（空闲浮层弹出时调用）：先把「到弹层这一刻」的有效时间结算进会话，再停表。
-     * 结算同样受 [GAP_CAP_MS] 单题上限约束。
-     *
-     * @param idleSkipMs 已经空转掉、不该计入的那段（浮层阈值，学习页传 30 秒）；从间隔里先扣掉
+     * 页内任意触控（点选项、点喇叭、点下一题、滑一下都算）：只刷新 [Session.lastTouch]。
+     * 触控本身就是学习动作——点喇叭说明在读这个词，所以这段间隔不能当空转扣掉。
      */
-    fun pause(
-        ctx: Context,
-        idleSkipMs: Long = 0L,
-    ) {
+    fun touch() {
+        val s = current ?: return
+        if (paused) return
+        s.lastTouch = System.currentTimeMillis()
+    }
+
+    /**
+     * 暂停计时（空闲浮层弹出时调用）：先把「到弹层这一刻」的有效时间结算进会话，再停表。
+     *
+     * 只扣「最后一次触控之后」的空转：这一段的起点是 [Session.lastTouch]，长度就是空闲阈值，
+     * 之前的作答/点喇叭/翻页时间照常计入；作答间隔本身仍受 [GAP_CAP_MS] 上限约束。
+     */
+    fun pause(ctx: Context) {
         val s = current ?: return
         if (paused) return
         val now = System.currentTimeMillis()
-        val gap = (now - s.lastTick - idleSkipMs.coerceAtLeast(0L)).coerceAtLeast(0L)
-        s.durationMs += if (gap > GAP_CAP_MS) GAP_CAP_MS else gap
+        val gap = now - s.lastTick
+        val idle = (now - s.lastTouch).coerceIn(0L, gap.coerceAtLeast(0L))
+        val valid = (gap - idle).coerceAtLeast(0L)
+        s.durationMs += if (valid > GAP_CAP_MS) GAP_CAP_MS else valid
         s.lastTick = now
+        s.lastTouch = now
         paused = true
-        Log.i(TAG, "session ${s.id} pause used=${s.durationMs}ms skip=${idleSkipMs}ms")
+        Log.i(TAG, "session ${s.id} pause gap=${gap}ms idle=${idle}ms used=${s.durationMs}ms")
     }
 
     /** 恢复计时：从当前时刻重新起算，弹层停留的时间整段丢弃 */
@@ -121,7 +134,9 @@ object WordReport {
         val s = current ?: return
         if (!paused) return
         paused = false
-        s.lastTick = System.currentTimeMillis()
+        val now = System.currentTimeMillis()
+        s.lastTick = now
+        s.lastTouch = now
         Log.i(TAG, "session ${s.id} resume")
     }
 

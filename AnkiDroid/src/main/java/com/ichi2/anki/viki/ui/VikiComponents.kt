@@ -306,7 +306,10 @@ private fun RowScope.RatingButton(
 const val VIKI_IDLE_TIMEOUT_MS = 30_000L
 
 /** 空闲守护的触控时间戳：任何落在本页根容器内的触摸都会刷新，窗口模式里别处的触控不算 */
-class VikiIdleTracker internal constructor() {
+class VikiIdleTracker internal constructor(
+    /** 每次触摸都回调一次：学习页用它同步 WordReport.lastTouch，好把「点喇叭」算成学习 */
+    private val onTouch: (() -> Unit)? = null,
+) {
     internal val last = AtomicLong(android.os.SystemClock.elapsedRealtime())
 
     fun bump() {
@@ -320,6 +323,7 @@ class VikiIdleTracker internal constructor() {
                 while (true) {
                     awaitPointerEvent(PointerEventPass.Initial)
                     bump()
+                    onTouch?.invoke()
                 }
             }
         }
@@ -328,7 +332,8 @@ class VikiIdleTracker internal constructor() {
 }
 
 @Composable
-fun rememberVikiIdleTracker(): VikiIdleTracker = androidx.compose.runtime.remember { VikiIdleTracker() }
+fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker =
+    androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
 
 /**
  * 空闲判定：连续 [timeoutMs] 没有触控就回调一次，回调后自己停下，等 [enabled] 重新变 true 才有下一次。

@@ -107,8 +107,8 @@ fun VikiStudyScreen(
     /** 答错回炉：先看一遍这个词的卡，再换一档考一次（一组里每个词只回炉一次） */
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
-    /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停 */
-    val idleTracker = rememberVikiIdleTracker()
+    /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停；触控本身也同步给计时器 */
+    val idleTracker = rememberVikiIdleTracker(onTouch = { WordReport.touch() })
     var idleDialog by remember { mutableStateOf(false) }
     // 只有新词走「看卡」阶段；复习词直接进检测，避免开卷
     var learnIndex by remember { mutableStateOf(0) }
@@ -192,7 +192,8 @@ fun VikiStudyScreen(
         tracker = idleTracker,
         enabled = !idleDialog && !confirmExit && phase != StudyPhase.DONE && phase != StudyPhase.LOADING,
         onIdle = {
-            WordReport.pause(ctx, idleSkipMs = VIKI_IDLE_TIMEOUT_MS)
+            // 只扣「最后一次触控之后」这 30 秒空转，点喇叭/翻页都算学习
+            WordReport.pause(ctx)
             idleDialog = true
         },
     )
