@@ -48,6 +48,7 @@ object WordReport {
     private const val ACK_TIMEOUT_MS = 10_000L
 
     private var current: Session? = null
+
     /** 空闲浮层弹出期间暂停计时：暂停时段一律不计入，恢复后从恢复时刻重新起算 */
     private var paused = false
 
@@ -110,6 +111,7 @@ object WordReport {
         if (paused) return
         s.lastTouch = System.currentTimeMillis()
     }
+
     /**
      * 翻卡结算：看新词卡点「下一篇」/「看完了」时调用。
      *

@@ -84,6 +84,7 @@ private data class OptionRequest(
 fun VikiSettingsScreen(
     onBack: () -> Unit,
     onOpenAdmin: (() -> Unit)? = null,
+    onImportBooks: (() -> Unit)? = null,
 ) {
     VikiTheme {
         val ctx = LocalContext.current
@@ -450,6 +451,17 @@ fun VikiSettingsScreen(
                     summary = ctx.getString(R.string.viki_keep_screen_on_summary),
                     checked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
                     onCheckedChange = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
+                )
+
+                SectionTitle("词库")
+
+                // 走系统文件选择器（SAF）：shell/文件管理器推进来的 content:// 才拿得到读权限，
+                // 直接把 /Download 里的路径塞给 AnkiDroid 会被拒
+                ValueRow(
+                    title = "导入词书",
+                    summary = "选 .apkg 文件导入，可一次多选；导完回词书页会自动刷新",
+                    value = null,
+                    onClick = { onImportBooks?.invoke() },
                 )
 
                 SectionTitle(ctx.getString(R.string.viki_cat_about))

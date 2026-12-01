@@ -1414,6 +1414,7 @@ open class Reviewer :
         (toolbar.navigationIcon as? DrawerArrowDrawable)?.color = vikiBarInk
         toolbar.overflowIcon?.mutate()?.setTint(vikiBarInk)
         toolbar.setTitleTextColor(vikiBarInk)
+
         fun tintMenuIcons(m: Menu) {
             for (i in 0 until m.size()) {
                 val item = m.getItem(i)

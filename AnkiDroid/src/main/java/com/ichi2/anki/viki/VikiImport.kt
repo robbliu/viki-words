@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：把 apkg 真正导进当前集合（SAF 选中的文件 / 手机 Download/viki 文件夹）
+package com.ichi2.anki.viki
+
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
+import anki.import_export.ImportAnkiPackageOptions
+import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.observability.undoableOp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import timber.log.Timber
+import java.io.File
+
+/** 一次批量导入的结果，给 UI 拼提示用。 */
+data class VikiImportOutcome(
+    val imported: Int = 0,
+    val skipped: Int = 0,
+    val failures: List<String> = emptyList(),
+) {
+    /** 导入结果统一文案：一句话说清新导/跳过/失败。 */
+    fun summary(): String =
+        buildString {
+            append("导入完成：新导入 $imported 本")
+            if (skipped > 0) append("，已导过跳过 $skipped 本")
+            if (failures.isNotEmpty()) {
+                append("\n")
+                append(failures.joinToString("\n"))
+            }
+        }
+}
+
+/**
+ * 为什么不用 AnkiDroid 自带的 `showImportDialog`：
+ * 那条链路要求宿主 Activity 实现 `ApkgImportResultLauncherProvider`
+ * （见 `ImportFileSelectionFragment.openImportFilePicker`），Viki 自己的设置页/首页
+ * 没有注册那个 ActivityResultLauncher，结果就是弹窗点完什么也不发生。
+ *
+ * 这里自己走：uri/文件 → cacheDir → 后端 `import_anki_package` → 记 undo。
+ * 已导过的包按「文件名 + 大小」记在 prefs 里，重复点不会重复建卡。
+ */
+object VikiImport {
+    private const val PREFS = "viki_import_prefs"
+    private const val KEY_DONE = "imported_apkg"
+
+    /** 手机上下载词书的固定目录（App 有 MANAGE_EXTERNAL_STORAGE，可直接读）。 */
+    fun downloadDir(): File = File("/storage/emulated/0/Download/viki")
+
+    /** 该目录下所有 apkg（按文件名排序，导的顺序稳定）。 */
+    fun apkgFilesIn(dir: File): List<File> =
+        dir
+            .listFiles { file -> file.isFile && file.name.endsWith(".apkg", ignoreCase = true) }
+            ?.sortedBy { it.name }
+            .orEmpty()
+
+    /** 导入一个 SAF 选中的 apkg（先拷到 cache，后端按本地路径解包）。 */
+    suspend fun importApkg(
+        context: Context,
+        uri: Uri,
+    ): String? {
+        var cached: File? = null
+        try {
+            val name = displayName(context, uri)
+            val dir = File(context.cacheDir, "viki-import").apply { mkdirs() }
+            val dest = File(dir, name)
+            cached = dest
+            withContext(Dispatchers.IO) {
+                val input =
+                    context.contentResolver.openInputStream(uri)
+                        ?: error("无法打开所选文件")
+                input.use { src -> dest.outputStream().use { src.copyTo(it) } }
+            }
+            return importFile(context, dest, dedupeKey = dest.name + ":" + dest.length())
+        } catch (e: Exception) {
+            Timber.w(e, "VikiImport: failed to import $uri")
+            return e.message?.takeIf { it.isNotBlank() } ?: "导入失败"
+        } finally {
+            cached?.delete()
+        }
+    }
+
+    /** 批量导入某目录下的 apkg，已导过的跳过。 */
+    suspend fun importFolder(
+        context: Context,
+        dir: File,
+    ): VikiImportOutcome {
+        val files = apkgFilesIn(dir)
+        var imported = 0
+        var skipped = 0
+        val failures = mutableListOf<String>()
+        files.forEach { file ->
+            val key = file.name + ":" + file.length()
+            when (val error = importFile(context, file, key)) {
+                null -> imported++
+                ALREADY_IMPORTED -> skipped++
+                else -> failures.add("${file.name}：$error")
+            }
+        }
+        return VikiImportOutcome(imported = imported, skipped = skipped, failures = failures)
+    }
+
+    const val ALREADY_IMPORTED = "已经导入过"
+
+    /** 真正调后端导一个本地 apkg 文件；已导过返回 [SKIPPED]。 */
+    suspend fun importFile(
+        context: Context,
+        file: File,
+        dedupeKey: String,
+    ): String? =
+        withContext(Dispatchers.Main) {
+            val done = doneKeys(context)
+            if (dedupeKey in done) return@withContext ALREADY_IMPORTED
+            try {
+                val response = withCol { importAnkiPackage(file.absolutePath, ImportAnkiPackageOptions.getDefaultInstance()) }
+                undoableOp { response.changes }
+                markDone(context, dedupeKey)
+                null
+            } catch (e: Exception) {
+                Timber.w(e, "VikiImport: failed to import ${file.name}")
+                e.message?.takeIf { it.isNotBlank() } ?: "导入失败"
+            }
+        }
+
+    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private fun doneKeys(context: Context): Set<String> = prefs(context).getStringSet(KEY_DONE, emptySet()).orEmpty()
+
+    private fun markDone(
+        context: Context,
+        key: String,
+    ) {
+        val prefs = prefs(context)
+        prefs.edit().putStringSet(KEY_DONE, doneKeys(context) + key).apply()
+    }
+
+    /** 取 SAF 文件显示名，保证以 .apkg 结尾（后端按扩展名解包）。 */
+    private fun displayName(
+        context: Context,
+        uri: Uri,
+    ): String {
+        val queried =
+            runCatching {
+                context.contentResolver
+                    .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                    ?.use { cursor ->
+                        if (cursor.moveToFirst()) cursor.getString(0) else null
+                    }
+            }.getOrNull()
+        val raw =
+            queried?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+                ?: "import_${System.currentTimeMillis()}.apkg"
+        return if (raw.endsWith(".apkg", ignoreCase = true)) raw else "$raw.apkg"
+    }
+}
