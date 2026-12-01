@@ -166,7 +166,17 @@ data class VikiLibrary(
     }
 
     /**
-     * 某本册的课次分布：返回 (课次, 词数)，课次升序，0（未标单元）排最后。
+     * 某本册的课次编号基准：出现 0 号课次的书是 0 起编号（蝶变小学的离线包目录 0..31，
+     * 对应第 1..32 单元）；其余书按 1 起编号。用于把原始课次换算成人看的"第 N 单元"。
+     */
+    fun unitBaseOfBook(bookCode: String): Int {
+        val book = booksByCode[bookCode] ?: return 1
+        if (book.units.size != book.entries.size || book.units.isEmpty()) return 1
+        return if (book.units.min() == 0) 0 else 1
+    }
+
+    /**
+     * 某本册的课次分布：返回 (课次, 词数)，课次升序。
      * 书不分课或 units 与 entries 不等长时返回空表，调用方据此不显示课次筛选。
      */
     fun unitCountsOfBook(bookCode: String): List<Pair<Int, Int>> {
@@ -174,9 +184,7 @@ data class VikiLibrary(
         if (book.units.size != book.entries.size || book.units.isEmpty()) return emptyList()
         val counts = LinkedHashMap<Int, Int>()
         book.units.forEach { counts[it] = (counts[it] ?: 0) + 1 }
-        return counts.entries
-            .sortedWith(compareBy({ it.key == 0 }, { it.key }))
-            .map { it.key to it.value }
+        return counts.entries.sortedBy { it.key }.map { it.key to it.value }
     }
 
     /** 词条 → 所属词书（懒建，只在搜索时用） */

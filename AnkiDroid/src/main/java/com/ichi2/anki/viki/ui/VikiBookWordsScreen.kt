@@ -40,8 +40,14 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** 课次 0 表示词表里没标单元（蝶变小学有 53 个这样的词） */
-private fun unitLabel(unit: Int): String = if (unit == 0) "未分单元" else "第 $unit 单元"
+/**
+ * 课次显示。蝶变小学的离线包按目录从 0 编号（0..31 = 第 1..32 单元），
+ * 所以按书内基准 +1 换算；北京版等按 1 编号的书，0 才表示"没标单元"。
+ */
+private fun unitLabel(
+    unit: Int,
+    base: Int,
+): String = if (unit == 0 && base == 1) "未分单元" else "第 ${unit - base + 1} 单元"
 
 /**
  * 词书详情：一册的所有词（可只看某个单元）+ 本册内搜索。
@@ -62,6 +68,7 @@ fun VikiBookWordsScreen(
 
     val all = remember(book.code, library) { library?.wordsOfBook(book.code).orEmpty() }
     val unitCounts = remember(book.code, library) { library?.unitCountsOfBook(book.code).orEmpty() }
+    val unitBase = remember(book.code, library) { library?.unitBaseOfBook(book.code) ?: 1 }
 
     val hits =
         remember(query, unit, book.code, library) {
@@ -115,7 +122,7 @@ fun VikiBookWordsScreen(
                 }
                 items(unitCounts) { (u, n) ->
                     UnitChip(
-                        label = "${unitLabel(u)} · $n",
+                        label = "${unitLabel(u, unitBase)} · $n",
                         selected = unit == u,
                         onClick = { unit = u },
                     )
@@ -128,7 +135,7 @@ fun VikiBookWordsScreen(
             Text(
                 when {
                     query.isNotBlank() -> "找到 ${hits.size} 个词"
-                    unit != null -> "${unitLabel(unit!!)} ${hits.size} 个词"
+                    unit != null -> "${unitLabel(unit!!, unitBase)} ${hits.size} 个词"
                     else -> "全书 ${all.size} 个词"
                 },
                 modifier = Modifier.weight(1f),
