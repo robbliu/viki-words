@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.viki.VikiWordbook
+import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -93,9 +95,20 @@ fun VikiBookWordsScreen(
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var favWords by remember { mutableStateOf(emptySet<String>()) }
-    LaunchedEffect(Unit) {
-        favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+    var wordbooks by remember { mutableStateOf(emptyList<Wordbook>()) }
+    // 非空时打开「这个词收在哪几本」面板
+    var pickFor by remember { mutableStateOf<VikiWord?>(null) }
+
+    suspend fun reloadWordbooks() {
+        val (words, books) =
+            withContext(Dispatchers.IO) {
+                VikiWordbook.allWords(ctx) to VikiWordbook.books(ctx)
+            }
+        favWords = words
+        wordbooks = books
     }
+
+    LaunchedEffect(Unit) { reloadWordbooks() }
 
     val all = remember(book.code, library) { library?.wordsOfBook(book.code).orEmpty() }
     val unitCounts = remember(book.code, library) { library?.unitCountsOfBook(book.code).orEmpty() }
@@ -225,22 +238,23 @@ fun VikiBookWordsScreen(
                             }
                             Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
                         }
-                        // 右半区：收进「我的词本」。整块 56dp 独立点击区，和左区互不抢
+                        // 右半区：快速收词。整块 56dp 独立点击区，和左区互不抢
+                        // 未收 → 一键收进当前词本；已收 → 打开「在哪几本」面板（可加可减）
                         val saved = favWords.contains(word.word.trim().lowercase())
                         Box(
-                            contentAlignment = Alignment.Center,
+                            contentAlignment = Alignment.CenterEnd,
                             modifier =
                                 Modifier
                                     .size(56.dp)
                                     .clip(CircleShape)
                                     .clickable {
-                                        scope.launch {
-                                            val next =
-                                                withContext(Dispatchers.IO) {
-                                                    toggleFavorite(ctx, word)
-                                                    VikiWordbook.allWords(ctx)
-                                                }
-                                            favWords = next
+                                        if (saved) {
+                                            pickFor = word
+                                        } else {
+                                            scope.launch {
+                                                withContext(Dispatchers.IO) { quickCollect(ctx, word) }
+                                                reloadWordbooks()
+                                            }
                                         }
                                     },
                         ) {
@@ -248,6 +262,8 @@ fun VikiBookWordsScreen(
                                 if (saved) "★" else "☆",
                                 style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp),
                                 color = if (saved) colors.primary else colors.textTertiary,
+                                // 星形字形自带右侧留白，补 3dp 才能和左侧单词的边距对称
+                                modifier = Modifier.offset(x = 3.dp),
                             )
                         }
                     }
@@ -263,6 +279,31 @@ fun VikiBookWordsScreen(
                 library = library,
                 unitBase = unitBase,
                 onDismiss = { detail = null },
+            )
+        }
+
+        pickFor?.let { w ->
+            WordbookPickerSheet(
+                word = w,
+                books = wordbooks,
+                onToggle = { id ->
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            val inBook =
+                                VikiWordbook.books(ctx)
+                                    .firstOrNull { it.id == id }
+                                    ?.words
+                                    ?.any { it.word.trim().equals(w.word.trim(), ignoreCase = true) } == true
+                            if (inBook) {
+                                VikiWordbook.removeWord(ctx, id, w.word)
+                            } else {
+                                VikiWordbook.toggle(ctx, id, w.word, w.cn, w.pos, w.bookCode)
+                            }
+                        }
+                        reloadWordbooks()
+                    }
+                },
+                onDismiss = { pickFor = null },
             )
         }
     }
@@ -431,19 +472,15 @@ private fun WordDetailSheet(
 }
 
 /**
- * 收藏 / 取消收藏单个词：已经在任一词本里就减掉，否则收进上次用过的那本；
- * 一本都没有时建一本「我的收藏」。只写词本，不改学习计划与调度。
+ * 一键收词：收进「当前词本」（词书页 ▾ 记住的那本），没有就建一本「我的收藏」。
+ * 已经在任一词本里就不动；只写词本，不改学习计划与调度。
  */
-private fun toggleFavorite(
+private fun quickCollect(
     ctx: Context,
     word: VikiWord,
 ) {
     val key = word.word.trim().lowercase()
-    val existing = VikiWordbook.books(ctx).firstOrNull { b -> b.words.any { it.word.trim().lowercase() == key } }
-    if (existing != null) {
-        VikiWordbook.removeWord(ctx, existing.id, word.word)
-        return
-    }
+    if (VikiWordbook.books(ctx).any { b -> b.words.any { it.word.trim().lowercase() == key } }) return
     val books = VikiWordbook.books(ctx)
     val remembered = VikiWordbook.lastBookId(ctx)
     val target =
@@ -451,4 +488,82 @@ private fun toggleFavorite(
             ?: books.firstOrNull()?.id
             ?: VikiWordbook.create(ctx, "我的收藏").id
     VikiWordbook.toggle(ctx, target, word.word, word.cn, word.pos, word.bookCode)
+}
+
+/**
+ * 「这个词收在哪几本」面板：一本一行，点一下切换，可同时收进多本。
+ * 只写词本，不改学习计划与调度。
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WordbookPickerSheet(
+    word: VikiWord,
+    books: List<Wordbook>,
+    onToggle: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = colors.surface,
+    ) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dims.cardPadding)
+                    .padding(bottom = dims.space24),
+        ) {
+            Text(
+                word.word,
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                color = colors.textPrimary,
+            )
+            Spacer(Modifier.height(dims.space4))
+            Text(
+                "可同时收进多本词本，点一下切换；只影响收藏，不影响学习进度",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                color = colors.textTertiary,
+            )
+            Spacer(Modifier.height(dims.space12))
+            if (books.isEmpty()) {
+                Text("还没有词本", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+            }
+            books.forEach { b ->
+                val inBook = b.words.any { it.word.trim().equals(word.word.trim(), ignoreCase = true) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(dims.buttonCorner))
+                            .clickable { onToggle(b.id) }
+                            .padding(horizontal = dims.space8, vertical = 14.dp),
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(b.name, style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.textPrimary)
+                        Text("${b.words.size} 个词", style = MaterialTheme.vikiType.ratingHint, color = colors.textTertiary)
+                    }
+                    Text(
+                        if (inBook) "✓ 已收" else "＋ 收进这",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                        color = if (inBook) colors.primary else colors.textTertiary,
+                    )
+                }
+            }
+            Spacer(Modifier.height(dims.space8))
+            Text(
+                "完成",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                color = colors.primary,
+                modifier =
+                    Modifier
+                        .align(Alignment.End)
+                        .clip(RoundedCornerShape(dims.buttonCorner))
+                        .clickable { onDismiss() }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+            )
+        }
+    }
 }
