@@ -3,6 +3,7 @@
 // 入口在词书页每一行的「查词」：主区域点击仍然是加入/移出学习计划，查词单独走这个角标，不抢主操作。
 package com.ichi2.anki.viki.ui
 
+import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -40,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,12 +50,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
+import com.ichi2.anki.viki.VikiWordbook
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -84,6 +89,13 @@ fun VikiBookWordsScreen(
     var unit by remember(book.code) { mutableStateOf<Int?>(null) }
     // 点词条打开的只读预览（不动任何学习状态）
     var detail by remember(book.code) { mutableStateOf<String?>(null) }
+    // 已收藏的词（任意词本），列表右侧 ☆ 的状态
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var favWords by remember { mutableStateOf(emptySet<String>()) }
+    LaunchedEffect(Unit) {
+        favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+    }
 
     val all = remember(book.code, library) { library?.wordsOfBook(book.code).orEmpty() }
     val unitCounts = remember(book.code, library) { library?.unitCountsOfBook(book.code).orEmpty() }
@@ -191,34 +203,51 @@ fun VikiBookWordsScreen(
         ) {
             items(hits, key = { "${it.bookCode}-${it.word}" }) { word ->
                 VikiCard {
-                    Box(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(dims.buttonCorner))
-                                .clickable { detail = word.word },
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        word.word,
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp),
-                                        color = colors.textPrimary,
-                                    )
-                                    if (word.pos.isNotEmpty()) {
-                                        Spacer(Modifier.width(8.dp))
-                                        Text(word.pos, style = MaterialTheme.vikiType.ratingHint, color = colors.accentBlue)
-                                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        // 左半区：点开只读预览（不动学习状态）
+                        Column(
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .clickable { detail = word.word }
+                                    .padding(vertical = 4.dp),
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    word.word,
+                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp),
+                                    color = colors.textPrimary,
+                                )
+                                if (word.pos.isNotEmpty()) {
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(word.pos, style = MaterialTheme.vikiType.ratingHint, color = colors.accentBlue)
                                 }
-                                Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
                             }
-                            // 点了看详情（只读），不写学习状态
+                            Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                        }
+                        // 右半区：收进「我的词本」。整块 56dp 独立点击区，和左区互不抢
+                        val saved = favWords.contains(word.word.trim().lowercase())
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(56.dp)
+                                    .clip(CircleShape)
+                                    .clickable {
+                                        scope.launch {
+                                            val next =
+                                                withContext(Dispatchers.IO) {
+                                                    toggleFavorite(ctx, word)
+                                                    VikiWordbook.allWords(ctx)
+                                                }
+                                            favWords = next
+                                        }
+                                    },
+                        ) {
                             Text(
-                                "›",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp),
-                                color = colors.textTertiary,
-                                modifier = Modifier.padding(start = dims.space8),
+                                if (saved) "★" else "☆",
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp),
+                                color = if (saved) colors.primary else colors.textTertiary,
                             )
                         }
                     }
@@ -399,4 +428,27 @@ private fun WordDetailSheet(
             )
         }
     }
+}
+
+/**
+ * 收藏 / 取消收藏单个词：已经在任一词本里就减掉，否则收进上次用过的那本；
+ * 一本都没有时建一本「我的收藏」。只写词本，不改学习计划与调度。
+ */
+private fun toggleFavorite(
+    ctx: Context,
+    word: VikiWord,
+) {
+    val key = word.word.trim().lowercase()
+    val existing = VikiWordbook.books(ctx).firstOrNull { b -> b.words.any { it.word.trim().lowercase() == key } }
+    if (existing != null) {
+        VikiWordbook.removeWord(ctx, existing.id, word.word)
+        return
+    }
+    val books = VikiWordbook.books(ctx)
+    val remembered = VikiWordbook.lastBookId(ctx)
+    val target =
+        books.firstOrNull { it.id == remembered }?.id
+            ?: books.firstOrNull()?.id
+            ?: VikiWordbook.create(ctx, "我的收藏").id
+    VikiWordbook.toggle(ctx, target, word.word, word.cn, word.pos, word.bookCode)
 }
