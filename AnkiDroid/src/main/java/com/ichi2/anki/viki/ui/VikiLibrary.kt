@@ -83,6 +83,33 @@ data class VikiLibrary(
 ) {
     private val booksByCode by lazy { books.associateBy { it.code } }
 
+    /** 拼写（小写）→ 词条正文，只读预览面板用 */
+    private val entriesByWord by lazy {
+        val map = HashMap<String, VikiEntry>(entries.size)
+        entries.forEach { e ->
+            val key = e.word.trim().lowercase()
+            if (key.isNotEmpty()) map.putIfAbsent(key, e)
+        }
+        map
+    }
+
+    fun entryOf(word: String): VikiEntry? = entriesByWord[word.trim().lowercase()]
+
+    /** 某本册里这个词的原始课次号；书不分课或查不到返回 null */
+    fun unitOfWord(
+        bookCode: String,
+        word: String,
+    ): Int? {
+        val book = booksByCode[bookCode] ?: return null
+        if (book.units.size != book.entries.size) return null
+        val key = word.trim().lowercase()
+        book.entries.forEachIndexed { i, idx ->
+            val e = entries.getOrNull(idx) ?: return@forEachIndexed
+            if (e.word.trim().lowercase() == key) return book.units[i]
+        }
+        return null
+    }
+
     fun seriesOf(stageId: String): List<VikiSeries> = series.filter { it.stageId == stageId }
 
     fun booksOfSeries(seriesId: String): List<VikiBook> = books.filter { it.seriesId == seriesId }

@@ -3,6 +3,8 @@
 // 入口在词书页每一行的「查词」：主区域点击仍然是加入/移出学习计划，查词单独走这个角标，不抢主操作。
 package com.ichi2.anki.viki.ui
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,17 +19,24 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,9 +45,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.CollectionManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /**
  * 课次显示。蝶变小学的离线包按目录从 0 编号（0..31 = 第 1..32 单元），
@@ -65,6 +82,8 @@ fun VikiBookWordsScreen(
     val dims = MaterialTheme.vikiDimens
     var query by remember(book.code) { mutableStateOf("") }
     var unit by remember(book.code) { mutableStateOf<Int?>(null) }
+    // 点词条打开的只读预览（不动任何学习状态）
+    var detail by remember(book.code) { mutableStateOf<String?>(null) }
 
     val all = remember(book.code, library) { library?.wordsOfBook(book.code).orEmpty() }
     val unitCounts = remember(book.code, library) { library?.unitCountsOfBook(book.code).orEmpty() }
@@ -172,25 +191,50 @@ fun VikiBookWordsScreen(
         ) {
             items(hits, key = { "${it.bookCode}-${it.word}" }) { word ->
                 VikiCard {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    word.word,
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp),
-                                    color = colors.textPrimary,
-                                )
-                                if (word.pos.isNotEmpty()) {
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(word.pos, style = MaterialTheme.vikiType.ratingHint, color = colors.accentBlue)
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(dims.buttonCorner))
+                                .clickable { detail = word.word },
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        word.word,
+                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp),
+                                        color = colors.textPrimary,
+                                    )
+                                    if (word.pos.isNotEmpty()) {
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(word.pos, style = MaterialTheme.vikiType.ratingHint, color = colors.accentBlue)
+                                    }
                                 }
+                                Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
                             }
-                            Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                            // 点了看详情（只读），不写学习状态
+                            Text(
+                                "›",
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp),
+                                color = colors.textTertiary,
+                                modifier = Modifier.padding(start = dims.space8),
+                            )
                         }
                     }
                 }
             }
             item { Spacer(Modifier.height(dims.space24)) }
+        }
+
+        detail?.let { shown ->
+            WordDetailSheet(
+                word = shown,
+                book = book,
+                library = library,
+                unitBase = unitBase,
+                onDismiss = { detail = null },
+            )
         }
     }
 }
@@ -219,5 +263,136 @@ private fun UnitChip(
             style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
             color = if (selected) Color.White else colors.textPrimary,
         )
+    }
+}
+
+/**
+ * 词条只读预览（底部面板）：配图、音标、释义、例句、发音（整词 → 音节 → 整词）、所属课次。
+ * 刻意不放「认识 / 不认识」这类按钮：这里只看不判，学习与调度仍然只发生在学习卡里。
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WordDetailSheet(
+    word: String,
+    book: VikiBook,
+    library: VikiLibrary?,
+    unitBase: Int,
+    onDismiss: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    val entry = remember(word, library) { library?.entryOf(word) }
+    val unit = remember(word, book.code, library) { library?.unitOfWord(book.code, word) }
+    val speaker = rememberVikiSpeaker()
+    val syllableText = entry?.syllable.orEmpty()
+    val chunks =
+        remember(word, syllableText) {
+            if (syllableText.isBlank()) emptyList() else splitSyllableChunks(word, syllableText)
+        }
+    var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
+
+    LaunchedEffect(word, entry) {
+        val name = entry?.image.orEmpty()
+        if (name.isBlank()) return@LaunchedEffect
+        bitmap =
+            runCatching {
+                val dir = CollectionManager.withCol { media.dir }
+                val file = File(dir, name)
+                withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
+            }.getOrNull()
+    }
+
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = colors.background) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dims.screenEdge)
+                    .padding(bottom = dims.space24)
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(dims.space12),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    word,
+                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
+                    color = colors.textPrimary,
+                    modifier = Modifier.weight(1f),
+                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(colors.primarySoft)
+                            .clickable { speaker.speakWordThenSyllables(word, syllableText, force = true) },
+                ) {
+                    Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp))
+                }
+            }
+
+            val ipa = entry?.ipa.orEmpty()
+            if (ipa.isNotBlank()) {
+                Text(ipa, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
+            }
+            if (chunks.size >= 2) {
+                Text(
+                    "音节 " + chunks.joinToString(" · "),
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                    color = colors.primaryDark,
+                    modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { speaker.speakWordThenSyllables(word, syllableText, force = true) }
+                            .padding(vertical = 4.dp),
+                )
+            }
+
+            val headLine =
+                listOfNotNull(entry?.pos?.takeIf { it.isNotBlank() }, entry?.cn?.takeIf { it.isNotBlank() })
+                    .joinToString("  ")
+            if (headLine.isNotBlank()) {
+                Text(headLine, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 24.sp), color = colors.textPrimary)
+            }
+
+            bitmap?.let { bmp ->
+                Image(
+                    bitmap = bmp,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 240.dp)
+                            .clip(RoundedCornerShape(20.dp)),
+                )
+            }
+
+            val sent = entry?.sent.orEmpty()
+            if (sent.isNotBlank()) {
+                Text(sent, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp), color = colors.textPrimary)
+                val sentCn = entry?.sentCn.orEmpty()
+                if (sentCn.isNotBlank()) {
+                    Text(sentCn, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp), color = colors.textSecondary)
+                }
+            }
+
+            val en = entry?.en.orEmpty()
+            if (en.isNotBlank()) {
+                Text(en, style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = colors.textTertiary)
+            }
+
+            Spacer(Modifier.height(dims.space4))
+            Text(
+                buildString {
+                    append("收录于《${book.title}》")
+                    unit?.let { append(" · ${unitLabel(it, unitBase)}") }
+                    append("　·　只读预览，不改变学习进度")
+                },
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                color = colors.textTertiary,
+            )
+        }
     }
 }
