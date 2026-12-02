@@ -14,9 +14,11 @@
 
 **音频**
 - 双口音两套：美音 `en-US-AriaNeural`、英音 `en-GB-SoniaNeural`，语速 `-15%`
-- **mp3 96 kbps、单声道、24 kHz**（ffmpeg `-b:a 96k -ac 1` 转码）
+- **mp3 96 kbps、单声道、24 kHz**（ffmpeg `-b:a 96k -ac 1 -ar 24000` 转码）
 - 落点 `assets/audio/{us,uk}/<slug>.mp3`，slug = 词条小写、非字母数字转下划线
-- 单条约 22 KB，全库 1257 词×2 ≈ 55 MB；每条必须用 `ffprobe` 校验 `24000,1,96000`
+- **TTS 直出必须裁静音**：首留 30ms、尾留 40ms（`docs/viki/tools/trim_audio_silence.py`，阈值 -45dB）
+- 验收：单词（单条词，不含短语/专名）≤ 1.5s、音节片段 ≤ 1.4s；超出的先看是不是短语，再决定重裁
+- 单条约 20 KB，全库 1257 词×2 ≈ 55 MB；每条必须用 `ffprobe` 校验 `24000,1,96000`
 
 **校验口径**
 - 只要有一批素材的参数与本标准不符，**整体按本标准重刷**，不做局部兼容。
@@ -43,7 +45,7 @@
 | 词形变化表 | `AnkiDroid/src/main/assets/word_forms.json`（164 条） |
 | 基础词图片 | `AnkiDroid/src/main/assets/base/images/<word>.webp` |
 | 词条音频 | `AnkiDroid/src/main/assets/audio/{us,uk}/<slug>.mp3` + `audio/manifest.json` |
-| 生成脚本 | `tools/make_base_words.py`、`make_word_forms.py`、`fill_syllables.py`、`fill_ipa_bj.py`、`fill_examples.py`、`build_apkg_all.py`、`build_audio.py` |
+| 生成脚本 | `tools/make_base_words.py`、`make_word_forms.py`、`fill_syllables.py`、`fill_ipa_bj.py`、`fill_examples.py`、`build_apkg_all.py`、`build_audio.py`、`trim_audio_silence.py`（裁静音） |  
 
 ## 2. 标准流程（七步）
 
@@ -109,19 +111,28 @@
 - 产出：512×512 webp，quality 82，单张约 11–15 KB；脚本自动扫描目录回填 `image` 字段，禁手写清单。
 - 质量红线：部位特写必须**指向明确**（`neck` 要加箭头）；易混概念必须能一眼区分（`morning` 明亮放射光 vs `evening` 灰调晚霞）。
 
-### 第 7 步：音频
-- 双口音各一套：美音 `en-US-AriaNeural`、英音 `en-GB-SoniaNeural`，语速 `-15%`（低年级偏慢）。
-- 规格：**mp3 96 kbps 单声道**，落点 `audio/{us,uk}/<slug>.mp3`，文件名用词条小写 + 下划线，短语同样处理。
-- App 默认两套都带，**设置里可切换口音**。
-- 脚本断点续传，失败重试 3 次；跑完产出 `audio/manifest.json`（word → us/uk 路径）。
-- 成本参考：单条约 22 KB，2180 条 ≈ 47 MB，注意安装包体积，必要时改按需下载包。
+### 第 7 步：音频（整词语音 + 音节片段 + 裁静音，**固定四道工序**）
+
+1. **整词读音**：edge-tts 生成 `audio/{us,uk}/<slug>.mp3`（`tools/build_audio.py` / `gen_audio.py`），语速 `-15%`，双口音各一套，断点续传、失败重试 3 次。
+2. **音节片段**：按库里的 `syl` 字段（连字符拆分，拼回要与单词全等）生成 `audio/syl/<slug>.mp3`，`gen_syl_audio.py`；**只生成新增片段**，靠 `manifest.json` 的 `syllables` 表判重；缺任何一个片段，App 会整条回落系统 TTS，所以必须 100% 覆盖。
+3. **裁静音**：TTS 直出会自带 0.5–1.0s 尾部静音，单音节片段尤其明显，逐音节跟读会拖着走。统一跑
+   `python docs/viki/tools/trim_audio_silence.py <目录> --jobs 8`（首 30ms / 尾 40ms 余量，-45dB 阈值），
+   就地覆盖前先 `--backup` 留底；输出 JSON 里的 `trimmed / skipped / seconds_before / seconds_after` 记进交付说明。
+4. **校验**：`ffprobe` 抽 3 条确认 `24000 Hz, mono, 96 kb/s`；再核对
+   - 单词音频：`ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致，词条覆盖 100%
+   - 音节片段：`manifest.json` 的 `syllables` 条数 = `ls audio/syl | wc -l`，无缺失文件
+   - 时长：单词 ≤ 1.5s、音节片段 ≤ 1.4s（短语/专名按实际长度），超标的列清单重裁
+
+- App 默认两套口音都带，**设置里可切换口音**。
+- 成本参考：单词单条约 20 KB、音节片段约 8 KB；全库音频合计约 60 MB，注意安装包体积。
+- 工具链：本机 `ffmpeg` 用 `C:\Users\robb\opt\ffmpeg\ffmpeg.exe`（pip `imageio-ffmpeg` 的静态包即可，无需装完整版）；脚本按 PATH → 该路径 → `imageio_ffmpeg` 依次找。
 
 ## 3. 交付前校验清单
 
 1. `base_words.json` 的 `count` 与 `items` 实际数一致。
 2. 每个词 `ipa / syllable / image / audio` 四字段覆盖率打印出来，缺的列清单。
 3. 图片：`ls assets/base/images/*.webp | wc -l` 与「有多少词有 image 值」一致；抽查 10 张无文字、无边框。
-4. 音频：`ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；随便抽 3 条 `ffprobe` 确认 96 kbps 单声道。
+4. 音频：`ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；随便抽 3 条 `ffprobe` 确认 96 kbps 单声道；音节片段 `manifest.syllables` 与 `audio/syl` 文件数一致；单词 ≤1.5s、片段 ≤1.4s（超标说明没裁静音）。
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
 6. 打包装 `/`（force）后，按前一条记录的真机自检流程跑一遍，再交付。
 
