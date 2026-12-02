@@ -12,6 +12,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -290,7 +292,8 @@ fun VikiBookWordsScreen(
                     scope.launch {
                         withContext(Dispatchers.IO) {
                             val inBook =
-                                VikiWordbook.books(ctx)
+                                VikiWordbook
+                                    .books(ctx)
                                     .firstOrNull { it.id == id }
                                     ?.words
                                     ?.any { it.word.trim().equals(w.word.trim(), ignoreCase = true) } == true
@@ -340,7 +343,7 @@ private fun UnitChip(
  * 词条只读预览（底部面板）：配图、音标、释义、例句、发音（整词 → 音节 → 整词）、所属课次。
  * 刻意不放「认识 / 不认识」这类按钮：这里只看不判，学习与调度仍然只发生在学习卡里。
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun WordDetailSheet(
     word: String,
@@ -407,16 +410,31 @@ private fun WordDetailSheet(
                 Text(ipa, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
             }
             if (chunks.size >= 2) {
-                Text(
-                    "音节 " + chunks.joinToString(" · "),
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                    color = colors.primaryDark,
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { speaker.speakWordThenSyllables(word, syllableText, force = true) }
-                            .padding(vertical = 4.dp),
-                )
+                // 点单个音节只读这一个片段，点上方喇叭才走「整词 → 音节 → 整词」
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(dims.space8),
+                    verticalArrangement = Arrangement.spacedBy(dims.space4),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "音节",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.textSecondary,
+                    )
+                    chunks.forEach { chunk ->
+                        Text(
+                            chunk,
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                            color = colors.primaryDark,
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(colors.primarySoft)
+                                    .clickable { speaker.speakSyllable(chunk) }
+                                    .padding(horizontal = 10.dp, vertical = 3.dp),
+                        )
+                    }
+                }
             }
 
             val headLine =

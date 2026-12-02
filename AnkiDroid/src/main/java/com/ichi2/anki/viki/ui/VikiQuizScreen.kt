@@ -2009,7 +2009,7 @@ private fun SpellBoxes(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(CircleShape)
-                                    .clickable(enabled = enabled) { speaker.speak(chunk, force = true) }
+                                    .clickable(enabled = enabled) { speaker.speakSyllable(chunk) }
                                     .padding(vertical = 2.dp),
                         ) {
                             Box(

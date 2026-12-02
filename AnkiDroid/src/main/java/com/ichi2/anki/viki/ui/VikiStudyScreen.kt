@@ -14,6 +14,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -262,6 +264,7 @@ fun VikiStudyScreen(
                                 word = word,
                                 title = title,
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
+                                onSpeakChunk = { chunk -> speaker.speakSyllable(chunk) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
                                 onNext = {
                                     // 翻卡算一次学习动作：结算看这一张卡的时长（同样 60 秒封顶）
@@ -530,11 +533,13 @@ fun VikiStudyScreen(
 private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 
 /** 学习卡：正面词 + 音标 + 发音，点「看释义」翻出中文/词性/例句/图。 */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LearnPanel(
     word: StudyWord,
     title: String,
     onSpeak: () -> Unit,
+    onSpeakChunk: (String) -> Unit,
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     wordbookWords: Set<String>,
@@ -617,25 +622,33 @@ private fun LearnPanel(
                 if (ipaText.isNotBlank()) {
                     Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
                 }
-                // 音节：能拆才显示（Mon · day），点一下重走「整词→音节→整词」
+                // 音节：能拆才显示（Mon · day）；点哪个音节只读哪一个，整词跟读走下方喇叭
                 val chunkList = splitSyllableChunks(word.word, word.syllable)
                 if (chunkList.size >= 2) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier =
-                            Modifier
-                                .padding(top = dims.space4)
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable { onSpeak() }
-                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(dims.space4),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = dims.space4),
                     ) {
-                        Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
-                        Spacer(Modifier.width(6.dp))
                         Text(
-                            "音节 " + chunkList.joinToString(" · "),
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                            color = colors.primaryDark,
+                            "音节",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                            color = colors.textSecondary,
                         )
+                        chunkList.forEach { chunk ->
+                            Text(
+                                chunk,
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                color = colors.primaryDark,
+                                modifier =
+                                    Modifier
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(colors.primarySoft)
+                                        .clickable { onSpeakChunk(chunk) }
+                                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.height(dims.space12))

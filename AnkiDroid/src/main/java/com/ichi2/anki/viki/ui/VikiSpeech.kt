@@ -32,7 +32,7 @@ private const val TAG = "VikiSpeech"
 private const val SEQ_UTTERANCE = "viki-syllable-seq"
 
 /** 音节片段之间的静默间隔（毫秒），太紧凑会糊成一串 */
-private const val SYLLABLE_GAP_MS = 180L
+private const val SYLLABLE_GAP_MS = 90L
 
 /**
  * 把 `Mon-day` 拆成 [Mon, day]。
@@ -298,6 +298,29 @@ class VikiSpeaker(
     private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
 
     /**
+     * 只读一个音节片段（如 `ing`）：优先内置片段音频，没片段音频再退回 TTS。
+     * 用于「点哪个音节听哪个」，不触发整词跟读序列。
+     */
+    fun speakSyllable(
+        chunk: String,
+        force: Boolean = true,
+    ) {
+        if (chunk.isBlank()) return
+        if (!force && !autoSoundEnabled()) return
+        val path = bundledSyllables[chunk.lowercase(Locale.US)]
+        if (path != null && playAudio(path, "syl:$chunk", rate())) return
+        val engine = tts
+        if (engine == null || !ready) {
+            pending = chunk to force
+            Log.i(TAG, "not ready, pending syllable '$chunk'")
+            return
+        }
+        runCatching { engine.setSpeechRate(rate()) }
+        val result = engine.speak(chunk, TextToSpeech.QUEUE_FLUSH, null, "viki-syl-${chunk.hashCode()}")
+        Log.i(TAG, "speak syllable '$chunk' result=$result")
+    }
+
+    /**
      * 逐块播音节片段音频，块间留 [SYLLABLE_GAP_MS] 静默，全部播完回调。
      * 只要有任何一块缺音频就返回 false，交给调用方走 TTS。
      */
@@ -322,9 +345,85 @@ class VikiSpeaker(
             onDone()
             return true
         }
-        return playAudio(paths[index], label(index), rate) {
-            mainHandler.postDelayed({ playChain(paths, index + 1, rate, onDone, label) }, SYLLABLE_GAP_MS)
+        return playSequential(paths, index, 0, rate, onDone, label)
+    }
+
+    /** 双缓冲播放器：音节连播时轮换两台，当前块还在响就把下一块 prepare 好，省掉块间的解码准备空档 */
+    private val slotPlayers = arrayOfNulls<MediaPlayer>(2)
+    private val slotPath = arrayOfNulls<String>(2)
+
+    private fun slotPrepare(
+        slot: Int,
+        path: String,
+        rate: Float,
+    ): MediaPlayer? =
+        runCatching {
+            val mp = slotPlayers[slot] ?: MediaPlayer().also { slotPlayers[slot] = it }
+            if (slotPath[slot] == path) {
+                // 同一段已经 prepare 过，倒回开头直接播
+                mp.seekTo(0)
+                return mp
+            }
+            val fd: AssetFileDescriptor = appContext.assets.openFd(path)
+            mp.reset()
+            slotPath[slot] = null
+            fd.use { mp.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            mp.prepare()
+            mp.applyRate(rate)
+            slotPath[slot] = path
+            mp
+        }.getOrElse {
+            Log.w(TAG, "slot prepare failed '$path': ${it.message}")
+            null
         }
+
+    private fun playSequential(
+        paths: List<String>,
+        index: Int,
+        slot: Int,
+        rate: Float,
+        onDone: () -> Unit,
+        label: (Int) -> String,
+    ): Boolean {
+        if (index >= paths.size) {
+            onDone()
+            return true
+        }
+        val mp = slotPrepare(slot, paths[index], rate) ?: return false
+        // 趁这一块还在响，先把下一块准备好
+        if (index + 1 < paths.size) slotPrepare(1 - slot, paths[index + 1], rate)
+        mp.start()
+        Log.i(TAG, "play bundled '${label(index)}' <- ${paths[index]} x$rate")
+        // 按音频时长自己排下一块：等系统 completion 回调会多出 0.6s 左右的空档
+        val duration = mp.duration.takeIf { it > 0 }
+        if (duration != null) {
+            mainHandler.postDelayed(
+                {
+                    if (index + 1 >= paths.size) {
+                        onDone()
+                    } else if (!playSequential(paths, index + 1, 1 - slot, rate, onDone, label)) {
+                        onDone()
+                    }
+                },
+                duration.toLong() + SYLLABLE_GAP_MS,
+            )
+            return true
+        }
+        // 少数机型拿不到时长：退回「播完回调」的串法
+        mp.setOnCompletionListener { done ->
+            done.setOnCompletionListener(null)
+            if (index + 1 >= paths.size) {
+                onDone()
+            } else {
+                mainHandler.postDelayed(
+                    {
+                        if (!playSequential(paths, index + 1, 1 - slot, rate, onDone, label)) onDone()
+                    },
+                    SYLLABLE_GAP_MS,
+                )
+            }
+        }
+        return true
     }
 
     /** 内置音频：manifest 里 word -> us/uk 资源路径；按音色偏好取，缺失用另一版。 */
@@ -372,34 +471,58 @@ class VikiSpeaker(
         return playAudio(path, text, rate, onDone)
     }
 
-    /** 播一个 assets 下的音频文件；成功返回 true。 */
+    /**
+     * 播一个 assets 下的音频文件；成功返回 true。
+     * 复用同一个 MediaPlayer（reset 而不是 release 重建），音节连播时能省掉每次 0.6s 左右的音轨重建开销。
+     */
     private fun playAudio(
         path: String,
         label: String,
         rate: Float,
         onDone: (() -> Unit)? = null,
-    ): Boolean =
-        runCatching {
+    ): Boolean {
+        val reuse =
+            runCatching {
+                val mp = player ?: MediaPlayer().also { player = it }
+                val fd: AssetFileDescriptor = appContext.assets.openFd(path)
+                mp.reset()
+                fd.use { mp.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+                mp.setOnCompletionListener { done ->
+                    if (player === done) done.setOnCompletionListener(null)
+                    onDone?.invoke()
+                }
+                mp.prepare()
+                mp.applyRate(rate)
+                mp.start()
+            }.isSuccess
+        if (reuse) {
+            Log.i(TAG, "play bundled '$label' <- $path x$rate")
+            return true
+        }
+        // 复用失败（个别机型 reset 后 setDataSource 会报错）：退回「每次新建」
+        return runCatching {
             runCatching { player?.release() }
             player =
                 MediaPlayer().apply {
                     val fd: AssetFileDescriptor = appContext.assets.openFd(path)
                     fd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
-                    setOnCompletionListener { mp ->
-                        runCatching { mp.release() }
-                        if (player === mp) player = null
+                    setOnCompletionListener { done ->
+                        if (player === done) player = null
                         onDone?.invoke()
                     }
                     prepare()
                     applyRate(rate)
                     start()
                 }
-            Log.i(TAG, "play bundled '$label' <- $path x$rate")
+            Log.i(TAG, "play bundled '$label' <- $path x$rate (fresh player)")
             true
         }.getOrElse {
             Log.w(TAG, "bundled play failed '$label': ${it.message}, fallback TTS")
+            runCatching { player?.release() }
+            player = null
             false
         }
+    }
 
     /** 变速：Android 6 起支持；个别机型不支持就按原速播，不影响出声。 */
     private fun MediaPlayer.applyRate(rate: Float) {
@@ -428,6 +551,11 @@ class VikiSpeaker(
         tts = null
         runCatching { player?.release() }
         player = null
+        slotPlayers.forEachIndexed { i, mp ->
+            runCatching { mp?.release() }
+            slotPlayers[i] = null
+            slotPath[i] = null
+        }
     }
 }
 
