@@ -388,9 +388,13 @@ private fun WordDetailSheet(
                 buildString {
                     append("收录于《${book.title}》")
                     unit?.let { append(" · ${unitLabel(it, unitBase)}") }
-                    append("　·　只读预览，不改变学习进度")
                 },
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                color = colors.textTertiary,
+            )
+            Text(
+                "只读预览，不改变学习进度",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
                 color = colors.textTertiary,
             )
         }
