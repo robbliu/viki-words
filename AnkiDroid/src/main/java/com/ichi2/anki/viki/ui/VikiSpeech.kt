@@ -268,8 +268,57 @@ class VikiSpeaker(
             Unit
         }
         // 有内置音频先播整词，音频播完接音节；没有就直接音节→回读整词
-        if (!playBundled(word, accent(), r, onDone = sayChunks)) {
+        // 整词播的这 1 秒里顺手把前两块音节 prepare 好，音节序列起播不用再等解码
+        prewarmChunks(chunks, r)
+        if (!playBundledByDuration(word, accent(), r, sayChunks)) {
             sayChunks()
+        }
+    }
+
+    /**
+     * 播内置整词并按「音频时长」而不是 completion 回调来衔接下一段。
+     * 这台机器上 MediaPlayer 的 completion 回调会比真实播完晚 ~0.6s，用它串音节会多出一截空白。
+     */
+    private fun playBundledByDuration(
+        text: String,
+        accent: String,
+        rate: Float,
+        onDone: () -> Unit,
+    ): Boolean {
+        val pair =
+            bundled[text]
+                ?: bundled.entries
+                    .firstOrNull { it.key.equals(text, ignoreCase = true) }
+                    ?.value
+                ?: return false
+        val path =
+            if (accent == "uk") {
+                pair.second ?: pair.first
+            } else {
+                pair.first ?: pair.second
+            } ?: return false
+        if (!playAudio(path, text, rate)) return false
+        val mp = player
+        val duration = mp?.duration?.takeIf { it > 0 }
+        if (duration != null) {
+            mainHandler.postDelayed(onDone, duration.toLong())
+        } else {
+            mp?.setOnCompletionListener { onDone() }
+        }
+        return true
+    }
+
+    /** 预加载前两块音节片段（双缓冲的两个槽位），失败不影响后续走 TTS */
+    private fun prewarmChunks(
+        chunks: List<String>,
+        rate: Float,
+    ) {
+        if (chunks.isEmpty()) return
+        runCatching {
+            chunks.take(2).forEachIndexed { slot, chunk ->
+                val path = bundledSyllables[chunk.lowercase(Locale.US)] ?: return@forEachIndexed
+                slotPrepare(slot, path, rate)
+            }
         }
     }
 
