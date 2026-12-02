@@ -264,7 +264,7 @@ fun VikiStudyScreen(
                                 word = word,
                                 title = title,
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
-                                onSpeakChunk = { chunk -> speaker.speakSyllable(chunk) },
+                                onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
                                 onNext = {
                                     // 翻卡算一次学习动作：结算看这一张卡的时长（同样 60 秒封顶）
@@ -539,7 +539,7 @@ private fun LearnPanel(
     word: StudyWord,
     title: String,
     onSpeak: () -> Unit,
-    onSpeakChunk: (String) -> Unit,
+    onSpeakChunk: (String, Int) -> Unit,
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     wordbookWords: Set<String>,
@@ -636,7 +636,7 @@ private fun LearnPanel(
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                             color = colors.textSecondary,
                         )
-                        chunkList.forEach { chunk ->
+                        chunkList.forEachIndexed { idx, chunk ->
                             Text(
                                 chunk,
                                 style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
@@ -645,7 +645,7 @@ private fun LearnPanel(
                                     Modifier
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(colors.primarySoft)
-                                        .clickable { onSpeakChunk(chunk) }
+                                        .clickable { onSpeakChunk(chunk, idx) }
                                         .padding(horizontal = 10.dp, vertical = 3.dp),
                             )
                         }

@@ -12,13 +12,17 @@
 - 暖橙主色 #FF8A3D、底色 #FFF8F0、扁平矢量、圆角、主体居中 70%、无边框、无文字（数字/星期类例外见 6.2）
 - 人物一律套用 6.1 的四张真人参考（小女孩 / 小男孩 / 成年男子 / 成年女子），同角色全库同一张脸
 
-**音频**
-- 双口音两套：美音 `en-US-AriaNeural`、英音 `en-GB-SoniaNeural`，语速 `-15%`
-- **mp3 96 kbps、单声道、24 kHz**（ffmpeg `-b:a 96k -ac 1 -ar 24000` 转码）
-- 落点 `assets/audio/{us,uk}/<slug>.mp3`，slug = 词条小写、非字母数字转下划线
-- **TTS 直出必须裁静音**：首留 30ms、尾留 40ms（`docs/viki/tools/trim_audio_silence.py`，阈值 -45dB）
-- 验收：单词（单条词，不含短语/专名）≤ 1.5s、音节片段 ≤ 1.4s；超出的先看是不是短语，再决定重裁
-- 单条约 20 KB，全库 1257 词×2 ≈ 55 MB；每条必须用 `ffprobe` 校验 `24000,1,96000`
+**音频（2026-12 起：Kokoro 引擎，定版）**
+- 引擎：`kokoro-onnx 0.6.1` + `kokoro-v1.0.onnx`（82M，opset 20）+ `voices-v1.0.bin`，模型与音色都在 `C:\Users\robb\opt\kokoro\`
+- 必须在独立 venv 里跑：`C:\Users\robb\opt\kokoro\venv\Scripts\python.exe`（`onnxruntime 1.19.2`）。主环境 ORT 1.16.3 只支持到 opset 19，加载不了这个模型
+- 音色：美音 `af_heart`、英音 `bf_emma`（英音必须传 `lang="en-gb"` 重新音素化）
+- 一律 `is_phonemes=True` 直接喂 IPA，**不经过 G2P 猜读音**（这是 `ni` 被读成「N-I」的根因）
+- 参数：整词 speed 1.0；音节片段 speed 0.92；`trim=True`（模型自带首尾裁切，不再跑外部裁静音脚本）
+- **mp3 64 kbps、单声道、24 kHz**（`-b:a 64k -ac 1 -ar 24000`）
+- 落点：整词 `assets/audio/{us,uk}/<slug>.mp3`；音节 `assets/audio/syl/<slug>_<i>.mp3`
+- 音节键是**「词 + 序号」**，不是片段字符串：同一个拼写片段在不同词里读音不同（`re` 在 `record` / `rent`），旧的片段键方案必然串音
+- 验收：整词 ≤ 1.5s、音节片段 ≤ 1.4s；每条 `ffprobe` 校验 `24000,1,64000`
+- 成本：整词约 6–12 KB、音节片段约 5–8 KB，全库合计约 65 MB
 
 **校验口径**
 - 只要有一批素材的参数与本标准不符，**整体按本标准重刷**，不做局部兼容。
@@ -111,28 +115,37 @@
 - 产出：512×512 webp，quality 82，单张约 11–15 KB；脚本自动扫描目录回填 `image` 字段，禁手写清单。
 - 质量红线：部位特写必须**指向明确**（`neck` 要加箭头）；易混概念必须能一眼区分（`morning` 明亮放射光 vs `evening` 灰调晚霞）。
 
-### 第 7 步：音频（整词语音 + 音节片段 + 裁静音，**固定四道工序**）
+### 第 7 步：音频（Kokoro 音素合成，**固定四道工序**）
 
-1. **整词读音**：edge-tts 生成 `audio/{us,uk}/<slug>.mp3`（`tools/build_audio.py` / `gen_audio.py`），语速 `-15%`，双口音各一套，断点续传、失败重试 3 次。
-2. **音节片段**：按库里的 `syl` 字段（连字符拆分，拼回要与单词全等）生成 `audio/syl/<slug>.mp3`，`gen_syl_audio.py`；**只生成新增片段**，靠 `manifest.json` 的 `syllables` 表判重；缺任何一个片段，App 会整条回落系统 TTS，所以必须 100% 覆盖。
-3. **裁静音**：TTS 直出会自带 0.5–1.0s 尾部静音，单音节片段尤其明显，逐音节跟读会拖着走。统一跑
-   `python docs/viki/tools/trim_audio_silence.py <目录> --jobs 8`（首 30ms / 尾 40ms 余量，-45dB 阈值），
-   就地覆盖前先 `--backup` 留底；输出 JSON 里的 `trimmed / skipped / seconds_before / seconds_after` 记进交付说明。
-4. **校验**：`ffprobe` 抽 3 条确认 `24000 Hz, mono, 96 kb/s`；再核对
-   - 单词音频：`ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致，词条覆盖 100%
-   - 音节片段：`manifest.json` 的 `syllables` 条数 = `ls audio/syl | wc -l`，无缺失文件
-   - 时长：单词 ≤ 1.5s、音节片段 ≤ 1.4s（短语/专名按实际长度），超标的列清单重裁
+1. **音素化**：`Kokoro.tokenizer.phonemize()` 出 IPA（美音默认、英音传 `lang="en-gb"`），再做归一化 `tʃ→ʧ`、`dʒ→ʤ`、`ɾ→t`。**禁止**直接把 `ni / ty / ter` 这种字母串丢给 TTS。
+2. **切音节 = 按「词库拼写分段」切，不是按音系规则切**（`bcz\syl_align.py` 的 `split_by_spelling(word, phonemes, chunks)`）
+   - 分段来源：库里 `syl` 字段的拼写段（`experience` → `ex|pe|ri|ence`）。段数必须与拼写段数一致，音系规则（最长合法 onset）会切出段数不符的结果，已废弃。
+   - 算法：①按分段各自切字母（二合字母 `th/ea/oo/...` **绝不跨段**）②`bcz\syl_grapheme.py` 的 LTS 表 + DP 把「整词字母」对齐到「整词音素」③字母边界换算成音素切点，约束：不切在重音符号后、不劈开两个非央元音，越界就就近吸附 ④末段片段层把 `ɾ→t`、`ʔ→t`。
+   - **禁止**拿片段单独跑 G2P（`ty` 会被当独立词读成 `taɪ`、`ni` 读成 `naɪ`）；必须整词音素化后按对齐结果切。
+   - 为什么要把 `ɾ→t`：Kokoro 会把词内间元音的 /t/ 闪音化成 `ɾ`（`ty`=ɾi、`ter`=ɾɚ），整词连读没问题，孤立片段听起来像 "dy"，必须归一化；整词音频不做此处理。
+   - 黄金样例（改动切分逻辑后必须逐字对得上）：`experience=ɛks|pˈiə|ɹɪ|əns`、`university=jˌuː|nɪ|vˈɜː|sᵻ|ti`、`theatre=θˈi|ətɚ`、`watermelon=wˈɔː|tɚ|mˌɛl|ən`、`computer=kəm|pjˈuːt|ɚ`、`emergency=ɪ|mˈɜː|ʤənsi`。
+3. **合成**：逐音节 `create(syl_ipa, voice, speed=0.92, is_phonemes=True, trim=True)`；整词 `create(word_ipa, voice, speed=1.0)`；ffmpeg 转 64k/24k/mono。
+   - 产物 `audio/syl/<slug>_<i>.mp3`，并写进 `manifest.json` 的 `wordSyllables[词小写] = ["audio/syl/<slug>_0.mp3", ...]`
+   - 含空格（短语）或全大写（缩写）的词只做整词，不做音节段
+4. **校验（fail-closed，过不了不许合并、不许出包）**：
+   - **先跑 `python bcz\audit_syl.py`**（用 kokoro 的 venv），五条全库断言：段数 == 拼写段数；各段音素拼起来逐字符等于整词音素串（仅允许 `ɾ→t`/`ʔ→t` 归一化）；无空段；片段里不得残留 `ɾ`/`ʔ`；各段字母拼起来等于整词字母。外加 10 词黄金回归。**退出码非 0 就停，修完再往下**，报告落 `bcz\audit_syl.json`。
+   - 生成脚本 `kk_batch.py` 会因文件占用（`PermissionError`）漏词，合并后必须核对 `bad` 列表；漏的词用 `bcz\kk_fix.py <word...>` 补，补完 `sylmap_fix.jsonl` 会被 `kk_merge2.py` 一起读入。
+   - `manifest.wordSyllables` 的每个路径都在文件系统里存在；`ls audio/syl | wc -l` = 数组条目总数
+   - `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致，覆盖所有词条
+   - 抽 5 条整词、5 条音节 `ffprobe`：`24000 Hz, mono, 64 kb/s`
+   - 时长：整词 ≤ 1.5s、音节 ≤ 1.4s；超 1.4s 的多为短语或专名，列清单人工看
+   - **听检**：随机抽 10 个多音节词，逐段听音节，确认没有「字母串读音」和段首多余爆破音
 
-- App 默认两套口音都带，**设置里可切换口音**。
-- 成本参考：单词单条约 20 KB、音节片段约 8 KB；全库音频合计约 60 MB，注意安装包体积。
-- 工具链：本机 `ffmpeg` 用 `C:\Users\robb\opt\ffmpeg\ffmpeg.exe`（pip `imageio-ffmpeg` 的静态包即可，无需装完整版）；脚本按 PATH → 该路径 → `imageio_ffmpeg` 依次找。
+- 批量脚本：`bcz\kk_batch.py <shard> <N>`（多进程分片、按文件断点续跑、每片输出 `sylmap_<shard>.jsonl`）；单调试用 `bcz\kk_gen.py`（支持 `KK_SYL`/`KK_WORD`/`KK_TAG` 环境变量）。
+- App 侧衔接：`VikiSpeech` 用 `wordSyllables` 查「词 + 序号」，`SYLLABLE_GAP_MS = 90`，按每段 `MediaPlayer.duration` 排下一段，不依赖 completion 回调。
+- 工具链：`ffmpeg` 用 `C:\Users\robb\opt\ffmpeg\ffmpeg.exe`。
 
 ## 3. 交付前校验清单
 
 1. `base_words.json` 的 `count` 与 `items` 实际数一致。
 2. 每个词 `ipa / syllable / image / audio` 四字段覆盖率打印出来，缺的列清单。
 3. 图片：`ls assets/base/images/*.webp | wc -l` 与「有多少词有 image 值」一致；抽查 10 张无文字、无边框。
-4. 音频：`ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；随便抽 3 条 `ffprobe` 确认 96 kbps 单声道；音节片段 `manifest.syllables` 与 `audio/syl` 文件数一致；单词 ≤1.5s、片段 ≤1.4s（超标说明没裁静音）。
+4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 ≤1.5s、音节 ≤1.4s。
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
 6. 打包装 `/`（force）后，按前一条记录的真机自检流程跑一遍，再交付。
 

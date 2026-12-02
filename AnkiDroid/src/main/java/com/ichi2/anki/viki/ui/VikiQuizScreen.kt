@@ -1998,7 +1998,7 @@ private fun SpellBoxes(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 var offset = 0
-                chunks.forEach { chunk ->
+                chunks.forEachIndexed { idx, chunk ->
                     val start = offset
                     offset += chunk.length
                     Column(modifier = Modifier.weight(chunk.length.toFloat())) {
@@ -2009,7 +2009,7 @@ private fun SpellBoxes(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(CircleShape)
-                                    .clickable(enabled = enabled) { speaker.speakSyllable(chunk) }
+                                    .clickable(enabled = enabled) { speaker.speakSyllable(chunk, word, idx) }
                                     .padding(vertical = 2.dp),
                         ) {
                             Box(

@@ -421,7 +421,7 @@ private fun WordDetailSheet(
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                         color = colors.textSecondary,
                     )
-                    chunks.forEach { chunk ->
+                    chunks.forEachIndexed { idx, chunk ->
                         Text(
                             chunk,
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
@@ -430,7 +430,7 @@ private fun WordDetailSheet(
                                 Modifier
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(colors.primarySoft)
-                                    .clickable { speaker.speakSyllable(chunk) }
+                                    .clickable { speaker.speakSyllable(chunk, word, idx) }
                                     .padding(horizontal = 10.dp, vertical = 3.dp),
                         )
                     }

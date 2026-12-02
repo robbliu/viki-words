@@ -246,7 +246,7 @@ class VikiSpeaker(
         val r = rate()
         val sayChunks = {
             // 优先：音节片段也有内置神经音色音频，逐块串起来播，末尾回读整词
-            if (playSyllableChain(chunks, 0, r) { speak(word, force = true) }) {
+            if (playSyllableChain(word, chunks, 0, r) { speak(word, force = true) }) {
                 Log.i(TAG, "say syllables bundled '${chunks.joinToString("-")}' x$r")
             } else {
                 val engine = tts
@@ -269,7 +269,7 @@ class VikiSpeaker(
         }
         // 有内置音频先播整词，音频播完接音节；没有就直接音节→回读整词
         // 整词播的这 1 秒里顺手把前两块音节 prepare 好，音节序列起播不用再等解码
-        prewarmChunks(chunks, r)
+        prewarmChunks(word, chunks, r)
         if (!playBundledByDuration(word, accent(), r, sayChunks)) {
             sayChunks()
         }
@@ -310,11 +310,17 @@ class VikiSpeaker(
 
     /** 预加载前两块音节片段（双缓冲的两个槽位），失败不影响后续走 TTS */
     private fun prewarmChunks(
+        word: String,
         chunks: List<String>,
         rate: Float,
     ) {
         if (chunks.isEmpty()) return
         runCatching {
+            val paths = syllablePathsOf(word)
+            if (paths != null) {
+                paths.take(2).forEachIndexed { slot, path -> slotPrepare(slot, path, rate) }
+                return@runCatching
+            }
             chunks.take(2).forEachIndexed { slot, chunk ->
                 val path = bundledSyllables[chunk.lowercase(Locale.US)] ?: return@forEachIndexed
                 slotPrepare(slot, path, rate)
@@ -322,7 +328,41 @@ class VikiSpeaker(
         }
     }
 
-    /** 内置音节片段音频：片段小写 -> 资源路径；缺任何一个片段就退回 TTS */
+    /**
+     * 内置音节音频：整词（小写）-> 按序号的音频路径列表。
+     * 同一个拼写片段在不同词里读音不同（`re` 在 `record` 和 `rent`），所以键必须是「词 + 序号」，
+     * 不能是片段字符串本身。
+     */
+    private val wordSyllables: Map<String, List<String>> by lazy { loadWordSyllables() }
+
+    private fun loadWordSyllables(): Map<String, List<String>> =
+        runCatching {
+            val json =
+                appContext.assets
+                    .open("audio/manifest.json")
+                    .bufferedReader()
+                    .use { it.readText() }
+            val o = JSONObject(json).optJSONObject("wordSyllables") ?: return@runCatching emptyMap()
+            buildMap {
+                o.keys().forEach { k ->
+                    val arr = o.optJSONArray(k) ?: return@forEach
+                    val list = ArrayList<String>(arr.length())
+                    for (i in 0 until arr.length()) {
+                        val p = arr.optString(i)
+                        if (p.isNotBlank()) list.add(p)
+                    }
+                    if (list.isNotEmpty()) put(k.lowercase(Locale.US), list)
+                }
+            }
+        }.getOrElse {
+            Log.w(TAG, "word syllable manifest load failed: ${it.message}")
+            emptyMap()
+        }
+
+    /** 取一个词的音节音频列表；没有就返回 null，调用方退回片段表或 TTS */
+    private fun syllablePathsOf(word: String): List<String>? = wordSyllables[word.lowercase(Locale.US)]?.takeIf { it.isNotEmpty() }
+
+    /** 兼容旧包里按「片段字符串」存的音节音频（新的词表不再产出，仅作兜底） */
     private val bundledSyllables: Map<String, String> by lazy { loadSyllables() }
 
     private fun loadSyllables(): Map<String, String> =
@@ -352,11 +392,16 @@ class VikiSpeaker(
      */
     fun speakSyllable(
         chunk: String,
+        word: String? = null,
+        index: Int = -1,
         force: Boolean = true,
     ) {
         if (chunk.isBlank()) return
         if (!force && !autoSoundEnabled()) return
-        val path = bundledSyllables[chunk.lowercase(Locale.US)]
+        // 优先「这个词的第 i 段」，保证和整词同一读音；旧的片段表只当兜底
+        val path =
+            word?.let { syllablePathsOf(it)?.getOrNull(index) }
+                ?: bundledSyllables[chunk.lowercase(Locale.US)]
         if (path != null && playAudio(path, "syl:$chunk", rate())) return
         val engine = tts
         if (engine == null || !ready) {
@@ -374,13 +419,17 @@ class VikiSpeaker(
      * 只要有任何一块缺音频就返回 false，交给调用方走 TTS。
      */
     private fun playSyllableChain(
+        word: String,
         chunks: List<String>,
         index: Int,
         rate: Float,
         onDone: () -> Unit,
     ): Boolean {
-        val paths = chunks.map { bundledSyllables[it.lowercase(Locale.US)] ?: return false }
-        return playChain(paths, 0, rate, onDone) { idx -> "syl:${chunks[idx]}" }
+        // 优先按「词 + 序号」取这批音节音频；缺了再退回旧的片段表
+        val paths =
+            syllablePathsOf(word)
+                ?: chunks.map { bundledSyllables[it.lowercase(Locale.US)] ?: return false }
+        return playChain(paths, 0, rate, onDone) { idx -> "syl:$word#$idx" }
     }
 
     private fun playChain(
