@@ -263,6 +263,7 @@ fun VikiStudyScreen(
                             LearnPanel(
                                 word = word,
                                 title = title,
+                                syllableAudioCount = speaker.syllableCount(word.word),
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
@@ -538,6 +539,8 @@ private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 private fun LearnPanel(
     word: StudyWord,
     title: String,
+    /** 包里该词的分片音频数（0 = 只做整词），用来决定是否显示音节胶囊 */
+    syllableAudioCount: Int,
     onSpeak: () -> Unit,
     onSpeakChunk: (String, Int) -> Unit,
     onAutoSpeak: () -> Unit,
@@ -622,9 +625,9 @@ private fun LearnPanel(
                 if (ipaText.isNotBlank()) {
                     Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
                 }
-                // 音节：能拆才显示（Mon · day）；点哪个音节只读哪一个，整词跟读走下方喇叭
+                // 音节：能拆才显示（Mon · day）；且包里必须有对应分片音频，缺音频就整行不显示
                 val chunkList = splitSyllableChunks(word.word, word.syllable)
-                if (chunkList.size >= 2) {
+                if (chunkList.size >= 2 && syllableAudioCount == chunkList.size) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(dims.space4),

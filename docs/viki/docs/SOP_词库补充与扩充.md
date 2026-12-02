@@ -127,6 +127,7 @@
 3. **合成**：逐音节 `create(syl_ipa, voice, speed=0.92, is_phonemes=True, trim=True)`；整词 `create(word_ipa, voice, speed=1.0)`；ffmpeg 转 64k/24k/mono。
    - 产物 `audio/syl/<slug>_<i>.mp3`，并写进 `manifest.json` 的 `wordSyllables[词小写] = ["audio/syl/<slug>_0.mp3", ...]`
    - 含空格（短语）或全大写（缩写）的词只做整词，不做音节段
+   - **界面显示规则（强制）**：音节胶囊只在「`manifest.wordSyllables` 里真有这个词的音频」且「音频条数 == 库里的拼写段数」时才渲染。缺音频的词（短语、缩写 `UN/LED/ICT/BDS`、单音节 `I`）整行不显示，**不许出现点了没声音的胶囊**；拼写练习里的分块喇叭同理，缺音频就只留字母格、不画喇叭。
 4. **校验（fail-closed，过不了不许合并、不许出包）**：
    - **先跑 `python bcz\audit_syl.py`**（用 kokoro 的 venv），五条全库断言：段数 == 拼写段数；各段音素拼起来逐字符等于整词音素串（仅允许 `ɾ→t`/`ʔ→t` 归一化）；无空段；片段里不得残留 `ɾ`/`ʔ`；各段字母拼起来等于整词字母。外加 10 词黄金回归。**退出码非 0 就停，修完再往下**，报告落 `bcz\audit_syl.json`。
    - 生成脚本 `kk_batch.py` 会因文件占用（`PermissionError`）漏词，合并后必须核对 `bad` 列表；漏的词用 `bcz\kk_fix.py <word...>` 补，补完 `sylmap_fix.jsonl` 会被 `kk_merge2.py` 一起读入。
@@ -147,6 +148,7 @@
 3. 图片：`ls assets/base/images/*.webp | wc -l` 与「有多少词有 image 值」一致；抽查 10 张无文字、无边框。
 4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 ≤1.5s、音节 ≤1.4s。
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
+5.1 音节胶囊：抽查 3 个短语/缩写词（如 `go to school`、`UN`、`LED`）确认界面上**不出现**音节胶囊；再抽 2 个多音节词确认胶囊数与音频数一致。
 6. 打包装 `/`（force）后，按前一条记录的真机自检流程跑一遍，再交付。
 
 ## 4. 已知坑（踩过一次就别再踩）

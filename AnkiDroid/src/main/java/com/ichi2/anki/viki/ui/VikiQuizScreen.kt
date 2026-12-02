@@ -1990,6 +1990,8 @@ private fun SpellBoxes(
 
     val colors = MaterialTheme.vikiColors
     val chunks = syllableChunks(word, syllable)
+    // 只有包里真有分片音频（且块数与音频数一致）才给分块喇叭，避免点了没声
+    val hasChunkAudio = remember(word) { chunks.isNotEmpty() && speaker.syllableCount(word) == chunks.size }
     Box {
         if (chunks.size >= 2) {
             // 多音节：按音节分区，一块一块拼；每块上方一个小喇叭只读这个音节
@@ -2002,21 +2004,23 @@ private fun SpellBoxes(
                     val start = offset
                     offset += chunk.length
                     Column(modifier = Modifier.weight(chunk.length.toFloat())) {
-                        Row(
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .clip(CircleShape)
-                                    .clickable(enabled = enabled) { speaker.speakSyllable(chunk, word, idx) }
-                                    .padding(vertical = 2.dp),
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier.size(30.dp).clip(CircleShape).background(colors.primarySoft),
+                        if (hasChunkAudio) {
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .clip(CircleShape)
+                                        .clickable(enabled = enabled) { speaker.speakSyllable(chunk, word, idx) }
+                                        .padding(vertical = 2.dp),
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.size(30.dp).clip(CircleShape).background(colors.primarySoft),
+                                ) {
+                                    Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
+                                }
                             }
                         }
                         Spacer(Modifier.height(6.dp))

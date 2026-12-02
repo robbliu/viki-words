@@ -362,6 +362,13 @@ class VikiSpeaker(
     /** 取一个词的音节音频列表；没有就返回 null，调用方退回片段表或 TTS */
     private fun syllablePathsOf(word: String): List<String>? = wordSyllables[word.lowercase(Locale.US)]?.takeIf { it.isNotEmpty() }
 
+    /**
+     * 该词在包内实际存在的音节片段数；没有音频就返回 0。
+     * UI 用它决定是否渲染音节胶囊：库里写了 `<x>-<y>` 不等于包里真有音频
+     * （短语、缩写、单音节词只做整词，不切片段）。
+     */
+    fun syllableCount(word: String): Int = syllablePathsOf(word)?.size ?: 0
+
     /** 兼容旧包里按「片段字符串」存的音节音频（新的词表不再产出，仅作兜底） */
     private val bundledSyllables: Map<String, String> by lazy { loadSyllables() }
 

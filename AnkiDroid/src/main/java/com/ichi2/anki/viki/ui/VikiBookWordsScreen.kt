@@ -409,7 +409,10 @@ private fun WordDetailSheet(
             if (ipa.isNotBlank()) {
                 Text(ipa, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
             }
-            if (chunks.size >= 2) {
+            // 只有包里真的有该词的分片音频、且分片数与库里的拼写段数一致时才显示胶囊；
+            // 短语/缩写/单音节词只做整词，这里保持隐形，避免点了没声音。
+            val syllableAudio = remember(word) { speaker.syllableCount(word) }
+            if (chunks.size >= 2 && syllableAudio == chunks.size) {
                 // 点单个音节只读这一个片段，点上方喇叭才走「整词 → 音节 → 整词」
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(dims.space8),
