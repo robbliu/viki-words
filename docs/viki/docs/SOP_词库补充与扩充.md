@@ -124,6 +124,12 @@
    - **禁止**拿片段单独跑 G2P（`ty` 会被当独立词读成 `taɪ`、`ni` 读成 `naɪ`）；必须整词音素化后按对齐结果切。
    - 为什么要把 `ɾ→t`：Kokoro 会把词内间元音的 /t/ 闪音化成 `ɾ`（`ty`=ɾi、`ter`=ɾɚ），整词连读没问题，孤立片段听起来像 "dy"，必须归一化；整词音频不做此处理。
    - 黄金样例（改动切分逻辑后必须逐字对得上）：`experience=ɛks|pˈiə|ɹɪ|əns`、`university=jˌuː|nɪ|vˈɜː|sᵻ|ti`、`theatre=θˈi|ətɚ`、`watermelon=wˈɔː|tɚ|mˌɛl|ən`、`computer=kəm|pjˈuːt|ɚ`、`emergency=ɪ|mˈɜː|ʤənsi`。
+   - **切分五条硬规则（2026-12-03 定稿，新增词本一律照此执行，不得临场自创）**：
+     - **A｜无元音段必须并**：段内没有元音核（`comfortable` 的 `fort`=`ft`、`typically` 的 `cal`=`k`、`photographer` 的 `ph`=`f`）不能单独成段，并入前段；落在词首则并入后段。
+     - **B｜`ð` 归后段**：仅当段尾是 `ð` 且后段以弱元音（`ə/ɚ/ɪ/ᵻ`）开头，把 `ð` 移到后段（`to-geth-er → to-ge-ther`、`moth-er → mo-ther`）。**`v/z/ʒ` 不进这条**——会把 `puzzle` 切成 `pu-zzle`、`moving` 切成 `mo-ving`，是改坏不是改好。
+     - **C｜无核段补 `ə`**：分段字母不能动时（`temperature` 的 `pe`、`basically` 的 `cal`），在**音素层**补一个 `ə`（`p`→`pə`、`k`→`kə`），字母分段保持原样。这是唯一被允许的「段内含元音」补丁。
+     - **D｜合并到 1 段即无胶囊**：按 A/B 合并后只剩 1 段时，库里 `syl` 置空、并从 `manifest.wordSyllables` 摘除该词；界面因 `splitSyllableChunks` 拿不到 `-` 而不渲染胶囊 —— 即「**无音节就不显示胶囊**」，绝不留点了没音的胶囊。
+     - **E｜禁止全量按音系规则重切**：`daughter→dau-ghter`、`policeman→po-li-ceman`、`housework→hou-sework` 这类会切进二合字母/跨静音字母。胶囊是「看字母读」的载体，**字母块完整性优先于好听的音系边界**；只做 A/B/C 三条定向修，不做全库重切。
 3. **合成**：逐音节 `create(syl_ipa, voice, speed=0.92, is_phonemes=True, trim=True)`；整词 `create(word_ipa, voice, speed=1.0)`；ffmpeg 转 64k/24k/mono。
    - 产物 `audio/syl/<slug>_<i>.mp3`，并写进 `manifest.json` 的 `wordSyllables[词小写] = ["audio/syl/<slug>_0.mp3", ...]`
    - 含空格（短语）或全大写（缩写）的词只做整词，不做音节段
@@ -148,12 +154,15 @@
 3. 图片：`ls assets/base/images/*.webp | wc -l` 与「有多少词有 image 值」一致；抽查 10 张无文字、无边框。
 4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 ≤1.5s、音节 ≤1.4s。
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
-5.1 音节胶囊：抽查 3 个短语/缩写词（如 `go to school`、`UN`、`LED`）确认界面上**不出现**音节胶囊；再抽 2 个多音节词确认胶囊数与音频数一致。
-6. 打包装 `/`（force）后，按前一条记录的真机自检流程跑一遍，再交付。
+5.1 音节胶囊：抽查 3 个短语/缩写词（如 `go to school`、`UN`、`LED`）确认界面上**不出现**音节胶囊；再抽 2 个多音节词确认胶囊数与音频数一致；再抽 1 个合并成单段的词（如 `button`、`drive`）确认**不显示胶囊**且整词仍能读。
 
 ## 4. 已知坑（踩过一次就别再踩）
 
-- `prepareStudyDeck` 的 searchTerm **最多 2 个**，第三个会被静默忽略。
+- 词库里 `syl` 字段来自百词斩的**词典断行**音节（按构词），不是语音音节：`fort`/`cal`/`ph` 这类无元音段就是这样来的。用它切音频必须过 A/B/C 三条规则，否则必然出现「字母串读音」。
+- 段内残留次重音 `ˌ`（`ship=ʃˌɪp`、`ball=bˌɔːl`）会产生怪尾音；生成音节片段前一律把 `ˌ` 删掉（保留 `ˈ`）。
+- 用「把两个音素串拼起来」想修复连读是无效的：`is_phonemes=True` 下合并 = 两段拼接减停顿，模型不会重排韵律；只能按 A/B/C 改分段或改音素。
+- 按能量谷从整词音频里找音节边界不可靠（`together` 会吞掉开头、`photographer` 末尾带爆破尾音），整词切片方案已废弃。
+- prepareStudyDeck 的 searchTerm **最多 2 个**，第三个会被静默忽略。
 - `db.query(sql, arrayOf(...))` 会抛 `SqlValue`，一律改内联字面量。
 - 只 pull `collection.anki2` 会漏 `-wal`，必须两个一起拉，或先 `wal_checkpoint(truncate)`。
 - 设备无 `sqlite3`，诊断要在 PC/云端 pull 下来用 Python 读。
