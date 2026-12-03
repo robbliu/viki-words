@@ -27,142 +27,282 @@ import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 
 /**
- * Viki Words 品牌主题（暖橙童趣）。
+ * Viki Words 品牌主题（v2.3 暖橙卡片化）。
  *
- * 依据 `docs/UI_SPEC.md` §2 配色 / §3 字号 / §4 形状与间距。所有 Viki 自绘页面必须包在
- * [VikiTheme] 里，页面内只允许使用语义 token（`MaterialTheme.vikiColors`、
- * `MaterialTheme.vikiType`、`MaterialTheme.vikiDimens`），不要再写字面颜色值。
+ * 依据 `docs/viki/docs/UI_SPEC.md`：§2 画布栅格、§3 色彩令牌、§4 字体阶梯、§5 间距圆角描边阴影。
+ * 页面里只允许用语义 token（`MaterialTheme.vikiColors / vikiType / vikiDimens`），不要写字面值。
  *
- * 明暗两套只换底色与主色亮度，暖橙色相不变（§6.1 深色模式说明）。
+ * 设计稿画布 1080×2400，1rem = 10dp，所以稿上的 `4rem` 直接就是 40dp。
  */
 @Immutable
 data class VikiColors(
-    val primary: Color,
-    val primaryDark: Color,
-    val primarySoft: Color,
+    // —— 底与卡
     val background: Color,
     val surface: Color,
     val outline: Color,
+    /** 选中 / 当前态描边（首页今日目标卡、当前词书卡） */
+    val outlineStrong: Color,
+    /** 「厚纸片」近层阴影 0 5dp 0 */
+    val shadowHard: Color,
+    /** 远层柔光阴影 */
+    val shadowSoft: Color,
+    // —— 文字四档
     val textPrimary: Color,
     val textSecondary: Color,
     val textTertiary: Color,
-    val accentYellow: Color,
-    val accentGreen: Color,
-    val accentBlue: Color,
-    val errorSoft: Color,
-    /** 四档调度条底色：重来 / 困难 / 良好 / 简单（§5.3） */
+    /** 最浅一档：占位字、单位、时间戳 */
+    val textQuaternary: Color,
+    // —— 品牌橙
+    val primary: Color,
+    val primaryDark: Color,
+    /** 按钮渐变上端 */
+    val primaryLight: Color,
+    /** 浅橙底（进度轨道、当前项底色） */
+    val primarySoft: Color,
+    /** 进度轨道 */
+    val track: Color,
+    /** 高亮卡底 */
+    val highlight: Color,
+    /** 例句块底 / 边 */
+    val exampleBg: Color,
+    val exampleBorder: Color,
+    // —— 语义组（底 / 边 / 字 / 深字）
+    val greenBg: Color,
+    val greenBorder: Color,
+    val green: Color,
+    val greenDark: Color,
+    val yellowBg: Color,
+    val yellowBorder: Color,
+    val yellow: Color,
+    val yellowDark: Color,
+    val purpleBg: Color,
+    val purpleBorder: Color,
+    val purple: Color,
+    val purpleDark: Color,
+    val blueBg: Color,
+    val blueBorder: Color,
+    val blue: Color,
+    val blueDark: Color,
+    val coralBg: Color,
+    val coralBorder: Color,
+    val coral: Color,
+    val coralDark: Color,
+    // —— 中性浅底
+    val neutralSoft: Color,
+    val neutralMid: Color,
+    // —— 兼容旧命名（四档调度条）
     val ratingAgain: Color,
     val ratingHard: Color,
     val ratingGood: Color,
     val ratingEasy: Color,
     val isLight: Boolean,
-)
+) {
+    // 旧字段别名：早期页面按这些名字取值，统一映射到新令牌，避免两套色
+    val accentYellow: Color get() = yellow
+    val accentGreen: Color get() = green
+    val accentBlue: Color get() = blue
+    val errorSoft: Color get() = coral
+}
 
 val VikiLightColors =
     VikiColors(
-        primary = Color(0xFFFF8A3D),
-        primaryDark = Color(0xFFE06A1E),
-        primarySoft = Color(0xFFFFE7D3),
-        background = Color(0xFFFFF8F0),
+        background = Color(0xFFFFF8EC),
         surface = Color(0xFFFFFFFF),
-        outline = Color(0xFFF1E3D6),
-        textPrimary = Color(0xFF5A3A28),
+        outline = Color(0xFFF6D8C0),
+        outlineStrong = Color(0xFFFFC79E),
+        shadowHard = Color(0xFFF7E3D2),
+        shadowSoft = Color(0x1AC88C5A),
+        textPrimary = Color(0xFF4A3428),
         textSecondary = Color(0xFF8A6A55),
-        textTertiary = Color(0xFFB39C8B),
-        accentYellow = Color(0xFFFFC24B),
-        accentGreen = Color(0xFF7BC47F),
-        accentBlue = Color(0xFF5AA9E6),
-        errorSoft = Color(0xFFF28C7A),
-        ratingAgain = Color(0xFFFFE3DC),
-        ratingHard = Color(0xFFF0EAE4),
-        ratingGood = Color(0xFFDFF1DE),
-        ratingEasy = Color(0xFFDEEBF8),
+        textTertiary = Color(0xFF9A8676),
+        textQuaternary = Color(0xFFB49B87),
+        primary = Color(0xFFFF7A3C),
+        primaryDark = Color(0xFFE0631F),
+        primaryLight = Color(0xFFFF9558),
+        primarySoft = Color(0xFFFFDCC4),
+        track = Color(0xFFF6E3D4),
+        highlight = Color(0xFFFFF6EE),
+        exampleBg = Color(0xFFFFF3E6),
+        exampleBorder = Color(0xFFF9E0C8),
+        greenBg = Color(0xFFEAF7EA),
+        greenBorder = Color(0xFFCFE7C8),
+        green = Color(0xFF3F8F4C),
+        greenDark = Color(0xFF357A40),
+        yellowBg = Color(0xFFFFF0DB),
+        yellowBorder = Color(0xFFF6DCB4),
+        yellow = Color(0xFFA8741F),
+        yellowDark = Color(0xFF8A5C13),
+        purpleBg = Color(0xFFF0ECFF),
+        purpleBorder = Color(0xFFD8CFF8),
+        purple = Color(0xFF5B4BC4),
+        purpleDark = Color(0xFF4A3CA8),
+        blueBg = Color(0xFFEAF3FF),
+        blueBorder = Color(0xFFCFE2F8),
+        blue = Color(0xFF2F6FB5),
+        blueDark = Color(0xFF22548B),
+        coralBg = Color(0xFFFFEDED),
+        coralBorder = Color(0xFFF8CFCF),
+        coral = Color(0xFFD94848),
+        coralDark = Color(0xFFB23434),
+        neutralSoft = Color(0xFFF4E6D9),
+        neutralMid = Color(0xFFEFE2D4),
+        ratingAgain = Color(0xFFFFEDED),
+        ratingHard = Color(0xFFF4F0EA),
+        ratingGood = Color(0xFFEAF7EA),
+        ratingEasy = Color(0xFFEAF3FF),
         isLight = true,
     )
 
 val VikiDarkColors =
     VikiColors(
-        primary = Color(0xFFFFA45C),
-        primaryDark = Color(0xFFE06A1E),
-        primarySoft = Color(0xFF3A2A20),
         background = Color(0xFF1A1512),
-        surface = Color(0xFF241D19),
-        outline = Color(0xFF3B302A),
+        surface = Color(0xFF261E19),
+        outline = Color(0xFF42332A),
+        outlineStrong = Color(0xFF6B4A33),
+        shadowHard = Color(0xFF120D0A),
+        shadowSoft = Color(0x33000000),
         textPrimary = Color(0xFFF3E6DA),
         textSecondary = Color(0xFFC9B4A3),
-        textTertiary = Color(0xFF9C8879),
-        accentYellow = Color(0xFFFFD27A),
-        accentGreen = Color(0xFF8FD493),
-        accentBlue = Color(0xFF7FC0F0),
-        errorSoft = Color(0xFFF7A091),
-        ratingAgain = Color(0xFF4A2C25),
-        ratingHard = Color(0xFF3A322C),
-        ratingGood = Color(0xFF2C3D2C),
-        ratingEasy = Color(0xFF27343F),
+        textTertiary = Color(0xFFA99584),
+        textQuaternary = Color(0xFF8C7A6B),
+        primary = Color(0xFFFF9558),
+        primaryDark = Color(0xFFE0631F),
+        primaryLight = Color(0xFFFFAE7A),
+        primarySoft = Color(0xFF3A2A20),
+        track = Color(0xFF3B2E26),
+        highlight = Color(0xFF2E241D),
+        exampleBg = Color(0xFF2E241D),
+        exampleBorder = Color(0xFF3F3128),
+        greenBg = Color(0xFF22301F),
+        greenBorder = Color(0xFF33482F),
+        green = Color(0xFF9BD3A0),
+        greenDark = Color(0xFF7FBF87),
+        yellowBg = Color(0xFF332818),
+        yellowBorder = Color(0xFF4A3A22),
+        yellow = Color(0xFFE8C077),
+        yellowDark = Color(0xFFD9AE5E),
+        purpleBg = Color(0xFF282340),
+        purpleBorder = Color(0xFF3A3358),
+        purple = Color(0xFFB7ACF2),
+        purpleDark = Color(0xFF9C8FE0),
+        blueBg = Color(0xFF1F2A38),
+        blueBorder = Color(0xFF2D3D50),
+        blue = Color(0xFF9CC6EF),
+        blueDark = Color(0xFF7FAEE0),
+        coralBg = Color(0xFF38211F),
+        coralBorder = Color(0xFF4E2E2B),
+        coral = Color(0xFFF19A9A),
+        coralDark = Color(0xFFE07F7F),
+        neutralSoft = Color(0xFF33281F),
+        neutralMid = Color(0xFF3B2E24),
+        ratingAgain = Color(0xFF38211F),
+        ratingHard = Color(0xFF302821),
+        ratingGood = Color(0xFF22301F),
+        ratingEasy = Color(0xFF1F2A38),
         isLight = false,
     )
 
 /** Provided by [VikiTheme]; the default only shows up in previews and tests. */
 val LocalVikiColors = staticCompositionLocalOf { VikiLightColors }
 
+/**
+ * 字体阶梯（§4）。只有这几档，禁止 17/18/22/26 这类中间值。
+ * 单位用 sp，但数值直接取设计稿 dp 值（1080 宽画布按 1:1 映射）。
+ */
 @Immutable
 data class VikiType(
-    /** 复习正面主词 56 / Bold */
-    val wordLarge: TextStyle = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif),
-    /** 背面或次级单词 40 / SemiBold */
-    val wordMedium: TextStyle = TextStyle(fontSize = 40.sp, fontWeight = FontWeight.SemiBold),
-    /** 页面标题 30 / Bold */
-    val pageTitle: TextStyle = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.Bold),
-    /** 释义正文 26 / Medium */
-    val definition: TextStyle = TextStyle(fontSize = 26.sp, fontWeight = FontWeight.Medium),
-    /** 例句英文 22 / Regular */
-    val exampleEn: TextStyle = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Normal),
-    /** 例句中文 18 / Regular */
-    val exampleCn: TextStyle = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Normal),
-    /** 音标 18 / Regular / 衬线 */
-    val ipa: TextStyle = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Normal, fontFamily = FontFamily.Serif),
-    /** 按钮文字 26 / SemiBold */
-    val button: TextStyle = TextStyle(fontSize = 26.sp, fontWeight = FontWeight.SemiBold),
-    /** 辅助说明 15 / Regular */
-    val caption: TextStyle = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal),
-    /** 四档按钮下方间隔小字 14 / Regular */
-    val ratingHint: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal),
+    /** H0 单词主字 52–62 / 800 */
+    val wordLarge: TextStyle = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 60.sp),
+    /** H1 页面大标题 40 / 800 */
+    val h1: TextStyle = TextStyle(fontSize = 40.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 44.sp),
+    /** H2 大数字 54 / 800 */
+    val h2: TextStyle = TextStyle(fontSize = 54.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 50.sp),
+    /** H3 卡标题 20.5 / 800 */
+    val h3: TextStyle = TextStyle(fontSize = 20.5.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 27.sp),
+    /** H4 分组标题 20 / 800 */
+    val h4: TextStyle = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp),
+    /** H5 正文强调 19 / 800 */
+    val h5: TextStyle = TextStyle(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 27.sp),
+    /** B1 正文 16 */
+    val b1: TextStyle = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal, lineHeight = 23.sp),
+    /** B2 辅助 13.5 */
+    val b2: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
+    /** B3 微字 12 */
+    val b3: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 17.sp),
+    /** 按钮字 24 / 800 */
+    val button: TextStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp),
+    /** 胶囊字 13.5 / 700 */
+    val pill: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp),
+    /** 标签字 12 / 800 */
+    val tag: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 16.sp),
+    // —— 旧命名（其余页面仍在用）
+    val wordMedium: TextStyle = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp),
+    val pageTitle: TextStyle = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 34.sp),
+    val definition: TextStyle = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Medium, lineHeight = 30.sp),
+    val exampleEn: TextStyle = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Normal, lineHeight = 25.sp),
+    val exampleCn: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
+    val ipa: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal, fontFamily = FontFamily.Serif),
+    val caption: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
+    val ratingHint: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 16.sp),
 )
 
-/** 间距与尺寸（§4：基数 4dp、页边 20dp、卡片内边 20dp、卡片间距 14dp、最小触控 56dp）。 */
+/** 间距与尺寸（§2 / §5）。1rem = 10dp。 */
 @Immutable
 data class VikiDimens(
+    /** 页面左右边距 20dp */
+    val screenEdge: Dp = 20.dp,
+    /** 同级卡间距 9dp */
+    val cardGap: Dp = 9.dp,
+    /** 段间距 15dp */
+    val sectionGap: Dp = 15.dp,
     val space4: Dp = 4.dp,
     val space8: Dp = 8.dp,
     val space12: Dp = 12.dp,
     val space16: Dp = 16.dp,
     val space20: Dp = 20.dp,
     val space24: Dp = 24.dp,
-    val screenEdge: Dp = 20.dp,
-    val cardPadding: Dp = 20.dp,
-    val cardGap: Dp = 14.dp,
+    /** 常规卡内边 15/17 */
+    val cardPadding: Dp = 15.dp,
+    val cardPaddingH: Dp = 17.dp,
+    /** 大卡内边 24 */
+    val bigCardPadding: Dp = 24.dp,
     val touchMin: Dp = 56.dp,
-    val primaryButtonHeight: Dp = 64.dp,
-    val progressHeight: Dp = 6.dp,
-    /** 大卡片 24dp */
+    val primaryButtonHeight: Dp = 74.dp,
+    val secondaryButtonHeight: Dp = 64.dp,
+    val compactButtonHeight: Dp = 54.dp,
+    val toolButtonHeight: Dp = 38.dp,
+    val navHeight: Dp = 76.dp,
+    val statusBarHeight: Dp = 26.dp,
+    val inputHeight: Dp = 58.dp,
+    val pillHeight: Dp = 44.dp,
+    val chipHeight: Dp = 46.dp,
+    val tagHeight: Dp = 30.dp,
+    val rowHeight: Dp = 57.dp,
+    val progressHeight: Dp = 11.dp,
     val cardCorner: Dp = 24.dp,
-    /** 小卡片 / 图片区 20dp */
-    val innerCorner: Dp = 20.dp,
-    /** 按钮 28dp 胶囊 */
-    val buttonCorner: Dp = 28.dp,
-    /** 标签 10dp */
-    val tagCorner: Dp = 10.dp,
+    val bigCorner: Dp = 32.dp,
+    val smallCorner: Dp = 18.dp,
+    val pillCorner: Dp = 99.dp,
+    val border: Dp = 1.8.dp,
+    val borderThin: Dp = 1.2.dp,
+    /** 「厚纸片」近层阴影偏移 5dp */
+    val shadowOffset: Dp = 5.dp,
+    /** 旧字段别名 */
+    val cardCornerSmall: Dp = 18.dp,
+    val innerCorner: Dp = 18.dp,
+    val buttonCorner: Dp = 99.dp,
+    val tagCorner: Dp = 8.dp,
 )
 
 val LocalVikiDimens = staticCompositionLocalOf { VikiDimens() }
 
 val VikiShapes =
     Shapes(
-        extraSmall = RoundedCornerShape(10.dp),
-        small = RoundedCornerShape(10.dp),
-        medium = RoundedCornerShape(20.dp),
-        large = RoundedCornerShape(24.dp),
-        extraLarge = RoundedCornerShape(28.dp),
+        extraSmall = RoundedCornerShape(8.dp),
+        small = RoundedCornerShape(18.dp),
+        medium = RoundedCornerShape(24.dp),
+        large = RoundedCornerShape(32.dp),
+        extraLarge = RoundedCornerShape(99.dp),
     )
 
 private val VikiTypeTokens = VikiType()
@@ -171,10 +311,11 @@ val VikiTypography: Typography =
     Typography().let { base ->
         base.copy(
             displayLarge = VikiTypeTokens.wordLarge,
-            headlineLarge = VikiTypeTokens.pageTitle,
+            headlineLarge = VikiTypeTokens.h1,
+            titleLarge = VikiTypeTokens.h3,
             bodyLarge = VikiTypeTokens.definition,
             labelLarge = VikiTypeTokens.button,
-            bodySmall = VikiTypeTokens.caption,
+            bodySmall = VikiTypeTokens.b2,
         )
     }
 
@@ -222,28 +363,28 @@ private fun VikiColors.toVikiColorScheme(): ColorScheme {
         onPrimary = Color.White,
         primaryContainer = primarySoft,
         onPrimaryContainer = if (isLight) primaryDark else textPrimary,
-        secondary = accentYellow,
+        secondary = yellow,
         onSecondary = textPrimary,
-        secondaryContainer = primarySoft,
+        secondaryContainer = yellowBg,
         onSecondaryContainer = textPrimary,
-        tertiary = accentBlue,
+        tertiary = blue,
         onTertiary = Color.White,
-        error = errorSoft,
-        onError = if (isLight) Color.White else Color(0xFF3A1E18),
-        errorContainer = if (isLight) Color(0xFFFDE8E3) else ratingAgain,
-        onErrorContainer = if (isLight) Color(0xFF8A4A3E) else textPrimary,
+        error = coral,
+        onError = Color.White,
+        errorContainer = coralBg,
+        onErrorContainer = coralDark,
         background = background,
         onBackground = textPrimary,
         surface = surface,
         onSurface = textPrimary,
-        surfaceVariant = primarySoft,
+        surfaceVariant = highlight,
         onSurfaceVariant = textSecondary,
         outline = outline,
         outlineVariant = outline,
         surfaceContainerLowest = background,
-        surfaceContainerLow = if (isLight) Color(0xFFFFFBF6) else Color(0xFF211A16),
+        surfaceContainerLow = if (isLight) Color(0xFFFFFCF6) else Color(0xFF2B231E),
         surfaceContainer = surface,
-        surfaceContainerHigh = if (isLight) Color(0xFFFFF4E8) else Color(0xFF2B231E),
-        surfaceContainerHighest = if (isLight) primarySoft else Color(0xFF33291F),
+        surfaceContainerHigh = if (isLight) highlight else Color(0xFF33291F),
+        surfaceContainerHighest = if (isLight) primarySoft else Color(0xFF3B2F24),
     )
 }

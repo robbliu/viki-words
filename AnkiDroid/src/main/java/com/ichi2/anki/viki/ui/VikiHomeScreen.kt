@@ -1,51 +1,59 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：首页（今日目标环 + 继续学习 + 三格入口）
+// Viki Words：首页（v14 定稿）——logo + 今日目标环 + 最近 7 天 + 两格 + 随手练一练通栏
 package com.ichi2.anki.viki.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.R
 import com.ichi2.anki.viki.StudyMode
 
-/** 底部导航的四个格子：先用系统 emoji 当图标（真素材等统一做 UI 时再换） */
+/** 底部导航的四格。图标全部取自自绘 SVG（UI_SPEC §6.5，禁止 emoji）。 */
 enum class VikiTab(
     val label: String,
-    val icon: String,
+    val icon: ImageVector,
 ) {
-    HOME("首页", "🏠"),
-    DECKS("词书", "📚"),
-    REPORT("报告", "📊"),
-    SETTINGS("设置", "⚙️"),
+    HOME("首页", VikiIcons.home),
+    DECKS("词书", VikiIcons.book),
+    REPORT("报告", VikiIcons.chart),
+    SETTINGS("设置", VikiIcons.gear),
 }
+
+/** 首页今日目标参考时长（分钟）。设计稿 v14 按 20 分钟算环形进度。 */
+const val VIKI_HOME_GOAL_MINUTES = 20
 
 @Composable
 fun VikiHomeScreen(
@@ -55,22 +63,24 @@ fun VikiHomeScreen(
     onOpenReport: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenQuiz: () -> Unit = {},
-    /** 刚解锁、还没告知用户的徽章（首页弹一次） */
     newBadges: List<VikiBadge> = emptyList(),
     onDismissNewBadges: () -> Unit = {},
 ) {
-    val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
+    val minutes = ((stats?.todaySeconds ?: 0L) / 60).toInt()
+    val goal = VIKI_HOME_GOAL_MINUTES
+    val progress = (minutes.toFloat() / goal).coerceIn(0f, 1f)
     Scaffold(
-        containerColor = colors.background,
+        containerColor = c.background,
         bottomBar = {
             VikiBottomBar(selected = VikiTab.HOME, onSelect = { tab ->
                 when (tab) {
                     VikiTab.HOME -> Unit
                     VikiTab.DECKS -> onOpenDecks()
                     VikiTab.REPORT -> onOpenReport()
-                    else -> onOpenSettings()
+                    VikiTab.SETTINGS -> onOpenSettings()
                 }
             })
         },
@@ -80,241 +90,290 @@ fun VikiHomeScreen(
                 Modifier
                     .fillMaxSize()
                     .padding(padding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = dims.screenEdge),
-            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(d.cardGap),
         ) {
-            Spacer(Modifier.height(dims.space8))
-            Text(
-                text = "Viki Words",
-                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
-                color = colors.primary,
-            )
-
-            // 今天：一张卡说清「今天要做什么 + 做到哪儿了」。
-            // 原来拆成「今日目标」「今天的任务」两张卡，标题都是「今天X」，孩子分不出区别，
-            // 还各占一屏高度；合并后环给进度、右侧给任务数、底部给唯一入口。
-            VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    // 只报真实学习时长，不再有「每日 30 分钟」这种目标：环只做数字徽标，
-                    // 不画进度弧（progress = null），避免孩子把环读成「还差多少」。
-                    VikiTodayBadge(minutes = stats?.let { (it.todaySeconds / 60).toInt() })
-                    Spacer(Modifier.size(dims.space16))
-                    Column(verticalArrangement = Arrangement.spacedBy(dims.space8)) {
-                        Text(
-                            text = "今天",
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
-                            color = colors.textPrimary,
-                        )
-                        Text(
-                            text =
-                                if (stats == null) {
-                                    "集合还没准备好，稍后再试"
-                                } else if (stats.dueNew + stats.dueLrn + stats.dueRev == 0) {
-                                    "今天的词已经清空了，明天见"
-                                } else {
-                                    "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
-                                },
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
-                            color = colors.textPrimary,
-                        )
-                        Text(
-                            text = "连续学了 ${stats?.streakDays ?: 0} 天 · ⭐ ${stats?.todayStars ?: 0} 颗",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
-                            color = colors.primaryDark,
-                        )
-                    }
-                }
-                if (stats != null && stats.dueNew + stats.dueLrn + stats.dueRev > 0) {
-                    Text(
-                        text = "新词先看一遍卡，复习直接检查",
-                        style = MaterialTheme.vikiType.caption,
-                        color = colors.textTertiary,
-                        modifier = Modifier.padding(top = dims.space12),
+            // —— 页头：logo（两层 PNG 叠放，190×80）+ 连续打卡胶囊
+            Row(
+                Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                Box(Modifier.width(190.dp).height(80.dp)) {
+                    Image(
+                        painterResource(R.drawable.viki_logo_trails),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    Image(
+                        painterResource(R.drawable.viki_logo_card),
+                        contentDescription = "Viki Words",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
-                VikiPrimaryButton(
-                    text = "开始学习",
-                    onClick = { onStartStudy(StudyMode.NORMAL) },
-                    modifier = Modifier.padding(top = dims.space12),
+                Spacer(Modifier.weight(1f))
+                VikiPill(
+                    text = "连续 ${stats?.streakDays ?: 0} 天",
+                    icon = VikiIcons.flame,
+                    tone = VikiTone.Orange,
+                    modifier = Modifier.padding(top = 12.dp),
                 )
             }
 
-            // 次要入口：只想单独练某一类时用
-            Text(
-                text = "只想单独练一类？",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                color = colors.textTertiary,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
-                EntryTile(
-                    icon = "🌱",
-                    title = "新词",
-                    caption = "只看新词",
-                    value = "${stats?.dueNew ?: 0} 个",
-                    tint = colors.accentGreen,
+            // —— 今日目标
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(
+                    tone = VikiTone.Orange,
+                    fillOverride = if (c.isLight) Color(0xFFFFEFE0) else c.highlight,
+                    borderOverride = if (c.isLight) Color(0xFFF7D3B8) else c.outlineStrong,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        VikiRing(progress = progress, size = 118.dp, stroke = 13.dp) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Row(verticalAlignment = Alignment.Bottom) {
+                                    Text(
+                                        "${(progress * 100).toInt()}",
+                                        style = MaterialTheme.vikiType.h3.copy(fontSize = 36.sp),
+                                        color = c.textPrimary,
+                                    )
+                                    Text("%", style = MaterialTheme.vikiType.b2, color = c.textPrimary)
+                                }
+                                Text("今日进度", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
+                            }
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text("今日目标 $goal 分钟", style = MaterialTheme.vikiType.b2, color = c.textTertiary)
+                            Row(verticalAlignment = Alignment.Bottom) {
+                                Text(
+                                    "$minutes",
+                                    style = MaterialTheme.vikiType.h1.copy(fontSize = 44.sp, letterSpacing = (-1).sp),
+                                    color = c.primary,
+                                )
+                                Text(
+                                    "分钟",
+                                    style = MaterialTheme.vikiType.b1.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = c.textSecondary,
+                                    modifier = Modifier.padding(start = 3.dp, bottom = 4.dp),
+                                )
+                            }
+                            Text(
+                                if (stats == null) {
+                                    "集合还没准备好，稍后再试"
+                                } else {
+                                    "还差 ${(goal - minutes).coerceAtLeast(0)} 分钟 · ${stats.dueNew + stats.dueLrn + stats.dueRev} 张卡待学"
+                                },
+                                style = MaterialTheme.vikiType.b2,
+                                color = c.textSecondary,
+                            )
+                        }
+                    }
+                    VikiPrimaryButton(
+                        text = "开始学习",
+                        onClick = { onStartStudy(StudyMode.NORMAL) },
+                        height = 58.dp,
+                        modifier = Modifier.padding(top = 11.dp),
+                    )
+                    Text(
+                        "新词先看一遍卡，复习直接检查",
+                        style = MaterialTheme.vikiType.b3,
+                        color = c.textQuaternary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(top = 7.dp),
+                    )
+                }
+            }
+
+            // —— 最近 7 天
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(contentPaddingV = 12.5.dp) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("最近 7 天", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
+                        Text(
+                            "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
+                            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                            color = c.textTertiary,
+                        )
+                    }
+                    WeekBarsHome(minutes = stats?.weekMinutes ?: IntArray(7))
+                }
+            }
+
+            // —— 两格 + 通栏
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                HomeEntryTile(
+                    icon = VikiIcons.sprout,
+                    tone = VikiTone.Green,
+                    title = "只看新词",
+                    count = stats?.dueNew ?: 0,
+                    hint = "约 ${((stats?.dueNew ?: 0) * 45 / 60).coerceAtLeast(1)} 分钟",
                     modifier = Modifier.weight(1f),
                     onClick = { onStartStudy(StudyMode.NEW_FIRST) },
                 )
-                EntryTile(
-                    icon = "🔁",
-                    title = "复习",
-                    caption = "今天到期",
-                    value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
-                    tint = colors.accentYellow,
+                HomeEntryTile(
+                    icon = VikiIcons.hourglass,
+                    tone = VikiTone.Yellow,
+                    title = "今天到期",
+                    count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
+                    hint = "约 ${(((stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)) * 30 / 60).coerceAtLeast(1)} 分钟",
                     modifier = Modifier.weight(1f),
                     onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
                 )
-                EntryTile(
-                    icon = "✅",
-                    title = "小测",
-                    caption = "不计时长",
-                    value = "${VikiQuizLevel.quizCount(ctx)} 道题",
-                    tint = colors.accentBlue,
-                    modifier = Modifier.weight(1f),
-                    onClick = onOpenQuiz,
-                )
             }
-            Spacer(Modifier.height(dims.space24))
-        }
-    }
-
-    // 新徽章提示：解锁即弹，一次收下全部新得的（不做逐枚动画，等统一 UI 时再做）
-    if (newBadges.isNotEmpty()) {
-        AlertDialog(
-            onDismissRequest = onDismissNewBadges,
-            title = { Text(if (newBadges.size == 1) "拿到一枚新徽章！" else "拿到 ${newBadges.size} 枚新徽章！") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    newBadges.forEach { badge ->
-                        Text(
-                            "🏅 ${badge.title}",
-                            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp),
-                            color = colors.textPrimary,
-                        )
-                        Text(
-                            badge.desc,
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                            color = colors.textSecondary,
-                        )
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(
+                    tone = VikiTone.Purple,
+                    contentPaddingH = 16.dp,
+                    contentPaddingV = 0.dp,
+                    onClick = onOpenQuiz,
+                ) {
+                    Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
+                        VikiStickerIcon(VikiIcons.pencil, VikiTone.Purple, size = 46.dp, iconSize = 27.dp)
+                        Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                            Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = c.purpleDark)
+                            Text(
+                                "${VikiQuizLevel.quizCount(ctx)} 道 · 不计时长",
+                                style = MaterialTheme.vikiType.b3,
+                                color = c.purple.copy(alpha = 0.8f),
+                            )
+                        }
+                        Icon(VikiIcons.chevron, contentDescription = null, tint = c.purple.copy(alpha = 0.55f), modifier = Modifier.size(24.dp))
                     }
                 }
-            },
-            confirmButton = { TextButton(onClick = onDismissNewBadges) { Text("收下") } },
-        )
+            }
+            Spacer(Modifier.height(8.dp))
+        }
     }
-}
 
-/**
- * 今天学了多久（2026-12-01 改）：圆角浅底徽标，不再画进度环。
- * 环里只有数字没有弧，孩子会读成「进度停在 0%，今天白学了」——取消每日目标后环没有语义了。
- */
-@Composable
-private fun VikiTodayBadge(minutes: Int?) {
-    val colors = MaterialTheme.vikiColors
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier =
-            Modifier
-                .clip(RoundedCornerShape(18.dp))
-                .background(colors.surface)
-                .padding(horizontal = 18.dp, vertical = 12.dp),
-    ) {
-        Text(
-            "已学",
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-            color = colors.textTertiary,
-        )
-        Row(verticalAlignment = Alignment.Bottom) {
+    if (newBadges.isNotEmpty()) {
+        VikiDialogCard(onDismissRequest = onDismissNewBadges) {
+            Text("新徽章", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+            Spacer(Modifier.height(10.dp))
+            Box(
+                Modifier
+                    .size(100.dp)
+                    .clip(RoundedCornerShape(99.dp))
+                    .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(58.dp))
+            }
+            Spacer(Modifier.height(12.dp))
             Text(
-                text = minutes?.toString() ?: "—",
-                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 34.sp),
-                color = colors.textPrimary,
+                if (newBadges.size == 1) newBadges.first().title else "一次点亮 ${newBadges.size} 枚徽章",
+                style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp),
+                color = c.textPrimary,
+                textAlign = TextAlign.Center,
             )
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = " 分钟",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                color = colors.textSecondary,
-                modifier = Modifier.padding(bottom = 6.dp),
+                newBadges.joinToString("、") { it.desc },
+                style = MaterialTheme.vikiType.b2,
+                color = c.textSecondary,
+                textAlign = TextAlign.Center,
             )
+            Spacer(Modifier.height(18.dp))
+            VikiPrimaryButton("收下", onDismissNewBadges, height = 62.dp)
         }
     }
 }
 
+/** 7 根柱子：今天橙色加粗带下沿，其余浅橙；0 值用矮灰条。 */
 @Composable
-private fun EntryTile(
-    icon: String,
-    title: String,
-    caption: String,
-    value: String,
-    tint: Color,
-    modifier: Modifier = Modifier,
-    onClick: (() -> Unit)?,
-) {
-    val colors = MaterialTheme.vikiColors
-    Column(
-        modifier =
-            modifier
-                .clip(RoundedCornerShape(MaterialTheme.vikiDimens.cardCorner))
-                .background(tint.copy(alpha = 0.16f))
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(MaterialTheme.vikiDimens.cardPadding)
-                .heightIn(min = 118.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(icon, style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
-        Text(
-            title,
-            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
-            color = colors.textPrimary,
-        )
-        Text(caption, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
-        Spacer(Modifier.height(6.dp))
-        Text(value, style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp), color = colors.textPrimary)
-    }
-}
-
-/** 底部四项导航（§5.6：24dp 图标 + 14sp 文字；素材未定稿，先用文字与短横条） */
-@Composable
-fun VikiBottomBar(
-    selected: VikiTab,
-    onSelect: (VikiTab) -> Unit,
-) {
-    val colors = MaterialTheme.vikiColors
+private fun WeekBarsHome(minutes: IntArray) {
+    val c = MaterialTheme.vikiColors
+    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(20)
+    val labels = listOf("一", "二", "三", "四", "五", "六", "今")
     Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(colors.surface)
-                // 必须给手势条留位：否则 14sp 文字正好压在系统手势区，点「报告/设置」会点不动
-                .navigationBarsPadding()
-                .padding(top = 6.dp, bottom = 6.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+        Modifier.fillMaxWidth().padding(top = 9.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Bottom,
     ) {
-        VikiTab.entries.forEach { tab ->
-            val isSelected = tab == selected
+        minutes.take(7).forEachIndexed { index, m ->
+            val today = index == 6
+            val h = if (m <= 0) 11.dp else ((m.toFloat() / max) * 52).coerceIn(14f, 52f).dp
             Column(
+                Modifier.width(50.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier =
-                    Modifier
-                        .clickable { onSelect(tab) }
-                        .heightIn(min = 56.dp)
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
+                val brush =
+                    when {
+                        m <= 0 -> Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
+                        today -> Brush.verticalGradient(listOf(Color(0xFFFF9558), c.primary))
+                        else -> Brush.verticalGradient(listOf(c.primarySoft, c.primarySoft))
+                    }
+                val barBorder =
+                    if (today && m > 0) {
+                        Modifier.border(1.2.dp, c.primaryDark, RoundedCornerShape(9.dp))
+                    } else if (m > 0) {
+                        Modifier.border(1.2.dp, Color(0xFFF8CBAE), RoundedCornerShape(9.dp))
+                    } else {
+                        Modifier
+                    }
+                Box(Modifier.height(52.dp), contentAlignment = Alignment.BottomCenter) {
+                    Box(
+                        Modifier
+                            .width(28.dp)
+                            .height(h)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(brush)
+                            .then(barBorder),
+                    )
+                }
                 Text(
-                    text = tab.icon,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp),
-                    modifier = Modifier.alpha(if (isSelected) 1f else 0.55f),
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = tab.label,
-                    style = MaterialTheme.vikiType.ratingHint.copy(fontSize = 14.sp),
-                    color = if (isSelected) colors.primary else colors.textSecondary,
-                    textAlign = TextAlign.Center,
+                    labels[index],
+                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                    color = if (today) c.primaryDark else c.textTertiary,
+                    fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
                 )
             }
         }
     }
 }
+
+/** 首页两格：贴纸圆图标 + 标题 + 54/800 大数字 + 约 N 分钟。 */
+@Composable
+private fun HomeEntryTile(
+    icon: ImageVector,
+    tone: VikiTone,
+    title: String,
+    count: Int,
+    hint: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    VikiCard(
+        modifier = modifier,
+        tone = tone,
+        contentPaddingH = 15.dp,
+        contentPaddingV = 14.dp,
+        onClick = onClick,
+    ) {
+        Column(Modifier.height(172.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            VikiStickerIcon(icon, tone, size = 48.dp, iconSize = 31.dp)
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title, style = MaterialTheme.vikiType.h5.copy(fontSize = 15.sp), color = tone.fg())
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        "$count",
+                        style = MaterialTheme.vikiType.h2.copy(fontSize = 54.sp, letterSpacing = (-1.6).sp),
+                        color = tone.fgDark(),
+                    )
+                    Text(
+                        "个",
+                        style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp),
+                        color = tone.fg(),
+                        modifier = Modifier.padding(start = 2.dp, bottom = 8.dp),
+                    )
+                }
+                Text(hint, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = tone.fg().copy(alpha = 0.85f))
+            }
+        }
+    }
+}
+

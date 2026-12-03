@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：今日报告（正确率环 + 三项指标 + 本周柱图 + 徽章）
+// Viki Words：学习记录（v15-report）——日期胶囊 + 正确率环 + 四列数据带 + 错题本 + 周柱 + 徽章
 package com.ichi2.anki.viki.ui
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,11 +12,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -31,27 +33,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import java.time.format.TextStyle
-import java.util.Locale
 
-/** 报告页最多往前翻 14 天（含今天）：够看清最近两周，又不至于翻太久远的历史 */
+/** 报告页最多往前翻 14 天（含今天） */
 private const val REPORT_HISTORY_DAYS = 13
 
 @Composable
 fun VikiReportScreen(
     stats: VikiStats?,
     weakCount: Int = 0,
-    /** 已点亮的徽章 id 集合（徽章墙上的 ★ 与汇总用） */
     unlockedBadges: Set<String> = emptySet(),
     onOpenBadges: () -> Unit = {},
     onOpenWeak: () -> Unit = {},
@@ -59,17 +58,26 @@ fun VikiReportScreen(
     onOpenDecks: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
-    // 默认今天；‹ 往前一天、› 往后一天，最远到 13 天前
     var dayAgo by remember { mutableIntStateOf(0) }
     var dayStats by remember { mutableStateOf<VikiDayStats?>(null) }
     LaunchedEffect(dayAgo) {
         dayStats = withContext(Dispatchers.IO) { loadVikiDayStats(ctx, dayAgo) }
     }
+    val seconds = dayStats?.seconds ?: stats?.todaySeconds ?: 0L
+    val minutes = (seconds / 60).toInt()
+    val accuracy = dayStats?.accuracy ?: stats?.accuracy ?: 0f
+    val answered = dayStats?.answered ?: stats?.todayAnswered ?: 0
+    val correct = dayStats?.correct ?: stats?.todayCorrect ?: 0
+    val newWords = dayStats?.newWords ?: stats?.todayNew ?: 0
+    val revWords = dayStats?.revWords ?: stats?.todayRev ?: 0
+    val groups = if (answered > 0) ((answered + 6) / 7) else 0
+    val perCard = if (answered > 0) seconds / answered else 0L
+
     Scaffold(
-        containerColor = colors.background,
+        containerColor = c.background,
         bottomBar = {
             VikiBottomBar(
                 selected = VikiTab.REPORT,
@@ -77,7 +85,8 @@ fun VikiReportScreen(
                     when (it) {
                         VikiTab.HOME -> onOpenHome()
                         VikiTab.DECKS -> onOpenDecks()
-                        else -> onOpenSettings()
+                        VikiTab.SETTINGS -> onOpenSettings()
+                        VikiTab.REPORT -> Unit
                     }
                 },
             )
@@ -88,284 +97,247 @@ fun VikiReportScreen(
                 Modifier
                     .fillMaxSize()
                     .padding(padding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = dims.screenEdge),
-            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(d.cardGap),
         ) {
-            Spacer(Modifier.height(dims.space8))
+            // —— 页头 + 日期胶囊
+            Column(Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 6.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("学习记录", style = MaterialTheme.vikiType.h1, color = c.textPrimary, modifier = Modifier.weight(1f))
+                    DayPill(daysAgo = dayAgo, onChange = { dayAgo = it })
+                }
+                Text(
+                    "可看最近 14 天（含今天）",
+                    style = MaterialTheme.vikiType.b2,
+                    color = c.textTertiary,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+
+            // —— 成果卡
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(contentPaddingH = 18.dp, contentPaddingV = 22.dp) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        VikiRing(progress = accuracy, size = 146.dp, stroke = 15.dp) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Row(verticalAlignment = Alignment.Bottom) {
+                                    Text(
+                                        "${(accuracy * 100).toInt()}",
+                                        style = MaterialTheme.vikiType.h3.copy(fontSize = 34.sp),
+                                        color = c.primaryDark,
+                                    )
+                                    Text("%", style = MaterialTheme.vikiType.b2, color = c.primaryDark)
+                                }
+                                Text("正确率", style = MaterialTheme.vikiType.b3.copy(fontSize = 11.sp), color = c.textQuaternary)
+                            }
+                        }
+                        Column(Modifier.weight(1f).padding(start = 19.dp)) {
+                            ReportMetric("学习时长", "$minutes", " 分钟", c.textPrimary)
+                            VikiHairLine(Modifier.padding(vertical = 4.dp))
+                            ReportMetric("新学单词", "$newWords", " 个", c.green)
+                            VikiHairLine(Modifier.padding(vertical = 4.dp))
+                            ReportMetric("复习单词", "$revWords", " 个", c.yellow)
+                        }
+                    }
+                    VikiHairLine(Modifier.padding(top = 12.dp, bottom = 10.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        BandCell("学了 $groups 组", "$answered 张卡", c.textPrimary, Modifier.weight(1f))
+                        BandCell("平均每张", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
+                        BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个", c.coral, Modifier.weight(1f))
+                        BandCell("新点亮", "${unlockedBadges.size} 枚", c.primaryDark, Modifier.weight(1f))
+                    }
+                }
+            }
+
+            // —— 错题本
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(tone = VikiTone.Coral, contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenWeak) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 46.dp, iconSize = 29.dp)
+                        Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                            Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
+                            Text(
+                                if (weakCount > 0) "$weakCount 个词还在排队" else "还没有错题，继续保持",
+                                style = MaterialTheme.vikiType.b3,
+                                color = c.coral.copy(alpha = 0.8f),
+                            )
+                        }
+                        Text("去看看", style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp), color = c.coral)
+                        Icon(VikiIcons.chevron, contentDescription = null, tint = c.coral, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
+
+            // —— 本周柱状
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("本周学习时长", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
+                        Text("共 ${stats?.weekMinutes?.sum() ?: 0} 分钟", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = c.textTertiary)
+                    }
+                    WeekBarsReport(stats?.weekMinutes ?: IntArray(7))
+                }
+            }
+
+            // —— 徽章入口
+            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                VikiCard(contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenBadges) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                                .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(29.dp))
+                        }
+                        Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                            Text(
+                                "成就徽章 · 已点亮 ${unlockedBadges.size} / ${VIKI_BADGES.size}",
+                                style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp),
+                                color = c.textPrimary,
+                            )
+                            Text(
+                                nextBadgeHint(unlockedBadges, stats),
+                                style = MaterialTheme.vikiType.b3,
+                                color = c.textQuaternary,
+                                maxLines = 1,
+                            )
+                        }
+                        Icon(VikiIcons.chevron, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
             Text(
-                text = "学习记录",
-                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp),
-                color = colors.primary,
+                "每天 0 点重新统计；只算真的在学的时长，卡放着不动不计",
+                style = MaterialTheme.vikiType.b3,
+                color = c.textQuaternary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = d.screenEdge, vertical = 8.dp),
             )
-            DaySwitcher(
-                daysAgo = dayAgo,
-                onChange = { dayAgo = it },
-                range = REPORT_HISTORY_DAYS,
-            )
-
-            VikiCard {
-                Text("学习成果", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
-                Spacer(Modifier.height(dims.space12))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AccuracyRing(dayStats?.accuracy ?: stats?.accuracy ?: 0f)
-                    Spacer(Modifier.size(dims.space16))
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        MetricRow("学习时长", "${((dayStats?.seconds ?: stats?.todaySeconds ?: 0L) / 60).toInt()}", "分钟", colors.accentYellow)
-                        MetricRow("新学单词", "${dayStats?.newWords ?: stats?.todayNew ?: 0}", "个", colors.accentGreen)
-                        MetricRow("复习单词", "${dayStats?.revWords ?: stats?.todayRev ?: 0}", "个", colors.accentBlue)
-                    }
-                }
-            }
-
-            VikiCard(modifier = Modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onOpenWeak)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("错题本", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
-                        Text(
-                            if (weakCount > 0) "$weakCount 个词等着练" else "还没有错题，继续保持",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                            color = colors.textSecondary,
-                        )
-                    }
-                    Text(
-                        if (weakCount > 0) "$weakCount 个词 →" else "去看看 →",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                        color = colors.primary,
-                    )
-                }
-            }
-
-            VikiCard {
-                Text("本周学习时长", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
-                Spacer(Modifier.height(dims.space12))
-                WeekBars(stats?.weekMinutes ?: IntArray(7), stats?.weekMax ?: 1)
-            }
-
-            VikiCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "成就徽章",
-                        style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
-                        color = colors.textPrimary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        "已点亮 ${VIKI_BADGES.count { it.id in unlockedBadges }} / ${VIKI_BADGES.size}",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                        color = colors.textSecondary,
-                    )
-                }
-                Spacer(Modifier.height(dims.space8))
-                Text(
-                    nextBadgeHint(unlockedBadges, stats),
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.textSecondary,
-                )
-                Spacer(Modifier.height(dims.space8))
-                Text(
-                    "查看全部 7 个维度 →",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                    color = colors.primary,
-                    modifier = Modifier.clickable(onClick = onOpenBadges).padding(vertical = dims.space8),
-                )
-            }
-            Spacer(Modifier.height(dims.space24))
+            Spacer(Modifier.height(8.dp))
         }
     }
 }
 
-/**
- * 日期切换条（2026-12-03 新增）：‹ 往前一天、› 往后一天，默认停在今天，最远翻到 13 天前。
- * 中间的日期跟着变：今天 / 昨天 / 前天 用口语，再往前只显示日期，避免「第 N 天」这种要数数的说法。
- */
+/** 日期胶囊：‹ 今天 · 12月4日 › */
 @Composable
-private fun DaySwitcher(
+private fun DayPill(
     daysAgo: Int,
     onChange: (Int) -> Unit,
-    range: Int,
 ) {
-    val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
-    val date = LocalDate.now().minusDays(daysAgo.toLong())
-    val prefix =
-        when (daysAgo) {
-            0 -> "今天 · "
-            1 -> "昨天 · "
-            2 -> "前天 · "
-            else -> ""
+    val c = MaterialTheme.vikiColors
+    val label =
+        if (daysAgo == 0) {
+            "今天 · ${LocalDate.now().monthValue}月${LocalDate.now().dayOfMonth}日"
+        } else {
+            val day = LocalDate.now().minusDays(daysAgo.toLong())
+            "${day.monthValue}月${day.dayOfMonth}日"
         }
-    val text = "$prefix${date.monthValue}月${date.dayOfMonth}日 ${weekdayShort(date)}"
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        Modifier
+            .height(44.dp)
+            .clip(RoundedCornerShape(99.dp))
+            .background(c.surface)
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        DayArrow("‹", enabled = daysAgo < range) { onChange(daysAgo + 1) }
-        Text(
-            text = text,
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(colors.textPrimary.copy(alpha = 0.06f))
-                    .padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-            color = colors.textSecondary,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
-        DayArrow("›", enabled = daysAgo > 0) { onChange(daysAgo - 1) }
-    }
-    Text(
-        "可看最近 ${range + 1} 天（含今天）",
-        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
-        color = colors.textTertiary,
-    )
-    Spacer(Modifier.height(dims.space4))
-}
-
-/** 左右箭头：56dp 独立点击区，到头了变灰不可点 */
-@Composable
-private fun DayArrow(
-    symbol: String,
-    enabled: Boolean,
-    onClick: () -> Unit,
-) {
-    val colors = MaterialTheme.vikiColors
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier =
-            Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .clickable(enabled = enabled, onClick = onClick),
-    ) {
-        Text(
-            symbol,
-            style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
-            color = if (enabled) colors.primary else colors.textTertiary.copy(alpha = 0.4f),
-        )
-    }
-}
-
-@Composable
-private fun AccuracyRing(accuracy: Float) {
-    val colors = MaterialTheme.vikiColors
-    Box(contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(120.dp)) {
-            val stroke = 16.dp.toPx()
-            val inset = stroke / 2
-            val arcSize = Size(size.width - stroke, size.height - stroke)
-            drawArc(
-                color = colors.primarySoft,
-                startAngle = 0f,
-                sweepAngle = 360f,
-                useCenter = false,
-                topLeft = Offset(inset, inset),
-                size = arcSize,
-                style = Stroke(width = stroke),
-            )
-            val sweep = 360f * accuracy.coerceIn(0f, 1f)
-            if (sweep > 0f) {
-                drawArc(
-                    color = colors.primary,
-                    startAngle = -90f,
-                    sweepAngle = sweep,
-                    useCenter = false,
-                    topLeft = Offset(inset, inset),
-                    size = arcSize,
-                    style = Stroke(width = stroke),
-                )
-            }
+        Box(
+            Modifier.size(32.dp).clip(RoundedCornerShape(99.dp)).clickable(enabled = daysAgo < REPORT_HISTORY_DAYS) {
+                onChange((daysAgo + 1).coerceAtMost(REPORT_HISTORY_DAYS))
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(VikiIcons.back, contentDescription = "前一天", tint = c.textSecondary, modifier = Modifier.size(20.dp))
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "${(accuracy * 100).toInt()}%",
-                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 30.sp),
-                color = colors.textPrimary,
-            )
-            Text("正确率", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+        Text(label, style = MaterialTheme.vikiType.pill, color = c.textPrimary, maxLines = 1)
+        Box(
+            Modifier.size(32.dp).clip(RoundedCornerShape(99.dp)).clickable(enabled = daysAgo > 0) {
+                onChange((daysAgo - 1).coerceAtLeast(0))
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(VikiIcons.chevron, contentDescription = "后一天", tint = if (daysAgo > 0) c.textSecondary else c.textQuaternary, modifier = Modifier.size(20.dp))
         }
     }
 }
 
+/** 环右侧一行指标：左标签 13.5，右数字 21/800 + 单位 13/700。 */
 @Composable
-private fun MetricRow(
+private fun ReportMetric(
     label: String,
     value: String,
     unit: String,
     tint: Color,
 ) {
-    val colors = MaterialTheme.vikiColors
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Box(
-            modifier =
-                Modifier
-                    .size(10.dp)
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(tint),
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            label,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-            color = colors.textSecondary,
-            modifier = Modifier.weight(1f),
-        )
-        Text(value, style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.primary)
-        Spacer(Modifier.size(2.dp))
-        Text(unit, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+    val c = MaterialTheme.vikiColors
+    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.Bottom) {
+        Text(label, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
+        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 21.sp), color = tint)
+        Text(unit, style = MaterialTheme.vikiType.b3.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textTertiary)
     }
 }
 
-/** 中文单字星期标签：周一到周日 */
-private fun weekdayShort(date: LocalDate): String {
-    val full = date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.SIMPLIFIED_CHINESE)
-    return full.removePrefix("星期")
+/** 四列数据带的一格：上小字、下 14/800。 */
+@Composable
+private fun BandCell(
+    label: String,
+    value: String,
+    valueColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 11.2.sp), color = c.textQuaternary, maxLines = 1)
+        Text(value, style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp), color = valueColor, maxLines = 1)
+    }
 }
 
-/** 七根柱子 + 顶部数值，纯 Canvas 绘制，最大值为今天的相对高度 */
+/** 本周 7 柱（§9.8）：柱宽 28、值在柱顶、今天橙色加粗。 */
 @Composable
-private fun WeekBars(
-    minutes: IntArray,
-    max: Int,
-) {
-    val colors = MaterialTheme.vikiColors
+private fun WeekBarsReport(minutes: IntArray) {
+    val c = MaterialTheme.vikiColors
+    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(20)
+    val labels = listOf("一", "二", "三", "四", "五", "六", "日")
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        Modifier.fillMaxWidth().height(148.dp).padding(top = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        // 标签按真实日期算，最后一个是今天（不能写死「一..日」，否则今天落到「日」）
-        val today = LocalDate.now()
-        val labels = (6 downTo 0).map { daysAgo -> weekdayShort(today.minusDays(daysAgo.toLong())) }
-        minutes.forEachIndexed { index, value ->
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
+        minutes.take(7).forEachIndexed { index, m ->
+            val today = index == 6
+            val h = if (m <= 0) 7.dp else ((m.toFloat() / max) * 112).coerceIn(14f, 112f).dp
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Spacer(Modifier.weight(1f))
                 Text(
-                    text = value.toString(),
-                    style = MaterialTheme.vikiType.ratingHint,
-                    color = colors.textSecondary,
+                    if (m > 0) "$m" else "",
+                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold),
+                    color = c.primaryDark,
+                    modifier = Modifier.padding(bottom = 4.dp),
                 )
-                Spacer(Modifier.height(4.dp))
                 Box(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .height((14 + 64 * (value.toFloat() / max)).dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (index == 6) colors.primary else colors.primary.copy(alpha = 0.55f)),
+                    Modifier
+                        .width(28.dp)
+                        .height(h)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(
+                            if (m <= 0) {
+                                Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
+                            } else {
+                                Brush.verticalGradient(listOf(c.primaryLight, c.primary))
+                            },
+                        ),
                 )
-                Spacer(Modifier.height(6.dp))
-                Text(labels[index], style = MaterialTheme.vikiType.ratingHint, color = colors.textTertiary)
+                Text(
+                    labels[index],
+                    style = MaterialTheme.vikiType.b3.copy(fontSize = 13.sp, fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal),
+                    color = if (today) c.primaryDark else c.textTertiary,
+                    modifier = Modifier.padding(top = 7.dp),
+                )
             }
         }
     }
 }
+

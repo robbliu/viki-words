@@ -1,125 +1,284 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words 通用组件（UI_SPEC v2.3 §6）。所有页面只从这里取组件，禁止在落地页里手搓样式。
 
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicLong
 
+// ------------------------------------------------------------------ 语义色调
+
+/** 语义色组：底 / 边 / 字 / 深字。新页面要新色必须先写进 UI_SPEC §3，再在这里加一项。 */
+enum class VikiTone { Neutral, Orange, Green, Yellow, Purple, Blue, Coral }
+
+@Composable
+fun VikiTone.bg(): Color {
+    val c = MaterialTheme.vikiColors
+    return when (this) {
+        VikiTone.Neutral -> c.surface
+        VikiTone.Orange -> c.highlight
+        VikiTone.Green -> c.greenBg
+        VikiTone.Yellow -> c.yellowBg
+        VikiTone.Purple -> c.purpleBg
+        VikiTone.Blue -> c.blueBg
+        VikiTone.Coral -> c.coralBg
+    }
+}
+
+@Composable
+fun VikiTone.line(): Color {
+    val c = MaterialTheme.vikiColors
+    return when (this) {
+        VikiTone.Neutral -> c.outline
+        VikiTone.Orange -> c.outlineStrong
+        VikiTone.Green -> c.greenBorder
+        VikiTone.Yellow -> c.yellowBorder
+        VikiTone.Purple -> c.purpleBorder
+        VikiTone.Blue -> c.blueBorder
+        VikiTone.Coral -> c.coralBorder
+    }
+}
+
+@Composable
+fun VikiTone.fg(): Color {
+    val c = MaterialTheme.vikiColors
+    return when (this) {
+        VikiTone.Neutral -> c.textSecondary
+        VikiTone.Orange -> c.primaryDark
+        VikiTone.Green -> c.green
+        VikiTone.Yellow -> c.yellow
+        VikiTone.Purple -> c.purple
+        VikiTone.Blue -> c.blue
+        VikiTone.Coral -> c.coral
+    }
+}
+
+@Composable
+fun VikiTone.fgDark(): Color {
+    val c = MaterialTheme.vikiColors
+    return when (this) {
+        VikiTone.Neutral -> c.textPrimary
+        VikiTone.Orange -> c.primaryDark
+        VikiTone.Green -> c.greenDark
+        VikiTone.Yellow -> c.yellowDark
+        VikiTone.Purple -> c.purpleDark
+        VikiTone.Blue -> c.blueDark
+        VikiTone.Coral -> c.coralDark
+    }
+}
+
+// ------------------------------------------------------------------ 卡片
+
 /**
- * 暖橙卡片：白底 + 1dp 描边（§4：卡片用描边替代阴影），圆角 24dp，内边 20dp。
+ * 白卡（§6.1）：白底 + 1.8dp 描边 + 24 圆角 + 双层阴影（近层 `0 5dp 0` 制造「厚纸片」）。
+ * 语义卡传 [tone]，当前/选中态传 [selected]（描边换 `#FFC79E`）。
  */
 @Composable
 fun VikiCard(
     modifier: Modifier = Modifier,
+    tone: VikiTone = VikiTone.Neutral,
+    selected: Boolean = false,
+    corner: Dp = MaterialTheme.vikiDimens.cardCorner,
+    contentPaddingH: Dp = MaterialTheme.vikiDimens.cardPaddingH,
+    contentPaddingV: Dp = MaterialTheme.vikiDimens.cardPadding,
+    /** 设计稿上个别卡有专属底色（今日目标 `#FFEFE0`），传它就按稿走 */
+    fillOverride: Color? = null,
+    borderOverride: Color? = null,
+    onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val dimens = MaterialTheme.vikiDimens
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(dimens.cardCorner),
-        color = MaterialTheme.vikiColors.surface,
-        border = BorderStroke(1.dp, MaterialTheme.vikiColors.outline),
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(corner)
+    val fill = fillOverride ?: if (tone == VikiTone.Neutral) c.surface else tone.bg()
+    val border = borderOverride ?: if (selected) c.outlineStrong else tone.line()
+    val hard = if (selected) Color(0xFFFBC49B) else c.shadowHard
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(bottom = d.shadowOffset),
     ) {
-        Column(modifier = Modifier.padding(dimens.cardPadding), content = content)
+        // 近层「厚纸片」
+        Box(
+            Modifier
+                .matchParentSize()
+                .offset(y = d.shadowOffset)
+                .clip(shape)
+                .background(hard),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .shadow(10.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+                .clip(shape)
+                .background(fill)
+                .border(BorderStroke(d.border, border), shape)
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+                .padding(horizontal = contentPaddingH, vertical = contentPaddingV),
+        ) {
+            Column(content = content)
+        }
     }
 }
 
-/** 主操作按钮：胶囊 28dp、最小高 64dp、主色底白字（§4）。 */
+// ------------------------------------------------------------------ 按钮
+
+/**
+ * 主按钮（§6.2）：高 74、胶囊、上橙渐变、白字 24/800、下沿 `0 5.5dp 0 #E0631F`。
+ * 按下时整体下压 3dp、阴影同步变薄——「可按下来的厚纸片」。
+ * 每屏只允许一个主按钮。
+ */
 @Composable
 fun VikiPrimaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
+    height: Dp = MaterialTheme.vikiDimens.primaryButtonHeight,
 ) {
-    val dimens = MaterialTheme.vikiDimens
-    val colors = MaterialTheme.vikiColors
-    Surface(
-        modifier =
-            modifier
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val sink = if (pressed && enabled) 3.dp else 0.dp
+    val depth = (if (pressed) 2.5.dp else 5.5.dp)
+    Box(modifier.fillMaxWidth()) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .offset(y = depth)
+                .clip(shape)
+                .background(if (enabled) c.primaryDark else c.track),
+        )
+        Box(
+            Modifier
                 .fillMaxWidth()
-                .heightIn(min = dimens.primaryButtonHeight)
-                .clip(RoundedCornerShape(dimens.buttonCorner))
-                .clickable(enabled = enabled, onClick = onClick),
-        shape = RoundedCornerShape(dimens.buttonCorner),
-        color = if (enabled) colors.primary else colors.ratingHard,
-    ) {
-        Box(modifier = Modifier.fillMaxWidth().heightIn(min = dimens.primaryButtonHeight), contentAlignment = Alignment.Center) {
-            Text(
-                text = text,
-                style = MaterialTheme.vikiType.button,
-                color = if (enabled) Color.White else colors.textTertiary,
-                textAlign = TextAlign.Center,
-            )
+                .height(height)
+                .offset(y = sink)
+                .clip(shape)
+                .background(
+                    if (enabled) {
+                        Brush.verticalGradient(listOf(c.primaryLight, c.primary))
+                    } else {
+                        Brush.verticalGradient(listOf(c.neutralSoft, c.neutralMid))
+                    },
+                )
+                .clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (icon != null) {
+                    Icon(icon, contentDescription = null, tint = if (enabled) Color.White else c.textTertiary, modifier = Modifier.size(24.dp))
+                }
+                Text(
+                    text = text,
+                    style = MaterialTheme.vikiType.button,
+                    color = if (enabled) Color.White else c.textTertiary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
 
-/** 次要按钮：透明底 + 1dp 描边，用于「回首页」「退出小测」等不抢主操作的场合。 */
+/** 次按钮（§6.2 次档）：白底 + 描边 + 棕字，高 64；与主按钮并排时它是「另一条路」。 */
 @Composable
 fun VikiSecondaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    height: Dp = MaterialTheme.vikiDimens.secondaryButtonHeight,
 ) {
-    val dimens = MaterialTheme.vikiDimens
-    val colors = MaterialTheme.vikiColors
-    Surface(
-        modifier =
-            modifier
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Box(modifier.fillMaxWidth()) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .offset(y = 4.dp)
+                .clip(shape)
+                .background(c.shadowHard),
+        )
+        Box(
+            Modifier
                 .fillMaxWidth()
-                .heightIn(min = dimens.touchMin)
-                .clip(RoundedCornerShape(dimens.buttonCorner))
+                .height(height)
+                .clip(shape)
+                .background(c.surface)
+                .border(BorderStroke(MaterialTheme.vikiDimens.border, c.outline), shape)
                 .clickable(enabled = enabled, onClick = onClick),
-        shape = RoundedCornerShape(dimens.buttonCorner),
-        color = Color.Transparent,
-        border = BorderStroke(1.dp, colors.outline),
-    ) {
-        Box(modifier = Modifier.fillMaxWidth().heightIn(min = dimens.touchMin), contentAlignment = Alignment.Center) {
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
                 text = text,
-                style = MaterialTheme.vikiType.button.copy(fontSize = 22.sp),
-                color = if (enabled) colors.textSecondary else colors.textTertiary,
-                textAlign = TextAlign.Center,
+                style = MaterialTheme.vikiType.pill.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                color = if (enabled) c.textSecondary else c.textQuaternary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
 }
 
-/**
- * 工具条里的小一号按钮（高 48dp）：一行要塞得下「练这 N 个」+「选题型再练」。
- */
+/** 工具条里的小按钮（高 54）：一行要塞「练这 N 个」+「选择题型再练」。 */
 @Composable
 fun VikiCompactButton(
     text: String,
@@ -128,108 +287,204 @@ fun VikiCompactButton(
     primary: Boolean = true,
     enabled: Boolean = true,
 ) {
-    val colors = MaterialTheme.vikiColors
-    val bg = if (primary) colors.primary else Color.Transparent
-    Surface(
-        modifier =
-            modifier
-                .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(22.dp))
-                .clickable(enabled = enabled, onClick = onClick),
-        shape = RoundedCornerShape(22.dp),
-        color = if (enabled) bg else colors.ratingHard,
-        border = if (primary) null else BorderStroke(1.dp, colors.outline),
-    ) {
-        Box(modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Box(modifier.height(MaterialTheme.vikiDimens.compactButtonHeight)) {
+        if (primary) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .offset(y = 4.dp)
+                    .clip(shape)
+                    .background(if (enabled) c.primaryDark else c.track),
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .clip(shape)
+                .background(if (primary) Brush.verticalGradient(listOf(c.primaryLight, c.primary)) else Brush.verticalGradient(listOf(c.surface, c.surface)))
+                .border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (primary) Color.Transparent else c.outline), shape)
+                .clickable(enabled = enabled, onClick = onClick)
+                .padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
                 text = text,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                style = MaterialTheme.vikiType.pill.copy(fontSize = 15.sp),
                 color =
                     when {
-                        !enabled -> colors.textTertiary
+                        !enabled -> c.textQuaternary
                         primary -> Color.White
-                        else -> colors.textSecondary
+                        else -> c.textSecondary
                     },
-                textAlign = TextAlign.Center,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
 }
 
-/**
- * 对话框按钮规范（2026-12-01 定）：**一个对话框只允许一个实心主色按钮**。
- * 主操作（继续 / 确定 / 收下 / 取消一次误操作）用 [VikiDialogPrimaryButton]；
- * 结束类、破坏类（退出 / 删除 / 移除）一律用 [VikiDialogSecondaryButton]（描边灰字，danger=true 时红字红边）。
- */
+// ------------------------------------------------------------------ 胶囊 / chip / tag
+
+/** 状态胶囊（§6.3，不可点）：高 44，白底 + 描边，左图标 22。用于「连续 6 天」「在学 2 本」。 */
 @Composable
-fun VikiDialogPrimaryButton(
+fun VikiPill(
     text: String,
-    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    tone: VikiTone = VikiTone.Neutral,
 ) {
-    val colors = MaterialTheme.vikiColors
-    Surface(
-        modifier = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).clickable(onClick = onClick),
-        shape = RoundedCornerShape(26.dp),
-        color = colors.primary,
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Row(
+        modifier =
+            modifier
+                .height(MaterialTheme.vikiDimens.pillHeight)
+                .clip(shape)
+                .background(c.surface)
+                .border(BorderStroke(1.6.dp, if (tone == VikiTone.Neutral) c.outline else tone.line()), shape)
+                .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        Box(modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
-            Text(text, style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp), color = Color.White)
-        }
+        if (icon != null) Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(22.dp))
+        Text(text, style = MaterialTheme.vikiType.pill, color = c.textPrimary, maxLines = 1)
     }
 }
 
+/** 可点筛选 chip（§6.3）：高 46，选中橙渐变白字，未选白底棕字。 */
 @Composable
-fun VikiDialogSecondaryButton(
+fun VikiChip(
     text: String,
-    onClick: () -> Unit,
-    danger: Boolean = false,
-) {
-    val colors = MaterialTheme.vikiColors
-    val tint = if (danger) colors.errorSoft else colors.textSecondary
-    Surface(
-        modifier = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).clickable(onClick = onClick),
-        shape = RoundedCornerShape(26.dp),
-        color = Color.Transparent,
-        border = BorderStroke(1.dp, if (danger) colors.errorSoft else colors.outline),
-    ) {
-        Box(modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
-            Text(text, style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp), color = tint)
-        }
-    }
-}
-
-/**
- * 轻量退出钮（参考百词斩/万词王）：顶栏左侧一个「× 退出」，不占主操作位、不做成显眼大按钮。
- * 视觉淡（灰字），但可点区域仍留 40dp 高，孩子点得到。
- */
-@Composable
-fun VikiQuitChip(
-    text: String,
+    selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MaterialTheme.vikiColors
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Box(
         modifier =
             modifier
-                .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(22.dp))
+                .height(MaterialTheme.vikiDimens.chipHeight)
+                .clip(shape)
+                .background(if (selected) Brush.verticalGradient(listOf(c.primaryLight, c.primary)) else Brush.verticalGradient(listOf(c.surface, c.surface)))
+                .border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (selected) Color.Transparent else c.outline), shape)
                 .clickable(onClick = onClick)
-                .padding(start = 4.dp, end = 10.dp),
+                .padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(text = "×", fontSize = 18.sp, color = colors.textTertiary)
-        Text(text = text, style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp), color = colors.textTertiary)
+        Text(
+            text,
+            style = MaterialTheme.vikiType.pill.copy(fontSize = 15.sp),
+            color = if (selected) Color.White else c.textSecondary,
+            maxLines = 1,
+        )
     }
 }
 
+/** 标签（§6.4）：高 30，语义底 + 同色边 + 12/800 字。 */
+@Composable
+fun VikiTag(
+    text: String,
+    tone: VikiTone = VikiTone.Orange,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(8.dp)
+    Box(
+        modifier =
+            modifier
+                .height(MaterialTheme.vikiDimens.tagHeight)
+                .clip(shape)
+                .background(tone.bg())
+                .border(BorderStroke(1.2.dp, tone.line()), shape)
+                .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.vikiType.tag, color = tone.fgDark(), maxLines = 1)
+    }
+}
+
+/** 贴纸圆底图标（§6.5）：直径 [size]，白底 + 语义边，图标 [iconSize] 语义色。 */
+@Composable
+fun VikiStickerIcon(
+    icon: ImageVector,
+    tone: VikiTone,
+    size: Dp = 48.dp,
+    iconSize: Dp = 26.dp,
+    modifier: Modifier = Modifier,
+    filled: Boolean = true,
+) {
+    val c = MaterialTheme.vikiColors
+    Box(
+        modifier =
+            modifier
+                .size(size)
+                .clip(RoundedCornerShape(99.dp))
+                .background(if (filled) (if (tone == VikiTone.Neutral) c.surface else tone.bg()) else Color.Transparent)
+                .border(BorderStroke(1.4.dp, if (tone == VikiTone.Neutral) c.outline else tone.line()), RoundedCornerShape(99.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(iconSize))
+    }
+}
+
+// ------------------------------------------------------------------ 搜索框
+
+/** 搜索框（§6.7）：高 58、白底、18 圆角、左放大镜、占位字 16。 */
+@Composable
+fun VikiSearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    onClear: (() -> Unit)? = null,
+) {
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(d.smallCorner)
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(d.inputHeight)
+                .clip(shape)
+                .background(c.surface)
+                .border(BorderStroke(d.borderThin, if (value.isNotEmpty()) c.outlineStrong else c.outline), shape)
+                .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(VikiIcons.search, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(24.dp))
+        androidx.compose.foundation.text.BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = MaterialTheme.vikiType.b1.copy(color = c.textPrimary),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(c.primary),
+            modifier = Modifier.weight(1f),
+            decorationBox = { inner ->
+                Box {
+                    if (value.isEmpty()) {
+                        Text(placeholder, style = MaterialTheme.vikiType.b1, color = c.textQuaternary, maxLines = 1)
+                    }
+                    inner()
+                }
+            },
+        )
+        if (value.isNotEmpty() && onClear != null) {
+            Box(Modifier.size(30.dp).clip(RoundedCornerShape(99.dp)).clickable(onClick = onClear), contentAlignment = Alignment.Center) {
+                Icon(VikiIcons.close, contentDescription = "清空", tint = c.textTertiary, modifier = Modifier.size(18.dp))
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------ 页头 / 分组标题
+
 /**
- * 二次页面的统一页头（2026-12-01 定）：**左上角固定「‹ 返回」**，右边是标题 + 一行副标题。
- *
- * 全 App 所有从首页或其它页跳进来的二级页面（错题本、我的词本、词本详情、小测选型、徽章、设置）
- * 都用这一个页头：返回永远在同一处，不要有的放左上、有的放页底——页底那个位置已经被主操作占了。
+ * 二级页统一页头（§7.2）：左上角固定「‹ 返回」+ 标题 22/800 + 一行副标题，整块高 96。
+ * 所有二次页面都用它，页底不再放返回。
  */
 @Composable
 fun VikiPageHeader(
@@ -239,90 +494,347 @@ fun VikiPageHeader(
     modifier: Modifier = Modifier,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
-    val dims = MaterialTheme.vikiDimens
-    val colors = MaterialTheme.vikiColors
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().heightIn(min = 76.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(dims.space8),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
             modifier =
                 Modifier
-                    .heightIn(min = dims.touchMin)
-                    .clip(RoundedCornerShape(dims.buttonCorner))
+                    .heightIn(min = 52.dp)
+                    .clip(RoundedCornerShape(99.dp))
                     .clickable(onClick = onBack)
-                    .padding(start = 2.dp, end = 10.dp),
+                    .padding(start = 2.dp, end = 12.dp),
         ) {
-            Text("‹", style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp), color = colors.primary)
-            Text("返回", style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.primary)
+            Icon(VikiIcons.back, contentDescription = "返回", tint = c.primary, modifier = Modifier.size(24.dp))
+            Text("返回", style = MaterialTheme.vikiType.pill.copy(fontSize = 16.sp), color = c.primary)
         }
-        Column(modifier = Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 title,
-                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 28.sp),
-                color = colors.primary,
+                style = MaterialTheme.vikiType.h3.copy(fontSize = 22.sp),
+                color = c.textPrimary,
                 maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis,
             )
             if (!subtitle.isNullOrBlank()) {
-                Text(
-                    subtitle,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                    color = colors.textSecondary,
-                )
+                Text(subtitle, style = MaterialTheme.vikiType.b2, color = c.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         trailing?.invoke(this)
+        Spacer(Modifier.width(d.space4))
     }
 }
 
-/**
- * 胶囊进度条（§5.1）：轨道 [VikiColors.primarySoft]，填充 [VikiColors.primary]，右侧跟随 `7/20` 数字。
- */
+/** 分组标题（§4 H4）：20/800，右边可挂一行说明。 */
+@Composable
+fun VikiSectionTitle(
+    text: String,
+    modifier: Modifier = Modifier,
+    trailing: String? = null,
+) {
+    val c = MaterialTheme.vikiColors
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, style = MaterialTheme.vikiType.h4, color = c.textPrimary, modifier = Modifier.weight(1f))
+        if (trailing != null) Text(trailing, style = MaterialTheme.vikiType.b2, color = c.textTertiary)
+    }
+}
+
+// ------------------------------------------------------------------ 进度
+
+/** 线性进度（§6.6）：高 11 胶囊，轨道浅棕、填充橙渐变。 */
 @Composable
 fun VikiPillProgress(
     progress: Float,
     modifier: Modifier = Modifier,
     countLabel: String? = null,
 ) {
-    val dimens = MaterialTheme.vikiDimens
-    val colors = MaterialTheme.vikiColors
-    val safeProgress = progress.coerceIn(0f, 1f)
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(dimens.space8),
-    ) {
+    val c = MaterialTheme.vikiColors
+    val h = MaterialTheme.vikiDimens.progressHeight
+    val safe = progress.coerceIn(0f, 1f)
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .height(dimens.progressHeight)
-                    .clip(RoundedCornerShape(dimens.progressHeight / 2))
-                    .background(colors.primarySoft),
+            Modifier
+                .weight(1f)
+                .height(h)
+                .clip(RoundedCornerShape(99.dp))
+                .background(c.track),
         ) {
             Box(
-                modifier =
-                    Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(safeProgress)
-                        .clip(RoundedCornerShape(dimens.progressHeight / 2))
-                        .background(colors.primary),
+                Modifier
+                    .fillMaxWidth(safe)
+                    .height(h)
+                    .clip(RoundedCornerShape(99.dp))
+                    .background(Brush.horizontalGradient(listOf(c.primaryLight, c.primary))),
             )
         }
-        if (countLabel != null) {
-            Text(text = countLabel, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+        if (countLabel != null) Text(countLabel, style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+    }
+}
+
+/** 环形指示（§6.6）：size 直径、stroke 环宽，中心内容自定义。 */
+@Composable
+fun VikiRing(
+    progress: Float,
+    modifier: Modifier = Modifier,
+    size: Dp = 146.dp,
+    stroke: Dp = 14.dp,
+    color: Color? = null,
+    content: @Composable BoxScope.() -> Unit = {},
+) {
+    val c = MaterialTheme.vikiColors
+    val ringColor = color ?: c.primary
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            val sw = stroke.toPx()
+            val inset = sw / 2
+            val arcSize = Size(this.size.width - sw, this.size.height - sw)
+            drawArc(
+                color = c.track,
+                startAngle = -90f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = Offset(inset, inset),
+                size = arcSize,
+                style = Stroke(width = sw, cap = StrokeCap.Round),
+            )
+            val sweep = 360f * progress.coerceIn(0f, 1f)
+            if (sweep > 0f) {
+                drawArc(
+                    brush = Brush.sweepGradient(listOf(ringColor.copy(alpha = 0.85f), ringColor)),
+                    startAngle = -90f,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    topLeft = Offset(inset, inset),
+                    size = arcSize,
+                    style = Stroke(width = sw, cap = StrokeCap.Round),
+                )
+            }
+        }
+        content()
+    }
+}
+
+// ------------------------------------------------------------------ 底部导航
+
+/** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
+@Composable
+fun VikiBottomBar(
+    selected: VikiTab,
+    onSelect: (VikiTab) -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(c.surface)
+            .navigationBarsPadding(),
+    ) {
+        Box(Modifier.fillMaxWidth().height(1.4.dp).background(c.outline))
+        Row(
+            Modifier.fillMaxWidth().height(d.navHeight),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            VikiTab.entries.forEach { tab ->
+                val isSelected = tab == selected
+                val tint = if (isSelected) c.primary else c.textTertiary
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = d.touchMin)
+                            .clip(RoundedCornerShape(16.dp))
+                            .clickable { onSelect(tab) },
+                ) {
+                    Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        tab.label,
+                        style =
+                            MaterialTheme.vikiType.pill.copy(
+                                fontSize = 15.sp,
+                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
+                            ),
+                        color = tint,
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------ 空态 / 弹层
+
+/** 空态（§6.10）：96 图标 + 主文案 16/700 + 说明 + 一个可点胶囊。 */
+@Composable
+fun VikiEmptyState(
+    icon: ImageVector,
+    title: String,
+    desc: String,
+    modifier: Modifier = Modifier,
+    tone: VikiTone = VikiTone.Orange,
+    action: (@Composable () -> Unit)? = null,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(
+        modifier = modifier.fillMaxWidth().padding(vertical = 28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            Modifier
+                .size(120.dp)
+                .clip(RoundedCornerShape(99.dp))
+                .background(tone.bg()),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(60.dp))
+        }
+        Text(title, style = MaterialTheme.vikiType.h5, color = c.textPrimary, textAlign = TextAlign.Center)
+        Text(desc, style = MaterialTheme.vikiType.b2, color = c.textTertiary, textAlign = TextAlign.Center)
+        if (action != null) {
+            Spacer(Modifier.height(4.dp))
+            action()
         }
     }
 }
 
 /**
- * 四档调度条（§5.3）：等宽四钮「重来 / 困难 / 良好 / 简单」，底色浅红/浅灰/浅绿/浅蓝， * 每钮下方小字显示间隔。仅在「手动选择」评分方式下显示。
- *
- * @param ratings 固定为 Again / Hard / Good / Easy 四档，索引 0..3
+ * 搜索空态（§9.11）：中间 120dp 浅橙圆 + 放大镜 + 「没找到「x」」+ 说明 + 清空搜索胶囊。
  */
+@Composable
+fun VikiSearchEmpty(
+    query: String,
+    onClear: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(
+        modifier = modifier.fillMaxWidth().padding(vertical = 26.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            Modifier
+                .size(120.dp)
+                .clip(RoundedCornerShape(99.dp))
+                .background(c.primarySoft.copy(alpha = 0.55f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(VikiIcons.search, contentDescription = null, tint = c.primary, modifier = Modifier.size(60.dp))
+        }
+        Text("没找到「$query」", style = MaterialTheme.vikiType.h4, color = c.textPrimary, textAlign = TextAlign.Center)
+        Text("换个写法试试，或者只搜中文", style = MaterialTheme.vikiType.b2, color = c.textTertiary, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(4.dp))
+        Box(
+            Modifier
+                .height(44.dp)
+                .clip(RoundedCornerShape(99.dp))
+                .background(c.surface)
+                .border(BorderStroke(1.6.dp, c.outline), RoundedCornerShape(99.dp))
+                .clickable(onClick = onClear)
+                .padding(horizontal = 18.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("清空搜索", style = MaterialTheme.vikiType.pill, color = c.primaryDark)
+        }
+    }
+}
+
+/**
+ * 居中弹层外框（§6.9）：24 圆角、白卡、遮罩 45%，宽度用 [widthFraction] 控制。
+ * 单选、确认、奖励三种都套这个框，不要再直接用 AlertDialog 默认样式。
+ */
+@Composable
+fun VikiDialogCard(
+    onDismissRequest: () -> Unit = {},
+    dismissible: Boolean = true,
+    widthFraction: Float = 0.82f,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    Dialog(
+        onDismissRequest = { if (dismissible) onDismissRequest() },
+        properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible),
+    ) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val w = maxWidth * widthFraction
+                Box(
+                    Modifier
+                        .width(w)
+                        .shadow(18.dp, RoundedCornerShape(24.dp), clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(c.surface)
+                        .border(BorderStroke(2.dp, c.outline), RoundedCornerShape(24.dp))
+                        .padding(20.dp),
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, content = content)
+                }
+            }
+        }
+    }
+}
+
+/** 贴底 sheet 外框（§6.9）：上圆角 32、白底、顶部 4dp 抓手，内容自己滚。 */
+@Composable
+fun VikiBottomSheet(
+    onDismissRequest: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
+                    .background(c.surface)
+                    .border(
+                        BorderStroke(2.dp, c.outline),
+                        RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                    )
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
+            ) {
+                Column {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Box(Modifier.width(56.dp).height(4.dp).clip(RoundedCornerShape(99.dp)).background(c.neutralMid))
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    content()
+                }
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------ 数据小件
+
+/** 三列统计里的一列：数字 26/800 + 说明 13.5。 */
+@Composable
+fun VikiStatColumn(
+    value: String,
+    label: String,
+    tone: VikiTone = VikiTone.Neutral,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 26.sp), color = tone.fgDark())
+        Text(label, style = MaterialTheme.vikiType.b3, color = c.textSecondary)
+    }
+}
+
+/** 四档调度条（§A.1）：等宽四钮「重来 / 困难 / 良好 / 简单」，下方间隔小字。 */
 @Composable
 fun VikiRatingBar(
     labels: List<String>,
@@ -331,63 +843,36 @@ fun VikiRatingBar(
     modifier: Modifier = Modifier,
 ) {
     require(labels.size == 4 && intervals.size == 4) { "VikiRatingBar 需要 4 个档位" }
-    val colors = MaterialTheme.vikiColors
-    val dimens = MaterialTheme.vikiDimens
-    val backgrounds = listOf(colors.ratingAgain, colors.ratingHard, colors.ratingGood, colors.ratingEasy)
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(dimens.space8),
-    ) {
+    val c = MaterialTheme.vikiColors
+    val backgrounds = listOf(c.ratingAgain, c.ratingHard, c.ratingGood, c.ratingEasy)
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         labels.forEachIndexed { index, label ->
-            RatingButton(
-                label = label,
-                hint = intervals[index],
-                background = backgrounds[index],
-                modifier = Modifier.weight(1f),
-                onClick = { onRate(index) },
-            )
+            Column(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = MaterialTheme.vikiDimens.touchMin)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(backgrounds[index])
+                        .clickable { onRate(index) }
+                        .padding(vertical = 8.dp, horizontal = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(label, style = MaterialTheme.vikiType.h5, color = c.textPrimary, textAlign = TextAlign.Center, maxLines = 1)
+                Text(intervals[index], style = MaterialTheme.vikiType.b3, color = c.textSecondary, textAlign = TextAlign.Center, maxLines = 1)
+            }
         }
     }
 }
 
-@Composable
-private fun RowScope.RatingButton(
-    label: String,
-    hint: String,
-    background: Color,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val dimens = MaterialTheme.vikiDimens
-    val colors = MaterialTheme.vikiColors
-    Surface(
-        modifier =
-            modifier
-                .heightIn(min = dimens.touchMin)
-                .clip(RoundedCornerShape(dimens.tagCorner))
-                .clickable(onClick = onClick),
-        shape = RoundedCornerShape(dimens.tagCorner),
-        color = background,
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(vertical = dimens.space8, horizontal = dimens.space4),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Text(text = label, style = MaterialTheme.vikiType.definition, color = colors.textPrimary, textAlign = TextAlign.Center)
-            Text(text = hint, style = MaterialTheme.vikiType.ratingHint, color = colors.textSecondary, textAlign = TextAlign.Center)
-        }
-    }
-}
-
-// ---------------------------------------------------------------- 空闲守护（学习 / 小测）
+// ------------------------------------------------------------------ 空闲守护（学习 / 小测）
 
 /** 空闲阈值：30 秒没有触控就弹「还在学习吗？」（学习页同时停表，空转的这 30 秒不计入时长） */
 const val VIKI_IDLE_TIMEOUT_MS = 30_000L
 
 /** 空闲守护的触控时间戳：任何落在本页根容器内的触摸都会刷新，窗口模式里别处的触控不算 */
 class VikiIdleTracker internal constructor(
-    /** 每次触摸都回调一次：学习页用它同步 WordReport.lastTouch，好把「点喇叭」算成学习 */
     private val onTouch: (() -> Unit)? = null,
 ) {
     internal val last = AtomicLong(android.os.SystemClock.elapsedRealtime())
@@ -396,7 +881,6 @@ class VikiIdleTracker internal constructor(
         last.set(android.os.SystemClock.elapsedRealtime())
     }
 
-    /** 挂在学习 / 小测根容器上：Initial 阶段就能收到事件，子组件的点击同样会经过这里 */
     val modifier: Modifier =
         Modifier.pointerInput(Unit) {
             awaitPointerEventScope {
@@ -412,12 +896,9 @@ class VikiIdleTracker internal constructor(
 }
 
 @Composable
-fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker = androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
+fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker =
+    androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
 
-/**
- * 空闲判定：连续 [timeoutMs] 没有触控就回调一次，回调后自己停下，等 [enabled] 重新变 true 才有下一次。
- * 浮层弹出期间把 [enabled] 置 false，就不会重复触发。
- */
 @Composable
 fun VikiIdleWatch(
     tracker: VikiIdleTracker,
@@ -438,12 +919,7 @@ fun VikiIdleWatch(
     }
 }
 
-/**
- * 「还在学习吗？」浮层：只有两个出路，接着干或退出。
- * 不用确认式对话框，避免孩子连点「×」把它划掉继续挂机。
- *
- * @param verb 接着做的事情，学习页传「学」，小测传「做」
- */
+/** 「还在学习吗？」浮层：只有两个出路，接着干或退出，点遮罩不可关。 */
 @Composable
 fun VikiIdleDialog(
     onContinue: () -> Unit,
@@ -451,17 +927,137 @@ fun VikiIdleDialog(
     idleSeconds: Long = VIKI_IDLE_TIMEOUT_MS / 1000,
     verb: String = "学",
 ) {
-    AlertDialog(
-        onDismissRequest = { },
-        title = { Text("还在学习吗？", style = MaterialTheme.vikiType.definition) },
-        text = {
-            Text(
-                "已经有 $idleSeconds 秒没动了。接着${verb}就点「继续」，不想${verb}了就点「退出」。",
-                style = MaterialTheme.vikiType.exampleCn,
-                color = MaterialTheme.vikiColors.textSecondary,
-            )
-        },
-        confirmButton = { VikiDialogPrimaryButton(text = "继续", onClick = onContinue) },
-        dismissButton = { VikiDialogSecondaryButton(text = "退出", onClick = onQuit) },
-    )
+    val c = MaterialTheme.vikiColors
+    VikiDialogCard(dismissible = false, widthFraction = 0.84f) {
+        Text("还在学习吗？", style = MaterialTheme.vikiType.h3, color = c.textPrimary)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "已经有 $idleSeconds 秒没动了。接着${verb}就点「继续」，不想${verb}了就点「退出」。",
+            style = MaterialTheme.vikiType.b1,
+            color = c.textSecondary,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(18.dp))
+        VikiPrimaryButton("继续", onContinue)
+        Spacer(Modifier.height(8.dp))
+        VikiSecondaryButton("退出", onQuit, height = 58.dp)
+    }
+}
+
+/** 确认型弹层（§6.9）：标题 + 说明 + 主按钮在上、次按钮在下的叠放。 */
+@Composable
+fun VikiConfirmDialog(
+    title: String,
+    message: String,
+    primaryText: String,
+    secondaryText: String,
+    onPrimary: () -> Unit,
+    onSecondary: () -> Unit,
+    dismissible: Boolean = true,
+    onDismiss: () -> Unit = {},
+) {
+    val c = MaterialTheme.vikiColors
+    VikiDialogCard(onDismissRequest = onDismiss, dismissible = dismissible, widthFraction = 0.8f) {
+        Text(title, style = MaterialTheme.vikiType.h3, color = c.textPrimary, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(10.dp))
+        Text(message, style = MaterialTheme.vikiType.b1, color = c.textSecondary, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(20.dp))
+        VikiPrimaryButton(primaryText, onPrimary, height = 64.dp)
+        Spacer(Modifier.height(10.dp))
+        VikiSecondaryButton(secondaryText, onSecondary, height = 58.dp)
+    }
+}
+
+/** 统一的列表分隔细线（1.2dp），比 Divider 更浅，不抢卡结构。 */
+@Composable
+fun VikiHairLine(modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(1.2.dp).background(MaterialTheme.vikiColors.outline.copy(alpha = 0.7f)))
+}
+
+/** 卡内一行「标签 + 内容」，用于背面的词形 / 常搭配 / 易混。 */
+@Composable
+fun VikiMiniField(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.2.sp), color = c.textQuaternary, modifier = Modifier.width(44.dp))
+        Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = Color(0xFF7A5F4C))
+    }
+}
+
+/** 页面内容区常用内边距：左右 20、下留 24。 */
+val VikiScreenPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 0.dp, bottom = 24.dp)
+
+// ------------------------------------------------------------------ 旧口径兼容件（仍在 AlertDialog 里使用）
+
+/** 弹层主按钮：一个弹层只允许一个实心主色按钮。 */
+@Composable
+fun VikiDialogPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Box(
+        Modifier
+            .heightIn(min = 52.dp)
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 18.sp), color = Color.White)
+    }
+}
+
+/** 弹层次按钮：结束类 / 破坏类操作（退出、删除、移除）用它。 */
+@Composable
+fun VikiDialogSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    danger: Boolean = false,
+) {
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    val tint = if (danger) c.coral else c.textSecondary
+    Box(
+        Modifier
+            .heightIn(min = 52.dp)
+            .clip(shape)
+            .border(BorderStroke(1.6.dp, if (danger) c.coralBorder else c.outline), shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 18.sp), color = tint)
+    }
+}
+
+/** 学习 / 做题顶栏左上的关闭钮（设计稿：50dp 圆钮，白底 + 描边）。 */
+@Composable
+fun VikiQuitChip(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier =
+            modifier
+                .height(50.dp)
+                .clip(RoundedCornerShape(99.dp))
+                .background(c.surface)
+                .border(BorderStroke(1.6.dp, c.outline), RoundedCornerShape(99.dp))
+                .clickable(onClick = onClick)
+                .padding(horizontal = 12.dp),
+    ) {
+        Icon(VikiIcons.close, contentDescription = text, tint = c.textTertiary, modifier = Modifier.size(20.dp))
+        if (text.isNotBlank()) Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 13.sp), color = c.textTertiary)
+    }
 }

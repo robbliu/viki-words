@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -1068,9 +1069,9 @@ private fun QuizChooser(
         QuizMode.entries.chunked(2).forEach { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(dims.cardGap), modifier = Modifier.fillMaxWidth()) {
                 pair.forEach { m ->
-                    VikiCard(modifier = Modifier.weight(1f).clickable(enabled = poolSize > 0) { onPick(m) }) {
-                        Text(m.label, style = MaterialTheme.vikiType.definition.copy(fontSize = 21.sp), color = colors.textPrimary)
-                        Text(m.hint, style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp), color = colors.textSecondary)
+                    VikiCard(modifier = Modifier.weight(1f), contentPaddingH = 14.dp, contentPaddingV = 11.dp, onClick = if (poolSize > 0) ({ onPick(m) }) else null) {
+                        Text(m.label, style = MaterialTheme.vikiType.h5, color = colors.textPrimary)
+                        Text(m.hint, style = MaterialTheme.vikiType.b3, color = colors.textSecondary, maxLines = 2)
                     }
                 }
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
@@ -1280,7 +1281,7 @@ internal fun QuizRunner(
                                         .background(colors.primarySoft)
                                         .clickable { speaker.speak(question.word, force = true) },
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                                Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(26.dp))
                             }
                             Spacer(Modifier.width(dims.space12))
                             Text("听一听", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
@@ -1308,7 +1309,7 @@ internal fun QuizRunner(
                                         .background(colors.primarySoft)
                                         .clickable { speaker.speak(question.word, force = true) },
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 30.sp))
+                                Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(30.dp))
                             }
                         }
                         Text(
@@ -1388,7 +1389,7 @@ internal fun QuizRunner(
                                         .background(colors.primarySoft)
                                         .clickable { speaker.speak(question.word, force = true) },
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp))
+                                Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(40.dp))
                             }
                         }
                         Text(
@@ -1428,7 +1429,7 @@ internal fun QuizRunner(
                                         .background(colors.primarySoft)
                                         .clickable { speaker.speak(question.word, force = true) },
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                                Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(26.dp))
                             }
                             Spacer(Modifier.width(dims.space12))
                             Text(
@@ -1493,7 +1494,7 @@ internal fun QuizRunner(
                                                 )
                                             },
                                 ) {
-                                    Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                                    Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(26.dp))
                                 }
                                 Spacer(Modifier.width(dims.space12))
                                 Text("读整句", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
@@ -1531,7 +1532,7 @@ internal fun QuizRunner(
                                         .background(colors.primarySoft)
                                         .clickable { speaker.speak(question.word, force = true) },
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                                Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(26.dp))
                             }
                             Spacer(Modifier.width(dims.space12))
                             Text("听一听，再点字母", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
@@ -1652,7 +1653,7 @@ internal fun QuizRunner(
                                         .background(colors.primarySoft)
                                         .clickable { speaker.speak(question.word, force = true) },
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp))
+                                Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(22.dp))
                             }
                             Spacer(Modifier.width(dims.space8))
                             Text("听一听，再按顺序点音节", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
@@ -1809,7 +1810,7 @@ internal fun QuizRunner(
                                             .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
                                             .clickable { speaker.speak(option, force = true) },
                                 ) {
-                                    Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp))
+                                    Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(22.dp))
                                 }
                             }
                         }
@@ -2019,7 +2020,7 @@ private fun SpellBoxes(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier.size(30.dp).clip(CircleShape).background(colors.primarySoft),
                                 ) {
-                                    Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
+                                    Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(14.dp))
                                 }
                             }
                         }
@@ -2239,3 +2240,5 @@ private fun QuizResult(
         Spacer(Modifier.height(dims.space24))
     }
 }
+
+

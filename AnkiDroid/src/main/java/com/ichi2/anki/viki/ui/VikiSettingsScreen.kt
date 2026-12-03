@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-
+// Viki Words：设置页（v15-settings）——分组卡 + 57dp 行 + 细线；老 preference XML 已废弃
 package com.ichi2.anki.viki.ui
 
 import android.app.Activity
@@ -10,25 +10,31 @@ import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -37,9 +43,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.preference.PreferenceManager
@@ -76,10 +84,8 @@ private data class OptionRequest(
  * Viki 设置页（Compose 版，替换原来的 preference XML 列表）。
  *
  * 只放 §6.1 A 组可见项 + 关于；Anki 原始设置仍隐藏。
- * 「评分方式」暂不出现：手动/自动两档必须等复习页支持自动映射后再上，
- * 否则就是一个切了没效果的假开关。
+ * 「评分方式」暂不出现：手动/自动两档必须等复习页支持自动映射后再上。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VikiSettingsScreen(
     onBack: () -> Unit,
@@ -89,9 +95,7 @@ fun VikiSettingsScreen(
     VikiTheme {
         val ctx = LocalContext.current
         val prefs = remember { PreferenceManager.getDefaultSharedPreferences(ctx) }
-        // 老版本把每日上限写成 Int 放在 viki_word_report 里，这里保留一次性迁移（只补缺）
         remember { migrateLegacyDailyLimit(ctx, prefs) }
-        // 改完一个值 +1，触发整页重读（设置项不多，比逐项 remember 少踩漏刷新的坑）
         var revision by remember { mutableIntStateOf(0) }
         var optionRequest by remember { mutableStateOf<OptionRequest?>(null) }
         var pinState by remember { mutableStateOf<PinRequest?>(null) }
@@ -114,7 +118,6 @@ fun VikiSettingsScreen(
             revision++
         }
 
-        /** 家长锁：密码通过（或首次设定完成）后才执行 action */
         fun withParentPin(action: () -> Unit) {
             pinState = PinRequest(action)
         }
@@ -142,87 +145,66 @@ fun VikiSettingsScreen(
 
         val streak = remember(revision) { WordReport.unknownStreak(ctx) }
         val pendingReports = remember(revision) { WordReport.pendingCount(ctx) }
+        var versionTaps by remember { mutableStateOf(0) }
 
-        Scaffold(
-            containerColor = colors.background,
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = ctx.getString(R.string.viki_settings_title),
-                            style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 22.sp),
-                            color = colors.textPrimary,
-                        )
-                    },
-                    navigationIcon = {
-                        Text(
-                            text = "‹",
-                            fontSize = 28.sp,
-                            color = colors.primary,
-                            modifier =
-                                Modifier
-                                    .clickable(onClick = onBack)
-                                    .padding(horizontal = dims.space16, vertical = dims.space4),
-                        )
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background),
-                )
-            },
-        ) { padding ->
+        Scaffold(containerColor = colors.background) { padding ->
             Column(
                 modifier =
                     Modifier
                         .fillMaxSize()
                         .padding(padding)
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = dims.screenEdge, vertical = dims.space8),
+                        .padding(horizontal = dims.screenEdge),
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
             ) {
-                SectionTitle(ctx.getString(R.string.viki_cat_amount))
+                Spacer(Modifier.height(4.dp))
+                Text("Viki 设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
+                Text(
+                    "改完立刻生效，孩子的词不会丢",
+                    style = MaterialTheme.vikiType.b2,
+                    color = colors.textTertiary,
+                )
 
                 if (streak >= 3) {
-                    VikiCard {
+                    VikiCard(contentPaddingH = 17.dp, contentPaddingV = 13.dp) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(Modifier.weight(1f)) {
+                                Text("同步异常，数据已本地留存", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = colors.textPrimary)
                                 Text(
-                                    text = "同步异常，数据已本地留存",
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                                    color = colors.textPrimary,
-                                )
-                                Text(
-                                    text = "待续传 $pendingReports 条 · 连续 $streak 次未收到回执",
-                                    style = MaterialTheme.vikiType.caption,
+                                    "待续传 $pendingReports 条 · 连续 $streak 次未收到回执",
+                                    style = MaterialTheme.vikiType.b3,
                                     color = colors.textSecondary,
                                 )
                             }
                             Text(
-                                text = "立即重发",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                                "立即重发",
+                                style = MaterialTheme.vikiType.pill,
                                 color = colors.primary,
                                 modifier =
                                     Modifier
                                         .clickable {
                                             WordReport.retryNow(ctx)
                                             revision++
-                                        }.padding(dims.space8),
+                                        }.padding(8.dp),
                             )
                         }
                     }
                 }
 
-                // 原「每日时长上限」项已下线（见上）。
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_deck_preset_title),
-                    summary = ctx.getString(R.string.viki_deck_preset_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_preset_values,
-                            R.array.viki_preset_entries,
-                            prefs.getString(PRESET_KEY, "standard") ?: "standard",
-                        ),
-                    onClick = {
+                SettingsGroup(ctx.getString(R.string.viki_cat_amount)) {
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_deck_preset_title),
+                        summary = ctx.getString(R.string.viki_deck_preset_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_preset_values,
+                                R.array.viki_preset_entries,
+                                prefs.getString(PRESET_KEY, "standard") ?: "standard",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_deck_preset_title),
                             R.array.viki_preset_values,
@@ -231,20 +213,18 @@ fun VikiSettingsScreen(
                             "standard",
                             gated = true,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_new_per_day_title),
-                    summary = ctx.getString(R.string.viki_new_per_day_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_new_per_day_values,
-                            R.array.viki_new_per_day_entries,
-                            prefs.getString(NEW_PER_DAY_KEY, "20") ?: "20",
-                        ),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_new_per_day_title),
+                        summary = ctx.getString(R.string.viki_new_per_day_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_new_per_day_values,
+                                R.array.viki_new_per_day_entries,
+                                prefs.getString(NEW_PER_DAY_KEY, "20") ?: "20",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_new_per_day_title),
                             R.array.viki_new_per_day_values,
@@ -253,20 +233,19 @@ fun VikiSettingsScreen(
                             "20",
                             gated = true,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_batch_size_title),
-                    summary = ctx.getString(R.string.viki_batch_size_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_batch_size_values,
-                            R.array.viki_batch_size_entries,
-                            prefs.getString(BATCH_SIZE_KEY, "7") ?: "7",
-                        ),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_batch_size_title),
+                        summary = ctx.getString(R.string.viki_batch_size_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_batch_size_values,
+                                R.array.viki_batch_size_entries,
+                                prefs.getString(BATCH_SIZE_KEY, "7") ?: "7",
+                            ),
+                        last = true,
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_batch_size_title),
                             R.array.viki_batch_size_values,
@@ -275,24 +254,21 @@ fun VikiSettingsScreen(
                             "7",
                             gated = false,
                         )
-                    },
-                )
+                    }
+                }
 
-                // 「每日 30 分钟」目标与「到点锁定」已按产品口径下线：只记录真实学习时长，不设上限、不锁使用。
-
-                SectionTitle(ctx.getString(R.string.viki_cat_quiz))
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_quiz_count_title),
-                    summary = ctx.getString(R.string.viki_quiz_count_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_quiz_count_values,
-                            R.array.viki_quiz_count_entries,
-                            prefs.getString(QUIZ_COUNT_KEY, "10") ?: "10",
-                        ),
-                    onClick = {
+                SettingsGroup(ctx.getString(R.string.viki_cat_quiz)) {
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_quiz_count_title),
+                        summary = ctx.getString(R.string.viki_quiz_count_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_quiz_count_values,
+                                R.array.viki_quiz_count_entries,
+                                prefs.getString(QUIZ_COUNT_KEY, "10") ?: "10",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_quiz_count_title),
                             R.array.viki_quiz_count_values,
@@ -301,20 +277,18 @@ fun VikiSettingsScreen(
                             "10",
                             gated = false,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_option_count_title),
-                    summary = ctx.getString(R.string.viki_option_count_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_option_count_values,
-                            R.array.viki_option_count_entries,
-                            prefs.getString(OPTION_COUNT_KEY, "4") ?: "4",
-                        ),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_option_count_title),
+                        summary = ctx.getString(R.string.viki_option_count_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_option_count_values,
+                                R.array.viki_option_count_entries,
+                                prefs.getString(OPTION_COUNT_KEY, "4") ?: "4",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_option_count_title),
                             R.array.viki_option_count_values,
@@ -323,20 +297,18 @@ fun VikiSettingsScreen(
                             "4",
                             gated = false,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_weak_limit_title),
-                    summary = ctx.getString(R.string.viki_weak_limit_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_weak_limit_values,
-                            R.array.viki_weak_limit_entries,
-                            prefs.getString(WEAK_LIMIT_KEY, "2") ?: "2",
-                        ),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_weak_limit_title),
+                        summary = ctx.getString(R.string.viki_weak_limit_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_weak_limit_values,
+                                R.array.viki_weak_limit_entries,
+                                prefs.getString(WEAK_LIMIT_KEY, "2") ?: "2",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_weak_limit_title),
                             R.array.viki_weak_limit_values,
@@ -345,20 +317,18 @@ fun VikiSettingsScreen(
                             "2",
                             gated = false,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_weak_batch_title),
-                    summary = ctx.getString(R.string.viki_weak_batch_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_weak_batch_values,
-                            R.array.viki_weak_batch_entries,
-                            prefs.getString(WEAK_BATCH_KEY, "10") ?: "10",
-                        ),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_weak_batch_title),
+                        summary = ctx.getString(R.string.viki_weak_batch_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_weak_batch_values,
+                                R.array.viki_weak_batch_entries,
+                                prefs.getString(WEAK_BATCH_KEY, "10") ?: "10",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_weak_batch_title),
                             R.array.viki_weak_batch_values,
@@ -367,20 +337,19 @@ fun VikiSettingsScreen(
                             "10",
                             gated = false,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_quiz_level_title),
-                    summary = ctx.getString(R.string.viki_quiz_level_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_quiz_level_values,
-                            R.array.viki_quiz_level_entries,
-                            prefs.getString(QUIZ_LEVEL_KEY, "standard") ?: "standard",
-                        ),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_quiz_level_title),
+                        summary = ctx.getString(R.string.viki_quiz_level_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_quiz_level_values,
+                                R.array.viki_quiz_level_entries,
+                                prefs.getString(QUIZ_LEVEL_KEY, "standard") ?: "standard",
+                            ),
+                        last = true,
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_quiz_level_title),
                             R.array.viki_quiz_level_values,
@@ -389,29 +358,27 @@ fun VikiSettingsScreen(
                             "standard",
                             gated = false,
                         )
-                    },
-                )
+                    }
+                }
 
-                SectionTitle(ctx.getString(R.string.viki_cat_voice))
-
-                SwitchRow(
-                    title = ctx.getString(R.string.viki_sound_enabled_title),
-                    summary = ctx.getString(R.string.viki_sound_enabled_summary),
-                    checked = prefs.getBoolean(SOUND_KEY, true),
-                    onCheckedChange = { target -> putBoolean(SOUND_KEY, target) },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_voice_accent_title),
-                    summary = ctx.getString(R.string.viki_voice_accent_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_voice_accent_values,
-                            R.array.viki_voice_accent_entries,
-                            prefs.getString(ACCENT_KEY, "us") ?: "us",
-                        ),
-                    onClick = {
+                SettingsGroup(ctx.getString(R.string.viki_cat_voice)) {
+                    SwitchSettingRow(
+                        title = ctx.getString(R.string.viki_sound_enabled_title),
+                        summary = ctx.getString(R.string.viki_sound_enabled_summary),
+                        checked = prefs.getBoolean(SOUND_KEY, true),
+                        onCheckedChange = { target -> putBoolean(SOUND_KEY, target) },
+                    )
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_voice_accent_title),
+                        summary = ctx.getString(R.string.viki_voice_accent_summary),
+                        value =
+                            labelFor(
+                                ctx,
+                                R.array.viki_voice_accent_values,
+                                R.array.viki_voice_accent_entries,
+                                prefs.getString(ACCENT_KEY, "us") ?: "us",
+                            ),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_voice_accent_title),
                             R.array.viki_voice_accent_values,
@@ -420,14 +387,12 @@ fun VikiSettingsScreen(
                             "us",
                             gated = false,
                         )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_speech_rate_title),
-                    summary = ctx.getString(R.string.viki_speech_rate_summary),
-                    value = "×" + (prefs.getString(RATE_KEY, "1.0") ?: "1.0"),
-                    onClick = {
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_speech_rate_title),
+                        summary = ctx.getString(R.string.viki_speech_rate_summary),
+                        value = "×" + (prefs.getString(RATE_KEY, "1.0") ?: "1.0"),
+                    ) {
                         openOptions(
                             ctx.getString(R.string.viki_speech_rate_title),
                             R.array.viki_speech_rate_values,
@@ -436,68 +401,62 @@ fun VikiSettingsScreen(
                             "1.0",
                             gated = false,
                         )
-                    },
-                )
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_dark_mode_title),
+                        summary = "只切明暗，暖橙主色不变",
+                        value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
+                    ) { optionRequest = themeRequest(ctx) }
+                    SwitchSettingRow(
+                        title = ctx.getString(R.string.viki_keep_screen_on_title),
+                        summary = ctx.getString(R.string.viki_keep_screen_on_summary),
+                        checked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
+                        onCheckedChange = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
+                        last = true,
+                    )
+                }
 
-                ValueRow(
-                    title = ctx.getString(R.string.viki_dark_mode_title),
-                    summary = "只切明暗，暖橙主色不变",
-                    value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
-                    onClick = { optionRequest = themeRequest(ctx) },
-                )
+                SettingsGroup("词库") {
+                    // SAF：shell 推进来的 content:// 才拿得到读权限
+                    SettingRow(
+                        title = "导入词书",
+                        summary = "选 .apkg 导入，可多选；导完回词书页自动刷新",
+                        value = null,
+                        last = true,
+                    ) { onImportBooks?.invoke() }
+                }
 
-                SwitchRow(
-                    title = ctx.getString(R.string.viki_keep_screen_on_title),
-                    summary = ctx.getString(R.string.viki_keep_screen_on_summary),
-                    checked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
-                    onCheckedChange = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
-                )
-
-                SectionTitle("词库")
-
-                // 走系统文件选择器（SAF）：shell/文件管理器推进来的 content:// 才拿得到读权限，
-                // 直接把 /Download 里的路径塞给 AnkiDroid 会被拒
-                ValueRow(
-                    title = "导入词书",
-                    summary = "选 .apkg 文件导入，可一次多选；导完回词书页会自动刷新",
-                    value = null,
-                    onClick = { onImportBooks?.invoke() },
-                )
-
-                SectionTitle(ctx.getString(R.string.viki_cat_about))
-
-                // 暗门：连点版本号 5 次进入 Anki 管理界面（家长/孩子不会去点版本号）
-                var versionTaps by remember { mutableStateOf(0) }
-                ValueRow(
-                    title = ctx.getString(R.string.viki_version_title),
-                    summary =
-                        if (versionTaps in 1..4) {
-                            "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）· 还差 ${5 - versionTaps} 次"
-                        } else {
-                            "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）"
-                        },
-                    value = null,
-                    onClick = {
+                SettingsGroup(ctx.getString(R.string.viki_cat_about)) {
+                    // 暗门：连点版本号 5 次进 Anki 管理界面
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_version_title),
+                        summary =
+                            if (versionTaps in 1..4) {
+                                "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）· 还差 ${5 - versionTaps} 次"
+                            } else {
+                                "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）"
+                            },
+                        value = null,
+                    ) {
                         versionTaps++
                         if (versionTaps >= 5) {
                             versionTaps = 0
                             onOpenAdmin?.invoke()
                         }
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_license_title),
-                    summary = ctx.getString(R.string.viki_license_summary),
-                    value = "GPL-3.0",
-                    onClick = { openLicense(ctx) },
-                )
+                    }
+                    SettingRow(
+                        title = ctx.getString(R.string.viki_license_title),
+                        summary = ctx.getString(R.string.viki_license_summary),
+                        value = "GPL-3.0",
+                        last = true,
+                    ) { openLicense(ctx) }
+                }
 
                 Text(
-                    text = "新卡/复习上限、学习步骤这些参数由「复习节奏」统一写入，不单独暴露数值。",
-                    style = MaterialTheme.vikiType.caption,
+                    "新卡/复习上限、学习步骤由「复习节奏」统一写入，不单独暴露数值。",
+                    style = MaterialTheme.vikiType.b3,
                     color = colors.textTertiary,
-                    modifier = Modifier.padding(top = dims.space8, bottom = dims.space24),
+                    modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),
                 )
             }
         }
@@ -537,6 +496,108 @@ fun VikiSettingsScreen(
     }
 }
 
+/** 分组：小标题 14/800 + 一整张卡，卡内行之间 1.2dp 细线。 */
+@Composable
+private fun SettingsGroup(
+    title: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Text(
+            title,
+            style = MaterialTheme.vikiType.b3.copy(fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.4.sp),
+            color = Color(0xFFA08573),
+            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+        )
+        VikiCard(contentPaddingH = 17.dp, contentPaddingV = 2.dp) { content() }
+    }
+}
+
+/**
+ * 设置行：左标题 15.5/700（+ 说明 12 灰一行）+ 右值 13.5 灰 + ›。
+ * 最小高 57，行间细线由 [last] 控制。
+ */
+@Composable
+private fun SettingRow(
+    title: String,
+    summary: String,
+    value: String?,
+    last: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                if (summary.isNotEmpty()) {
+                    Text(
+                        summary,
+                        style = MaterialTheme.vikiType.b3.copy(fontSize = 11.8.sp),
+                        color = c.textTertiary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (value != null) {
+                Text(
+                    value,
+                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                    color = c.textTertiary,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+            Icon(VikiIcons.chevron, contentDescription = null, tint = Color(0xFFC9B4A2), modifier = Modifier.padding(start = 4.dp).size(20.dp))
+        }
+        if (!last) VikiHairLine()
+    }
+}
+
+/** 开关行：同 [SettingRow]，右侧换原生 Switch（已按主色配好）。 */
+@Composable
+private fun SwitchSettingRow(
+    title: String,
+    summary: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    last: Boolean = false,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                if (summary.isNotEmpty()) {
+                    Text(
+                        summary,
+                        style = MaterialTheme.vikiType.b3.copy(fontSize = 11.8.sp),
+                        color = c.textTertiary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Spacer(Modifier.width(8.dp))
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                colors =
+                    SwitchDefaults.colors(
+                        checkedThumbColor = Color.White,
+                        checkedTrackColor = c.primary,
+                        uncheckedThumbColor = Color.White,
+                        uncheckedTrackColor = c.neutralMid,
+                        uncheckedBorderColor = Color.Transparent,
+                    ),
+            )
+        }
+        if (!last) VikiHairLine()
+    }
+}
+
 private fun migrateLegacyDailyLimit(
     ctx: Context,
     prefs: android.content.SharedPreferences,
@@ -553,77 +614,6 @@ private class PinRequest(
 )
 
 @Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 18.sp),
-        color = MaterialTheme.vikiColors.textSecondary,
-        modifier = Modifier.padding(top = MaterialTheme.vikiDimens.space8, start = MaterialTheme.vikiDimens.space4),
-    )
-}
-
-@Composable
-private fun SwitchRow(
-    title: String,
-    summary: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    VikiCard {
-        Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.vikiDimens.space4)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = title,
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                    color = MaterialTheme.vikiColors.textPrimary,
-                )
-                Switch(checked = checked, onCheckedChange = onCheckedChange)
-            }
-            Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
-        }
-    }
-}
-
-@Composable
-private fun ValueRow(
-    title: String,
-    summary: String,
-    value: String?,
-    onClick: (() -> Unit)? = null,
-) {
-    VikiCard(modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.vikiDimens.space4)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = title,
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                    color = MaterialTheme.vikiColors.textPrimary,
-                )
-                if (value != null && value.length <= 10) {
-                    Text(
-                        text = value,
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.vikiColors.primaryDark,
-                    )
-                }
-            }
-            // 值太长时（如「常规：忘了 1 分钟、10 分钟各回来一次…」）单独占一行，
-            // 否则会把标题挤成一列竖排字
-            if (value != null && value.length > 10) {
-                Text(
-                    text = value,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.vikiColors.primaryDark,
-                )
-            }
-            Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
-        }
-    }
-}
-
-@Composable
 private fun ParentPinDialog(
     isSetup: Boolean,
     onDismiss: () -> Unit,
@@ -636,14 +626,14 @@ private fun ParentPinDialog(
         title = {
             Text(
                 text = if (isSetup) "设置家长密码" else "请输入家长密码",
-                style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 20.sp),
+                style = MaterialTheme.vikiType.h5,
             )
         },
         text = {
             Column {
                 Text(
                     text = if (isSetup) "首次使用需要设 4 位数字密码，之后改学习设置都要验证。" else "4 位数字密码，用于保护学习设置。",
-                    style = MaterialTheme.vikiType.caption,
+                    style = MaterialTheme.vikiType.b2,
                     color = MaterialTheme.vikiColors.textSecondary,
                 )
                 OutlinedTextField(
@@ -656,14 +646,14 @@ private fun ParentPinDialog(
                     isError = error,
                     label = { Text("4 位数字") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    modifier = Modifier.padding(top = MaterialTheme.vikiDimens.space12),
+                    modifier = Modifier.padding(top = 12.dp),
                 )
                 if (error) {
                     Text(
                         text = "密码不对，再试一次",
-                        style = MaterialTheme.vikiType.caption,
-                        color = MaterialTheme.vikiColors.errorSoft,
-                        modifier = Modifier.padding(top = MaterialTheme.vikiDimens.space4),
+                        style = MaterialTheme.vikiType.b3,
+                        color = MaterialTheme.vikiColors.coral,
+                        modifier = Modifier.padding(top = 4.dp),
                     )
                 }
             }
@@ -677,7 +667,7 @@ private fun ParentPinDialog(
                         text = ""
                     }
                 },
-            ) { Text(if (isSetup) "保存" else "确认", color = MaterialTheme.vikiColors.primary) }
+            ) { Text(if (isSetup) "保存" else "确认", color = MaterialTheme.vikiColors.primary, fontWeight = FontWeight.Bold) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
@@ -695,7 +685,7 @@ private fun OptionDialog(
     var selected by remember { mutableStateOf(request.current) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = request.title, style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 20.sp)) },
+        title = { Text(text = request.title, style = MaterialTheme.vikiType.h5) },
         text = {
             Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 request.values.forEachIndexed { index, value ->
@@ -705,16 +695,16 @@ private fun OptionDialog(
                             Modifier
                                 .fillMaxWidth()
                                 .clickable { selected = value }
-                                .padding(vertical = MaterialTheme.vikiDimens.space4),
+                                .padding(vertical = 4.dp),
                     ) {
                         RadioButton(selected = selected == value, onClick = { selected = value })
-                        Text(text = request.labels[index], style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp))
+                        Text(text = request.labels[index], style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp))
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onPicked(selected) }) { Text("确定", color = MaterialTheme.vikiColors.primary) }
+            TextButton(onClick = { onPicked(selected) }) { Text("确定", color = MaterialTheme.vikiColors.primary, fontWeight = FontWeight.Bold) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
@@ -760,6 +750,7 @@ private fun openLicense(ctx: Context) {
     try {
         ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html")))
     } catch (_: ActivityNotFoundException) {
-        // 没有浏览器时静默忽略；许可链接不是必需路径
+        // 没有浏览器时静默忽略
     }
 }
+

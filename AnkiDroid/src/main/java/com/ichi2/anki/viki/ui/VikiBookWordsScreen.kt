@@ -35,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -133,26 +134,21 @@ fun VikiBookWordsScreen(
                 .navigationBarsPadding()
                 .padding(horizontal = dims.screenEdge),
     ) {
-        Spacer(Modifier.height(dims.space8))
+        Spacer(Modifier.height(4.dp))
         VikiPageHeader(
             title = book.title,
             onBack = onBack,
             subtitle = "${all.size} 个词 · 已学 ${book.learned} / ${book.total}",
         )
-        Spacer(Modifier.height(dims.space12))
-
-        OutlinedTextField(
+        Spacer(Modifier.height(10.dp))
+        VikiSearchField(
             value = query,
-            onValueChange = {
-                query = it
+            onValueChange = { input ->
+                query = input
                 // 一旦开始搜，课次筛选让位：搜索始终覆盖整本
-                if (it.isNotEmpty()) unit = null
+                if (input.isNotEmpty()) unit = null
             },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            shape = RoundedCornerShape(24.dp),
-            placeholder = { Text("只在这本里搜单词或释义", color = colors.textTertiary) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            placeholder = "只在这本里搜单词或释义",
         )
 
         // 只有真正分了课的书才显示课次筛选（北京版教材按学期、北师大按册，都不分课）
@@ -176,40 +172,43 @@ fun VikiBookWordsScreen(
             }
         }
 
-        Spacer(Modifier.height(dims.space8))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                when {
-                    query.isNotBlank() -> "找到 ${hits.size} 个词"
-                    unit != null -> "${unitLabel(unit!!, unitBase)} ${hits.size} 个词"
-                    else -> "全书 ${all.size} 个词"
-                },
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                color = colors.textTertiary,
-            )
-            Text(
-                if (query.isBlank() && unit == null) "练这本 ${all.size} 个" else "练这 ${hits.size} 个",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                color = colors.primary,
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(dims.buttonCorner))
-                        .clickable(enabled = hits.isNotEmpty()) { onStartStudy(hits.map { it.word }) }
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-            )
+        Spacer(Modifier.height(11.dp))
+        // 两格：左白卡自报规模，右主按钮一键练这本（§9.3）
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(dims.cardGap)) {
+            VikiCard(modifier = Modifier.weight(1f), contentPaddingH = 15.dp, contentPaddingV = 12.dp) {
+                Text(
+                    when {
+                        query.isNotBlank() -> "找到 ${hits.size} 个词"
+                        unit != null -> "${unitLabel(unit!!, unitBase)} · ${hits.size} 个词"
+                        else -> "全书 ${all.size} 个词"
+                    },
+                    style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, fontWeight = FontWeight.ExtraBold),
+                    color = colors.textPrimary,
+                )
+                Text("点词看释义，右边 ☆ 收进词本", style = MaterialTheme.vikiType.b3, color = colors.textTertiary, maxLines = 1)
+            }
+            Box(Modifier.weight(1f).height(58.dp)) {
+                VikiCompactButton(
+                    text = if (query.isBlank() && unit == null) "练这本 ${all.size} 个" else "练这 ${hits.size} 个",
+                    onClick = { onStartStudy(hits.map { it.word }) },
+                    enabled = hits.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
-        Spacer(Modifier.height(dims.space8))
+        Spacer(Modifier.height(11.dp))
 
         if (hits.isEmpty()) {
-            Text(
-                when {
-                    query.isNotBlank() -> "这本里没有「$query」"
-                    all.isEmpty() -> "这一册还没有词"
-                    else -> "这个单元还没有词"
-                },
-                style = MaterialTheme.vikiType.caption,
-                color = colors.textSecondary,
+            VikiEmptyState(
+                icon = VikiIcons.search,
+                title =
+                    when {
+                        query.isNotBlank() -> "这本里没有「$query」"
+                        all.isEmpty() -> "这一册还没有词"
+                        else -> "这个单元还没有词"
+                    },
+                desc = if (query.isNotBlank()) "换个拼写或中文释义再搜，也可以去词书页搜全部词书" else "换个单元看看",
+                modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
             )
         }
         LazyColumn(
@@ -217,7 +216,7 @@ fun VikiBookWordsScreen(
             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
         ) {
             items(hits, key = { "${it.bookCode}-${it.word}" }) { word ->
-                VikiCard {
+                VikiCard(contentPaddingH = 14.dp, contentPaddingV = 10.dp) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         // 左半区：点开只读预览（不动学习状态）
                         Column(
@@ -230,15 +229,15 @@ fun VikiBookWordsScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
                                     word.word,
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp),
+                                    style = MaterialTheme.vikiType.h4,
                                     color = colors.textPrimary,
                                 )
                                 if (word.pos.isNotEmpty()) {
                                     Spacer(Modifier.width(8.dp))
-                                    Text(word.pos, style = MaterialTheme.vikiType.ratingHint, color = colors.accentBlue)
+                                    VikiTag(word.pos, VikiTone.Blue)
                                 }
                             }
-                            Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                            Text(word.cn, style = MaterialTheme.vikiType.b2, color = colors.textSecondary, maxLines = 1)
                         }
                         // 右半区：快速收词。整块 56dp 独立点击区，和左区互不抢
                         // 未收 → 一键收进当前词本；已收 → 打开「在哪几本」面板（可加可减）
@@ -260,12 +259,11 @@ fun VikiBookWordsScreen(
                                         }
                                     },
                         ) {
-                            Text(
-                                if (saved) "★" else "☆",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp),
-                                color = if (saved) colors.primary else colors.textTertiary,
-                                // 星形字形自带右侧留白，补 3dp 才能和左侧单词的边距对称
-                                modifier = Modifier.offset(x = 3.dp),
+                            Icon(
+                                if (saved) VikiIcons.starFilled else VikiIcons.star,
+                                contentDescription = if (saved) "已收藏" else "收藏",
+                                tint = if (saved) colors.primary else colors.textTertiary,
+                                modifier = Modifier.size(26.dp),
                             )
                         }
                     }
@@ -401,7 +399,7 @@ internal fun WordDetailSheet(
                             .background(colors.primarySoft)
                             .clickable { speaker.speakWordThenSyllables(word, syllableText, force = true) },
                 ) {
-                    Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp))
+                    Icon(VikiIcons.speaker, contentDescription = "朗读", tint = colors.primaryDark, modifier = Modifier.size(22.dp))
                 }
             }
 
@@ -590,3 +588,6 @@ internal fun WordbookPickerSheet(
         }
     }
 }
+
+
+

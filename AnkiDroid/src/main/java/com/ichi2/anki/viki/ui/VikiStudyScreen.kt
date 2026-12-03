@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -267,8 +268,8 @@ fun VikiStudyScreen(
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
+                                onSpeakSentence = { sentence -> speaker.speak(sentence, force = true) },
                                 onNext = {
-                                    // 翻卡算一次学习动作：结算看这一张卡的时长（同样 60 秒封顶）
                                     WordReport.tick()
                                     if (learnIndex + 1 >= learnWords.size) {
                                         phase = StudyPhase.PREP
@@ -545,6 +546,7 @@ private fun LearnPanel(
     onSpeakChunk: (String, Int) -> Unit,
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
+    onSpeakSentence: (String) -> Unit,
     wordbookWords: Set<String>,
     wordbooks: List<Wordbook>,
     onToggleWordbook: (String, StudyWord) -> Unit,
@@ -583,21 +585,22 @@ private fun LearnPanel(
                     Text(title, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
                     Spacer(Modifier.weight(1f))
                     if (word.isNew) {
-                        Text("新词", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
+                        VikiTag("新词", VikiTone.Orange)
                     }
                     // 收藏：只收词、不改调度。每次点都先问收进哪一本（B 方案），
                     // 弹窗里已经在这一本的点一下就是取消
                     val inBook = wordbookWords.contains(word.word.lowercase())
-                    Text(
-                        if (inBook) "★" else "☆",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp),
-                        color = if (inBook) colors.primary else colors.textTertiary,
+                    Icon(
+                        if (inBook) VikiIcons.starFilled else VikiIcons.star,
+                        contentDescription = if (inBook) "已收进词本" else "收进词本",
+                        tint = if (inBook) colors.primary else colors.textTertiary,
                         modifier =
                             Modifier
                                 .padding(start = dims.space12)
                                 .clip(CircleShape)
                                 .clickable { pickOpen = true }
-                                .padding(horizontal = 6.dp),
+                                .padding(6.dp)
+                                .size(30.dp),
                     )
                 }
                 if (pickOpen) {
@@ -665,7 +668,7 @@ private fun LearnPanel(
                                 .background(colors.primarySoft)
                                 .clickable(onClick = onSpeak),
                     ) {
-                        Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp))
+                        Icon(VikiIcons.speaker, contentDescription = "读这个词", tint = colors.primaryDark, modifier = Modifier.size(24.dp))
                     }
                     if (!revealed) {
                         Text("点下面按钮看意思", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
@@ -689,19 +692,54 @@ private fun LearnPanel(
                             modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
                         )
                     }
-                    if (word.exampleEn.isNotBlank()) {
+                    // 例句：最多 3 条，区内可滚；每句右侧 42dp 喇叭读整句（数据里目前只有 1 条）
+                    val examples =
+                        buildList {
+                            if (word.exampleEn.isNotBlank()) add(word.exampleEn.trim() to word.exampleCn.trim())
+                        }.take(3)
+                    if (examples.isNotEmpty()) {
                         Spacer(Modifier.height(dims.space12))
-                        Text(
-                            word.exampleEn,
-                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp),
-                            color = colors.textPrimary,
-                        )
-                        if (word.exampleCn.isNotBlank()) {
-                            Text(
-                                word.exampleCn,
-                                style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp),
-                                color = colors.textSecondary,
-                            )
+                        Column(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 168.dp)
+                                    .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(9.dp),
+                        ) {
+                            examples.forEach { (en, cn) ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            en,
+                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
+                                            color = colors.textPrimary,
+                                        )
+                                        if (cn.isNotBlank()) {
+                                            Text(
+                                                cn,
+                                                style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 16.sp),
+                                                color = colors.textSecondary,
+                                            )
+                                        }
+                                    }
+                                    Box(
+                                        Modifier
+                                            .size(42.dp)
+                                            .clip(CircleShape)
+                                            .background(colors.primarySoft)
+                                            .clickable { onSpeakSentence(en) },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            VikiIcons.speaker,
+                                            contentDescription = "朗读例句",
+                                            tint = colors.primaryDark,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -714,3 +752,4 @@ private fun LearnPanel(
         }
     }
 }
+

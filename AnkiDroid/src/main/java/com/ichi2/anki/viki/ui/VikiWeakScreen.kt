@@ -263,7 +263,7 @@ private fun WeakRow(
             Row(verticalAlignment = Alignment.Top) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.vikiType.h4,
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -300,9 +300,9 @@ private fun WeakRow(
                             modifier =
                                 Modifier
                                     .width(16.dp)
-                                    .height(7.dp)
+                                    .height(9.dp)
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(if (i < entry.progress) colors.primary else colors.primarySoft),
+                                    .background(if (i < entry.progress) colors.primary else colors.track),
                         )
                     }
                 }
@@ -317,3 +317,4 @@ private fun WeakRow(
         }
     }
 }
+
