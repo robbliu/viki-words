@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>v15 学习-背面</title>
+<style>
+html{font-size:27.5px}
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:2400px;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#EFE4D5}
+.screen{width:1080px;height:2400px;background:#FFF8EC;position:relative;overflow:hidden}
+.statusbar{height:2.6rem;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;font-size:1.4rem;color:#7C6A58}
+.pad{padding:0 2rem}
+.row{display:flex}
+.col{display:flex;flex-direction:column}
+.card{background:#fff;border:.18rem solid #F6D8C0;border-radius:2.4rem;box-shadow:0 .5rem 0 #F7E3D2,0 .8rem 1.6rem rgba(200,140,90,.10)}
+.btn{background:linear-gradient(180deg,#FF9558,#FF7A3C);color:#fff;border-radius:99rem;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 .55rem 0 #E0631F,0 .9rem 1.4rem rgba(224,99,31,.22)}
+.iconbtn{width:4.6rem;height:4.6rem;border-radius:99rem;background:#fff;border:.16rem solid #F6D8C0;box-shadow:0 .3rem 0 #F7E3D2;display:flex;align-items:center;justify-content:center;color:#8A6A55;flex:none}
+.tag{height:3.4rem;padding:0 1.2rem;border-radius:99rem;background:#EAF7EA;border:.12rem solid #CFE7C8;color:#3F8F4C;font-size:1.3rem;font-weight:800;display:flex;align-items:center}
+#content{position:absolute;left:0;right:0;top:2.6rem;bottom:0;display:flex;flex-direction:column}
+</style></head>
+<body><div class="screen">
+<svg style="display:none">
+<symbol id="g-speaker" viewBox="0 0 32 32">
+  <path d="M6 12.6h4.2L16 7.4v17.2l-5.8-5.2H6z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M20 11.6c1.9 1.2 3 3 3 4.9s-1.1 3.7-3 4.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23.4 8.2c3 2 4.6 4.9 4.6 8.3s-1.6 6.3-4.6 8.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+</symbol>
+<symbol id="g-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.7-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+<div class="statusbar"><span>09:12</span><span>5G · 92%</span></div>
+<div id="content">
+  <div class="pad" style="padding-top:.6rem">
+    <div class="row" style="align-items:center;gap:1.4rem">
+      <div class="iconbtn" style="width:5rem;height:5rem"><svg style="width:2.6rem;height:2.6rem"><use href="#g-x"/></svg></div>
+      <div style="flex:1;height:1.2rem;border-radius:99rem;background:#F8DCC6;overflow:hidden">
+        <div style="width:14%;height:100%;border-radius:99rem;background:linear-gradient(90deg,#FF9558,#FF7A3C)"></div>
+      </div>
+      <div style="font-size:1.6rem;font-weight:800;color:#8A6A55;white-space:nowrap">1 / 7</div>
+    </div>
+    <div class="row" style="align-items:center;gap:.9rem;margin-top:1.4rem">
+      <div class="tag">新词</div>
+      <div style="font-size:1.3rem;color:#A08573">先看一遍卡，再检查</div>
+      <div style="flex:1"></div>
+      <div class="iconbtn" style="width:4.6rem;height:4.6rem"><svg style="width:2.4rem;height:2.4rem"><use href="#i-star"/></svg></div>
+    </div>
+  </div>
+
+  <div class="pad" style="margin-top:1.2rem;flex:1;display:flex;min-height:0;min-width:0">
+    <div class="card" style="flex:1;min-width:0;position:relative;border-radius:3.2rem;padding:2.4rem 2.6rem 2rem;display:flex;flex-direction:column;min-height:0">
+
+      <div class="col" style="gap:.4rem;padding-right:6.4rem">
+        <div style="font-size:3rem;font-weight:800;color:#4A3428;letter-spacing:-.05rem;line-height:1.15">experience</div>
+        <div style="font-size:1.35rem;color:#A08573;letter-spacing:.02rem">英 /ɪkˈspɪəriəns/</div>
+      </div>
+      <span style="position:absolute;right:2.6rem;top:2.4rem;width:5.2rem;height:5.2rem;border-radius:99rem;background:linear-gradient(180deg,#FF9558,#FF7A3C);box-shadow:0 .4rem 0 #E0631F;display:flex;align-items:center;justify-content:center;color:#fff"><svg style="width:2.8rem;height:2.8rem"><use href="#g-speaker"/></svg></span>
+
+      <div style="height:0;border-top:.18rem dashed #EFDCC8;margin:1.3rem 0 1.4rem"></div>
+
+      <div class="row" style="align-items:flex-start;gap:.9rem">
+        <span style="height:3rem;flex:none;padding:0 .9rem;border-radius:.8rem;background:#FFF0DB;border:.12rem solid #F6DCB4;color:#A8741F;font-size:1.2rem;font-weight:800;display:flex;align-items:center;margin-top:.4rem">n.</span>
+        <div style="font-size:2rem;font-weight:800;color:#4A3428;line-height:1.35">（一次）经历，感受，体验</div>
+      </div>
+      <div class="row" style="align-items:flex-start;gap:.9rem;margin-top:.8rem">
+        <span style="height:3rem;flex:none;padding:0 .9rem;border-radius:.8rem;background:#FFF0DB;border:.12rem solid #F6DCB4;color:#A8741F;font-size:1.2rem;font-weight:800;display:flex;align-items:center;margin-top:.3rem">v.</span>
+        <div style="font-size:1.8rem;font-weight:700;color:#5C4435;line-height:1.4">经历，体验；感受</div>
+      </div>
+
+      <div class="col" style="gap:.55rem;margin-top:1.4rem">
+        <div class="row" style="gap:.8rem;align-items:baseline"><span style="width:5rem;flex:none;font-size:1.22rem;color:#B49B87">词形</span><span style="font-size:1.35rem;color:#7A5F4C;line-height:1.45">复数 experiences · 过去式 experienced</span></div>
+        <div class="row" style="gap:.8rem;align-items:baseline"><span style="width:5rem;flex:none;font-size:1.22rem;color:#B49B87">常搭配</span><span style="font-size:1.35rem;color:#7A5F4C;line-height:1.45">experience in … · work experience</span></div>
+        <div class="row" style="gap:.8rem;align-items:baseline"><span style="width:5rem;flex:none;font-size:1.22rem;color:#B49B87">易混</span><span style="font-size:1.35rem;color:#7A5F4C;line-height:1.45">experiment 实验 · expensive 昂贵的</span></div>
+      </div>
+
+      <div class="row" style="align-items:baseline;gap:.7rem;margin-top:1.8rem">
+        <div style="font-size:1.35rem;font-weight:800;color:#A08573;letter-spacing:.04rem">例句</div>
+        <div style="font-size:1.15rem;color:#B49B87">3 条 · 上下滑动</div>
+        <div style="flex:1"></div>
+        <div style="font-size:1.15rem;color:#C9B4A2">点小喇叭读整句</div>
+      </div>
+
+      <div class="col" style="flex:1;min-height:0;overflow-y:auto;gap:.8rem;margin-top:.9rem">
+        <div style="flex:none;background:#FFF3E6;border:.14rem solid #F9E0C8;border-radius:1.8rem;padding:1rem 1.1rem .9rem 1.3rem">
+          <div class="row" style="align-items:flex-start;gap:.8rem">
+            <div style="flex:1;font-size:1.72rem;color:#4A3428;line-height:1.42">It was a wonderful <span style="color:#E0631F;font-weight:800">experience</span> for the kids.</div>
+            <span style="width:4.2rem;height:4.2rem;flex:none;border-radius:99rem;background:#fff;border:.14rem solid #F6DCB4;display:flex;align-items:center;justify-content:center;color:#A8741F"><svg style="width:2.2rem;height:2.2rem"><use href="#g-speaker"/></svg></span>
+          </div>
+          <div style="font-size:1.32rem;color:#8A6A55;margin-top:.4rem;line-height:1.4">对孩子们来说，这是一次很棒的经历。</div>
+        </div>
+
+        <div style="flex:none;background:#FFF3E6;border:.14rem solid #F9E0C8;border-radius:1.8rem;padding:1rem 1.1rem .9rem 1.3rem">
+          <div class="row" style="align-items:flex-start;gap:.8rem">
+            <div style="flex:1;font-size:1.72rem;color:#4A3428;line-height:1.42">She has years of <span style="color:#E0631F;font-weight:800">experience</span> in teaching.</div>
+            <span style="width:4.2rem;height:4.2rem;flex:none;border-radius:99rem;background:#fff;border:.14rem solid #F6DCB4;display:flex;align-items:center;justify-content:center;color:#A8741F"><svg style="width:2.2rem;height:2.2rem"><use href="#g-speaker"/></svg></span>
+          </div>
+          <div style="font-size:1.32rem;color:#8A6A55;margin-top:.4rem;line-height:1.4">她有好几年的教学经验。</div>
+        </div>
+
+        <div style="flex:none;background:#FFF3E6;border:.14rem solid #F9E0C8;border-radius:1.8rem;padding:1rem 1.1rem .9rem 1.3rem">
+          <div class="row" style="align-items:flex-start;gap:.8rem">
+            <div style="flex:1;font-size:1.72rem;color:#4A3428;line-height:1.42">We learned a lot from this <span style="color:#E0631F;font-weight:800">experience</span>.</div>
+            <span style="width:4.2rem;height:4.2rem;flex:none;border-radius:99rem;background:#fff;border:.14rem solid #F6DCB4;display:flex;align-items:center;justify-content:center;color:#A8741F"><svg style="width:2.2rem;height:2.2rem"><use href="#g-speaker"/></svg></span>
+          </div>
+          <div style="font-size:1.32rem;color:#8A6A55;margin-top:.4rem;line-height:1.4">我们从这次经历中学到了很多。</div>
+        </div>
+      </div>
+
+      <div class="col" style="align-items:center;gap:.35rem;margin-top:1rem">
+        <div style="font-size:1.25rem;color:#A08573">这一组还剩 6 张 · 今天还剩 12 分钟</div>
+        <div style="font-size:1.25rem;color:#B49B87">记住了就点下面按钮，进下一张</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad" style="padding:1.4rem 2rem 2.2rem">
+    <div class="btn" style="height:7.4rem;font-size:2.4rem;letter-spacing:.06rem">记住了，下一个</div>
+  </div>
+</div></div></body></html>
