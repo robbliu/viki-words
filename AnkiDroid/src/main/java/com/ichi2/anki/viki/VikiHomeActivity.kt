@@ -277,7 +277,6 @@ class VikiHomeActivity : AnkiActivity() {
                                 VikiTab.REPORT ->
                                     VikiReportScreen(
                                         stats = stats.value,
-                                        dateLabel = dateLabel(),
                                         weakCount = weakCount.value,
                                         unlockedBadges = unlockedBadges.value,
                                         onOpenBadges = { badgesOpen.value = true },
@@ -290,7 +289,6 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiLibraryScreen(
                                         library = library.value,
                                         stageId = libraryStage.value,
-                                        seriesId = librarySeries.value,
                                         query = libraryQuery.value,
                                         planCodes = planCodes.value,
                                         weakCount = weakCount.value,
@@ -304,6 +302,7 @@ class VikiHomeActivity : AnkiActivity() {
                                             currentBookId.value = id
                                         },
                                         onOpenWordbookDetail = { id -> openBookId.value = id },
+                                        onWordbooksChanged = ::refreshWordbook,
                                         onTab = { target ->
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
@@ -311,15 +310,7 @@ class VikiHomeActivity : AnkiActivity() {
                                                 else -> tab.value = target
                                             }
                                         },
-                                        onStageChange = { id ->
-                                            libraryStage.value = id
-                                            // 切学段时顺手把体系切到该学段的第一套，避免停在不存在的系列上
-                                            library.value
-                                                ?.seriesOf(id)
-                                                ?.firstOrNull()
-                                                ?.let { librarySeries.value = it.id }
-                                        },
-                                        onSeriesChange = { librarySeries.value = it },
+                                        onStageChange = { id -> libraryStage.value = id },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = {
                                             // 点没导入的册：优先从 Download/viki 批量导入（不受文件管理应用锁影响），

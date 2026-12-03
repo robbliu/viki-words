@@ -37,12 +37,12 @@
     <!-- 复习节奏预设 + 每日新词（真正写入牌组选项见 VikiDeckPreset）
          预设只管「忘掉的词多久回来、以后隔多久再考、每天最多复习多少」，不管每天学几个新词 -->
     <string name="viki_deck_preset_key">viki_deck_preset</string>
-    <string name="viki_deck_preset_title">复习节奏</string>
-    <string name="viki_deck_preset_summary">决定忘掉的词多久回来一次、每天最多复习多少个</string>
+    <string name="viki_deck_preset_title">忘词当天回来几次</string>
+    <string name="viki_deck_preset_summary">决定忘掉的词当天回来几次、隔多久回来</string>
     <string-array name="viki_preset_entries">
-        <item>慢慢来：忘了 1 分钟就回来，同一天反复练</item>
-        <item>常规：忘了 1 分钟、10 分钟各回来一次，第二天再复习</item>
-        <item>加强：忘了 10 分钟才回来，当天不再给第二次机会</item>
+        <item>练到熟：忘了 1 分钟就回来，当天反复练到记住</item>
+        <item>两次：忘了 1 分钟、10 分钟各回来一次，隔天再复习</item>
+        <item>只一次：忘了 10 分钟才回来，当天就这一次，第二天再考</item>
     </string-array>
     <string-array name="viki_preset_values">
         <item>light</item>
@@ -54,7 +54,7 @@
     <string name="viki_new_per_day_title">每天学几个新词</string>
     <string name="viki_new_per_day_summary">新词每天最多学几个，5–50 个</string>
     <string name="viki_batch_size_title">一组取几个词</string>
-    <string name="viki_batch_size_summary">一次学习先过几个词，学完可以「再来一组」，直到当日新词额度用完</string>
+    <string name="viki_batch_size_summary">一次先过几个词，学完可再来一组</string>
     <string-array name="viki_batch_size_entries">
         <item>5 个</item>
         <item>7 个</item>
@@ -91,7 +91,7 @@
         <item>5</item>
     </string-array>
     <string name="viki_weak_limit_title">错题毕业次数</string>
-    <string name="viki_weak_limit_summary">输出型题跨天拼对几次算掌握（1 次最快，3 次最稳）</string>
+    <string name="viki_weak_limit_summary">跨天再考对几次算掌握（1 次最快，3 次最稳）</string>
     <string-array name="viki_weak_limit_entries">
         <item>1 次</item>
         <item>2 次</item>
@@ -144,12 +144,12 @@
 
     <!-- 题目难度：决定学习/复习时出什么题（题型池见 VikiQuizLevel） -->
     <string name="viki_quiz_level_key">viki_quiz_level</string>
-    <string name="viki_quiz_level_title">题目难度</string>
-    <string name="viki_quiz_level_summary">入门出四选一、看图听音和乱序拼词，挑战再加拼写、例句和听写</string>
+    <string name="viki_quiz_level_title">题型难度</string>
+    <string name="viki_quiz_level_summary">入门出四选一、看中文、看图、听音、音节拼词；标准再加拼写和例句；挑战再加听写</string>
     <string-array name="viki_quiz_level_entries">
-        <item>入门：四选一、看图、听音、乱序拼词</item>
-        <item>标准：加上拼写、例句填空</item>
-        <item>挑战：再加听写（完全不给提示）</item>
+        <item>入门：四选一、看中文选词、看图选词、听音辨义、音节拼词</item>
+        <item>标准：入门 + 拼写、例句填空</item>
+        <item>挑战：标准 + 听写（完全不给提示）</item>
     </string-array>
     <string-array name="viki_quiz_level_values">
         <item>easy</item>
@@ -177,11 +177,11 @@
 
     <!-- 音效：只管「自动发声」；主动点喇叭一律出声 -->
     <string name="viki_sound_enabled_key">viki_sound_enabled</string>
-    <string name="viki_sound_enabled_title">音效开关</string>
-    <string name="viki_sound_enabled_summary">关掉后进题不自动读；想听时点喇叭照样出声</string>
+    <string name="viki_sound_enabled_title">自动发音</string>
+    <string name="viki_sound_enabled_summary">进入单词和题目时自动读一遍；关掉后点喇叭照样出声</string>
 
     <!-- 发音音色：内置音频有美/英两版，默认美音 -->
-    <string name="viki_voice_accent_title">发音音色</string>
+    <string name="viki_voice_accent_title">发音口音</string>
     <string name="viki_voice_accent_summary">单词音频有美英两版，默认美音；某个词缺一版时自动用另一版</string>
     <string-array name="viki_voice_accent_entries">
         <item>美音</item>

@@ -60,6 +60,57 @@ data class VikiStats(
 }
 
 /**
+ * 报告页「某一天」的快照（2026-12-03 新增）：报告不再只有今天，左右箭头最多翻到 13 天前。
+ * 口径与首页一致：时长优先取会话落盘的 daysec_，没记录才用 revlog.time 估；
+ * 正确率 = ease > 1 的作答 / 总作答；type = 4 的手动改到期不算作答。
+ */
+data class VikiDayStats(
+    val seconds: Long,
+    val answered: Int,
+    val correct: Int,
+    val newWords: Int,
+    val revWords: Int,
+) {
+    val accuracy: Float get() = if (answered <= 0) 0f else correct.toFloat() / answered
+}
+
+suspend fun loadVikiDayStats(
+    ctx: Context,
+    daysAgo: Int,
+): VikiDayStats? =
+    runCatching {
+        val ago = daysAgo.coerceIn(0, 13)
+        CollectionManager.withCol {
+            val endMs = sched.dayCutoff * 1000L - ago * DAY_MS
+            val startMs = endMs - DAY_MS
+            var answered = 0
+            var correct = 0
+            var newWords = 0
+            var revWords = 0
+            var revlogMs = 0L
+            db
+                .query("select type, ease, time from revlog where id > ? and id <= ? and type <> 4", startMs, endMs)
+                .use { cur ->
+                    while (cur.moveToNext()) {
+                        answered++
+                        if (cur.getInt(1) > 1) correct++
+                        if (cur.getInt(0) == CardType.New.code) newWords++ else revWords++
+                        revlogMs += cur.getInt(2)
+                    }
+                }
+            val dateKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(startMs))
+            val daySec = WordReport.usedSecOn(ctx, dateKey)
+            // 那天没落 daysec_ 记录（旧版本或没结算）但有作答 → 用 revlog.time 兜底，免得「答了题却 0 分钟」
+            val sec =
+                when {
+                    ago == 0 -> WordReport.todayUsedSec(ctx).takeIf { it > 0 } ?: (revlogMs / 1000)
+                    else -> daySec.takeIf { it > 0 } ?: (revlogMs / 1000)
+                }
+            VikiDayStats(sec, answered, correct, newWords, revWords)
+        }
+    }.onFailure { Timber.w(it, "Viki: 单日统计读取失败 daysAgo=$daysAgo") }.getOrNull()
+
+/**
  * 在 IO 侧读集合。集合没打开时 [CollectionManager.withCol] 会负责打开；任何异常都返回 null，
  * 让界面显示占位而不是崩。
  */

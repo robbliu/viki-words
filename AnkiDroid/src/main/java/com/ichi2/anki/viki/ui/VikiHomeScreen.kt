@@ -221,7 +221,7 @@ private fun VikiTodayBadge(minutes: Int?) {
                 .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
         Text(
-            "今天学了",
+            "已学",
             style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
             color = colors.textTertiary,
         )

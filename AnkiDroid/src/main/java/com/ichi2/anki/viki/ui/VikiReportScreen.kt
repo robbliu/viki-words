@@ -22,6 +22,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,16 +35,21 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
+/** 报告页最多往前翻 14 天（含今天）：够看清最近两周，又不至于翻太久远的历史 */
+private const val REPORT_HISTORY_DAYS = 13
+
 @Composable
 fun VikiReportScreen(
     stats: VikiStats?,
-    dateLabel: String,
     weakCount: Int = 0,
     /** 已点亮的徽章 id 集合（徽章墙上的 ★ 与汇总用） */
     unlockedBadges: Set<String> = emptySet(),
@@ -50,6 +61,13 @@ fun VikiReportScreen(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val ctx = LocalContext.current
+    // 默认今天；‹ 往前一天、› 往后一天，最远到 13 天前
+    var dayAgo by remember { mutableIntStateOf(0) }
+    var dayStats by remember { mutableStateOf<VikiDayStats?>(null) }
+    LaunchedEffect(dayAgo) {
+        dayStats = withContext(Dispatchers.IO) { loadVikiDayStats(ctx, dayAgo) }
+    }
     Scaffold(
         containerColor = colors.background,
         bottomBar = {
@@ -76,34 +94,29 @@ fun VikiReportScreen(
         ) {
             Spacer(Modifier.height(dims.space8))
             Text(
-                text = "今天的收获",
+                text = "学习记录",
                 style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp),
                 color = colors.primary,
             )
-            Text(
-                text = dateLabel,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                color = colors.textSecondary,
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(colors.textPrimary.copy(alpha = 0.06f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
+            DaySwitcher(
+                daysAgo = dayAgo,
+                onChange = { dayAgo = it },
+                range = REPORT_HISTORY_DAYS,
             )
 
             VikiCard {
                 Text("学习成果", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
                 Spacer(Modifier.height(dims.space12))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    AccuracyRing(stats?.accuracy ?: 0f)
+                    AccuracyRing(dayStats?.accuracy ?: stats?.accuracy ?: 0f)
                     Spacer(Modifier.size(dims.space16))
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        MetricRow("学习时长", "${((stats?.todaySeconds ?: 0L) / 60).toInt()}", "分钟", colors.accentYellow)
-                        MetricRow("新学单词", "${stats?.todayNew ?: 0}", "个", colors.accentGreen)
-                        MetricRow("复习单词", "${stats?.todayRev ?: 0}", "个", colors.accentBlue)
+                        MetricRow("学习时长", "${((dayStats?.seconds ?: stats?.todaySeconds ?: 0L) / 60).toInt()}", "分钟", colors.accentYellow)
+                        MetricRow("新学单词", "${dayStats?.newWords ?: stats?.todayNew ?: 0}", "个", colors.accentGreen)
+                        MetricRow("复习单词", "${dayStats?.revWords ?: stats?.todayRev ?: 0}", "个", colors.accentBlue)
                     }
                 }
             }
@@ -162,6 +175,78 @@ fun VikiReportScreen(
             }
             Spacer(Modifier.height(dims.space24))
         }
+    }
+}
+
+/**
+ * 日期切换条（2026-12-03 新增）：‹ 往前一天、› 往后一天，默认停在今天，最远翻到 13 天前。
+ * 中间的日期跟着变：今天 / 昨天 / 前天 用口语，再往前只显示日期，避免「第 N 天」这种要数数的说法。
+ */
+@Composable
+private fun DaySwitcher(
+    daysAgo: Int,
+    onChange: (Int) -> Unit,
+    range: Int,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    val date = LocalDate.now().minusDays(daysAgo.toLong())
+    val prefix =
+        when (daysAgo) {
+            0 -> "今天 · "
+            1 -> "昨天 · "
+            2 -> "前天 · "
+            else -> ""
+        }
+    val text = "$prefix${date.monthValue}月${date.dayOfMonth}日 ${weekdayShort(date)}"
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DayArrow("‹", enabled = daysAgo < range) { onChange(daysAgo + 1) }
+        Text(
+            text = text,
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(colors.textPrimary.copy(alpha = 0.06f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+            color = colors.textSecondary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+        DayArrow("›", enabled = daysAgo > 0) { onChange(daysAgo - 1) }
+    }
+    Text(
+        "可看最近 ${range + 1} 天（含今天）",
+        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+        color = colors.textTertiary,
+    )
+    Spacer(Modifier.height(dims.space4))
+}
+
+/** 左右箭头：56dp 独立点击区，到头了变灰不可点 */
+@Composable
+private fun DayArrow(
+    symbol: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            Modifier
+                .size(56.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .clickable(enabled = enabled, onClick = onClick),
+    ) {
+        Text(
+            symbol,
+            style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
+            color = if (enabled) colors.primary else colors.textTertiary.copy(alpha = 0.4f),
+        )
     }
 }
 

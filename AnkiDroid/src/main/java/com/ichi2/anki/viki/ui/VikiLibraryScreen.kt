@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -27,27 +29,33 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.viki.VikiWordbook
 import com.ichi2.anki.viki.Wordbook
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun VikiLibraryScreen(
     library: VikiLibrary?,
     /** 当前学段（PRI/JUN/SEN/UNI），决定下面列出哪些体系与词书 */
     stageId: String = "JUN",
-    seriesId: String,
     query: String,
     planCodes: Set<String>,
     weakCount: Int = 0,
@@ -59,9 +67,10 @@ fun VikiLibraryScreen(
     currentBookId: String? = null,
     onPickWordbook: (String) -> Unit = {},
     onOpenWordbookDetail: (String) -> Unit = {},
+    /** 搜索结果里收藏/取消收藏后通知外面上层刷新「我的收藏」字数 */
+    onWordbooksChanged: () -> Unit = {},
     onTab: (VikiTab) -> Unit,
     onStageChange: (String) -> Unit = {},
-    onSeriesChange: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onOpenBook: (VikiBook) -> Unit,
     /** 每行的「查词」入口：进词书详情页（词表 + 本册内搜索） */
@@ -70,6 +79,15 @@ fun VikiLibraryScreen(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    // 搜索结果行：点开词卡（只读预览）+ ☆ 收藏（收进「我的词本」，和学习进度无关）
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var favWords by remember { mutableStateOf(emptySet<String>()) }
+    var detail by remember { mutableStateOf<VikiWord?>(null) }
+    var pickFor by remember { mutableStateOf<VikiWord?>(null) }
+    LaunchedEffect(Unit) {
+        favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+    }
     Scaffold(
         containerColor = colors.background,
         bottomBar = { VikiBottomBar(selected = VikiTab.DECKS, onSelect = onTab) },
@@ -199,35 +217,40 @@ fun VikiLibraryScreen(
                 onSelect = onStageChange,
             )
 
-            val seriesOfStage = library?.seriesOf(stageId).orEmpty()
-            if (seriesOfStage.isNotEmpty()) {
-                SeriesSwitcher(
-                    series = seriesOfStage,
-                    books = library?.booksOfStage(stageId).orEmpty(),
-                    selected = seriesId,
-                    onSelect = onSeriesChange,
-                )
-            }
+            val stageBooks = library?.booksOfStage(stageId).orEmpty()
+            // 2026-12-03 改：体系（北京版/北师大版/百词斩词书）不再是可点切换块——
+            // 它从来就没参与筛选（点了一点反应都没有），而且系列的 stage 字段是写死的，
+            // 百词斩词书跨小学/初中，按 series.stage 分会把「蝶变初中词汇」错挂到北师大名下。
+            // 现在按「书自己的学段 + 系列」现算分组，用不可点的小标题分组展示。
+            val seriesNames = remember(library) { library?.series.orEmpty().associate { it.id to it.name } }
+            val groups = remember(stageBooks, seriesNames) { stageBooks.groupBy { it.seriesId } }
 
             SearchField(query = query, onQueryChange = onQueryChange)
 
             if (query.isBlank()) {
-                val books = library?.booksOfStage(stageId).orEmpty()
-                if (books.isEmpty()) {
+                if (stageBooks.isEmpty()) {
                     Text(
                         if (library == null) "正在读取词库…" else "这个学段还没有词书",
                         style = MaterialTheme.vikiType.caption,
                         color = colors.textSecondary,
                     )
                 }
-                books.forEach { book ->
-                    BookRow(
-                        book = book,
-                        inPlan = book.code in planCodes,
-                        onOpen = { onOpenBook(book) },
-                        onOpenWords = { onOpenBookWords(book) },
-                        onTogglePlan = { onTogglePlan(book) },
+                groups.forEach { (seriesId, booksInSeries) ->
+                    Text(
+                        "${seriesNames[seriesId] ?: seriesId} · ${booksInSeries.size} 册",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
+                        color = colors.textSecondary,
+                        modifier = Modifier.padding(top = dims.space8),
                     )
+                    booksInSeries.forEach { book ->
+                        BookRow(
+                            book = book,
+                            inPlan = book.code in planCodes,
+                            onOpen = { onOpenBook(book) },
+                            onOpenWords = { onOpenBookWords(book) },
+                            onTogglePlan = { onTogglePlan(book) },
+                        )
+                    }
                 }
             } else {
                 // 搜索是全库的：学段只影响排序，别的学段的词也照样能搜到
@@ -245,12 +268,61 @@ fun VikiLibraryScreen(
                                 } else {
                                     library?.bookTitle(word.bookCodes.firstOrNull() ?: word.bookCode).orEmpty()
                                 },
+                            saved = favWords.contains(word.word.trim().lowercase()),
+                            onOpen = { detail = word },
+                            onStar = {
+                                if (favWords.contains(word.word.trim().lowercase())) {
+                                    pickFor = word
+                                } else {
+                                    scope.launch {
+                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
+                                        favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+                                        onWordbooksChanged()
+                                    }
+                                }
+                            },
                         )
                     }
                 }
             }
             Spacer(Modifier.height(dims.space24))
         }
+    }
+
+    detail?.let { hit ->
+        WordDetailSheet(
+            word = hit.word,
+            bookCode = hit.bookCode,
+            library = library,
+            onDismiss = { detail = null },
+        )
+    }
+
+    pickFor?.let { w ->
+        WordbookPickerSheet(
+            word = w,
+            books = wordbooks,
+            onToggle = { id ->
+                scope.launch {
+                    withContext(Dispatchers.IO) {
+                        val inBook =
+                            VikiWordbook
+                                .books(ctx)
+                                .firstOrNull { it.id == id }
+                                ?.words
+                                ?.any { it.word.trim().equals(w.word.trim(), ignoreCase = true) } == true
+                        if (inBook) {
+                            VikiWordbook.removeWord(ctx, id, w.word)
+                        } else {
+                            VikiWordbook.toggle(ctx, id, w.word, w.cn, w.pos, w.bookCode)
+                        }
+                    }
+                    favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+                    onWordbooksChanged()
+                }
+            },
+            onDismiss = { pickFor = null },
+        )
     }
 }
 
@@ -286,46 +358,6 @@ private fun StageTabs(
                     stage.name,
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
                     color = if (isSelected) Color.White else colors.textPrimary,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SeriesSwitcher(
-    series: List<VikiSeries>,
-    books: List<VikiBook>,
-    selected: String,
-    onSelect: (String) -> Unit,
-) {
-    val colors = MaterialTheme.vikiColors
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        series.forEach { item ->
-            val isSelected = item.id == selected
-            Column(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(if (isSelected) colors.primary else colors.surface)
-                        .clickable { onSelect(item.id) }
-                        .padding(vertical = 12.dp, horizontal = 14.dp)
-                        .heightIn(min = 56.dp),
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text(
-                    item.name,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
-                    color = if (isSelected) Color.White else colors.textPrimary,
-                )
-                Text(
-                    "${books.count { it.seriesId == item.id }} 册",
-                    style = MaterialTheme.vikiType.ratingHint,
-                    color = if (isSelected) Color.White.copy(alpha = 0.85f) else colors.textSecondary,
                 )
             }
         }
@@ -468,11 +500,21 @@ private fun StatusChip(book: VikiBook) {
 private fun WordRow(
     word: VikiWord,
     bookLabel: String,
+    saved: Boolean = false,
+    onOpen: () -> Unit = {},
+    onStar: () -> Unit = {},
 ) {
     val colors = MaterialTheme.vikiColors
     VikiCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
+            // 左半区：点开只读词卡（不动学习状态）
+            Column(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .clickable(onClick = onOpen)
+                        .padding(vertical = 4.dp),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         word.word,
@@ -487,6 +529,21 @@ private fun WordRow(
                 Text(word.cn, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
             }
             Text(bookLabel, style = MaterialTheme.vikiType.ratingHint, color = colors.textTertiary)
+            // 右半区：☆ 一键收进「我的词本」，已收变成 ★ 并打开「在哪几本」面板。56dp 独立点击区
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onStar),
+            ) {
+                Text(
+                    if (saved) "★" else "☆",
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp),
+                    color = if (saved) colors.primary else colors.textTertiary,
+                )
+            }
         }
     }
 }

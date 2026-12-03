@@ -277,9 +277,8 @@ fun VikiBookWordsScreen(
         detail?.let { shown ->
             WordDetailSheet(
                 word = shown,
-                book = book,
+                bookCode = book.code,
                 library = library,
-                unitBase = unitBase,
                 onDismiss = { detail = null },
             )
         }
@@ -345,17 +344,18 @@ private fun UnitChip(
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun WordDetailSheet(
+internal fun WordDetailSheet(
     word: String,
-    book: VikiBook,
+    bookCode: String?,
     library: VikiLibrary?,
-    unitBase: Int,
     onDismiss: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val entry = remember(word, library) { library?.entryOf(word) }
-    val unit = remember(word, book.code, library) { library?.unitOfWord(book.code, word) }
+    val unitBase = remember(bookCode, library) { bookCode?.let { library?.unitBaseOfBook(it) } ?: 1 }
+    val bookTitle = remember(bookCode, library) { bookCode?.let { library?.bookTitle(it) } }
+    val unit = remember(word, bookCode, library) { bookCode?.let { library?.unitOfWord(it, word) } }
     val speaker = rememberVikiSpeaker()
     val syllableText = entry?.syllable.orEmpty()
     val chunks =
@@ -475,14 +475,16 @@ private fun WordDetailSheet(
             }
 
             Spacer(Modifier.height(dims.space4))
-            Text(
-                buildString {
-                    append("收录于《${book.title}》")
-                    unit?.let { append(" · ${unitLabel(it, unitBase)}") }
-                },
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                color = colors.textTertiary,
-            )
+            if (bookTitle != null) {
+                Text(
+                    buildString {
+                        append("收录于《$bookTitle》")
+                        unit?.let { append(" · ${unitLabel(it, unitBase)}") }
+                    },
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                    color = colors.textTertiary,
+                )
+            }
             Text(
                 "只读预览，不改变学习进度",
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
@@ -496,7 +498,7 @@ private fun WordDetailSheet(
  * 一键收词：收进「当前词本」（词书页 ▾ 记住的那本），没有就建一本「我的收藏」。
  * 已经在任一词本里就不动；只写词本，不改学习计划与调度。
  */
-private fun quickCollect(
+internal fun quickCollect(
     ctx: Context,
     word: VikiWord,
 ) {
@@ -517,7 +519,7 @@ private fun quickCollect(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun WordbookPickerSheet(
+internal fun WordbookPickerSheet(
     word: VikiWord,
     books: List<Wordbook>,
     onToggle: (String) -> Unit,
