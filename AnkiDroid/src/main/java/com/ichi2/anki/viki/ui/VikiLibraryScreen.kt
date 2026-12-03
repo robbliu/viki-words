@@ -139,14 +139,7 @@ fun VikiLibraryScreen(
                 }
                 val currentBook = wordbooks.firstOrNull { it.id == currentBookId }
                 Surface(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(dims.buttonCorner))
-                            .clickable {
-                                // 选过本 → 点文字直接进这一本；还没选过 → 先让用户挑一本
-                                if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
-                            },
+                    modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(dims.buttonCorner),
                     color = if (wordbooks.isNotEmpty()) colors.primarySoft else Color.Transparent,
                     border = androidx.compose.foundation.BorderStroke(1.dp, colors.outline),
@@ -159,38 +152,61 @@ fun VikiLibraryScreen(
                                 .padding(start = dims.space12, top = dims.space8, bottom = dims.space8, end = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                currentBook?.name ?: "我的词本",
-                                style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
-                                color = colors.textPrimary,
-                                maxLines = 1,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                when {
-                                    currentBook != null -> "${currentBook.words.size} 词 · 点 ▾ 换本"
-                                    wordbooks.isNotEmpty() -> "${wordbooks.size} 本 · 点 ▾ 选一本"
-                                    wordbookCount > 0 -> "$wordbookCount 个词 · 收藏或导入"
-                                    else -> "还没收藏过词"
-                                },
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                                color = if (wordbooks.isNotEmpty()) colors.primary else colors.textTertiary,
-                                maxLines = 1,
-                            )
-                        }
-                        // ▾ 只有这一个入口会弹浮层；点卡片其它位置不会
-                        Text(
-                            "▾",
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
-                            color = colors.primary,
+                        // 2026-12-03 改：点击区一分为二，左半区（文字）进本子，右半区（▾）换本；
+                        // 不再让整张卡片 clickable + ▾ 叠在上面（两个可点控件重叠 87%，点哪儿都可能点错）。
+                        Box(
                             modifier =
                                 Modifier
-                                    .heightIn(min = 56.dp)
+                                    .weight(1f)
+                                    .heightIn(min = dims.touchMin)
                                     .clip(RoundedCornerShape(dims.buttonCorner))
-                                    .clickable { pickerOpen = true }
-                                    .padding(horizontal = dims.space12),
-                        )
+                                    .clickable {
+                                        // 选过本 → 点文字直接进这一本；还没选过 → 先让用户挑一本
+                                        if (currentBook != null) {
+                                            onOpenWordbookDetail(currentBook.id)
+                                        } else {
+                                            pickerOpen = true
+                                        }
+                                    },
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Column {
+                                Text(
+                                    currentBook?.name ?: "我的词本",
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    when {
+                                        currentBook != null -> "${currentBook.words.size} 词 · 点 ▾ 换本"
+                                        wordbooks.isNotEmpty() -> "${wordbooks.size} 本 · 点 ▾ 选一本"
+                                        wordbookCount > 0 -> "$wordbookCount 个词 · 收藏或导入"
+                                        else -> "还没收藏过词"
+                                    },
+                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                    color = if (wordbooks.isNotEmpty()) colors.primary else colors.textTertiary,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                        // ▾ 只有这一个入口会弹浮层；点卡片其它位置不会
+                        // 2026-12-03 改：用固定 56dp 方块，保证触控区达规范（原先 heightIn 被行高挤成 48dp）
+                        Box(
+                            modifier =
+                                Modifier
+                                    .size(56.dp)
+                                    .clip(RoundedCornerShape(dims.buttonCorner))
+                                    .clickable { pickerOpen = true },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                "▾",
+                                style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                                color = colors.primary,
+                            )
+                        }
                     }
                 }
             }
