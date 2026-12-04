@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -577,17 +578,36 @@ private fun blankExample(
 enum class QuizMode(
     val label: String,
     val hint: String,
+    /** 选型九宫格里的一行小字（设计稿 v15-quiz 的固定短句，比 [hint] 更短） */
+    val hintShort: String = hint,
 ) {
-    CHOICE("选择题", "看单词，选一个正确的意思"),
-    LISTEN("听音辨义", "只听发音，选一个正确的意思"),
-    IMAGE("看图选词", "看图，选出对应的英文单词"),
-    EXAMPLE("例句填空", "读句子，选出合适的英文单词"),
-    CN_EN("看中文选词", "看中文，选出对应的英文单词"),
-    DICTATION("听写", "只听发音，把单词写出来"),
-    SPELL("拼写", "看中文，把单词拼出来"),
-    UNSCRAMBLE("乱序拼词", "把打乱的字母点成正确的单词"),
-    SYLLABLE("音节拼词", "听读音，按顺序点音节拼出单词"),
+    CHOICE("选择题", "看单词，选一个正确的意思", "看词选意思"),
+    LISTEN("听音辨义", "只听发音，选一个正确的意思", "听音选意思"),
+    IMAGE("看图选词", "看图，选出对应的英文单词", "看图选单词"),
+    EXAMPLE("例句填空", "读句子，选出合适的英文单词", "补上缺的词"),
+    CN_EN("看中文选词", "看中文，选出对应的英文单词", "中文找英文"),
+    DICTATION("听写", "只听发音，把单词写出来", "听音写单词"),
+    SPELL("拼写", "看中文，把单词拼出来", "按中文拼"),
+    UNSCRAMBLE("乱序拼词", "把打乱的字母点成正确的单词", "字母重排"),
+    SYLLABLE("音节拼词", "听读音，按顺序点音节拼出单词", "按音节拼"),
 }
+
+/** 小测默认勾中的题型：设计稿高亮的就是第一行的三种认知题 */
+internal val DEFAULT_QUIZ_MODES: Set<QuizMode> = setOf(QuizMode.CHOICE, QuizMode.LISTEN, QuizMode.IMAGE)
+
+/** 题型图标（全部走 VikiIcons 自绘，禁止 emoji / 系统图标） */
+internal fun quizModeIcon(mode: QuizMode): ImageVector =
+    when (mode) {
+        QuizMode.CHOICE -> VikiIcons.copy
+        QuizMode.LISTEN -> VikiIcons.speaker
+        QuizMode.IMAGE -> VikiIcons.picture
+        QuizMode.EXAMPLE -> VikiIcons.pencil
+        QuizMode.CN_EN -> VikiIcons.leaf
+        QuizMode.DICTATION -> VikiIcons.clock
+        QuizMode.SPELL -> VikiIcons.grid
+        QuizMode.UNSCRAMBLE -> VikiIcons.shuffle
+        QuizMode.SYLLABLE -> VikiIcons.syllable
+    }
 
 /**
  * 这个题型答对算不算「真的会写了」——只有自己把词产出出来的题型才算，
@@ -671,6 +691,15 @@ fun VikiQuizScreen(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     var mode by remember { mutableStateOf<QuizMode?>(null) }
+
+    /**
+     * 每道题实际用的题型。小测支持一次勾多种题型混着出，所以题型是**逐题**的，
+     * 不再是全局一个（`mode` 只留作"这轮有过题"的标记与兜底）。
+     */
+    var itemModes by remember { mutableStateOf<List<QuizMode>>(emptyList()) }
+
+    /** 选型页勾中的题型；默认前三种（选择题 / 听音辨义 / 看图选词），和设计稿一致 */
+    var pickedModes by remember { mutableStateOf(DEFAULT_QUIZ_MODES) }
     var questions by remember { mutableStateOf<List<QuizQuestion>>(emptyList()) }
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
@@ -763,6 +792,65 @@ fun VikiQuizScreen(
         lookBack = null
         retriedWords = emptySet()
         mode = next
+        itemModes = List(qs.size) { next }
+        questions = qs
+        index = 0
+        correct = 0
+        finished = qs.isEmpty()
+    }
+
+    /**
+     * 多选题型混着出（2026-12-05 起小测的标准入口，见 v15-quiz 设计稿）。
+     *
+     * 出题顺序先说清楚：词洗一遍，第 i 题用第 i % n 个词；题型按"每种先各来一道、
+     * 剩下的随机"铺开再打乱，所以勾了 3 种、出 10 题时三种一定会都出现。
+     * 某个题型对这个词出不了题（比如没配图、词组不能拼写），就地降级成选择题，
+     * 不因为一种题型抽不出来就少一道题。
+     */
+    fun startMixed(
+        picks: Set<QuizMode>,
+        only: List<String>? = null,
+    ) {
+        val source =
+            if (only.isNullOrEmpty()) {
+                pool
+            } else {
+                only.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
+            }
+        if (source.isEmpty() || picks.isEmpty()) {
+            questions = emptyList()
+            finished = true
+            return
+        }
+        val count = VikiQuizLevel.quizCount(ctx)
+        val options = VikiQuizLevel.optionCount(ctx)
+        val fallbackPool = library?.words.orEmpty()
+        val words = source.shuffled()
+        val picksList = picks.toList()
+        val plan = ArrayList<QuizMode>(count)
+        for (i in 0 until count) plan.add(if (i < picksList.size) picksList[i] else picksList.random())
+        plan.shuffle()
+
+        val qs = ArrayList<QuizQuestion>(count)
+        val used = ArrayList<QuizMode>(count)
+        for (i in 0 until count) {
+            val w = words[i % words.size]
+            var m = plan[i]
+            var q =
+                buildQuestions(listOf(w), m, syllables, images, examples, 1, options, fallbackPool)
+                    .firstOrNull()
+            if (q == null && m != QuizMode.CHOICE) {
+                m = QuizMode.CHOICE
+                q = buildQuestions(listOf(w), m, syllables, images, examples, 1, options, fallbackPool).firstOrNull()
+            }
+            qs.add(q ?: QuizQuestion(w.word, w.cn, w.pos, listOf(w.cn)))
+            used.add(m)
+        }
+        wrongWords = emptyList()
+        lookBack = null
+        retriedWords = emptySet()
+        mode = picksList.first()
+        itemModes = used
         questions = qs
         index = 0
         correct = 0
@@ -838,7 +926,11 @@ fun VikiQuizScreen(
                     scopeBookId = scopeBookId,
                     onScopeBook = { scopeBookId = it },
                     weakCount = weakWords.size,
-                    onPick = ::start,
+                    selected = pickedModes,
+                    onToggle = { m ->
+                        pickedModes = if (m in pickedModes) pickedModes - m else pickedModes + m
+                    },
+                    onStart = { startMixed(pickedModes) },
                     onBack = onExit,
                 )
             lb != null && !lb.asked ->
@@ -873,21 +965,25 @@ fun VikiQuizScreen(
                     correct = correct,
                     total = questions.size,
                     wrongWords = wrongWords,
-                    onRetry = { mode?.let { start(it) } },
+                    onRetry = {
+                        if (pickedModes.isEmpty()) mode?.let { start(it) } else startMixed(pickedModes)
+                    },
                     onRetryWrong = ::restartWrong,
                     onExit = onExit,
                 )
-            else ->
+            else -> {
+                // 逐题题型：混着出时每题可能不同
+                val qm = itemModes.getOrNull(index) ?: mode ?: QuizMode.CHOICE
                 QuizRunner(
                     question = questions[index],
-                    mode = mode!!,
+                    mode = qm,
                     index = index,
                     total = questions.size,
                     speaker = speaker,
                     onAnswer = { ok ->
                         val word = questions[index].word
                         // 推进「跨天写对几次算掌握」的只有真·产出型：拼写 / 听写，见 countsForWeakProgress()
-                        val produced = mode?.countsForWeakProgress() == true
+                        val produced = qm.countsForWeakProgress()
                         if (ok) {
                             correct++
                         } else {
@@ -918,7 +1014,7 @@ fun VikiQuizScreen(
                                     v,
                                     QuizTables(syllables, images, examples),
                                     VikiQuizLevel.optionCount(ctx),
-                                    mode ?: QuizMode.CHOICE,
+                                    qm,
                                     library.words,
                                 )
                             } else {
@@ -946,6 +1042,7 @@ fun VikiQuizScreen(
                     },
                     onQuit = { confirmQuit = true },
                 )
+            }
         }
         if (confirmQuit) {
             AlertDialog(
@@ -1011,7 +1108,10 @@ private fun QuizChooser(
     scopeBookId: String?,
     onScopeBook: (String) -> Unit,
     weakCount: Int,
-    onPick: (QuizMode) -> Unit,
+    /** 勾中的题型（可多选）：点一下切换，不再是"点一下立刻开考" */
+    selected: Set<QuizMode>,
+    onToggle: (QuizMode) -> Unit,
+    onStart: () -> Unit,
     onBack: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -1026,6 +1126,13 @@ private fun QuizChooser(
         Spacer(Modifier.height(dims.space24))
         // 页头：返回固定在左上角（全 App 二级页统一）
         VikiPageHeader(title = "小测", onBack = onBack)
+        // 设计稿的说明行原写「不计入学习时长，也不改复习安排」——后半句已不成立
+        // （settleByWord 会写调度），按实际行为改写
+        Text(
+            "只练习，不计入学习时长；答对答错会写进复习计划",
+            style = MaterialTheme.vikiType.caption,
+            color = colors.textTertiary,
+        )
         // 范围四选一：两行两列，不做横向滚动——孩子不该为了选范围去划屏幕
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -1069,53 +1176,124 @@ private fun QuizChooser(
                 )
             }
         }
-        Text(
+        // 规模信息（设计稿是一张浅橙卡：大字报"共 N 个词"，后面跟"可以练，一次 10 道题"）
+        VikiCard(tone = VikiTone.Orange, contentPaddingH = 17.dp, contentPaddingV = 14.dp) {
             if (poolSize > 0) {
-                "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 道题"
-            } else {
-                // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
-                when (scope) {
-                    QuizScope.WORDBOOK ->
-                        when {
-                            wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
-                            scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
-                            else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
-                        }
-                    QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
-                    else -> "词书还没导入，先去词书页看看"
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        "共 $poolSize 个词",
+                        style = MaterialTheme.vikiType.h4,
+                        color = colors.textPrimary,
+                    )
+                    Text(
+                        " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 道题",
+                        style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
+                        color = colors.textSecondary,
+                        modifier = Modifier.padding(bottom = 3.dp),
+                    )
                 }
-            },
-            style = MaterialTheme.vikiType.caption,
-            color = colors.textSecondary,
-        )
-        Text(
-            "小测只练不算成绩：不算学习时长，也不动复习计划",
-            style = MaterialTheme.vikiType.caption,
-            color = colors.textTertiary,
-        )
-        // 题型改成两列，八种题型一屏能看全，不用滚半天才找到底部的按钮
-        QuizMode.entries.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(dims.cardGap), modifier = Modifier.fillMaxWidth()) {
-                pair.forEach { m ->
+                Text(
+                    "抽到哪题算哪题，答对不涨星、答错会进错题本",
+                    style = MaterialTheme.vikiType.b3,
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(top = 3.dp),
+                )
+            } else {
+                Text(
+                    // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
+                    when (scope) {
+                        QuizScope.WORDBOOK ->
+                            when {
+                                wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
+                                scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
+                                else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
+                            }
+                        QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
+                        else -> "词书还没导入，先去词书页看看"
+                    },
+                    style = MaterialTheme.vikiType.b1.copy(fontSize = 14.sp),
+                    color = colors.textSecondary,
+                )
+            }
+        }
+
+        // 选题型：可多选，右上角报"已选 N 种"
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                "选题型",
+                style = MaterialTheme.vikiType.h4,
+                color = colors.textPrimary,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                "已选 ${selected.size} 种",
+                style = MaterialTheme.vikiType.b2,
+                color = colors.textTertiary,
+            )
+        }
+        // 三列九宫格：一屏看全九种，不用滚（设计稿 3×3）
+        QuizMode.entries.chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.fillMaxWidth()) {
+                row.forEach { m ->
+                    val on = m in selected
                     VikiCard(
                         modifier = Modifier.weight(1f),
-                        contentPaddingH = 14.dp,
-                        contentPaddingV = 11.dp,
-                        onClick =
-                            if (poolSize >
-                                0
-                            ) {
-                                ({ onPick(m) })
-                            } else {
-                                null
-                            },
+                        selected = on,
+                        fillOverride = if (on) colors.highlight else colors.surface,
+                        contentPaddingH = 6.dp,
+                        contentPaddingV = 12.dp,
+                        onClick = { onToggle(m) },
                     ) {
-                        Text(m.label, style = MaterialTheme.vikiType.h5, color = colors.textPrimary)
-                        Text(m.hint, style = MaterialTheme.vikiType.b3, color = colors.textSecondary, maxLines = 2)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(
+                                quizModeIcon(m),
+                                contentDescription = null,
+                                tint = if (on) colors.primaryDark else colors.textSecondary,
+                                modifier = Modifier.size(26.dp),
+                            )
+                            Spacer(Modifier.height(7.dp))
+                            Text(
+                                m.label,
+                                style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.ExtraBold),
+                                color = if (on) colors.primaryDark else colors.textPrimary,
+                                maxLines = 1,
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                m.hintShort,
+                                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                                color = colors.textTertiary,
+                                maxLines = 1,
+                            )
+                        }
                     }
                 }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                // 行不满三列时补空位，保持卡片等宽（9 种正好 3×3，这里只是兜底）
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
+        }
+
+        val perMinute = 20 // 一道题粗估 20 秒（含听音、回炉）
+        Text(
+            if (selected.isEmpty()) {
+                "至少选一种题型"
+            } else {
+                "${selected.size} 种题型混着出，约 ${((VikiQuizLevel.quizCount(ctx) * perMinute + 59) / 60).coerceAtLeast(1)} 分钟"
+            },
+            style = MaterialTheme.vikiType.caption,
+            color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
+        Box(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+            VikiPrimaryButton(
+                text = "开始小测",
+                onClick = onStart,
+                enabled = poolSize > 0 && selected.isNotEmpty(),
+            )
         }
         Spacer(Modifier.height(dims.space24))
     }
@@ -2316,7 +2494,7 @@ private fun QuizResult(
             VikiPrimaryButton(text = "只练这几个", onClick = onRetryWrong)
         }
         Text(
-            "小测不影响复习计划：答对的词照样按计划复习",
+            "小测也写复习计划：答对算复习过一次，答错的词会提前再考",
             style = MaterialTheme.vikiType.caption,
             color = colors.textTertiary,
         )

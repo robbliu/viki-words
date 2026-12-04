@@ -353,6 +353,22 @@ object VikiIcons {
             ),
         )
     }
+
+    /** 看图选词：相框内一幅小山水（§6.5 自绘，32 网格） */
+    val picture: ImageVector by lazy {
+        vikiIcon(
+            "viki_picture",
+            32f,
+            listOf(
+                SvgPath(
+                    "M7.6 6h16.8A2.6 2.6 0 0 1 27 8.6v14.8a2.6 2.6 0 0 1-2.6 2.6H7.6A2.6 2.6 0 0 1 5 23.4V8.6A2.6 2.6 0 0 1 7.6 6z",
+                    stroke = 2.2f,
+                ),
+                SvgPath("M9.5 21l6-7 4 4.6 3-3.2 3 5.6z", filled = true, stroke = 2.2f, fillAlpha = 0.16f),
+                SvgPath("M11.8 11.2a1.5 1.5 0 1 0 0 .1z", filled = true, fillAlpha = 0.35f),
+            ),
+        )
+    }
     val leaf: ImageVector by lazy {
         vikiIcon(
             "viki_leaf",
