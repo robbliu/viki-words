@@ -6,6 +6,7 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import android.content.res.AssetFileDescriptor
+import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.media.PlaybackParams
 import android.os.Build
@@ -15,6 +16,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeech.OnInitListener
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import android.util.LruCache
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -77,8 +79,16 @@ class VikiSpeaker(
     private var seqReplayWord: String? = null
     private var engineIndex = -1
 
+    /** 内置引擎当前正在播的那段 PCM（换句/停播时先 release，避免和 MediaPlayer 叠音） */
+    private var kokoroTrack: AudioTrack? = null
+
+    /** 整句合成结果的小缓存：同一句反复点喇叭不用再推理 */
+    private val kokoroCache = object : LruCache<String, FloatArray>(12) {}
+
     init {
         bind(0)
+        // 空闲时预热内置引擎：首次要解压模型（约 165MB）并建会话，别把这份等待留给第一次点喇叭
+        VikiKokoro.worker.execute { VikiKokoro.prepare(appContext) }
     }
 
     @Suppress("DEPRECATION")
@@ -181,6 +191,7 @@ class VikiSpeaker(
             Log.i(TAG, "auto sound off, skip '$text'")
             return
         }
+        stopKokoro()
         val effective = effectiveRate(baseRate)
         // 先播内置音频（统一神经音色、不依赖机型 TTS 引擎），没有再退回 TTS
         if (playBundled(text, accent(), effective)) return
@@ -195,8 +206,53 @@ class VikiSpeaker(
         Log.i(TAG, "speak '$text' result=$result rate=$effective")
     }
 
-    /** 整句朗读：固定 0.9 的基准速度，再叠加设置页的播放速度。 */
-    fun speakSentence(text: String) = speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
+    /**
+     * 整句朗读：优先 App 内置 Kokoro 引擎（与词音同源，af_heart / bf_emma），
+     * 速度和「0.9 基准 × 设置页倍速」一样，但交给模型参数，不再靠系统 TTS 变速。
+     * 引擎初始化失败 / 合成失败时回退系统 TTS。
+     */
+    fun speakSentence(text: String) {
+        if (text.isBlank()) return
+        val speed = effectiveRate(SENTENCE_BASE_RATE)
+        if (speakByKokoro(text, speed)) return
+        speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
+    }
+
+    /** 内置引擎合成 + 播放；返回 false 表示要回退系统 TTS */
+    private fun speakByKokoro(
+        text: String,
+        speed: Float,
+    ): Boolean {
+        if (VikiKokoro.isBroken()) return false
+        val sid = kokoroSid(accent())
+        val key = "$sid|${(speed * 100).toInt()}|$text"
+        VikiKokoro.worker.execute {
+            val samples =
+                kokoroCache.get(key)
+                    ?: VikiKokoro.synthesize(appContext, text, sid, speed)?.also { kokoroCache.put(key, it) }
+            mainHandler.post {
+                if (samples != null && samples.isNotEmpty()) {
+                    stopKokoro()
+                    kokoroTrack = VikiKokoro.play(samples)
+                    Log.i(TAG, "sentence via kokoro '${text.take(24)}' speed=$speed sid=$sid")
+                } else {
+                    Log.w(TAG, "kokoro unavailable, fallback tts '${text.take(24)}'")
+                    speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
+                }
+            }
+        }
+        return true
+    }
+
+    /** 停掉内置引擎正在播的 PCM */
+    private fun stopKokoro() {
+        val track = kokoroTrack ?: return
+        kokoroTrack = null
+        runCatching {
+            if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+            track.release()
+        }
+    }
 
     /**
      * 同一个词连着读 N 遍（单音节词用这个补节奏）。
@@ -664,6 +720,7 @@ class VikiSpeaker(
 
     fun shutdown() {
         ready = false
+        stopKokoro()
         runCatching {
             tts?.stop()
             tts?.shutdown()

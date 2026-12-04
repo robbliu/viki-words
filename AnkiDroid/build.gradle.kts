@@ -857,6 +857,10 @@ dependencies {
     // build via AnkiDroidApp.
     implementation(libs.leakcanary.android)
 
+    // Viki Words：App 内置 TTS 引擎（sherpa-onnx，见 VikiKokoro.kt）。
+    // AAR 不入库（52MB），构建前放到 AnkiDroid/libs/sherpa-onnx.aar。
+    implementation(files("libs/sherpa-onnx.aar"))
+
     testImplementation(testFixtures(project(":libanki")))
     testImplementation(testFixtures(project(":common")))
     testImplementation(testFixtures(project(":common:android")))

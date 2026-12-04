@@ -72,3 +72,8 @@ hs_err_pid*
 
 # Claude Code related
 /.claude/worktrees/
+
+# Viki TTS engine (sherpa-onnx aar + Kokoro model, too big for git)
+/AnkiDroid/libs/*.aar
+/AnkiDroid/src/main/assets/tts/
+
