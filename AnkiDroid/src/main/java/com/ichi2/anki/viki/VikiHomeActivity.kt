@@ -136,6 +136,7 @@ class VikiHomeActivity : AnkiActivity() {
         }
         planCodes.value = VikiPlan.books(this).toSet()
         currentBookId.value = VikiWordbook.lastBookId(this)
+        applyTabFromIntent(intent)
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
             when (Prefs.appTheme) {
@@ -359,6 +360,31 @@ class VikiHomeActivity : AnkiActivity() {
         refreshWordbook()
     }
 
+    /** 从设置页底部 tab 切回来时复用本实例，走这里改当前页；同时关掉叠在首页上的临时页。 */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        studyOpen.value = false
+        quizOpen.value = false
+        weakOpen.value = false
+        wordbooksOpen.value = false
+        openBookId.value = null
+        bookWords.value = null
+        badgesOpen.value = false
+        applyTabFromIntent(intent)
+    }
+
+    private fun applyTabFromIntent(intent: Intent?) {
+        val want = intent?.getStringExtra(EXTRA_TAB) ?: return
+        when (want) {
+            "DECKS" -> tab.value = VikiTab.DECKS
+            "REPORT" -> tab.value = VikiTab.REPORT
+            else -> tab.value = VikiTab.HOME
+        }
+        // 用掉就清掉，旋转重建时不要再按旧 target 覆盖用户后来的切换
+        intent.removeExtra(EXTRA_TAB)
+    }
+
     private fun refreshStats() {
         lifecycleScope.launch {
             val loaded = withContext(Dispatchers.IO) { loadVikiStats(this@VikiHomeActivity) }
@@ -489,5 +515,10 @@ class VikiHomeActivity : AnkiActivity() {
         val today = LocalDate.now()
         val weekdays = listOf("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
         return "${today.year}年${today.monthValue}月${today.dayOfMonth}日 ${weekdays[today.dayOfWeek.value - 1]}"
+    }
+
+    companion object {
+        /** 设置页底部 tab 切回本页时带的参数：HOME / DECKS / REPORT。 */
+        const val EXTRA_TAB = "viki_tab"
     }
 }

@@ -53,6 +53,9 @@ class VikiSettingsActivity : AnkiActivity() {
                     // VikiSettingsScreen 自己会套 VikiTheme，这里不再重复套一层
                     VikiSettingsScreen(
                         onBack = { finish() },
+                        onOpenHome = { openTab("HOME") },
+                        onOpenDecks = { openTab("DECKS") },
+                        onOpenReport = { openTab("REPORT") },
                         onOpenAdmin = {
                             // 暗门：换成 Anki 管理界面（DeckPicker），给导入 apkg / 备份 / 模板调试用
                             startActivity(Intent(this@VikiSettingsActivity, DeckPicker::class.java))
@@ -62,6 +65,20 @@ class VikiSettingsActivity : AnkiActivity() {
                 }
             },
         )
+    }
+
+    /**
+     * 底部 tab 切页：首页 Activity 在栈里，用 CLEAR_TOP + SINGLE_TOP 复用同一个实例，
+     * 由它的 onNewIntent 接收 `viki_tab` 决定停在哪一页，然后关掉设置页。
+     */
+    private fun openTab(tab: String) {
+        startActivity(
+            Intent(this, VikiHomeActivity::class.java).apply {
+                putExtra(VikiHomeActivity.EXTRA_TAB, tab)
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            },
+        )
+        finish()
     }
 
     /** 两条入口：手机固定文件夹（无需选文件）或系统文件选择器（可跨目录多选）。 */

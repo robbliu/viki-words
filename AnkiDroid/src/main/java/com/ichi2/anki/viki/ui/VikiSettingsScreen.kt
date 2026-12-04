@@ -28,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -87,6 +86,9 @@ private data class OptionRequest(
 @Composable
 fun VikiSettingsScreen(
     onBack: () -> Unit,
+    onOpenHome: () -> Unit = onBack,
+    onOpenDecks: () -> Unit = onBack,
+    onOpenReport: () -> Unit = onBack,
     onOpenAdmin: (() -> Unit)? = null,
     onImportBooks: (() -> Unit)? = null,
 ) {
@@ -155,7 +157,18 @@ fun VikiSettingsScreen(
         val pendingReports = remember(revision) { WordReport.pendingCount(ctx) }
         var versionTaps by remember { mutableStateOf(0) }
 
-        Scaffold(containerColor = colors.background) { padding ->
+        // 设置也是底部四个 tab 之一：窄屏底部 tab、宽屏左侧 rail，切换方式和首页/词书/报告一致
+        VikiAdaptiveScaffold(
+            selected = VikiTab.SETTINGS,
+            onTab = { tab ->
+                when (tab) {
+                    VikiTab.HOME -> onOpenHome()
+                    VikiTab.DECKS -> onOpenDecks()
+                    VikiTab.REPORT -> onOpenReport()
+                    VikiTab.SETTINGS -> Unit
+                }
+            },
+        ) { padding, _ ->
             Column(
                 modifier =
                     Modifier
@@ -166,7 +179,7 @@ fun VikiSettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
             ) {
                 Spacer(Modifier.height(4.dp))
-                Text("Viki 设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
+                Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
                 Text(
                     "改完立刻生效，孩子的词不会丢",
                     style = MaterialTheme.vikiType.b2,
