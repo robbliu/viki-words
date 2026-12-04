@@ -26,6 +26,12 @@ data class StudyWord(
     val image: String,
     val bookCode: String,
     val isNew: Boolean,
+    /** note 第 14 字段：词形变化（watches::第三人称单数，换行分隔多条） */
+    val form: String = "",
+    /** note 第 15 字段：常搭配（watch TV::看电视，换行分隔多条） */
+    val collocation: String = "",
+    /** note 第 16 字段：易混词（look::看（静态），换行分隔多条） */
+    val confusable: String = "",
 )
 
 /** 首页三个入口：新词优先 / 复习优先 / 正常（正常＝到期复习先清，余下的名额补新词） */
@@ -122,6 +128,9 @@ object VikiStudy {
             image = f.getOrNull(6).orEmpty().trim(),
             bookCode = f.getOrNull(10).orEmpty().trim(),
             isNew = isNew,
+            form = f.getOrNull(13).orEmpty().trim(),
+            collocation = f.getOrNull(14).orEmpty().trim(),
+            confusable = f.getOrNull(15).orEmpty().trim(),
         )
     }
 
@@ -253,3 +262,4 @@ object VikiStudy {
             true
         }.getOrDefault(false)
 }
+

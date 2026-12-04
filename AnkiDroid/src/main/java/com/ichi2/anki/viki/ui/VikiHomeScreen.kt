@@ -52,8 +52,7 @@ enum class VikiTab(
     SETTINGS("设置", VikiIcons.gear),
 }
 
-/** 首页今日目标参考时长（分钟）。设计稿 v14 按 20 分钟算环形进度。 */
-const val VIKI_HOME_GOAL_MINUTES = 20
+// 今日目标（2026-12-04 口径）：到期复习（最多 R 个）+ 新词 N 个，口径与进度见 VikiGoal.kt
 
 @Composable
 fun VikiHomeScreen(
@@ -69,9 +68,7 @@ fun VikiHomeScreen(
     val c = MaterialTheme.vikiColors
     val d = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
-    val minutes = ((stats?.todaySeconds ?: 0L) / 60).toInt()
-    val goal = VIKI_HOME_GOAL_MINUTES
-    val progress = (minutes.toFloat() / goal).coerceIn(0f, 1f)
+    val plan = vikiGoalPlan(ctx, stats)
     Scaffold(
         containerColor = c.background,
         bottomBar = {
@@ -93,10 +90,9 @@ fun VikiHomeScreen(
                     .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(d.cardGap),
         ) {
-            // —— 页头：logo（两层 PNG 叠放，190×80）+ 连续打卡胶囊
+            // —— 页头：logo（两层 PNG 叠放，190×80）+ 达标天数胶囊
             Row(
                 Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
-                verticalAlignment = Alignment.Top,
             ) {
                 Box(Modifier.width(190.dp).height(80.dp)) {
                     Image(
@@ -114,7 +110,7 @@ fun VikiHomeScreen(
                 }
                 Spacer(Modifier.weight(1f))
                 VikiPill(
-                    text = "连续 ${stats?.streakDays ?: 0} 天",
+                    text = "达标 ${stats?.streakDays ?: 0} 天",
                     icon = VikiIcons.flame,
                     tone = VikiTone.Orange,
                     modifier = Modifier.padding(top = 12.dp),
@@ -128,44 +124,66 @@ fun VikiHomeScreen(
                     fillOverride = if (c.isLight) Color(0xFFFFEFE0) else c.highlight,
                     borderOverride = if (c.isLight) Color(0xFFF7D3B8) else c.outlineStrong,
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        VikiRing(progress = progress, size = 118.dp, stroke = 13.dp) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (plan == null) {
+                        Text("集合还没准备好，稍后再试", style = MaterialTheme.vikiType.b2, color = c.textSecondary)
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            VikiRing(progress = plan.percent, size = 118.dp, stroke = 13.dp) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Row(verticalAlignment = Alignment.Bottom) {
+                                        Text(
+                                            "${plan.done}",
+                                            style = MaterialTheme.vikiType.h3.copy(fontSize = 36.sp),
+                                            color = c.primary,
+                                        )
+                                        Text(
+                                            "/ ${plan.total}",
+                                            style = MaterialTheme.vikiType.b2,
+                                            color = c.textSecondary,
+                                            modifier = Modifier.padding(start = 2.dp, bottom = 3.dp),
+                                        )
+                                    }
+                                    Text("今日词", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
+                                }
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Text(
+                                    if (plan.empty) "今天没有待学的词" else "今日目标 · 共 ${plan.total} 个词",
+                                    style = MaterialTheme.vikiType.b2,
+                                    color = c.textTertiary,
+                                )
                                 Row(verticalAlignment = Alignment.Bottom) {
                                     Text(
-                                        "${(progress * 100).toInt()}",
-                                        style = MaterialTheme.vikiType.h3.copy(fontSize = 36.sp),
-                                        color = c.textPrimary,
+                                        "${plan.done}",
+                                        style = MaterialTheme.vikiType.h1.copy(fontSize = 44.sp, letterSpacing = (-1).sp),
+                                        color = c.primary,
                                     )
-                                    Text("%", style = MaterialTheme.vikiType.b2, color = c.textPrimary)
+                                    Text(
+                                        "个",
+                                        style = MaterialTheme.vikiType.b1.copy(fontWeight = FontWeight.ExtraBold),
+                                        color = c.textSecondary,
+                                        modifier = Modifier.padding(start = 3.dp, bottom = 4.dp),
+                                    )
                                 }
-                                Text("今日进度", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
-                            }
-                        }
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Text("今日目标 $goal 分钟", style = MaterialTheme.vikiType.b2, color = c.textTertiary)
-                            Row(verticalAlignment = Alignment.Bottom) {
                                 Text(
-                                    "$minutes",
-                                    style = MaterialTheme.vikiType.h1.copy(fontSize = 44.sp, letterSpacing = (-1).sp),
-                                    color = c.primary,
-                                )
-                                Text(
-                                    "分钟",
-                                    style = MaterialTheme.vikiType.b1.copy(fontWeight = FontWeight.ExtraBold),
+                                    if (plan.empty) {
+                                        "去小测练 10 道，或者看看错题本"
+                                    } else {
+                                        "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
+                                    },
+                                    style = MaterialTheme.vikiType.b2,
                                     color = c.textSecondary,
-                                    modifier = Modifier.padding(start = 3.dp, bottom = 4.dp),
+                                )
+                                Text(
+                                    when {
+                                        plan.empty -> "想多学几个，可以在设置里调目标"
+                                        plan.netLearned > 0 -> "净学会 ${plan.netLearned} 个 · 还差 ${plan.remaining} 个"
+                                        else -> "还差 ${plan.remaining} 个"
+                                    },
+                                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                                    color = c.textQuaternary,
                                 )
                             }
-                            Text(
-                                if (stats == null) {
-                                    "集合还没准备好，稍后再试"
-                                } else {
-                                    "还差 ${(goal - minutes).coerceAtLeast(0)} 分钟 · ${stats.dueNew + stats.dueLrn + stats.dueRev} 张卡待学"
-                                },
-                                style = MaterialTheme.vikiType.b2,
-                                color = c.textSecondary,
-                            )
                         }
                     }
                     VikiPrimaryButton(
@@ -376,4 +394,6 @@ private fun HomeEntryTile(
         }
     }
 }
+
+
 

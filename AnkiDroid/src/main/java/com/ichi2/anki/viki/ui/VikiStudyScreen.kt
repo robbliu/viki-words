@@ -263,6 +263,7 @@ fun VikiStudyScreen(
                         } else {
                             LearnPanel(
                                 word = word,
+                                library = library,
                                 title = title,
                                 syllableAudioCount = speaker.syllableCount(word.word),
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
@@ -539,6 +540,8 @@ private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 @Composable
 private fun LearnPanel(
     word: StudyWord,
+    /** 词库：词形 / 易混里的英文如果库里也有，点一下弹只读单词卡（不记学习复习） */
+    library: VikiLibrary?,
     title: String,
     /** 包里该词的分片音频数（0 = 只做整词），用来决定是否显示音节胶囊 */
     syllableAudioCount: Int,
@@ -555,6 +558,8 @@ private fun LearnPanel(
     val dims = MaterialTheme.vikiDimens
     var revealed by remember(word) { mutableStateOf(false) }
     var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
+    /** 词形 / 易混里点开的只读单词卡（与搜索命中弹的卡一致，不计学习复习） */
+    var detailWord by remember(word) { mutableStateOf<String?>(null) }
 
     // 应读尽读：进卡就自动读一遍这个词（音效开关关掉时不读，点喇叭仍然出声）
     LaunchedEffect(word) { onAutoSpeak() }
@@ -683,6 +688,88 @@ private fun LearnPanel(
                             color = colors.textPrimary,
                         )
                     }
+                    // 词形 / 常搭配 / 易混：数据在 note 第 14-16 字段，没有就整块不显示
+                    val phraseRows =
+                        listOf(
+                            "词形" to parseVikiPhrases(word.form),
+                            "常搭配" to parseVikiPhrases(word.collocation),
+                            "易混" to parseVikiPhrases(word.confusable),
+                        ).filter { it.second.isNotEmpty() }
+                    if (phraseRows.isNotEmpty()) {
+                        Spacer(Modifier.height(dims.space12))
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            phraseRows.forEach { (label, items) ->
+                                Row(verticalAlignment = Alignment.Top) {
+                                    Text(
+                                        label,
+                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                                        color = colors.textSecondary,
+                                        modifier = Modifier.width(52.dp).padding(top = 6.dp),
+                                    )
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        items.forEach { item ->
+                                            val inLibrary = library?.entryOf(item.en) != null
+                                            Column(
+                                                modifier =
+                                                    Modifier
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .background(colors.primarySoft)
+                                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                            ) {
+                                                Row(
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                                ) {
+                                                    Text(
+                                                        item.en,
+                                                        style =
+                                                            MaterialTheme.vikiType.caption.copy(
+                                                                fontSize = 17.sp,
+                                                                fontWeight = FontWeight.Bold,
+                                                            ),
+                                                        color = if (inLibrary) colors.primaryDark else colors.textPrimary,
+                                                        modifier =
+                                                            if (inLibrary) {
+                                                                Modifier
+                                                                    .clip(RoundedCornerShape(6.dp))
+                                                                    .clickable { detailWord = item.en }
+                                                            } else {
+                                                                Modifier
+                                                            },
+                                                    )
+                                                    // 每个英文都有小喇叭，点了读这一条
+                                                    Box(
+                                                        Modifier
+                                                            .size(26.dp)
+                                                            .clip(CircleShape)
+                                                            .clickable { onSpeakSentence(item.en) },
+                                                        contentAlignment = Alignment.Center,
+                                                    ) {
+                                                        Icon(
+                                                            VikiIcons.speaker,
+                                                            contentDescription = "朗读 ${item.en}",
+                                                            tint = colors.primaryDark,
+                                                            modifier = Modifier.size(16.dp),
+                                                        )
+                                                    }
+                                                }
+                                                if (item.cn.isNotBlank()) {
+                                                    Text(
+                                                        item.cn,
+                                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                                                        color = colors.textSecondary,
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     bitmap?.let { bmp ->
                         Spacer(Modifier.height(dims.space12))
                         Image(
@@ -692,11 +779,8 @@ private fun LearnPanel(
                             modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
                         )
                     }
-                    // 例句：最多 3 条，区内可滚；每句右侧 42dp 喇叭读整句（数据里目前只有 1 条）
-                    val examples =
-                        buildList {
-                            if (word.exampleEn.isNotBlank()) add(word.exampleEn.trim() to word.exampleCn.trim())
-                        }.take(3)
+                    // 例句：1–3 条（note 的两个字段里按行一一对应），容器始终可滚；每句右侧 42dp 喇叭读整句
+                    val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
                     if (examples.isNotEmpty()) {
                         Spacer(Modifier.height(dims.space12))
                         Column(
@@ -751,5 +835,36 @@ private fun LearnPanel(
             VikiPrimaryButton(text = "记住了，下一个", onClick = onNext)
         }
     }
+
+    // 只读单词卡：和学习卡一样弹法，但没有认识/不认识按钮，纯预览
+    detailWord?.let { w ->
+        WordDetailSheet(word = w, bookCode = null, library = library, onDismiss = { detailWord = null })
+    }
+}
+
+/** 词形 / 常搭配 / 易混的一条：英文（或形态）+ 中文 */
+private data class VikiPhrase(val en: String, val cn: String)
+
+/** 「watches::第三人称单数」按行一条；没写 :: 就整行当英文，中文留空 */
+private fun parseVikiPhrases(raw: String): List<VikiPhrase> =
+    raw.split('\n').mapNotNull { line ->
+        val text = line.trim()
+        if (text.isEmpty()) return@mapNotNull null
+        val idx = text.indexOf("::")
+        if (idx <= 0) {
+            VikiPhrase(text, "")
+        } else {
+            VikiPhrase(text.substring(0, idx).trim(), text.substring(idx + 2).trim())
+        }
+    }
+
+/** 例句：ExampleEn / ExampleCn 两个字段按行一一对应，最多取 3 条；老的单行数据天然兼容 */
+private fun parseVikiExamples(
+    en: String,
+    cn: String,
+): List<Pair<String, String>> {
+    val ens = en.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
+    val cns = cn.split('\n').map { it.trim() }
+    return ens.mapIndexed { i, e -> e to (cns.getOrNull(i) ?: "") }.take(3)
 }
 

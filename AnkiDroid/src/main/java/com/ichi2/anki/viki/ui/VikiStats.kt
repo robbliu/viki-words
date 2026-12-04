@@ -48,6 +48,8 @@ data class VikiStats(
     val totalMinutes: Int = 0,
     /** 今天答对攒的星数（纯本地计数，见 VikiStars） */
     val todayStars: Int = 0,
+    /** 今天真正学会的新词数（新卡今天答对 ≥2 次），只展示、不设目标 */
+    val todayNetLearned: Int = 0,
 ) {
     val accuracy: Float
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
@@ -128,18 +130,29 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             var correct = 0
             var newToday = 0
             var revToday = 0
+            // 净学会：今天的新卡里答对 ≥2 次的张数（"真的记住了"，只展示、不设目标）
+            val newCardHits = HashMap<Long, IntArray>() // cid -> [作答次数, 答对次数]
 
             db
                 // type = 4 是「手动改到期」的流水（ease 恒为 0），不是一次作答：
                 // 错题逻辑把卡改到今天到期时会补写一条，算进分母会把正确率腰斩。
-                .query("select type, ease from revlog where id > ? and type <> 4", todayStartMs)
+                .query("select cid, type, ease from revlog where id > ? and type <> 4", todayStartMs)
                 .use { cur ->
                     while (cur.moveToNext()) {
                         answered++
-                        if (cur.getInt(1) > 1) correct++
-                        if (cur.getInt(0) == CardType.New.code) newToday++ else revToday++
+                        val hit = cur.getInt(1) > 1
+                        if (hit) correct++
+                        if (cur.getInt(1) == 0 && cur.getInt(0) == CardType.New.code) {
+                            val cell = newCardHits.getOrPut(cur.getLong(0)) { IntArray(2) }
+                            cell[0]++
+                            if (hit) cell[1]++
+                            newToday++
+                        } else {
+                            revToday++
+                        }
                     }
                 }
+            val netLearned = newCardHits.values.count { it[1] >= 2 }
 
             // 最近 7 天（含今天）：一根柱子一天，按 dayCutoff 的日界切
             val bars = IntArray(7)
@@ -163,10 +176,8 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 }
             }
 
-            // 连续打卡 + 累计天数：只往回看 400 天，够用且不扫全表
-            var streak = 0
+            // 累计学习天数：只往回看 400 天，够用且不扫全表
             var totalDays = 0
-            var expect = 0
             db
                 .query("select id from revlog where id > ? order by id desc", todayStartMs - 400 * DAY_MS)
                 .use { cur ->
@@ -176,12 +187,24 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                         if (idx == lastIdx) continue
                         lastIdx = idx
                         totalDays++
-                        if (idx == expect) {
-                            streak++
-                            expect++
-                        }
                     }
                 }
+
+            // 每日学习目标（2026-12-04）：到期复习（封顶到 R）+ 新词 N，过完即达标
+            val goalNew = vikiGoalNew(ctx)
+            val goalRevCap = vikiGoalReview(ctx)
+            val revAll = counts.lrn + counts.rev + revToday
+            val revTarget = if (goalRevCap <= 0) revAll else minOf(goalRevCap, revAll)
+            val goalTotal = goalNew + revTarget
+            val goalDone = minOf(newToday, goalNew) + minOf(revToday, revTarget)
+            val goalMet = goalTotal > 0 && goalDone >= goalTotal
+            val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+            val todayKey = dayFormat.format(Date(todayStartMs))
+            markGoalMet(ctx, todayKey, goalMet)
+            // 连续达标天数：今天还没达标就从昨天往前数，不显示刺眼的 0
+            val streak = goalStreakDays(ctx, todayKey, goalMet) { ago ->
+                dayFormat.format(Date(todayStartMs - ago * DAY_MS))
+            }
 
             // 筛牌组按每日上限重新收卡，counts().new 永远能收满（还有 1429 张新卡没碰），
             // 所以「今天还能学几个新词」按 daily.new 减掉今天已答的新卡数再封顶。
@@ -244,6 +267,9 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 peakDayAnswered = peakDay,
                 totalMinutes = (totalSec / 60).toInt(),
                 todayStars = VikiStars.today(ctx),
+                todayNetLearned = netLearned,
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()
+
+

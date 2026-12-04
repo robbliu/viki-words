@@ -31,10 +31,10 @@ val VIKI_BADGE_GROUPS: List<String> =
 /** 21 枚徽章定义（目标值即达标线） */
 val VIKI_BADGES: List<VikiBadge> =
     buildList {
-        // 1. 坚持：连续打卡天数（Ⅰ 档放到 2 天，新用户一周内就能拿到第一枚）
-        add(VikiBadge("streak1", "坚持", 1, "两天不掉队", "连续打卡 2 天", 2) { it.streakDays })
-        add(VikiBadge("streak2", "坚持", 2, "一周不断", "连续打卡 7 天", 7) { it.streakDays })
-        add(VikiBadge("streak3", "坚持", 3, "雷打不动", "连续打卡 30 天", 30) { it.streakDays })
+        // 1. 坚持：连续达标天数（今天把目标过完才算一天；Ⅰ 档 2 天，新用户一周内就能拿到第一枚）
+        add(VikiBadge("streak1", "坚持", 1, "两天不掉队", "连续达标 2 天", 2) { it.streakDays })
+        add(VikiBadge("streak2", "坚持", 2, "一周不断", "连续达标 7 天", 7) { it.streakDays })
+        add(VikiBadge("streak3", "坚持", 3, "雷打不动", "连续达标 30 天", 30) { it.streakDays })
         // 2. 学习天数：累计有作答的天数
         add(VikiBadge("days1", "学习天数", 1, "学了三天", "累计学习 3 天", 3) { it.studyDays })
         add(VikiBadge("days2", "学习天数", 2, "累计三十天", "累计学习 30 天", 30) { it.studyDays })
@@ -93,3 +93,4 @@ fun refreshBadges(
     }
     return merged
 }
+

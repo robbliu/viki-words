@@ -143,6 +143,16 @@ fun VikiSettingsScreen(
                 }
         }
 
+        fun openOptionsRaw(
+            title: String,
+            values: List<String>,
+            labels: List<String>,
+            current: String,
+            onPick: (String) -> Unit,
+        ) {
+            optionRequest = OptionRequest(title, values.toTypedArray(), labels.toTypedArray(), current, onPick)
+        }
+
         val streak = remember(revision) { WordReport.unknownStreak(ctx) }
         val pendingReports = remember(revision) { WordReport.pendingCount(ctx) }
         var versionTaps by remember { mutableStateOf(0) }
@@ -193,6 +203,47 @@ fun VikiSettingsScreen(
                     }
                 }
 
+                SettingsGroup("每日学习目标") {
+                    SettingRow(
+                        title = "每天学几个新词",
+                        summary = "1 组 = 7 个；改这里也会同步每日新词上限",
+                        value = "${vikiGoalNew(ctx)} 个",
+                    ) {
+                        openOptionsRaw(
+                            "每天学几个新词",
+                            listOf("3", "5", "7", "10", "14", "21"),
+                            listOf("3 个", "5 个", "7 个（1 组）", "10 个", "14 个（2 组）", "21 个（3 组）"),
+                            vikiGoalNew(ctx).toString(),
+                        ) { picked ->
+                            withParentPin {
+                                val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
+                                setVikiGoalNew(ctx, n)
+                                // 同步 Anki 的每日新词上限，否则目标 7 个、队列却给 20 个
+                                prefs.edit().putString(NEW_PER_DAY_KEY, n.toString()).apply()
+                                revision++
+                            }
+                        }
+                    }
+                    SettingRow(
+                        title = "每天复习上限",
+                        summary = "到期太多时只清这么多，剩下的留到明天",
+                        value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个",
+                        last = true,
+                    ) {
+                        openOptionsRaw(
+                            "每天复习上限",
+                            listOf("10", "20", "30", "40", "0"),
+                            listOf("10 个", "20 个", "30 个", "40 个", "不限"),
+                            vikiGoalReview(ctx).toString(),
+                        ) { picked ->
+                            withParentPin {
+                                setVikiGoalReview(ctx, picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT)
+                                revision++
+                            }
+                        }
+                    }
+                }
+
                 SettingsGroup(ctx.getString(R.string.viki_cat_amount)) {
                     SettingRow(
                         title = ctx.getString(R.string.viki_deck_preset_title),
@@ -211,26 +262,6 @@ fun VikiSettingsScreen(
                             R.array.viki_preset_entries,
                             PRESET_KEY,
                             "standard",
-                            gated = true,
-                        )
-                    }
-                    SettingRow(
-                        title = ctx.getString(R.string.viki_new_per_day_title),
-                        summary = ctx.getString(R.string.viki_new_per_day_summary),
-                        value =
-                            labelFor(
-                                ctx,
-                                R.array.viki_new_per_day_values,
-                                R.array.viki_new_per_day_entries,
-                                prefs.getString(NEW_PER_DAY_KEY, "20") ?: "20",
-                            ),
-                    ) {
-                        openOptions(
-                            ctx.getString(R.string.viki_new_per_day_title),
-                            R.array.viki_new_per_day_values,
-                            R.array.viki_new_per_day_entries,
-                            NEW_PER_DAY_KEY,
-                            "20",
                             gated = true,
                         )
                     }
@@ -753,4 +784,5 @@ private fun openLicense(ctx: Context) {
         // 没有浏览器时静默忽略
     }
 }
+
 
