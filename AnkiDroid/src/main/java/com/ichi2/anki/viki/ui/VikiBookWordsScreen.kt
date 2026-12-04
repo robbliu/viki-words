@@ -5,6 +5,7 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,13 +22,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -207,77 +210,100 @@ fun VikiBookWordsScreen(
                 modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
             )
         }
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-        ) {
-            items(hits, key = { "${it.bookCode}-${it.word}" }) { word ->
-                VikiCard(contentPaddingH = 14.dp, contentPaddingV = 10.dp) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        // 左半区：点开只读预览（不动学习状态）
-                        Column(
-                            modifier =
-                                Modifier
-                                    .weight(1f)
-                                    .clickable { detail = word.word }
-                                    .padding(vertical = 4.dp),
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    word.word,
-                                    style = MaterialTheme.vikiType.h4,
-                                    color = colors.textPrimary,
-                                )
-                                // 设计稿（v15-bookdetail）的词条是「单词 + 音标」两段，
-                                // 音标只在库里取，取不到就不占位。
-                                val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
-                                if (rowIpa.isNotBlank()) {
+        // v15 词表：一张大白卡 + 词条细分隔线（不再一词一卡）
+        val listShape = RoundedCornerShape(dims.cardCorner)
+        Box(Modifier.fillMaxSize().padding(bottom = dims.shadowOffset)) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .offset(y = dims.shadowOffset)
+                    .clip(listShape)
+                    .background(colors.shadowHard),
+            )
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                    .clip(listShape)
+                    .background(colors.surface)
+                    .border(BorderStroke(dims.border, colors.outline), listShape)
+                    .padding(horizontal = 18.dp),
+            ) {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    itemsIndexed(hits, key = { _, it -> "${it.bookCode}-${it.word}" }) { index, word ->
+                        Column {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                // 左半区：点开只读预览（不动学习状态）
+                                Column(
+                                    modifier =
+                                        Modifier
+                                            .weight(1f)
+                                            .clickable { detail = word.word }
+                                            .padding(vertical = 12.dp),
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(
+                                            word.word,
+                                            style = MaterialTheme.vikiType.h4.copy(fontSize = 21.sp),
+                                            color = colors.textPrimary,
+                                        )
+                                        val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
+                                        if (rowIpa.isNotBlank()) {
+                                            Text(
+                                                rowIpa,
+                                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                                color = colors.textTertiary,
+                                                maxLines = 1,
+                                                modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
+                                            )
+                                        }
+                                    }
+                                    Spacer(Modifier.height(3.dp))
                                     Text(
-                                        rowIpa,
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                                        color = colors.textTertiary,
+                                        listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString(" "),
+                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
+                                        color = colors.textSecondary,
                                         maxLines = 1,
-                                        modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
                                     )
                                 }
-                                if (word.pos.isNotEmpty()) {
-                                    Spacer(Modifier.width(8.dp))
-                                    VikiTag(word.pos, VikiTone.Blue)
+                                // 右侧：快速收词，独立 52dp 点击区
+                                val saved = favWords.contains(word.word.trim().lowercase())
+                                Box(
+                                    contentAlignment = Alignment.CenterEnd,
+                                    modifier =
+                                        Modifier
+                                            .size(52.dp)
+                                            .clip(CircleShape)
+                                            .clickable {
+                                                if (saved) {
+                                                    pickFor = word
+                                                } else {
+                                                    scope.launch {
+                                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
+                                                        reloadWordbooks()
+                                                    }
+                                                }
+                                            },
+                                ) {
+                                    Icon(
+                                        if (saved) VikiIcons.starFilled else VikiIcons.star,
+                                        contentDescription = if (saved) "已收藏" else "收藏",
+                                        tint = if (saved) colors.primary else colors.textTertiary,
+                                        modifier = Modifier.size(24.dp),
+                                    )
                                 }
                             }
-                            Text(word.cn, style = MaterialTheme.vikiType.b2, color = colors.textSecondary, maxLines = 1)
-                        }
-                        // 右半区：快速收词。整块 56dp 独立点击区，和左区互不抢
-                        // 未收 → 一键收进当前词本；已收 → 打开「在哪几本」面板（可加可减）
-                        val saved = favWords.contains(word.word.trim().lowercase())
-                        Box(
-                            contentAlignment = Alignment.CenterEnd,
-                            modifier =
-                                Modifier
-                                    .size(56.dp)
-                                    .clip(CircleShape)
-                                    .clickable {
-                                        if (saved) {
-                                            pickFor = word
-                                        } else {
-                                            scope.launch {
-                                                withContext(Dispatchers.IO) { quickCollect(ctx, word) }
-                                                reloadWordbooks()
-                                            }
-                                        }
-                                    },
-                        ) {
-                            Icon(
-                                if (saved) VikiIcons.starFilled else VikiIcons.star,
-                                contentDescription = if (saved) "已收藏" else "收藏",
-                                tint = if (saved) colors.primary else colors.textTertiary,
-                                modifier = Modifier.size(26.dp),
-                            )
+                            if (index != hits.lastIndex) {
+                                Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                            }
                         }
                     }
+                    item { Spacer(Modifier.height(dims.space24)) }
                 }
             }
-            item { Spacer(Modifier.height(dims.space24)) }
         }
 
         detail?.let { shown ->

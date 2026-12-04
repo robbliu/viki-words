@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -218,13 +219,17 @@ fun VikiPrimaryButton(
                     } else {
                         Brush.verticalGradient(listOf(c.neutralSoft, c.neutralMid))
                     },
-                )
-                .clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick),
+                ).clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (icon != null) {
-                    Icon(icon, contentDescription = null, tint = if (enabled) Color.White else c.textTertiary, modifier = Modifier.size(24.dp))
+                    Icon(
+                        icon,
+                        contentDescription = null,
+                        tint = if (enabled) Color.White else c.textTertiary,
+                        modifier = Modifier.size(24.dp),
+                    )
                 }
                 Text(
                     text = text,
@@ -303,8 +308,15 @@ fun VikiCompactButton(
             Modifier
                 .fillMaxSize()
                 .clip(shape)
-                .background(if (primary) Brush.verticalGradient(listOf(c.primaryLight, c.primary)) else Brush.verticalGradient(listOf(c.surface, c.surface)))
-                .border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (primary) Color.Transparent else c.outline), shape)
+                .background(
+                    if (primary) {
+                        Brush.verticalGradient(
+                            listOf(c.primaryLight, c.primary),
+                        )
+                    } else {
+                        Brush.verticalGradient(listOf(c.surface, c.surface))
+                    },
+                ).border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (primary) Color.Transparent else c.outline), shape)
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center,
@@ -368,8 +380,15 @@ fun VikiChip(
             modifier
                 .height(MaterialTheme.vikiDimens.chipHeight)
                 .clip(shape)
-                .background(if (selected) Brush.verticalGradient(listOf(c.primaryLight, c.primary)) else Brush.verticalGradient(listOf(c.surface, c.surface)))
-                .border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (selected) Color.Transparent else c.outline), shape)
+                .background(
+                    if (selected) {
+                        Brush.verticalGradient(
+                            listOf(c.primaryLight, c.primary),
+                        )
+                    } else {
+                        Brush.verticalGradient(listOf(c.surface, c.surface))
+                    },
+                ).border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (selected) Color.Transparent else c.outline), shape)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center,
@@ -461,7 +480,9 @@ fun VikiSearchField(
             onValueChange = onValueChange,
             singleLine = true,
             textStyle = MaterialTheme.vikiType.b1.copy(color = c.textPrimary),
-            cursorBrush = androidx.compose.ui.graphics.SolidColor(c.primary),
+            cursorBrush =
+                androidx.compose.ui.graphics
+                    .SolidColor(c.primary),
             modifier = Modifier.weight(1f),
             decorationBox = { inner ->
                 Box {
@@ -500,19 +521,20 @@ fun VikiPageHeader(
         modifier = modifier.fillMaxWidth().heightIn(min = 76.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        // v15：返回是 44dp 圆形图标按钮（白底细橙边），不再是「‹ 返回」文字
+        Box(
+            contentAlignment = Alignment.Center,
             modifier =
                 Modifier
-                    .heightIn(min = 52.dp)
-                    .clip(RoundedCornerShape(99.dp))
-                    .clickable(onClick = onBack)
-                    .padding(start = 2.dp, end = 12.dp),
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(c.surface)
+                    .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape)
+                    .clickable(onClick = onBack),
         ) {
-            Icon(VikiIcons.back, contentDescription = "返回", tint = c.primary, modifier = Modifier.size(24.dp))
-            Text("返回", style = MaterialTheme.vikiType.pill.copy(fontSize = 16.sp), color = c.primary)
+            Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(21.dp))
         }
+        Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 title,
@@ -758,9 +780,13 @@ fun VikiDialogCard(
     onDismissRequest: () -> Unit = {},
     dismissible: Boolean = true,
     widthFraction: Float = 0.82f,
+    /** v15：文字型弹层（退出确认）内容左对齐；徽章等展示型保持居中 */
+    alignStart: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(26.dp)
     Dialog(
         onDismissRequest = { if (dismissible) onDismissRequest() },
         properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible),
@@ -768,18 +794,80 @@ fun VikiDialogCard(
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val w = maxWidth * widthFraction
-                Box(
-                    Modifier
-                        .width(w)
-                        .shadow(18.dp, RoundedCornerShape(24.dp), clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(c.surface)
-                        .border(BorderStroke(2.dp, c.outline), RoundedCornerShape(24.dp))
-                        .padding(20.dp),
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, content = content)
+                // 近层「厚纸片」：卡片下沿一层米色实色，和全局卡一个手感
+                Box(Modifier.width(w).padding(bottom = d.shadowOffset)) {
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .offset(y = d.shadowOffset)
+                            .clip(shape)
+                            .background(c.shadowHard),
+                    )
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .shadow(16.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+                            .clip(shape)
+                            .background(c.surface)
+                            .border(BorderStroke(d.borderThin, c.outline), shape)
+                            .padding(horizontal = 22.dp, vertical = 22.dp),
+                    ) {
+                        Column(
+                            horizontalAlignment = if (alignStart) Alignment.Start else Alignment.CenterHorizontally,
+                            content = content,
+                        )
+                    }
                 }
             }
+        }
+    }
+}
+
+/**
+ * 弹层里的全宽按钮（v15）：高 52dp 胶囊，下沿一层实色厚边。
+ * [primary] = true 橙渐变白字；false 白底细橙边深字。弹层里一律全宽、上下排列。
+ */
+@Composable
+fun VikiDialogButton(
+    text: String,
+    onClick: () -> Unit,
+    primary: Boolean = true,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    val edge = if (primary) c.primaryDark.copy(alpha = 0.55f) else c.outline
+    Box(Modifier.fillMaxWidth().then(modifier).height(52.dp + 4.5.dp)) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .offset(y = 4.5.dp)
+                .clip(shape)
+                .background(edge),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .clip(shape)
+                .background(
+                    if (primary) {
+                        Brush.verticalGradient(
+                            listOf(c.primaryLight, c.primary),
+                        )
+                    } else {
+                        Brush.verticalGradient(listOf(c.surface, c.surface))
+                    },
+                ).then(if (primary) Modifier else Modifier.border(BorderStroke(1.6.dp, c.outlineStrong), shape))
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text,
+                style = MaterialTheme.vikiType.button.copy(fontSize = 19.sp),
+                color = if (primary) Color.White else c.textPrimary,
+            )
         }
     }
 }
@@ -801,13 +889,18 @@ fun VikiBottomSheet(
                     .border(
                         BorderStroke(2.dp, c.outline),
                         RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-                    )
-                    .navigationBarsPadding()
+                    ).navigationBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 14.dp),
             ) {
                 Column {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        Box(Modifier.width(56.dp).height(4.dp).clip(RoundedCornerShape(99.dp)).background(c.neutralMid))
+                        Box(
+                            Modifier
+                                .width(56.dp)
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                                .background(c.neutralMid),
+                        )
                     }
                     Spacer(Modifier.height(12.dp))
                     content()
@@ -860,7 +953,13 @@ fun VikiRatingBar(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(label, style = MaterialTheme.vikiType.h5, color = c.textPrimary, textAlign = TextAlign.Center, maxLines = 1)
-                Text(intervals[index], style = MaterialTheme.vikiType.b3, color = c.textSecondary, textAlign = TextAlign.Center, maxLines = 1)
+                Text(
+                    intervals[index],
+                    style = MaterialTheme.vikiType.b3,
+                    color = c.textSecondary,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                )
             }
         }
     }
@@ -896,8 +995,7 @@ class VikiIdleTracker internal constructor(
 }
 
 @Composable
-fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker =
-    androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
+fun rememberVikiIdleTracker(onTouch: (() -> Unit)? = null): VikiIdleTracker = androidx.compose.runtime.remember { VikiIdleTracker(onTouch) }
 
 @Composable
 fun VikiIdleWatch(
@@ -938,9 +1036,9 @@ fun VikiIdleDialog(
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(18.dp))
-        VikiPrimaryButton("继续", onContinue)
-        Spacer(Modifier.height(8.dp))
-        VikiSecondaryButton("退出", onQuit, height = 58.dp)
+        VikiDialogButton("继续", onContinue)
+        Spacer(Modifier.height(10.dp))
+        VikiDialogButton("退出", onQuit, primary = false)
     }
 }
 
@@ -962,9 +1060,9 @@ fun VikiConfirmDialog(
         Spacer(Modifier.height(10.dp))
         Text(message, style = MaterialTheme.vikiType.b1, color = c.textSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
-        VikiPrimaryButton(primaryText, onPrimary, height = 64.dp)
+        VikiDialogButton(primaryText, onPrimary)
         Spacer(Modifier.height(10.dp))
-        VikiSecondaryButton(secondaryText, onSecondary, height = 58.dp)
+        VikiDialogButton(secondaryText, onSecondary, primary = false)
     }
 }
 

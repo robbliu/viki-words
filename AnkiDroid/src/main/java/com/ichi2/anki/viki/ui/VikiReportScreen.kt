@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -173,7 +172,11 @@ fun VikiReportScreen(
                 VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text("本周学习时长", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
-                        Text("共 ${stats?.weekMinutes?.sum() ?: 0} 分钟", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = c.textTertiary)
+                        Text(
+                            "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
+                            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                            color = c.textTertiary,
+                        )
                     }
                     WeekBarsReport(stats?.weekMinutes ?: IntArray(7))
                 }
@@ -259,7 +262,19 @@ private fun DayPill(
             },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(VikiIcons.chevron, contentDescription = "后一天", tint = if (daysAgo > 0) c.textSecondary else c.textQuaternary, modifier = Modifier.size(20.dp))
+            Icon(
+                VikiIcons.chevron,
+                contentDescription = "后一天",
+                tint =
+                    if (daysAgo >
+                        0
+                    ) {
+                        c.textSecondary
+                    } else {
+                        c.textQuaternary
+                    },
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }
@@ -332,7 +347,11 @@ private fun WeekBarsReport(minutes: IntArray) {
                 )
                 Text(
                     labels[index],
-                    style = MaterialTheme.vikiType.b3.copy(fontSize = 13.sp, fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal),
+                    style =
+                        MaterialTheme.vikiType.b3.copy(
+                            fontSize = 13.sp,
+                            fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
+                        ),
                     color = if (today) c.primaryDark else c.textTertiary,
                     modifier = Modifier.padding(top = 7.dp),
                 )
@@ -340,4 +359,3 @@ private fun WeekBarsReport(minutes: IntArray) {
         }
     }
 }
-
