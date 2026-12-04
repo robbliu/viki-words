@@ -189,6 +189,9 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiWordbook.toggle(this@VikiHomeActivity, bookId, w.word, w.cn, w.pos, w.bookCode)
                                     refreshWordbook()
                                 },
+                                // 三个入口各管一段，别互相串：小范围词集（错题本/词本）不套这两个过滤
+                                onlyNew = studyScope.value == null && studyMode.value == StudyMode.NEW_FIRST,
+                                onlyDue = studyScope.value == null && studyMode.value == StudyMode.REVIEW_FIRST,
                             )
                         } else if (weakOpen.value) {
                             VikiWeakScreen(

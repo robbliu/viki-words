@@ -60,6 +60,8 @@ import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.VikiMastery
+import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
@@ -440,6 +442,8 @@ internal suspend fun buildStudyQuizPlan(
     library: VikiLibrary?,
     soundOn: Boolean = true,
     options: Int = 4,
+    /** 每个词当前的掌握档（小写词形 → 0/1/2/3），用来决定这一题抽识别还是抽产出 */
+    levels: Map<String, Int> = emptyMap(),
 ): List<StudyQuizItem> {
     if (words.isEmpty()) return emptyList()
     val tables = loadQuizTables()
@@ -457,11 +461,22 @@ internal suspend fun buildStudyQuizPlan(
             } else {
                 VikiQuizLevel.weightedPoolFor(level, w.word)
             }
+        // II / III 档的词优先抽产出题（拼写 / 听写），否则升级通道会被随机性堵死；
+        // 0 / I 档优先抽识别题，别一上来就让人拼一个刚看过的词。
+        // 「难度即上限」在这里自洽：难度池里没有产出题型（EASY），产出子池就是空的，自动退回识别池。
+        val tier = levels[w.word.lowercase()] ?: 0
+        val production = basePool.filter { it.countsForWeakProgress() }
+        val recognition = basePool.filter { !it.countsForWeakProgress() }
+        val tierPool =
+            when {
+                tier >= 2 -> production.ifEmpty { basePool }
+                else -> recognition.ifEmpty { basePool }
+            }
         val pool =
             if (soundOn) {
-                basePool
+                tierPool
             } else {
-                basePool.filter { it != QuizMode.LISTEN && it != QuizMode.DICTATION }.ifEmpty { listOf(QuizMode.CHOICE) }
+                tierPool.filter { it != QuizMode.LISTEN && it != QuizMode.DICTATION }.ifEmpty { listOf(QuizMode.CHOICE) }
             }
         var picked: Pair<QuizMode, QuizQuestion>? = null
         VikiQuizLevel.pick(pool, last).forEach { m ->
@@ -579,7 +594,15 @@ enum class QuizMode(
  * 也就是错题本推进「移出错题本」次数的那几种。学习会话与小测共用这一条口径。
  * 音节拼词按音节点选，本质仍是识别（2026-12-01 起不算输出型）。
  */
-internal fun QuizMode.countsForWeakProgress(): Boolean = this == QuizMode.SPELL || this == QuizMode.DICTATION || this == QuizMode.UNSCRAMBLE
+internal fun QuizMode.countsForWeakProgress(): Boolean = this == QuizMode.SPELL || this == QuizMode.DICTATION
+
+/**
+ * 产出型题的集合（写得出才算掌握）：拼写 / 听写。
+ *
+ * 乱序拼词（UNSCRAMBLE）**不在此列**：字母块是摊开给的，照着摆一遍不构成「写得出来」，
+ * 只算识别。代价是错题本毕业会慢一点，这是有意的。
+ */
+internal fun QuizMode.countsAsProduction(): Boolean = countsForWeakProgress()
 
 /**
  * 从集合里读 note 的图片字段（Word → Image 文件名），没有图的词不进这张表。
@@ -863,21 +886,26 @@ fun VikiQuizScreen(
                     speaker = speaker,
                     onAnswer = { ok ->
                         val word = questions[index].word
-                        // 推进「移出错题本」次数的只有真·产出型：拼写 / 听写 / 乱序拼词，见 countsForWeakProgress()
-                        val output = mode?.countsForWeakProgress() == true
+                        // 推进「跨天写对几次算掌握」的只有真·产出型：拼写 / 听写，见 countsForWeakProgress()
+                        val produced = mode?.countsForWeakProgress() == true
                         if (ok) {
                             correct++
-                            scope.launch {
-                                if (output) {
-                                    if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
-                                } else {
-                                    VikiWeak.markRecognized(ctx, word)
-                                }
-                            }
                         } else {
                             wrongWords = (wrongWords + word).distinct()
-                            scope.launch {
-                                if (output) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
+                        }
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                if (ok) {
+                                    if (produced) {
+                                        if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
+                                    } else {
+                                        // 识别类答对：跨天计 1 次（升到「认得出」）＋ 错题本侧的「认出✓」标记
+                                        VikiMastery.markRecognizeRight(ctx, word)
+                                        VikiWeak.markRecognized(ctx, word)
+                                    }
+                                }
+                                // 小测也写调度：以前只动错题本标记，没学过的词听写对了等于答了白答
+                                VikiStudy.settleByWord(ctx, word, ok, produced = produced)
                             }
                         }
                         // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）

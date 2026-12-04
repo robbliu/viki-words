@@ -69,22 +69,35 @@ object VikiStudy {
      * 取下一组词。
      *
      * @param order 取词顺序：新词优先 / 原队列 / 到期优先（「开始学习」默认）
+     * @param onlyNew true = 只要新卡（「只看新词」入口，排掉混进来的到期卡）
+     * @param onlyDue true = 只要到期/学习中（「今日到期」入口，排掉补位的新卡）
      */
     suspend fun nextBatch(
         order: BatchOrder = BatchOrder.NEW_FIRST,
         size: Int = BATCH_SIZE,
+        onlyNew: Boolean = false,
+        onlyDue: Boolean = false,
     ): List<StudyWord> =
         runCatching {
             withCol {
-                val queued = backend.getQueuedCards(fetchLimit = size * 4, intradayLearningOnly = false).cardsList
+                val queued = backend.getQueuedCards(fetchLimit = size * 8, intradayLearningOnly = false).cardsList
+                val filtered =
+                    if (!onlyNew && !onlyDue) {
+                        queued
+                    } else {
+                        queued.filter { q ->
+                            val isNew = q.queue == QueuedCards.Queue.NEW
+                            if (onlyNew) isNew else !isNew
+                        }
+                    }
                 val ordered =
                     when (order) {
                         // 新卡排最前
-                        BatchOrder.NEW_FIRST -> queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
+                        BatchOrder.NEW_FIRST -> filtered.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
                         // 不动队列顺序（Anki 自己按期排的那套）
-                        BatchOrder.QUEUE_AS_IS -> queued
+                        BatchOrder.QUEUE_AS_IS -> filtered
                         // 到期卡（含学习中）排前，新卡垫底：一组里先把该复习的还掉，名额不够才补新词
-                        BatchOrder.DUE_FIRST -> queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 1 else 0 }
+                        BatchOrder.DUE_FIRST -> filtered.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 1 else 0 }
                     }
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()
@@ -241,23 +254,77 @@ object VikiStudy {
     }
 
     /**
-     * 结账一张卡：检测通过 → GOOD，没通过 → AGAIN（今天会再来一次）＋ 进错题本。
-     * AGAIN 不额外改到期日，交给调度器自己按「今天再来」处理。
+     * 结账一张卡。
+     *
+     * 评级按「题型给出的证据强度」给（2026-12-05 定稿）：
+     * - 识别类答对 → HARD：只证明认得，FSRS 保守地缩短间隔；
+     * - 产出类（拼写 / 听写）答对 → GOOD：写得出，才配拉长间隔；
+     * - 答错 → AGAIN（今天会再来一次）＋ 进错题本。
+     *
+     * @param produced 这道题是不是产出型（拼写 / 听写）
      */
     suspend fun settle(
         ctx: android.content.Context,
         word: StudyWord,
         correct: Boolean,
+        produced: Boolean = false,
     ): Boolean =
         runCatching {
             withCol {
                 val card = Card(this, word.cardId)
-                sched.answerCard(card, if (correct) Rating.GOOD else Rating.AGAIN)
+                sched.answerCard(card, ratingOf(correct, produced))
             }
             if (!correct) {
-                // 答错只打标、不动出本进度；答对若出的是拼写 / 听写 / 乱序拼词，
-                // 由界面侧调 VikiWeak.markOutputRight 推进「移出错题本」次数（与小测同一口径，见规格 §3）
-                VikiWeak.markRecognizedWrong(ctx, word.word)
+                // 答错统一进错题本；产出型与识别型走的打标口径不同（产出型额外清计数，见 VikiWeak）
+                if (produced) VikiWeak.markOutputWrong(ctx, word.word) else VikiWeak.markRecognizedWrong(ctx, word.word)
+            }
+            true
+        }.getOrDefault(false)
+
+    /** 评级映射，学习会话与小测共用这一处 */
+    internal fun ratingOf(
+        correct: Boolean,
+        produced: Boolean,
+    ): Rating =
+        if (!correct) {
+            Rating.AGAIN
+        } else if (produced) {
+            Rating.GOOD
+        } else {
+            Rating.HARD
+        }
+
+    /**
+     * 按单词结账（小测用：小测只有词，没有 cardId）。
+     *
+     * 一个词可能在多册里各有一张卡，只答其中一张，否则同一次作答会被记两遍。
+     * 优先答「已经不是新卡」的那张，没有才走新卡 —— 新卡答完即从「新」里毕业，
+     * 这样老师留词、自建词本里没学过的词也能通过小测正式入学。
+     */
+    suspend fun settleByWord(
+        ctx: android.content.Context,
+        word: String,
+        correct: Boolean,
+        produced: Boolean = false,
+    ): Boolean =
+        runCatching {
+            val nids = VikiWeak.noteIdsOf(word)
+            val answered =
+                withCol {
+                    val cids = mutableListOf<Pair<Long, Int>>()
+                    nids.forEach { nid ->
+                        db.query("select id, type from cards where nid = $nid").use { cur ->
+                            while (cur.moveToNext()) cids.add(cur.getLong(0) to cur.getInt(1))
+                        }
+                    }
+                    if (cids.isEmpty()) return@withCol false
+                    val target = cids.firstOrNull { it.second != 0 } ?: cids.first()
+                    sched.answerCard(Card(this, target.first), ratingOf(correct, produced))
+                    true
+                }
+            if (!answered) return@runCatching false
+            if (!correct) {
+                if (produced) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
             }
             true
         }.getOrDefault(false)

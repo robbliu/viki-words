@@ -90,8 +90,8 @@
         <item>4</item>
         <item>5</item>
     </string-array>
-    <string name="viki_weak_limit_title">错题毕业次数</string>
-    <string name="viki_weak_limit_summary">跨天再考对几次算掌握（1 次最快，3 次最稳）</string>
+    <string name="viki_weak_limit_title">跨天写对几次算掌握</string>
+    <string name="viki_weak_limit_summary">拼写或听写在不同天答对这么多次，才算「会写」，同时移出错题本（1 次最快，3 次最稳）</string>
     <string-array name="viki_weak_limit_entries">
         <item>1 次</item>
         <item>2 次</item>

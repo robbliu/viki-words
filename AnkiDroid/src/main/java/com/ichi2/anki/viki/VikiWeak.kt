@@ -80,6 +80,17 @@ object VikiWeak {
         word: String,
     ): Int = prefs(ctx).getInt(keyOf(STREAK_PREFIX, word), 0)
 
+    /**
+     * 产出型（拼写 / 听写）跨天答对次数。
+     *
+     * 2026-12-05 起这里同时是「掌握程度」的 P 计数器：不再只服务错题本，
+     * 全库的词都会累加，所以对外暴露给 [VikiMastery] 读。
+     */
+    fun progressOf(
+        ctx: Context,
+        word: String,
+    ): Int = progress(ctx, word)
+
     private fun setProgress(
         ctx: Context,
         word: String,
@@ -212,8 +223,12 @@ object VikiWeak {
     /** collection 的当日 Anki day（不用系统日期，避免改时间跨时区抖动，§3.1） */
     private suspend fun today(): Int = runCatching { withCol { sched.today } }.getOrDefault(0)
 
+    /** 给 [VikiMastery] 用的当日 Anki day */
+    suspend fun dayNow(ctx: Context): Int = today()
+
     /**
-     * 输出型题（拼写 / 听写 / 乱序拼词）答错：打标 + 进度清零 + 卡片改到今天到期。
+     * 产出型题（拼写 / 听写）答错：打标 + 两个计数器清零 + 卡片改到今天到期。
+     * 「答错全清」是掌握程度的统一口径：识别计数、产出计数一起归零，等级回 I。
      */
     suspend fun markOutputWrong(
         ctx: Context,
@@ -222,40 +237,42 @@ object VikiWeak {
         if (!isTagged(word) && firstDay(ctx, word) < 0) setFirstDay(ctx, word, today())
         setProgress(ctx, word, 0)
         setLastDay(ctx, word, -1)
+        VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
         dueNow(word)
     }
 
     /**
-     * 输出型题答对。返回 true 表示这词刚好毕业（调用方可以弹「××× 毕业啦」）。
+     * 产出型题（拼写 / 听写）答对。返回 true 表示这词刚好达标（调用方可以弹「××× 毕业啦」）。
      *
-     * 规则（§3.2）：不在错题本里就不动；同一天只计 1 次；跨天凑够「毕业次数」（默认 2）即摘标。
+     * 规则（§3.2）：
+     * - **不再要求先进错题本**：全库的词都累加，这个计数同时是掌握程度的 P（见 [VikiMastery]）；
+     * - 同一天只计 1 次；
+     * - 跨天凑够「跨天写对几次算掌握」（默认 2）即达标：达标后计数**停在目标值**不清零，
+     *   否则等级会在达标瞬间掉回 I；如果它在错题本里，同时摘标。
      */
     suspend fun markOutputRight(
         ctx: Context,
         word: String,
     ): Boolean {
-        if (!isTagged(word)) return false
         val day = today()
-        if (lastDay(ctx, word) == day) {
-            // 同一天重复拼对，不再推进进度
-            return false
-        }
-        val goal = sessionLimit(ctx)
-        val next = progress(ctx, word) + 1
-        if (next >= goal) {
-            setProgress(ctx, word, 0)
-            setLastDay(ctx, word, -1)
-            setFirstDay(ctx, word, -1)
-            val p = prefs(ctx)
-            p.edit().putInt(GRAD_COUNT, p.getInt(GRAD_COUNT, 0) + 1).apply()
-            setTagged(word, false)
-            android.util.Log.i("VikiWeak", "毕业 word=$word")
-            return true
-        }
+        // 同一天重复拼对，不再推进进度
+        if (lastDay(ctx, word) == day) return false
+        val goal = sessionLimit(ctx).coerceAtLeast(1)
+        val cur = progress(ctx, word)
+        if (cur >= goal) return false
+        val next = cur + 1
         setProgress(ctx, word, next)
         setLastDay(ctx, word, day)
-        return false
+        if (next < goal) return false
+        // 达标：错题本这边同步毕业（摘标、计数 +1），掌握程度那边由进度值派生成 III
+        if (!isTagged(word)) return false
+        setFirstDay(ctx, word, -1)
+        val p = prefs(ctx)
+        p.edit().putInt(GRAD_COUNT, p.getInt(GRAD_COUNT, 0) + 1).apply()
+        setTagged(word, false)
+        android.util.Log.i("VikiWeak", "毕业 word=$word")
+        return true
     }
 
     /** 识别型题（选择 / 听音 / 看图 / 例句填空）答对：只点亮「认出 ✓」，不推进出本 */
@@ -267,12 +284,15 @@ object VikiWeak {
         setRecognized(ctx, word)
     }
 
-    /** 识别型题答错：打标；已在错题本里则不动进度（不清零） */
+    /** 识别型题答错：打标 + 两个计数器清零（答错全清，等级回 I） */
     suspend fun markRecognizedWrong(
         ctx: Context,
         word: String,
     ) {
         if (!isTagged(word) && firstDay(ctx, word) < 0) setFirstDay(ctx, word, today())
+        setProgress(ctx, word, 0)
+        setLastDay(ctx, word, -1)
+        VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
         dueNow(word)
     }
@@ -286,6 +306,7 @@ object VikiWeak {
         setLastDay(ctx, word, -1)
         setFirstDay(ctx, word, -1)
         prefs(ctx).edit().remove(keyOf(RECOG_PREFIX, word)).apply()
+        VikiMastery.reset(ctx, word)
         setTagged(word, false)
     }
 

@@ -75,6 +75,7 @@ import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.StudyWord
+import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
@@ -103,6 +104,13 @@ fun VikiStudyScreen(
     wordbooks: List<Wordbook> = emptyList(),
     /** 把某个词收进 / 移出某一本词本 */
     onToggleWordbook: (String, StudyWord) -> Unit = { _, _ -> },
+    /**
+     * 首页两个窄入口的过滤（只在走今日队列时生效，限定词集时不适用）：
+     * 「只看新词」= 只要新卡，「今日到期」= 只要到期卡。
+     * 不加过滤时这两个入口只是排序不同，内容会互相串。
+     */
+    onlyNew: Boolean = false,
+    onlyDue: Boolean = false,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -144,6 +152,8 @@ fun VikiStudyScreen(
                     VikiQuizLevel.current(ctx),
                     library,
                     options = VikiQuizLevel.optionCount(ctx),
+                    // 抽出题前先读一遍每个词的掌握档：II/III 优先产出题，0/I 优先识别题
+                    levels = batch.associate { it.word.lowercase() to VikiMastery.level(ctx, it.word) },
                     soundOn =
                         androidx.preference.PreferenceManager
                             .getDefaultSharedPreferences(ctx)
@@ -161,7 +171,11 @@ fun VikiStudyScreen(
             withContext(Dispatchers.IO) {
                 // 错题本 / 词本：范围是用户挑的那批词；首页：今日队列
                 val scope = scopeWords
-                if (scope != null) VikiStudy.nextBatchInWords(scope, order, size) else VikiStudy.nextBatch(order, size)
+                if (scope != null) {
+                    VikiStudy.nextBatchInWords(scope, order, size)
+                } else {
+                    VikiStudy.nextBatch(order, size, onlyNew = onlyNew, onlyDue = onlyDue)
+                }
             }
         batch = next
         index = 0
@@ -301,6 +315,13 @@ fun VikiStudyScreen(
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
                                 onSpeakSentence = { sentence -> speaker.speakSentence(sentence) },
+                                onReveal = {
+                                    // 翻到背面 = 「看过」的唯一来源（等级 I）。
+                                    // 只在这一步记，搜索 / 弹层 / 点喇叭 / 滚动都不算（见掌握程度规格）。
+                                    scope.launch {
+                                        withContext(Dispatchers.IO) { VikiMastery.markSeen(ctx, word.word) }
+                                    }
+                                },
                                 onNext = {
                                     WordReport.tick()
                                     if (learnIndex + 1 >= learnWords.size) {
@@ -382,14 +403,19 @@ fun VikiStudyScreen(
                                         if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                         scope.launch {
                                             withContext(Dispatchers.IO) {
-                                                // 学习会话里出了拼写 / 听写 / 乱序拼词且拼对，
-                                                // 和在小测里一样推进「移出错题本」的次数（同天只算一次在 VikiWeak 里管）
-                                                if (ok && item.mode.countsForWeakProgress()) {
+                                                val produced = item.mode.countsForWeakProgress()
+                                                // 学习会话里出了拼写 / 听写且拼对，
+                                                // 和在小测里一样推进「跨天写对几次算掌握」（同天只算一次在 VikiWeak 里管）
+                                                if (ok && produced) {
                                                     if (VikiWeak.markOutputRight(ctx, word.word)) {
                                                         graduatedWords = graduatedWords + word.word
                                                     }
                                                 }
-                                                VikiStudy.settle(ctx, word, ok)
+                                                if (ok && !produced) {
+                                                    // 识别类答对：跨天计 1 次 → 升到「认得出」
+                                                    VikiMastery.markRecognizeRight(ctx, word.word)
+                                                }
+                                                VikiStudy.settle(ctx, word, ok, produced = produced)
                                             }
                                             // 答错先回炉：看一遍这个词，再换一档考一次
                                             var retried = false
@@ -613,6 +639,8 @@ private fun LearnPanelV15(
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     onSpeakSentence: (String) -> Unit,
+    /** 卡片第一次翻到背面时回调一次：掌握程度里「看过」的唯一置位点 */
+    onReveal: () -> Unit = {},
     wordbookWords: Set<String>,
     wordbooks: List<Wordbook>,
     onToggleWordbook: (String, StudyWord) -> Unit,
@@ -620,6 +648,8 @@ private fun LearnPanelV15(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     var revealed by remember(word) { mutableStateOf(false) }
+    // 第一次翻到背面：置「看过」。只认这一步，不认点喇叭 / 滚动 / 弹层
+    LaunchedEffect(word, revealed) { if (revealed) onReveal() }
     var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
 
     /** 词形 / 易混里点开的只读单词卡（与搜索命中弹的卡一致，不计学习复习） */
@@ -1102,7 +1132,7 @@ private fun LearnPanelV15(
                                 )
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    "记住了就点下面按钮，进下一张",
+                                    "点下面按钮，进下一张",
                                     style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                                     color = colors.textQuaternary,
                                     textAlign = TextAlign.Center,
@@ -1118,7 +1148,7 @@ private fun LearnPanelV15(
                 if (!revealed) {
                     VikiPrimaryButton(text = "看释义", onClick = { revealed = true }, height = 66.dp)
                 } else {
-                    VikiPrimaryButton(text = "记住了，下一个", onClick = onNext, height = 66.dp)
+                    VikiPrimaryButton(text = "下一个", onClick = onNext, height = 66.dp)
                 }
             }
             if (!wide) {
@@ -1323,6 +1353,8 @@ private fun LearnPanelLegacy(
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     onSpeakSentence: (String) -> Unit,
+    /** 卡片第一次翻到背面时回调一次：掌握程度里「看过」的唯一置位点 */
+    onReveal: () -> Unit = {},
     wordbookWords: Set<String>,
     wordbooks: List<Wordbook>,
     onToggleWordbook: (String, StudyWord) -> Unit,
@@ -1330,6 +1362,8 @@ private fun LearnPanelLegacy(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     var revealed by remember(word) { mutableStateOf(false) }
+    // 第一次翻到背面：置「看过」。只认这一步，不认点喇叭 / 滚动 / 弹层
+    LaunchedEffect(word, revealed) { if (revealed) onReveal() }
     var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
 
     /** 词形 / 易混里点开的只读单词卡（与搜索命中弹的卡一致，不计学习复习） */
@@ -1606,7 +1640,7 @@ private fun LearnPanelLegacy(
         if (!revealed) {
             VikiPrimaryButton(text = "看释义", onClick = { revealed = true })
         } else {
-            VikiPrimaryButton(text = "记住了，下一个", onClick = onNext)
+            VikiPrimaryButton(text = "下一个", onClick = onNext)
         }
     }
 
