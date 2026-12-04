@@ -30,7 +30,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -108,7 +107,8 @@ private fun BadgeRow(
 ) {
     val c = MaterialTheme.vikiColors
     val current = stats?.let { badge.current(it) } ?: 0
-    val progress = if (badge.target <= 0) 1f else (current.toFloat() / badge.target).coerceIn(0f, 1f)
+    // 已点亮的一律画满：连续达标类徽章点亮后当前天数可能已经掉回 0，进度不能跟着空掉
+    val progress = if (unlocked || badge.target <= 0) 1f else (current.toFloat() / badge.target).coerceIn(0f, 1f)
     VikiCard(
         selected = unlocked,
         contentPaddingH = 15.dp,
@@ -179,7 +179,15 @@ private fun BadgeRow(
                                 .fillMaxWidth(progress)
                                 .height(9.dp)
                                 .clip(RoundedCornerShape(99.dp))
-                                .background(if (unlocked) Brush.horizontalGradient(listOf(c.primaryLight, c.primary)) else Brush.horizontalGradient(listOf(Color(0xFFF0C09A), Color(0xFFF0C09A)))),
+                                .background(
+                                    if (unlocked) {
+                                        Brush.horizontalGradient(
+                                            listOf(c.primaryLight, c.primary),
+                                        )
+                                    } else {
+                                        Brush.horizontalGradient(listOf(Color(0xFFF0C09A), Color(0xFFF0C09A)))
+                                    },
+                                ),
                         )
                     }
                 }

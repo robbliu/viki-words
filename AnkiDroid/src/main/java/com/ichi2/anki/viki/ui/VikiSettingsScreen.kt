@@ -17,10 +17,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -163,8 +161,6 @@ fun VikiSettingsScreen(
                     Modifier
                         .fillMaxSize()
                         .padding(padding)
-                        .statusBarsPadding()
-                        .navigationBarsPadding()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = dims.screenEdge),
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
@@ -371,14 +367,14 @@ fun VikiSettingsScreen(
                     }
                     SettingRow(
                         title = ctx.getString(R.string.viki_quiz_level_title),
-                        summary = ctx.getString(R.string.viki_quiz_level_summary),
+                        // 值只放短档名，题型差别写进说明行，避免「长值折成两行 + 说明被截断成省略号」
+                        summary = "入门只认读，标准要拼写，挑战要听写",
                         value =
-                            labelFor(
-                                ctx,
-                                R.array.viki_quiz_level_values,
-                                R.array.viki_quiz_level_entries,
-                                prefs.getString(QUIZ_LEVEL_KEY, "standard") ?: "standard",
-                            ),
+                            when (prefs.getString(QUIZ_LEVEL_KEY, "standard")) {
+                                "easy" -> "入门"
+                                "hard" -> "挑战"
+                                else -> "标准"
+                            },
                         last = true,
                     ) {
                         openOptions(
@@ -592,7 +588,12 @@ private fun SettingRow(
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
-            Icon(VikiIcons.chevron, contentDescription = null, tint = Color(0xFFC9B4A2), modifier = Modifier.padding(start = 4.dp).size(20.dp))
+            Icon(
+                VikiIcons.chevron,
+                contentDescription = null,
+                tint = Color(0xFFC9B4A2),
+                modifier = Modifier.padding(start = 4.dp).size(20.dp),
+            )
         }
         if (!last) VikiHairLine()
     }
@@ -746,7 +747,9 @@ private fun OptionDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onPicked(selected) }) { Text("确定", color = MaterialTheme.vikiColors.primary, fontWeight = FontWeight.Bold) }
+            TextButton(
+                onClick = { onPicked(selected) },
+            ) { Text("确定", color = MaterialTheme.vikiColors.primary, fontWeight = FontWeight.Bold) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
@@ -795,6 +798,3 @@ private fun openLicense(ctx: Context) {
         // 没有浏览器时静默忽略
     }
 }
-
-
-

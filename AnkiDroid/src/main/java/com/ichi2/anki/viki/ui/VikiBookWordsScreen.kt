@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -32,13 +31,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,7 +53,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
@@ -232,6 +228,18 @@ fun VikiBookWordsScreen(
                                     style = MaterialTheme.vikiType.h4,
                                     color = colors.textPrimary,
                                 )
+                                // 设计稿（v15-bookdetail）的词条是「单词 + 音标」两段，
+                                // 音标只在库里取，取不到就不占位。
+                                val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
+                                if (rowIpa.isNotBlank()) {
+                                    Text(
+                                        rowIpa,
+                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                        color = colors.textTertiary,
+                                        maxLines = 1,
+                                        modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
+                                    )
+                                }
                                 if (word.pos.isNotEmpty()) {
                                     Spacer(Modifier.width(8.dp))
                                     VikiTag(word.pos, VikiTone.Blue)
@@ -588,6 +596,3 @@ internal fun WordbookPickerSheet(
         }
     }
 }
-
-
-
