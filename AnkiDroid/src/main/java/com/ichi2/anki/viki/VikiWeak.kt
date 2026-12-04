@@ -91,6 +91,9 @@ object VikiWeak {
         word: String,
     ): Int = progress(ctx, word)
 
+    /** 给 [VikiMastery] 批量读等级用：一次 prefs.all 就能算出整张词表的档位 */
+    internal fun streakKey(word: String): String = keyOf(STREAK_PREFIX, word)
+
     private fun setProgress(
         ctx: Context,
         word: String,

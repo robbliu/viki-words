@@ -114,6 +114,48 @@ object VikiMastery {
             .apply()
     }
 
+    /**
+     * 批量算等级：一次读 `prefs.all`，避免整张词表逐个 getInt。
+     * 口径与 [level] 完全一致（共用同一份派生规则），列表页只走这里。
+     */
+    fun levels(
+        ctx: Context,
+        words: Collection<String>,
+    ): Map<String, Int> {
+        if (words.isEmpty()) return emptyMap()
+        val all = prefs(ctx).all
+        val goal = VikiWeak.sessionLimit(ctx)
+        val out = HashMap<String, Int>(words.size * 2)
+        for (word in words) {
+            val lower = word.lowercase()
+            val written = (all[VikiWeak.streakKey(lower)] as? Int) ?: 0
+            val recognized = (all[keyOf(REC_PREFIX, lower)] as? Int) ?: 0
+            val seen = ((all[keyOf(SEEN_PREFIX, lower)] as? Int) ?: 0) > 0
+            val lv =
+                when {
+                    goal > 0 && written >= goal -> WRITTEN
+                    recognized >= 1 -> KNOWN
+                    seen -> SEEN
+                    else -> NONE
+                }
+            // 调用方给的 key 可能大小写不一（库里「Apple」、卡里「apple」），统一回填两种，取用更省心
+            out[word] = lv
+            if (lower != word) out[lower] = lv
+        }
+        return out
+    }
+
+    /** 四个档位各有多少词，返回 index 0..3 = 0/看过/认出/会写 */
+    fun counts(
+        ctx: Context,
+        words: Collection<String>,
+    ): IntArray {
+        val out = IntArray(4)
+        val levels = levels(ctx, words)
+        for (word in words) out[(levels[word] ?: NONE).coerceIn(0, 3)]++
+        return out
+    }
+
     /** 家长手动重置一个词的掌握状态（错题本「移除」等处复用） */
     fun reset(
         ctx: Context,

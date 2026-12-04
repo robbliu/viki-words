@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.viki.VikiMastery
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -65,6 +66,11 @@ fun VikiReportScreen(
     var dayStats by remember { mutableStateOf<VikiDayStats?>(null) }
     LaunchedEffect(dayAgo) {
         dayStats = withContext(Dispatchers.IO) { loadVikiDayStats(ctx, dayAgo) }
+    }
+    // 掌握分布与「看哪一天」无关：全集合口径，进页面读一次
+    var masteryCounts by remember { mutableStateOf(IntArray(4)) }
+    LaunchedEffect(Unit) {
+        masteryCounts = withContext(Dispatchers.IO) { loadMasteryCounts(ctx) }
     }
     val seconds = dayStats?.seconds ?: stats?.todaySeconds ?: 0L
     val minutes = (seconds / 60).toInt()
@@ -148,6 +154,23 @@ fun VikiReportScreen(
                             BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个", c.coral, Modifier.weight(1f))
                             BandCell("新点亮", "${unlockedBadges.size} 枚", c.primaryDark, Modifier.weight(1f))
                         }
+                    }
+                }
+
+                // —— 掌握情况（2026-12-05）：四档分布，口径见 VikiMastery
+                Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                    VikiCard(contentPaddingH = 17.dp, contentPaddingV = 15.dp) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "掌握情况",
+                                style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                                color = c.textPrimary,
+                                modifier = Modifier.weight(1f),
+                            )
+                            VikiTag("会写 ${masteryCounts.getOrElse(VikiMastery.WRITTEN) { 0 }}", VikiTone.Green)
+                        }
+                        Spacer(Modifier.height(11.dp))
+                        VikiMasteryRamp(counts = masteryCounts)
                     }
                 }
 

@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
+import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiWordbook
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
@@ -123,6 +124,13 @@ fun VikiBookWordsScreen(
                 else -> library?.wordsOfBook(book.code, unit).orEmpty()
             }
         }
+
+    // 每行的掌握档：一次 prefs 读全表（VikiMastery.levels 内部只读一次 all），别在 item 里逐个取
+    var levels by remember(book.code) { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    LaunchedEffect(hits) {
+        val words = hits.map { it.word }
+        levels = withContext(Dispatchers.IO) { VikiMastery.levels(ctx, words) }
+    }
 
     Column(
         modifier =
@@ -274,6 +282,11 @@ fun VikiBookWordsScreen(
                                         maxLines = 1,
                                     )
                                 }
+                                // 右二：掌握档角标（§6.4 tag），点词条不影响这一档
+                                VikiMasteryBadge(
+                                    level = levels[word.word] ?: 0,
+                                    modifier = Modifier.padding(start = 8.dp),
+                                )
                                 // 右侧：快速收词，独立 52dp 点击区
                                 val saved = favWords.contains(word.word.trim().lowercase())
                                 Box(

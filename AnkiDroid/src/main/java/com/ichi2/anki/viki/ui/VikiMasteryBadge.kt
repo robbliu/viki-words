@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：掌握程度的展示件（0 未学 / I 看过 / II 认出 / III 会写）。
+//
+// 视觉口径全部复用既有构件，不新造观感：
+// - 单档角标 = VikiTag（UI_SPEC §6.4，高 30、语义底+同色边、字 12/800）
+// - 四段进度 = §6.6 线性进度（高 11 胶囊、轨道 #F6E3D4、圆角 99）
+// 语义色沿用 §3 既有令牌：未学取中性米底、看过=奶黄、认出=淡蓝、会写=新词绿。
+package com.ichi2.anki.viki.ui
+
+import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ichi2.anki.CollectionManager
+import com.ichi2.anki.viki.VikiMastery
+
+/** 档位文案：只在 UI 层出现，数据层不带中文 */
+internal fun masteryLabel(level: Int): String =
+    when (level) {
+        VikiMastery.SEEN -> "看过"
+        VikiMastery.KNOWN -> "认出"
+        VikiMastery.WRITTEN -> "会写"
+        else -> "未学"
+    }
+
+/** 档位语义色：越往后越"实"，和首页两个入口的绿/黄同一套令牌 */
+internal fun masteryTone(level: Int): VikiTone =
+    when (level) {
+        VikiMastery.SEEN -> VikiTone.Yellow
+        VikiMastery.KNOWN -> VikiTone.Blue
+        VikiMastery.WRITTEN -> VikiTone.Green
+        else -> VikiTone.Neutral
+    }
+
+/** 单档角标（§6.4 tag）：词表行、词卡弹层这些"一个词一个结论"的地方用 */
+@Composable
+fun VikiMasteryBadge(
+    level: Int,
+    modifier: Modifier = Modifier,
+) {
+    VikiTag(text = masteryLabel(level), tone = masteryTone(level), modifier = modifier)
+}
+
+/**
+ * 四段掌握分布（§6.6 线性进度 + 一行图例）：
+ * 一条胶囊按四档占比分段填色，下面一行「● 看过 12 / ● 认出 8 / ● 会写 3」。
+ * 未学不画色块，留成轨道底色，视觉上"还空着"。
+ */
+@Composable
+fun VikiMasteryRamp(
+    counts: IntArray,
+    modifier: Modifier = Modifier,
+    showZero: Boolean = false,
+) {
+    val c = MaterialTheme.vikiColors
+    val total = counts.sum()
+    val barHeight = 11.dp
+    val shape = RoundedCornerShape(99.dp)
+    val segments =
+        listOf(
+            VikiMastery.NONE to counts.getOrElse(VikiMastery.NONE) { 0 },
+            VikiMastery.SEEN to counts.getOrElse(VikiMastery.SEEN) { 0 },
+            VikiMastery.KNOWN to counts.getOrElse(VikiMastery.KNOWN) { 0 },
+            VikiMastery.WRITTEN to counts.getOrElse(VikiMastery.WRITTEN) { 0 },
+        )
+    Column(modifier) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(barHeight)
+                .clip(shape)
+                .background(c.track),
+        ) {
+            // 未学 = 轨道本身，不填色
+            segments.drop(1).forEach { (level, n) ->
+                if (n <= 0 || total <= 0) return@forEach
+                Box(
+                    Modifier
+                        .weight(n.toFloat())
+                        .height(barHeight)
+                        .background(masteryTone(level).fg()),
+                )
+            }
+        }
+        Spacer(Modifier.height(9.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            segments.forEach { (level, n) ->
+                if (!showZero && n <= 0) return@forEach
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f, fill = false),
+                ) {
+                    Box(
+                        Modifier
+                            .size(9.dp)
+                            .clip(CircleShape)
+                            .background(if (level == VikiMastery.NONE) c.track else masteryTone(level).fg()),
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        masteryLabel(level),
+                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Bold),
+                        color = c.textTertiary,
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        "$n",
+                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold),
+                        color = if (level == VikiMastery.NONE) c.textTertiary else masteryTone(level).fgDark(),
+                    )
+                }
+            }
+        }
+        if (total > 0) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "会写 ${segments[3].second} / 学过 ${total - segments[0].second} 个词（只看拼写或听写跨天答对）",
+                style = MaterialTheme.vikiType.b3.copy(fontSize = 11.sp),
+                color = c.textQuaternary,
+            )
+        }
+    }
+}
+
+/**
+ * 全集合的掌握分布（首页 / 报告页用）。
+ * 统计对象是"我库里真正有的词"（notes 首字段去重），不是整本词书 —— 高中/大学的词没学不算 0。
+ */
+suspend fun loadMasteryCounts(ctx: Context): IntArray =
+    runCatching {
+        val words =
+            CollectionManager.withCol {
+                val set = HashSet<String>(4096)
+                db.query("select flds from notes").use { cur ->
+                    while (cur.moveToNext()) {
+                        val head = (cur.getString(0) ?: "").substringBefore('\u001f').trim()
+                        if (head.isNotEmpty()) set.add(head.lowercase())
+                    }
+                }
+                set
+            }
+        if (words.isEmpty()) IntArray(4) else VikiMastery.counts(ctx, words)
+    }.getOrDefault(IntArray(4))
