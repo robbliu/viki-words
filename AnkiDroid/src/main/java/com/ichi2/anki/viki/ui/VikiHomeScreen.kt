@@ -390,10 +390,6 @@ private fun GoalCard(
     }
 }
 
-/**
- * 掌握情况：只放报告页（2026-12-05 用户要求首页不展示）。
- */
-
 @Composable
 private fun WeekCard(stats: VikiStats?) {
     val c = MaterialTheme.vikiColors
