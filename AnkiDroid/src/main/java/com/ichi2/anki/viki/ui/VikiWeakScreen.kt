@@ -1,34 +1,35 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：错题本页面（§3.4）——列表 + 出本进度 + 顶部工具条（全选/练这 N 个/选择题型再练）。
+// Viki Words：错题本页面（§3.4）。
 //
-// 2026-12-01 改版：选词与练习按钮全部搬到列表**上方**。原来按钮在列表尾部，错题攒到几十条以后
-// 要找「练这 N 个」得滚半天；现在页头 + 工具条固定，只有中间列表自己滚。
+// 2026-12-04 按 v15-wrongbook 设计稿重构：
+//   页头副标题一行；珊瑚统计卡（待复习 / 已毕业 / 本周新进）；
+//   大白卡词条（词 + 音标 / 释义 / 右侧「还差 N 次」珊瑚胶囊）；
+//   底部常驻「练这 N 个」+「选择题型再练」。
+// 选中不再用 Checkbox：点整行切换选中，和「我的收藏」页保持一致。
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -67,6 +69,7 @@ fun VikiWeakScreen(
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var entries by remember { mutableStateOf<List<WeakEntry>?>(null) }
+    var stats by remember { mutableStateOf(VikiWeak.WeakStats(0, 0, 0)) }
     var pendingRemove by remember { mutableStateOf<WeakEntry?>(null) }
     // 勾选项：默认按列表顺序选前 10 个（VikiWeak.BATCH_LIMIT），用户手动改过之后就不再自动重置
     var selected by remember { mutableStateOf<Set<String>>(emptySet()) }
@@ -78,6 +81,7 @@ fun VikiWeakScreen(
     suspend fun reload() {
         val next = VikiWeak.entries(ctx)
         entries = next
+        stats = VikiWeak.stats(ctx)
         val words = next.map { it.word }
         selected =
             if (!touched) {
@@ -91,8 +95,6 @@ fun VikiWeakScreen(
 
     val list = entries.orEmpty()
     val picked = list.filter { it.word in selected }.map { it.word }
-    val allSelected = list.isNotEmpty() && picked.size == list.size
-    val defaultN = if (batchPref <= 0) list.size else batchPref.coerceAtMost(list.size)
 
     Column(
         modifier =
@@ -107,54 +109,9 @@ fun VikiWeakScreen(
         VikiPageHeader(
             title = "错题本",
             onBack = onBack,
-            subtitle = "${list.size} 个词 · 拼写、听写或乱序拼词答对 $gradLimit 次（每天算一次）就算学会",
+            subtitle = "做错的词会自动进来，连着答对 $gradLimit 次就毕业",
         )
         Spacer(Modifier.height(dims.cardGap))
-
-        // 工具条（2026-12-01 压缩）：选词与练习压成一行，说明行去掉（页头副标题已经讲清楚了）。
-        // 原版「已选/全选」一行 + 两个 64dp 大按钮一行 + 一段说明，卡片吃掉近 1/4 屏。
-        if (list.isNotEmpty()) {
-            VikiCard {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(dims.space8),
-                ) {
-                    Text(
-                        "已选 ${picked.size}",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                        color = colors.textSecondary,
-                        maxLines = 1,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        if (allSelected) "全不选" else "全选",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                        color = colors.primary,
-                        maxLines = 1,
-                        modifier =
-                            Modifier
-                                .heightIn(min = 56.dp)
-                                .clip(RoundedCornerShape(dims.buttonCorner))
-                                .clickable {
-                                    touched = true
-                                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                                }.padding(horizontal = 8.dp),
-                    )
-                    VikiCompactButton(
-                        text = "练这 ${picked.size} 个",
-                        enabled = picked.isNotEmpty(),
-                        onClick = { onStartStudy(picked) },
-                    )
-                    VikiCompactButton(
-                        text = "选题型",
-                        primary = false,
-                        enabled = picked.isNotEmpty(),
-                        onClick = { onStartPractice(picked) },
-                    )
-                }
-            }
-            Spacer(Modifier.height(dims.cardGap))
-        }
 
         when {
             entries == null ->
@@ -173,35 +130,79 @@ fun VikiWeakScreen(
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
-            else ->
-                // 列表自己滚：工具条与页头钉在上面，长列表也不会把按钮推走
-                Column(
-                    modifier =
+            else -> {
+                WeakStatCard(
+                    due = stats.due,
+                    graduated = stats.graduated,
+                    newThisWeek = stats.newThisWeek,
+                )
+                Spacer(Modifier.height(dims.cardGap))
+
+                val listShape = RoundedCornerShape(dims.cardCorner)
+                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .offset(y = 5.dp)
+                                .clip(listShape)
+                                .background(colors.shadowHard),
+                    )
+                    Column(
                         Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(dims.space4),
-                ) {
-                    list.forEach { entry ->
-                        WeakRow(
-                            entry = entry,
-                            gradLimit = gradLimit,
-                            checked = entry.word in selected,
-                            onToggle = {
-                                touched = true
-                                selected =
-                                    if (entry.word in selected) {
-                                        selected - entry.word
-                                    } else {
-                                        selected + entry.word
-                                    }
-                            },
-                            onLongPress = { pendingRemove = entry },
-                        )
+                            .fillMaxSize()
+                            .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                            .clip(listShape)
+                            .background(colors.surface)
+                            .border(androidx.compose.foundation.BorderStroke(dims.border, colors.outline), listShape),
+                    ) {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp),
+                        ) {
+                            itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
+                                WeakRow(
+                                    entry = e,
+                                    gradLimit = gradLimit,
+                                    onToggle = {
+                                        touched = true
+                                        selected =
+                                            if (e.word in selected) {
+                                                selected - e.word
+                                            } else {
+                                                selected + e.word
+                                            }
+                                    },
+                                    onLongPress = { pendingRemove = e },
+                                )
+                                if (index != list.lastIndex) {
+                                    Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                                }
+                            }
+                            item { Spacer(Modifier.height(10.dp)) }
+                        }
                     }
-                    Spacer(Modifier.height(dims.space16))
                 }
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp),
+                ) {
+                    VikiPrimaryButton(
+                        text = "练这 ${picked.size} 个",
+                        enabled = picked.isNotEmpty(),
+                        onClick = { onStartStudy(picked) },
+                        modifier = Modifier.weight(1.15f),
+                    )
+                    VikiSecondaryButton(
+                        text = "选择题型再练",
+                        enabled = picked.isNotEmpty(),
+                        onClick = { onStartPractice(picked) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
         }
     }
 
@@ -229,92 +230,131 @@ fun VikiWeakScreen(
     }
 }
 
+/** 页头统计卡：待复习 / 已毕业 / 本周新进（珊瑚色，三格带竖分隔线） */
+@Composable
+private fun WeakStatCard(
+    due: Int,
+    graduated: Int,
+    newThisWeek: Int,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(dims.cardCorner)
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Box(
+            modifier =
+                Modifier
+                    .matchParentSize()
+                    .offset(y = 5.dp)
+                    .clip(shape)
+                    .background(colors.coralBorder.copy(alpha = 0.45f)),
+        )
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(shape)
+                    .background(colors.coralBg)
+                    .border(androidx.compose.foundation.BorderStroke(dims.borderThin, colors.coralBorder), shape)
+                    .padding(vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            WeakStatCell(due.toString(), "待复习", Modifier.weight(1f))
+            Box(Modifier.width(1.2.dp).height(56.dp).background(colors.coralBorder))
+            WeakStatCell(graduated.toString(), "已毕业", Modifier.weight(1f))
+            Box(Modifier.width(1.2.dp).height(56.dp).background(colors.coralBorder))
+            WeakStatCell(newThisWeek.toString(), "本周新进", Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun WeakStatCell(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.vikiColors
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            value,
+            style = MaterialTheme.vikiType.h1.copy(fontSize = 27.sp, fontWeight = FontWeight.ExtraBold),
+            color = colors.coralDark,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(
+            label,
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+            color = colors.coral,
+            maxLines = 1,
+        )
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun WeakRow(
     entry: WeakEntry,
     gradLimit: Int,
-    checked: Boolean,
     onToggle: () -> Unit,
     onLongPress: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val pillShape = RoundedCornerShape(99.dp)
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(dims.innerCorner))
-                .background(colors.surface)
+                .clip(RoundedCornerShape(12.dp))
                 .combinedClickable(onClick = onToggle, onLongClick = onLongPress)
-                .padding(horizontal = dims.space8, vertical = dims.space12),
-        verticalAlignment = Alignment.Top,
+                .padding(horizontal = 6.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Material 默认 48dp，孩子点不准：外面套一个 56dp 的点击区
-        Box(
-            modifier = Modifier.size(56.dp).clip(CircleShape).clickable { onToggle() },
-            contentAlignment = Alignment.Center,
-        ) {
-            Checkbox(checked = checked, onCheckedChange = { onToggle() })
-        }
-        Spacer(Modifier.width(dims.space4))
         Column(modifier = Modifier.weight(1f)) {
-            // 长词（整句 note / 短语）整条铺开折行，不省略；词性跟在词后面一行内对齐
-            Row(verticalAlignment = Alignment.Top) {
+            // 第一行：单词 + 音标
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.h4,
+                    style = MaterialTheme.vikiType.h4.copy(fontSize = 21.sp),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (entry.pos.isNotBlank()) {
-                    Spacer(Modifier.width(dims.space8))
-                    Text(entry.pos, style = MaterialTheme.vikiType.caption, color = colors.textTertiary, maxLines = 1)
-                }
-                if (entry.recognized) {
-                    Spacer(Modifier.width(dims.space8))
-                    Box(
-                        modifier =
-                            Modifier
-                                .clip(RoundedCornerShape(dims.tagCorner))
-                                .background(colors.accentGreen.copy(alpha = 0.18f))
-                                .padding(horizontal = 6.dp, vertical = 1.dp),
-                    ) {
-                        Text("记住 ✓", style = MaterialTheme.vikiType.caption.copy(fontSize = 12.sp), color = colors.accentGreen)
-                    }
+                if (entry.ipa.isNotBlank()) {
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        entry.ipa,
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                        color = colors.textTertiary,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
                 }
             }
-            Spacer(Modifier.height(2.dp))
-            // 第二行：中文释义铺满宽度折行；右侧只留进度格子和「1/2」，不再挤占词的位置
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    entry.cn,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.textSecondary,
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(dims.space8))
-                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                    repeat(gradLimit) { i ->
-                        Box(
-                            modifier =
-                                Modifier
-                                    .width(16.dp)
-                                    .height(9.dp)
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .background(if (i < entry.progress) colors.primary else colors.track),
-                        )
-                    }
-                }
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    "${entry.progress}/$gradLimit",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
-                    color = colors.textTertiary,
-                    maxLines = 1,
-                )
-            }
+            Spacer(Modifier.height(3.dp))
+            Text(
+                listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
+                style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
+                color = colors.textSecondary,
+            )
+        }
+        Spacer(Modifier.width(dims.space8))
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .clip(pillShape)
+                    .background(colors.coralBg)
+                    .border(androidx.compose.foundation.BorderStroke(1.2.dp, colors.coralBorder), pillShape)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+        ) {
+            Text(
+                "还差 ${(gradLimit - entry.progress).coerceAtLeast(1)} 次",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                color = colors.coral,
+                maxLines = 1,
+            )
         }
     }
 }
-

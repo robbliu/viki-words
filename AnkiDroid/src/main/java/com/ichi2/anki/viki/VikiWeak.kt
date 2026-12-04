@@ -15,6 +15,8 @@ data class WeakEntry(
     val word: String,
     val pos: String,
     val cn: String,
+    /** 音标（note 第 2 字段），页面按设计稿在单词右侧展示 */
+    val ipa: String = "",
     /** 出本进度：0 = 还差 2 次，1 = 还差 1 次。毕业即摘标，不会以 2 留存 */
     val progress: Int,
     /** 识别型答对过（列表里点亮「认出 ✓」） */
@@ -32,6 +34,12 @@ object VikiWeak {
 
     /** 识别型答对计数，只做展示 */
     private const val RECOG_PREFIX = "viki_weak_recognized_"
+
+    /** 首次进错题本的那天（Anki day），用于页头统计卡的「本周新进」 */
+    private const val FIRSTDAY_PREFIX = "viki_weak_firstday_"
+
+    /** 累计毕业（摘标）词数，用于页头统计卡的「已毕业」 */
+    private const val GRAD_COUNT = "viki_weak_grad_count"
 
     /** 一次「拼一拼」最多带几个词（§3.4） */
     const val BATCH_LIMIT = 10
@@ -104,6 +112,45 @@ object VikiWeak {
         word: String,
     ): Boolean = prefs(ctx).getInt(keyOf(RECOG_PREFIX, word), 0) > 0
 
+    private fun firstDay(
+        ctx: Context,
+        word: String,
+    ): Int = prefs(ctx).getInt(keyOf(FIRSTDAY_PREFIX, word), -1)
+
+    private fun setFirstDay(
+        ctx: Context,
+        word: String,
+        day: Int,
+    ) {
+        val editor = prefs(ctx).edit()
+        val key = keyOf(FIRSTDAY_PREFIX, word)
+        if (day < 0) editor.remove(key) else editor.putInt(key, day)
+        editor.apply()
+    }
+
+    /** 页头统计卡：待复习 / 已毕业 / 本周新进 */
+    data class WeakStats(
+        val due: Int,
+        val graduated: Int,
+        val newThisWeek: Int,
+    )
+
+    /** 统计卡数据（本周 = 最近 7 个 Anki day，含今天） */
+    suspend fun stats(ctx: Context): WeakStats {
+        val today = today()
+        val words = entries(ctx).map { it.word }
+        val fresh =
+            words.count { w ->
+                val d = firstDay(ctx, w)
+                d > 0 && today - d < 7 && d <= today
+            }
+        return WeakStats(
+            due = words.size,
+            graduated = prefs(ctx).getInt(GRAD_COUNT, 0),
+            newThisWeek = fresh,
+        )
+    }
+
     private fun setRecognized(
         ctx: Context,
         word: String,
@@ -172,6 +219,7 @@ object VikiWeak {
         ctx: Context,
         word: String,
     ) {
+        if (!isTagged(word) && firstDay(ctx, word) < 0) setFirstDay(ctx, word, today())
         setProgress(ctx, word, 0)
         setLastDay(ctx, word, -1)
         setTagged(word, true)
@@ -198,6 +246,9 @@ object VikiWeak {
         if (next >= goal) {
             setProgress(ctx, word, 0)
             setLastDay(ctx, word, -1)
+            setFirstDay(ctx, word, -1)
+            val p = prefs(ctx)
+            p.edit().putInt(GRAD_COUNT, p.getInt(GRAD_COUNT, 0) + 1).apply()
             setTagged(word, false)
             android.util.Log.i("VikiWeak", "毕业 word=$word")
             return true
@@ -221,6 +272,7 @@ object VikiWeak {
         ctx: Context,
         word: String,
     ) {
+        if (!isTagged(word) && firstDay(ctx, word) < 0) setFirstDay(ctx, word, today())
         setTagged(word, true)
         dueNow(word)
     }
@@ -232,6 +284,7 @@ object VikiWeak {
     ) {
         setProgress(ctx, word, 0)
         setLastDay(ctx, word, -1)
+        setFirstDay(ctx, word, -1)
         prefs(ctx).edit().remove(keyOf(RECOG_PREFIX, word)).apply()
         setTagged(word, false)
     }
@@ -266,7 +319,7 @@ object VikiWeak {
         val rows =
             runCatching {
                 withCol {
-                    val out = mutableListOf<Triple<String, String, String>>()
+                    val out = mutableListOf<List<String>>()
                     // 同一个词可能在多册各有一张 note，错题本按「词」展示，重复的只留最早到期的那条
                     val seen = mutableSetOf<String>()
                     db
@@ -285,21 +338,20 @@ object VikiWeak {
                                 if (word.isBlank()) continue
                                 if (!seen.add(word.lowercase())) continue
                                 // 字段序：Word / IPA / POS / CN ...
-                                val pos = f.getOrNull(2).orEmpty()
-                                val cn = f.getOrNull(3).orEmpty()
-                                out.add(Triple(word, pos, cn))
+                                out.add(listOf(word, f.getOrNull(1).orEmpty(), f.getOrNull(2).orEmpty(), f.getOrNull(3).orEmpty()))
                             }
                         }
                     out
                 }
             }.getOrDefault(emptyList())
-        return rows.map { (word, pos, cn) ->
+        return rows.map { f ->
             WeakEntry(
-                word = word,
-                pos = pos,
-                cn = cn,
-                progress = progress(ctx, word),
-                recognized = isRecognized(ctx, word),
+                word = f[0],
+                pos = f[2],
+                cn = f[3],
+                ipa = f[1],
+                progress = progress(ctx, f[0]),
+                recognized = isRecognized(ctx, f[0]),
             )
         }
     }

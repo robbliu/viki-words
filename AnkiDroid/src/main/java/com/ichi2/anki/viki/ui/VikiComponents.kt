@@ -402,25 +402,32 @@ fun VikiChip(
     }
 }
 
-/** 标签（§6.4）：高 30，语义底 + 同色边 + 12/800 字。 */
+/** 标签（§6.4）：高 30，语义底 + 同色边 + 12/800 字。中性档按 v15 稿是米底无边 */
 @Composable
 fun VikiTag(
     text: String,
     tone: VikiTone = VikiTone.Orange,
     modifier: Modifier = Modifier,
 ) {
+    val c = MaterialTheme.vikiColors
+    val neutral = tone == VikiTone.Neutral
     val shape = RoundedCornerShape(8.dp)
     Box(
         modifier =
             modifier
                 .height(MaterialTheme.vikiDimens.tagHeight)
                 .clip(shape)
-                .background(tone.bg())
-                .border(BorderStroke(1.2.dp, tone.line()), shape)
+                .background(if (neutral) c.track else tone.bg())
+                .then(if (neutral) Modifier else Modifier.border(BorderStroke(1.2.dp, tone.line()), shape))
                 .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.vikiType.tag, color = tone.fgDark(), maxLines = 1)
+        Text(
+            text,
+            style = MaterialTheme.vikiType.tag,
+            color = if (neutral) c.textSecondary else tone.fgDark(),
+            maxLines = 1,
+        )
     }
 }
 

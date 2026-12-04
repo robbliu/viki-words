@@ -76,7 +76,7 @@ fun VikiBadgesScreen(
             VikiPageHeader(
                 title = "成就徽章",
                 onBack = onBack,
-                subtitle = "七个维度各三档 · 点亮后永久保留",
+                subtitle = "七个维度各三档 · 已点亮 $lightCount / $total（点亮的永久保留）",
             )
 
             VIKI_BADGE_GROUPS.forEach { group ->

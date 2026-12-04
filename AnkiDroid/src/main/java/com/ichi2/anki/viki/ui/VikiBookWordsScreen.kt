@@ -137,9 +137,14 @@ fun VikiBookWordsScreen(
         VikiPageHeader(
             title = book.title,
             onBack = onBack,
-            subtitle = "${all.size} 个词 · 已学 ${book.learned} / ${book.total}",
         )
-        Spacer(Modifier.height(10.dp))
+        // v15：副标题单独一行、页面左边距对齐、15sp（不再塞在标题旁）
+        Text(
+            "${all.size} 个词 · 已学 ${book.learned} 个",
+            style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp),
+            color = colors.textSecondary,
+            modifier = Modifier.padding(top = 2.dp, bottom = 12.dp),
+        )
         VikiSearchField(
             value = query,
             onValueChange = { input ->
@@ -147,7 +152,7 @@ fun VikiBookWordsScreen(
                 // 一旦开始搜，课次筛选让位：搜索始终覆盖整本
                 if (input.isNotEmpty()) unit = null
             },
-            placeholder = "只在这本里搜单词或释义",
+            placeholder = "只在这本里搜",
         )
 
         // 只有真正分了课的书才显示课次筛选（北京版教材按学期、北师大按册，都不分课）
@@ -184,7 +189,7 @@ fun VikiBookWordsScreen(
                     style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                 )
-                Text("点词看释义，右边 ☆ 收进词本", style = MaterialTheme.vikiType.b3, color = colors.textTertiary, maxLines = 1)
+                Text("点词看释义", style = MaterialTheme.vikiType.b3, color = colors.textTertiary, maxLines = 1)
             }
             Box(Modifier.weight(1f).height(58.dp)) {
                 VikiCompactButton(
@@ -242,7 +247,7 @@ fun VikiBookWordsScreen(
                                         Modifier
                                             .weight(1f)
                                             .clickable { detail = word.word }
-                                            .padding(vertical = 12.dp),
+                                            .padding(vertical = 15.dp),
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
@@ -420,7 +425,7 @@ internal fun WordDetailSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     word,
-                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp, fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f),
                 )
@@ -439,7 +444,7 @@ internal fun WordDetailSheet(
 
             val ipa = entry?.ipa.orEmpty()
             if (ipa.isNotBlank()) {
-                Text(ipa, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
+                Text(ipa, style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.textSecondary)
             }
             // 只有包里真的有该词的分片音频、且分片数与库里的拼写段数一致时才显示胶囊；
             // 短语/缩写/单音节词只做整词，这里保持隐形，避免点了没声音。
@@ -459,12 +464,13 @@ internal fun WordDetailSheet(
                     chunks.forEachIndexed { idx, chunk ->
                         Text(
                             chunk,
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                            color = colors.primaryDark,
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                            color = colors.yellowDark,
                             modifier =
                                 Modifier
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(colors.primarySoft)
+                                    .background(colors.yellowBg)
+                                    .border(BorderStroke(1.2.dp, colors.yellowBorder), RoundedCornerShape(10.dp))
                                     .clickable { speaker.speakSyllable(chunk, word, idx) }
                                     .padding(horizontal = 10.dp, vertical = 3.dp),
                         )
@@ -476,7 +482,7 @@ internal fun WordDetailSheet(
                 listOfNotNull(entry?.pos?.takeIf { it.isNotBlank() }, entry?.cn?.takeIf { it.isNotBlank() })
                     .joinToString("  ")
             if (headLine.isNotBlank()) {
-                Text(headLine, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 24.sp), color = colors.textPrimary)
+                Text(headLine, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 21.sp), color = colors.textPrimary)
             }
 
             bitmap?.let { bmp ->
@@ -487,17 +493,17 @@ internal fun WordDetailSheet(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .heightIn(max = 240.dp)
-                            .clip(RoundedCornerShape(20.dp)),
+                            .heightIn(max = 124.dp)
+                            .clip(RoundedCornerShape(14.dp)),
                 )
             }
 
             val sent = entry?.sent.orEmpty()
             if (sent.isNotBlank()) {
-                Text(sent, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp), color = colors.textPrimary)
+                Text(sent, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp), color = colors.textPrimary)
                 val sentCn = entry?.sentCn.orEmpty()
                 if (sentCn.isNotBlank()) {
-                    Text(sentCn, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp), color = colors.textSecondary)
+                    Text(sentCn, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 15.sp), color = colors.textSecondary)
                 }
             }
 

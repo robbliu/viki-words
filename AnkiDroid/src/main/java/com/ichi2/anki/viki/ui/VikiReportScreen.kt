@@ -2,7 +2,9 @@
 // Viki Words：学习记录（v15-report）——日期胶囊 + 正确率环 + 四列数据带 + 错题本 + 周柱 + 徽章
 package com.ichi2.anki.viki.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,7 +38,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -212,14 +213,8 @@ fun VikiReportScreen(
                     }
                 }
             }
-            Text(
-                "每天 0 点重新统计；只算真的在学的时长，卡放着不动不计",
-                style = MaterialTheme.vikiType.b3,
-                color = c.textQuaternary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = d.screenEdge, vertical = 8.dp),
-            )
-            Spacer(Modifier.height(8.dp))
+            // v15 设计稿：徽章卡是整页最后一块，不跟统计口径说明（2026-12-04 按设计稿去掉）
+            Spacer(Modifier.height(24.dp))
         }
     }
 }
@@ -243,6 +238,7 @@ private fun DayPill(
             .height(44.dp)
             .clip(RoundedCornerShape(99.dp))
             .background(c.surface)
+            .border(BorderStroke(1.4.dp, c.outline), RoundedCornerShape(99.dp))
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -314,7 +310,8 @@ private fun BandCell(
 @Composable
 private fun WeekBarsReport(minutes: IntArray) {
     val c = MaterialTheme.vikiColors
-    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(20)
+    // 柱高按本周最大值归一化（设计稿：最高那根顶到柱区顶），不再是固定 20 分钟基准
+    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(1)
     val labels = listOf("一", "二", "三", "四", "五", "六", "日")
     Row(
         Modifier.fillMaxWidth().height(148.dp).padding(top = 14.dp),

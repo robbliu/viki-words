@@ -8,12 +8,16 @@
 // [VikiWordbookPickDialog] 给学习卡复用，别在卡片上再写一套。
 package com.ichi2.anki.viki.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,15 +25,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -44,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -352,80 +362,56 @@ fun VikiWordbookDetailScreen(
         VikiPageHeader(
             title = book?.name ?: "词本",
             onBack = onBack,
-            subtitle = "${list.size} 个词 · 自己收的词，和错题本分开管",
+            subtitle = "自己收的词，和错题本分开管",
         )
         Spacer(Modifier.height(dims.cardGap))
 
-        VikiCard {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "已选 ${picked.size} 个",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                    color = colors.textSecondary,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    if (allSelected) "全不选" else "全选",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.primary,
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(dims.buttonCorner))
-                            .clickable {
-                                touched = true
-                                selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                            }.padding(horizontal = 6.dp, vertical = 6.dp),
-                )
-                Text(
-                    "粘贴导入",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.primary,
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(dims.buttonCorner))
-                            .clickable {
-                                input = ""
-                                importOpen = true
-                            }.padding(horizontal = 6.dp, vertical = 6.dp),
-                )
-                Text(
-                    "移出选中",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.primary,
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(dims.buttonCorner))
-                            .clickable(enabled = picked.isNotEmpty()) {
-                                picked.forEach { w -> VikiWordbook.removeWord(ctx, bookId, w) }
-                                touched = true
-                                selected = emptySet()
-                                tick++
-                            }.padding(horizontal = 6.dp, vertical = 6.dp),
-                )
-            }
-            Spacer(Modifier.height(dims.space8))
-            Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
-                VikiPrimaryButton(
-                    text = "练这 ${picked.size} 个",
-                    enabled = picked.isNotEmpty(),
-                    onClick = { onStartStudy(picked) },
-                    modifier = Modifier.weight(1.2f),
-                )
-                VikiSecondaryButton(
-                    text = "选择题型再练",
-                    enabled = picked.isNotEmpty(),
-                    onClick = { onStartPractice(picked) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Text(
-                "照首页那套练：新词看卡，学过的直接检查。",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                color = colors.textTertiary,
-                modifier = Modifier.padding(top = dims.space8),
+        // v15：一排胶囊（已选 / 全不选 / 粘贴导入 / 移出选中）
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            WbActionPill(
+                text = "已选 ${picked.size} 个",
+                highlight = true,
+                onClick = {
+                    touched = true
+                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
+                },
+            )
+            WbActionPill(
+                text = if (allSelected) "全不选" else "全选",
+                onClick = {
+                    touched = true
+                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
+                },
+            )
+            WbActionPill(
+                text = "粘贴导入",
+                onClick = {
+                    input = ""
+                    importOpen = true
+                },
+            )
+            WbActionPill(
+                text = "移出选中",
+                enabled = picked.isNotEmpty(),
+                onClick = {
+                    picked.forEach { w -> VikiWordbook.removeWord(ctx, bookId, w) }
+                    touched = true
+                    selected = emptySet()
+                    tick++
+                },
             )
         }
-        Spacer(Modifier.height(dims.cardGap))
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "粘贴导入：一行一个词，支持「单词 空格 中文」，导入后自动查音标与释义",
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+            color = colors.textTertiary,
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
 
         if (list.isEmpty()) {
             VikiCard {
@@ -443,33 +429,68 @@ fun VikiWordbookDetailScreen(
             }
             Spacer(Modifier.height(dims.space16))
         } else {
-            Column(
-                modifier =
+            // v15：一张大白卡 + 词条细分隔线，底部常驻两个按钮
+            val listShape = RoundedCornerShape(dims.cardCorner)
+            Box(Modifier.fillMaxWidth().weight(1f).padding(bottom = dims.shadowOffset)) {
+                Box(
                     Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(dims.space4),
-            ) {
-                list.forEach { e ->
-                    WordRow(
-                        entry = e,
-                        checked = e.word in selected,
-                        bookTitle = library?.bookTitle(e.bookCode).orEmpty(),
-                        imported = e.bookCode in importedCodes || library == null,
-                        onToggle = {
-                            touched = true
-                            selected = if (e.word in selected) selected - e.word else selected + e.word
-                        },
-                        onRemove = {
-                            VikiWordbook.removeWord(ctx, bookId, e.word)
-                            touched = true
-                            selected = selected - e.word
-                            tick++
-                        },
-                    )
+                        .matchParentSize()
+                        .offset(y = dims.shadowOffset)
+                        .clip(listShape)
+                        .background(colors.shadowHard),
+                )
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                        .clip(listShape)
+                        .background(colors.surface)
+                        .border(BorderStroke(dims.border, colors.outline), listShape),
+                ) {
+                    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 18.dp)) {
+                        itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
+                            WordRow(
+                                entry = e,
+                                bookTitle = library?.bookTitle(e.bookCode).orEmpty(),
+                                imported = e.bookCode in importedCodes || library == null,
+                                ipa = library?.entryOf(e.word)?.ipa.orEmpty(),
+                                onToggle = {
+                                    touched = true
+                                    selected = if (e.word in selected) selected - e.word else selected + e.word
+                                },
+                                onRemove = {
+                                    VikiWordbook.removeWord(ctx, bookId, e.word)
+                                    touched = true
+                                    selected = selected - e.word
+                                    tick++
+                                },
+                            )
+                            if (index != list.lastIndex) {
+                                Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                            }
+                        }
+                        item { Spacer(Modifier.height(12.dp)) }
+                    }
                 }
-                Spacer(Modifier.height(dims.space16))
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp),
+            ) {
+                VikiPrimaryButton(
+                    text = "练这 ${picked.size} 个",
+                    enabled = picked.isNotEmpty(),
+                    onClick = { onStartStudy(picked) },
+                    modifier = Modifier.weight(1.15f),
+                )
+                VikiSecondaryButton(
+                    text = "选择题型再练",
+                    enabled = picked.isNotEmpty(),
+                    onClick = { onStartPractice(picked) },
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
     }
@@ -555,69 +576,115 @@ fun VikiWordbookDetailScreen(
 @Composable
 private fun WordRow(
     entry: WordbookEntry,
-    checked: Boolean,
     bookTitle: String,
     imported: Boolean,
+    ipa: String = "",
     onToggle: () -> Unit,
     onRemove: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val chipShape = RoundedCornerShape(8.dp)
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(dims.innerCorner))
-                .background(colors.surface)
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(onClick = onToggle)
-                .padding(horizontal = dims.space8, vertical = dims.space12),
+                .padding(horizontal = 6.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Checkbox(checked = checked, onCheckedChange = { onToggle() })
-        Spacer(Modifier.width(dims.space4))
         Column(modifier = Modifier.weight(1f)) {
-            // 长词整条折行、不省略；词性跟在后面同一行顶部对齐
-            Row(verticalAlignment = Alignment.Top) {
+            // 第一行：单词 + 音标（v15）
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.vikiType.h4.copy(fontSize = 21.sp),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (entry.pos.isNotBlank()) {
-                    Spacer(Modifier.width(dims.space8))
-                    Text(entry.pos, style = MaterialTheme.vikiType.caption, color = colors.textTertiary, maxLines = 1)
+                if (ipa.isNotBlank()) {
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        ipa,
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                        color = colors.textTertiary,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
                 }
             }
-            Spacer(Modifier.height(2.dp))
-            // 第二行：中文释义铺满折行；来源册钉在右侧，不再抢词的位置
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    entry.cn,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
-                    color = colors.textSecondary,
-                    modifier = Modifier.weight(1f),
-                )
-                if (bookTitle.isNotBlank()) {
-                    Spacer(Modifier.width(dims.space8))
+            Spacer(Modifier.height(3.dp))
+            Text(
+                listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
+                style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
+                color = colors.textSecondary,
+            )
+            if (bookTitle.isNotBlank()) {
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    modifier =
+                        Modifier
+                            .clip(chipShape)
+                            .background(if (imported) Color(0xFFE9F1FC) else colors.yellowBg)
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                ) {
                     Text(
                         if (imported) bookTitle else "$bookTitle · 未导入",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
-                        color = if (imported) colors.textTertiary else colors.accentYellow,
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 12.5.sp),
+                        color = if (imported) Color(0xFF3F6FA8) else colors.yellowDark,
                         maxLines = 1,
                     )
                 }
             }
         }
-        Text(
-            "✕",
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-            color = colors.textTertiary,
+        // 右侧：圆 ✕ 移除
+        Box(
+            contentAlignment = Alignment.Center,
             modifier =
                 Modifier
-                    .clip(RoundedCornerShape(dims.buttonCorner))
-                    .clickable(onClick = onRemove)
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(colors.surface)
+                    .border(BorderStroke(1.2.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape)
+                    .clickable(onClick = onRemove),
+        ) {
+            Icon(VikiIcons.close, contentDescription = "移出", tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+        }
+    }
+}
+
+/** v15 词本页顶部的胶囊按钮 */
+@Composable
+private fun WbActionPill(
+    text: String,
+    onClick: () -> Unit,
+    highlight: Boolean = false,
+    enabled: Boolean = true,
+) {
+    val colors = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            Modifier
+                .height(38.dp)
+                .clip(shape)
+                .background(if (highlight) Color(0xFFE9F1FC) else colors.surface)
+                .border(BorderStroke(1.2.dp, if (highlight) Color(0xFFBFD4EE) else colors.outline), shape)
+                .clickable(enabled = enabled, onClick = onClick)
+                .padding(horizontal = 14.dp),
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.5.sp, fontWeight = FontWeight.Bold),
+            color =
+                when {
+                    !enabled -> colors.textQuaternary
+                    highlight -> Color(0xFF3F6FA8)
+                    else -> colors.textPrimary
+                },
+            maxLines = 1,
         )
     }
 }

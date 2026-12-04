@@ -3,7 +3,6 @@
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +37,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -511,7 +509,8 @@ private fun BookProgress(
                 .clip(RoundedCornerShape(99.dp))
                 .background(c.track),
     ) {
-        val p = progress.coerceIn(0f, 1f)
+        // 学到几个也要看得见：有进度时给一段最小可见长度（设计稿 1/800 也有橙色小段）
+        val p = if (progress > 0f) progress.coerceIn(0f, 1f).coerceAtLeast(0.06f) else 0f
         if (p > 0f) {
             Box(
                 Modifier
