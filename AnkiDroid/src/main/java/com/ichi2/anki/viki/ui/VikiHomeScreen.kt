@@ -5,7 +5,6 @@ package com.ichi2.anki.viki.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -188,7 +187,7 @@ fun VikiHomeScreen(
                         modifier = Modifier.padding(top = 11.dp),
                     )
                     Text(
-                        "新词先看一遍卡，复习直接检查",
+                        "新词先记一遍卡，复习直接检查",
                         style = MaterialTheme.vikiType.b3,
                         color = c.textQuaternary,
                         textAlign = TextAlign.Center,
@@ -253,7 +252,12 @@ fun VikiHomeScreen(
                                 color = c.purple.copy(alpha = 0.8f),
                             )
                         }
-                        Icon(VikiIcons.chevron, contentDescription = null, tint = c.purple.copy(alpha = 0.55f), modifier = Modifier.size(24.dp))
+                        Icon(
+                            VikiIcons.chevron,
+                            contentDescription = null,
+                            tint = c.purple.copy(alpha = 0.55f),
+                            modifier = Modifier.size(24.dp),
+                        )
                     }
                 }
             }
@@ -389,8 +393,3 @@ private fun HomeEntryTile(
         }
     }
 }
-
-
-
-
-

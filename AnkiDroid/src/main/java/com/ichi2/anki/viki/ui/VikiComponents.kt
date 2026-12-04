@@ -796,10 +796,20 @@ fun VikiDialogCard(
     val shape = RoundedCornerShape(26.dp)
     Dialog(
         onDismissRequest = { if (dismissible) onDismissRequest() },
-        properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible),
+        properties =
+            DialogProperties(
+                dismissOnBackPress = dismissible,
+                dismissOnClickOutside = dismissible,
+                // 平台默认宽度只有屏宽 ~65%，而 Dialog 窗口并不随内容居中，
+                // 实测卡片会整体偏左（还在学习吗？弹层）。改成全屏窗口 + 自己按比例居中。
+                usePlatformDefaultWidth = false,
+            ),
     ) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.layout.BoxWithConstraints(
+                Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
                 val w = maxWidth * widthFraction
                 // 近层「厚纸片」：卡片下沿一层米色实色，和全局卡一个手感
                 Box(Modifier.width(w).padding(bottom = d.shadowOffset)) {

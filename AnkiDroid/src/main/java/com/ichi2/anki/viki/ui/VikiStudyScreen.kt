@@ -669,7 +669,7 @@ private fun LearnPanelV15(
                 Spacer(Modifier.width(14.dp))
             }
             Text(
-                "先看一遍卡，再检查",
+                "先记一遍，再检查",
                 style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
                 color = colors.textSecondary,
                 modifier = Modifier.weight(1f),
@@ -786,7 +786,7 @@ private fun LearnPanelV15(
                         }
                         Spacer(Modifier.height(26.dp))
                         Text(
-                            "先自己想一下意思，再翻面",
+                            "先记住这个词，再翻面",
                             style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
                             color = colors.textTertiary,
                         )
