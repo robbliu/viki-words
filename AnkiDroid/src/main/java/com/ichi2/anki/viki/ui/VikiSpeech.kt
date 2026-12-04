@@ -52,6 +52,12 @@ internal fun splitSyllableChunks(
 internal const val DEFAULT_ACCENT = "us"
 internal const val DEFAULT_RATE = "1.0"
 
+/**
+ * 整句（例句）在读时的基准速度：系统 TTS 念长句默认偏快，先压到 0.9。
+ * 最终速度 = 这个基准 × 设置页「播放速度」，所以设置 0.9 时实际是 0.81 倍。
+ */
+internal const val SENTENCE_BASE_RATE = 0.9f
+
 /** 依次尝试的引擎：小米语音（自带英文）→ 其他已装引擎 → 系统默认。null = 系统默认 */
 private val ENGINES = listOf("com.xiaomi.mibrain.speech", "com.google.android.tts", null)
 
@@ -65,7 +71,7 @@ class VikiSpeaker(
     private val appContext = context.applicationContext
     private var tts: TextToSpeech? = null
     private var ready = false
-    private var pending: Pair<String, Boolean>? = null
+    private var pending: Triple<String, Boolean, Float>? = null
 
     /** 音节序列念完后要回读的词 */
     private var seqReplayWord: String? = null
@@ -132,9 +138,9 @@ class VikiSpeaker(
                     }
                     tts?.setSpeechRate(rate())
                     Log.i(TAG, "ready engine=${engine ?: "default"} locale=$available rate=${rate()}")
-                    pending?.let { (text, force) ->
+                    pending?.let { (text, force, base) ->
                         pending = null
-                        speak(text, force)
+                        speak(text, force, base)
                     }
                 },
                 engine,
@@ -163,28 +169,34 @@ class VikiSpeaker(
     /**
      * 读一段英文。
      * @param force true = 用户主动点了喇叭，忽略「音效开关」；false = 自动发声，受开关控制
+     * @param baseRate 这一段的基础倍速（整句读时传 [SENTENCE_BASE_RATE]），会再乘上设置页的播放速度
      */
     fun speak(
         text: String,
         force: Boolean = false,
+        baseRate: Float = 1.0f,
     ) {
         if (text.isBlank()) return
         if (!force && !autoSoundEnabled()) {
             Log.i(TAG, "auto sound off, skip '$text'")
             return
         }
+        val effective = effectiveRate(baseRate)
         // 先播内置音频（统一神经音色、不依赖机型 TTS 引擎），没有再退回 TTS
-        if (playBundled(text, accent(), rate())) return
+        if (playBundled(text, accent(), effective)) return
         val engine = tts
         if (engine == null || !ready) {
-            pending = text to force
+            pending = Triple(text, force, baseRate)
             Log.i(TAG, "not ready, pending '$text'")
             return
         }
-        runCatching { engine.setSpeechRate(rate()) }
+        runCatching { engine.setSpeechRate(effective) }
         val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
-        Log.i(TAG, "speak '$text' result=$result rate=${rate()}")
+        Log.i(TAG, "speak '$text' result=$result rate=$effective")
     }
+
+    /** 整句朗读：固定 0.9 的基准速度，再叠加设置页的播放速度。 */
+    fun speakSentence(text: String) = speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
 
     /**
      * 同一个词连着读 N 遍（单音节词用这个补节奏）。
@@ -412,7 +424,7 @@ class VikiSpeaker(
         if (path != null && playAudio(path, "syl:$chunk", rate())) return
         val engine = tts
         if (engine == null || !ready) {
-            pending = chunk to force
+            pending = Triple(chunk, force, 1.0f)
             Log.i(TAG, "not ready, pending syllable '$chunk'")
             return
         }
@@ -646,6 +658,9 @@ class VikiSpeaker(
         val raw = prefs().getString(RATE_KEY, DEFAULT_RATE) ?: DEFAULT_RATE
         return raw.toFloatOrNull()?.coerceIn(0.5f, 1.5f) ?: 1.0f
     }
+
+    /** 设置页播放速度 × 基准倍速；下限留 0.3，避免 0.5 × 0.9 调得几乎听不清。 */
+    private fun effectiveRate(baseRate: Float): Float = (rate() * baseRate).coerceIn(0.3f, 1.6f)
 
     fun shutdown() {
         ready = false

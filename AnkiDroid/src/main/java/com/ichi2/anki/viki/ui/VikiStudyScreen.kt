@@ -300,7 +300,7 @@ fun VikiStudyScreen(
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
-                                onSpeakSentence = { sentence -> speaker.speak(sentence, force = true) },
+                                onSpeakSentence = { sentence -> speaker.speakSentence(sentence) },
                                 onNext = {
                                     WordReport.tick()
                                     if (learnIndex + 1 >= learnWords.size) {
