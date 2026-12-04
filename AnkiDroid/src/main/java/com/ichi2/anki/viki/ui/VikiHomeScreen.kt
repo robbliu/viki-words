@@ -220,32 +220,45 @@ private fun HomeEntryTile(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val c = MaterialTheme.vikiColors
     VikiCard(
         modifier = modifier,
         tone = tone,
-        contentPaddingH = 15.dp,
-        contentPaddingV = 14.dp,
+        contentPaddingH = 14.dp,
+        contentPaddingV = 12.dp,
         onClick = onClick,
     ) {
-        Column(Modifier.height(172.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            VikiStickerIcon(icon, tone, size = 48.dp, iconSize = 31.dp)
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(title, style = MaterialTheme.vikiType.h5.copy(fontSize = 15.sp), color = tone.fg())
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        "$count",
-                        style = MaterialTheme.vikiType.h2.copy(fontSize = 54.sp, letterSpacing = (-1.6).sp),
-                        color = tone.fgDark(),
-                    )
-                    Text(
-                        "个",
-                        style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp),
-                        color = tone.fg(),
-                        modifier = Modifier.padding(start = 2.dp, bottom = 8.dp),
-                    )
-                }
-                Text(hint, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = tone.fg().copy(alpha = 0.85f))
+        Column(Modifier.height(104.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            // 标题挪到图标右侧、与图标垂直居中，省掉一整行高度
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                VikiStickerIcon(icon, tone, size = 40.dp, iconSize = 26.dp)
+                Text(
+                    title,
+                    style = MaterialTheme.vikiType.h5.copy(fontSize = 14.5.sp),
+                    color = tone.fg(),
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 9.dp),
+                )
+            }
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    "$count",
+                    style = MaterialTheme.vikiType.h2.copy(fontSize = 44.sp, letterSpacing = (-1.4).sp),
+                    color = tone.fgDark(),
+                )
+                Text(
+                    "个",
+                    style = MaterialTheme.vikiType.b1.copy(fontSize = 14.sp),
+                    color = tone.fg(),
+                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                )
+                Spacer(Modifier.weight(1f))
+                Text(
+                    hint,
+                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                    color = tone.fg().copy(alpha = 0.85f),
+                    maxLines = 1,
+                    modifier = Modifier.padding(bottom = 7.dp),
+                )
             }
         }
     }
