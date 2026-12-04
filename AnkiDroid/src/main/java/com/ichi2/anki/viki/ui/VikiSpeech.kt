@@ -82,6 +82,9 @@ class VikiSpeaker(
     /** 内置引擎当前正在播的那段 PCM（换句/停播时先 release，避免和 MediaPlayer 叠音） */
     private var kokoroTrack: AudioTrack? = null
 
+    /** 内置引擎请求序号：后点的喇叭会顶掉还在合成中的前一句 */
+    private var kokoroSeq = 0
+
     /** 整句合成结果的小缓存：同一句反复点喇叭不用再推理 */
     private val kokoroCache = object : LruCache<String, FloatArray>(12) {}
 
@@ -224,13 +227,25 @@ class VikiSpeaker(
         speed: Float,
     ): Boolean {
         if (VikiKokoro.isBroken()) return false
+        // 首次进 App 时引擎还在解压/加载（165MB，几秒级）。这时不要静默干等：
+        // 先把这句交给系统 TTS 出声，加载在后台继续，下一句就走内置引擎了。
+        if (!VikiKokoro.isReady()) {
+            VikiKokoro.worker.execute { VikiKokoro.prepare(appContext) }
+            return false
+        }
         val sid = kokoroSid(accent())
         val key = "$sid|${(speed * 100).toInt()}|$text"
+        // 连点几个喇叭时，合成是排队的；合成回来的旧请求不该再抢着播
+        val seq = ++kokoroSeq
         VikiKokoro.worker.execute {
             val samples =
                 kokoroCache.get(key)
                     ?: VikiKokoro.synthesize(appContext, text, sid, speed)?.also { kokoroCache.put(key, it) }
             mainHandler.post {
+                if (seq != kokoroSeq) {
+                    Log.i(TAG, "stale kokoro result dropped '${text.take(24)}'")
+                    return@post
+                }
                 if (samples != null && samples.isNotEmpty()) {
                     stopKokoro()
                     kokoroTrack = VikiKokoro.play(samples)

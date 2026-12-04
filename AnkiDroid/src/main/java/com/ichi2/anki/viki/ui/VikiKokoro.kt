@@ -88,6 +88,11 @@ internal object VikiKokoro {
                 // 模型走 filesDir 的绝对路径，assetManager 只为兼容 API 形状（传 null 也行）
                 engine = OfflineTts(assetManager = context.assets, config = config)
                 Log.i(KOKORO_TAG, "engine ready in ${System.currentTimeMillis() - t0}ms")
+                // 首帧预热：ONNX Runtime 第一次推理要建内存池/选算子，不预热的话
+                // 第一句真人要等 1 秒以上。这里合一句短的丢掉，把这份开销提前吃掉。
+                val tw = System.currentTimeMillis()
+                runCatching { engine?.generate("Hi.", sid = SID_US, speed = 1.0f) }
+                Log.i(KOKORO_TAG, "warm-up inference ${System.currentTimeMillis() - tw}ms")
                 true
             } catch (t: Throwable) {
                 failed = true
@@ -161,18 +166,18 @@ internal object VikiKokoro {
                     .build()
             track.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING)
             track.setNotificationMarkerPosition(samples.size)
-            if (onDone != null) {
-                track.setPlaybackPositionUpdateListener(
-                    object : AudioTrack.OnPlaybackPositionUpdateListener {
-                        override fun onMarkerReached(t: AudioTrack?) {
-                            onDone()
-                            t?.release()
-                        }
+            // 播完一定自己释放：以前只在传了 onDone 时才挂监听，没传就等着下一次
+            // 点喇叭被 stopKokoro 顺手收掉，等于常驻一台 AudioTrack 不还
+            track.setPlaybackPositionUpdateListener(
+                object : AudioTrack.OnPlaybackPositionUpdateListener {
+                    override fun onMarkerReached(t: AudioTrack?) {
+                        onDone?.invoke()
+                        runCatching { t?.release() }
+                    }
 
-                        override fun onPeriodicNotification(t: AudioTrack?) = Unit
-                    },
-                )
-            }
+                    override fun onPeriodicNotification(t: AudioTrack?) = Unit
+                },
+            )
             track.play()
             track
         }.getOrElse {
