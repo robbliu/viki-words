@@ -149,11 +149,11 @@ fun VikiLibraryScreen(
                     onClick = onOpenWeak,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 48.dp, iconSize = 30.dp)
-                        Column(Modifier.padding(start = 11.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 25.dp)
+                        Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                             Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
                             Text(
-                                if (weakCount > 0) "$weakCount 个词等着练" else "还没有错题",
+                                if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
                                 style = MaterialTheme.vikiType.b3,
                                 color = c.coral.copy(alpha = 0.8f),
                                 maxLines = 1,
@@ -177,10 +177,10 @@ fun VikiLibraryScreen(
                                 },
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 48.dp, iconSize = 30.dp)
-                                Column(Modifier.padding(start = 11.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                                VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 25.dp)
+                                Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                                     Text(
-                                        currentBook?.name ?: "我的收藏",
+                                        "我的词本",
                                         style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
                                         color = c.blueDark,
                                         maxLines = 1,
@@ -188,8 +188,8 @@ fun VikiLibraryScreen(
                                     )
                                     Text(
                                         when {
-                                            currentBook != null -> "${currentBook.words.size} 个词 · 点 ▾ 换本"
-                                            wordbooks.isNotEmpty() -> "${wordbooks.size} 本 · 点 ▾ 选一本"
+                                            currentBook != null -> "${currentBook.words.size} 个词"
+                                            wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
                                             wordbookCount > 0 -> "$wordbookCount 个词"
                                             else -> "还没收藏过词"
                                         },

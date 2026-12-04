@@ -208,7 +208,9 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
 
             // 筛牌组按每日上限重新收卡，counts().new 永远能收满（还有 1429 张新卡没碰），
             // 所以「今天还能学几个新词」按 daily.new 减掉今天已答的新卡数再封顶。
-            val newLeft = (VikiPlan.newPerDay(ctx) - newToday).coerceAtLeast(0).coerceAtMost(counts.new)
+            // 目标口径统一：首页「只看新词」的可用量也按每日学习目标 N 算，避免「目标 7 个、这格写 20 个」
+            val newQuota = minOf(VikiPlan.newPerDay(ctx), vikiGoalNew(ctx))
+            val newLeft = (newQuota - newToday).coerceAtLeast(0).coerceAtMost(counts.new)
 
             android.util.Log.i(
                 "VikiStats",
@@ -271,5 +273,6 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()
+
 
 

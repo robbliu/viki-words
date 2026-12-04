@@ -657,7 +657,7 @@ private fun LearnPanel(
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(colors.primarySoft)
                                         .clickable { onSpeakChunk(chunk, idx) }
-                                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                                        .padding(horizontal = 12.dp, vertical = 9.dp),
                             )
                         }
                     }

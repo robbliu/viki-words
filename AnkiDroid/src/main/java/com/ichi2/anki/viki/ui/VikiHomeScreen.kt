@@ -132,18 +132,13 @@ fun VikiHomeScreen(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Row(verticalAlignment = Alignment.Bottom) {
                                         Text(
-                                            "${plan.done}",
+                                            "${(plan.percent * 100).toInt()}",
                                             style = MaterialTheme.vikiType.h3.copy(fontSize = 36.sp),
-                                            color = c.primary,
+                                            color = c.textPrimary,
                                         )
-                                        Text(
-                                            "/ ${plan.total}",
-                                            style = MaterialTheme.vikiType.b2,
-                                            color = c.textSecondary,
-                                            modifier = Modifier.padding(start = 2.dp, bottom = 3.dp),
-                                        )
+                                        Text("%", style = MaterialTheme.vikiType.b2, color = c.textPrimary)
                                     }
-                                    Text("今日词", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
+                                    Text("今日进度", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
                                 }
                             }
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -159,10 +154,10 @@ fun VikiHomeScreen(
                                         color = c.primary,
                                     )
                                     Text(
-                                        "个",
-                                        style = MaterialTheme.vikiType.b1.copy(fontWeight = FontWeight.ExtraBold),
+                                        "/ ${plan.total} 个",
+                                        style = MaterialTheme.vikiType.h5.copy(fontWeight = FontWeight.ExtraBold),
                                         color = c.textSecondary,
-                                        modifier = Modifier.padding(start = 3.dp, bottom = 4.dp),
+                                        modifier = Modifier.padding(start = 4.dp, bottom = 5.dp),
                                     )
                                 }
                                 Text(
@@ -394,6 +389,8 @@ private fun HomeEntryTile(
         }
     }
 }
+
+
 
 
 

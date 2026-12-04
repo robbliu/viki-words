@@ -558,6 +558,8 @@ private fun SettingRow(
     onClick: () -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
+    // 值太长（> 10 字）就别挤在右边，挪到标题下面一行，否则标题会被压成竖排一列字
+    val longValue = value != null && value.length > 10
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -571,8 +573,17 @@ private fun SettingRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (longValue) {
+                    Text(
+                        value.orEmpty(),
+                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
+                        color = c.textTertiary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
-            if (value != null) {
+            if (value != null && !longValue) {
                 Text(
                     value,
                     style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
@@ -784,5 +795,6 @@ private fun openLicense(ctx: Context) {
         // 没有浏览器时静默忽略
     }
 }
+
 
 

@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>卡通版 B</title>
+<style>
+html{font-size:27.5px}
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:2400px;font-family:"Microsoft YaHei",sans-serif;background:#EFE4D5}
+.screen{width:1080px;height:2400px;background:#FFF8EC;position:relative;overflow:hidden}
+.statusbar{height:2.6rem;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;font-size:1.4rem;color:#7C6A58}
+.pad{padding:0 2rem}
+.row{display:flex}
+.col{display:flex;flex-direction:column}
+.card{background:#fff;border:.18rem solid #F6D8C0;border-radius:2.4rem;box-shadow:0 .5rem 0 #F7E3D2,0 .8rem 1.6rem rgba(200,140,90,.12)}
+.btn{background:linear-gradient(180deg,#FF9558,#FF7A3C);color:#fff;border-radius:99rem;display:flex;align-items:center;justify-content:center;gap:.8rem;font-weight:800;box-shadow:0 .6rem 0 #E0631F,0 .9rem 1.4rem rgba(224,99,31,.28)}
+.bubble{position:relative;background:#fff;border:.18rem solid #F6D8C0;border-radius:1.6rem;padding:.6rem 1.2rem;font-size:1.3rem;color:#6B5546;display:inline-block}
+.bubble:after{content:"";position:absolute;left:1.8rem;bottom:-1.1rem;width:1.4rem;height:1.1rem;background:#fff;border-right:.18rem solid #F6D8C0;border-bottom:.18rem solid #F6D8C0;transform:skewX(24deg) rotate(20deg)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:9.6rem;background:#fff;border-top:.18rem solid #F6D8C0;display:flex;align-items:center;justify-content:space-around;padding:0 1rem 1rem}
+.navitem{display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:1.4rem;color:#9A8676}
+.navitem.on{color:#FF7A3C;font-weight:800}
+</style></head>
+<body><div class="screen">
+<svg style="display:none">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 4h5v15H6A2 2 0 0 0 4 21zM20 5.5A2 2 0 0 0 18 4h-5v15h5A2 2 0 0 1 20 21z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V6M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3L5.6 18.4" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 5 8 5 15c0 2 1 4 3 5 1-6 5-9 12-11z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.7-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c3 4 6 5.6 6 9.4A6 6 0 0 1 6 12.4C6 8.6 9 7 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<div class="statusbar"><span>14:02</span><span>5G · 92%</span></div>
+
+<div class="pad" style="padding-top:.4rem">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div class="col" style="gap:.4rem">
+      <img src="logo_h.png" style="height:4.4rem;display:block;margin-left:-.4rem">
+      <div style="margin-top:.6rem"><span class="bubble">今天想先学哪一块？</span></div>
+    </div>
+    <div class="row" style="gap:.8rem;align-items:center;padding-top:.4rem">
+      <div class="row" style="align-items:center;gap:.4rem;background:#fff;border:.16rem solid #F6D8C0;border-radius:99rem;height:3.8rem;padding:0 1.2rem;font-size:1.3rem;color:#4A3428"><svg width="16" height="16" style="color:#FF7A3C"><use href="#i-flame"/></svg>连续 6 天</div>
+      <div class="row" style="align-items:center;gap:.4rem;background:#FFF3D6;border:.16rem solid #F2D9A8;border-radius:99rem;height:3.8rem;padding:0 1.2rem;font-size:1.3rem;color:#8A6A2A"><svg width="16" height="16"><use href="#i-star"/></svg>23 颗</div>
+    </div>
+  </div>
+</div>
+
+<div class="pad" style="margin-top:.7rem">
+  <div class="card" style="background:#FFEFE0;border-color:#F7D3B8;padding:1.6rem 1.6rem 1.5rem">
+    <div class="row" style="align-items:center;gap:1.6rem">
+      <div style="position:relative;width:12rem;height:12rem;flex:none">
+        <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#FF7A3C 0 60%,#FAD9C2 60% 100%)"></div>
+        <div style="position:absolute;inset:1.2rem;border-radius:50%;background:#FFEFE0"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+          <span style="font-size:2.2rem;font-weight:800;color:#4A3428">12<span style="font-size:1.1rem;color:#A08573">/20 分</span></span>
+        </div>
+        <img src="mascot-elephant.png" style="position:absolute;left:-1.8rem;bottom:-2.8rem;width:6rem;height:6rem;filter:drop-shadow(0 .3rem .5rem rgba(180,120,80,.2))">
+      </div>
+      <div class="col" style="flex:1;gap:.4rem">
+        <div style="font-size:2rem;font-weight:800;color:#4A3428;line-height:1.25">今天还差 8 分钟</div>
+        <div class="cap" style="color:#8A6A55;line-height:1.55">22 张卡等你：新词 8 张、复习 14 张</div>
+        <div class="btn" style="margin-top:.5rem;height:5.6rem;font-size:1.9rem">继续学习<span style="font-size:1.3rem;opacity:.85">22 张卡</span></div>
+      </div>
+    </div>
+    <div class="cap" style="text-align:center;margin-top:.8rem;color:#A08573">新词先看一遍卡，复习直接检查</div>
+  </div>
+</div>
+<div class="pad" style="margin-top:.8rem">
+  <div class="card" style="padding:1.2rem 1.6rem 1rem">
+    <div class="row" style="justify-content:space-between;align-items:baseline">
+      <div style="font-size:1.8rem;font-weight:800;color:#4A3428">最近 7 天</div>
+      <div class="cap" style="color:#9A8676">共 74 分钟</div>
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:.9rem">
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:3.2rem;border-radius:.9rem;background:#FFD9BF;border:.1rem solid #F8CBAE"></div><span class="cap" style="color:#9A8676">一</span></div>
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:4.1rem;border-radius:.9rem;background:#FFD9BF;border:.1rem solid #F8CBAE"></div><span class="cap" style="color:#9A8676">二</span></div>
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:1.2rem;border-radius:.9rem;background:#EFE2D4"></div><span class="cap" style="color:#9A8676">三</span></div>
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:3.9rem;border-radius:.9rem;background:#FFD9BF;border:.1rem solid #F8CBAE"></div><span class="cap" style="color:#9A8676">四</span></div>
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:5.6rem;border-radius:.9rem;background:#FFD9BF;border:.1rem solid #F8CBAE"></div><span class="cap" style="color:#9A8676">五</span></div>
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:4.2rem;border-radius:.9rem;background:#FFD9BF;border:.1rem solid #F8CBAE"></div><span class="cap" style="color:#9A8676">六</span></div>
+      <div class="col" style="align-items:center;width:4.4rem;gap:.4rem"><div style="width:2.6rem;height:4.2rem;border-radius:.9rem;background:#FF8A50;border:.1rem solid #E0631F;box-shadow:0 .3rem 0 #E0631F"></div><span class="cap" style="color:#E0631F;font-weight:800">今</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="pad" style="margin-top:.8rem">
+  <div class="row" style="gap:1rem">
+    <div class="card" style="flex:1;background:#EAF7EA;border-color:#CFE7C8;padding:1.9rem 1.3rem;display:flex;flex-direction:column;gap:.4rem">
+      <span style="width:3.4rem;height:3.4rem;border-radius:99rem;background:#fff;display:flex;align-items:center;justify-content:center;color:#3F8F4C"><svg width="19" height="19"><use href="#i-leaf"/></svg></span>
+      <div class="cap" style="color:#3F8F4C;font-weight:800;margin-top:.3rem">只看新词</div>
+      <div class="row" style="align-items:baseline;gap:.2rem"><span style="font-size:4.2rem;font-weight:800;color:#357A40;line-height:1">8</span><span class="cap" style="color:#4A7C52">个</span></div>
+      <div class="cap" style="color:#5C8060">约 6 分钟</div>
+    </div>
+    <div class="card" style="flex:1;background:#FFF0DB;border-color:#F6DCB4;padding:1.9rem 1.3rem;display:flex;flex-direction:column;gap:.4rem">
+      <span style="width:3.4rem;height:3.4rem;border-radius:99rem;background:#fff;display:flex;align-items:center;justify-content:center;color:#C8862A"><svg width="19" height="19"><use href="#i-clock"/></svg></span>
+      <div class="cap" style="color:#A8741F;font-weight:800;margin-top:.3rem">今天到期</div>
+      <div class="row" style="align-items:baseline;gap:.2rem"><span style="font-size:4.2rem;font-weight:800;color:#8A5C13;line-height:1">14</span><span class="cap" style="color:#A8741F">个</span></div>
+      <div class="cap" style="color:#8A6A2A">约 8 分钟</div>
+    </div>
+    <div class="card" style="flex:1;background:#F0ECFF;border-color:#D8CFF8;padding:1.9rem 1.3rem;display:flex;flex-direction:column;gap:.4rem">
+      <span style="width:3.4rem;height:3.4rem;border-radius:99rem;background:#fff;display:flex;align-items:center;justify-content:center;color:#5B4BC4"><svg width="19" height="19"><use href="#i-quiz"/></svg></span>
+      <div class="cap" style="color:#5B4BC4;font-weight:800;margin-top:.3rem">随手练一练</div>
+      <div class="row" style="align-items:baseline;gap:.2rem"><span style="font-size:4.2rem;font-weight:800;color:#4A3CA8;line-height:1">10</span><span class="cap" style="color:#5B4BC4">道</span></div>
+      <div class="cap" style="color:#6A62A8">不计时长</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:.8rem;background:#FFF4E2;border-color:#F6DEBB;padding:1rem 1.5rem">
+    <div class="row" style="align-items:center;gap:1.2rem">
+      <span style="width:3.8rem;height:3.8rem;border-radius:99rem;background:#fff;border:.14rem solid #F6DEBB;display:flex;align-items:center;justify-content:center;color:#E8A324;flex:none"><svg width="22" height="22"><use href="#i-star"/></svg></span>
+      <div class="col" style="flex:1;gap:.2rem">
+        <span style="font-size:1.6rem;font-weight:800;color:#4A3428">再学 15 分钟拿到第 24 颗星</span>
+        <span class="cap" style="color:#9A8676">连续 6 天 · 明天继续还有奖励</span>
+      </div>
+      <span class="cap" style="color:#E0631F;font-weight:800;flex:none">去看看 ›</span>
+    </div>
+  </div>
+</div>
+
+<div class="pad" style="margin-top:.9rem">
+  <div class="card" style="padding:.9rem 1.5rem 1rem">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span style="font-size:1.8rem;font-weight:800;color:#4A3428">今天先从这 3 个词开始</span>
+      <span class="cap" style="color:#E0631F;font-weight:800">看词单 ›</span>
+    </div>
+    <div class="row" style="gap:.9rem;margin-top:.7rem">
+      <div style="flex:1;background:#FFF6EC;border:.1rem solid #F4E2D2;border-radius:1.4rem;padding:.8rem 1rem"><div style="font-size:1.5rem;font-weight:800;color:#4A3428">bank</div><div class="cap" style="color:#9A8676;margin-top:.2rem">银行；岸</div></div>
+      <div style="flex:1;background:#FFF6EC;border:.1rem solid #F4E2D2;border-radius:1.4rem;padding:.8rem 1rem"><div style="font-size:1.5rem;font-weight:800;color:#4A3428">river</div><div class="cap" style="color:#9A8676;margin-top:.2rem">河流</div></div>
+      <div style="flex:1;background:#FFF6EC;border:.1rem solid #F4E2D2;border-radius:1.4rem;padding:.8rem 1rem"><div style="font-size:1.5rem;font-weight:800;color:#4A3428">orange</div><div class="cap" style="color:#9A8676;margin-top:.2rem">橙子</div></div>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <div class="navitem on"><svg width="26" height="26"><use href="#i-home"/></svg><span>首页</span></div>
+  <div class="navitem"><svg width="26" height="26"><use href="#i-book"/></svg><span>词书</span></div>
+  <div class="navitem"><svg width="26" height="26"><use href="#i-chart"/></svg><span>报告</span></div>
+  <div class="navitem"><svg width="26" height="26"><use href="#i-gear"/></svg><span>设置</span></div>
+</div>
+</div></body></html>
+
+
+
+
+

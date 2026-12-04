@@ -77,7 +77,7 @@ fun VikiBadgesScreen(
             VikiPageHeader(
                 title = "成就徽章",
                 onBack = onBack,
-                subtitle = "七个维度各三档 · 已点亮 $lightCount / $total（点亮的永久保留）",
+                subtitle = "七个维度各三档 · 点亮后永久保留",
             )
 
             VIKI_BADGE_GROUPS.forEach { group ->
@@ -153,7 +153,14 @@ private fun BadgeRow(
                     )
                 }
                 Text(
-                    if (unlocked) badge.desc else "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}",
+                    if (unlocked) {
+                        badge.desc
+                    } else if (badge.group == "坚持") {
+                        // 「现在第 0」读着别扭；连续天数直接说「现在 N 天」
+                        "${badge.desc}，现在 ${current.coerceAtMost(badge.target)} 天"
+                    } else {
+                        "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}"
+                    },
                     style = MaterialTheme.vikiType.b3,
                     color = c.textTertiary,
                     maxLines = 1,

@@ -123,8 +123,9 @@ function Test-Page {
         $label = if ($n.Text) { $n.Text } elseif ($n.Desc) { "[$($n.Desc)]" } else { $n.Cls.Split(".")[-1] }
         $bounds = "[$($n.X1),$($n.Y1)][$($n.X2),$($n.Y2)]"
         if ($n.Clickable) {
-            # 贴着屏幕底边被裁的控件是「列表还能继续滚」，不是触控缺陷，跳过
-            if ($n.Y2 -ge ($screenH - 48)) { continue }
+            # 贴着「可视区底边」被裁的控件是「列表还能继续滚」，不是触控缺陷，跳过。
+            # 可视区底边 = 屏幕底 - 底部导航（含系统手势条，约 84dp）
+            if ($n.Y2 -ge ($screenH - 220)) { continue }
             $minSide = [math]::Min((Dp $w), (Dp $h))
             if ($minSide -lt $TouchFailDp) {
                 Add-Finding $PageName "L0" $label ("触控区仅 {0}dp（硬失败线 {1}dp / 规范 {2}dp）" -f $minSide, $TouchFailDp, $TouchMinDp) $bounds
