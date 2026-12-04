@@ -13,12 +13,14 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,11 +29,13 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -695,6 +699,87 @@ fun VikiBottomBar(
                         color = tint,
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * 宽屏左侧竖排导航（t15 平板稿）：宽 92、白底 + 右边线、图标 26 + 字 12.5 竖排，
+ * 选中项浅橙底胶囊。横屏/平板时替换底部 tab，内容区从它右侧开始。
+ */
+@Composable
+fun VikiSideRail(
+    selected: VikiTab,
+    onSelect: (VikiTab) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    Column(
+        modifier =
+            modifier
+                .width(92.dp)
+                .fillMaxHeight()
+                .background(c.surface)
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Spacer(Modifier.height(10.dp))
+        VikiTab.entries.forEach { tab ->
+            val isSelected = tab == selected
+            val tint = if (isSelected) c.primary else c.textTertiary
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier =
+                    Modifier
+                        .width(68.dp)
+                        .height(64.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (isSelected) c.primarySoft.copy(alpha = 0.5f) else Color.Transparent)
+                        .clickable { onSelect(tab) },
+            ) {
+                Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                Spacer(Modifier.height(3.dp))
+                Text(
+                    tab.label,
+                    style =
+                        MaterialTheme.vikiType.pill.copy(
+                            fontSize = 12.5.sp,
+                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
+                        ),
+                    color = tint,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 自适应外壳：宽屏（横屏 / 平板 ≥840dp）左侧竖排 rail、无底部 tab；
+ * 窄屏保持底部 tab。content 拿到 padding 与是否宽屏。
+ */
+@Composable
+fun VikiAdaptiveScaffold(
+    selected: VikiTab,
+    onTab: (VikiTab) -> Unit,
+    content: @Composable (PaddingValues, Boolean) -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 840.dp
+        Row(Modifier.fillMaxSize()) {
+            if (wide) {
+                VikiSideRail(selected = selected, onSelect = onTab)
+            }
+            Scaffold(
+                modifier = Modifier.weight(1f),
+                containerColor = c.background,
+                bottomBar = { if (!wide) VikiBottomBar(selected = selected, onSelect = onTab) },
+            ) { padding ->
+                content(padding, wide)
             }
         }
     }

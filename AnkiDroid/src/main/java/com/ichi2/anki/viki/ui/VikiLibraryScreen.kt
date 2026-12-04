@@ -6,9 +6,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -37,7 +39,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.viki.VikiWordbook
@@ -76,220 +80,272 @@ fun VikiLibraryScreen(
     var detail by remember { mutableStateOf<VikiWord?>(null) }
     var pickFor by remember { mutableStateOf<VikiWord?>(null) }
     var pickerOpen by remember { mutableStateOf(false) }
+    var goalPlan by remember { mutableStateOf<VikiGoalPlan?>(null) }
     LaunchedEffect(Unit) {
         favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+        goalPlan = runCatching { vikiGoalPlan(ctx, loadVikiStats(ctx)) }.getOrNull()
     }
-    Scaffold(
-        containerColor = c.background,
-        bottomBar = { VikiBottomBar(selected = VikiTab.DECKS, onSelect = onTab) },
-    ) { padding ->
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(d.cardGap),
-        ) {
-            // —— 页头
-            Column(Modifier.padding(horizontal = d.screenEdge, vertical = 6.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("词书", style = MaterialTheme.vikiType.h1, color = c.textPrimary, modifier = Modifier.weight(1f))
-                    VikiPill(
-                        text = "在学 ${planCodes.size} 本",
-                        icon = VikiIcons.book,
-                        tone = VikiTone.Orange,
-                    )
-                }
-                Text(
-                    "新词只从勾选的词书出，复习会带上以前学过的",
-                    style = MaterialTheme.vikiType.b2,
-                    color = c.textTertiary,
-                    modifier = Modifier.padding(top = 6.dp),
-                )
-            }
-
-            // —— 搜索
-            Box(Modifier.padding(horizontal = d.screenEdge)) {
-                VikiSearchField(
-                    value = query,
-                    onValueChange = onQueryChange,
-                    placeholder = "搜单词或中文释义",
-                    onClear = { onQueryChange("") },
-                )
-            }
-
-            // —— 学段 chips
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
-                horizontalArrangement = Arrangement.spacedBy(9.dp),
-            ) {
-                library?.stages.orEmpty().forEach { stage ->
-                    VikiChip(
-                        text = stage.name,
-                        selected = stage.id == stageId,
-                        onClick = { onStageChange(stage.id) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-
-            // —— 两个本子：错题本（珊瑚） + 我的收藏 / 词本（淡蓝）
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                VikiCard(
-                    modifier = Modifier.weight(1f),
-                    tone = VikiTone.Coral,
-                    contentPaddingH = 14.dp,
-                    contentPaddingV = 13.dp,
-                    onClick = onOpenWeak,
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 25.dp)
-                        Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                            Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
-                            Text(
-                                if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
-                                style = MaterialTheme.vikiType.b3,
-                                color = c.coral.copy(alpha = 0.8f),
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                }
-                val currentBook = wordbooks.firstOrNull { it.id == currentBookId }
-                VikiCard(
-                    modifier = Modifier.weight(1f),
-                    tone = VikiTone.Blue,
-                    contentPaddingH = 14.dp,
-                    contentPaddingV = 13.dp,
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 840.dp
+        Row(Modifier.fillMaxSize()) {
+            if (wide) VikiSideRail(selected = VikiTab.DECKS, onSelect = onTab)
+            Scaffold(
+                modifier = Modifier.weight(1f),
+                containerColor = c.background,
+                bottomBar = { if (!wide) VikiBottomBar(selected = VikiTab.DECKS, onSelect = onTab) },
+            ) { padding ->
+                Row(Modifier.fillMaxSize().padding(padding)) {
+                    Column(
+                        modifier =
                             Modifier
                                 .weight(1f)
-                                .clickable {
-                                    if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
-                                },
+                                .fillMaxHeight()
+                                .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(d.cardGap),
+                    ) {
+                        // —— 页头
+                        Column(Modifier.padding(horizontal = d.screenEdge, vertical = 6.dp)) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Text("词书", style = MaterialTheme.vikiType.h1, color = c.textPrimary, modifier = Modifier.weight(1f))
+                                VikiPill(
+                                    text = "在学 ${planCodes.size} 本",
+                                    icon = VikiIcons.book,
+                                    tone = VikiTone.Orange,
+                                )
+                            }
+                            Text(
+                                "新词只从勾选的词书出，复习会带上以前学过的",
+                                style = MaterialTheme.vikiType.b2,
+                                color = c.textTertiary,
+                                modifier = Modifier.padding(top = 6.dp),
+                            )
+                        }
+
+                        // —— 搜索
+                        Box(Modifier.padding(horizontal = d.screenEdge)) {
+                            VikiSearchField(
+                                value = query,
+                                onValueChange = onQueryChange,
+                                placeholder = "搜单词或中文释义",
+                                onClear = { onQueryChange("") },
+                            )
+                        }
+
+                        // —— 学段 chips
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
+                            horizontalArrangement = Arrangement.spacedBy(9.dp),
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 25.dp)
-                                Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                                    Text(
-                                        "我的词本",
-                                        style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
-                                        color = c.blueDark,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    Text(
-                                        when {
-                                            currentBook != null -> "${currentBook.words.size} 个词"
-                                            wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
-                                            wordbookCount > 0 -> "$wordbookCount 个词"
-                                            else -> "还没收藏过词"
-                                        },
-                                        style = MaterialTheme.vikiType.b3,
-                                        color = c.blue.copy(alpha = 0.85f),
-                                        maxLines = 1,
-                                    )
+                            library?.stages.orEmpty().forEach { stage ->
+                                VikiChip(
+                                    text = stage.name,
+                                    selected = stage.id == stageId,
+                                    onClick = { onStageChange(stage.id) },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+
+                        // —— 两个本子：错题本（珊瑚） + 我的收藏 / 词本（淡蓝）；宽屏时搬到右栏
+                        if (!wide) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                VikiCard(
+                                    modifier = Modifier.weight(1f),
+                                    tone = VikiTone.Coral,
+                                    contentPaddingH = 14.dp,
+                                    contentPaddingV = 13.dp,
+                                    onClick = onOpenWeak,
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 25.dp)
+                                        Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                                            Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
+                                            Text(
+                                                if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
+                                                style = MaterialTheme.vikiType.b3,
+                                                color = c.coral.copy(alpha = 0.8f),
+                                                maxLines = 1,
+                                            )
+                                        }
+                                    }
+                                }
+                                val currentBook = wordbooks.firstOrNull { it.id == currentBookId }
+                                VikiCard(
+                                    modifier = Modifier.weight(1f),
+                                    tone = VikiTone.Blue,
+                                    contentPaddingH = 14.dp,
+                                    contentPaddingV = 13.dp,
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Box(
+                                            Modifier
+                                                .weight(1f)
+                                                .clickable {
+                                                    if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
+                                                },
+                                        ) {
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 25.dp)
+                                                Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                                                    Text(
+                                                        "我的词本",
+                                                        style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                                                        color = c.blueDark,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                    Text(
+                                                        when {
+                                                            currentBook != null -> "${currentBook.words.size} 个词"
+                                                            wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
+                                                            wordbookCount > 0 -> "$wordbookCount 个词"
+                                                            else -> "还没收藏过词"
+                                                        },
+                                                        style = MaterialTheme.vikiType.b3,
+                                                        color = c.blue.copy(alpha = 0.85f),
+                                                        maxLines = 1,
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        Box(
+                                            Modifier
+                                                .size(40.dp)
+                                                .clip(CircleShape)
+                                                .clickable { pickerOpen = true },
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Icon(
+                                                VikiIcons.chevron,
+                                                contentDescription = "换一本",
+                                                tint = c.blue,
+                                                modifier = Modifier.size(20.dp),
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                        Box(
-                            Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .clickable { pickerOpen = true },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(VikiIcons.chevron, contentDescription = "换一本", tint = c.blue, modifier = Modifier.size(20.dp))
-                        }
-                    }
-                }
-            }
 
-            // —— 分组词书
-            val stageBooks = library?.booksOfStage(stageId).orEmpty()
-            val seriesNames = remember(library) { library?.series.orEmpty().associate { it.id to it.name } }
-            val groups = remember(stageBooks, seriesNames) { stageBooks.groupBy { it.seriesId } }
+                        // —— 分组词书
+                        val stageBooks = library?.booksOfStage(stageId).orEmpty()
+                        val seriesNames = remember(library) { library?.series.orEmpty().associate { it.id to it.name } }
+                        val groups = remember(stageBooks, seriesNames) { stageBooks.groupBy { it.seriesId } }
 
-            if (query.isBlank()) {
-                if (stageBooks.isEmpty()) {
-                    Text(
-                        if (library == null) "正在读取词库…" else "这个学段还没有词书",
-                        style = MaterialTheme.vikiType.b2,
-                        color = c.textSecondary,
-                        modifier = Modifier.padding(horizontal = d.screenEdge, vertical = 12.dp),
-                    )
-                }
-                groups.forEach { (seriesId, booksInSeries) ->
-                    Row(
-                        Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = d.sectionGap),
-                        verticalAlignment = Alignment.Bottom,
-                    ) {
-                        Text(
-                            seriesNames[seriesId] ?: seriesId,
-                            style = MaterialTheme.vikiType.h4,
-                            color = c.textPrimary,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Text("${booksInSeries.size} 册", style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp), color = c.textTertiary)
-                    }
-                    booksInSeries.forEach { book ->
-                        Box(Modifier.padding(horizontal = d.screenEdge)) {
-                            BookCard(
-                                book = book,
-                                inPlan = book.code in planCodes,
-                                onOpenWords = { onOpenBookWords(book) },
-                                onTogglePlan = { onTogglePlan(book) },
-                                onOpen = { onOpenBook(book) },
-                            )
-                        }
-                    }
-                }
-            } else {
-                val hits = library?.search(query, stageId).orEmpty()
-                if (hits.isEmpty()) {
-                    VikiSearchEmpty(query = query, onClear = { onQueryChange("") }, modifier = Modifier.padding(horizontal = d.screenEdge))
-                } else {
-                    Text(
-                        "找到 ${hits.size} 个词",
-                        style = MaterialTheme.vikiType.b2,
-                        color = c.textTertiary,
-                        modifier = Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
-                    )
-                    hits.forEach { word ->
-                        Box(Modifier.padding(horizontal = d.screenEdge)) {
-                            WordHitRow(
-                                word = word,
-                                bookLabel =
-                                    if (word.bookCodes.size > 1) {
-                                        "${word.bookCodes.size} 本书"
-                                    } else {
-                                        library?.bookTitle(word.bookCodes.firstOrNull() ?: word.bookCode).orEmpty()
-                                    },
-                                saved = favWords.contains(word.word.trim().lowercase()),
-                                onOpen = { detail = word },
-                                onStar = {
-                                    if (favWords.contains(word.word.trim().lowercase())) {
-                                        pickFor = word
-                                    } else {
-                                        scope.launch {
-                                            withContext(Dispatchers.IO) { quickCollect(ctx, word) }
-                                            favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
-                                            onWordbooksChanged()
-                                        }
+                        if (query.isBlank()) {
+                            if (stageBooks.isEmpty()) {
+                                Text(
+                                    if (library == null) "正在读取词库…" else "这个学段还没有词书",
+                                    style = MaterialTheme.vikiType.b2,
+                                    color = c.textSecondary,
+                                    modifier = Modifier.padding(horizontal = d.screenEdge, vertical = 12.dp),
+                                )
+                            }
+                            groups.forEach { (seriesId, booksInSeries) ->
+                                Row(
+                                    Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = d.sectionGap),
+                                    verticalAlignment = Alignment.Bottom,
+                                ) {
+                                    Text(
+                                        seriesNames[seriesId] ?: seriesId,
+                                        style = MaterialTheme.vikiType.h4,
+                                        color = c.textPrimary,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    Text(
+                                        "${booksInSeries.size} 册",
+                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
+                                        color = c.textTertiary,
+                                    )
+                                }
+                                booksInSeries.forEach { book ->
+                                    Box(Modifier.padding(horizontal = d.screenEdge)) {
+                                        BookCard(
+                                            book = book,
+                                            inPlan = book.code in planCodes,
+                                            onOpenWords = { onOpenBookWords(book) },
+                                            onTogglePlan = { onTogglePlan(book) },
+                                            onOpen = { onOpenBook(book) },
+                                        )
                                     }
-                                },
+                                }
+                            }
+                        } else {
+                            val hits = library?.search(query, stageId).orEmpty()
+                            if (hits.isEmpty()) {
+                                VikiSearchEmpty(
+                                    query = query,
+                                    onClear = { onQueryChange("") },
+                                    modifier = Modifier.padding(horizontal = d.screenEdge),
+                                )
+                            } else {
+                                Text(
+                                    "找到 ${hits.size} 个词",
+                                    style = MaterialTheme.vikiType.b2,
+                                    color = c.textTertiary,
+                                    modifier = Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
+                                )
+                                hits.forEach { word ->
+                                    Box(Modifier.padding(horizontal = d.screenEdge)) {
+                                        WordHitRow(
+                                            word = word,
+                                            bookLabel =
+                                                if (word.bookCodes.size > 1) {
+                                                    "${word.bookCodes.size} 本书"
+                                                } else {
+                                                    library?.bookTitle(word.bookCodes.firstOrNull() ?: word.bookCode).orEmpty()
+                                                },
+                                            saved = favWords.contains(word.word.trim().lowercase()),
+                                            onOpen = { detail = word },
+                                            onStar = {
+                                                if (favWords.contains(word.word.trim().lowercase())) {
+                                                    pickFor = word
+                                                } else {
+                                                    scope.launch {
+                                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
+                                                        favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+                                                        onWordbooksChanged()
+                                                    }
+                                                }
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(16.dp))
+                    }
+                    if (wide) {
+                        Column(
+                            modifier =
+                                Modifier
+                                    .width(360.dp)
+                                    .fillMaxHeight()
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(start = 4.dp, end = d.screenEdge, top = 6.dp, bottom = 20.dp),
+                            verticalArrangement = Arrangement.spacedBy(d.cardGap),
+                        ) {
+                            WeakFavSideColumn(
+                                weakCount = weakCount,
+                                onOpenWeak = onOpenWeak,
+                                wordbookCount = wordbookCount,
+                                wordbooks = wordbooks,
+                                currentBookId = currentBookId,
+                                onOpenWordbookDetail = onOpenWordbookDetail,
+                                onPickBook = { pickerOpen = true },
+                            )
+                            PlanSideCard(
+                                library = library,
+                                planCodes = planCodes,
+                                plan = goalPlan,
                             )
                         }
                     }
                 }
             }
-            Spacer(Modifier.height(16.dp))
         }
     }
 
@@ -526,5 +582,162 @@ private fun BookProgress(
                     ),
             )
         }
+    }
+}
+
+// ------------------------------------------------------------------ 宽屏右栏（t15 平板稿）
+
+/** 宽屏右栏：错题本 + 我的收藏，两张单行卡上下叠。 */
+@Composable
+private fun WeakFavSideColumn(
+    weakCount: Int,
+    onOpenWeak: () -> Unit,
+    wordbookCount: Int,
+    wordbooks: List<Wordbook>,
+    currentBookId: String?,
+    onOpenWordbookDetail: (String) -> Unit,
+    onPickBook: () -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    val currentBook = wordbooks.firstOrNull { it.id == currentBookId }
+    VikiCard(tone = VikiTone.Coral, contentPaddingH = 16.dp, contentPaddingV = 15.dp, onClick = onOpenWeak) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 44.dp, iconSize = 26.dp)
+            Column(
+                Modifier.weight(1f).padding(start = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.coralDark)
+                Text(
+                    if (weakCount > 0) "$weakCount 个词等着练" else "还没有错题",
+                    style = MaterialTheme.vikiType.b3,
+                    color = c.coral.copy(alpha = 0.85f),
+                    maxLines = 1,
+                )
+            }
+            Icon(VikiIcons.chevron, contentDescription = null, tint = c.coral, modifier = Modifier.size(20.dp))
+        }
+    }
+    VikiCard(
+        tone = VikiTone.Blue,
+        contentPaddingH = 16.dp,
+        contentPaddingV = 15.dp,
+        onClick = { if (currentBook != null) onOpenWordbookDetail(currentBook.id) else onPickBook() },
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 44.dp, iconSize = 26.dp)
+            Column(
+                Modifier.weight(1f).padding(start = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text("我的收藏", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.blueDark)
+                Text(
+                    when {
+                        currentBook != null -> "${currentBook.words.size} 个词"
+                        wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
+                        wordbookCount > 0 -> "$wordbookCount 个词"
+                        else -> "还没收藏过词"
+                    },
+                    style = MaterialTheme.vikiType.b3,
+                    color = c.blue.copy(alpha = 0.85f),
+                    maxLines = 1,
+                )
+            }
+            Icon(VikiIcons.chevron, contentDescription = null, tint = c.blue, modifier = Modifier.size(20.dp))
+        }
+    }
+}
+
+/** 宽屏右栏：当前计划（在学词书 + 今日三项 + 提示条 + 已学单词）。 */
+@Composable
+private fun PlanSideCard(
+    library: VikiLibrary?,
+    planCodes: Set<String>,
+    plan: VikiGoalPlan?,
+) {
+    val c = MaterialTheme.vikiColors
+    val planBooks = remember(library, planCodes) { library?.books?.filter { it.code in planCodes }.orEmpty() }
+    val learnedTotal = remember(library) { library?.books?.sumOf { it.learned } ?: 0 }
+    VikiCard(contentPaddingH = 17.dp, contentPaddingV = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("当前计划", style = MaterialTheme.vikiType.h4, color = c.textPrimary, modifier = Modifier.weight(1f))
+            Text("${planCodes.size} 本在学", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+        }
+        Text(
+            "今天的新词按顺序从这几本里出",
+            style = MaterialTheme.vikiType.b3,
+            color = c.textTertiary,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        planBooks.forEach { book ->
+            Column(Modifier.padding(top = 11.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        book.title,
+                        style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                        color = c.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "${book.learned} / ${book.total}",
+                        style = MaterialTheme.vikiType.b3,
+                        color = c.textTertiary,
+                    )
+                }
+                BookProgress(progress = book.progress, highlight = true)
+            }
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 13.dp)
+                .height(1.2.dp)
+                .background(c.outline),
+        )
+        PlanLine("今天的新词", "${plan?.newTarget ?: 0} 个", c.green, top = 10.dp)
+        PlanLine("今天要复习", "${plan?.revTarget ?: 0} 个", c.primaryDark, top = 7.dp)
+        PlanLine("今日目标", "${plan?.total ?: 0} 个词", c.textPrimary, top = 7.dp)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(c.highlight)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        ) {
+            Text(
+                "想先停一本书？取消勾选就行，已经学过的词不会丢，复习照常。",
+                style = MaterialTheme.vikiType.b3,
+                color = c.textSecondary,
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp)
+                .height(1.2.dp)
+                .background(c.outline),
+        )
+        Row(Modifier.padding(top = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("已学单词", style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
+            Text("$learnedTotal", style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp), color = c.textPrimary)
+            Text(" 个", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+        }
+    }
+}
+
+@Composable
+private fun PlanLine(
+    label: String,
+    value: String,
+    valueColor: Color,
+    top: Dp = 0.dp,
+) {
+    val c = MaterialTheme.vikiColors
+    Row(Modifier.fillMaxWidth().padding(top = top), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
+        Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp, fontWeight = FontWeight.ExtraBold), color = valueColor)
     }
 }

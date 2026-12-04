@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,7 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -76,145 +76,201 @@ fun VikiReportScreen(
     val groups = if (answered > 0) ((answered + 6) / 7) else 0
     val perCard = if (answered > 0) seconds / answered else 0L
 
-    Scaffold(
-        containerColor = c.background,
-        bottomBar = {
-            VikiBottomBar(
-                selected = VikiTab.REPORT,
-                onSelect = {
-                    when (it) {
-                        VikiTab.HOME -> onOpenHome()
-                        VikiTab.DECKS -> onOpenDecks()
-                        VikiTab.SETTINGS -> onOpenSettings()
-                        VikiTab.REPORT -> Unit
-                    }
-                },
-            )
-        },
-    ) { padding ->
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(d.cardGap),
-        ) {
-            // —— 页头 + 日期胶囊
-            Column(Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 6.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("学习记录", style = MaterialTheme.vikiType.h1, color = c.textPrimary, modifier = Modifier.weight(1f))
-                    DayPill(daysAgo = dayAgo, onChange = { dayAgo = it })
-                }
-                Text(
-                    "可看最近 14 天（含今天）",
-                    style = MaterialTheme.vikiType.b2,
-                    color = c.textTertiary,
-                    modifier = Modifier.padding(top = 6.dp),
-                )
+    VikiAdaptiveScaffold(
+        selected = VikiTab.REPORT,
+        onTab = {
+            when (it) {
+                VikiTab.HOME -> onOpenHome()
+                VikiTab.DECKS -> onOpenDecks()
+                VikiTab.SETTINGS -> onOpenSettings()
+                VikiTab.REPORT -> Unit
             }
+        },
+    ) { padding, wide ->
+        Row(Modifier.fillMaxSize().padding(padding)) {
+            Column(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(d.cardGap),
+            ) {
+                // —— 页头 + 日期胶囊
+                Column(Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 6.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "学习记录",
+                            style = MaterialTheme.vikiType.h1.copy(fontSize = if (wide) 34.sp else 40.sp),
+                            color = c.textPrimary,
+                            maxLines = 1,
+                            modifier = Modifier.weight(1f),
+                        )
+                        DayPill(daysAgo = dayAgo, onChange = { dayAgo = it })
+                    }
+                    Text(
+                        "可看最近 14 天（含今天）",
+                        style = MaterialTheme.vikiType.b2,
+                        color = c.textTertiary,
+                        modifier = Modifier.padding(top = 6.dp),
+                    )
+                }
 
-            // —— 成果卡
-            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-                VikiCard(contentPaddingH = 18.dp, contentPaddingV = 22.dp) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        VikiRing(progress = accuracy, size = 146.dp, stroke = 15.dp) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Row(verticalAlignment = Alignment.Bottom) {
-                                    Text(
-                                        "${(accuracy * 100).toInt()}",
-                                        style = MaterialTheme.vikiType.h3.copy(fontSize = 34.sp),
-                                        color = c.primaryDark,
-                                    )
-                                    Text("%", style = MaterialTheme.vikiType.b2, color = c.primaryDark)
+                // —— 成果卡
+                Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                    VikiCard(contentPaddingH = 18.dp, contentPaddingV = 22.dp) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            VikiRing(progress = accuracy, size = 146.dp, stroke = 15.dp) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Row(verticalAlignment = Alignment.Bottom) {
+                                        Text(
+                                            "${(accuracy * 100).toInt()}",
+                                            style = MaterialTheme.vikiType.h3.copy(fontSize = 34.sp),
+                                            color = c.primaryDark,
+                                        )
+                                        Text("%", style = MaterialTheme.vikiType.b2, color = c.primaryDark)
+                                    }
+                                    Text("正确率", style = MaterialTheme.vikiType.b3.copy(fontSize = 11.sp), color = c.textQuaternary)
                                 }
-                                Text("正确率", style = MaterialTheme.vikiType.b3.copy(fontSize = 11.sp), color = c.textQuaternary)
+                            }
+                            Column(Modifier.weight(1f).padding(start = 19.dp)) {
+                                ReportMetric("学习时长", "$minutes", " 分钟", c.textPrimary)
+                                VikiHairLine(Modifier.padding(vertical = 4.dp))
+                                ReportMetric("新学单词", "$newWords", " 个", c.green)
+                                VikiHairLine(Modifier.padding(vertical = 4.dp))
+                                ReportMetric("复习单词", "$revWords", " 个", c.yellow)
                             }
                         }
-                        Column(Modifier.weight(1f).padding(start = 19.dp)) {
-                            ReportMetric("学习时长", "$minutes", " 分钟", c.textPrimary)
-                            VikiHairLine(Modifier.padding(vertical = 4.dp))
-                            ReportMetric("新学单词", "$newWords", " 个", c.green)
-                            VikiHairLine(Modifier.padding(vertical = 4.dp))
-                            ReportMetric("复习单词", "$revWords", " 个", c.yellow)
+                        VikiHairLine(Modifier.padding(top = 12.dp, bottom = 10.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            BandCell("学了 $groups 组", "$answered 张卡", c.textPrimary, Modifier.weight(1f))
+                            BandCell("平均每张", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
+                            BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个", c.coral, Modifier.weight(1f))
+                            BandCell("新点亮", "${unlockedBadges.size} 枚", c.primaryDark, Modifier.weight(1f))
                         }
                     }
-                    VikiHairLine(Modifier.padding(top = 12.dp, bottom = 10.dp))
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        BandCell("学了 $groups 组", "$answered 张卡", c.textPrimary, Modifier.weight(1f))
-                        BandCell("平均每张", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
-                        BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个", c.coral, Modifier.weight(1f))
-                        BandCell("新点亮", "${unlockedBadges.size} 枚", c.primaryDark, Modifier.weight(1f))
-                    }
                 }
-            }
 
-            // —— 错题本
-            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-                VikiCard(tone = VikiTone.Coral, contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenWeak) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 46.dp, iconSize = 29.dp)
-                        Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                            Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
-                            Text(
-                                if (weakCount > 0) "$weakCount 个词还在排队" else "还没有错题，继续保持",
-                                style = MaterialTheme.vikiType.b3,
-                                color = c.coral.copy(alpha = 0.8f),
-                            )
+                // —— 错题本
+                Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                    VikiCard(tone = VikiTone.Coral, contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenWeak) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 46.dp, iconSize = 29.dp)
+                            Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                                Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
+                                Text(
+                                    if (weakCount > 0) "$weakCount 个词还在排队" else "还没有错题，继续保持",
+                                    style = MaterialTheme.vikiType.b3,
+                                    color = c.coral.copy(alpha = 0.8f),
+                                )
+                            }
+                            Text("去看看", style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp), color = c.coral)
+                            Icon(VikiIcons.chevron, contentDescription = null, tint = c.coral, modifier = Modifier.size(20.dp))
                         }
-                        Text("去看看", style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp), color = c.coral)
-                        Icon(VikiIcons.chevron, contentDescription = null, tint = c.coral, modifier = Modifier.size(20.dp))
                     }
                 }
-            }
 
-            // —— 本周柱状
-            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-                VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text("本周学习时长", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
-                        Text(
-                            "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
-                            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
-                            color = c.textTertiary,
-                        )
-                    }
-                    WeekBarsReport(stats?.weekMinutes ?: IntArray(7))
+                // —— 本周柱状（宽屏时搬到右栏）
+                if (!wide) {
+                    WeekReportCard(
+                        stats = stats,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
+                    )
                 }
-            }
 
-            // —— 徽章入口
-            Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-                VikiCard(contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenBadges) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                                .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(29.dp))
+                // —— 徽章入口
+                Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+                    VikiCard(contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenBadges) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                Modifier
+                                    .size(48.dp)
+                                    .clip(RoundedCornerShape(99.dp))
+                                    .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(29.dp))
+                            }
+                            Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                                Text(
+                                    "成就徽章 · 已点亮 ${unlockedBadges.size} / ${VIKI_BADGES.size}",
+                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp),
+                                    color = c.textPrimary,
+                                )
+                                Text(
+                                    nextBadgeHint(unlockedBadges, stats),
+                                    style = MaterialTheme.vikiType.b3,
+                                    color = c.textQuaternary,
+                                    maxLines = 1,
+                                )
+                            }
+                            Icon(VikiIcons.chevron, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(20.dp))
                         }
-                        Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                            Text(
-                                "成就徽章 · 已点亮 ${unlockedBadges.size} / ${VIKI_BADGES.size}",
-                                style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp),
-                                color = c.textPrimary,
-                            )
-                            Text(
-                                nextBadgeHint(unlockedBadges, stats),
-                                style = MaterialTheme.vikiType.b3,
-                                color = c.textQuaternary,
-                                maxLines = 1,
-                            )
-                        }
-                        Icon(VikiIcons.chevron, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(20.dp))
                     }
                 }
+                // v15 设计稿：徽章卡是整页最后一块，不跟统计口径说明（2026-12-04 按设计稿去掉）
+                Spacer(Modifier.height(24.dp))
             }
-            // v15 设计稿：徽章卡是整页最后一块，不跟统计口径说明（2026-12-04 按设计稿去掉）
-            Spacer(Modifier.height(24.dp))
+            if (wide) {
+                Column(
+                    Modifier
+                        .width(360.dp)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState())
+                        .padding(top = 6.dp, end = d.screenEdge),
+                    verticalArrangement = Arrangement.spacedBy(d.cardGap),
+                ) {
+                    WeekReportCard(stats = stats, modifier = Modifier.fillMaxWidth(), showFoot = true)
+                    Spacer(Modifier.height(12.dp))
+                }
+            }
+        }
+    }
+}
+
+/** 本周学习时长（含达标说明）——窄屏在页中，宽屏在右栏。 */
+@Composable
+private fun WeekReportCard(
+    stats: VikiStats?,
+    modifier: Modifier = Modifier,
+    showFoot: Boolean = false,
+) {
+    val c = MaterialTheme.vikiColors
+    val week = stats?.weekMinutes ?: IntArray(7)
+    Row(modifier) {
+        VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("本周学习时长", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text(
+                    "共 ${week.sum()} 分钟",
+                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                    color = c.textTertiary,
+                )
+            }
+            WeekBarsReport(week)
+            if (showFoot) {
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "每天学满 20 分钟算达标",
+                        style = MaterialTheme.vikiType.b3,
+                        color = c.textQuaternary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "这周达标 ${week.count { it >= 20 }} 天",
+                        style = MaterialTheme.vikiType.b3.copy(fontWeight = FontWeight.ExtraBold),
+                        color = c.primaryDark,
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                VikiHairLine()
+                Text(
+                    "每天 0 点重新统计；只算真的在学的时长，卡放着不动不计",
+                    style = MaterialTheme.vikiType.b3,
+                    color = c.textQuaternary,
+                    modifier = Modifier.padding(top = 9.dp),
+                )
+            }
         }
     }
 }

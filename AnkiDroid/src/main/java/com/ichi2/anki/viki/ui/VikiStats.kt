@@ -202,9 +202,10 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             val todayKey = dayFormat.format(Date(todayStartMs))
             markGoalMet(ctx, todayKey, goalMet)
             // 连续达标天数：今天还没达标就从昨天往前数，不显示刺眼的 0
-            val streak = goalStreakDays(ctx, todayKey, goalMet) { ago ->
-                dayFormat.format(Date(todayStartMs - ago * DAY_MS))
-            }
+            val streak =
+                goalStreakDays(ctx, todayKey, goalMet) { ago ->
+                    dayFormat.format(Date(todayStartMs - ago * DAY_MS))
+                }
 
             // 筛牌组按每日上限重新收卡，counts().new 永远能收满（还有 1429 张新卡没碰），
             // 所以「今天还能学几个新词」按 daily.new 减掉今天已答的新卡数再封顶。
@@ -273,6 +274,3 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()
-
-
-

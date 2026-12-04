@@ -84,7 +84,11 @@ fun markGoalMet(
 ) {
     if (!met) return
     runCatching {
-        PreferenceManager.getDefaultSharedPreferences(ctx).edit().putBoolean(GOAL_MET_PREFIX + dateKey, true).apply()
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .edit()
+            .putBoolean(GOAL_MET_PREFIX + dateKey, true)
+            .apply()
     }
 }
 
@@ -116,12 +120,20 @@ fun setVikiGoalNew(
     ctx: Context,
     value: Int,
 ) {
-    PreferenceManager.getDefaultSharedPreferences(ctx).edit().putInt(VIKI_GOAL_NEW_KEY, value.coerceAtLeast(1)).apply()
+    PreferenceManager
+        .getDefaultSharedPreferences(ctx)
+        .edit()
+        .putInt(VIKI_GOAL_NEW_KEY, value.coerceAtLeast(1))
+        .apply()
 }
 
 fun setVikiGoalReview(
     ctx: Context,
     value: Int,
 ) {
-    PreferenceManager.getDefaultSharedPreferences(ctx).edit().putInt(VIKI_GOAL_REVIEW_KEY, value.coerceAtLeast(0)).apply()
+    PreferenceManager
+        .getDefaultSharedPreferences(ctx)
+        .edit()
+        .putInt(VIKI_GOAL_REVIEW_KEY, value.coerceAtLeast(0))
+        .apply()
 }

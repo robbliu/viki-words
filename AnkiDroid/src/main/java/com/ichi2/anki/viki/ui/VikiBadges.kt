@@ -93,4 +93,3 @@ fun refreshBadges(
     }
     return merged
 }
-

@@ -262,4 +262,3 @@ object VikiStudy {
             true
         }.getOrDefault(false)
 }
-
