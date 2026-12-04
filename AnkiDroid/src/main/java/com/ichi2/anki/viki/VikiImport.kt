@@ -6,6 +6,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import anki.import_export.ImportAnkiPackageOptions
+import anki.import_export.ImportAnkiPackageUpdateCondition
 import com.google.protobuf.ByteString
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.observability.undoableOp
@@ -72,7 +73,7 @@ object VikiImport {
                         ?: error("无法打开所选文件")
                 input.use { src -> dest.outputStream().use { src.copyTo(it) } }
             }
-            return importFile(context, dest, dedupeKey = dest.name + ":" + dest.length())
+            return importFile(context, dest, dedupeKey = dedupeKey(dest))
                 .also { runCatching { addMediaFromPackage(dest) }.onFailure { e -> Timber.w(e, "VikiImport: media import failed") } }
         } catch (e: Exception) {
             Timber.w(e, "VikiImport: failed to import $uri")
@@ -93,7 +94,7 @@ object VikiImport {
         var media = 0
         val failures = mutableListOf<String>()
         files.forEach { file ->
-            val key = file.name + ":" + file.length()
+            val key = dedupeKey(file)
             when (val error = importFile(context, file, key)) {
                 null -> imported++
                 ALREADY_IMPORTED -> skipped++
@@ -142,7 +143,16 @@ object VikiImport {
             val done = doneKeys(context)
             if (dedupeKey in done) return@withContext ALREADY_IMPORTED
             try {
-                val response = withCol { importAnkiPackage(file.absolutePath, ImportAnkiPackageOptions.getDefaultInstance()) }
+                // 同一个 guid 的笔记用新字段覆盖旧字段（词形/常搭配/易混、多条例句都在这一步补上），
+                // 学习进度不受影响；不这么做的话 Anki 默认会跳过已存在的笔记。
+                val options =
+                    ImportAnkiPackageOptions
+                        .newBuilder()
+                        .setUpdateNotes(ImportAnkiPackageUpdateCondition.IMPORT_ANKI_PACKAGE_UPDATE_CONDITION_ALWAYS)
+                        .setUpdateNotetypes(ImportAnkiPackageUpdateCondition.IMPORT_ANKI_PACKAGE_UPDATE_CONDITION_ALWAYS)
+                        .setMergeNotetypes(true)
+                        .build()
+                val response = withCol { importAnkiPackage(file.absolutePath, options) }
                 undoableOp { response.changes }
                 markDone(context, dedupeKey)
                 null
@@ -151,6 +161,13 @@ object VikiImport {
                 e.message?.takeIf { it.isNotBlank() } ?: "导入失败"
             }
         }
+
+    /**
+     * 去重键：文件名 + 大小 + 修改时间。
+     * 只按「文件名 + 大小」判重会漏掉「同样大小、内容更新」的包（重打词表时很常见），
+     * 加了 mtime 之后，覆盖推送同名包必定重新导入并覆盖字段。
+     */
+    private fun dedupeKey(file: File) = "${file.name}:${file.length()}:${file.lastModified()}"
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 

@@ -30,7 +30,7 @@ MODEL_ID = 1_604_000_001  # Viki Words 专用，勿与他人冲突
 FIELDS = [
     "Word", "IPA", "POS", "CN", "ExampleEn", "ExampleCn",
     "Image", "AudioUK", "AudioUS", "Syllable", "BookCode", "Unit",
-    "IPAUS",
+    "IPAUS", "Form", "Collocation", "Confusable",
 ]
 
 GRADE_CN = {1: "一年级", 2: "二年级", 3: "三年级", 4: "四年级", 5: "五年级",
@@ -106,6 +106,9 @@ def main() -> int:
                         code,
                         str(n),
                         w.get("ipa_us", ""),
+                        w.get("form", ""),
+                        w.get("collocation", ""),
+                        w.get("confusable", ""),
                     ],
                     guid=genanki.guid_for(code, w.get("id", "")),
                     tags=[t for t in (w.get("tags") or []) if isinstance(t, str)],
