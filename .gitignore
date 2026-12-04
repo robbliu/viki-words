@@ -73,7 +73,4 @@ hs_err_pid*
 # Claude Code related
 /.claude/worktrees/
 
-# Viki TTS engine (sherpa-onnx aar + Kokoro model, too big for git)
-/AnkiDroid/libs/*.aar
-/AnkiDroid/src/main/assets/tts/
-
+# Viki TTS 引擎的二进制改由 git-lfs 托管（见 .gitattributes 与 docs/viki/TTS_SETUP.md）`r`n

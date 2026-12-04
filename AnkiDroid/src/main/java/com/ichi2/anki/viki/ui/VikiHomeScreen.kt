@@ -24,10 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,9 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.R
 import com.ichi2.anki.viki.StudyMode
-import com.ichi2.anki.viki.VikiMastery
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /** 底部导航的四格。图标全部取自自绘 SVG（UI_SPEC §6.5，禁止 emoji）。 */
 enum class VikiTab(
@@ -76,11 +70,6 @@ fun VikiHomeScreen(
     val d = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
     val plan = vikiGoalPlan(ctx, stats)
-    // 掌握分布（0/I/II/III）：统计我库里真正有的词，随统计刷新一起更新
-    var masteryCounts by remember { mutableStateOf(IntArray(4)) }
-    LaunchedEffect(stats) {
-        masteryCounts = withContext(Dispatchers.IO) { loadMasteryCounts(ctx) }
-    }
     VikiAdaptiveScaffold(
         selected = VikiTab.HOME,
         onTab = { tab ->
@@ -106,7 +95,6 @@ fun VikiHomeScreen(
                 ) {
                     HomeLogo(stats = stats, compact = true)
                     GoalCard(plan = plan, onStartStudy = onStartStudy)
-                    MasteryCard(counts = masteryCounts, onOpenReport = onOpenReport)
                     Spacer(Modifier.height(10.dp))
                 }
                 Column(
@@ -129,7 +117,6 @@ fun VikiHomeScreen(
             ) {
                 HomeLogo(stats = stats)
                 GoalCard(plan = plan, onStartStudy = onStartStudy)
-                MasteryCard(counts = masteryCounts, onOpenReport = onOpenReport)
                 WeekCard(stats = stats)
                 EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz)
                 Spacer(Modifier.height(8.dp))
@@ -404,36 +391,8 @@ private fun GoalCard(
 }
 
 /**
- * 掌握情况（2026-12-05）：四档分布一条，右侧「会写 N」角标，整卡可点进报告页看口径。
- * 放在今日目标下面：目标讲"今天要做多少"，这块讲"做到哪一步了"。
+ * 掌握情况：只放报告页（2026-12-05 用户要求首页不展示）。
  */
-@Composable
-private fun MasteryCard(
-    counts: IntArray,
-    onOpenReport: () -> Unit,
-) {
-    val c = MaterialTheme.vikiColors
-    val d = MaterialTheme.vikiDimens
-    VikiCard(
-        contentPaddingH = 17.dp,
-        contentPaddingV = 14.dp,
-        onClick = onOpenReport,
-        modifier = Modifier.padding(horizontal = d.screenEdge),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                "掌握情况",
-                style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
-                color = c.textPrimary,
-                modifier = Modifier.weight(1f),
-            )
-            VikiTag("会写 ${counts.getOrElse(VikiMastery.WRITTEN) { 0 }}", VikiTone.Green)
-            Icon(VikiIcons.chevron, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(20.dp))
-        }
-        Spacer(Modifier.height(11.dp))
-        VikiMasteryRamp(counts = counts)
-    }
-}
 
 @Composable
 private fun WeekCard(stats: VikiStats?) {

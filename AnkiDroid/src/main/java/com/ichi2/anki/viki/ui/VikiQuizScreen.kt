@@ -3,6 +3,7 @@
 // 小测独立于日常复习（UI_SPEC §6）：只做练习与反馈，不写调度、不改卡片到期时间。
 package com.ichi2.anki.viki.ui
 
+import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -595,6 +596,34 @@ enum class QuizMode(
 /** 小测默认勾中的题型：设计稿高亮的就是第一行的三种认知题 */
 internal val DEFAULT_QUIZ_MODES: Set<QuizMode> = setOf(QuizMode.CHOICE, QuizMode.LISTEN, QuizMode.IMAGE)
 
+/** 上次勾选的题型存这里：下次进来直接选中用户最后一次选的那几种 */
+private const val QUIZ_PREFS = "viki_quiz_prefs"
+private const val KEY_QUIZ_MODES = "picked_modes"
+
+/** 读上次勾的题型；没存过 / 存的是空（用户把全选取消了）都退回默认前三种 */
+internal fun loadPickedModes(context: Context): Set<QuizMode> {
+    val raw =
+        context
+            .getSharedPreferences(QUIZ_PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_QUIZ_MODES, null)
+            ?: return DEFAULT_QUIZ_MODES
+    val picked = raw.split(',').mapNotNull { n -> QuizMode.entries.firstOrNull { it.name == n } }.toSet()
+    return picked.ifEmpty { DEFAULT_QUIZ_MODES }
+}
+
+/** 记下这次勾的题型；空选不覆盖，免得下次进来一个都没勾、开始按钮还是灰的 */
+internal fun savePickedModes(
+    context: Context,
+    modes: Set<QuizMode>,
+) {
+    if (modes.isEmpty()) return
+    context
+        .getSharedPreferences(QUIZ_PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .putString(KEY_QUIZ_MODES, modes.joinToString(",") { it.name })
+        .apply()
+}
+
 /** 题型图标（全部走 VikiIcons 自绘，禁止 emoji / 系统图标） */
 internal fun quizModeIcon(mode: QuizMode): ImageVector =
     when (mode) {
@@ -690,6 +719,7 @@ fun VikiQuizScreen(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val ctx = LocalContext.current
     var mode by remember { mutableStateOf<QuizMode?>(null) }
 
     /**
@@ -698,8 +728,8 @@ fun VikiQuizScreen(
      */
     var itemModes by remember { mutableStateOf<List<QuizMode>>(emptyList()) }
 
-    /** 选型页勾中的题型；默认前三种（选择题 / 听音辨义 / 看图选词），和设计稿一致 */
-    var pickedModes by remember { mutableStateOf(DEFAULT_QUIZ_MODES) }
+    /** 选型页勾中的题型：接着用户上次勾的走，没存过才用默认前三种 */
+    var pickedModes by remember { mutableStateOf(loadPickedModes(ctx)) }
     var questions by remember { mutableStateOf<List<QuizQuestion>>(emptyList()) }
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
@@ -727,7 +757,6 @@ fun VikiQuizScreen(
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     val scope = rememberCoroutineScope()
-    val ctx = LocalContext.current
     val fullPool =
         remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks) {
             when (quizScope) {
@@ -929,6 +958,8 @@ fun VikiQuizScreen(
                     selected = pickedModes,
                     onToggle = { m ->
                         pickedModes = if (m in pickedModes) pickedModes - m else pickedModes + m
+                        // 每次勾选就记下来：下次打开 App 进来，还是这套
+                        savePickedModes(ctx, pickedModes)
                     },
                     onStart = { startMixed(pickedModes) },
                     onBack = onExit,

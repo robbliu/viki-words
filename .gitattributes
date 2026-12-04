@@ -2,7 +2,6 @@
 # detect whether it's a text file. If it is, use LF end of lines.
 # Last match resolves, so we place the catch-all at the top of the file.
 * text=auto eol=lf
-
 # Text file whose eol is not specified defaults to LF. We only need to
 # explicitly specify when we want CRLF.
 *.awk text
@@ -26,12 +25,10 @@
 *.xml text
 *.yaml text
 *.yml text
-
 # Files we want to diff, but not change the line endings.
 *.anki2 -text
 *.crt -text
 *.svg -text
-
 # Binary and compiled files. We want to neither diff nor alter these files.
 *.apkg binary
 *.gz binary
@@ -46,7 +43,8 @@
 *.woff binary
 *.xcf binary
 *.zip binary
-
 # Tell GitHub that this file is not auto-generated, and should be displayed
 # in diffs.
 .idea/dictionaries/*.xml linguist-generated=false
+AnkiDroid/libs/*.aar filter=lfs diff=lfs merge=lfs -text
+AnkiDroid/src/main/assets/tts/** filter=lfs diff=lfs merge=lfs -text
