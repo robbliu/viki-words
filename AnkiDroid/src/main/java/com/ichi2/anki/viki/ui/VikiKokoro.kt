@@ -56,8 +56,15 @@ internal object VikiKokoro {
             loading.set(true)
             return try {
                 val dir = ensureAssets(context)
-                val model = File(dir, "model.int8.onnx").absolutePath
-                val voices = File(dir, "voices.bin").absolutePath
+                val model = File(dir, "model.int8.onnx")
+                val voices = File(dir, "voices.bin")
+                // 解压没写全（存储不足 / 中途被杀）就别往下走：sherpa 的 native 层读不到模型
+                // 不是抛异常，而是直接 abort 整个进程（真机上表现为点喇叭 App 闪退到桌面）
+                if (model.length() < 1_000_000L || voices.length() < 1_000_000L) {
+                    failed = true
+                    Log.e(KOKORO_TAG, "model files incomplete: model=${model.length()} voices=${voices.length()}")
+                    return false
+                }
                 val tokens = File(dir, "tokens.txt").absolutePath
                 val dataDir = File(dir, "espeak-ng-data").absolutePath
                 val config =
@@ -66,8 +73,8 @@ internal object VikiKokoro {
                             OfflineTtsModelConfig(
                                 kokoro =
                                     OfflineTtsKokoroModelConfig(
-                                        model = model,
-                                        voices = voices,
+                                        model = model.absolutePath,
+                                        voices = voices.absolutePath,
                                         tokens = tokens,
                                         dataDir = dataDir,
                                         // 词典按朗读口音走，缺词再交给 espeak-ng 拼读
@@ -85,8 +92,10 @@ internal object VikiKokoro {
                         silenceScale = 0.2f,
                     )
                 val t0 = System.currentTimeMillis()
-                // 模型走 filesDir 的绝对路径，assetManager 只为兼容 API 形状（传 null 也行）
-                engine = OfflineTts(assetManager = context.assets, config = config)
+                // assetManager 必须传 null：路径全是 filesDir 绝对路径。
+                // 传了 AssetManager，sherpa 会拿绝对路径去 assets 里找，找不到就 exit(-1)，
+                // 进程直接死（12-05 真机第一次点喇叭就是这么闪退的）。
+                engine = OfflineTts(assetManager = null, config = config)
                 Log.i(KOKORO_TAG, "engine ready in ${System.currentTimeMillis() - t0}ms")
                 // 首帧预热：ONNX Runtime 第一次推理要建内存池/选算子，不预热的话
                 // 第一句真人要等 1 秒以上。这里合一句短的丢掉，把这份开销提前吃掉。
