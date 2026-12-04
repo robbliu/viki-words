@@ -315,6 +315,7 @@ fun VikiStudyScreen(
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
                                 onSpeakSentence = { sentence -> speaker.speakSentence(sentence) },
+                                onPrefetchSentence = { sentence -> speaker.prefetchSentence(sentence) },
                                 onReveal = {
                                     // 翻到背面 = 「看过」的唯一来源（等级 I）。
                                     // 只在这一步记，搜索 / 弹层 / 点喇叭 / 滚动都不算（见掌握程度规格）。
@@ -639,6 +640,8 @@ private fun LearnPanelV15(
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     onSpeakSentence: (String) -> Unit,
+    /** 进卡预合成整句（真机 RTF>1，点完再算等太久），默认不做 */
+    onPrefetchSentence: (String) -> Unit = {},
     /** 卡片第一次翻到背面时回调一次：掌握程度里「看过」的唯一置位点 */
     onReveal: () -> Unit = {},
     wordbookWords: Set<String>,
@@ -660,6 +663,11 @@ private fun LearnPanelV15(
 
     // 应读尽读：进卡就自动读一遍这个词（音效开关关掉时不读，点喇叭仍然出声）
     LaunchedEffect(word) { onAutoSpeak() }
+
+    // 进卡顺手把前两句例句交内置引擎算好：真机 RTF≈1.35，等翻到背面再算，点喇叭要干等 5 秒
+    LaunchedEffect(word.word) {
+        parseVikiExamples(word.exampleEn, word.exampleCn).take(2).forEach { onPrefetchSentence(it.first) }
+    }
 
     LaunchedEffect(word) {
         if (word.image.isNotBlank()) {
@@ -1353,6 +1361,8 @@ private fun LearnPanelLegacy(
     onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
     onSpeakSentence: (String) -> Unit,
+    /** 进卡预合成整句（真机 RTF>1，点完再算等太久），默认不做 */
+    onPrefetchSentence: (String) -> Unit = {},
     /** 卡片第一次翻到背面时回调一次：掌握程度里「看过」的唯一置位点 */
     onReveal: () -> Unit = {},
     wordbookWords: Set<String>,
@@ -1589,6 +1599,8 @@ private fun LearnPanelLegacy(
                     }
                     // 例句：1–3 条（note 的两个字段里按行一一对应），容器始终可滚；每句右侧 42dp 喇叭读整句
                     val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
+                    // 进卡就把前两句交内置引擎先算好：真机 RTF≈1.35，点喇叭再算要干等 5 秒
+                    LaunchedEffect(word.word) { examples.take(2).forEach { onPrefetchSentence(it.first) } }
                     if (examples.isNotEmpty()) {
                         Spacer(Modifier.height(dims.space12))
                         Column(

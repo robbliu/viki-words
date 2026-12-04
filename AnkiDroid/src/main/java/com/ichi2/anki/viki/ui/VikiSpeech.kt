@@ -221,6 +221,25 @@ class VikiSpeaker(
         speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
     }
 
+    /**
+     * 预合成整句：进卡时就把这句交给内置引擎算好放进缓存，点喇叭直接出声。
+     * 真机实测 RTF≈1.35（3.5 秒的句子要算 4.7 秒），不预取的话用户点完要干等 5 秒。
+     */
+    fun prefetchSentence(text: String) {
+        if (text.isBlank() || VikiKokoro.isBroken()) return
+        val speed = effectiveRate(SENTENCE_BASE_RATE)
+        val sid = kokoroSid(accent())
+        val key = "$sid|${(speed * 100).toInt()}|$text"
+        if (kokoroCache.get(key) != null) return
+        VikiKokoro.worker.execute {
+            if (!VikiKokoro.isReady()) VikiKokoro.prepare(appContext)
+            if (!VikiKokoro.isReady() || kokoroCache.get(key) != null) return@execute
+            val samples = VikiKokoro.synthesize(appContext, text, sid, speed) ?: return@execute
+            if (samples.isNotEmpty()) kokoroCache.put(key, samples)
+            Log.i(TAG, "prefetch done '${text.take(24)}' cached=${kokoroCache.get(key) != null}")
+        }
+    }
+
     /** 内置引擎合成 + 播放；返回 false 表示要回退系统 TTS */
     private fun speakByKokoro(
         text: String,
