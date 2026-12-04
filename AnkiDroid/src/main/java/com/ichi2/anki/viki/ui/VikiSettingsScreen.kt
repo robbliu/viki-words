@@ -33,6 +33,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -51,6 +52,8 @@ import androidx.preference.PreferenceManager
 import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.R
 import com.ichi2.anki.report.WordReport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private const val DAILY_LIMIT_KEY = "viki_daily_limit_min"
 private const val PRESET_KEY = "viki_deck_preset"
@@ -157,6 +160,17 @@ fun VikiSettingsScreen(
         val pendingReports = remember(revision) { WordReport.pendingCount(ctx) }
         var versionTaps by remember { mutableStateOf(0) }
 
+        // 「这台设备」卡片要显示的实时数字：词库本数/词数、今日目标进度
+        var bookInfo by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+        var goalDone by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+        LaunchedEffect(revision) {
+            val lib = withContext(Dispatchers.IO) { runCatching { loadVikiLibraryWithProgress(ctx) }.getOrNull() }
+            bookInfo = lib?.let { it.books.size to it.words.size }
+            val stats = withContext(Dispatchers.IO) { runCatching { loadVikiStats(ctx) }.getOrNull() }
+            val plan = vikiGoalPlan(ctx, stats)
+            goalDone = plan?.let { it.done to it.total }
+        }
+
         // 设置也是底部四个 tab 之一：窄屏底部 tab、宽屏左侧 rail，切换方式和首页/词书/报告一致
         VikiAdaptiveScaffold(
             selected = VikiTab.SETTINGS,
@@ -168,63 +182,22 @@ fun VikiSettingsScreen(
                     VikiTab.SETTINGS -> Unit
                 }
             },
-        ) { padding, _ ->
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .padding(padding)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = dims.screenEdge),
-                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-            ) {
-                Spacer(Modifier.height(4.dp))
-                Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
-                Text(
-                    "改完立刻生效，孩子的词不会丢",
-                    style = MaterialTheme.vikiType.b2,
-                    color = colors.textTertiary,
-                )
-
-                if (streak >= 3) {
-                    VikiCard(contentPaddingH = 17.dp, contentPaddingV = 13.dp) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text("同步异常，数据已本地留存", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = colors.textPrimary)
-                                Text(
-                                    "待续传 $pendingReports 条 · 连续 $streak 次未收到回执",
-                                    style = MaterialTheme.vikiType.b3,
-                                    color = colors.textSecondary,
-                                )
-                            }
-                            Text(
-                                "立即重发",
-                                style = MaterialTheme.vikiType.pill,
-                                color = colors.primary,
-                                modifier =
-                                    Modifier
-                                        .clickable {
-                                            WordReport.retryNow(ctx)
-                                            revision++
-                                        }.padding(8.dp),
-                            )
-                        }
-                    }
-                }
-
-                SettingsGroup("每日学习目标") {
-                    SettingRow(
+        ) { padding, wide ->
+            // ---- 设置项数据：窄屏带一行说明，宽屏按 t15 平板稿只留「标题 + 橙色当前值 + ›」
+            val amountRows =
+                listOf(
+                    RowSpec(
                         title = "每天学几个新词",
                         summary = "1 组 = 7 个；改这里也会同步每日新词上限",
                         value = "${vikiGoalNew(ctx)} 个",
                     ) {
-                        openOptionsRaw(
-                            "每天学几个新词",
-                            listOf("3", "5", "7", "10", "14", "21"),
-                            listOf("3 个", "5 个", "7 个（1 组）", "10 个", "14 个（2 组）", "21 个（3 组）"),
-                            vikiGoalNew(ctx).toString(),
-                        ) { picked ->
-                            withParentPin {
+                        withParentPin {
+                            openOptionsRaw(
+                                "每天学几个新词",
+                                listOf("3", "5", "7", "10", "14", "21"),
+                                listOf("3 个", "5 个", "7 个（1 组）", "10 个", "14 个（2 组）", "21 个（3 组）"),
+                                vikiGoalNew(ctx).toString(),
+                            ) { picked ->
                                 val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
                                 setVikiGoalNew(ctx, n)
                                 // 同步 Anki 的每日新词上限，否则目标 7 个、队列却给 20 个
@@ -232,49 +205,39 @@ fun VikiSettingsScreen(
                                 revision++
                             }
                         }
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = "每天复习上限",
                         summary = "到期太多时只清这么多，剩下的留到明天",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个",
-                        last = true,
                     ) {
-                        openOptionsRaw(
-                            "每天复习上限",
-                            listOf("10", "20", "30", "40", "0"),
-                            listOf("10 个", "20 个", "30 个", "40 个", "不限"),
-                            vikiGoalReview(ctx).toString(),
-                        ) { picked ->
-                            withParentPin {
+                        withParentPin {
+                            openOptionsRaw(
+                                "每天复习上限",
+                                listOf("10", "20", "30", "40", "0"),
+                                listOf("10 个", "20 个", "30 个", "40 个", "不限"),
+                                vikiGoalReview(ctx).toString(),
+                            ) { picked ->
                                 setVikiGoalReview(ctx, picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT)
                                 revision++
                             }
                         }
-                    }
-                }
-
-                SettingsGroup(ctx.getString(R.string.viki_cat_amount)) {
-                    SettingRow(
-                        title = ctx.getString(R.string.viki_deck_preset_title),
+                    },
+                    RowSpec(
+                        title = "复习节奏",
                         summary = ctx.getString(R.string.viki_deck_preset_summary),
-                        value =
-                            labelFor(
-                                ctx,
-                                R.array.viki_preset_values,
-                                R.array.viki_preset_entries,
-                                prefs.getString(PRESET_KEY, "standard") ?: "standard",
-                            ),
+                        value = presetShortLabel(prefs.getString(PRESET_KEY, "standard") ?: "standard"),
                     ) {
                         openOptions(
-                            ctx.getString(R.string.viki_deck_preset_title),
+                            "复习节奏",
                             R.array.viki_preset_values,
                             R.array.viki_preset_entries,
                             PRESET_KEY,
                             "standard",
                             gated = true,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_batch_size_title),
                         summary = ctx.getString(R.string.viki_batch_size_summary),
                         value =
@@ -284,7 +247,6 @@ fun VikiSettingsScreen(
                                 R.array.viki_batch_size_entries,
                                 prefs.getString(BATCH_SIZE_KEY, "7") ?: "7",
                             ),
-                        last = true,
                     ) {
                         openOptions(
                             ctx.getString(R.string.viki_batch_size_title),
@@ -294,11 +256,12 @@ fun VikiSettingsScreen(
                             "7",
                             gated = false,
                         )
-                    }
-                }
+                    },
+                )
 
-                SettingsGroup(ctx.getString(R.string.viki_cat_quiz)) {
-                    SettingRow(
+            val quizRows =
+                listOf(
+                    RowSpec(
                         title = ctx.getString(R.string.viki_quiz_count_title),
                         summary = ctx.getString(R.string.viki_quiz_count_summary),
                         value =
@@ -317,8 +280,8 @@ fun VikiSettingsScreen(
                             "10",
                             gated = false,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_option_count_title),
                         summary = ctx.getString(R.string.viki_option_count_summary),
                         value =
@@ -337,8 +300,8 @@ fun VikiSettingsScreen(
                             "4",
                             gated = false,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_weak_limit_title),
                         summary = ctx.getString(R.string.viki_weak_limit_summary),
                         value =
@@ -357,8 +320,8 @@ fun VikiSettingsScreen(
                             "2",
                             gated = false,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_weak_batch_title),
                         summary = ctx.getString(R.string.viki_weak_batch_summary),
                         value =
@@ -377,8 +340,8 @@ fun VikiSettingsScreen(
                             "10",
                             gated = false,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_quiz_level_title),
                         // 值只放短档名，题型差别写进说明行，避免「长值折成两行 + 说明被截断成省略号」
                         summary = "入门只认读，标准要拼写，挑战要听写",
@@ -388,7 +351,6 @@ fun VikiSettingsScreen(
                                 "hard" -> "挑战"
                                 else -> "标准"
                             },
-                        last = true,
                     ) {
                         openOptions(
                             ctx.getString(R.string.viki_quiz_level_title),
@@ -398,17 +360,19 @@ fun VikiSettingsScreen(
                             "standard",
                             gated = false,
                         )
-                    }
-                }
+                    },
+                )
 
-                SettingsGroup(ctx.getString(R.string.viki_cat_voice)) {
-                    SwitchSettingRow(
+            val rateText = "×" + (prefs.getString(RATE_KEY, "1.0") ?: "1.0")
+            val voiceRows =
+                listOf(
+                    RowSpec(
                         title = ctx.getString(R.string.viki_sound_enabled_title),
                         summary = ctx.getString(R.string.viki_sound_enabled_summary),
-                        checked = prefs.getBoolean(SOUND_KEY, true),
-                        onCheckedChange = { target -> putBoolean(SOUND_KEY, target) },
-                    )
-                    SettingRow(
+                        switchChecked = prefs.getBoolean(SOUND_KEY, true),
+                        onToggle = { target -> putBoolean(SOUND_KEY, target) },
+                    ),
+                    RowSpec(
                         title = ctx.getString(R.string.viki_voice_accent_title),
                         summary = ctx.getString(R.string.viki_voice_accent_summary),
                         value =
@@ -427,11 +391,11 @@ fun VikiSettingsScreen(
                             "us",
                             gated = false,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_speech_rate_title),
                         summary = ctx.getString(R.string.viki_speech_rate_summary),
-                        value = "×" + (prefs.getString(RATE_KEY, "1.0") ?: "1.0"),
+                        value = rateText,
                     ) {
                         openOptions(
                             ctx.getString(R.string.viki_speech_rate_title),
@@ -441,63 +405,142 @@ fun VikiSettingsScreen(
                             "1.0",
                             gated = false,
                         )
-                    }
-                    SettingRow(
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_dark_mode_title),
                         summary = "只切明暗，暖橙主色不变",
                         value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
-                    ) { optionRequest = themeRequest(ctx) }
-                    SwitchSettingRow(
+                    ) { optionRequest = themeRequest(ctx) },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_keep_screen_on_title),
                         summary = ctx.getString(R.string.viki_keep_screen_on_summary),
-                        checked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
-                        onCheckedChange = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
-                        last = true,
-                    )
-                }
+                        switchChecked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
+                        onToggle = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
+                    ),
+                )
 
-                SettingsGroup("词库") {
+            val importRows =
+                listOf(
                     // SAF：shell 推进来的 content:// 才拿得到读权限
-                    SettingRow(
+                    RowSpec(
                         title = "导入词书",
                         summary = "选 .apkg 导入，可多选；导完回词书页自动刷新",
-                        value = null,
-                        last = true,
-                    ) { onImportBooks?.invoke() }
-                }
+                        value = "选文件",
+                    ) { onImportBooks?.invoke() },
+                )
 
-                SettingsGroup(ctx.getString(R.string.viki_cat_about)) {
-                    // 暗门：连点版本号 5 次进 Anki 管理界面
-                    SettingRow(
-                        title = ctx.getString(R.string.viki_version_title),
-                        summary =
-                            if (versionTaps in 1..4) {
-                                "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）· 还差 ${5 - versionTaps} 次"
-                            } else {
-                                "${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）"
-                            },
-                        value = null,
+            // 「这台设备」只看不改：词库/发音/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
+            val accentShort = if ((prefs.getString(ACCENT_KEY, "us") ?: "us") == "uk") "英音" else "美音"
+            val deviceRows =
+                listOf(
+                    RowSpec(
+                        title = "词库",
+                        value = bookInfo?.let { "${it.first} 本 · ${it.second} 个词" } ?: "读取中…",
+                        clickable = false,
+                    ),
+                    RowSpec(title = "发音", value = "$accentShort · $rateText", clickable = false),
+                    RowSpec(
+                        title = "版本",
+                        value = BuildConfig.VERSION_NAME,
+                        clickable = true,
                     ) {
                         versionTaps++
                         if (versionTaps >= 5) {
                             versionTaps = 0
                             onOpenAdmin?.invoke()
                         }
-                    }
-                    SettingRow(
-                        title = ctx.getString(R.string.viki_license_title),
-                        summary = ctx.getString(R.string.viki_license_summary),
-                        value = "GPL-3.0",
-                        last = true,
-                    ) { openLicense(ctx) }
-                }
-
-                Text(
-                    "新卡/复习上限、学习步骤由「复习节奏」统一写入，不单独暴露数值。",
-                    style = MaterialTheme.vikiType.b3,
-                    color = colors.textTertiary,
-                    modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),
+                    },
+                    RowSpec(title = "开源许可", value = "GPL-3.0", clickable = true) { openLicense(ctx) },
                 )
+
+            val deviceFoot =
+                goalDone?.let { "今日已学 ${it.first} / ${it.second} 个词" } ?: "正在统计今天的学习进度…"
+
+            if (wide) {
+                // t15-settings：左 rail 之外是 3 列卡片网格，两排：学习量 / 题型与难度 / 声音与显示，
+                // 词库导入 / 这台设备 / 家长密码
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(padding)
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 28.dp),
+                ) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
+                    Text(
+                        "改完立刻生效，孩子的词不会丢",
+                        style = MaterialTheme.vikiType.b2,
+                        color = colors.textTertiary,
+                    )
+                    if (streak >= 3) {
+                        Spacer(Modifier.height(14.dp))
+                        SyncIssueCard(pendingReports = pendingReports, streak = streak, onRetry = {
+                            WordReport.retryNow(ctx)
+                            revision++
+                        })
+                    }
+                    Spacer(Modifier.height(20.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                            WideSettingsCard("学习量", amountRows)
+                            WideSettingsCard(
+                                "词库导入",
+                                importRows,
+                                footnote = "选 .apkg 导入，可多选；导完回词书页自动刷新",
+                            )
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                            WideSettingsCard("题型与难度", quizRows)
+                            WideSettingsCard("这台设备", deviceRows, footnote = deviceFoot)
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                            WideSettingsCard("声音与显示", voiceRows)
+                            WidePinCard(pinStored = !prefs.getString(PIN_KEY, null).isNullOrEmpty())
+                        }
+                    }
+                    Spacer(Modifier.height(20.dp))
+                }
+            } else {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(padding)
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = dims.screenEdge),
+                    verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                ) {
+                    Spacer(Modifier.height(4.dp))
+                    Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
+                    Text(
+                        "改完立刻生效，孩子的词不会丢",
+                        style = MaterialTheme.vikiType.b2,
+                        color = colors.textTertiary,
+                    )
+
+                    if (streak >= 3) {
+                        SyncIssueCard(pendingReports = pendingReports, streak = streak, onRetry = {
+                            WordReport.retryNow(ctx)
+                            revision++
+                        })
+                    }
+
+                    SettingsGroupSpec("每日学习目标", amountRows.take(2))
+                    SettingsGroupSpec(ctx.getString(R.string.viki_cat_amount), amountRows.drop(2))
+                    SettingsGroupSpec(ctx.getString(R.string.viki_cat_quiz), quizRows)
+                    SettingsGroupSpec(ctx.getString(R.string.viki_cat_voice), voiceRows)
+                    SettingsGroupSpec("词库", importRows)
+                    SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)
+
+                    Text(
+                        "新卡/复习上限、学习步骤由「复习节奏」统一写入，不单独暴露数值。",
+                        style = MaterialTheme.vikiType.b3,
+                        color = colors.textTertiary,
+                        modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),
+                    )
+                }
             }
         }
 
@@ -653,6 +696,204 @@ private fun SwitchSettingRow(
         if (!last) VikiHairLine()
     }
 }
+
+/** 一行设置的纯数据描述：窄屏按 [SettingsGroupSpec] 渲染，宽屏按 [WideSettingsCard] 渲染同一份数据。 */
+private data class RowSpec(
+    val title: String,
+    val summary: String = "",
+    val value: String? = null,
+    /** 非空表示这是一行开关（窄屏用 Switch，宽屏用「开/关」文字） */
+    val switchChecked: Boolean? = null,
+    /** false = 只读行：宽屏不出 ›，值用正文色 */
+    val clickable: Boolean = true,
+    val onClick: () -> Unit = {},
+    val onToggle: ((Boolean) -> Unit)? = null,
+)
+
+/** 窄屏分组：和改造前完全一样的卡 + 行样式，只是行数据来自 [RowSpec]。 */
+@Composable
+private fun SettingsGroupSpec(
+    title: String,
+    rows: List<RowSpec>,
+) {
+    SettingsGroup(title) {
+        rows.forEachIndexed { index, row ->
+            val last = index == rows.lastIndex
+            val checked = row.switchChecked
+            if (checked != null) {
+                SwitchSettingRow(row.title, row.summary, checked, { row.onToggle?.invoke(it) }, last)
+            } else {
+                SettingRow(row.title, row.summary, row.value, last, row.onClick)
+            }
+        }
+    }
+}
+
+/**
+ * 宽屏卡片（t15-settings）：标题在卡内、行是紧凑单行（标题 + 橙色当前值 + ›），行间细线。
+ */
+@Composable
+private fun WideSettingsCard(
+    title: String,
+    rows: List<RowSpec>,
+    footnote: String? = null,
+) {
+    val c = MaterialTheme.vikiColors
+    VikiCard(modifier = Modifier.fillMaxWidth(), contentPaddingH = 22.dp, contentPaddingV = 18.dp) {
+        Text(
+            title,
+            style = MaterialTheme.vikiType.h5.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+            color = c.textPrimary,
+        )
+        Spacer(Modifier.height(4.dp))
+        rows.forEachIndexed { index, row -> WideSettingRow(row, last = index == rows.lastIndex) }
+        if (footnote != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                footnote,
+                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                color = c.textTertiary,
+            )
+        }
+    }
+}
+
+/** 宽屏紧凑行：48dp 高、标题 15.5/700、值 14/700 主色、› 20dp。 */
+@Composable
+private fun WideSettingRow(
+    row: RowSpec,
+    last: Boolean,
+) {
+    val c = MaterialTheme.vikiColors
+    val checked = row.switchChecked
+    val valueText = row.value ?: checked?.let { if (it) "开" else "关" }
+    val tap: (() -> Unit)? =
+        if (!row.clickable) {
+            null
+        } else {
+            {
+                if (checked != null) row.onToggle?.invoke(!checked) else row.onClick()
+            }
+        }
+    Column(Modifier.fillMaxWidth().then(if (tap != null) Modifier.clickable(onClick = tap) else Modifier)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                row.title,
+                style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold),
+                color = c.textPrimary,
+                maxLines = 1,
+                modifier = Modifier.weight(1f),
+            )
+            if (valueText != null) {
+                Text(
+                    valueText,
+                    style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                    color = if (row.clickable) c.primary else c.textPrimary,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+            if (tap != null) {
+                Icon(
+                    VikiIcons.chevron,
+                    contentDescription = null,
+                    tint = Color(0xFFC9B4A2),
+                    modifier = Modifier.padding(start = 4.dp).size(20.dp),
+                )
+            }
+        }
+        if (!last) VikiHairLine()
+    }
+}
+
+/** 家长密码卡（珊瑚色）：只说明「学习量」这一组受密码保护，不谎称别的也能锁。 */
+@Composable
+private fun WidePinCard(pinStored: Boolean) {
+    val c = MaterialTheme.vikiColors
+    VikiCard(
+        modifier = Modifier.fillMaxWidth(),
+        tone = VikiTone.Coral,
+        contentPaddingH = 22.dp,
+        contentPaddingV = 18.dp,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                VikiIcons.lock,
+                contentDescription = null,
+                tint = c.coralDark,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(7.dp))
+            Text(
+                "家长密码",
+                style = MaterialTheme.vikiType.h5.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                color = c.coralDark,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            if (pinStored) "已设置：改「学习量」这一组要先输密码" else "还没设置：第一次改「学习量」时自动让你设一个",
+            style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+            color = c.coralDark,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            "只拦「学习量」这一组，其它项孩子可以自己改。目标改小，今天没学完的部分不补到明天，第二天按新目标算。",
+            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, lineHeight = 19.sp),
+            color = c.coral,
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "想改回去？点开任意一项选回默认值就行，不用重置。",
+            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+            color = c.coralDark,
+        )
+    }
+}
+
+/** 「同步异常」横条，窄屏和宽屏共用一份。 */
+@Composable
+private fun SyncIssueCard(
+    pendingReports: Int,
+    streak: Int,
+    onRetry: () -> Unit,
+) {
+    val c = MaterialTheme.vikiColors
+    VikiCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPaddingH = 17.dp,
+        contentPaddingV = 13.dp,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "同步异常，数据已本地留存",
+                    style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp),
+                    color = c.textPrimary,
+                )
+                Text(
+                    "待续传 $pendingReports 条 · 连续 $streak 次未收到回执",
+                    style = MaterialTheme.vikiType.b3,
+                    color = c.textSecondary,
+                )
+            }
+            Text(
+                "立即重发",
+                style = MaterialTheme.vikiType.pill,
+                color = c.primary,
+                modifier = Modifier.clickable(onClick = onRetry).padding(8.dp),
+            )
+        }
+    }
+}
+
+/** 「复习节奏」三个档在宽屏只留短值，长文案还是放在选项弹层里。 */
+private fun presetShortLabel(value: String): String =
+    when (value) {
+        "light" -> "练到熟"
+        "strict" -> "只一次"
+        else -> "两次"
+    }
 
 private fun migrateLegacyDailyLimit(
     ctx: Context,
