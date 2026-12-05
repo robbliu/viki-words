@@ -173,11 +173,31 @@ P0 单独就能解决「换机/误删」的 90%，建议先做 P0+P1，云同步
 
 ### 由此收敛的实施范围
 
-- **P0（先做）**：`.viki` 包格式（仅 A+B）、手动导出到 `Download/VikiWords/`、导入（预览 → 合并为主，覆盖为次）、写入前自动打「恢复前快照」。
-- **P1（紧随）**：自动日快照（每天 1 份 / 留 7 天）、设置页「数据与备份」组（导出 / 恢复 / 快照状态）。
+- **P0（先做）**：`.viki` 包格式（仅 A+B）、手动导出到 `Download/VikiWords/`、导入（预览 → 合并为主，覆盖为次）、写入前自动打「恢复前快照」。- **P1（紧随）**：自动日快照（每天 1 份 / 留 7 天）、设置页「数据与备份」组（导出 / 恢复 / 快照状态）。
 - **不做**：云同步、多孩子切换、家长面板。
 - **设备解耦**：备份/恢复不依赖 `deviceId`；`deviceId` 只用于「自动快照属于哪台机器」的展示。以后接云同步时，数据归属用 `childId`（人的维度），换设备只需把新设备绑到同一 `childId`，不动数据。
 - 验收口径（含 B2）：新机（或清数据）装包 → 导入 `.viki` → 学过的词数、错题本、掌握分布、**我的词本（本数与每本词数）**、每日目标/组大小/题型偏好、在学词书与勾选册，与导出机一致；重复导入不翻倍；包拷到另一台设备（甚至换账号）也能导。
+
+## 7. 实施记录（2026-12-05，P0 + P1 代码已落地）
+
+代码在 `AnkiDroid/src/main/java/com/ichi2/anki/viki/VikiBackup.kt`，本轮做完的是：
+
+| 项 | 实现 | 位置 |
+|---|---|---|
+| 包格式 | zip：`manifest.json`（format/app/exportedAt/deviceName/各层条目数/sha256）+ `prefs.json`（白名单，带类型标记）+ `plan.json` | `buildPackage()` |
+| 白名单 | `viki_` 前缀或 `keepScreenOn`；排除家长密码、deviceId、`viki_backup_*` 记账项 | `exportable()` |
+| 手动导出 | `Download/VikiWords/viki-backup-yyyyMMdd-HHmm.viki`，API 29+ 走 MediaStore，低版本回退公共同目录 | `exportToDownloads()` |
+| 自动日快照 | 每天 1 份 `files/backup/snap-yyyy-MM-dd.viki`，保留 7 天；首页 `onResume` 触发 | `maybeDailySnapshot()` |
+| 恢复前快照 | `files/backup/pre-restore.viki`，恢复/覆盖前自动写，导入后可「撤销上次恢复」 | `writePreRestore()` / `undoRestore()` |
+| 预览 | 来自哪台机器/时间、包含多少词与设置、本机词本数、新增/更高/本机更高、设置会被替换几项 | `preview()` |
+| 合并 | 逐词逐字段取更优（seen/rec 取大、recDay/lastDay 取新、firstDay 取早）；设置整组以备份为准；我的词本同名词本按词合并、同词取更全释义 | `restore(overwrite=false)` |
+| 覆盖 | 先清本机白名单内 key 再写入，二次确认 | `restore(overwrite=true)` |
+| 校验 | `format` 高版本拒绝、sha256 不符拒绝，不写半个包 | `read()` |
+| 设置入口 | 「数据与备份」组（备份到本机 / 从备份恢复 / 自动快照 / 撤销上次恢复），放「词库」与「关于」之间，宽屏也有对应卡片 | `VikiSettingsScreen` + `VikiSettingsActivity` |
+
+还没做（按拍板口径本轮不做）：连词库本体的「高级导出」开关、云同步、多孩子切换、家长面板。
+
+验证状态：`compileFullDebugKotlin` 通过、`viki-1205-1213` 包已产出（324.7 MB）；真机验证待设备接入后补（导出→改数据→导入合并→撤销→自动快照这条链路）。
 
 
 
