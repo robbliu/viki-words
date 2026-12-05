@@ -1,0 +1,82 @@
+{
+  "_note": "样例：卡片背面三字段（note 第 14/15/16）。手写，非模板批量生成；格式 en::cn，多条换行。",
+  "_schema": {
+    "form": "词形：复数 / 三单 / 过去式 / 现在分词 / 比较级，按词性只写该词有的",
+    "collocation": "常搭配：小学能懂的 2-3 条短语，必须是真实高频搭配",
+    "confusable": "易混：1-3 个容易混的词 + 一句话区分（中文里能一眼看出差别）"
+  },
+  "entries": [
+    {
+      "word": "school",
+      "form": "复数 schools",
+      "collocation": "go to school::去上学\nafter school::放学后\nschool bag::书包",
+      "confusable": "classroom::教室（上课的那间屋子）"
+    },
+    {
+      "word": "watch",
+      "form": "三单 watches\n过去式 watched\n现在分词 watching",
+      "collocation": "watch TV::看电视\nwatch a film::看电影",
+      "confusable": "see::看见（不用特意看，眼睛进了画面）\nlook::看（主动把眼睛转过去，后面常跟 at）"
+    },
+    {
+      "word": "look",
+      "form": "三单 looks\n过去式 looked\n现在分词 looking",
+      "collocation": "look at::看着……\nlook for::找\ntake a look::看一眼",
+      "confusable": "see::看见（结果）\nwatch::看（盯着动的东西）"
+    },
+    {
+      "word": "big",
+      "form": "比较级 bigger\n最高级 biggest",
+      "collocation": "a big box::一个大箱子\nbig brother::哥哥",
+      "confusable": "large::大（多指面积、数量，少用于人）\nhuge::非常大（比 big 更夸张）"
+    },
+    {
+      "word": "happy",
+      "form": "比较级 happier\n最高级 happiest",
+      "collocation": "be happy to::乐意做……\nHappy birthday!::生日快乐！",
+      "confusable": "glad::高兴（多用于「很高兴告诉你」这类客气话）"
+    },
+    {
+      "word": "run",
+      "form": "三单 runs\n过去式 ran\n现在分词 running",
+      "collocation": "run fast::跑得快\nrun away::跑开\nafter running::跑步之后",
+      "confusable": "jump::跳（脚离地）"
+    },
+    {
+      "word": "child",
+      "form": "复数 children",
+      "collocation": "a child::一个孩子\ntwo children::两个孩子",
+      "confusable": "kid::小孩（口语，轻松些）"
+    },
+    {
+      "word": "foot",
+      "form": "复数 feet",
+      "collocation": "on foot::步行\nmy left foot::我的左脚",
+      "confusable": "leg::腿（从大腿到脚踝那一段）"
+    },
+    {
+      "word": "play",
+      "form": "三单 plays\n过去式 played\n现在分词 playing",
+      "collocation": "play football::踢足球\nplay the piano::弹钢琴\nplay with::和……一起玩",
+      "confusable": "do::做（do homework 做作业，不用 play）"
+    },
+    {
+      "word": "rain",
+      "form": "形容词 rainy\n三单 rains\n过去式 rained",
+      "collocation": "heavy rain::大雨\nin the rain::在雨里",
+      "confusable": "snow::雪\nshower::阵雨（下一会儿就停）"
+    },
+    {
+      "word": "teacher",
+      "form": "复数 teachers",
+      "collocation": "my English teacher::我的英语老师\na teacher of::……的老师",
+      "confusable": "student::学生（在教室里是相反的一方）"
+    },
+    {
+      "word": "book",
+      "form": "复数 books",
+      "collocation": "read a book::看书\nan English book::一本英语书\nbook a room::订房间（这个词组 book 是动词，意思完全变）",
+      "confusable": "notebook::本子（用来写字，不是读的）"
+    }
+  ]
+}
