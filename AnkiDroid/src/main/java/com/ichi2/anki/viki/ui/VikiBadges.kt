@@ -18,15 +18,23 @@ data class VikiBadge(
     val title: String,
     val desc: String,
     val target: Int,
+    /** true = 越小越好（速度类），进度条与达标判定都要反过来算 */
+    val lowerIsBetter: Boolean = false,
     /** 当前进度值（用于展示「62 / 200」和判定是否达标） */
     val current: (VikiStats) -> Int,
-)
+) {
+    /** 是否达标：越大越好走 ≥ target，越小越好走 ≤ target（0 视为还没数据） */
+    fun reached(stats: VikiStats): Boolean {
+        val v = current(stats)
+        return if (lowerIsBetter) v > 0 && v <= target else v >= target
+    }
+}
 
 private const val KEY_UNLOCKED = "viki_badges"
 
 /** 维度顺序 + 展示名（报告页与徽章页共用） */
 val VIKI_BADGE_GROUPS: List<String> =
-    listOf("坚持", "学习天数", "掌握词量", "答题总量", "单日峰值", "学习时长", "满分日")
+    listOf("坚持", "学习天数", "掌握词量", "答题总量", "学习时长", "准确", "速度")
 
 /** 21 枚徽章定义（目标值即达标线） */
 val VIKI_BADGES: List<VikiBadge> =
@@ -47,18 +55,30 @@ val VIKI_BADGES: List<VikiBadge> =
         add(VikiBadge("total1", "答题总量", 1, "三十题起步", "累计答题 30 次", 30) { it.totalAnswered })
         add(VikiBadge("total2", "答题总量", 2, "五百题", "累计答题 500 次", 500) { it.totalAnswered })
         add(VikiBadge("total3", "答题总量", 3, "两千题", "累计答题 2000 次", 2000) { it.totalAnswered })
-        // 5. 单日峰值：一天最多答多少题
-        add(VikiBadge("peak1", "单日峰值", 1, "一天十题", "单日答满 10 题", 10) { it.peakDayAnswered })
-        add(VikiBadge("peak2", "单日峰值", 2, "一天三十题", "单日答满 30 题", 30) { it.peakDayAnswered })
-        add(VikiBadge("peak3", "单日峰值", 3, "一天六十题", "单日答满 60 题", 60) { it.peakDayAnswered })
-        // 6. 学习时长：累计计分分钟（WordReport 的 daysec_ 汇总）
+        // 5. 学习时长：累计计分分钟（WordReport 的 daysec_ 汇总）
         add(VikiBadge("time1", "学习时长", 1, "十分钟", "累计学习 10 分钟", 10) { it.totalMinutes })
         add(VikiBadge("time2", "学习时长", 2, "一小时", "累计学习 60 分钟", 60) { it.totalMinutes })
         add(VikiBadge("time3", "学习时长", 3, "五小时", "累计学习 300 分钟", 300) { it.totalMinutes })
-        // 7. 满分日：当天正确率 100% 且题量达到门槛（达标即永久点亮）
-        add(VikiBadge("perfect1", "满分日", 1, "第一次全对", "当天答 3 题全对", 3) { it.perfectBase })
-        add(VikiBadge("perfect2", "满分日", 2, "满分十题", "当天答 10 题全对", 10) { it.perfectBase })
-        add(VikiBadge("perfect3", "满分日", 3, "满分二十", "当天答 20 题全对", 20) { it.perfectBase })
+        // 6. 准确：累计答对题数（ease > 1 的作答，排除手动改到期）
+        add(VikiBadge("right1", "准确", 1, "答对 50 题", "累计答对 50 题", 50) { it.totalCorrect })
+        add(VikiBadge("right2", "准确", 2, "答对 200 题", "累计答对 200 题", 200) { it.totalCorrect })
+        add(VikiBadge("right3", "准确", 3, "答对 500 题", "累计答对 500 题", 500) { it.totalCorrect })
+        // 7. 速度：最快的一组（连续 10 次作答的答题用时之和，秒）越小越好
+        add(
+            VikiBadge("fast1", "速度", 1, "六分钟一组", "6 分钟内学完一组 10 题", 360, lowerIsBetter = true) {
+                it.fastestGroupSec
+            },
+        )
+        add(
+            VikiBadge("fast2", "速度", 2, "四分半一组", "4 分 30 秒内学完一组 10 题", 270, lowerIsBetter = true) {
+                it.fastestGroupSec
+            },
+        )
+        add(
+            VikiBadge("fast3", "速度", 3, "三分钟一组", "3 分钟内学完一组 10 题", 180, lowerIsBetter = true) {
+                it.fastestGroupSec
+            },
+        )
     }
 
 /** 按 id 取定义 */
@@ -82,7 +102,7 @@ fun refreshBadges(
     stats: VikiStats,
 ): Set<String> {
     val old = unlockedBadges(ctx)
-    val now = VIKI_BADGES.filter { it.current(stats) >= it.target }.map { it.id }.toSet()
+    val now = VIKI_BADGES.filter { it.reached(stats) }.map { it.id }.toSet()
     val merged = old + now
     if (merged.size != old.size) {
         PreferenceManager

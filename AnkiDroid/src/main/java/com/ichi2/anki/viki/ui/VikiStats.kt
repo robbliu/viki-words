@@ -44,6 +44,10 @@ data class VikiStats(
     val totalAnswered: Int = 0,
     /** 单日答题峰值 */
     val peakDayAnswered: Int = 0,
+    /** 累计答对数（ease > 1，排除手动改到期）——「准确」徽章用 */
+    val totalCorrect: Int = 0,
+    /** 最快一组：连续 10 次作答的答题用时之和（秒），0 = 还没凑够一组——「速度」徽章用 */
+    val fastestGroupSec: Int = 0,
     /** 累计计分学习分钟（daysec_ 汇总） */
     val totalMinutes: Int = 0,
     /** 今天答对攒的星数（纯本地计数，见 VikiStars） */
@@ -56,9 +60,6 @@ data class VikiStats(
 
     val weekMax: Int get() = weekMinutes.maxOrNull()?.coerceAtLeast(1) ?: 1
 
-    /** 「满分日」徽章的进度值：只有当天 100% 才把题量算进来，否则记 0 */
-    val perfectBase: Int
-        get() = if (todayAnswered > 0 && todayCorrect == todayAnswered) todayAnswered else 0
 }
 
 /**
@@ -219,23 +220,39 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                     "answered=$answered correct=$correct todayStart=$todayStartMs cutoff=${sched.dayCutoff}",
             )
 
-            // 徽章口径的四个累计量：掌握词量 / 总答题量 / 单日峰值 / 累计时长
+            // 徽章口径的累计量：掌握词量 / 总答题量 / 累计答对数 / 单日峰值 / 最快一组 / 累计时长
             var mastered = 0
             db.query("select count() from cards where ivl >= 21 and queue <> -1").use { cur ->
                 if (cur.moveToNext()) mastered = cur.getInt(0)
             }
             var totalAnswered = 0
+            var totalCorrect = 0
+            var fastestGroupSec = 0
+            var fastestSec = 0
             var peakDay = 0
             run {
                 val perDay = HashMap<Int, Int>()
-                db.query("select id from revlog where type <> 4").use { cur ->
+                // 速度徽章：连续 10 次作答的「答题用时之和」滑动窗口取最小（time 列单位毫秒）
+                val window = ArrayDeque<Int>()
+                var winMs = 0L
+                db.query("select id, ease, time from revlog where type <> 4 order by id").use { cur ->
                     while (cur.moveToNext()) {
                         totalAnswered++
+                        if (cur.getInt(1) > 1) totalCorrect++
                         val dayIdx = ((sched.dayCutoff * 1000L - cur.getLong(0)) / DAY_MS).toInt()
                         perDay[dayIdx] = (perDay[dayIdx] ?: 0) + 1
+                        val ms = cur.getLong(2)
+                        window.addLast(ms.toInt())
+                        winMs += ms
+                        if (window.size > 10) winMs -= window.removeFirst()
+                        if (window.size == 10 && winMs > 0) {
+                            val sec = (winMs / 1000).toInt()
+                            if (fastestSec == 0 || sec < fastestSec) fastestSec = sec
+                        }
                     }
                 }
                 peakDay = perDay.values.maxOrNull() ?: 0
+                fastestGroupSec = fastestSec
             }
             var totalSec = 0L
             var hasToday = false
@@ -268,6 +285,8 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 masteredCards = mastered,
                 totalAnswered = totalAnswered,
                 peakDayAnswered = peakDay,
+                totalCorrect = totalCorrect,
+                fastestGroupSec = fastestGroupSec,
                 totalMinutes = (totalSec / 60).toInt(),
                 todayStars = VikiStars.today(ctx),
                 todayNetLearned = netLearned,

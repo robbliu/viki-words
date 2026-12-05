@@ -108,7 +108,13 @@ private fun BadgeRow(
     val c = MaterialTheme.vikiColors
     val current = stats?.let { badge.current(it) } ?: 0
     // 已点亮的一律画满：连续达标类徽章点亮后当前天数可能已经掉回 0，进度不能跟着空掉
-    val progress = if (unlocked || badge.target <= 0) 1f else (current.toFloat() / badge.target).coerceIn(0f, 1f)
+    // 速度类「越小越好」，进度要反过来算（target / current）
+    val progress =
+        when {
+            unlocked || badge.target <= 0 -> 1f
+            badge.lowerIsBetter -> if (current <= 0) 0f else (badge.target.toFloat() / current).coerceIn(0f, 1f)
+            else -> (current.toFloat() / badge.target).coerceIn(0f, 1f)
+        }
     VikiCard(
         selected = unlocked,
         contentPaddingH = 15.dp,
@@ -158,6 +164,9 @@ private fun BadgeRow(
                     } else if (badge.group == "坚持") {
                         // 「现在第 0」读着别扭；连续天数直接说「现在 N 天」
                         "${badge.desc}，现在 ${current.coerceAtMost(badge.target)} 天"
+                    } else if (badge.lowerIsBetter) {
+                        // 速度类：显示「现在最快 M 分 S 秒」，还没凑够一组就说还差一组
+                        if (current <= 0) "${badge.desc}，还没凑够一组" else "${badge.desc}，现在最快 ${mmss(current)}"
                     } else {
                         "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}"
                     },
@@ -207,7 +216,11 @@ private fun BadgeRow(
                 }
             } else {
                 Text(
-                    "${current.coerceAtMost(badge.target)} / ${badge.target}",
+                    if (badge.lowerIsBetter) {
+                        if (current <= 0) "— / ${mmss(badge.target)}" else "${mmss(current)} / ${mmss(badge.target)}"
+                    } else {
+                        "${current.coerceAtMost(badge.target)} / ${badge.target}"
+                    },
                     style = MaterialTheme.vikiType.pill.copy(fontSize = 12.5.sp),
                     color = c.textQuaternary,
                 )
@@ -224,4 +237,12 @@ internal fun nextBadgeHint(
     val next = VIKI_BADGES.firstOrNull { it.id !in unlocked } ?: return "全部 21 枚已点亮，厉害了！"
     val current = stats?.let { next.current(it) } ?: 0
     return "下一枚：${next.desc}（${current.coerceAtMost(next.target)} / ${next.target}）"
+}
+
+/** 秒 → 「M 分 S 秒」；不足 1 分钟只写秒 */
+private fun mmss(sec: Int): String {
+    if (sec <= 0) return "0 秒"
+    val m = sec / 60
+    val r = sec % 60
+    return if (m <= 0) "$r 秒" else if (r == 0) "$m 分" else "$m 分 $r 秒"
 }
