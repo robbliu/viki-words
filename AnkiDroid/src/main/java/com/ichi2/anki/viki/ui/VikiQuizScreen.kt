@@ -14,6 +14,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -2043,7 +2044,8 @@ internal fun QuizRunner(
                         // 选项卡和喇叭是两个框：喇叭在卡片外面，点喇叭不会顺带选中这一项
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth().offset(x = shake.value.dp),
+                            // 长选项换到两行时整行变高，喇叭跟着拉满（不然一行高一行矮）
+                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).offset(x = shake.value.dp),
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -2106,7 +2108,8 @@ internal fun QuizRunner(
                                     contentAlignment = Alignment.Center,
                                     modifier =
                                         Modifier
-                                            .size(64.dp)
+                                            .width(64.dp)
+                                            .fillMaxHeight()
                                             .clip(RoundedCornerShape(dims.innerCorner))
                                             .background(colors.surface)
                                             .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))

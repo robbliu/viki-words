@@ -893,17 +893,21 @@ fun VikiSearchEmpty(
         ) {
             Icon(VikiIcons.search, contentDescription = null, tint = c.primary, modifier = Modifier.size(56.dp))
         }
+        // v15：空态只留一段主文案 + 一个次级操作，不再堆三行提示
         Text("没找到「$query」", style = MaterialTheme.vikiType.h4, color = c.textPrimary, textAlign = TextAlign.Center)
-        Text("换个写法试试，或者只搜中文", style = MaterialTheme.vikiType.b2, color = c.textTertiary, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(4.dp))
+        Text(
+            "换个写法试试，或者只搜中文",
+            style = MaterialTheme.vikiType.b2,
+            color = c.textTertiary,
+            textAlign = TextAlign.Center,
+        )
+        // 次级操作走文字链接，不占一个带框按钮的分量；触控仍按 44dp 兜住
         Box(
             Modifier
                 .height(44.dp)
                 .clip(RoundedCornerShape(99.dp))
-                .background(c.surface)
-                .border(BorderStroke(1.6.dp, c.outline), RoundedCornerShape(99.dp))
                 .clickable(onClick = onClear)
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = 14.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text("清空搜索", style = MaterialTheme.vikiType.pill, color = c.primaryDark)

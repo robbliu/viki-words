@@ -258,14 +258,14 @@ private fun WeakStatCard(
                     .fillMaxWidth()
                     .clip(shape)
                     .background(colors.coralBg)
-                    .border(androidx.compose.foundation.BorderStroke(dims.borderThin, colors.coralBorder), shape)
+                    // v15-wrongbook：统计卡是纯粉底，没有外描边（底边靠下面那层硬阴影压住）
                     .padding(vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             WeakStatCell(due.toString(), "待复习", Modifier.weight(1f))
-            Box(Modifier.width(1.2.dp).height(56.dp).background(colors.coralBorder))
+            Box(Modifier.width(1.dp).height(56.dp).background(colors.coralBorder.copy(alpha = 0.45f)))
             WeakStatCell(graduated.toString(), "已毕业", Modifier.weight(1f))
-            Box(Modifier.width(1.2.dp).height(56.dp).background(colors.coralBorder))
+            Box(Modifier.width(1.dp).height(56.dp).background(colors.coralBorder.copy(alpha = 0.45f)))
             WeakStatCell(newThisWeek.toString(), "本周新进", Modifier.weight(1f))
         }
     }
