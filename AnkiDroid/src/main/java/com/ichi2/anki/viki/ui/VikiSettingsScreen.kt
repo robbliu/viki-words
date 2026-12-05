@@ -7,8 +7,12 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -21,13 +25,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -41,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -79,6 +84,8 @@ private data class OptionRequest(
     val labels: Array<String>,
     val current: String,
     val onPick: (String) -> Unit,
+    /** 弹层副标题：直接用设置行那句说明，弹层里不用再猜这个选项影响什么（v15-sheet-option） */
+    val summary: String = "",
 )
 
 /**
@@ -137,18 +144,19 @@ fun VikiSettingsScreen(
             key: String,
             fallback: String,
             gated: Boolean,
+            summary: String = "",
         ) {
             val values = ctx.resources.getStringArray(valuesRes)
             val labels = ctx.resources.getStringArray(labelsRes)
             val current = prefs.getString(key, fallback) ?: fallback
             optionRequest =
-                OptionRequest(title, values, labels, current) { picked ->
+                OptionRequest(title, values, labels, current, { picked ->
                     if (gated) {
                         withParentPin { putString(key, picked) }
                     } else {
                         putString(key, picked)
                     }
-                }
+                }, summary)
         }
 
         fun openOptionsRaw(
@@ -156,9 +164,10 @@ fun VikiSettingsScreen(
             values: List<String>,
             labels: List<String>,
             current: String,
+            summary: String = "",
             onPick: (String) -> Unit,
         ) {
-            optionRequest = OptionRequest(title, values.toTypedArray(), labels.toTypedArray(), current, onPick)
+            optionRequest = OptionRequest(title, values.toTypedArray(), labels.toTypedArray(), current, onPick, summary)
         }
 
         val streak = remember(revision) { WordReport.unknownStreak(ctx) }
@@ -207,6 +216,7 @@ fun VikiSettingsScreen(
                             PRESET_KEY,
                             "standard",
                             gated = true,
+                            summary = ctx.getString(R.string.viki_deck_preset_summary),
                         )
                     },
                     RowSpec(
@@ -220,6 +230,7 @@ fun VikiSettingsScreen(
                                 listOf("3", "5", "7", "10", "14", "21"),
                                 listOf("3 个", "5 个", "7 个（1 组）", "10 个", "14 个（2 组）", "21 个（3 组）"),
                                 vikiGoalNew(ctx).toString(),
+                                summary = "改了会同步 Anki 的每日新词上限",
                             ) { picked ->
                                 val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
                                 setVikiGoalNew(ctx, n)
@@ -240,6 +251,7 @@ fun VikiSettingsScreen(
                                 listOf("10", "20", "30", "40", "0"),
                                 listOf("10 个", "20 个", "30 个", "40 个", "不限"),
                                 vikiGoalReview(ctx).toString(),
+                                summary = "按词数算：到期太多只清这么多个",
                             ) { picked ->
                                 setVikiGoalReview(ctx, picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT)
                                 revision++
@@ -264,6 +276,7 @@ fun VikiSettingsScreen(
                             BATCH_SIZE_KEY,
                             "7",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_batch_size_summary),
                         )
                     },
                     // 从「声音与显示」挪过来：它管的是学习时的行为，不是显示（用户定：只挪不换）
@@ -295,6 +308,7 @@ fun VikiSettingsScreen(
                             QUIZ_COUNT_KEY,
                             "10",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_quiz_count_summary),
                         )
                     },
                     RowSpec(
@@ -315,6 +329,7 @@ fun VikiSettingsScreen(
                             OPTION_COUNT_KEY,
                             "4",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_option_count_summary),
                         )
                     },
                     RowSpec(
@@ -335,6 +350,7 @@ fun VikiSettingsScreen(
                             WEAK_LIMIT_KEY,
                             "2",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_weak_limit_summary),
                         )
                     },
                     RowSpec(
@@ -355,6 +371,7 @@ fun VikiSettingsScreen(
                             WEAK_BATCH_KEY,
                             "10",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_weak_batch_summary),
                         )
                     },
                     RowSpec(
@@ -375,6 +392,7 @@ fun VikiSettingsScreen(
                             QUIZ_LEVEL_KEY,
                             "standard",
                             gated = false,
+                            summary = "入门只认读，标准要拼写，挑战要听写",
                         )
                     },
                 )
@@ -406,6 +424,7 @@ fun VikiSettingsScreen(
                             ACCENT_KEY,
                             "us",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_voice_accent_summary),
                         )
                     },
                     RowSpec(
@@ -420,6 +439,7 @@ fun VikiSettingsScreen(
                             RATE_KEY,
                             "1.0",
                             gated = false,
+                            summary = ctx.getString(R.string.viki_speech_rate_summary),
                         )
                     },
                     RowSpec(
@@ -1036,36 +1056,88 @@ private fun OptionDialog(
     onPicked: (String) -> Unit,
 ) {
     var selected by remember { mutableStateOf(request.current) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = request.title, style = MaterialTheme.vikiType.h5) },
-        text = {
-            Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
-                request.values.forEachIndexed { index, value ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable { selected = value }
-                                .padding(vertical = 4.dp),
+    val c = MaterialTheme.vikiColors
+    VikiDialogCard(onDismissRequest = onDismiss, widthFraction = 0.76f, alignStart = true) {
+        Text(
+            request.title,
+            style = MaterialTheme.vikiType.h5.copy(fontSize = 20.5.sp, fontWeight = FontWeight.ExtraBold),
+            color = c.textPrimary,
+        )
+        if (request.summary.isNotEmpty()) {
+            Spacer(Modifier.height(5.dp))
+            Text(
+                request.summary,
+                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.sp),
+                color = c.textSecondary,
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+            request.values.forEachIndexed { index, value ->
+                val checked = selected == value
+                val rowShape = RoundedCornerShape(16.dp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .clip(rowShape)
+                            .then(
+                                if (checked) {
+                                    Modifier
+                                        .background(c.exampleBg)
+                                        .border(BorderStroke(1.8.dp, c.outlineStrong), rowShape)
+                                } else {
+                                    Modifier
+                                },
+                            ).clickable { selected = value }
+                            .padding(horizontal = if (checked) 14.dp else 2.dp),
+                ) {
+                    // 自绘 radio：26 外圈 + 13 内点（M3 默认偏小，v15 是 28/14 的粗环）
+                    Box(
+                        Modifier
+                            .size(26.dp)
+                            .clip(RoundedCornerShape(99.dp))
+                            .border(
+                                BorderStroke(2.dp, if (checked) c.primary else Color(0xFFE3CDBA)),
+                                RoundedCornerShape(99.dp),
+                            ),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        RadioButton(selected = selected == value, onClick = { selected = value })
-                        Text(text = request.labels[index], style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp))
+                        if (checked) {
+                            Box(Modifier.size(13.dp).clip(RoundedCornerShape(99.dp)).background(c.primary))
+                        }
+                    }
+                    Spacer(Modifier.width(14.dp))
+                    Text(
+                        request.labels[index],
+                        style =
+                            MaterialTheme.vikiType.b1.copy(
+                                fontSize = 16.5.sp,
+                                fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold,
+                            ),
+                        color = if (checked) c.primary else c.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (value == request.current) {
+                        Text("现在用的", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = c.primary)
                     }
                 }
+                // 选中行自带底与描边，不再压线；其余行之间一条细线
+                if (!checked && index < request.values.lastIndex && request.values[index + 1] != request.current) {
+                    VikiHairLine()
+                }
             }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onPicked(selected) },
-            ) { Text("确定", color = MaterialTheme.vikiColors.primary, fontWeight = FontWeight.Bold) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
-        },
-        containerColor = MaterialTheme.vikiColors.surface,
-    )
+        }
+        Spacer(Modifier.height(20.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            VikiDialogButton("取消", primary = false, modifier = Modifier.weight(0.8f), onClick = onDismiss)
+            VikiDialogButton("确定", primary = true, modifier = Modifier.weight(1f), onClick = { onPicked(selected) })
+        }
+    }
 }
 
 private fun themeRequest(ctx: Context): OptionRequest {
@@ -1073,10 +1145,17 @@ private fun themeRequest(ctx: Context): OptionRequest {
     val values = ctx.resources.getStringArray(R.array.viki_theme_values)
     val labels = ctx.resources.getStringArray(R.array.app_theme_labels)
     val current = prefs.getString(APP_THEME_KEY, "0") ?: "0"
-    return OptionRequest("深色模式", values, labels, current) { picked ->
-        prefs.edit().putString(APP_THEME_KEY, picked).apply()
-        (ctx as? Activity)?.recreate()
-    }
+    return OptionRequest(
+        "深色模式",
+        values,
+        labels,
+        current,
+        onPick = { picked ->
+            prefs.edit().putString(APP_THEME_KEY, picked).apply()
+            (ctx as? Activity)?.recreate()
+        },
+        summary = "只切明暗，暖橙主色不变",
+    )
 }
 
 private fun labelFor(

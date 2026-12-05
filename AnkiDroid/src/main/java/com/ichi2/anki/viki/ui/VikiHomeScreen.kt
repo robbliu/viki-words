@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -126,33 +127,47 @@ fun VikiHomeScreen(
 
     if (newBadges.isNotEmpty()) {
         VikiDialogCard(onDismissRequest = onDismissNewBadges) {
-            Text("新徽章", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
-            Spacer(Modifier.height(10.dp))
-            Box(
-                Modifier
-                    .size(100.dp)
-                    .clip(RoundedCornerShape(99.dp))
-                    .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(58.dp))
-            }
+            Text(
+                "新徽章",
+                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold),
+                color = c.primary,
+            )
             Spacer(Modifier.height(12.dp))
+            // 96dp 圆章 + 4dp 下沿硬阴影（v15-dialog-badge：橙盘是贴地的一枚贴纸，不是发光球）
+            Box(Modifier.padding(bottom = 4.dp)) {
+                Box(
+                    Modifier
+                        .size(96.dp)
+                        .offset(y = 4.dp)
+                        .clip(RoundedCornerShape(99.dp))
+                        .background(c.primaryDark),
+                )
+                Box(
+                    Modifier
+                        .size(96.dp)
+                        .clip(RoundedCornerShape(99.dp))
+                        .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(56.dp))
+                }
+            }
+            Spacer(Modifier.height(14.dp))
             Text(
                 if (newBadges.size == 1) newBadges.first().title else "一次点亮 ${newBadges.size} 枚徽章",
-                style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp),
+                style = MaterialTheme.vikiType.h3.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold),
                 color = c.textPrimary,
                 textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Text(
                 newBadges.joinToString("、") { it.desc },
-                style = MaterialTheme.vikiType.b2,
+                style = MaterialTheme.vikiType.b2.copy(fontSize = 15.sp),
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(18.dp))
-            VikiPrimaryButton("收下", onDismissNewBadges, height = 62.dp)
+            Spacer(Modifier.height(20.dp))
+            VikiPrimaryButton("收下", onDismissNewBadges, height = 70.dp)
         }
     }
 }
