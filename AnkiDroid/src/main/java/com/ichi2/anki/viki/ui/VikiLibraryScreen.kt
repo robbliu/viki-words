@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -182,59 +183,56 @@ fun VikiLibraryScreen(
                                     contentPaddingH = 14.dp,
                                     contentPaddingV = 4.dp,
                                 ) {
-                                    // 换本箭头：视觉 20dp 就放在卡片右缘的 padding 里，触控 56dp 靠 offset 外溢过去。
-                                    // 关键——文字行右侧必须**固定让出 38dp**（= 箭头 20 + 两侧间隙），
-                                    // 否则箭头会压进文字可用宽度，把「我的词本」盖住（viki-1205-1738 就是这么翻车的）。
-                                    Box {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            modifier =
-                                                Modifier
-                                                    .heightIn(min = 56.dp)
-                                                    .clickable {
-                                                        if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
-                                                    }.padding(end = 38.dp),
+                                    // v15-books：这张卡没有右侧 ›（设计稿卡片本身就是入口），点卡进词本详情
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier =
+                                            Modifier
+                                                .heightIn(min = 56.dp)
+                                                .clickable {
+                                                    if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
+                                                },
+                                    ) {
+                                        VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 26.dp)
+                                        Column(
+                                            Modifier.weight(1f).padding(start = 8.dp),
+                                            verticalArrangement = Arrangement.spacedBy(1.5.dp),
                                         ) {
-                                            VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 26.dp)
-                                            Column(
-                                                Modifier.weight(1f).padding(start = 8.dp),
-                                                verticalArrangement = Arrangement.spacedBy(1.5.dp),
+                                            Text(
+                                                "我的词本",
+                                                style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                                                color = c.blueDark,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                            Text(
+                                                when {
+                                                    currentBook != null -> "${currentBook.words.size} 个词"
+                                                    wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
+                                                    wordbookCount > 0 -> "$wordbookCount 个词"
+                                                    else -> "还没收藏过词"
+                                                },
+                                                style = MaterialTheme.vikiType.b3,
+                                                color = c.blue.copy(alpha = 0.85f),
+                                                maxLines = 1,
+                                            )
+                                        }
+                                        // 多本时才提示可换：小「▾」比整条 › 轻，设计稿卡片右缘是空的
+                                        if (wordbooks.size > 1) {
+                                            Box(
+                                                Modifier
+                                                    .size(24.dp)
+                                                    .clip(CircleShape)
+                                                    .clickable { pickerOpen = true },
+                                                contentAlignment = Alignment.Center,
                                             ) {
-                                                Text(
-                                                    "我的词本",
-                                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
-                                                    color = c.blueDark,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                )
-                                                Text(
-                                                    when {
-                                                        currentBook != null -> "${currentBook.words.size} 个词"
-                                                        wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
-                                                        wordbookCount > 0 -> "$wordbookCount 个词"
-                                                        else -> "还没收藏过词"
-                                                    },
-                                                    style = MaterialTheme.vikiType.b3,
-                                                    color = c.blue.copy(alpha = 0.85f),
-                                                    maxLines = 1,
+                                                Icon(
+                                                    VikiIcons.chevron,
+                                                    contentDescription = "换一本",
+                                                    tint = c.blue.copy(alpha = 0.55f),
+                                                    modifier = Modifier.rotate(90f).size(16.dp),
                                                 )
                                             }
-                                        }
-                                        Box(
-                                            Modifier
-                                                .align(Alignment.CenterEnd)
-                                                .offset(x = 10.dp)
-                                                .requiredSize(56.dp)
-                                                .clip(CircleShape)
-                                                .clickable { pickerOpen = true },
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            Icon(
-                                                VikiIcons.chevron,
-                                                contentDescription = "换一本",
-                                                tint = c.blue,
-                                                modifier = Modifier.size(20.dp),
-                                            )
                                         }
                                     }
                                 }

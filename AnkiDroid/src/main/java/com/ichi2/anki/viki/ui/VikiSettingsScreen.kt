@@ -1057,7 +1057,8 @@ private fun OptionDialog(
 ) {
     var selected by remember { mutableStateOf(request.current) }
     val c = MaterialTheme.vikiColors
-    VikiDialogCard(onDismissRequest = onDismiss, widthFraction = 0.76f, alignStart = true) {
+    // v15-sheet-option：设置项弹层是贴底 sheet，不是居中卡片（居中版只在退出确认那类文字弹层用）
+    VikiBottomSheet(onDismissRequest = onDismiss) {
         Text(
             request.title,
             style = MaterialTheme.vikiType.h5.copy(fontSize = 20.5.sp, fontWeight = FontWeight.ExtraBold),
@@ -1134,8 +1135,8 @@ private fun OptionDialog(
             }
         }
         Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            VikiDialogButton("取消", primary = false, modifier = Modifier.weight(0.8f), onClick = onDismiss)
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            VikiDialogButton("取消", primary = false, modifier = Modifier.weight(1f), onClick = onDismiss)
             VikiDialogButton("确定", primary = true, modifier = Modifier.weight(1f), onClick = { onPicked(selected) })
         }
     }
