@@ -1120,9 +1120,9 @@ private fun OptionDialog(
                                 fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold,
                             ),
                         color = if (checked) c.primary else c.textPrimary,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
                     )
                     if (value == request.current) {
                         Text("现在用的", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = c.primary)
