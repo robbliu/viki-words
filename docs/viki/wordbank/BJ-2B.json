@@ -40,7 +40,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/spring-uk.mp3",
           "audio_us": "media/BJ-2B/audio/spring-us.mp3",
-          "image": "media/BJ-2B/images/spring.jpg"
+          "image": "media/BJ-2B/images/spring.jpg",
+          "form": "复数 springs"
         },
         {
           "id": "BJ-2B-u1-summer",
@@ -68,7 +69,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/summer-uk.mp3",
           "audio_us": "media/BJ-2B/audio/summer-us.mp3",
-          "image": "media/BJ-2B/images/summer.jpg"
+          "image": "media/BJ-2B/images/summer.jpg",
+          "form": "复数 summers"
         },
         {
           "id": "BJ-2B-u1-autumn",
@@ -96,7 +98,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/autumn-uk.mp3",
           "audio_us": "media/BJ-2B/audio/autumn-us.mp3",
-          "image": "media/BJ-2B/images/autumn.jpg"
+          "image": "media/BJ-2B/images/autumn.jpg",
+          "form": "复数 autumns"
         },
         {
           "id": "BJ-2B-u1-winter",
@@ -124,7 +127,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/winter-uk.mp3",
           "audio_us": "media/BJ-2B/audio/winter-us.mp3",
-          "image": "media/BJ-2B/images/winter.jpg"
+          "image": "media/BJ-2B/images/winter.jpg",
+          "form": "复数 winters"
         },
         {
           "id": "BJ-2B-u1-trees",
@@ -270,7 +274,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/rainy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/rainy-us.mp3",
-          "image": "media/BJ-2B/images/rainy.jpg"
+          "image": "media/BJ-2B/images/rainy.jpg",
+          "form": "比较级 rainier\n最高级 rainiest"
         },
         {
           "id": "BJ-2B-u2-sunny",
@@ -298,7 +303,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/sunny-uk.mp3",
           "audio_us": "media/BJ-2B/audio/sunny-us.mp3",
-          "image": "media/BJ-2B/images/sunny.jpg"
+          "image": "media/BJ-2B/images/sunny.jpg",
+          "form": "比较级 sunnier\n最高级 sunniest"
         },
         {
           "id": "BJ-2B-u2-windy",
@@ -326,7 +332,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/windy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/windy-us.mp3",
-          "image": "media/BJ-2B/images/windy.jpg"
+          "image": "media/BJ-2B/images/windy.jpg",
+          "form": "比较级 windier\n最高级 windiest"
         },
         {
           "id": "BJ-2B-u2-cloudy",
@@ -354,7 +361,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/cloudy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cloudy-us.mp3",
-          "image": "media/BJ-2B/images/cloudy.jpg"
+          "image": "media/BJ-2B/images/cloudy.jpg",
+          "form": "比较级 cloudier\n最高级 cloudiest"
         },
         {
           "id": "BJ-2B-u2-hot",
@@ -382,7 +390,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/hot-uk.mp3",
           "audio_us": "media/BJ-2B/audio/hot-us.mp3",
-          "image": "media/BJ-2B/images/hot.jpg"
+          "image": "media/BJ-2B/images/hot.jpg",
+          "form": "比较级 hotter\n最高级 hottest"
         },
         {
           "id": "BJ-2B-u2-cold",
@@ -410,7 +419,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/cold-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cold-us.mp3",
-          "image": "media/BJ-2B/images/cold.jpg"
+          "image": "media/BJ-2B/images/cold.jpg",
+          "form": "比较级 colder\n最高级 coldest"
         },
         {
           "id": "BJ-2B-u2-warm",
@@ -438,7 +448,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/warm-uk.mp3",
           "audio_us": "media/BJ-2B/audio/warm-us.mp3",
-          "image": "media/BJ-2B/images/warm.jpg"
+          "image": "media/BJ-2B/images/warm.jpg",
+          "form": "比较级 warmer\n最高级 warmest"
         },
         {
           "id": "BJ-2B-u2-cool",
@@ -466,7 +477,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/cool-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cool-us.mp3",
-          "image": "media/BJ-2B/images/cool.jpg"
+          "image": "media/BJ-2B/images/cool.jpg",
+          "form": "比较级 cooler\n最高级 coolest"
         },
         {
           "id": "BJ-2B-u2-snow",
@@ -522,7 +534,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/shirt-uk.mp3",
           "audio_us": "media/BJ-2B/audio/shirt-us.mp3",
-          "image": "media/BJ-2B/images/shirt.jpg"
+          "image": "media/BJ-2B/images/shirt.jpg",
+          "form": "复数 shirts"
         },
         {
           "id": "BJ-2B-u2-t-shirt",
@@ -550,7 +563,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/t_shirt-uk.mp3",
           "audio_us": "media/BJ-2B/audio/t_shirt-us.mp3",
-          "image": "media/BJ-2B/images/t_shirt.jpg"
+          "image": "media/BJ-2B/images/t_shirt.jpg",
+          "form": "复数 t-shirts"
         },
         {
           "id": "BJ-2B-u2-hat",
@@ -578,7 +592,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/hat-uk.mp3",
           "audio_us": "media/BJ-2B/audio/hat-us.mp3",
-          "image": "media/BJ-2B/images/hat.jpg"
+          "image": "media/BJ-2B/images/hat.jpg",
+          "form": "复数 hats"
         },
         {
           "id": "BJ-2B-u2-coat",
@@ -606,7 +621,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/coat-uk.mp3",
           "audio_us": "media/BJ-2B/audio/coat-us.mp3",
-          "image": "media/BJ-2B/images/coat.jpg"
+          "image": "media/BJ-2B/images/coat.jpg",
+          "form": "复数 coats"
         },
         {
           "id": "BJ-2B-u2-sweater",
@@ -634,7 +650,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/sweater-uk.mp3",
           "audio_us": "media/BJ-2B/audio/sweater-us.mp3",
-          "image": "media/BJ-2B/images/sweater.jpg"
+          "image": "media/BJ-2B/images/sweater.jpg",
+          "form": "复数 sweaters"
         }
       ]
     },
@@ -780,7 +797,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/may-uk.mp3",
           "audio_us": "media/BJ-2B/audio/may-us.mp3",
-          "image": "media/BJ-2B/images/may.jpg"
+          "image": "media/BJ-2B/images/may.jpg",
+          "form": "复数 mays"
         },
         {
           "id": "BJ-2B-u3-june",
@@ -1038,7 +1056,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/cake-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cake-us.mp3",
-          "image": "media/BJ-2B/images/cake.jpg"
+          "image": "media/BJ-2B/images/cake.jpg",
+          "form": "复数 cakes"
         },
         {
           "id": "BJ-2B-u4-birthday cake",
@@ -1094,7 +1113,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/card-uk.mp3",
           "audio_us": "media/BJ-2B/audio/card-us.mp3",
-          "image": "media/BJ-2B/images/card.jpg"
+          "image": "media/BJ-2B/images/card.jpg",
+          "form": "复数 cards"
         },
         {
           "id": "BJ-2B-u4-mum",
@@ -1122,7 +1142,8 @@
           ],
           "audio_uk": "media/BJ-2B/audio/mum-uk.mp3",
           "audio_us": "media/BJ-2B/audio/mum-us.mp3",
-          "image": "media/BJ-2B/images/mum.jpg"
+          "image": "media/BJ-2B/images/mum.jpg",
+          "form": "复数 mums"
         }
       ]
     },

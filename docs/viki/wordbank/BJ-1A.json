@@ -66,7 +66,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/school-uk.mp3",
           "audio_us": "media/BJ-1A/audio/school-us.mp3",
-          "image": "media/BJ-1A/images/school.jpg"
+          "image": "media/BJ-1A/images/school.jpg",
+          "form": "复数 schools"
         },
         {
           "id": "BJ-1A-u1-boys",
@@ -203,7 +204,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/classroom-uk.mp3",
           "audio_us": "media/BJ-1A/audio/classroom-us.mp3",
-          "image": "media/BJ-1A/images/classroom.jpg"
+          "image": "media/BJ-1A/images/classroom.jpg",
+          "form": "复数 classrooms"
         },
         {
           "id": "BJ-1A-u1-ruler",
@@ -230,7 +232,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/ruler-uk.mp3",
           "audio_us": "media/BJ-1A/audio/ruler-us.mp3",
-          "image": "media/BJ-1A/images/ruler.jpg"
+          "image": "media/BJ-1A/images/ruler.jpg",
+          "form": "复数 rulers"
         },
         {
           "id": "BJ-1A-u1-book",
@@ -257,7 +260,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/book-uk.mp3",
           "audio_us": "media/BJ-1A/audio/book-us.mp3",
-          "image": "media/BJ-1A/images/book.jpg"
+          "image": "media/BJ-1A/images/book.jpg",
+          "form": "复数 books"
         },
         {
           "id": "BJ-1A-u1-pencil box",
@@ -311,7 +315,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/schoolbag-uk.mp3",
           "audio_us": "media/BJ-1A/audio/schoolbag-us.mp3",
-          "image": "media/BJ-1A/images/schoolbag.jpg"
+          "image": "media/BJ-1A/images/schoolbag.jpg",
+          "form": "复数 schoolbags"
         },
         {
           "id": "BJ-1A-u1-pencil",
@@ -338,7 +343,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/pencil-uk.mp3",
           "audio_us": "media/BJ-1A/audio/pencil-us.mp3",
-          "image": "media/BJ-1A/images/pencil.jpg"
+          "image": "media/BJ-1A/images/pencil.jpg",
+          "form": "复数 pencils"
         },
         {
           "id": "BJ-1A-u1-eraser",
@@ -365,7 +371,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/eraser-uk.mp3",
           "audio_us": "media/BJ-1A/audio/eraser-us.mp3",
-          "image": "media/BJ-1A/images/eraser.jpg"
+          "image": "media/BJ-1A/images/eraser.jpg",
+          "form": "复数 erasers"
         },
         {
           "id": "BJ-1A-u1-family",
@@ -392,7 +399,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/family-uk.mp3",
           "audio_us": "media/BJ-1A/audio/family-us.mp3",
-          "image": "media/BJ-1A/images/family.jpg"
+          "image": "media/BJ-1A/images/family.jpg",
+          "form": "复数 families"
         },
         {
           "id": "BJ-1A-u1-grandma",
@@ -421,7 +429,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/grandma-uk.mp3",
           "audio_us": "media/BJ-1A/audio/grandma-us.mp3",
-          "image": "media/BJ-1A/images/grandma.jpg"
+          "image": "media/BJ-1A/images/grandma.jpg",
+          "form": "复数 grandmas"
         },
         {
           "id": "BJ-1A-u1-grandpa",
@@ -450,7 +459,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/grandpa-uk.mp3",
           "audio_us": "media/BJ-1A/audio/grandpa-us.mp3",
-          "image": "media/BJ-1A/images/grandpa.jpg"
+          "image": "media/BJ-1A/images/grandpa.jpg",
+          "form": "复数 grandpas"
         },
         {
           "id": "BJ-1A-u1-mother",
@@ -478,7 +488,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/mother-uk.mp3",
           "audio_us": "media/BJ-1A/audio/mother-us.mp3",
-          "image": "media/BJ-1A/images/mother.jpg"
+          "image": "media/BJ-1A/images/mother.jpg",
+          "form": "复数 mothers"
         },
         {
           "id": "BJ-1A-u1-father",
@@ -506,7 +517,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/father-uk.mp3",
           "audio_us": "media/BJ-1A/audio/father-us.mp3",
-          "image": "media/BJ-1A/images/father.jpg"
+          "image": "media/BJ-1A/images/father.jpg",
+          "form": "复数 fathers"
         },
         {
           "id": "BJ-1A-u1-sister",
@@ -533,7 +545,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/sister-uk.mp3",
           "audio_us": "media/BJ-1A/audio/sister-us.mp3",
-          "image": "media/BJ-1A/images/sister.jpg"
+          "image": "media/BJ-1A/images/sister.jpg",
+          "form": "复数 sisters"
         },
         {
           "id": "BJ-1A-u1-brother",
@@ -560,7 +573,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/brother-uk.mp3",
           "audio_us": "media/BJ-1A/audio/brother-us.mp3",
-          "image": "media/BJ-1A/images/brother.jpg"
+          "image": "media/BJ-1A/images/brother.jpg",
+          "form": "复数 brothers"
         },
         {
           "id": "BJ-1A-u1-fish",
@@ -587,7 +601,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/fish-uk.mp3",
           "audio_us": "media/BJ-1A/audio/fish-us.mp3",
-          "image": "media/BJ-1A/images/fish.jpg"
+          "image": "media/BJ-1A/images/fish.jpg",
+          "form": "复数 fish"
         },
         {
           "id": "BJ-1A-u1-jiaozi",
@@ -614,7 +629,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/jiaozi-uk.mp3",
           "audio_us": "media/BJ-1A/audio/jiaozi-us.mp3",
-          "image": "media/BJ-1A/images/jiaozi.jpg"
+          "image": "media/BJ-1A/images/jiaozi.jpg",
+          "form": "复数 jiaozis"
         },
         {
           "id": "BJ-1A-u1-happy chinese new year",
@@ -695,7 +711,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/face-uk.mp3",
           "audio_us": "media/BJ-1A/audio/face-us.mp3",
-          "image": "media/BJ-1A/images/face.jpg"
+          "image": "media/BJ-1A/images/face.jpg",
+          "form": "复数 faces"
         },
         {
           "id": "BJ-1A-u1-eyes",
@@ -749,7 +766,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/nose-uk.mp3",
           "audio_us": "media/BJ-1A/audio/nose-us.mp3",
-          "image": "media/BJ-1A/images/nose.jpg"
+          "image": "media/BJ-1A/images/nose.jpg",
+          "form": "复数 noses"
         },
         {
           "id": "BJ-1A-u1-mouth",
@@ -776,7 +794,8 @@
           ],
           "audio_uk": "media/BJ-1A/audio/mouth-uk.mp3",
           "audio_us": "media/BJ-1A/audio/mouth-us.mp3",
-          "image": "media/BJ-1A/images/mouth.jpg"
+          "image": "media/BJ-1A/images/mouth.jpg",
+          "form": "复数 mouths"
         }
       ]
     }

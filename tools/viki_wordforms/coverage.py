@@ -52,6 +52,11 @@ def main():
     print(f"词表条目 {len(words)}：单词 {len(single)}，词组 {len(phrases)}")
     print(f"已有词形变化数据（word_forms.json）：{len(form_words)} 词，其中在词表内 {len(covered)}")
     print(f"单词覆盖率 {100 * len(covered) / max(1, len(single)):.1f}%；待补 {len(missing)} 个")
+
+    # 词表 json 里已回填的 form / collocation / confusable
+    for field in ("form", "collocation", "confusable"):
+        n = sum(1 for w in words.values() if w.get(field))
+        print(f"词表内已填 {field}: {n} / {len(words)}")
     if args.out:
         open(args.out, "w").write("\n".join(missing) + "\n")
         print(f"待补清单写入 {args.out}")

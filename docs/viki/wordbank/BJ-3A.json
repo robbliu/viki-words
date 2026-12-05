@@ -97,7 +97,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/name-uk.mp3",
           "audio_us": "media/BJ-3A/audio/name-us.mp3",
-          "image": "media/BJ-3A/images/name.jpg"
+          "image": "media/BJ-3A/images/name.jpg",
+          "form": "复数 names"
         },
         {
           "id": "BJ-3A-u1-nice",
@@ -126,7 +127,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/nice-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nice-us.mp3",
-          "image": "media/BJ-3A/images/nice.jpg"
+          "image": "media/BJ-3A/images/nice.jpg",
+          "form": "比较级 nicer\n最高级 nicest"
         },
         {
           "id": "BJ-3A-u1-meet",
@@ -155,7 +157,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/meet-uk.mp3",
           "audio_us": "media/BJ-3A/audio/meet-us.mp3",
-          "image": "media/BJ-3A/images/meet.jpg"
+          "image": "media/BJ-3A/images/meet.jpg",
+          "form": "三单 meets\n过去式 met\n现在分词 meeting"
         },
         {
           "id": "BJ-3A-u1-from",
@@ -298,7 +301,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/good-uk.mp3",
           "audio_us": "media/BJ-3A/audio/good-us.mp3",
-          "image": "media/BJ-3A/images/good.jpg"
+          "image": "media/BJ-3A/images/good.jpg",
+          "form": "比较级 better\n最高级 best"
         },
         {
           "id": "BJ-3A-u1-morning",
@@ -327,7 +331,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/morning-uk.mp3",
           "audio_us": "media/BJ-3A/audio/morning-us.mp3",
-          "image": "media/BJ-3A/images/morning.jpg"
+          "image": "media/BJ-3A/images/morning.jpg",
+          "form": "复数 mornings"
         },
         {
           "id": "BJ-3A-u1-miss",
@@ -357,7 +362,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/miss-uk.mp3",
           "audio_us": "media/BJ-3A/audio/miss-us.mp3",
-          "image": "media/BJ-3A/images/miss.jpg"
+          "image": "media/BJ-3A/images/miss.jpg",
+          "form": "复数 misses"
         },
         {
           "id": "BJ-3A-u1-how",
@@ -416,7 +422,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/fine-uk.mp3",
           "audio_us": "media/BJ-3A/audio/fine-us.mp3",
-          "image": "media/BJ-3A/images/fine.jpg"
+          "image": "media/BJ-3A/images/fine.jpg",
+          "form": "比较级 finer\n最高级 finest"
         },
         {
           "id": "BJ-3A-u1-afternoon",
@@ -444,7 +451,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/afternoon-uk.mp3",
           "audio_us": "media/BJ-3A/audio/afternoon-us.mp3",
-          "image": "media/BJ-3A/images/afternoon.jpg"
+          "image": "media/BJ-3A/images/afternoon.jpg",
+          "form": "复数 afternoons"
         },
         {
           "id": "BJ-3A-u1-mr",
@@ -500,7 +508,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/friend-uk.mp3",
           "audio_us": "media/BJ-3A/audio/friend-us.mp3",
-          "image": "media/BJ-3A/images/friend.jpg"
+          "image": "media/BJ-3A/images/friend.jpg",
+          "form": "复数 friends"
         },
         {
           "id": "BJ-3A-u1-help",
@@ -528,7 +537,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/help-uk.mp3",
           "audio_us": "media/BJ-3A/audio/help-us.mp3",
-          "image": "media/BJ-3A/images/help.jpg"
+          "image": "media/BJ-3A/images/help.jpg",
+          "form": "三单 helps\n过去式 helped\n现在分词 helping"
         },
         {
           "id": "BJ-3A-u1-evening",
@@ -556,7 +566,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/evening-uk.mp3",
           "audio_us": "media/BJ-3A/audio/evening-us.mp3",
-          "image": "media/BJ-3A/images/evening.jpg"
+          "image": "media/BJ-3A/images/evening.jpg",
+          "form": "复数 evenings"
         },
         {
           "id": "BJ-3A-u1-night",
@@ -584,7 +595,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/night-uk.mp3",
           "audio_us": "media/BJ-3A/audio/night-us.mp3",
-          "image": "media/BJ-3A/images/night.jpg"
+          "image": "media/BJ-3A/images/night.jpg",
+          "form": "复数 nights"
         },
         {
           "id": "BJ-3A-u1-class",
@@ -612,7 +624,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/class-uk.mp3",
           "audio_us": "media/BJ-3A/audio/class-us.mp3",
-          "image": "media/BJ-3A/images/class.jpg"
+          "image": "media/BJ-3A/images/class.jpg",
+          "form": "复数 classes"
         },
         {
           "id": "BJ-3A-u1-there",
@@ -669,7 +682,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/hen-uk.mp3",
           "audio_us": "media/BJ-3A/audio/hen-us.mp3",
-          "image": "media/BJ-3A/images/hen.jpg"
+          "image": "media/BJ-3A/images/hen.jpg",
+          "form": "复数 hens"
         },
         {
           "id": "BJ-3A-u1-sheep",
@@ -697,7 +711,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/sheep-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sheep-us.mp3",
-          "image": "media/BJ-3A/images/sheep.jpg"
+          "image": "media/BJ-3A/images/sheep.jpg",
+          "form": "复数 sheep"
         },
         {
           "id": "BJ-3A-u1-goodbye",
@@ -753,7 +768,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/tall-uk.mp3",
           "audio_us": "media/BJ-3A/audio/tall-us.mp3",
-          "image": "media/BJ-3A/images/tall.jpg"
+          "image": "media/BJ-3A/images/tall.jpg",
+          "form": "比较级 taller\n最高级 tallest"
         },
         {
           "id": "BJ-3A-u1-show",
@@ -783,7 +799,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/show-uk.mp3",
           "audio_us": "media/BJ-3A/audio/show-us.mp3",
-          "image": "media/BJ-3A/images/show.jpg"
+          "image": "media/BJ-3A/images/show.jpg",
+          "form": "三单 shows\n过去式 showed\n现在分词 showing"
         },
         {
           "id": "BJ-3A-u1-everywhere",
@@ -840,7 +857,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/brother-uk.mp3",
           "audio_us": "media/BJ-3A/audio/brother-us.mp3",
-          "image": "media/BJ-3A/images/brother.jpg"
+          "image": "media/BJ-3A/images/brother.jpg",
+          "form": "复数 brothers"
         },
         {
           "id": "BJ-3A-u1-she",
@@ -896,7 +914,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/teacher-uk.mp3",
           "audio_us": "media/BJ-3A/audio/teacher-us.mp3",
-          "image": "media/BJ-3A/images/teacher.jpg"
+          "image": "media/BJ-3A/images/teacher.jpg",
+          "form": "复数 teachers"
         }
       ]
     },
@@ -930,7 +949,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/new-uk.mp3",
           "audio_us": "media/BJ-3A/audio/new-us.mp3",
-          "image": "media/BJ-3A/images/new.jpg"
+          "image": "media/BJ-3A/images/new.jpg",
+          "form": "比较级 newer\n最高级 newest"
         },
         {
           "id": "BJ-3A-u2-many",
@@ -1099,7 +1119,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/pencil-uk.mp3",
           "audio_us": "media/BJ-3A/audio/pencil-us.mp3",
-          "image": "media/BJ-3A/images/pencil.jpg"
+          "image": "media/BJ-3A/images/pencil.jpg",
+          "form": "复数 pencils"
         },
         {
           "id": "BJ-3A-u2-old",
@@ -1128,7 +1149,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/old-uk.mp3",
           "audio_us": "media/BJ-3A/audio/old-us.mp3",
-          "image": "media/BJ-3A/images/old.jpg"
+          "image": "media/BJ-3A/images/old.jpg",
+          "form": "比较级 older\n最高级 oldest"
         },
         {
           "id": "BJ-3A-u2-seven",
@@ -1212,7 +1234,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/nine-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nine-us.mp3",
-          "image": "media/BJ-3A/images/nine.jpg"
+          "image": "media/BJ-3A/images/nine.jpg",
+          "form": "复数 nines"
         },
         {
           "id": "BJ-3A-u2-yes",
@@ -1269,7 +1292,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/sit-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sit-us.mp3",
-          "image": "media/BJ-3A/images/sit.jpg"
+          "image": "media/BJ-3A/images/sit.jpg",
+          "form": "三单 sits\n过去式 sat\n现在分词 sitting"
         },
         {
           "id": "BJ-3A-u2-four",
@@ -1353,7 +1377,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/basketball-uk.mp3",
           "audio_us": "media/BJ-3A/audio/basketball-us.mp3",
-          "image": "media/BJ-3A/images/basketball.jpg"
+          "image": "media/BJ-3A/images/basketball.jpg",
+          "form": "复数 basketballs"
         },
         {
           "id": "BJ-3A-u2-ten",
@@ -1465,7 +1490,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/star-uk.mp3",
           "audio_us": "media/BJ-3A/audio/star-us.mp3",
-          "image": "media/BJ-3A/images/star.jpg"
+          "image": "media/BJ-3A/images/star.jpg",
+          "form": "复数 stars"
         },
         {
           "id": "BJ-3A-u2-thirteen",
@@ -1551,7 +1577,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/great-uk.mp3",
           "audio_us": "media/BJ-3A/audio/great-us.mp3",
-          "image": "media/BJ-3A/images/great.jpg"
+          "image": "media/BJ-3A/images/great.jpg",
+          "form": "比较级 greater\n最高级 greatest"
         },
         {
           "id": "BJ-3A-u2-fifteen",
@@ -1613,7 +1640,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/panda-uk.mp3",
           "audio_us": "media/BJ-3A/audio/panda-us.mp3",
-          "image": "media/BJ-3A/images/panda.jpg"
+          "image": "media/BJ-3A/images/panda.jpg",
+          "form": "复数 pandas"
         },
         {
           "id": "BJ-3A-u3-family",
@@ -1641,7 +1669,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/family-uk.mp3",
           "audio_us": "media/BJ-3A/audio/family-us.mp3",
-          "image": "media/BJ-3A/images/family.jpg"
+          "image": "media/BJ-3A/images/family.jpg",
+          "form": "复数 families"
         },
         {
           "id": "BJ-3A-u3-duck",
@@ -1669,7 +1698,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/duck-uk.mp3",
           "audio_us": "media/BJ-3A/audio/duck-us.mp3",
-          "image": "media/BJ-3A/images/duck.jpg"
+          "image": "media/BJ-3A/images/duck.jpg",
+          "form": "复数 ducks"
         },
         {
           "id": "BJ-3A-u3-cow",
@@ -1697,7 +1727,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/cow-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cow-us.mp3",
-          "image": "media/BJ-3A/images/cow.jpg"
+          "image": "media/BJ-3A/images/cow.jpg",
+          "form": "复数 cows"
         },
         {
           "id": "BJ-3A-u3-horse",
@@ -1725,7 +1756,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/horse-uk.mp3",
           "audio_us": "media/BJ-3A/audio/horse-us.mp3",
-          "image": "media/BJ-3A/images/horse.jpg"
+          "image": "media/BJ-3A/images/horse.jpg",
+          "form": "复数 horses"
         },
         {
           "id": "BJ-3A-u3-cute",
@@ -1753,7 +1785,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/cute-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cute-us.mp3",
-          "image": "media/BJ-3A/images/cute.jpg"
+          "image": "media/BJ-3A/images/cute.jpg",
+          "form": "比较级 cuter\n最高级 cutest"
         },
         {
           "id": "BJ-3A-u3-that",
@@ -1810,7 +1843,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/big-uk.mp3",
           "audio_us": "media/BJ-3A/audio/big-us.mp3",
-          "image": "media/BJ-3A/images/big.jpg"
+          "image": "media/BJ-3A/images/big.jpg",
+          "form": "比较级 bigger\n最高级 biggest"
         },
         {
           "id": "BJ-3A-u3-elephant",
@@ -1838,7 +1872,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/elephant-uk.mp3",
           "audio_us": "media/BJ-3A/audio/elephant-us.mp3",
-          "image": "media/BJ-3A/images/elephant.jpg"
+          "image": "media/BJ-3A/images/elephant.jpg",
+          "form": "复数 elephants"
         },
         {
           "id": "BJ-3A-u3-ear",
@@ -1866,7 +1901,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/ear-uk.mp3",
           "audio_us": "media/BJ-3A/audio/ear-us.mp3",
-          "image": "media/BJ-3A/images/ear.jpg"
+          "image": "media/BJ-3A/images/ear.jpg",
+          "form": "复数 ears"
         },
         {
           "id": "BJ-3A-u3-long",
@@ -1894,7 +1930,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/long-uk.mp3",
           "audio_us": "media/BJ-3A/audio/long-us.mp3",
-          "image": "media/BJ-3A/images/long.jpg"
+          "image": "media/BJ-3A/images/long.jpg",
+          "form": "比较级 longer\n最高级 longest"
         },
         {
           "id": "BJ-3A-u3-nose",
@@ -1922,7 +1959,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/nose-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nose-us.mp3",
-          "image": "media/BJ-3A/images/nose.jpg"
+          "image": "media/BJ-3A/images/nose.jpg",
+          "form": "复数 noses"
         },
         {
           "id": "BJ-3A-u3-lion",
@@ -1950,7 +1988,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/lion-uk.mp3",
           "audio_us": "media/BJ-3A/audio/lion-us.mp3",
-          "image": "media/BJ-3A/images/lion.jpg"
+          "image": "media/BJ-3A/images/lion.jpg",
+          "form": "复数 lions"
         },
         {
           "id": "BJ-3A-u3-tiger",
@@ -1978,7 +2017,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/tiger-uk.mp3",
           "audio_us": "media/BJ-3A/audio/tiger-us.mp3",
-          "image": "media/BJ-3A/images/tiger.jpg"
+          "image": "media/BJ-3A/images/tiger.jpg",
+          "form": "复数 tigers"
         },
         {
           "id": "BJ-3A-u3-cat",
@@ -2006,7 +2046,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/cat-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cat-us.mp3",
-          "image": "media/BJ-3A/images/cat.jpg"
+          "image": "media/BJ-3A/images/cat.jpg",
+          "form": "复数 cats"
         },
         {
           "id": "BJ-3A-u3-bird",
@@ -2034,7 +2075,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/bird-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bird-us.mp3",
-          "image": "media/BJ-3A/images/bird.jpg"
+          "image": "media/BJ-3A/images/bird.jpg",
+          "form": "复数 birds"
         },
         {
           "id": "BJ-3A-u3-take care of",
@@ -2091,7 +2133,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/pet-uk.mp3",
           "audio_us": "media/BJ-3A/audio/pet-us.mp3",
-          "image": "media/BJ-3A/images/pet.jpg"
+          "image": "media/BJ-3A/images/pet.jpg",
+          "form": "复数 pets"
         },
         {
           "id": "BJ-3A-u3-tail",
@@ -2119,7 +2162,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/tail-uk.mp3",
           "audio_us": "media/BJ-3A/audio/tail-us.mp3",
-          "image": "media/BJ-3A/images/tail.jpg"
+          "image": "media/BJ-3A/images/tail.jpg",
+          "form": "复数 tails"
         },
         {
           "id": "BJ-3A-u3-beautiful",
@@ -2147,7 +2191,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/beautiful-uk.mp3",
           "audio_us": "media/BJ-3A/audio/beautiful-us.mp3",
-          "image": "media/BJ-3A/images/beautiful.jpg"
+          "image": "media/BJ-3A/images/beautiful.jpg",
+          "form": "比较级 more beautiful\n最高级 most beautiful"
         },
         {
           "id": "BJ-3A-u3-neck",
@@ -2175,7 +2220,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/neck-uk.mp3",
           "audio_us": "media/BJ-3A/audio/neck-us.mp3",
-          "image": "media/BJ-3A/images/neck.jpg"
+          "image": "media/BJ-3A/images/neck.jpg",
+          "form": "复数 necks"
         },
         {
           "id": "BJ-3A-u3-arm",
@@ -2204,7 +2250,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/arm-uk.mp3",
           "audio_us": "media/BJ-3A/audio/arm-us.mp3",
-          "image": "media/BJ-3A/images/arm.jpg"
+          "image": "media/BJ-3A/images/arm.jpg",
+          "form": "复数 arms"
         },
         {
           "id": "BJ-3A-u3-wing",
@@ -2232,7 +2279,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/wing-uk.mp3",
           "audio_us": "media/BJ-3A/audio/wing-us.mp3",
-          "image": "media/BJ-3A/images/wing.jpg"
+          "image": "media/BJ-3A/images/wing.jpg",
+          "form": "复数 wings"
         },
         {
           "id": "BJ-3A-u3-bear",
@@ -2260,7 +2308,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/bear-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bear-us.mp3",
-          "image": "media/BJ-3A/images/bear.jpg"
+          "image": "media/BJ-3A/images/bear.jpg",
+          "form": "复数 bears"
         }
       ]
     },
@@ -2294,7 +2343,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/school-uk.mp3",
           "audio_us": "media/BJ-3A/audio/school-us.mp3",
-          "image": "media/BJ-3A/images/school.jpg"
+          "image": "media/BJ-3A/images/school.jpg",
+          "form": "复数 schools"
         },
         {
           "id": "BJ-3A-u4-can",
@@ -2323,7 +2373,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/can-uk.mp3",
           "audio_us": "media/BJ-3A/audio/can-us.mp3",
-          "image": "media/BJ-3A/images/can.jpg"
+          "image": "media/BJ-3A/images/can.jpg",
+          "form": "三单 cans\n过去式 could\n现在分词 canning"
         },
         {
           "id": "BJ-3A-u4-do",
@@ -2353,7 +2404,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/do-uk.mp3",
           "audio_us": "media/BJ-3A/audio/do-us.mp3",
-          "image": "media/BJ-3A/images/do.jpg"
+          "image": "media/BJ-3A/images/do.jpg",
+          "form": "三单 does\n过去式 did\n现在分词 doing"
         },
         {
           "id": "BJ-3A-u4-dance",
@@ -2382,7 +2434,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/dance-uk.mp3",
           "audio_us": "media/BJ-3A/audio/dance-us.mp3",
-          "image": "media/BJ-3A/images/dance.jpg"
+          "image": "media/BJ-3A/images/dance.jpg",
+          "form": "三单 dances\n过去式 danced\n现在分词 dancing"
         },
         {
           "id": "BJ-3A-u4-play",
@@ -2412,7 +2465,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/play-uk.mp3",
           "audio_us": "media/BJ-3A/audio/play-us.mp3",
-          "image": "media/BJ-3A/images/play.jpg"
+          "image": "media/BJ-3A/images/play.jpg",
+          "form": "三单 plays\n过去式 played\n现在分词 playing"
         },
         {
           "id": "BJ-3A-u4-piano",
@@ -2440,7 +2494,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/piano-uk.mp3",
           "audio_us": "media/BJ-3A/audio/piano-us.mp3",
-          "image": "media/BJ-3A/images/piano.jpg"
+          "image": "media/BJ-3A/images/piano.jpg",
+          "form": "复数 pianos"
         },
         {
           "id": "BJ-3A-u4-sing",
@@ -2468,7 +2523,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/sing-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sing-us.mp3",
-          "image": "media/BJ-3A/images/sing.jpg"
+          "image": "media/BJ-3A/images/sing.jpg",
+          "form": "三单 sings\n过去式 sang\n现在分词 singing"
         },
         {
           "id": "BJ-3A-u4-we",
@@ -2524,7 +2580,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/ping_pong-uk.mp3",
           "audio_us": "media/BJ-3A/audio/ping_pong-us.mp3",
-          "image": "media/BJ-3A/images/ping_pong.jpg"
+          "image": "media/BJ-3A/images/ping_pong.jpg",
+          "form": "复数 ping-pongs"
         },
         {
           "id": "BJ-3A-u4-let",
@@ -2553,7 +2610,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/let-uk.mp3",
           "audio_us": "media/BJ-3A/audio/let-us.mp3",
-          "image": "media/BJ-3A/images/let.jpg"
+          "image": "media/BJ-3A/images/let.jpg",
+          "form": "三单 lets\n过去式 let\n现在分词 letting"
         },
         {
           "id": "BJ-3A-u4-jump",
@@ -2581,7 +2639,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/jump-uk.mp3",
           "audio_us": "media/BJ-3A/audio/jump-us.mp3",
-          "image": "media/BJ-3A/images/jump.jpg"
+          "image": "media/BJ-3A/images/jump.jpg",
+          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping"
         },
         {
           "id": "BJ-3A-u4-rope",
@@ -2610,7 +2669,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/rope-uk.mp3",
           "audio_us": "media/BJ-3A/audio/rope-us.mp3",
-          "image": "media/BJ-3A/images/rope.jpg"
+          "image": "media/BJ-3A/images/rope.jpg",
+          "form": "复数 ropes"
         },
         {
           "id": "BJ-3A-u4-no",
@@ -2668,7 +2728,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/easy-uk.mp3",
           "audio_us": "media/BJ-3A/audio/easy-us.mp3",
-          "image": "media/BJ-3A/images/easy.jpg"
+          "image": "media/BJ-3A/images/easy.jpg",
+          "form": "比较级 easier\n最高级 easiest"
         },
         {
           "id": "BJ-3A-u4-child",
@@ -2696,7 +2757,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/child-uk.mp3",
           "audio_us": "media/BJ-3A/audio/child-us.mp3",
-          "image": "media/BJ-3A/images/child.jpg"
+          "image": "media/BJ-3A/images/child.jpg",
+          "form": "复数 children"
         },
         {
           "id": "BJ-3A-u4-our",
@@ -2752,7 +2814,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/clean-uk.mp3",
           "audio_us": "media/BJ-3A/audio/clean-us.mp3",
-          "image": "media/BJ-3A/images/clean.jpg"
+          "image": "media/BJ-3A/images/clean.jpg",
+          "form": "比较级 cleaner\n最高级 cleanest"
         },
         {
           "id": "BJ-3A-u4-put",
@@ -2782,7 +2845,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/put-uk.mp3",
           "audio_us": "media/BJ-3A/audio/put-us.mp3",
-          "image": "media/BJ-3A/images/put.jpg"
+          "image": "media/BJ-3A/images/put.jpg",
+          "form": "三单 puts\n过去式 put\n现在分词 putting"
         },
         {
           "id": "BJ-3A-u4-sweep",
@@ -2810,7 +2874,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/sweep-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sweep-us.mp3",
-          "image": "media/BJ-3A/images/sweep.jpg"
+          "image": "media/BJ-3A/images/sweep.jpg",
+          "form": "三单 sweeps\n过去式 swept\n现在分词 sweeping"
         },
         {
           "id": "BJ-3A-u4-floor",
@@ -2839,7 +2904,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/floor-uk.mp3",
           "audio_us": "media/BJ-3A/audio/floor-us.mp3",
-          "image": "media/BJ-3A/images/floor.jpg"
+          "image": "media/BJ-3A/images/floor.jpg",
+          "form": "复数 floors"
         },
         {
           "id": "BJ-3A-u4-blackboard",
@@ -2867,7 +2933,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/blackboard-uk.mp3",
           "audio_us": "media/BJ-3A/audio/blackboard-us.mp3",
-          "image": "media/BJ-3A/images/blackboard.jpg"
+          "image": "media/BJ-3A/images/blackboard.jpg",
+          "form": "复数 blackboards"
         },
         {
           "id": "BJ-3A-u4-book",
@@ -2895,7 +2962,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/book-uk.mp3",
           "audio_us": "media/BJ-3A/audio/book-us.mp3",
-          "image": "media/BJ-3A/images/book.jpg"
+          "image": "media/BJ-3A/images/book.jpg",
+          "form": "复数 books"
         },
         {
           "id": "BJ-3A-u4-girl",
@@ -2923,7 +2991,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/girl-uk.mp3",
           "audio_us": "media/BJ-3A/audio/girl-us.mp3",
-          "image": "media/BJ-3A/images/girl.jpg"
+          "image": "media/BJ-3A/images/girl.jpg",
+          "form": "复数 girls"
         },
         {
           "id": "BJ-3A-u4-room",
@@ -2951,7 +3020,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/room-uk.mp3",
           "audio_us": "media/BJ-3A/audio/room-us.mp3",
-          "image": "media/BJ-3A/images/room.jpg"
+          "image": "media/BJ-3A/images/room.jpg",
+          "form": "复数 rooms"
         },
         {
           "id": "BJ-3A-u4-wash",
@@ -2980,7 +3050,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/wash-uk.mp3",
           "audio_us": "media/BJ-3A/audio/wash-us.mp3",
-          "image": "media/BJ-3A/images/wash.jpg"
+          "image": "media/BJ-3A/images/wash.jpg",
+          "form": "三单 washes\n过去式 washed\n现在分词 washing"
         },
         {
           "id": "BJ-3A-u4-dish",
@@ -3009,7 +3080,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/dish-uk.mp3",
           "audio_us": "media/BJ-3A/audio/dish-us.mp3",
-          "image": "media/BJ-3A/images/dish.jpg"
+          "image": "media/BJ-3A/images/dish.jpg",
+          "form": "复数 dishes"
         },
         {
           "id": "BJ-3A-u4-read",
@@ -3038,7 +3110,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/read-uk.mp3",
           "audio_us": "media/BJ-3A/audio/read-us.mp3",
-          "image": "media/BJ-3A/images/read.jpg"
+          "image": "media/BJ-3A/images/read.jpg",
+          "form": "三单 reads\n过去式 read\n现在分词 reading"
         },
         {
           "id": "BJ-3A-u4-see",
@@ -3067,7 +3140,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/see-uk.mp3",
           "audio_us": "media/BJ-3A/audio/see-us.mp3",
-          "image": "media/BJ-3A/images/see.jpg"
+          "image": "media/BJ-3A/images/see.jpg",
+          "form": "三单 sees\n过去式 saw\n现在分词 seeing"
         },
         {
           "id": "BJ-3A-u4-flower",
@@ -3095,7 +3169,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/flower-uk.mp3",
           "audio_us": "media/BJ-3A/audio/flower-us.mp3",
-          "image": "media/BJ-3A/images/flower.jpg"
+          "image": "media/BJ-3A/images/flower.jpg",
+          "form": "复数 flowers"
         },
         {
           "id": "BJ-3A-u4-singer",
@@ -3124,7 +3199,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/singer-uk.mp3",
           "audio_us": "media/BJ-3A/audio/singer-us.mp3",
-          "image": "media/BJ-3A/images/singer.jpg"
+          "image": "media/BJ-3A/images/singer.jpg",
+          "form": "复数 singers"
         },
         {
           "id": "BJ-3A-u4-doctor",
@@ -3152,7 +3228,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/doctor-uk.mp3",
           "audio_us": "media/BJ-3A/audio/doctor-us.mp3",
-          "image": "media/BJ-3A/images/doctor.jpg"
+          "image": "media/BJ-3A/images/doctor.jpg",
+          "form": "复数 doctors"
         }
       ]
     },
@@ -3187,7 +3264,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/black-uk.mp3",
           "audio_us": "media/BJ-3A/audio/black-us.mp3",
-          "image": "media/BJ-3A/images/black.jpg"
+          "image": "media/BJ-3A/images/black.jpg",
+          "form": "比较级 blacker\n最高级 blackest"
         },
         {
           "id": "BJ-3A-u5-me",
@@ -3244,7 +3322,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/yellow-uk.mp3",
           "audio_us": "media/BJ-3A/audio/yellow-us.mp3",
-          "image": "media/BJ-3A/images/yellow.jpg"
+          "image": "media/BJ-3A/images/yellow.jpg",
+          "form": "比较级 yellower\n最高级 yellowest"
         },
         {
           "id": "BJ-3A-u5-bee",
@@ -3272,7 +3351,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/bee-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bee-us.mp3",
-          "image": "media/BJ-3A/images/bee.jpg"
+          "image": "media/BJ-3A/images/bee.jpg",
+          "form": "复数 bees"
         },
         {
           "id": "BJ-3A-u5-blue",
@@ -3301,7 +3381,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/blue-uk.mp3",
           "audio_us": "media/BJ-3A/audio/blue-us.mp3",
-          "image": "media/BJ-3A/images/blue.jpg"
+          "image": "media/BJ-3A/images/blue.jpg",
+          "form": "比较级 bluer\n最高级 bluest"
         },
         {
           "id": "BJ-3A-u5-green",
@@ -3330,7 +3411,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/green-uk.mp3",
           "audio_us": "media/BJ-3A/audio/green-us.mp3",
-          "image": "media/BJ-3A/images/green.jpg"
+          "image": "media/BJ-3A/images/green.jpg",
+          "form": "比较级 greener\n最高级 greenest"
         },
         {
           "id": "BJ-3A-u5-red",
@@ -3359,7 +3441,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/red-uk.mp3",
           "audio_us": "media/BJ-3A/audio/red-us.mp3",
-          "image": "media/BJ-3A/images/red.jpg"
+          "image": "media/BJ-3A/images/red.jpg",
+          "form": "比较级 redder\n最高级 reddest"
         },
         {
           "id": "BJ-3A-u5-look",
@@ -3387,7 +3470,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/look-uk.mp3",
           "audio_us": "media/BJ-3A/audio/look-us.mp3",
-          "image": "media/BJ-3A/images/look.jpg"
+          "image": "media/BJ-3A/images/look.jpg",
+          "form": "三单 looks\n过去式 looked\n现在分词 looking"
         },
         {
           "id": "BJ-3A-u5-colour",
@@ -3415,7 +3499,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/colour-uk.mp3",
           "audio_us": "media/BJ-3A/audio/colour-us.mp3",
-          "image": "media/BJ-3A/images/colour.jpg"
+          "image": "media/BJ-3A/images/colour.jpg",
+          "form": "复数 colours"
         },
         {
           "id": "BJ-3A-u5-mix",
@@ -3444,7 +3529,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/mix-uk.mp3",
           "audio_us": "media/BJ-3A/audio/mix-us.mp3",
-          "image": "media/BJ-3A/images/mix.jpg"
+          "image": "media/BJ-3A/images/mix.jpg",
+          "form": "三单 mixes\n过去式 mixed\n现在分词 mixing"
         },
         {
           "id": "BJ-3A-u5-now",
@@ -3502,7 +3588,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/orange-uk.mp3",
           "audio_us": "media/BJ-3A/audio/orange-us.mp3",
-          "image": "media/BJ-3A/images/orange.jpg"
+          "image": "media/BJ-3A/images/orange.jpg",
+          "form": "复数 oranges"
         },
         {
           "id": "BJ-3A-u5-purple",
@@ -3531,7 +3618,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/purple-uk.mp3",
           "audio_us": "media/BJ-3A/audio/purple-us.mp3",
-          "image": "media/BJ-3A/images/purple.jpg"
+          "image": "media/BJ-3A/images/purple.jpg",
+          "form": "比较级 purpler\n最高级 purplest"
         },
         {
           "id": "BJ-3A-u5-magic",
@@ -3561,7 +3649,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/magic-uk.mp3",
           "audio_us": "media/BJ-3A/audio/magic-us.mp3",
-          "image": "media/BJ-3A/images/magic.jpg"
+          "image": "media/BJ-3A/images/magic.jpg",
+          "form": "复数 magics"
         },
         {
           "id": "BJ-3A-u5-like",
@@ -3589,7 +3678,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/like-uk.mp3",
           "audio_us": "media/BJ-3A/audio/like-us.mp3",
-          "image": "media/BJ-3A/images/like.jpg"
+          "image": "media/BJ-3A/images/like.jpg",
+          "form": "三单 likes\n过去式 liked\n现在分词 liking"
         },
         {
           "id": "BJ-3A-u5-brown",
@@ -3618,7 +3708,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/brown-uk.mp3",
           "audio_us": "media/BJ-3A/audio/brown-us.mp3",
-          "image": "media/BJ-3A/images/brown.jpg"
+          "image": "media/BJ-3A/images/brown.jpg",
+          "form": "比较级 browner\n最高级 brownest"
         },
         {
           "id": "BJ-3A-u5-grape",
@@ -3646,7 +3737,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/grape-uk.mp3",
           "audio_us": "media/BJ-3A/audio/grape-us.mp3",
-          "image": "media/BJ-3A/images/grape.jpg"
+          "image": "media/BJ-3A/images/grape.jpg",
+          "form": "复数 grapes"
         },
         {
           "id": "BJ-3A-u5-red scarf",
@@ -3704,7 +3796,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/pink-uk.mp3",
           "audio_us": "media/BJ-3A/audio/pink-us.mp3",
-          "image": "media/BJ-3A/images/pink.jpg"
+          "image": "media/BJ-3A/images/pink.jpg",
+          "form": "比较级 pinker\n最高级 pinkest"
         },
         {
           "id": "BJ-3A-u5-rainbow",
@@ -3732,7 +3825,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/rainbow-uk.mp3",
           "audio_us": "media/BJ-3A/audio/rainbow-us.mp3",
-          "image": "media/BJ-3A/images/rainbow.jpg"
+          "image": "media/BJ-3A/images/rainbow.jpg",
+          "form": "复数 rainbows"
         },
         {
           "id": "BJ-3A-u5-and",
@@ -3790,7 +3884,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/indigo-uk.mp3",
           "audio_us": "media/BJ-3A/audio/indigo-us.mp3",
-          "image": "media/BJ-3A/images/indigo.jpg"
+          "image": "media/BJ-3A/images/indigo.jpg",
+          "form": "复数 indigoes"
         },
         {
           "id": "BJ-3A-u5-make",
@@ -3819,7 +3914,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/make-uk.mp3",
           "audio_us": "media/BJ-3A/audio/make-us.mp3",
-          "image": "media/BJ-3A/images/make.jpg"
+          "image": "media/BJ-3A/images/make.jpg",
+          "form": "三单 makes\n过去式 made\n现在分词 making"
         },
         {
           "id": "BJ-3A-u5-butterfly",
@@ -3847,7 +3943,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/butterfly-uk.mp3",
           "audio_us": "media/BJ-3A/audio/butterfly-us.mp3",
-          "image": "media/BJ-3A/images/butterfly.jpg"
+          "image": "media/BJ-3A/images/butterfly.jpg",
+          "form": "复数 butterflies"
         }
       ]
     },
@@ -3909,7 +4006,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/boy-uk.mp3",
           "audio_us": "media/BJ-3A/audio/boy-us.mp3",
-          "image": "media/BJ-3A/images/boy.jpg"
+          "image": "media/BJ-3A/images/boy.jpg",
+          "form": "复数 boys"
         },
         {
           "id": "BJ-3A-u6-sister",
@@ -3937,7 +4035,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/sister-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sister-us.mp3",
-          "image": "media/BJ-3A/images/sister.jpg"
+          "image": "media/BJ-3A/images/sister.jpg",
+          "form": "复数 sisters"
         },
         {
           "id": "BJ-3A-u6-too",
@@ -3995,7 +4094,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/mum-uk.mp3",
           "audio_us": "media/BJ-3A/audio/mum-us.mp3",
-          "image": "media/BJ-3A/images/mum.jpg"
+          "image": "media/BJ-3A/images/mum.jpg",
+          "form": "复数 mums"
         },
         {
           "id": "BJ-3A-u6-dad",
@@ -4023,7 +4123,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/dad-uk.mp3",
           "audio_us": "media/BJ-3A/audio/dad-us.mp3",
-          "image": "media/BJ-3A/images/dad.jpg"
+          "image": "media/BJ-3A/images/dad.jpg",
+          "form": "复数 dads"
         },
         {
           "id": "BJ-3A-u6-photo",
@@ -4051,7 +4152,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/photo-uk.mp3",
           "audio_us": "media/BJ-3A/audio/photo-us.mp3",
-          "image": "media/BJ-3A/images/photo.jpg"
+          "image": "media/BJ-3A/images/photo.jpg",
+          "form": "复数 photos"
         },
         {
           "id": "BJ-3A-u6-eye",
@@ -4079,7 +4181,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/eye-uk.mp3",
           "audio_us": "media/BJ-3A/audio/eye-us.mp3",
-          "image": "media/BJ-3A/images/eye.jpg"
+          "image": "media/BJ-3A/images/eye.jpg",
+          "form": "复数 eyes"
         },
         {
           "id": "BJ-3A-u6-man",
@@ -4108,7 +4211,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/man-uk.mp3",
           "audio_us": "media/BJ-3A/audio/man-us.mp3",
-          "image": "media/BJ-3A/images/man.jpg"
+          "image": "media/BJ-3A/images/man.jpg",
+          "form": "复数 men"
         },
         {
           "id": "BJ-3A-u6-strong",
@@ -4136,7 +4240,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/strong-uk.mp3",
           "audio_us": "media/BJ-3A/audio/strong-us.mp3",
-          "image": "media/BJ-3A/images/strong.jpg"
+          "image": "media/BJ-3A/images/strong.jpg",
+          "form": "比较级 stronger\n最高级 strongest"
         },
         {
           "id": "BJ-3A-u6-uncle",
@@ -4167,7 +4272,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/uncle-uk.mp3",
           "audio_us": "media/BJ-3A/audio/uncle-us.mp3",
-          "image": "media/BJ-3A/images/uncle.jpg"
+          "image": "media/BJ-3A/images/uncle.jpg",
+          "form": "复数 uncles"
         },
         {
           "id": "BJ-3A-u6-aunt",
@@ -4198,7 +4304,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/aunt-uk.mp3",
           "audio_us": "media/BJ-3A/audio/aunt-us.mp3",
-          "image": "media/BJ-3A/images/aunt.jpg"
+          "image": "media/BJ-3A/images/aunt.jpg",
+          "form": "复数 aunts"
         },
         {
           "id": "BJ-3A-u6-hair",
@@ -4255,7 +4362,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/cousin-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cousin-us.mp3",
-          "image": "media/BJ-3A/images/cousin.jpg"
+          "image": "media/BJ-3A/images/cousin.jpg",
+          "form": "复数 cousins"
         },
         {
           "id": "BJ-3A-u6-super",
@@ -4312,7 +4420,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/cook-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cook-us.mp3",
-          "image": "media/BJ-3A/images/cook.jpg"
+          "image": "media/BJ-3A/images/cook.jpg",
+          "form": "复数 cooks"
         },
         {
           "id": "BJ-3A-u6-driver",
@@ -4341,7 +4450,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/driver-uk.mp3",
           "audio_us": "media/BJ-3A/audio/driver-us.mp3",
-          "image": "media/BJ-3A/images/driver.jpg"
+          "image": "media/BJ-3A/images/driver.jpg",
+          "form": "复数 drivers"
         },
         {
           "id": "BJ-3A-u6-nurse",
@@ -4369,7 +4479,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/nurse-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nurse-us.mp3",
-          "image": "media/BJ-3A/images/nurse.jpg"
+          "image": "media/BJ-3A/images/nurse.jpg",
+          "form": "复数 nurses"
         },
         {
           "id": "BJ-3A-u6-bed",
@@ -4397,7 +4508,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/bed-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bed-us.mp3",
-          "image": "media/BJ-3A/images/bed.jpg"
+          "image": "media/BJ-3A/images/bed.jpg",
+          "form": "复数 beds"
         },
         {
           "id": "BJ-3A-u6-parent",
@@ -4426,7 +4538,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/parent-uk.mp3",
           "audio_us": "media/BJ-3A/audio/parent-us.mp3",
-          "image": "media/BJ-3A/images/parent.jpg"
+          "image": "media/BJ-3A/images/parent.jpg",
+          "form": "复数 parents"
         },
         {
           "id": "BJ-3A-u6-kind",
@@ -4454,7 +4567,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/kind-uk.mp3",
           "audio_us": "media/BJ-3A/audio/kind-us.mp3",
-          "image": "media/BJ-3A/images/kind.jpg"
+          "image": "media/BJ-3A/images/kind.jpg",
+          "form": "比较级 kinder\n最高级 kindest"
         },
         {
           "id": "BJ-3A-u6-student",
@@ -4482,7 +4596,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/student-uk.mp3",
           "audio_us": "media/BJ-3A/audio/student-us.mp3",
-          "image": "media/BJ-3A/images/student.jpg"
+          "image": "media/BJ-3A/images/student.jpg",
+          "form": "复数 students"
         },
         {
           "id": "BJ-3A-u6-love",
@@ -4510,7 +4625,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/love-uk.mp3",
           "audio_us": "media/BJ-3A/audio/love-us.mp3",
-          "image": "media/BJ-3A/images/love.jpg"
+          "image": "media/BJ-3A/images/love.jpg",
+          "form": "复数 loves"
         }
       ]
     }

@@ -145,7 +145,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/happen-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/happen-us.mp3"
+          "audio_us": "media/BJ-5B/audio/happen-us.mp3",
+          "form": "三单 happens\n过去式 happened\n现在分词 happening"
         },
         {
           "id": "BJ-5B-u1-wet",
@@ -174,7 +175,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/wet-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/wet-us.mp3"
+          "audio_us": "media/BJ-5B/audio/wet-us.mp3",
+          "form": "比较级 wetter\n最高级 wettest"
         },
         {
           "id": "BJ-5B-u1-forget",
@@ -201,7 +203,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/forget-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/forget-us.mp3"
+          "audio_us": "media/BJ-5B/audio/forget-us.mp3",
+          "form": "三单 forgets\n过去式 forgot\n现在分词 forgetting"
         },
         {
           "id": "BJ-5B-u1-deal with",
@@ -255,7 +258,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/bring-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/bring-us.mp3"
+          "audio_us": "media/BJ-5B/audio/bring-us.mp3",
+          "form": "三单 brings\n过去式 brought\n现在分词 bringing"
         },
         {
           "id": "BJ-5B-u1-back",
@@ -308,7 +312,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/list-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/list-us.mp3"
+          "audio_us": "media/BJ-5B/audio/list-us.mp3",
+          "form": "复数 lists"
         },
         {
           "id": "BJ-5B-u1-check",
@@ -336,7 +341,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/check-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/check-us.mp3"
+          "audio_us": "media/BJ-5B/audio/check-us.mp3",
+          "form": "三单 checks\n过去式 checked\n现在分词 checking"
         },
         {
           "id": "BJ-5B-u1-method",
@@ -362,7 +368,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/method-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/method-us.mp3"
+          "audio_us": "media/BJ-5B/audio/method-us.mp3",
+          "form": "复数 methods"
         },
         {
           "id": "BJ-5B-u1-word",
@@ -389,7 +396,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/word-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/word-us.mp3"
+          "audio_us": "media/BJ-5B/audio/word-us.mp3",
+          "form": "复数 words"
         },
         {
           "id": "BJ-5B-u1-ms",
@@ -444,7 +452,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/card-uk.mp3",
           "audio_us": "media/BJ-5B/audio/card-us.mp3",
-          "image": "media/BJ-5B/images/card.jpg"
+          "image": "media/BJ-5B/images/card.jpg",
+          "form": "复数 cards"
         },
         {
           "id": "BJ-5B-u1-go over",
@@ -498,7 +507,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/free-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/free-us.mp3"
+          "audio_us": "media/BJ-5B/audio/free-us.mp3",
+          "form": "比较级 freer\n最高级 freest"
         },
         {
           "id": "BJ-5B-u1-song",
@@ -525,7 +535,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/song-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/song-us.mp3"
+          "audio_us": "media/BJ-5B/audio/song-us.mp3",
+          "form": "复数 songs"
         },
         {
           "id": "BJ-5B-u1-aloud",
@@ -578,7 +589,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/solve-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/solve-us.mp3"
+          "audio_us": "media/BJ-5B/audio/solve-us.mp3",
+          "form": "三单 solves\n过去式 solved\n现在分词 solving"
         },
         {
           "id": "BJ-5B-u1-break",
@@ -606,7 +618,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/break-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/break-us.mp3"
+          "audio_us": "media/BJ-5B/audio/break-us.mp3",
+          "form": "三单 breaks\n过去式 broke\n现在分词 breaking"
         },
         {
           "id": "BJ-5B-u1-afraid",
@@ -633,7 +646,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/afraid-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/afraid-us.mp3"
+          "audio_us": "media/BJ-5B/audio/afraid-us.mp3",
+          "form": "比较级 more afraid\n最高级 most afraid"
         },
         {
           "id": "BJ-5B-u1-close",
@@ -661,7 +675,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/close-uk.mp3",
           "audio_us": "media/BJ-5B/audio/close-us.mp3",
-          "image": "media/BJ-5B/images/close.jpg"
+          "image": "media/BJ-5B/images/close.jpg",
+          "form": "三单 closes\n过去式 closed\n现在分词 closing"
         },
         {
           "id": "BJ-5B-u1-window",
@@ -687,7 +702,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/window-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/window-us.mp3"
+          "audio_us": "media/BJ-5B/audio/window-us.mp3",
+          "form": "复数 windows"
         },
         {
           "id": "BJ-5B-u1-away",
@@ -767,7 +783,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/notice-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/notice-us.mp3"
+          "audio_us": "media/BJ-5B/audio/notice-us.mp3",
+          "form": "复数 notices"
         },
         {
           "id": "BJ-5B-u1-picture",
@@ -794,7 +811,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/picture-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/picture-us.mp3"
+          "audio_us": "media/BJ-5B/audio/picture-us.mp3",
+          "form": "复数 pictures"
         },
         {
           "id": "BJ-5B-u1-phone",
@@ -820,7 +838,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/phone-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/phone-us.mp3"
+          "audio_us": "media/BJ-5B/audio/phone-us.mp3",
+          "form": "复数 phones"
         }
       ]
     },
@@ -854,7 +873,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/part-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/part-us.mp3"
+          "audio_us": "media/BJ-5B/audio/part-us.mp3",
+          "form": "复数 parts"
         },
         {
           "id": "BJ-5B-u2-grass",
@@ -882,7 +902,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/grass-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/grass-us.mp3"
+          "audio_us": "media/BJ-5B/audio/grass-us.mp3",
+          "form": "复数 grasses"
         },
         {
           "id": "BJ-5B-u2-root",
@@ -909,7 +930,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/root-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/root-us.mp3"
+          "audio_us": "media/BJ-5B/audio/root-us.mp3",
+          "form": "复数 roots"
         },
         {
           "id": "BJ-5B-u2-stem",
@@ -936,7 +958,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/stem-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/stem-us.mp3"
+          "audio_us": "media/BJ-5B/audio/stem-us.mp3",
+          "form": "复数 stems"
         },
         {
           "id": "BJ-5B-u2-seed",
@@ -963,7 +986,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/seed-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/seed-us.mp3"
+          "audio_us": "media/BJ-5B/audio/seed-us.mp3",
+          "form": "复数 seeds"
         },
         {
           "id": "BJ-5B-u2-ground",
@@ -991,7 +1015,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/ground-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/ground-us.mp3"
+          "audio_us": "media/BJ-5B/audio/ground-us.mp3",
+          "form": "复数 grounds"
         },
         {
           "id": "BJ-5B-u2-take in",
@@ -1044,7 +1069,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/soil-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/soil-us.mp3"
+          "audio_us": "media/BJ-5B/audio/soil-us.mp3",
+          "form": "复数 soils"
         },
         {
           "id": "BJ-5B-u2-carry",
@@ -1071,7 +1097,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/carry-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/carry-us.mp3"
+          "audio_us": "media/BJ-5B/audio/carry-us.mp3",
+          "form": "三单 carries\n过去式 carried\n现在分词 carrying"
         },
         {
           "id": "BJ-5B-u2-protect",
@@ -1097,7 +1124,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/protect-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/protect-us.mp3"
+          "audio_us": "media/BJ-5B/audio/protect-us.mp3",
+          "form": "三单 protects\n过去式 protected\n现在分词 protecting"
         },
         {
           "id": "BJ-5B-u2-foot",
@@ -1124,7 +1152,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/foot-uk.mp3",
           "audio_us": "media/BJ-5B/audio/foot-us.mp3",
-          "image": "media/BJ-5B/images/foot.jpg"
+          "image": "media/BJ-5B/images/foot.jpg",
+          "form": "复数 feet"
         },
         {
           "id": "BJ-5B-u2-wind",
@@ -1151,7 +1180,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/wind-uk.mp3",
           "audio_us": "media/BJ-5B/audio/wind-us.mp3",
-          "image": "media/BJ-5B/images/wind.jpg"
+          "image": "media/BJ-5B/images/wind.jpg",
+          "form": "复数 winds"
         },
         {
           "id": "BJ-5B-u2-take ... away",
@@ -1206,7 +1236,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/stick-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/stick-us.mp3"
+          "audio_us": "media/BJ-5B/audio/stick-us.mp3",
+          "form": "三单 sticks\n过去式 stuck\n现在分词 sticking"
         },
         {
           "id": "BJ-5B-u2-thick",
@@ -1233,7 +1264,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/thick-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/thick-us.mp3"
+          "audio_us": "media/BJ-5B/audio/thick-us.mp3",
+          "form": "比较级 thicker\n最高级 thickest"
         },
         {
           "id": "BJ-5B-u2-growth",
@@ -1260,7 +1292,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/growth-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/growth-us.mp3"
+          "audio_us": "media/BJ-5B/audio/growth-us.mp3",
+          "form": "复数 growths"
         },
         {
           "id": "BJ-5B-u2-bean",
@@ -1288,7 +1321,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/bean-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/bean-us.mp3"
+          "audio_us": "media/BJ-5B/audio/bean-us.mp3",
+          "form": "复数 beans"
         },
         {
           "id": "BJ-5B-u2-begin",
@@ -1315,7 +1349,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/begin-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/begin-us.mp3"
+          "audio_us": "media/BJ-5B/audio/begin-us.mp3",
+          "form": "三单 begins\n过去式 began\n现在分词 beginning"
         },
         {
           "id": "BJ-5B-u2-sunlight",
@@ -1342,7 +1377,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/sunlight-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/sunlight-us.mp3"
+          "audio_us": "media/BJ-5B/audio/sunlight-us.mp3",
+          "form": "复数 sunlights"
         },
         {
           "id": "BJ-5B-u2-little by little",
@@ -1395,7 +1431,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/pod-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/pod-us.mp3"
+          "audio_us": "media/BJ-5B/audio/pod-us.mp3",
+          "form": "复数 pods"
         },
         {
           "id": "BJ-5B-u2-come out",
@@ -1454,7 +1491,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/job-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/job-us.mp3"
+          "audio_us": "media/BJ-5B/audio/job-us.mp3",
+          "form": "复数 jobs"
         },
         {
           "id": "BJ-5B-u3-cabbage",
@@ -1480,7 +1518,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/cabbage-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/cabbage-us.mp3"
+          "audio_us": "media/BJ-5B/audio/cabbage-us.mp3",
+          "form": "复数 cabbages"
         },
         {
           "id": "BJ-5B-u3-come from",
@@ -1533,7 +1572,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/give-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/give-us.mp3"
+          "audio_us": "media/BJ-5B/audio/give-us.mp3",
+          "form": "三单 gives\n过去式 gave\n现在分词 giving"
         },
         {
           "id": "BJ-5B-u3-else",
@@ -1639,7 +1679,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/pear-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/pear-us.mp3"
+          "audio_us": "media/BJ-5B/audio/pear-us.mp3",
+          "form": "复数 pears"
         },
         {
           "id": "BJ-5B-u3-peach",
@@ -1665,7 +1706,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/peach-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/peach-us.mp3"
+          "audio_us": "media/BJ-5B/audio/peach-us.mp3",
+          "form": "复数 peaches"
         },
         {
           "id": "BJ-5B-u3-wood",
@@ -1692,7 +1734,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/wood-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/wood-us.mp3"
+          "audio_us": "media/BJ-5B/audio/wood-us.mp3",
+          "form": "复数 woods"
         },
         {
           "id": "BJ-5B-u3-paper",
@@ -1746,7 +1789,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/table-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/table-us.mp3"
+          "audio_us": "media/BJ-5B/audio/table-us.mp3",
+          "form": "复数 tables"
         },
         {
           "id": "BJ-5B-u3-chair",
@@ -1773,7 +1817,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/chair-uk.mp3",
           "audio_us": "media/BJ-5B/audio/chair-us.mp3",
-          "image": "media/BJ-5B/images/chair.jpg"
+          "image": "media/BJ-5B/images/chair.jpg",
+          "form": "复数 chairs"
         },
         {
           "id": "BJ-5B-u3-house",
@@ -1801,7 +1846,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/house-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/house-us.mp3"
+          "audio_us": "media/BJ-5B/audio/house-us.mp3",
+          "form": "复数 houses"
         },
         {
           "id": "BJ-5B-u3-wash away",
@@ -1881,7 +1927,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/medicine-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/medicine-us.mp3"
+          "audio_us": "media/BJ-5B/audio/medicine-us.mp3",
+          "form": "复数 medicines"
         },
         {
           "id": "BJ-5B-u3-balance",
@@ -1907,7 +1954,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/balance-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/balance-us.mp3"
+          "audio_us": "media/BJ-5B/audio/balance-us.mp3",
+          "form": "复数 balances"
         },
         {
           "id": "BJ-5B-u3-recycle",
@@ -1934,7 +1982,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/recycle-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/recycle-us.mp3"
+          "audio_us": "media/BJ-5B/audio/recycle-us.mp3",
+          "form": "三单 recycles\n过去式 recycled\n现在分词 recycling"
         },
         {
           "id": "BJ-5B-u3-print",
@@ -1961,7 +2010,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/print-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/print-us.mp3"
+          "audio_us": "media/BJ-5B/audio/print-us.mp3",
+          "form": "三单 prints\n过去式 printed\n现在分词 printing"
         },
         {
           "id": "BJ-5B-u3-step on",
@@ -2047,7 +2097,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/toy-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/toy-us.mp3"
+          "audio_us": "media/BJ-5B/audio/toy-us.mp3",
+          "form": "复数 toys"
         },
         {
           "id": "BJ-5B-u4-quite a few",
@@ -2155,7 +2206,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/pair-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/pair-us.mp3"
+          "audio_us": "media/BJ-5B/audio/pair-us.mp3",
+          "form": "复数 pairs"
         },
         {
           "id": "BJ-5B-u4-shoe",
@@ -2181,7 +2233,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/shoe-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/shoe-us.mp3"
+          "audio_us": "media/BJ-5B/audio/shoe-us.mp3",
+          "form": "复数 shoes"
         },
         {
           "id": "BJ-5B-u4-size",
@@ -2208,7 +2261,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/size-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/size-us.mp3"
+          "audio_us": "media/BJ-5B/audio/size-us.mp3",
+          "form": "复数 sizes"
         },
         {
           "id": "BJ-5B-u4-comfortable",
@@ -2235,7 +2289,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/comfortable-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/comfortable-us.mp3"
+          "audio_us": "media/BJ-5B/audio/comfortable-us.mp3",
+          "form": "比较级 more comfortable\n最高级 most comfortable"
         },
         {
           "id": "BJ-5B-u4-off",
@@ -2315,7 +2370,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/sell-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/sell-us.mp3"
+          "audio_us": "media/BJ-5B/audio/sell-us.mp3",
+          "form": "三单 sells\n过去式 sold\n现在分词 selling"
         },
         {
           "id": "BJ-5B-u4-ago",
@@ -2371,7 +2427,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/white-uk.mp3",
           "audio_us": "media/BJ-5B/audio/white-us.mp3",
-          "image": "media/BJ-5B/images/white.jpg"
+          "image": "media/BJ-5B/images/white.jpg",
+          "form": "比较级 whiter\n最高级 whitest"
         },
         {
           "id": "BJ-5B-u4-shape",
@@ -2399,7 +2456,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/shape-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/shape-us.mp3"
+          "audio_us": "media/BJ-5B/audio/shape-us.mp3",
+          "form": "复数 shapes"
         },
         {
           "id": "BJ-5B-u4-online",
@@ -2452,7 +2510,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/choose-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/choose-us.mp3"
+          "audio_us": "media/BJ-5B/audio/choose-us.mp3",
+          "form": "三单 chooses\n过去式 chose\n现在分词 choosing"
         },
         {
           "id": "BJ-5B-u4-goods",
@@ -2506,7 +2565,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/decide-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/decide-us.mp3"
+          "audio_us": "media/BJ-5B/audio/decide-us.mp3",
+          "form": "三单 decides\n过去式 decided\n现在分词 deciding"
         },
         {
           "id": "BJ-5B-u4-address",
@@ -2532,7 +2592,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/address-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/address-us.mp3"
+          "audio_us": "media/BJ-5B/audio/address-us.mp3",
+          "form": "复数 addresses"
         },
         {
           "id": "BJ-5B-u4-pay",
@@ -2560,7 +2621,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/pay-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/pay-us.mp3"
+          "audio_us": "media/BJ-5B/audio/pay-us.mp3",
+          "form": "三单 pays\n过去式 paid\n现在分词 paying"
         }
       ]
     },
@@ -2593,7 +2655,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/worker-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/worker-us.mp3"
+          "audio_us": "media/BJ-5B/audio/worker-us.mp3",
+          "form": "复数 workers"
         },
         {
           "id": "BJ-5B-u5-pilot",
@@ -2620,7 +2683,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/pilot-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/pilot-us.mp3"
+          "audio_us": "media/BJ-5B/audio/pilot-us.mp3",
+          "form": "复数 pilots"
         },
         {
           "id": "BJ-5B-u5-astronaut",
@@ -2647,7 +2711,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/astronaut-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/astronaut-us.mp3"
+          "audio_us": "media/BJ-5B/audio/astronaut-us.mp3",
+          "form": "复数 astronauts"
         },
         {
           "id": "BJ-5B-u5-be interested in ...",
@@ -2699,7 +2764,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/rocket-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/rocket-us.mp3"
+          "audio_us": "media/BJ-5B/audio/rocket-us.mp3",
+          "form": "复数 rockets"
         },
         {
           "id": "BJ-5B-u5-launch",
@@ -2725,7 +2791,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/launch-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/launch-us.mp3"
+          "audio_us": "media/BJ-5B/audio/launch-us.mp3",
+          "form": "三单 launches\n过去式 launched\n现在分词 launching"
         },
         {
           "id": "BJ-5B-u5-spaceship",
@@ -2751,7 +2818,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/spaceship-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/spaceship-us.mp3"
+          "audio_us": "media/BJ-5B/audio/spaceship-us.mp3",
+          "form": "复数 spaceships"
         },
         {
           "id": "BJ-5B-u5-research",
@@ -2778,7 +2846,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/research-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/research-us.mp3"
+          "audio_us": "media/BJ-5B/audio/research-us.mp3",
+          "form": "复数 researches"
         },
         {
           "id": "BJ-5B-u5-writer",
@@ -2804,7 +2873,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/writer-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/writer-us.mp3"
+          "audio_us": "media/BJ-5B/audio/writer-us.mp3",
+          "form": "复数 writers"
         },
         {
           "id": "BJ-5B-u5-future",
@@ -2831,7 +2901,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/future-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/future-us.mp3"
+          "audio_us": "media/BJ-5B/audio/future-us.mp3",
+          "form": "复数 futures"
         },
         {
           "id": "BJ-5B-u5-sick",
@@ -2857,7 +2928,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/sick-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/sick-us.mp3"
+          "audio_us": "media/BJ-5B/audio/sick-us.mp3",
+          "form": "比较级 sicker\n最高级 sickest"
         },
         {
           "id": "BJ-5B-u5-born",
@@ -2990,7 +3062,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/exercise-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/exercise-us.mp3"
+          "audio_us": "media/BJ-5B/audio/exercise-us.mp3",
+          "form": "复数 exercises"
         },
         {
           "id": "BJ-5B-u5-minute",
@@ -3018,7 +3091,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/minute-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/minute-us.mp3"
+          "audio_us": "media/BJ-5B/audio/minute-us.mp3",
+          "form": "复数 minutes"
         },
         {
           "id": "BJ-5B-u5-take ... lesson",
@@ -3097,7 +3171,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/scientist-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/scientist-us.mp3"
+          "audio_us": "media/BJ-5B/audio/scientist-us.mp3",
+          "form": "复数 scientists"
         },
         {
           "id": "BJ-5B-u5-the medal of the republic",
@@ -3149,7 +3224,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/honour-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/honour-us.mp3"
+          "audio_us": "media/BJ-5B/audio/honour-us.mp3",
+          "form": "复数 honours"
         },
         {
           "id": "BJ-5B-u5-hybrid rice",
@@ -3229,7 +3305,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/farmer-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/farmer-us.mp3"
+          "audio_us": "media/BJ-5B/audio/farmer-us.mp3",
+          "form": "复数 farmers"
         },
         {
           "id": "BJ-5B-u5-invent",
@@ -3255,7 +3332,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/invent-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/invent-us.mp3"
+          "audio_us": "media/BJ-5B/audio/invent-us.mp3",
+          "form": "三单 invents\n过去式 invented\n现在分词 inventing"
         },
         {
           "id": "BJ-5B-u5-output",
@@ -3281,7 +3359,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/output-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/output-us.mp3"
+          "audio_us": "media/BJ-5B/audio/output-us.mp3",
+          "form": "复数 outputs"
         },
         {
           "id": "BJ-5B-u5-each",
@@ -3341,7 +3420,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/square-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/square-us.mp3"
+          "audio_us": "media/BJ-5B/audio/square-us.mp3",
+          "form": "复数 squares"
         },
         {
           "id": "BJ-5B-u6-the summer palace",
@@ -3420,7 +3500,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/colourful-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/colourful-us.mp3"
+          "audio_us": "media/BJ-5B/audio/colourful-us.mp3",
+          "form": "比较级 more colourful\n最高级 most colourful"
         },
         {
           "id": "BJ-5B-u6-international",
@@ -3473,7 +3554,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/airport-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/airport-us.mp3"
+          "audio_us": "media/BJ-5B/audio/airport-us.mp3",
+          "form": "复数 airports"
         },
         {
           "id": "BJ-5B-u6-modern",
@@ -3500,7 +3582,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/modern-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/modern-us.mp3"
+          "audio_us": "media/BJ-5B/audio/modern-us.mp3",
+          "form": "比较级 more modern\n最高级 most modern"
         },
         {
           "id": "BJ-5B-u6-computer",
@@ -3527,7 +3610,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/computer-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/computer-us.mp3"
+          "audio_us": "media/BJ-5B/audio/computer-us.mp3",
+          "form": "复数 computers"
         },
         {
           "id": "BJ-5B-u6-subway",
@@ -3553,7 +3637,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/subway-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/subway-us.mp3"
+          "audio_us": "media/BJ-5B/audio/subway-us.mp3",
+          "form": "复数 subways"
         },
         {
           "id": "BJ-5B-u6-line",
@@ -3582,7 +3667,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/line-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/line-us.mp3"
+          "audio_us": "media/BJ-5B/audio/line-us.mp3",
+          "form": "复数 lines"
         },
         {
           "id": "BJ-5B-u6-its",
@@ -3769,7 +3855,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/end-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/end-us.mp3"
+          "audio_us": "media/BJ-5B/audio/end-us.mp3",
+          "form": "复数 ends"
         },
         {
           "id": "BJ-5B-u6-bird's-eye view",
@@ -3874,7 +3961,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/palace-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/palace-us.mp3"
+          "audio_us": "media/BJ-5B/audio/palace-us.mp3",
+          "form": "复数 palaces"
         },
         {
           "id": "BJ-5B-u6-treasure",
@@ -3901,7 +3989,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/treasure-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/treasure-us.mp3"
+          "audio_us": "media/BJ-5B/audio/treasure-us.mp3",
+          "form": "复数 treasures"
         },
         {
           "id": "BJ-5B-u6-bus",
@@ -3929,7 +4018,8 @@
           ],
           "audio_uk": "media/BJ-5B/audio/bus-uk.mp3",
           "audio_us": "media/BJ-5B/audio/bus-us.mp3",
-          "image": "media/BJ-5B/images/bus.jpg"
+          "image": "media/BJ-5B/images/bus.jpg",
+          "form": "复数 buses"
         },
         {
           "id": "BJ-5B-u6-gate",
@@ -3956,7 +4046,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/gate-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/gate-us.mp3"
+          "audio_us": "media/BJ-5B/audio/gate-us.mp3",
+          "form": "复数 gates"
         },
         {
           "id": "BJ-5B-u6-tian'anmen square complex",
@@ -4062,7 +4153,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/young-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/young-us.mp3"
+          "audio_us": "media/BJ-5B/audio/young-us.mp3",
+          "form": "比较级 younger\n最高级 youngest"
         },
         {
           "id": "BJ-5B-u6-bird's nest",
@@ -4116,7 +4208,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/well_known-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/well_known-us.mp3"
+          "audio_us": "media/BJ-5B/audio/well_known-us.mp3",
+          "form": "比较级 more well-known\n最高级 most well-known"
         },
         {
           "id": "BJ-5B-u6-hold",
@@ -4143,7 +4236,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/hold-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/hold-us.mp3"
+          "audio_us": "media/BJ-5B/audio/hold-us.mp3",
+          "form": "三单 holds\n过去式 held\n现在分词 holding"
         },
         {
           "id": "BJ-5B-u6-ceremony",
@@ -4170,7 +4264,8 @@
             "BJ-5B"
           ],
           "audio_uk": "media/BJ-5B/audio/ceremony-uk.mp3",
-          "audio_us": "media/BJ-5B/audio/ceremony-us.mp3"
+          "audio_us": "media/BJ-5B/audio/ceremony-us.mp3",
+          "form": "复数 ceremonies"
         }
       ]
     }

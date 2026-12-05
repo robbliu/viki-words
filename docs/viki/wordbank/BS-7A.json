@@ -37,7 +37,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 grandparents"
         },
         {
           "id": "BS-7A-u1-husband",
@@ -59,7 +60,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 husbands"
         },
         {
           "id": "BS-7A-u1-wife",
@@ -81,7 +83,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 wives"
         },
         {
           "id": "BS-7A-u1-daughter",
@@ -103,7 +106,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 daughters"
         },
         {
           "id": "BS-7A-u1-son",
@@ -125,7 +129,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 sons"
         },
         {
           "id": "BS-7A-u1-same",
@@ -170,7 +175,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 policemen"
         },
         {
           "id": "BS-7A-u1-only",
@@ -239,7 +245,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 members"
         },
         {
           "id": "BS-7A-u1-sweet",
@@ -262,7 +269,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 sweeter\n最高级 sweetest"
         },
         {
           "id": "BS-7A-u1-active",
@@ -285,7 +293,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more active\n最高级 most active"
         },
         {
           "id": "BS-7A-u1-caring",
@@ -308,7 +317,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more caring\n最高级 most caring"
         },
         {
           "id": "BS-7A-u1-polite",
@@ -330,7 +340,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more polite\n最高级 most polite"
         },
         {
           "id": "BS-7A-u1-noisy",
@@ -352,7 +363,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 noisier\n最高级 noisiest"
         },
         {
           "id": "BS-7A-u1-violin",
@@ -374,7 +386,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 violins"
         },
         {
           "id": "BS-7A-u1-hers",
@@ -418,7 +431,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 pilots"
         },
         {
           "id": "BS-7A-u1-lots of",
@@ -462,7 +476,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 biscuits"
         },
         {
           "id": "BS-7A-u1-burn",
@@ -485,7 +500,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 burns\n过去式 burnt\n现在分词 burning"
         },
         {
           "id": "BS-7A-u1-chess",
@@ -507,7 +523,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 chesses"
         },
         {
           "id": "BS-7A-u1-play chess",
@@ -663,7 +680,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 characters"
         },
         {
           "id": "BS-7A-u1-trait",
@@ -686,7 +704,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 traits"
         },
         {
           "id": "BS-7A-u1-hobby",
@@ -708,7 +727,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 hobbies"
         },
         {
           "id": "BS-7A-u1-activity",
@@ -730,7 +750,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 activities"
         },
         {
           "id": "BS-7A-u1-handsome",
@@ -752,7 +773,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more handsome\n最高级 most handsome"
         },
         {
           "id": "BS-7A-u1-pretty",
@@ -775,7 +797,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 prettier\n最高级 prettiest"
         },
         {
           "id": "BS-7A-u1-smart",
@@ -798,7 +821,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 smarter\n最高级 smartest"
         },
         {
           "id": "BS-7A-u1-patient",
@@ -821,7 +845,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 patients\n比较级 more patient\n最高级 most patient"
         },
         {
           "id": "BS-7A-u1-model",
@@ -844,7 +869,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 models"
         },
         {
           "id": "BS-7A-u1-play basketball",
@@ -887,7 +913,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 houseworks"
         },
         {
           "id": "BS-7A-u1-twin",
@@ -910,7 +937,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 twins\n比较级 twinner\n最高级 twinnest"
         },
         {
           "id": "BS-7A-u1-different",
@@ -932,7 +960,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more different\n最高级 most different"
         },
         {
           "id": "BS-7A-u1-both",
@@ -977,7 +1006,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 weekends"
         },
         {
           "id": "BS-7A-u1-water",
@@ -1000,7 +1030,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 waters\n过去式 watered\n现在分词 watering"
         },
         {
           "id": "BS-7A-u1-cleaning",
@@ -1023,7 +1054,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 cleanings"
         },
         {
           "id": "BS-7A-u1-do the cleaning",
@@ -1067,7 +1099,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 tidies\n过去式 tidied\n现在分词 tidying\n比较级 tidier\n最高级 tidiest"
         },
         {
           "id": "BS-7A-u1-sunday",
@@ -1112,7 +1145,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 spends\n过去式 spent\n现在分词 spending"
         },
         {
           "id": "BS-7A-u1-fun",
@@ -1135,7 +1169,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 funner\n最高级 funnest"
         },
         {
           "id": "BS-7A-u1-usually",
@@ -1179,7 +1214,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 yards"
         },
         {
           "id": "BS-7A-u1-dumpling",
@@ -1201,7 +1237,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 dumplings"
         },
         {
           "id": "BS-7A-u1-delicious",
@@ -1223,7 +1260,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more delicious\n最高级 most delicious"
         },
         {
           "id": "BS-7A-u1-chat",
@@ -1246,7 +1284,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 chats\n三单 chats\n过去式 chatted\n现在分词 chatting"
         },
         {
           "id": "BS-7A-u1-introduce",
@@ -1268,7 +1307,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 introduces\n过去式 introduced\n现在分词 introducing"
         },
         {
           "id": "BS-7A-u1-number",
@@ -1291,7 +1331,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 numbers"
         },
         {
           "id": "BS-7A-u1-teach",
@@ -1314,7 +1355,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 teaches\n过去式 taught\n现在分词 teaching"
         },
         {
           "id": "BS-7A-u1-engineer",
@@ -1336,7 +1378,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 engineers"
         },
         {
           "id": "BS-7A-u1-be good at",
@@ -1380,7 +1423,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 funnier\n最高级 funniest"
         },
         {
           "id": "BS-7A-u1-forward",
@@ -1446,7 +1490,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 classmates"
         },
         {
           "id": "BS-7A-u1-pleased",
@@ -1469,7 +1514,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more pleased\n最高级 most pleased"
         },
         {
           "id": "BS-7A-u1-have a good time",
@@ -1541,7 +1587,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 lives"
         },
         {
           "id": "BS-7A-u2-history",
@@ -1563,7 +1610,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 histories"
         },
         {
           "id": "BS-7A-u2-geography",
@@ -1608,7 +1656,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 informations"
         },
         {
           "id": "BS-7A-u2-communication",
@@ -1631,7 +1680,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 communications"
         },
         {
           "id": "BS-7A-u2-technology",
@@ -1654,7 +1704,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 technologies"
         },
         {
           "id": "BS-7A-u2-ict",
@@ -1766,7 +1817,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 paints\n三单 paints\n过去式 painted\n现在分词 painting"
         },
         {
           "id": "BS-7A-u2-gymnastics",
@@ -1788,7 +1840,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 gymnasticses"
         },
         {
           "id": "BS-7A-u2-more",
@@ -1880,7 +1933,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 breaks\n三单 breaks\n过去式 broke\n现在分词 breaking"
         },
         {
           "id": "BS-7A-u2-practice",
@@ -1902,7 +1956,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 practices\n三单 practices\n过去式 practiced\n现在分词 practicing"
         },
         {
           "id": "BS-7A-u2-club",
@@ -1925,7 +1980,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 clubs"
         },
         {
           "id": "BS-7A-u2-start",
@@ -1947,7 +2003,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 starts\n过去式 started\n现在分词 starting"
         },
         {
           "id": "BS-7A-u2-a.m.",
@@ -1992,7 +2049,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 ends\n三单 ends\n过去式 ended\n现在分词 ending"
         },
         {
           "id": "BS-7A-u2-p.m.",
@@ -2036,7 +2094,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more exciting\n最高级 most exciting"
         },
         {
           "id": "BS-7A-u2-country",
@@ -2059,7 +2118,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 countries"
         },
         {
           "id": "BS-7A-u2-noon",
@@ -2082,7 +2142,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 noons"
         },
         {
           "id": "BS-7A-u2-until",
@@ -2127,7 +2188,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 finishes\n过去式 finished\n现在分词 finishing"
         },
         {
           "id": "BS-7A-u2-preparation",
@@ -2150,7 +2212,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 preparations"
         },
         {
           "id": "BS-7A-u2-prepare",
@@ -2172,7 +2235,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 prepares\n过去式 prepared\n现在分词 preparing"
         },
         {
           "id": "BS-7A-u2-notebook",
@@ -2194,7 +2258,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 notebooks"
         },
         {
           "id": "BS-7A-u2-textbook",
@@ -2217,7 +2282,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 textbooks"
         },
         {
           "id": "BS-7A-u2-tape",
@@ -2240,7 +2306,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 tapes"
         },
         {
           "id": "BS-7A-u2-bottle",
@@ -2262,7 +2329,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 bottles"
         },
         {
           "id": "BS-7A-u2-snack",
@@ -2285,7 +2353,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 snacks"
         },
         {
           "id": "BS-7A-u2-case",
@@ -2309,7 +2378,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 cases"
         },
         {
           "id": "BS-7A-u2-pencil case",
@@ -2375,7 +2445,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 readier\n最高级 readiest"
         },
         {
           "id": "BS-7A-u2-check",
@@ -2398,7 +2469,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 checks\n三单 checks\n过去式 checked\n现在分词 checking"
         },
         {
           "id": "BS-7A-u2-dining",
@@ -2421,7 +2493,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 dinings"
         },
         {
           "id": "BS-7A-u2-hall",
@@ -2444,7 +2517,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 halls"
         },
         {
           "id": "BS-7A-u2-dining hall",
@@ -2488,7 +2562,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 labs"
         },
         {
           "id": "BS-7A-u2-field",
@@ -2512,7 +2587,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 fields"
         },
         {
           "id": "BS-7A-u2-playing field",
@@ -2557,7 +2633,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 gyms"
         },
         {
           "id": "BS-7A-u2-head teacher",
@@ -2601,7 +2678,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 experiments"
         },
         {
           "id": "BS-7A-u2-skill",
@@ -2624,7 +2702,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 skills"
         },
         {
           "id": "BS-7A-u2-special",
@@ -2647,7 +2726,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more special\n最高级 most special"
         },
         {
           "id": "BS-7A-u2-monday",
@@ -2736,7 +2816,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 outsides"
         },
         {
           "id": "BS-7A-u2-during",
@@ -2781,7 +2862,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 enjoys\n过去式 enjoyed\n现在分词 enjoying"
         },
         {
           "id": "BS-7A-u2-blog",
@@ -2803,7 +2885,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 blogs"
         },
         {
           "id": "BS-7A-u2-post",
@@ -2826,7 +2909,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 posts\n三单 posts\n过去式 posted\n现在分词 posting"
         },
         {
           "id": "BS-7A-u2-how many",
@@ -2890,7 +2974,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 tennises"
         },
         {
           "id": "BS-7A-u2-excuse",
@@ -2913,7 +2998,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 excuses\n三单 excuses\n过去式 excused\n现在分词 excusing"
         },
         {
           "id": "BS-7A-u2-excuse me.",
@@ -2957,7 +3043,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 carries\n过去式 carried\n现在分词 carrying"
         },
         {
           "id": "BS-7A-u2-weekday",
@@ -2979,7 +3066,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 weekdays"
         }
       ]
     },
@@ -3007,7 +3095,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 furnitures"
         },
         {
           "id": "BS-7A-u3-equipment",
@@ -3030,7 +3119,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 equipments"
         },
         {
           "id": "BS-7A-u3-living room",
@@ -3074,7 +3164,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 bathrooms"
         },
         {
           "id": "BS-7A-u3-bedroom",
@@ -3096,7 +3187,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 bedrooms"
         },
         {
           "id": "BS-7A-u3-bookcase",
@@ -3119,7 +3211,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 bookcases"
         },
         {
           "id": "BS-7A-u3-machine",
@@ -3141,7 +3234,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 machines"
         },
         {
           "id": "BS-7A-u3-washing machine",
@@ -3184,7 +3278,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 fridges"
         },
         {
           "id": "BS-7A-u3-cooker",
@@ -3207,7 +3302,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 cookers"
         },
         {
           "id": "BS-7A-u3-sofa",
@@ -3229,7 +3325,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 sofas"
         },
         {
           "id": "BS-7A-u3-flat",
@@ -3252,7 +3349,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 flats\n比较级 flatter\n最高级 flattest"
         },
         {
           "id": "BS-7A-u3-sound",
@@ -3275,7 +3373,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 sounds\n三单 sounds\n过去式 sounded\n现在分词 sounding"
         },
         {
           "id": "BS-7A-u3-thing",
@@ -3298,7 +3397,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 things"
         },
         {
           "id": "BS-7A-u3-shower",
@@ -3321,7 +3421,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 showers"
         },
         {
           "id": "BS-7A-u3-comfortable",
@@ -3343,7 +3444,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more comfortable\n最高级 most comfortable"
         },
         {
           "id": "BS-7A-u3-cream",
@@ -3366,7 +3468,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 creams"
         },
         {
           "id": "BS-7A-u3-all kinds of",
@@ -3433,7 +3536,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 dictionaries"
         },
         {
           "id": "BS-7A-u3-bookshelf",
@@ -3455,7 +3559,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 bookshelfs"
         },
         {
           "id": "BS-7A-u3-next to",
@@ -3499,7 +3604,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 needs\n三单 needs\n过去式 needed\n现在分词 needing"
         },
         {
           "id": "BS-7A-u3-either",
@@ -3544,7 +3650,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 messier\n最高级 messiest"
         },
         {
           "id": "BS-7A-u3-guess",
@@ -3567,7 +3674,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 guesses\n三单 guesses\n过去式 guessed\n现在分词 guessing"
         },
         {
           "id": "BS-7A-u3-easily",
@@ -3612,7 +3720,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 buildings"
         },
         {
           "id": "BS-7A-u3-crop",
@@ -3635,7 +3744,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 crops"
         },
         {
           "id": "BS-7A-u3-mall",
@@ -3657,7 +3767,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 malls"
         },
         {
           "id": "BS-7A-u3-e-pal",
@@ -3680,7 +3791,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 e-pals"
         },
         {
           "id": "BS-7A-u3-central",
@@ -3703,7 +3815,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more central\n最高级 most central"
         },
         {
           "id": "BS-7A-u3-community",
@@ -3726,7 +3839,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 communities"
         },
         {
           "id": "BS-7A-u3-around",
@@ -3771,7 +3885,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 friendlier\n最高级 friendliest"
         },
         {
           "id": "BS-7A-u3-neighbourhood",
@@ -3794,7 +3909,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 neighbourhoods"
         },
         {
           "id": "BS-7A-u3-luckily",
@@ -3838,7 +3954,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 describes\n过去式 described\n现在分词 describing"
         },
         {
           "id": "BS-7A-u3-dream",
@@ -3861,7 +3978,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 dreams\n三单 dreams\n过去式 dreamed\n现在分词 dreaming"
         },
         {
           "id": "BS-7A-u3-forest",
@@ -3883,7 +4001,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 forests"
         },
         {
           "id": "BS-7A-u3-fresh",
@@ -3905,7 +4024,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 fresher\n最高级 freshest"
         },
         {
           "id": "BS-7A-u3-view",
@@ -3928,7 +4048,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 views"
         },
         {
           "id": "BS-7A-u3-magic",
@@ -3951,7 +4072,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 magics\n比较级 more magic\n最高级 most magic"
         },
         {
           "id": "BS-7A-u3-cloud",
@@ -3973,7 +4095,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 clouds"
         },
         {
           "id": "BS-7A-u3-fantastic",
@@ -3996,7 +4119,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more fantastic\n最高级 most fantastic"
         },
         {
           "id": "BS-7A-u3-office",
@@ -4018,7 +4142,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 offices"
         },
         {
           "id": "BS-7A-u3-post office",
@@ -4105,7 +4230,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 roads"
         },
         {
           "id": "BS-7A-u3-opposite",
@@ -4128,7 +4254,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more opposite\n最高级 most opposite"
         },
         {
           "id": "BS-7A-u3-station",
@@ -4150,7 +4277,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 stations"
         },
         {
           "id": "BS-7A-u3-police station",
@@ -4218,7 +4346,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 pasts"
         },
         {
           "id": "BS-7A-u3-bookshop",
@@ -4240,7 +4369,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 bookshops"
         },
         {
           "id": "BS-7A-u3-block",
@@ -4263,7 +4393,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 blocks"
         },
         {
           "id": "BS-7A-u3-row",
@@ -4286,7 +4417,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 rows"
         },
         {
           "id": "BS-7A-u3-shape",
@@ -4308,7 +4440,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 shapes"
         }
       ]
     },
@@ -4336,7 +4469,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 practises\n过去式 practised\n现在分词 practising"
         },
         {
           "id": "BS-7A-u4-guitar",
@@ -4358,7 +4492,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 guitars"
         },
         {
           "id": "BS-7A-u4-interested",
@@ -4380,7 +4515,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more interested\n最高级 most interested"
         },
         {
           "id": "BS-7A-u4-be interested in",
@@ -4424,7 +4560,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 crazier\n最高级 craziest"
         },
         {
           "id": "BS-7A-u4-be crazy about",
@@ -4468,7 +4605,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 futures"
         },
         {
           "id": "BS-7A-u4-ice-skate",
@@ -4490,7 +4628,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 ice-skates\n过去式 ice-skated\n现在分词 ice-skating"
         },
         {
           "id": "BS-7A-u4-ski",
@@ -4513,7 +4652,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 skis\n三单 skis\n过去式 skied\n现在分词 skiing"
         },
         {
           "id": "BS-7A-u4-swimmer",
@@ -4536,7 +4676,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 swimmers"
         },
         {
           "id": "BS-7A-u4-writer",
@@ -4559,7 +4700,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 writers"
         },
         {
           "id": "BS-7A-u4-artist",
@@ -4582,7 +4724,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 artists"
         },
         {
           "id": "BS-7A-u4-scientist",
@@ -4604,7 +4747,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 scientists"
         },
         {
           "id": "BS-7A-u4-musician",
@@ -4626,7 +4770,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 musicians"
         },
         {
           "id": "BS-7A-u4-singer",
@@ -4648,7 +4793,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 singers"
         },
         {
           "id": "BS-7A-u4-energetic",
@@ -4670,7 +4816,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more energetic\n最高级 most energetic"
         },
         {
           "id": "BS-7A-u4-hope",
@@ -4692,7 +4839,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 hopes\n三单 hopes\n过去式 hoped\n现在分词 hoping"
         },
         {
           "id": "BS-7A-u4-olympic",
@@ -4737,7 +4885,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more amazing\n最高级 most amazing"
         },
         {
           "id": "BS-7A-u4-voice",
@@ -4760,7 +4909,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 voices"
         },
         {
           "id": "BS-7A-u4-relaxed",
@@ -4782,7 +4932,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more relaxed\n最高级 most relaxed"
         },
         {
           "id": "BS-7A-u4-curious",
@@ -4804,7 +4955,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more curious\n最高级 most curious"
         },
         {
           "id": "BS-7A-u4-especially",
@@ -4850,7 +5002,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 natures"
         },
         {
           "id": "BS-7A-u4-join",
@@ -4873,7 +5026,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 joins\n过去式 joined\n现在分词 joining"
         },
         {
           "id": "BS-7A-u4-drama",
@@ -4896,7 +5050,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 dramas"
         },
         {
           "id": "BS-7A-u4-dragon",
@@ -4918,7 +5073,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 dragons"
         },
         {
           "id": "BS-7A-u4-matter",
@@ -4941,7 +5097,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 matters\n三单 matters\n过去式 mattered\n现在分词 mattering"
         },
         {
           "id": "BS-7A-u4-disability",
@@ -4964,7 +5121,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 disabilities"
         },
         {
           "id": "BS-7A-u4-type",
@@ -4987,7 +5145,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 types\n三单 types\n过去式 typed\n现在分词 typing"
         },
         {
           "id": "BS-7A-u4-language",
@@ -5009,7 +5168,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 languages"
         },
         {
           "id": "BS-7A-u4-still",
@@ -5055,7 +5215,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 manages\n过去式 managed\n现在分词 managing"
         },
         {
           "id": "BS-7A-u4-own",
@@ -5078,7 +5239,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 owns\n过去式 owned\n现在分词 owning"
         },
         {
           "id": "BS-7A-u4-on one's own",
@@ -5122,7 +5284,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 songwriters"
         },
         {
           "id": "BS-7A-u4-key",
@@ -5146,7 +5309,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 keys\n比较级 keyer\n最高级 keyest"
         },
         {
           "id": "BS-7A-u4-each",
@@ -5259,7 +5423,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 records\n三单 records\n过去式 recorded\n现在分词 recording"
         },
         {
           "id": "BS-7A-u4-winner",
@@ -5282,7 +5447,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 winners"
         },
         {
           "id": "BS-7A-u4-talent",
@@ -5305,7 +5471,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 talents"
         },
         {
           "id": "BS-7A-u4-himself",
@@ -5373,7 +5540,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 efforts"
         },
         {
           "id": "BS-7A-u4-application",
@@ -5396,7 +5564,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 applications"
         },
         {
           "id": "BS-7A-u4-festival",
@@ -5419,7 +5588,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 festivals"
         },
         {
           "id": "BS-7A-u4-volunteer",
@@ -5442,7 +5612,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 volunteers\n三单 volunteers\n过去式 volunteered\n现在分词 volunteering"
         },
         {
           "id": "BS-7A-u4-grade",
@@ -5465,7 +5636,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 grades"
         },
         {
           "id": "BS-7A-u4-personality",
@@ -5488,7 +5660,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 personalities"
         },
         {
           "id": "BS-7A-u4-creative",
@@ -5510,7 +5683,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more creative\n最高级 most creative"
         },
         {
           "id": "BS-7A-u4-teamwork",
@@ -5532,7 +5706,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 teamworks"
         },
         {
           "id": "BS-7A-u4-apply",
@@ -5555,7 +5730,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 applies\n过去式 applied\n现在分词 applying"
         },
         {
           "id": "BS-7A-u4-as",
@@ -5601,7 +5777,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "三单 considers\n过去式 considered\n现在分词 considering"
         },
         {
           "id": "BS-7A-u4-instrument",
@@ -5624,7 +5801,8 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "复数 instruments"
         },
         {
           "id": "BS-7A-u4-afraid",
@@ -5646,7 +5824,8 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "form": "比较级 more afraid\n最高级 most afraid"
         },
         {
           "id": "BS-7A-u4-guinness book of world records",

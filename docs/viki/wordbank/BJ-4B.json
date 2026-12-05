@@ -39,7 +39,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/hobby-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/hobby-us.mp3"
+          "audio_us": "media/BJ-4B/audio/hobby-us.mp3",
+          "form": "复数 hobbies"
         },
         {
           "id": "BJ-4B-u1-kind",
@@ -67,7 +68,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/kind-uk.mp3",
           "audio_us": "media/BJ-4B/audio/kind-us.mp3",
-          "image": "media/BJ-4B/images/kind.jpg"
+          "image": "media/BJ-4B/images/kind.jpg",
+          "form": "复数 kinds"
         },
         {
           "id": "BJ-4B-u1-folk",
@@ -95,7 +97,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/folk-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/folk-us.mp3"
+          "audio_us": "media/BJ-4B/audio/folk-us.mp3",
+          "form": "复数 folks"
         },
         {
           "id": "BJ-4B-u1-club",
@@ -123,7 +126,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/club-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/club-us.mp3"
+          "audio_us": "media/BJ-4B/audio/club-us.mp3",
+          "form": "复数 clubs"
         },
         {
           "id": "BJ-4B-u1-join",
@@ -150,7 +154,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/join-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/join-us.mp3"
+          "audio_us": "media/BJ-4B/audio/join-us.mp3",
+          "form": "三单 joins\n过去式 joined\n现在分词 joining"
         },
         {
           "id": "BJ-4B-u1-because",
@@ -204,7 +209,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/science-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/science-us.mp3"
+          "audio_us": "media/BJ-4B/audio/science-us.mp3",
+          "form": "复数 sciences"
         },
         {
           "id": "BJ-4B-u1-chess",
@@ -231,7 +237,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/chess-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/chess-us.mp3"
+          "audio_us": "media/BJ-4B/audio/chess-us.mp3",
+          "form": "复数 chesses"
         },
         {
           "id": "BJ-4B-u1-well",
@@ -313,7 +320,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/fan-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/fan-us.mp3"
+          "audio_us": "media/BJ-4B/audio/fan-us.mp3",
+          "form": "复数 fans"
         },
         {
           "id": "BJ-4B-u1-travel",
@@ -340,7 +348,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/travel-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/travel-us.mp3"
+          "audio_us": "media/BJ-4B/audio/travel-us.mp3",
+          "form": "三单 travels\n过去式 traveled\n现在分词 traveling"
         },
         {
           "id": "BJ-4B-u1-study",
@@ -369,7 +378,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/study-uk.mp3",
           "audio_us": "media/BJ-4B/audio/study-us.mp3",
-          "image": "media/BJ-4B/images/study.jpg"
+          "image": "media/BJ-4B/images/study.jpg",
+          "form": "三单 studies\n过去式 studied\n现在分词 studying"
         },
         {
           "id": "BJ-4B-u1-face",
@@ -397,7 +407,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/face-uk.mp3",
           "audio_us": "media/BJ-4B/audio/face-us.mp3",
-          "image": "media/BJ-4B/images/face.jpg"
+          "image": "media/BJ-4B/images/face.jpg",
+          "form": "复数 faces"
         },
         {
           "id": "BJ-4B-u1-feeling",
@@ -424,7 +435,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/feeling-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/feeling-us.mp3"
+          "audio_us": "media/BJ-4B/audio/feeling-us.mp3",
+          "form": "复数 feelings"
         }
       ]
     },
@@ -457,7 +469,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/throw-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/throw-us.mp3"
+          "audio_us": "media/BJ-4B/audio/throw-us.mp3",
+          "form": "三单 throws\n过去式 threw\n现在分词 throwing"
         },
         {
           "id": "BJ-4B-u2-thing",
@@ -484,7 +497,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/thing-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/thing-us.mp3"
+          "audio_us": "media/BJ-4B/audio/thing-us.mp3",
+          "form": "复数 things"
         },
         {
           "id": "BJ-4B-u2-out",
@@ -536,7 +550,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/safe-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/safe-us.mp3"
+          "audio_us": "media/BJ-4B/audio/safe-us.mp3",
+          "form": "比较级 safer\n最高级 safest"
         },
         {
           "id": "BJ-4B-u2-down",
@@ -588,7 +603,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/stair-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/stair-us.mp3"
+          "audio_us": "media/BJ-4B/audio/stair-us.mp3",
+          "form": "复数 stairs"
         },
         {
           "id": "BJ-4B-u2-skate",
@@ -614,7 +630,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/skate-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/skate-us.mp3"
+          "audio_us": "media/BJ-4B/audio/skate-us.mp3",
+          "form": "复数 skates"
         },
         {
           "id": "BJ-4B-u2-fall",
@@ -640,7 +657,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/fall-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/fall-us.mp3"
+          "audio_us": "media/BJ-4B/audio/fall-us.mp3",
+          "form": "三单 falls\n过去式 fell\n现在分词 falling"
         },
         {
           "id": "BJ-4B-u2-march",
@@ -693,7 +711,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/thin-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/thin-us.mp3"
+          "audio_us": "media/BJ-4B/audio/thin-us.mp3",
+          "form": "比较级 thinner\n最高级 thinnest"
         },
         {
           "id": "BJ-4B-u2-dangerous",
@@ -719,7 +738,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/dangerous-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/dangerous-us.mp3"
+          "audio_us": "media/BJ-4B/audio/dangerous-us.mp3",
+          "form": "比较级 more dangerous\n最高级 most dangerous"
         },
         {
           "id": "BJ-4B-u2-board",
@@ -745,7 +765,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/board-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/board-us.mp3"
+          "audio_us": "media/BJ-4B/audio/board-us.mp3",
+          "form": "复数 boards"
         },
         {
           "id": "BJ-4B-u2-lake",
@@ -772,7 +793,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/lake-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/lake-us.mp3"
+          "audio_us": "media/BJ-4B/audio/lake-us.mp3",
+          "form": "复数 lakes"
         },
         {
           "id": "BJ-4B-u2-careful",
@@ -798,7 +820,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/careful-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/careful-us.mp3"
+          "audio_us": "media/BJ-4B/audio/careful-us.mp3",
+          "form": "比较级 more careful\n最高级 most careful"
         },
         {
           "id": "BJ-4B-u2-push",
@@ -825,7 +848,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/push-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/push-us.mp3"
+          "audio_us": "media/BJ-4B/audio/push-us.mp3",
+          "form": "三单 pushes\n过去式 pushed\n现在分词 pushing"
         },
         {
           "id": "BJ-4B-u2-crowd",
@@ -851,7 +875,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/crowd-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/crowd-us.mp3"
+          "audio_us": "media/BJ-4B/audio/crowd-us.mp3",
+          "form": "复数 crowds"
         },
         {
           "id": "BJ-4B-u2-slowly",
@@ -929,7 +954,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/street-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/street-us.mp3"
+          "audio_us": "media/BJ-4B/audio/street-us.mp3",
+          "form": "复数 streets"
         },
         {
           "id": "BJ-4B-u2-light",
@@ -956,7 +982,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/light-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/light-us.mp3"
+          "audio_us": "media/BJ-4B/audio/light-us.mp3",
+          "form": "复数 lights"
         },
         {
           "id": "BJ-4B-u2-again",
@@ -1014,7 +1041,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/fun-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/fun-us.mp3"
+          "audio_us": "media/BJ-4B/audio/fun-us.mp3",
+          "form": "比较级 funner\n最高级 funnest"
         },
         {
           "id": "BJ-4B-u3-game",
@@ -1041,7 +1069,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/game-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/game-us.mp3"
+          "audio_us": "media/BJ-4B/audio/game-us.mp3",
+          "form": "复数 games"
         },
         {
           "id": "BJ-4B-u3-be good at",
@@ -1119,7 +1148,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/eighty-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/eighty-us.mp3"
+          "audio_us": "media/BJ-4B/audio/eighty-us.mp3",
+          "form": "复数 eighties"
         },
         {
           "id": "BJ-4B-u3-ninety",
@@ -1171,7 +1201,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/tired-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/tired-us.mp3"
+          "audio_us": "media/BJ-4B/audio/tired-us.mp3",
+          "form": "比较级 more tired\n最高级 most tired"
         },
         {
           "id": "BJ-4B-u3-win",
@@ -1198,7 +1229,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/win-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/win-us.mp3"
+          "audio_us": "media/BJ-4B/audio/win-us.mp3",
+          "form": "三单 wins\n过去式 won\n现在分词 winning"
         },
         {
           "id": "BJ-4B-u3-hundred",
@@ -1225,7 +1257,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/hundred-uk.mp3",
           "audio_us": "media/BJ-4B/audio/hundred-us.mp3",
-          "image": "media/BJ-4B/images/hundred.jpg"
+          "image": "media/BJ-4B/images/hundred.jpg",
+          "form": "复数 hundreds"
         },
         {
           "id": "BJ-4B-u3-kung fu",
@@ -1278,7 +1311,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/leg-uk.mp3",
           "audio_us": "media/BJ-4B/audio/leg-us.mp3",
-          "image": "media/BJ-4B/images/leg.jpg"
+          "image": "media/BJ-4B/images/leg.jpg",
+          "form": "复数 legs"
         },
         {
           "id": "BJ-4B-u3-hurt",
@@ -1304,7 +1338,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/hurt-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/hurt-us.mp3"
+          "audio_us": "media/BJ-4B/audio/hurt-us.mp3",
+          "form": "三单 hurts\n过去式 hurt\n现在分词 hurting"
         },
         {
           "id": "BJ-4B-u3-badly",
@@ -1357,7 +1392,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/king-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/king-us.mp3"
+          "audio_us": "media/BJ-4B/audio/king-us.mp3",
+          "form": "复数 kings"
         },
         {
           "id": "BJ-4B-u3-visit",
@@ -1384,7 +1420,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/visit-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/visit-us.mp3"
+          "audio_us": "media/BJ-4B/audio/visit-us.mp3",
+          "form": "三单 visits\n过去式 visited\n现在分词 visiting"
         },
         {
           "id": "BJ-4B-u3-the great wall",
@@ -1437,7 +1474,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/hero-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/hero-us.mp3"
+          "audio_us": "media/BJ-4B/audio/hero-us.mp3",
+          "form": "复数 heroes"
         },
         {
           "id": "BJ-4B-u3-him",
@@ -1522,7 +1560,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/holiday-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/holiday-us.mp3"
+          "audio_us": "media/BJ-4B/audio/holiday-us.mp3",
+          "form": "复数 holidays"
         },
         {
           "id": "BJ-4B-u4-may",
@@ -1549,7 +1588,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/may-uk.mp3",
           "audio_us": "media/BJ-4B/audio/may-us.mp3",
-          "image": "media/BJ-4B/images/may.jpg"
+          "image": "media/BJ-4B/images/may.jpg",
+          "form": "复数 mays"
         },
         {
           "id": "BJ-4B-u4-chore",
@@ -1575,7 +1615,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/chore-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/chore-us.mp3"
+          "audio_us": "media/BJ-4B/audio/chore-us.mp3",
+          "form": "复数 chores"
         },
         {
           "id": "BJ-4B-u4-the usa",
@@ -1762,7 +1803,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/cinema-uk.mp3",
           "audio_us": "media/BJ-4B/audio/cinema-us.mp3",
-          "image": "media/BJ-4B/images/cinema.jpg"
+          "image": "media/BJ-4B/images/cinema.jpg",
+          "form": "复数 cinemas"
         },
         {
           "id": "BJ-4B-u4-zoo",
@@ -1789,7 +1831,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/zoo-uk.mp3",
           "audio_us": "media/BJ-4B/audio/zoo-us.mp3",
-          "image": "media/BJ-4B/images/zoo.jpg"
+          "image": "media/BJ-4B/images/zoo.jpg",
+          "form": "复数 zoos"
         },
         {
           "id": "BJ-4B-u4-national day",
@@ -1869,7 +1912,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/flag-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/flag-us.mp3"
+          "audio_us": "media/BJ-4B/audio/flag-us.mp3",
+          "form": "复数 flags"
         },
         {
           "id": "BJ-4B-u4-watch",
@@ -1896,7 +1940,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/watch-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/watch-us.mp3"
+          "audio_us": "media/BJ-4B/audio/watch-us.mp3",
+          "form": "三单 watches\n过去式 watched\n现在分词 watching"
         },
         {
           "id": "BJ-4B-u4-early",
@@ -1923,7 +1968,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/early-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/early-us.mp3"
+          "audio_us": "media/BJ-4B/audio/early-us.mp3",
+          "form": "比较级 earlier\n最高级 earliest"
         },
         {
           "id": "BJ-4B-u4-special",
@@ -1949,7 +1995,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/special-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/special-us.mp3"
+          "audio_us": "media/BJ-4B/audio/special-us.mp3",
+          "form": "比较级 more special\n最高级 most special"
         },
         {
           "id": "BJ-4B-u4-water-splashing festival",
@@ -2142,7 +2189,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/grandma-uk.mp3",
           "audio_us": "media/BJ-4B/audio/grandma-us.mp3",
-          "image": "media/BJ-4B/images/grandma.jpg"
+          "image": "media/BJ-4B/images/grandma.jpg",
+          "form": "复数 grandmas"
         },
         {
           "id": "BJ-4B-u5-dear",
@@ -2168,7 +2216,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/dear-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/dear-us.mp3"
+          "audio_us": "media/BJ-4B/audio/dear-us.mp3",
+          "form": "比较级 dearer\n最高级 dearest"
         },
         {
           "id": "BJ-4B-u5-grandpa",
@@ -2196,7 +2245,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/grandpa-uk.mp3",
           "audio_us": "media/BJ-4B/audio/grandpa-us.mp3",
-          "image": "media/BJ-4B/images/grandpa.jpg"
+          "image": "media/BJ-4B/images/grandpa.jpg",
+          "form": "复数 grandpas"
         },
         {
           "id": "BJ-4B-u5-plant",
@@ -2223,7 +2273,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/plant-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/plant-us.mp3"
+          "audio_us": "media/BJ-4B/audio/plant-us.mp3",
+          "form": "复数 plants"
         },
         {
           "id": "BJ-4B-u5-kitchen",
@@ -2249,7 +2300,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/kitchen-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/kitchen-us.mp3"
+          "audio_us": "media/BJ-4B/audio/kitchen-us.mp3",
+          "form": "复数 kitchens"
         },
         {
           "id": "BJ-4B-u5-weekend",
@@ -2276,7 +2328,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/weekend-uk.mp3",
           "audio_us": "media/BJ-4B/audio/weekend-us.mp3",
-          "image": "media/BJ-4B/images/weekend.jpg"
+          "image": "media/BJ-4B/images/weekend.jpg",
+          "form": "复数 weekends"
         },
         {
           "id": "BJ-4B-u5-people",
@@ -2357,7 +2410,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/sky-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/sky-us.mp3"
+          "audio_us": "media/BJ-4B/audio/sky-us.mp3",
+          "form": "复数 skies"
         },
         {
           "id": "BJ-4B-u5-fly",
@@ -2384,7 +2438,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/fly-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/fly-us.mp3"
+          "audio_us": "media/BJ-4B/audio/fly-us.mp3",
+          "form": "三单 flies\n过去式 flew\n现在分词 flying"
         },
         {
           "id": "BJ-4B-u5-put",
@@ -2412,7 +2467,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/put-uk.mp3",
           "audio_us": "media/BJ-4B/audio/put-us.mp3",
-          "image": "media/BJ-4B/images/put.jpg"
+          "image": "media/BJ-4B/images/put.jpg",
+          "form": "三单 puts\n过去式 put\n现在分词 putting"
         },
         {
           "id": "BJ-4B-u5-role",
@@ -2439,7 +2495,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/role-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/role-us.mp3"
+          "audio_us": "media/BJ-4B/audio/role-us.mp3",
+          "form": "复数 roles"
         },
         {
           "id": "BJ-4B-u5-paint",
@@ -2466,7 +2523,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/paint-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/paint-us.mp3"
+          "audio_us": "media/BJ-4B/audio/paint-us.mp3",
+          "form": "三单 paints\n过去式 painted\n现在分词 painting"
         },
         {
           "id": "BJ-4B-u5-funny",
@@ -2493,7 +2551,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/funny-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/funny-us.mp3"
+          "audio_us": "media/BJ-4B/audio/funny-us.mp3",
+          "form": "比较级 funnier\n最高级 funniest"
         },
         {
           "id": "BJ-4B-u5-brave",
@@ -2519,7 +2578,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/brave-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/brave-us.mp3"
+          "audio_us": "media/BJ-4B/audio/brave-us.mp3",
+          "form": "比较级 braver\n最高级 bravest"
         },
         {
           "id": "BJ-4B-u5-enjoy",
@@ -2546,7 +2606,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/enjoy-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/enjoy-us.mp3"
+          "audio_us": "media/BJ-4B/audio/enjoy-us.mp3",
+          "form": "三单 enjoys\n过去式 enjoyed\n现在分词 enjoying"
         },
         {
           "id": "BJ-4B-u5-world",
@@ -2572,7 +2633,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/world-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/world-us.mp3"
+          "audio_us": "media/BJ-4B/audio/world-us.mp3",
+          "form": "复数 worlds"
         },
         {
           "id": "BJ-4B-u5-woman",
@@ -2599,7 +2661,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/woman-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/woman-us.mp3"
+          "audio_us": "media/BJ-4B/audio/woman-us.mp3",
+          "form": "复数 women"
         },
         {
           "id": "BJ-4B-u5-tea",
@@ -2654,7 +2717,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/rabbit-uk.mp3",
           "audio_us": "media/BJ-4B/audio/rabbit-us.mp3",
-          "image": "media/BJ-4B/images/rabbit.jpg"
+          "image": "media/BJ-4B/images/rabbit.jpg",
+          "form": "复数 rabbits"
         }
       ]
     },
@@ -2687,7 +2751,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/glad-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/glad-us.mp3"
+          "audio_us": "media/BJ-4B/audio/glad-us.mp3",
+          "form": "比较级 gladder\n最高级 gladdest"
         },
         {
           "id": "BJ-4B-u6-need",
@@ -2713,7 +2778,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/need-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/need-us.mp3"
+          "audio_us": "media/BJ-4B/audio/need-us.mp3",
+          "form": "三单 needs\n过去式 needed\n现在分词 needing"
         },
         {
           "id": "BJ-4B-u6-buy",
@@ -2740,7 +2806,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/buy-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/buy-us.mp3"
+          "audio_us": "media/BJ-4B/audio/buy-us.mp3",
+          "form": "三单 buys\n过去式 bought\n现在分词 buying"
         },
         {
           "id": "BJ-4B-u6-tell",
@@ -2767,7 +2834,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/tell-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/tell-us.mp3"
+          "audio_us": "media/BJ-4B/audio/tell-us.mp3",
+          "form": "三单 tells\n过去式 told\n现在分词 telling"
         },
         {
           "id": "BJ-4B-u6-way",
@@ -2795,7 +2863,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/way-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/way-us.mp3"
+          "audio_us": "media/BJ-4B/audio/way-us.mp3",
+          "form": "复数 ways"
         },
         {
           "id": "BJ-4B-u6-shop",
@@ -2822,7 +2891,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/shop-uk.mp3",
           "audio_us": "media/BJ-4B/audio/shop-us.mp3",
-          "image": "media/BJ-4B/images/shop.jpg"
+          "image": "media/BJ-4B/images/shop.jpg",
+          "form": "复数 shops"
         },
         {
           "id": "BJ-4B-u6-near",
@@ -2875,7 +2945,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/front-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/front-us.mp3"
+          "audio_us": "media/BJ-4B/audio/front-us.mp3",
+          "form": "复数 fronts"
         },
         {
           "id": "BJ-4B-u6-in front of",
@@ -2927,7 +2998,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/building-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/building-us.mp3"
+          "audio_us": "media/BJ-4B/audio/building-us.mp3",
+          "form": "复数 buildings"
         },
         {
           "id": "BJ-4B-u6-far",
@@ -2979,7 +3051,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/robot-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/robot-us.mp3"
+          "audio_us": "media/BJ-4B/audio/robot-us.mp3",
+          "form": "复数 robots"
         },
         {
           "id": "BJ-4B-u6-know",
@@ -3006,7 +3079,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/know-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/know-us.mp3"
+          "audio_us": "media/BJ-4B/audio/know-us.mp3",
+          "form": "三单 knows\n过去式 knew\n现在分词 knowing"
         },
         {
           "id": "BJ-4B-u6-third",
@@ -3059,7 +3133,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/shelf-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/shelf-us.mp3"
+          "audio_us": "media/BJ-4B/audio/shelf-us.mp3",
+          "form": "复数 shelves"
         },
         {
           "id": "BJ-4B-u6-letter",
@@ -3086,7 +3161,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/letter-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/letter-us.mp3"
+          "audio_us": "media/BJ-4B/audio/letter-us.mp3",
+          "form": "复数 letters"
         },
         {
           "id": "BJ-4B-u6-second",
@@ -3167,7 +3243,8 @@
           ],
           "audio_uk": "media/BJ-4B/audio/playground-uk.mp3",
           "audio_us": "media/BJ-4B/audio/playground-us.mp3",
-          "image": "media/BJ-4B/images/playground.jpg"
+          "image": "media/BJ-4B/images/playground.jpg",
+          "form": "复数 playgrounds"
         },
         {
           "id": "BJ-4B-u6-centre",
@@ -3193,7 +3270,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/centre-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/centre-us.mp3"
+          "audio_us": "media/BJ-4B/audio/centre-us.mp3",
+          "form": "复数 centres"
         },
         {
           "id": "BJ-4B-u6-smart",
@@ -3220,7 +3298,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/smart-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/smart-us.mp3"
+          "audio_us": "media/BJ-4B/audio/smart-us.mp3",
+          "form": "比较级 smarter\n最高级 smartest"
         },
         {
           "id": "BJ-4B-u6-community",
@@ -3246,7 +3325,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/community-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/community-us.mp3"
+          "audio_us": "media/BJ-4B/audio/community-us.mp3",
+          "form": "复数 communities"
         },
         {
           "id": "BJ-4B-u6-themselves",
@@ -3299,7 +3379,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/dark-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/dark-us.mp3"
+          "audio_us": "media/BJ-4B/audio/dark-us.mp3",
+          "form": "比较级 darker\n最高级 darkest"
         },
         {
           "id": "BJ-4B-u6-toilet",
@@ -3326,7 +3407,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/toilet-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/toilet-us.mp3"
+          "audio_us": "media/BJ-4B/audio/toilet-us.mp3",
+          "form": "复数 toilets"
         },
         {
           "id": "BJ-4B-u6-between",
@@ -3378,7 +3460,8 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/supermarket-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/supermarket-us.mp3"
+          "audio_us": "media/BJ-4B/audio/supermarket-us.mp3",
+          "form": "复数 supermarkets"
         },
         {
           "id": "BJ-4B-u6-quickly",

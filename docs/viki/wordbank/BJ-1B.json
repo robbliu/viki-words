@@ -66,7 +66,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/fine-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fine-us.mp3",
-          "image": "media/BJ-1B/images/fine.jpg"
+          "image": "media/BJ-1B/images/fine.jpg",
+          "form": "比较级 finer\n最高级 finest"
         },
         {
           "id": "BJ-1B-u1-one",
@@ -309,7 +310,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/nine-uk.mp3",
           "audio_us": "media/BJ-1B/audio/nine-us.mp3",
-          "image": "media/BJ-1B/images/nine.jpg"
+          "image": "media/BJ-1B/images/nine.jpg",
+          "form": "复数 nines"
         },
         {
           "id": "BJ-1B-u1-ten",
@@ -363,7 +365,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/panda-uk.mp3",
           "audio_us": "media/BJ-1B/audio/panda-us.mp3",
-          "image": "media/BJ-1B/images/panda.jpg"
+          "image": "media/BJ-1B/images/panda.jpg",
+          "form": "复数 pandas"
         },
         {
           "id": "BJ-1B-u1-panda house",
@@ -418,7 +421,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/run-uk.mp3",
           "audio_us": "media/BJ-1B/audio/run-us.mp3",
-          "image": "media/BJ-1B/images/run.jpg"
+          "image": "media/BJ-1B/images/run.jpg",
+          "form": "三单 runs\n过去式 ran\n现在分词 running"
         },
         {
           "id": "BJ-1B-u1-fly a kite",
@@ -501,7 +505,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/jump-uk.mp3",
           "audio_us": "media/BJ-1B/audio/jump-us.mp3",
-          "image": "media/BJ-1B/images/jump.jpg"
+          "image": "media/BJ-1B/images/jump.jpg",
+          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping"
         },
         {
           "id": "BJ-1B-u1-swim",
@@ -528,7 +533,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/swim-uk.mp3",
           "audio_us": "media/BJ-1B/audio/swim-us.mp3",
-          "image": "media/BJ-1B/images/swim.jpg"
+          "image": "media/BJ-1B/images/swim.jpg",
+          "form": "三单 swims\n过去式 swam\n现在分词 swimming"
         },
         {
           "id": "BJ-1B-u1-i'm hungry",
@@ -609,7 +615,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/cake-uk.mp3",
           "audio_us": "media/BJ-1B/audio/cake-us.mp3",
-          "image": "media/BJ-1B/images/cake.jpg"
+          "image": "media/BJ-1B/images/cake.jpg",
+          "form": "复数 cakes"
         },
         {
           "id": "BJ-1B-u1-fish",
@@ -637,7 +644,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/fish-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fish-us.mp3",
-          "image": "media/BJ-1B/images/fish.jpg"
+          "image": "media/BJ-1B/images/fish.jpg",
+          "form": "复数 fish"
         },
         {
           "id": "BJ-1B-u1-rice",
@@ -826,7 +834,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/watermelon-uk.mp3",
           "audio_us": "media/BJ-1B/audio/watermelon-us.mp3",
-          "image": "media/BJ-1B/images/watermelon.jpg"
+          "image": "media/BJ-1B/images/watermelon.jpg",
+          "form": "复数 watermelons"
         },
         {
           "id": "BJ-1B-u1-bananas",
@@ -908,7 +917,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/yellow-uk.mp3",
           "audio_us": "media/BJ-1B/audio/yellow-us.mp3",
-          "image": "media/BJ-1B/images/yellow.jpg"
+          "image": "media/BJ-1B/images/yellow.jpg",
+          "form": "比较级 yellower\n最高级 yellowest"
         },
         {
           "id": "BJ-1B-u1-green",
@@ -936,7 +946,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/green-uk.mp3",
           "audio_us": "media/BJ-1B/audio/green-us.mp3",
-          "image": "media/BJ-1B/images/green.jpg"
+          "image": "media/BJ-1B/images/green.jpg",
+          "form": "比较级 greener\n最高级 greenest"
         },
         {
           "id": "BJ-1B-u1-blue",
@@ -964,7 +975,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/blue-uk.mp3",
           "audio_us": "media/BJ-1B/audio/blue-us.mp3",
-          "image": "media/BJ-1B/images/blue.jpg"
+          "image": "media/BJ-1B/images/blue.jpg",
+          "form": "比较级 bluer\n最高级 bluest"
         },
         {
           "id": "BJ-1B-u1-orange",
@@ -992,7 +1004,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/orange-uk.mp3",
           "audio_us": "media/BJ-1B/audio/orange-us.mp3",
-          "image": "media/BJ-1B/images/orange.jpg"
+          "image": "media/BJ-1B/images/orange.jpg",
+          "form": "复数 oranges"
         },
         {
           "id": "BJ-1B-u1-red",
@@ -1020,7 +1033,8 @@
           ],
           "audio_uk": "media/BJ-1B/audio/red-uk.mp3",
           "audio_us": "media/BJ-1B/audio/red-us.mp3",
-          "image": "media/BJ-1B/images/red.jpg"
+          "image": "media/BJ-1B/images/red.jpg",
+          "form": "比较级 redder\n最高级 reddest"
         },
         {
           "id": "BJ-1B-u1-colourful flowers",

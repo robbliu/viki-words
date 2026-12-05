@@ -68,7 +68,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/journey-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/journey-us.mp3"
+          "audio_us": "media/BJ-5A/audio/journey-us.mp3",
+          "form": "复数 journeys"
         },
         {
           "id": "BJ-5A-u1-difficult",
@@ -95,7 +96,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/difficult-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/difficult-us.mp3"
+          "audio_us": "media/BJ-5A/audio/difficult-us.mp3",
+          "form": "比较级 more difficult\n最高级 most difficult"
         },
         {
           "id": "BJ-5A-u1-ancient",
@@ -123,7 +125,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/ancient-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/ancient-us.mp3"
+          "audio_us": "media/BJ-5A/audio/ancient-us.mp3",
+          "form": "比较级 more ancient\n最高级 most ancient"
         },
         {
           "id": "BJ-5A-u1-india",
@@ -177,7 +180,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/pigsy-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/pigsy-us.mp3"
+          "audio_us": "media/BJ-5A/audio/pigsy-us.mp3",
+          "form": "复数 pigsies"
         },
         {
           "id": "BJ-5A-u1-subject",
@@ -205,7 +209,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/subject-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/subject-us.mp3"
+          "audio_us": "media/BJ-5A/audio/subject-us.mp3",
+          "form": "复数 subjects"
         },
         {
           "id": "BJ-5A-u1-maths",
@@ -286,7 +291,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/calligraphy-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/calligraphy-us.mp3"
+          "audio_us": "media/BJ-5A/audio/calligraphy-us.mp3",
+          "form": "复数 calligraphies"
         },
         {
           "id": "BJ-5A-u1-pe",
@@ -340,7 +346,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/important-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/important-us.mp3"
+          "audio_us": "media/BJ-5A/audio/important-us.mp3",
+          "form": "比较级 more important\n最高级 most important"
         },
         {
           "id": "BJ-5A-u1-over",
@@ -395,7 +402,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/quiet-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/quiet-us.mp3"
+          "audio_us": "media/BJ-5A/audio/quiet-us.mp3",
+          "form": "比较级 more quiet\n最高级 most quiet"
         },
         {
           "id": "BJ-5A-u1-place",
@@ -423,7 +431,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/place-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/place-us.mp3"
+          "audio_us": "media/BJ-5A/audio/place-us.mp3",
+          "form": "复数 places"
         },
         {
           "id": "BJ-5A-u1-hill",
@@ -451,7 +460,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/hill-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/hill-us.mp3"
+          "audio_us": "media/BJ-5A/audio/hill-us.mp3",
+          "form": "复数 hills"
         },
         {
           "id": "BJ-5A-u1-take",
@@ -480,7 +490,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/take-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/take-us.mp3"
+          "audio_us": "media/BJ-5A/audio/take-us.mp3",
+          "form": "三单 takes\n过去式 took\n现在分词 taking"
         },
         {
           "id": "BJ-5A-u1-some",
@@ -534,7 +545,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/delicious-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/delicious-us.mp3"
+          "audio_us": "media/BJ-5A/audio/delicious-us.mp3",
+          "form": "比较级 more delicious\n最高级 most delicious"
         },
         {
           "id": "BJ-5A-u1-us",
@@ -671,7 +683,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/helper-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/helper-us.mp3"
+          "audio_us": "media/BJ-5A/audio/helper-us.mp3",
+          "form": "复数 helpers"
         },
         {
           "id": "BJ-5A-u1-famous",
@@ -699,7 +712,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/famous-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/famous-us.mp3"
+          "audio_us": "media/BJ-5A/audio/famous-us.mp3",
+          "form": "比较级 more famous\n最高级 most famous"
         },
         {
           "id": "BJ-5A-u1-high-speed train",
@@ -754,7 +768,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/busy-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/busy-us.mp3"
+          "audio_us": "media/BJ-5A/audio/busy-us.mp3",
+          "form": "比较级 busier\n最高级 busiest"
         },
         {
           "id": "BJ-5A-u1-europe",
@@ -809,7 +824,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/speak-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/speak-us.mp3"
+          "audio_us": "media/BJ-5A/audio/speak-us.mp3",
+          "form": "三单 speaks\n过去式 spoke\n现在分词 speaking"
         }
       ]
     },
@@ -842,7 +858,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/practice-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/practice-us.mp3"
+          "audio_us": "media/BJ-5A/audio/practice-us.mp3",
+          "form": "复数 practices"
         },
         {
           "id": "BJ-5A-u2-every",
@@ -899,7 +916,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/write-uk.mp3",
           "audio_us": "media/BJ-5A/audio/write-us.mp3",
-          "image": "media/BJ-5A/images/write.jpg"
+          "image": "media/BJ-5A/images/write.jpg",
+          "form": "三单 writes\n过去式 wrote\n现在分词 writing"
         },
         {
           "id": "BJ-5A-u2-character",
@@ -928,7 +946,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/character-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/character-us.mp3"
+          "audio_us": "media/BJ-5A/audio/character-us.mp3",
+          "form": "复数 characters"
         },
         {
           "id": "BJ-5A-u2-mid-autumn festival",
@@ -1037,7 +1056,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/month-uk.mp3",
           "audio_us": "media/BJ-5A/audio/month-us.mp3",
-          "image": "media/BJ-5A/images/month.jpg"
+          "image": "media/BJ-5A/images/month.jpg",
+          "form": "复数 months"
         },
         {
           "id": "BJ-5A-u2-calendar",
@@ -1064,7 +1084,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/calendar-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/calendar-us.mp3"
+          "audio_us": "media/BJ-5A/audio/calendar-us.mp3",
+          "form": "复数 calendars"
         },
         {
           "id": "BJ-5A-u2-middle",
@@ -1118,7 +1139,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/moon-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/moon-us.mp3"
+          "audio_us": "media/BJ-5A/audio/moon-us.mp3",
+          "form": "复数 moons"
         },
         {
           "id": "BJ-5A-u2-cake",
@@ -1146,7 +1168,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/cake-uk.mp3",
           "audio_us": "media/BJ-5A/audio/cake-us.mp3",
-          "image": "media/BJ-5A/images/cake.jpg"
+          "image": "media/BJ-5A/images/cake.jpg",
+          "form": "复数 cakes"
         },
         {
           "id": "BJ-5A-u2-any",
@@ -1256,7 +1279,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/elder-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/elder-us.mp3"
+          "audio_us": "media/BJ-5A/audio/elder-us.mp3",
+          "form": "比较级 elderer\n最高级 elderest"
         },
         {
           "id": "BJ-5A-u2-here",
@@ -1312,7 +1336,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/life-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/life-us.mp3"
+          "audio_us": "media/BJ-5A/audio/life-us.mp3",
+          "form": "复数 lives"
         },
         {
           "id": "BJ-5A-u2-care",
@@ -1340,7 +1365,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/care-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/care-us.mp3"
+          "audio_us": "media/BJ-5A/audio/care-us.mp3",
+          "form": "复数 cares"
         },
         {
           "id": "BJ-5A-u2-tomb-sweeping day",
@@ -1395,7 +1421,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/traditional-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/traditional-us.mp3"
+          "audio_us": "media/BJ-5A/audio/traditional-us.mp3",
+          "form": "比较级 more traditional\n最高级 most traditional"
         },
         {
           "id": "BJ-5A-u2-mostly",
@@ -1450,7 +1477,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/tomb-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/tomb-us.mp3"
+          "audio_us": "media/BJ-5A/audio/tomb-us.mp3",
+          "form": "复数 tombs"
         },
         {
           "id": "BJ-5A-u2-their",
@@ -1565,7 +1593,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/south-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/south-us.mp3"
+          "audio_us": "media/BJ-5A/audio/south-us.mp3",
+          "form": "复数 souths"
         },
         {
           "id": "BJ-5A-u3-ball",
@@ -1592,7 +1621,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/ball-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/ball-us.mp3"
+          "audio_us": "media/BJ-5A/audio/ball-us.mp3",
+          "form": "复数 balls"
         },
         {
           "id": "BJ-5A-u3-email",
@@ -1619,7 +1649,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/email-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/email-us.mp3"
+          "audio_us": "media/BJ-5A/audio/email-us.mp3",
+          "form": "复数 emails"
         },
         {
           "id": "BJ-5A-u3-solar term",
@@ -1674,7 +1705,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/crop-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/crop-us.mp3"
+          "audio_us": "media/BJ-5A/audio/crop-us.mp3",
+          "form": "复数 crops"
         },
         {
           "id": "BJ-5A-u3-north",
@@ -1702,7 +1734,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/north-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/north-us.mp3"
+          "audio_us": "media/BJ-5A/audio/north-us.mp3",
+          "form": "复数 norths"
         },
         {
           "id": "BJ-5A-u3-grow",
@@ -1730,7 +1763,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/grow-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/grow-us.mp3"
+          "audio_us": "media/BJ-5A/audio/grow-us.mp3",
+          "form": "三单 grows\n过去式 grew\n现在分词 growing"
         },
         {
           "id": "BJ-5A-u3-harvest",
@@ -1758,7 +1792,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/harvest-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/harvest-us.mp3"
+          "audio_us": "media/BJ-5A/audio/harvest-us.mp3",
+          "form": "复数 harvests"
         },
         {
           "id": "BJ-5A-u3-keep",
@@ -1785,7 +1820,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/keep-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/keep-us.mp3"
+          "audio_us": "media/BJ-5A/audio/keep-us.mp3",
+          "form": "三单 keeps\n过去式 kept\n现在分词 keeping"
         },
         {
           "id": "BJ-5A-u3-store up",
@@ -1842,7 +1878,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/camp-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/camp-us.mp3"
+          "audio_us": "media/BJ-5A/audio/camp-us.mp3",
+          "form": "复数 camps"
         },
         {
           "id": "BJ-5A-u3-trip",
@@ -1871,7 +1908,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/trip-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/trip-us.mp3"
+          "audio_us": "media/BJ-5A/audio/trip-us.mp3",
+          "form": "复数 trips"
         },
         {
           "id": "BJ-5A-u3-pick",
@@ -1900,7 +1938,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/pick-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/pick-us.mp3"
+          "audio_us": "media/BJ-5A/audio/pick-us.mp3",
+          "form": "三单 picks\n过去式 picked\n现在分词 picking"
         },
         {
           "id": "BJ-5A-u3-vegetable",
@@ -1927,7 +1966,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/vegetable-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/vegetable-us.mp3"
+          "audio_us": "media/BJ-5A/audio/vegetable-us.mp3",
+          "form": "复数 vegetables"
         },
         {
           "id": "BJ-5A-u3-set",
@@ -1954,7 +1994,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/set-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/set-us.mp3"
+          "audio_us": "media/BJ-5A/audio/set-us.mp3",
+          "form": "三单 sets\n过去式 set\n现在分词 setting"
         },
         {
           "id": "BJ-5A-u3-ourselves",
@@ -2092,7 +2133,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/rubbish-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/rubbish-us.mp3"
+          "audio_us": "media/BJ-5A/audio/rubbish-us.mp3",
+          "form": "复数 rubbishes"
         },
         {
           "id": "BJ-5A-u3-all",
@@ -2147,7 +2189,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/poster-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/poster-us.mp3"
+          "audio_us": "media/BJ-5A/audio/poster-us.mp3",
+          "form": "复数 posters"
         },
         {
           "id": "BJ-5A-u3-ask",
@@ -2175,7 +2218,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/ask-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/ask-us.mp3"
+          "audio_us": "media/BJ-5A/audio/ask-us.mp3",
+          "form": "三单 asks\n过去式 asked\n现在分词 asking"
         },
         {
           "id": "BJ-5A-u3-service",
@@ -2202,7 +2246,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/service-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/service-us.mp3"
+          "audio_us": "media/BJ-5A/audio/service-us.mp3",
+          "form": "复数 services"
         },
         {
           "id": "BJ-5A-u3-sort",
@@ -2229,7 +2274,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/sort-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/sort-us.mp3"
+          "audio_us": "media/BJ-5A/audio/sort-us.mp3",
+          "form": "三单 sorts\n过去式 sorted\n现在分词 sorting"
         },
         {
           "id": "BJ-5A-u3-wall",
@@ -2257,7 +2303,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/wall-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/wall-us.mp3"
+          "audio_us": "media/BJ-5A/audio/wall-us.mp3",
+          "form": "复数 walls"
         },
         {
           "id": "BJ-5A-u3-helpful",
@@ -2284,7 +2331,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/helpful-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/helpful-us.mp3"
+          "audio_us": "media/BJ-5A/audio/helpful-us.mp3",
+          "form": "比较级 more helpful\n最高级 most helpful"
         },
         {
           "id": "BJ-5A-u3-recyclable",
@@ -2311,7 +2359,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/recyclable-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/recyclable-us.mp3"
+          "audio_us": "media/BJ-5A/audio/recyclable-us.mp3",
+          "form": "比较级 more recyclable\n最高级 most recyclable"
         },
         {
           "id": "BJ-5A-u3-harmful",
@@ -2338,7 +2387,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/harmful-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/harmful-us.mp3"
+          "audio_us": "media/BJ-5A/audio/harmful-us.mp3",
+          "form": "比较级 more harmful\n最高级 most harmful"
         },
         {
           "id": "BJ-5A-u3-waste",
@@ -2365,7 +2415,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/waste-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/waste-us.mp3"
+          "audio_us": "media/BJ-5A/audio/waste-us.mp3",
+          "form": "复数 wastes"
         },
         {
           "id": "BJ-5A-u3-bag",
@@ -2394,7 +2445,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/bag-uk.mp3",
           "audio_us": "media/BJ-5A/audio/bag-us.mp3",
-          "image": "media/BJ-5A/images/bag.jpg"
+          "image": "media/BJ-5A/images/bag.jpg",
+          "form": "复数 bags"
         },
         {
           "id": "BJ-5A-u3-bin",
@@ -2421,7 +2473,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/bin-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/bin-us.mp3"
+          "audio_us": "media/BJ-5A/audio/bin-us.mp3",
+          "form": "复数 bins"
         },
         {
           "id": "BJ-5A-u3-north america",
@@ -2509,7 +2562,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/will-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/will-us.mp3"
+          "audio_us": "media/BJ-5A/audio/will-us.mp3",
+          "form": "三单 wills\n过去式 would\n现在分词 willing"
         },
         {
           "id": "BJ-5A-u4-amazing",
@@ -2537,7 +2591,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/amazing-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/amazing-us.mp3"
+          "audio_us": "media/BJ-5A/audio/amazing-us.mp3",
+          "form": "比较级 more amazing\n最高级 most amazing"
         },
         {
           "id": "BJ-5A-u4-hometown",
@@ -2564,7 +2619,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/hometown-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/hometown-us.mp3"
+          "audio_us": "media/BJ-5A/audio/hometown-us.mp3",
+          "form": "复数 hometowns"
         },
         {
           "id": "BJ-5A-u4-stay",
@@ -2593,7 +2649,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/stay-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/stay-us.mp3"
+          "audio_us": "media/BJ-5A/audio/stay-us.mp3",
+          "form": "三单 stays\n过去式 stayed\n现在分词 staying"
         },
         {
           "id": "BJ-5A-u4-a few",
@@ -2676,7 +2733,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/choice-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/choice-us.mp3"
+          "audio_us": "media/BJ-5A/audio/choice-us.mp3",
+          "form": "复数 choices"
         },
         {
           "id": "BJ-5A-u4-train",
@@ -2705,7 +2763,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/train-uk.mp3",
           "audio_us": "media/BJ-5A/audio/train-us.mp3",
-          "image": "media/BJ-5A/images/train.jpg"
+          "image": "media/BJ-5A/images/train.jpg",
+          "form": "复数 trains"
         },
         {
           "id": "BJ-5A-u4-car",
@@ -2734,7 +2793,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/car-uk.mp3",
           "audio_us": "media/BJ-5A/audio/car-us.mp3",
-          "image": "media/BJ-5A/images/car.jpg"
+          "image": "media/BJ-5A/images/car.jpg",
+          "form": "复数 cars"
         },
         {
           "id": "BJ-5A-u4-sure",
@@ -2761,7 +2821,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/sure-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/sure-us.mp3"
+          "audio_us": "media/BJ-5A/audio/sure-us.mp3",
+          "form": "比较级 surer\n最高级 surest"
         },
         {
           "id": "BJ-5A-u4-only",
@@ -2816,7 +2877,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/hour-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/hour-us.mp3"
+          "audio_us": "media/BJ-5A/audio/hour-us.mp3",
+          "form": "复数 hours"
         },
         {
           "id": "BJ-5A-u4-convenient",
@@ -2843,7 +2905,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/convenient-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/convenient-us.mp3"
+          "audio_us": "media/BJ-5A/audio/convenient-us.mp3",
+          "form": "比较级 more convenient\n最高级 most convenient"
         },
         {
           "id": "BJ-5A-u4-more than",
@@ -2897,7 +2960,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/plan-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/plan-us.mp3"
+          "audio_us": "media/BJ-5A/audio/plan-us.mp3",
+          "form": "复数 plans"
         },
         {
           "id": "BJ-5A-u4-p.m.",
@@ -2951,7 +3015,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/history-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/history-us.mp3"
+          "audio_us": "media/BJ-5A/audio/history-us.mp3",
+          "form": "复数 histories"
         },
         {
           "id": "BJ-5A-u4-leave",
@@ -2979,7 +3044,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/leave-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/leave-us.mp3"
+          "audio_us": "media/BJ-5A/audio/leave-us.mp3",
+          "form": "三单 leaves\n过去式 left\n现在分词 leaving"
         },
         {
           "id": "BJ-5A-u4-a.m.",
@@ -3033,7 +3099,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/say-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/say-us.mp3"
+          "audio_us": "media/BJ-5A/audio/say-us.mp3",
+          "form": "三单 says\n过去式 said\n现在分词 saying"
         },
         {
           "id": "BJ-5A-u4-ride",
@@ -3060,7 +3127,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/ride-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/ride-us.mp3"
+          "audio_us": "media/BJ-5A/audio/ride-us.mp3",
+          "form": "三单 rides\n过去式 rode\n现在分词 riding"
         },
         {
           "id": "BJ-5A-u4-bike",
@@ -3088,7 +3156,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/bike-uk.mp3",
           "audio_us": "media/BJ-5A/audio/bike-us.mp3",
-          "image": "media/BJ-5A/images/bike.jpg"
+          "image": "media/BJ-5A/images/bike.jpg",
+          "form": "复数 bikes"
         },
         {
           "id": "BJ-5A-u4-east",
@@ -3116,7 +3185,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/east-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/east-us.mp3"
+          "audio_us": "media/BJ-5A/audio/east-us.mp3",
+          "form": "复数 easts"
         },
         {
           "id": "BJ-5A-u4-west",
@@ -3144,7 +3214,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/west-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/west-us.mp3"
+          "audio_us": "media/BJ-5A/audio/west-us.mp3",
+          "form": "复数 wests"
         },
         {
           "id": "BJ-5A-u4-view",
@@ -3172,7 +3243,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/view-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/view-us.mp3"
+          "audio_us": "media/BJ-5A/audio/view-us.mp3",
+          "form": "复数 views"
         },
         {
           "id": "BJ-5A-u4-clear",
@@ -3199,7 +3271,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/clear-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/clear-us.mp3"
+          "audio_us": "media/BJ-5A/audio/clear-us.mp3",
+          "form": "比较级 clearer\n最高级 clearest"
         },
         {
           "id": "BJ-5A-u4-slow",
@@ -3227,7 +3300,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/slow-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/slow-us.mp3"
+          "audio_us": "media/BJ-5A/audio/slow-us.mp3",
+          "form": "比较级 slower\n最高级 slowest"
         },
         {
           "id": "BJ-5A-u4-map",
@@ -3254,7 +3328,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/map-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/map-us.mp3"
+          "audio_us": "media/BJ-5A/audio/map-us.mp3",
+          "form": "复数 maps"
         },
         {
           "id": "BJ-5A-u4-rugby",
@@ -3281,7 +3356,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/rugby-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/rugby-us.mp3"
+          "audio_us": "media/BJ-5A/audio/rugby-us.mp3",
+          "form": "复数 rugbies"
         }
       ]
     },
@@ -3368,7 +3444,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/rooster-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/rooster-us.mp3"
+          "audio_us": "media/BJ-5A/audio/rooster-us.mp3",
+          "form": "复数 roosters"
         },
         {
           "id": "BJ-5A-u5-uk",
@@ -3422,7 +3499,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/capital-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/capital-us.mp3"
+          "audio_us": "media/BJ-5A/audio/capital-us.mp3",
+          "form": "复数 capitals"
         },
         {
           "id": "BJ-5A-u5-city",
@@ -3450,7 +3528,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/city-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/city-us.mp3"
+          "audio_us": "media/BJ-5A/audio/city-us.mp3",
+          "form": "复数 cities"
         },
         {
           "id": "BJ-5A-u5-france",
@@ -3696,7 +3775,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/clock-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/clock-us.mp3"
+          "audio_us": "media/BJ-5A/audio/clock-us.mp3",
+          "form": "复数 clocks"
         },
         {
           "id": "BJ-5A-u5-heavy",
@@ -3724,7 +3804,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/heavy-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/heavy-us.mp3"
+          "audio_us": "media/BJ-5A/audio/heavy-us.mp3",
+          "form": "比较级 heavier\n最高级 heaviest"
         },
         {
           "id": "BJ-5A-u5-tower",
@@ -3752,7 +3833,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/tower-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/tower-us.mp3"
+          "audio_us": "media/BJ-5A/audio/tower-us.mp3",
+          "form": "复数 towers"
         },
         {
           "id": "BJ-5A-u5-wheel",
@@ -3780,7 +3862,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/wheel-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/wheel-us.mp3"
+          "audio_us": "media/BJ-5A/audio/wheel-us.mp3",
+          "form": "复数 wheels"
         },
         {
           "id": "BJ-5A-u5-sky wheel",
@@ -3835,7 +3918,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/bank-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/bank-us.mp3"
+          "audio_us": "media/BJ-5A/audio/bank-us.mp3",
+          "form": "复数 banks"
         },
         {
           "id": "BJ-5A-u5-top",
@@ -3863,7 +3947,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/top-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/top-us.mp3"
+          "audio_us": "media/BJ-5A/audio/top-us.mp3",
+          "form": "复数 tops"
         },
         {
           "id": "BJ-5A-u5-report",
@@ -3890,7 +3975,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/report-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/report-us.mp3"
+          "audio_us": "media/BJ-5A/audio/report-us.mp3",
+          "form": "复数 reports"
         },
         {
           "id": "BJ-5A-u5-new delhi",
@@ -3971,7 +4057,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/wonder-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/wonder-us.mp3"
+          "audio_us": "media/BJ-5A/audio/wonder-us.mp3",
+          "form": "复数 wonders"
         },
         {
           "id": "BJ-5A-u5-italy",
@@ -4081,7 +4168,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/taxi-uk.mp3",
           "audio_us": "media/BJ-5A/audio/taxi-us.mp3",
-          "image": "media/BJ-5A/images/taxi.jpg"
+          "image": "media/BJ-5A/images/taxi.jpg",
+          "form": "复数 taxis"
         },
         {
           "id": "BJ-5A-u5-un",
@@ -4163,7 +4251,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/work-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/work-us.mp3"
+          "audio_us": "media/BJ-5A/audio/work-us.mp3",
+          "form": "复数 works"
         },
         {
           "id": "BJ-5A-u5-popular",
@@ -4190,7 +4279,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/popular-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/popular-us.mp3"
+          "audio_us": "media/BJ-5A/audio/popular-us.mp3",
+          "form": "比较级 more popular\n最高级 most popular"
         },
         {
           "id": "BJ-5A-u5-another",
@@ -4250,7 +4340,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/badminton-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/badminton-us.mp3"
+          "audio_us": "media/BJ-5A/audio/badminton-us.mp3",
+          "form": "复数 badmintons"
         },
         {
           "id": "BJ-5A-u6-hit",
@@ -4278,7 +4369,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/hit-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/hit-us.mp3"
+          "audio_us": "media/BJ-5A/audio/hit-us.mp3",
+          "form": "三单 hits\n过去式 hit\n现在分词 hitting"
         },
         {
           "id": "BJ-5A-u6-miss",
@@ -4306,7 +4398,8 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/miss-uk.mp3",
           "audio_us": "media/BJ-5A/audio/miss-us.mp3",
-          "image": "media/BJ-5A/images/miss.jpg"
+          "image": "media/BJ-5A/images/miss.jpg",
+          "form": "三单 misses\n过去式 missed\n现在分词 missing"
         },
         {
           "id": "BJ-5A-u6-british",
@@ -4388,7 +4481,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/tennis-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/tennis-us.mp3"
+          "audio_us": "media/BJ-5A/audio/tennis-us.mp3",
+          "form": "复数 tennises"
         },
         {
           "id": "BJ-5A-u6-lesson",
@@ -4416,7 +4510,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/lesson-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/lesson-us.mp3"
+          "audio_us": "media/BJ-5A/audio/lesson-us.mp3",
+          "form": "复数 lessons"
         },
         {
           "id": "BJ-5A-u6-team",
@@ -4444,7 +4539,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/team-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/team-us.mp3"
+          "audio_us": "media/BJ-5A/audio/team-us.mp3",
+          "form": "复数 teams"
         },
         {
           "id": "BJ-5A-u6-news",
@@ -4498,7 +4594,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/skiing-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/skiing-us.mp3"
+          "audio_us": "media/BJ-5A/audio/skiing-us.mp3",
+          "form": "复数 skiings"
         },
         {
           "id": "BJ-5A-u6-ice hockey",
@@ -4553,7 +4650,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/age-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/age-us.mp3"
+          "audio_us": "media/BJ-5A/audio/age-us.mp3",
+          "form": "复数 ages"
         },
         {
           "id": "BJ-5A-u6-medal",
@@ -4582,7 +4680,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/medal-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/medal-us.mp3"
+          "audio_us": "media/BJ-5A/audio/medal-us.mp3",
+          "form": "复数 medals"
         },
         {
           "id": "BJ-5A-u6-olympics",
@@ -4637,7 +4736,8 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/exciting-uk.mp3",
-          "audio_us": "media/BJ-5A/audio/exciting-us.mp3"
+          "audio_us": "media/BJ-5A/audio/exciting-us.mp3",
+          "form": "比较级 more exciting\n最高级 most exciting"
         },
         {
           "id": "BJ-5A-u6-single",
