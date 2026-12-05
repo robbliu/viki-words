@@ -590,7 +590,9 @@ logo（两层 PNG 叠放，卡片 390px 宽）→ 今日目标卡（环 118dp + 
 
 **F.3 代码位置**：`ui/VikiTabIcons.kt`（新文件）放几何真源 —— `TabPath(d, filled, stroke, evenOdd)` + `tabGlyph()` + `object VikiTabIcons { home / book / chart / gear }`；`VikiTab` 枚举字段由 `icon/solidIcon` 改为单个 `glyph: VikiTabGlyph`；渲染统一走 `VikiComponents.VikiTabIcon(glyph, selected, modifier, size = 26.dp)`。颜色映射：填充选中 `primary` / 未选中浅色 `surface` 系，描边选中 `primaryDark` / 未选中 `textTertiary`，房子门用 `surface`。
 
-**F.4 齿轮必须参数化生成**：手写路径会出现「不圆、齿不对称」。八齿按 45° 均分算点（齿顶半径 9.6、齿根 7.4、齿顶半角 11°、齿根圆弧 12.8°~32.2°），改参数重新生成整条 path，禁止手改单个坐标。
+**F.4 齿轮必须参数化生成**：手写路径会出现「不圆、齿不对称」。做法是「45° 均分取 32 个点 → 统一倒圆角（fillet 0.55）」，八齿必然对称、齿顶圆润、中心孔正圆；禁止手改单个坐标。
+
+**F.4b 图标要占满画框**：ref-01 的底栏图标几乎填满 26dp 方框（宽 ≈ 1.0、高 ≈ 0.86–0.96 画框），且普遍**比高更宽**。实测宽高比：首页 1.09、词书 1.15、报告 1.10、设置 1.06。实现上先用 `scale_path(d, kx, ky)` 把几何非等比放大（首页 1.26×1.15、词书 1.35×1.18、报告 1.05×1.12、设置 1.19×1.13），描边宽度不变；中心孔这类必须为正圆的细节单独用圆，不跟着非等比缩放。
 
 **F.5 描边粗细**：24 网格下主描边 `STROKE = 1.3`、页线等细节 `DETAIL_STROKE = 0.85`；ref-01 同尺寸实测轮廓约 0.9–1.2 单位，再粗会糊成一团。
 
