@@ -610,16 +610,16 @@ private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 // ------------------------------------------------------------------ 学习卡（v15 设计稿）
 
 /**
- * 「今天还剩几分钟」：今日目标词量（新词上限 + 复习上限）× 每词 15 秒 − 今天已学分钟。
- * 复习上限为 0（不限）时用新词上限同量做保守估计，不把 ETA 算成无穷。
- * 一期先用固定 15 秒/词，等有稳定实测（作答间隔）再换成均值。
+ * 「今天还剩几分钟」＝ 今日目标时长 − 今天已学分钟。
+ * 目标时长与首页两格同一口径（新词 45 秒 / 复习 30 秒，见 etaMinutesFor），
+ * 不再用 15 秒/词的旧算法，否则首页说「约 15 分钟」、学习卡说「还剩 5 分钟」。
+ * 复习上限为 0（不限）时按新词上限同量兜底，不把 ETA 算成无穷。
  */
 private fun todayRemainingMinutes(ctx: android.content.Context): Int {
     val usedMin = (WordReport.todayUsedSec(ctx) / 60).toInt()
     val newCap = vikiGoalNew(ctx)
     val revCap = vikiGoalReview(ctx)
-    val targetWords = (newCap + if (revCap > 0) revCap else newCap).coerceAtLeast(0)
-    val targetMin = targetWords / 4 // 15 秒/词
+    val targetMin = etaMinutesFor(newCap, if (revCap > 0) revCap else newCap)
     return (targetMin - usedMin).coerceAtLeast(0)
 }
 

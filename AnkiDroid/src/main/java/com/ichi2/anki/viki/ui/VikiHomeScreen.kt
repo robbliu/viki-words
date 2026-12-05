@@ -427,7 +427,7 @@ private fun EntryTiles(
             tone = VikiTone.Green,
             title = "只看新词",
             count = stats?.dueNew ?: 0,
-            hint = "约 ${((stats?.dueNew ?: 0) * 45 / 60).coerceAtLeast(1)} 分钟",
+            hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分钟",
             modifier = Modifier.weight(1f),
             onClick = { onStartStudy(StudyMode.NEW_FIRST) },
         )
@@ -436,7 +436,7 @@ private fun EntryTiles(
             tone = VikiTone.Yellow,
             title = "今天到期",
             count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
-            hint = "约 ${(((stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)) * 30 / 60).coerceAtLeast(1)} 分钟",
+            hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
             modifier = Modifier.weight(1f),
             onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
         )

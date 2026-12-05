@@ -77,14 +77,22 @@ data class ParsedBackup(
     val prefs: Map<String, Any?>,
     val plan: List<String>,
     val error: String? = null,
+    /** 已导入过的 apkg 记录（去重键）；老包没有这一项，为空集 */
+    val imports: Set<String> = emptySet(),
 ) {
     val ok: Boolean get() = error == null && info != null
 }
 
 object VikiBackup {
-    const val FORMAT = 1
+    /** 2 = 多了 imports.json（已导入 apkg 记录）；1 = 只有 prefs/plan */
+    const val FORMAT = 2
 
     const val EXT = ".viki"
+
+    /** 导入记录存在独立 prefs 文件里（VikiImport 写的是这个），不在默认 prefs */
+    private const val IMPORT_PREFS = "viki_import_prefs"
+
+    private const val KEY_IMPORTED = "imported_apkg"
 
     /** 导出落点：公共下载目录下这一层 */
     private const val DIR_NAME = "VikiWords"
@@ -196,6 +204,13 @@ object VikiBackup {
         return out
     }
 
+    /** 已导入过的 apkg 记录（去重键），存在独立 prefs 文件里 */
+    private fun importPrefs(ctx: Context) = ctx.getSharedPreferences(IMPORT_PREFS, Context.MODE_PRIVATE)
+
+    private fun collectImports(ctx: Context): Set<String> = importPrefs(ctx).getStringSet(KEY_IMPORTED, emptySet()).orEmpty()
+
+    private fun encodeImports(keys: Set<String>): String = JSONObject().put(KEY_IMPORTED, JSONArray(keys.sorted())).toString()
+
     private fun sha256(vararg parts: ByteArray): String {
         val md = MessageDigest.getInstance("SHA-256")
         parts.forEach { md.update(it) }
@@ -228,6 +243,7 @@ object VikiBackup {
                 .put("books", JSONArray(VikiPlan.books(ctx)))
                 .toString()
                 .toByteArray(Charsets.UTF_8)
+        val importsJson = encodeImports(collectImports(ctx)).toByteArray(Charsets.UTF_8)
         val books = VikiWordbook.books(ctx)
         val manifest =
             JSONObject()
@@ -236,12 +252,13 @@ object VikiBackup {
                 .put("exportedAt", System.currentTimeMillis())
                 .put("deviceName", deviceName())
                 .put("deviceId", deviceId(ctx))
-                .put("layers", "A,B,B2")
+                .put("layers", "A,B,B2,C")
                 .put("wordCount", wordsIn(map).size)
                 .put("settingCount", map.count { wordOf(it.key) == null })
                 .put("bookCount", books.size)
                 .put("bookWords", books.sumOf { it.words.size })
                 .put("sha256", sha256(prefsJson, planJson))
+                .put("sha256Imports", sha256(importsJson))
                 .toString()
                 .toByteArray(Charsets.UTF_8)
         val out = ByteArrayOutputStream()
@@ -257,6 +274,7 @@ object VikiBackup {
             put("manifest.json", manifest)
             put("prefs.json", prefsJson)
             put("plan.json", planJson)
+            put("imports.json", importsJson)
         }
         return out.toByteArray()
     }
@@ -372,6 +390,7 @@ object VikiBackup {
         var manifestText: String? = null
         var prefsText: String? = null
         var planText: String? = null
+        var importsText: String? = null
         runCatching {
             ZipInputStream(input).use { zip ->
                 var entry: ZipEntry? = zip.nextEntry
@@ -388,6 +407,7 @@ object VikiBackup {
                         "manifest.json" -> manifestText = text
                         "prefs.json" -> prefsText = text
                         "plan.json" -> planText = text
+                        "imports.json" -> importsText = text
                     }
                     zip.closeEntry()
                     entry = zip.nextEntry
@@ -408,6 +428,16 @@ object VikiBackup {
             return ParsedBackup(null, emptyMap(), emptyList(), "校验和不符，文件可能损坏")
         }
         val map = runCatching { decodePrefs(prefsJson) }.getOrDefault(emptyMap())
+        val imports =
+            runCatching {
+                val text = importsText ?: return@runCatching emptySet<String>()
+                val expectImportSha = manifest.optString("sha256Imports")
+                if (expectImportSha.isNotBlank() && expectImportSha != sha256(text.toByteArray(Charsets.UTF_8))) {
+                    return ParsedBackup(null, emptyMap(), emptyList(), "校验和不符，文件可能损坏")
+                }
+                val arr = JSONObject(text).optJSONArray(KEY_IMPORTED) ?: JSONArray()
+                (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotBlank() }.toSet()
+            }.getOrDefault(emptySet())
         val plan =
             runCatching {
                 val arr = JSONObject(planJson).optJSONArray("books") ?: JSONArray()
@@ -423,7 +453,7 @@ object VikiBackup {
                 settingCount = manifest.optInt("settingCount"),
                 bookCount = manifest.optInt("bookCount"),
             )
-        return ParsedBackup(info, map, plan)
+        return ParsedBackup(info, map, plan, imports = imports)
     }
 
     // ---------------- 合并规则 ----------------
@@ -632,6 +662,11 @@ object VikiBackup {
         editor.apply()
         if (parsed.plan.isNotEmpty()) {
             VikiPlan.setBooks(ctx, parsed.plan)
+        }
+        // 导入记录取并集：本机导过的不丢，备份里导过的也不会被重复导入建卡
+        if (parsed.imports.isNotEmpty()) {
+            val mergedImports = collectImports(ctx) + parsed.imports
+            importPrefs(ctx).edit().putStringSet(KEY_IMPORTED, mergedImports).apply()
         }
         return BackupResult(
             words = wordCount,

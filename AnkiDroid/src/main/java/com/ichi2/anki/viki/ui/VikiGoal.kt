@@ -29,6 +29,23 @@ fun vikiGoalReview(ctx: Context): Int =
     }.getOrDefault(VIKI_GOAL_REVIEW_DEFAULT).coerceAtLeast(0)
 
 /**
+ * 时长估算的统一口径（首页两格「约 N 分钟」与学习卡「今天还剩 N 分钟」共用）：
+ * 新词 45 秒、复习 30 秒。两处若各写一套常量，同一天同一批词会给出两个数。
+ */
+const val VIKI_ETA_SEC_NEW = 45
+const val VIKI_ETA_SEC_REVIEW = 30
+
+/** 按词类分别估时，向上取整到分钟；0 个词给 0 分钟 */
+fun etaMinutesFor(
+    newWords: Int,
+    revWords: Int,
+): Int {
+    val sec = newWords.coerceAtLeast(0) * VIKI_ETA_SEC_NEW + revWords.coerceAtLeast(0) * VIKI_ETA_SEC_REVIEW
+    if (sec <= 0) return 0
+    return (sec + 59) / 60
+}
+
+/**
  * 今日目标进度快照。
  *
  * - [newTarget] 今天该学的新词数，[newDone] 今天实际答过的新卡数（可能超额，显示 8 / 7 没关系）
