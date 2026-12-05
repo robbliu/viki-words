@@ -251,7 +251,7 @@ fun VikiReportScreen(
     }
 }
 
-/** 本周学习时长（含达标说明）——窄屏在页中，宽屏在右栏。 */
+/** 最近 7 天学习时长（含达标说明）——窄屏在页中，宽屏在右栏；柱子与首页共用 VikiWeekBars。 */
 @Composable
 private fun WeekReportCard(
     stats: VikiStats?,
@@ -263,14 +263,14 @@ private fun WeekReportCard(
     Row(modifier) {
         VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("本周学习时长", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text("最近 7 天", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
                 Text(
                     "共 ${week.sum()} 分钟",
                     style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
                     color = c.textTertiary,
                 )
             }
-            WeekBarsReport(week)
+            VikiWeekBars(minutes = week, todayDow = stats?.todayDow ?: 1, barArea = 112.dp, showValues = true)
             if (showFoot) {
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -280,7 +280,7 @@ private fun WeekReportCard(
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        "这周达标 ${week.count { it >= 20 }} 天",
+                        "这 7 天达标 ${week.count { it >= 20 }} 天",
                         style = MaterialTheme.vikiType.b3.copy(fontWeight = FontWeight.ExtraBold),
                         color = c.primaryDark,
                     )
@@ -385,53 +385,3 @@ private fun BandCell(
     }
 }
 
-/** 本周 7 柱（§9.8）：柱宽 28、值在柱顶、今天橙色加粗。 */
-@Composable
-private fun WeekBarsReport(minutes: IntArray) {
-    val c = MaterialTheme.vikiColors
-    // 柱高按本周最大值归一化（设计稿：最高那根顶到柱区顶），不再是固定 20 分钟基准
-    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(1)
-    val labels = listOf("一", "二", "三", "四", "五", "六", "日")
-    Row(
-        Modifier.fillMaxWidth().height(148.dp).padding(top = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        minutes.take(7).forEachIndexed { index, m ->
-            val today = index == 6
-            val h = if (m <= 0) 7.dp else ((m.toFloat() / max) * 112).coerceIn(14f, 112f).dp
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Spacer(Modifier.weight(1f))
-                Text(
-                    if (m > 0) "$m" else "",
-                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold),
-                    color = c.primaryDark,
-                    modifier = Modifier.padding(bottom = 4.dp),
-                )
-                Box(
-                    Modifier
-                        .width(28.dp)
-                        .height(h)
-                        .clip(RoundedCornerShape(9.dp))
-                        .background(
-                            if (m <= 0) {
-                                Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
-                            } else {
-                                Brush.verticalGradient(listOf(c.primaryLight, c.primary))
-                            },
-                        ),
-                )
-                Text(
-                    labels[index],
-                    style =
-                        MaterialTheme.vikiType.b3.copy(
-                            fontSize = 13.sp,
-                            fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
-                        ),
-                    color = if (today) c.primaryDark else c.textTertiary,
-                    modifier = Modifier.padding(top = 7.dp),
-                )
-            }
-        }
-    }
-}

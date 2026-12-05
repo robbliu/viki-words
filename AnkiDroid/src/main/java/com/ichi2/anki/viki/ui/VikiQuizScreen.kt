@@ -374,6 +374,8 @@ internal fun VikiLookBackCard(
     speaker: VikiSpeaker,
     onContinue: () -> Unit,
     onQuit: () -> Unit,
+    /** 独立小测里由本卡自己出退出钮；嵌在学习页里时外层已经有，不用再来一个 */
+    showQuit: Boolean = true,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -389,7 +391,9 @@ internal fun VikiLookBackCard(
                 .padding(horizontal = dims.screenEdge, vertical = dims.space8),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onQuit) { Text("退出", color = colors.textSecondary) }
+            if (showQuit) {
+                VikiQuitChip(onClick = onQuit)
+            }
             Spacer(Modifier.weight(1f))
             Text(progressLabel, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
         }
@@ -419,7 +423,7 @@ internal fun VikiLookBackCard(
                     }
                 }
             }
-            TextButton(onClick = { speaker.speak(word, force = true) }) { Text("再听一遍", color = colors.primary) }
+            VikiSpeakChip(text = "再听一遍", onClick = { speaker.speak(word, force = true) })
         }
         VikiPrimaryButton(text = "看完了，再考一次", onClick = onContinue, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(dims.space8))
@@ -1078,20 +1082,16 @@ fun VikiQuizScreen(
                 )
             }
         }
+        // 退出确认：与学习页同一套弹层（VikiQuitConfirmDialog），不再用系统 AlertDialog
         if (confirmQuit) {
-            AlertDialog(
-                onDismissRequest = { confirmQuit = false },
-                title = { Text("还没做完，要走吗？") },
-                text = { Text(if (index > 0) "已经做了 $index 道题，走了这次成绩就不算。" else "走了这次就不算了。") },
-                confirmButton = { VikiDialogPrimaryButton(text = "继续", onClick = { confirmQuit = false }) },
-                dismissButton = {
-                    VikiDialogSecondaryButton(
-                        text = "退出",
-                        onClick = {
-                            confirmQuit = false
-                            onExit()
-                        },
-                    )
+            VikiQuitConfirmDialog(
+                title = "还没做完，要走吗？",
+                body = if (index > 0) "已经做了 $index 道题，走了这次成绩就不算。" else "走了这次就不算了。",
+                stayLabel = "继续",
+                onStay = { confirmQuit = false },
+                onQuit = {
+                    confirmQuit = false
+                    onExit()
                 },
             )
         }
@@ -1433,8 +1433,6 @@ internal fun QuizRunner(
     speaker: VikiSpeaker,
     onAnswer: (Boolean) -> Unit,
     onQuit: () -> Unit,
-    /** 一律用「退出」，不再区分小测/学习（更短更轻） */
-    quitLabel: String = "退出",
     /** 学习会话自己画了进度条，这里关掉避免两行 */
     showProgress: Boolean = true,
 ) {
@@ -1497,7 +1495,7 @@ internal fun QuizRunner(
             Spacer(Modifier.height(dims.space12))
             // 顶栏：左侧轻量退出 + 中间进度胶囊 + 右侧 7/10（退出不做成大按钮）
             Row(verticalAlignment = Alignment.CenterVertically) {
-                VikiQuitChip(text = quitLabel, onClick = onQuit)
+                VikiQuitChip(onClick = onQuit, modifier = Modifier.size(50.dp))
                 Spacer(Modifier.width(dims.space8))
                 VikiPillProgress(
                     progress = (index.toFloat() + 1f) / total,

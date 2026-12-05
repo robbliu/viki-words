@@ -174,60 +174,6 @@ fun VikiHomeScreen(
     }
 }
 
-/** 7 根柱子：今天橙色加粗带下沿，其余浅橙；0 值用矮灰条。 */
-@Composable
-private fun WeekBarsHome(minutes: IntArray) {
-    val c = MaterialTheme.vikiColors
-    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(20)
-    val labels = listOf("一", "二", "三", "四", "五", "六", "今")
-    Row(
-        Modifier.fillMaxWidth().padding(top = 9.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        minutes.take(7).forEachIndexed { index, m ->
-            val today = index == 6
-            val h = if (m <= 0) 11.dp else ((m.toFloat() / max) * 52).coerceIn(14f, 52f).dp
-            Column(
-                Modifier.width(50.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(5.dp),
-            ) {
-                val brush =
-                    when {
-                        m <= 0 -> Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
-                        today -> Brush.verticalGradient(listOf(Color(0xFFFF9558), c.primary))
-                        else -> Brush.verticalGradient(listOf(c.primarySoft, c.primarySoft))
-                    }
-                val barBorder =
-                    if (today && m > 0) {
-                        Modifier.border(1.2.dp, c.primaryDark, RoundedCornerShape(9.dp))
-                    } else if (m > 0) {
-                        Modifier.border(1.2.dp, Color(0xFFF8CBAE), RoundedCornerShape(9.dp))
-                    } else {
-                        Modifier
-                    }
-                Box(Modifier.height(52.dp), contentAlignment = Alignment.BottomCenter) {
-                    Box(
-                        Modifier
-                            .width(28.dp)
-                            .height(h)
-                            .clip(RoundedCornerShape(9.dp))
-                            .background(brush)
-                            .then(barBorder),
-                    )
-                }
-                Text(
-                    labels[index],
-                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
-                    color = if (today) c.primaryDark else c.textTertiary,
-                    fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
-                )
-            }
-        }
-    }
-}
-
 /** 首页三入口卡的浅底色（ref-01 取样：浅绿 / 浅橙 / 浅紫）。深色主题按 16% 混回卡片底，避免刺眼。 */
 private val ENTRY_NEW_BG = Color(0xFFD9EEDB)
 private val ENTRY_REVIEW_BG = Color(0xFFFFDBBA)
@@ -442,7 +388,7 @@ private fun WeekCard(stats: VikiStats?) {
                     color = c.textTertiary,
                 )
             }
-            WeekBarsHome(minutes = stats?.weekMinutes ?: IntArray(7))
+            VikiWeekBars(minutes = stats?.weekMinutes ?: IntArray(7), todayDow = stats?.todayDow ?: 1, barArea = 52.dp)
         }
     }
 }

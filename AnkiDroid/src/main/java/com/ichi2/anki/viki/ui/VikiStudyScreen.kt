@@ -253,18 +253,7 @@ fun VikiStudyScreen(
             Spacer(Modifier.height(dims.space12))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // 退出放顶栏左侧：设计稿是 54dp 圆形 ✕（白底细边）
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
-                        Modifier
-                            .size(54.dp)
-                            .clip(CircleShape)
-                            .background(colors.surface)
-                            .border(BorderStroke(dims.border, colors.outline), CircleShape)
-                            .clickable { confirmExit = true },
-                ) {
-                    Icon(VikiIcons.close, contentDescription = "退出学习", tint = colors.textPrimary, modifier = Modifier.size(24.dp))
-                }
+                VikiQuitChip(onClick = { confirmExit = true }, size = 54.dp, contentDesc = "退出学习")
                 Spacer(Modifier.width(dims.space8))
                 VikiPillProgress(
                     progress =
@@ -365,6 +354,7 @@ fun VikiStudyScreen(
                                 speaker = speaker,
                                 onContinue = { lookBack = lb.copy(asked = true) },
                                 onQuit = { confirmExit = true },
+                                showQuit = false,
                             )
                         } else if (lb != null) {
                             // 回炉重考：换一档更容易的题，答完回到原进度
@@ -375,7 +365,6 @@ fun VikiStudyScreen(
                                 total = lb.total,
                                 speaker = speaker,
                                 showProgress = false,
-                                quitLabel = "退出",
                                 onAnswer = {
                                     lookBack = null
                                     index += 1
@@ -398,7 +387,6 @@ fun VikiStudyScreen(
                                 total = quizPlan.size,
                                 speaker = speaker,
                                 showProgress = false,
-                                quitLabel = "退出",
                                 onAnswer =
                                     { ok ->
                                         val word = item.word
@@ -554,41 +542,24 @@ fun VikiStudyScreen(
         }
     }
 
-    // 退出确认（v15）：白卡圆角矩形、文字左对齐、两个全宽胶囊按钮；不用系统 AlertDialog
+    // 退出确认：与所有做题页共用 VikiQuitConfirmDialog（白卡左对齐 + 两个全宽胶囊）
     if (confirmExit) {
         val doneWords = if (phase == StudyPhase.QUIZ) index else learnIndex
-        VikiDialogCard(
-            onDismissRequest = { confirmExit = false },
-            widthFraction = 0.74f,
-            alignStart = true,
-        ) {
-            Text(
-                "还没学完，要走吗？",
-                style = MaterialTheme.vikiType.h3,
-                color = colors.textPrimary,
-            )
-            Spacer(Modifier.height(10.dp))
-            Text(
+        VikiQuitConfirmDialog(
+            title = "还没学完，要走吗？",
+            body =
                 if (batch.isNotEmpty()) {
                     "这一组 ${batch.size} 个词，你已经学了 $doneWords 个。\n学过的都记着，下次接着来。"
                 } else {
                     "走了下次接着来。"
                 },
-                style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, lineHeight = 23.sp),
-                color = colors.textSecondary,
-            )
-            Spacer(Modifier.height(20.dp))
-            VikiDialogButton("接着学", onClick = { confirmExit = false })
-            Spacer(Modifier.height(10.dp))
-            VikiDialogButton(
-                "退出",
-                primary = false,
-                onClick = {
-                    confirmExit = false
-                    exitStudy()
-                },
-            )
-        }
+            stayLabel = "接着学",
+            onStay = { confirmExit = false },
+            onQuit = {
+                confirmExit = false
+                exitStudy()
+            },
+        )
     }
 
     // 空闲浮层：暂停中退出 → 只结算弹层之前的时间，然后回到进来的那一页

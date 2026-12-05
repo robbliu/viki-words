@@ -36,6 +36,8 @@ data class VikiStats(
     val todayRev: Int,
     /** 7 根柱子，index 0 = 6 天前 … 6 = 今天，单位分钟 */
     val weekMinutes: IntArray,
+    /** 今天这一天的星期（Calendar.DAY_OF_WEEK，周日 = 1）；柱子的星期字按它推 */
+    val todayDow: Int = 1,
     val streakDays: Int,
     val studyDays: Int,
     /** 掌握词量：卡片间隔 ≥ 21 天（进入长时记忆）的张数 */
@@ -126,6 +128,12 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 拿它直接当「今天 0 点」用会把今天已有的作答全部挡在外面（今日作答/正确率恒为 0），
             // 所以要减一天的秒数。
             val todayStartMs = (sched.dayCutoff - DAY_SEC) * 1000L
+            // 今天这一天的星期几（Calendar.DAY_OF_WEEK，周日 = 1）。柱子的星期字必须按它算，
+            // 写死「一…日」会把今天永远标成周日。用 dayCutoff 的日界推，凌晨 0–4 点仍算前一天。
+            val todayDow =
+                java.util.Calendar.getInstance()
+                    .apply { timeInMillis = sched.dayCutoff * 1000L }
+                    .get(java.util.Calendar.DAY_OF_WEEK)
 
             var answered = 0
             var correct = 0
@@ -280,6 +288,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 todayNew = newToday,
                 todayRev = revToday,
                 weekMinutes = bars,
+                todayDow = todayDow,
                 streakDays = streak,
                 studyDays = totalDays,
                 masteredCards = mastered,

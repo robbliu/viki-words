@@ -1302,27 +1302,181 @@ fun VikiDialogSecondaryButton(
     }
 }
 
-/** 学习 / 做题顶栏左上的关闭钮（设计稿：50dp 圆钮，白底 + 描边）。 */
+/**
+ * 学习 / 做题 / 回炉卡顶栏左上的关闭钮（设计稿：50dp 圆钮，白底 + 描边，只有 ✕）。
+ * 全 App 只留这一种退出形态，不再出现「✕ + 退出」的文字版。
+ */
 @Composable
 fun VikiQuitChip(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    size: Dp = 50.dp,
+    contentDesc: String = "退出",
+) {
+    val c = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(c.surface)
+                .border(BorderStroke(1.6.dp, c.outline), CircleShape)
+                .clickable(onClick = onClick),
+    ) {
+        Icon(
+            VikiIcons.close,
+            contentDescription = contentDesc,
+            tint = c.textTertiary,
+            modifier = Modifier.size(size * 0.44f),
+        )
+    }
+}
+
+/**
+ * 退出确认弹层（全 App 唯一一套）：白卡左对齐 + 两个全宽胶囊按钮。
+ * 学习、小测、回炉都走这里，别再用系统 AlertDialog 或各写一份。
+ */
+@Composable
+fun VikiQuitConfirmDialog(
+    body: String,
+    onStay: () -> Unit,
+    onQuit: () -> Unit,
+    title: String = "还没做完，要走吗？",
+    stayLabel: String = "接着做",
+    quitLabel: String = "退出",
+) {
+    val c = MaterialTheme.vikiColors
+    VikiDialogCard(onDismissRequest = onStay, widthFraction = 0.74f, alignStart = true) {
+        Text(title, style = MaterialTheme.vikiType.h3, color = c.textPrimary)
+        Spacer(Modifier.height(10.dp))
+        Text(
+            body,
+            style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, lineHeight = 23.sp),
+            color = c.textSecondary,
+        )
+        Spacer(Modifier.height(20.dp))
+        VikiDialogButton(stayLabel, onClick = onStay)
+        Spacer(Modifier.height(10.dp))
+        VikiDialogButton(quitLabel, primary = false, onClick = onQuit)
+    }
+}
+
+/** 次要动作胶囊（白底细边 + 图标 + 文字）：回炉卡的「再听一遍」等用它，别再写成裸 TextButton。 */
+@Composable
+fun VikiSpeakChip(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    icon: ImageVector = VikiIcons.speaker,
 ) {
     val c = MaterialTheme.vikiColors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
         modifier =
             modifier
-                .height(50.dp)
+                .heightIn(min = 46.dp)
                 .clip(RoundedCornerShape(99.dp))
                 .background(c.surface)
-                .border(BorderStroke(1.6.dp, c.outline), RoundedCornerShape(99.dp))
+                .border(BorderStroke(1.4.dp, c.outlineStrong), RoundedCornerShape(99.dp))
                 .clickable(onClick = onClick)
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 18.dp),
     ) {
-        Icon(VikiIcons.close, contentDescription = text, tint = c.textTertiary, modifier = Modifier.size(20.dp))
-        if (text.isNotBlank()) Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 13.sp), color = c.textTertiary)
+        Icon(icon, contentDescription = null, tint = c.primaryDark, modifier = Modifier.size(20.dp))
+        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 16.sp), color = c.primaryDark)
+    }
+}
+
+/** 周柱的星期字：0 = 周日 … 6 = 周六 */
+private val WEEK_CHARS = listOf("日", "一", "二", "三", "四", "五", "六")
+
+/**
+ * 7 根柱子的星期标签：index 0 = 6 天前 … 6 = 今天。
+ * [todayDow] 用 Calendar.DAY_OF_WEEK（周日 = 1）。别再写死「一…日」，
+ * 写死会把今天永远标成周日。
+ */
+fun vikiWeekLabels(todayDow: Int): List<String> {
+    val dow = if (todayDow in 1..7) todayDow - 1 else 0
+    return (0..6).map { i -> WEEK_CHARS[((dow - (6 - i)) % 7 + 7) % 7] }
+}
+
+/**
+ * 首页「最近 7 天」与报告「最近 7 天」共用的一套柱子：同一套颜色、同一套归一化、同一套标签。
+ * [barArea] 是柱区高度（首页 52dp / 报告 112dp），[showValues] 决定柱顶是否写分钟数。
+ */
+@Composable
+fun VikiWeekBars(
+    minutes: IntArray,
+    todayDow: Int,
+    modifier: Modifier = Modifier,
+    barArea: Dp = 52.dp,
+    barWidth: Dp = 28.dp,
+    showValues: Boolean = false,
+) {
+    val c = MaterialTheme.vikiColors
+    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(1)
+    val labels = vikiWeekLabels(todayDow)
+    val valueH = if (showValues) 22.dp else 0.dp
+    Row(
+        modifier = modifier.fillMaxWidth().padding(top = if (showValues) 10.dp else 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        repeat(7) { index ->
+            val m = minutes.getOrElse(index) { 0 }
+            val today = index == 6
+            val h = if (m <= 0) 8.dp else ((m.toFloat() / max) * barArea.value).coerceIn(14f, barArea.value).dp
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                if (showValues) {
+                    Box(Modifier.height(valueH), contentAlignment = Alignment.BottomCenter) {
+                        if (m > 0) {
+                            Text(
+                                "$m",
+                                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold),
+                                color = c.primaryDark,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                }
+                // 柱区固定高度，柱子只在这个框里长，永远压不到下面的星期字
+                Box(Modifier.height(barArea), contentAlignment = Alignment.BottomCenter) {
+                    Box(
+                        Modifier
+                            .width(barWidth)
+                            .height(h)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(
+                                when {
+                                    m <= 0 -> Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
+                                    today -> Brush.verticalGradient(listOf(Color(0xFFFF9558), c.primary))
+                                    else -> Brush.verticalGradient(listOf(c.primarySoft, c.primarySoft))
+                                },
+                            )
+                            .then(
+                                when {
+                                    m <= 0 -> Modifier
+                                    today -> Modifier.border(1.2.dp, c.primaryDark, RoundedCornerShape(9.dp))
+                                    else -> Modifier.border(1.2.dp, Color(0xFFF8CBAE), RoundedCornerShape(9.dp))
+                                },
+                            ),
+                    )
+                }
+                Text(
+                    labels[index],
+                    style = MaterialTheme.vikiType.b3.copy(
+                        fontSize = if (showValues) 13.sp else 12.5.sp,
+                        fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
+                    ),
+                    color = if (today) c.primaryDark else c.textTertiary,
+                    modifier = Modifier.padding(top = if (showValues) 7.dp else 5.dp),
+                )
+            }
+        }
     }
 }
