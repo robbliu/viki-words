@@ -97,7 +97,7 @@ fun VikiHomeScreen(
                     verticalArrangement = Arrangement.spacedBy(d.cardGap),
                 ) {
                     HomeLogo(stats = stats, compact = true)
-                    GoalCard(plan = plan, onStartStudy = onStartStudy)
+                    GoalCard(plan = plan, stats = stats, onStartStudy = onStartStudy)
                     Spacer(Modifier.height(10.dp))
                 }
                 Column(
@@ -119,7 +119,7 @@ fun VikiHomeScreen(
                 verticalArrangement = Arrangement.spacedBy(d.cardGap),
             ) {
                 HomeLogo(stats = stats)
-                GoalCard(plan = plan, onStartStudy = onStartStudy)
+                GoalCard(plan = plan, stats = stats, onStartStudy = onStartStudy)
                 WeekCard(stats = stats)
                 EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz)
                 Spacer(Modifier.height(8.dp))
@@ -339,6 +339,7 @@ private fun HomeLogo(
 @Composable
 private fun GoalCard(
     plan: VikiGoalPlan?,
+    stats: VikiStats?,
     onStartStudy: (StudyMode) -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
@@ -353,47 +354,52 @@ private fun GoalCard(
                 Text("集合还没准备好，稍后再试", style = MaterialTheme.vikiType.b2, color = c.textSecondary)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    // ref-01：环里写的是「7/20 已完成」，不是百分比
                     VikiRing(progress = plan.percent, size = 118.dp, stroke = 13.dp) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Row(verticalAlignment = Alignment.Bottom) {
                                 Text(
-                                    "${(plan.percent * 100).toInt()}",
-                                    style = MaterialTheme.vikiType.h3.copy(fontSize = 36.sp),
-                                    color = c.textPrimary,
+                                    "${plan.done}",
+                                    style = MaterialTheme.vikiType.h3.copy(fontSize = 34.sp),
+                                    color = c.primary,
                                 )
-                                Text("%", style = MaterialTheme.vikiType.b2, color = c.textPrimary)
+                                Text(
+                                    "/${plan.total}",
+                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                                    color = c.textSecondary,
+                                    modifier = Modifier.padding(bottom = 4.dp),
+                                )
                             }
-                            Text("今日进度", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
+                            Text("已完成", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
                         }
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            if (plan.empty) "今天没有待学的词" else "今日目标 · 共 ${plan.total} 个词",
-                            style = MaterialTheme.vikiType.b2,
-                            color = c.textTertiary,
+                            if (plan.empty) "今天没有待学的词" else "今日目标",
+                            style = MaterialTheme.vikiType.h5.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+                            color = c.textPrimary,
                         )
-                        Row(verticalAlignment = Alignment.Bottom) {
-                            Text(
-                                "${plan.done}",
-                                style = MaterialTheme.vikiType.h1.copy(fontSize = 44.sp, letterSpacing = (-1).sp),
-                                color = c.primary,
-                            )
-                            Text(
-                                "/ ${plan.total} 个",
-                                style = MaterialTheme.vikiType.h5.copy(fontWeight = FontWeight.ExtraBold),
-                                color = c.textSecondary,
-                                modifier = Modifier.padding(start = 4.dp, bottom = 5.dp),
-                            )
-                        }
                         Text(
                             if (plan.empty) {
                                 "去小测练 10 道，或者看看错题本"
                             } else {
                                 "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
                             },
-                            style = MaterialTheme.vikiType.b2,
+                            style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
                             color = c.textSecondary,
                         )
+                        // ref-01 的小字行：已学时长（图标 16dp，附录 I 极小档）
+                        val minutes = ((stats?.todaySeconds ?: 0L) / 60L).toInt()
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(VikiIcons.clock, contentDescription = null, tint = c.primary, modifier = Modifier.size(16.dp))
+                            Text(
+                                "已学 $minutes 分钟",
+                                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                                color = c.textSecondary,
+                                modifier = Modifier.padding(start = 4.dp),
+                            )
+                            // 连续天数不在这里重复：右上角那颗「达标 N 天」胶囊已经常驻
+                        }
                         Text(
                             when {
                                 plan.empty -> "想多学几个，可以在设置里调目标"
