@@ -42,7 +42,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,7 +59,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.ichi2.anki.viki.VikiWordbook
 import com.ichi2.anki.viki.Wordbook
 import com.ichi2.anki.viki.WordbookEntry
@@ -755,10 +753,10 @@ fun VikiWordbookPickDialog(
 }
 
 /**
- * 「我的词本」换本浮层（小测页范围选择器点 ▾ 时用它）。
+ * 「选一本词本」浮层（设计稿 v15-sheet-book）：贴底 sheet，不是居中弹窗。
  *
- * 顶部一个搜索框可以按名字找词本，下面是词本列表；点一行就是选中它。
- * 词本多了以后靠搜索而不是靠翻，这是 2026-12-01 用户点名要的。
+ * 结构：标题 + 右上圆形 ×、搜索框、词本列表（图标块 / 名字 / 词数 · 当前在用 / 当前项打勾）、
+ * 底部两个等宽药丸按钮「管理我的词本」「关闭」。词本多了靠搜索而不是靠翻。
  */
 @Composable
 fun VikiWordbookPickerSheet(
@@ -769,83 +767,147 @@ fun VikiWordbookPickerSheet(
     onCreateNew: (() -> Unit)? = null,
 ) {
     val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
     var query by remember { mutableStateOf("") }
     val shown =
         remember(books, query) {
             if (query.isBlank()) books else books.filter { it.name.contains(query.trim(), ignoreCase = true) }
         }
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(colors.surface)
-                    .padding(dims.space16),
-            verticalArrangement = Arrangement.spacedBy(dims.space8),
-        ) {
+    VikiBottomSheet(onDismissRequest = onDismiss) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "选一本词本",
-                style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold),
                 color = colors.textPrimary,
+                modifier = Modifier.weight(1f),
             )
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("搜索词本名称") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            )
-            if (books.isEmpty()) {
+            Box(
+                modifier =
+                    Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(colors.surface)
+                        .border(BorderStroke(1.8.dp, colors.outline), CircleShape)
+                        .clickable(onClick = onDismiss),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(VikiIcons.close, contentDescription = "关闭", tint = colors.textPrimary, modifier = Modifier.size(20.dp))
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("搜词本名") },
+            leadingIcon = {
+                Icon(VikiIcons.search, contentDescription = null, tint = colors.textTertiary, modifier = Modifier.size(20.dp))
+            },
+            shape = RoundedCornerShape(20.dp),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        )
+        Spacer(Modifier.height(6.dp))
+        when {
+            books.isEmpty() -> {
                 Text(
                     "还没有词本。先去「词书 → 我的词本」建一本。",
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                     color = colors.textSecondary,
+                    modifier = Modifier.padding(vertical = 18.dp),
                 )
-            } else if (shown.isEmpty()) {
+            }
+            shown.isEmpty() -> {
                 Text(
                     "没找到「${query.trim()}」这个词本",
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                     color = colors.textTertiary,
+                    modifier = Modifier.padding(vertical = 18.dp),
                 )
-            } else {
-                Column(modifier = Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState())) {
-                    shown.forEach { b ->
+            }
+            else -> {
+                Column(modifier = Modifier.heightIn(max = 400.dp).verticalScroll(rememberScrollState())) {
+                    shown.forEachIndexed { index, b ->
                         val isCurrent = b.id == selectedId
                         Row(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(dims.innerCorner))
-                                    .background(if (isCurrent) colors.primarySoft else Color.Transparent)
                                     .clickable { onPick(b.id) }
-                                    .padding(horizontal = dims.space8, vertical = dims.space12),
+                                    .padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(
-                                b.name,
-                                style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
-                                color = colors.textPrimary,
-                                maxLines = 2,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Text(
-                                if (isCurrent) "当前 · ${bookCountLabel(b.words.size)}" else bookCountLabel(b.words.size),
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
-                                color = if (isCurrent) colors.primary else colors.textTertiary,
-                            )
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .size(52.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(if (isCurrent) colors.primarySoft else colors.neutralSoft),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    VikiIcons.book,
+                                    contentDescription = null,
+                                    tint = if (isCurrent) colors.primary else colors.textSecondary,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
+                            Spacer(Modifier.width(14.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    b.name,
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 19.sp),
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                )
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    if (isCurrent) "${bookCountLabel(b.words.size)} · 当前在用" else bookCountLabel(b.words.size),
+                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                    color = if (isCurrent) colors.primary else colors.textTertiary,
+                                )
+                            }
+                            if (isCurrent) {
+                                Spacer(Modifier.width(8.dp))
+                                Icon(VikiIcons.check, contentDescription = "当前在用", tint = colors.primary, modifier = Modifier.size(22.dp))
+                            }
+                        }
+                        if (index != shown.lastIndex) {
+                            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline))
                         }
                     }
                 }
             }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                if (onCreateNew != null) {
-                    TextButton(onClick = onCreateNew) { Text("管理我的词本", color = colors.primary) }
-                }
-                TextButton(onClick = onDismiss) { Text("关闭", color = colors.textSecondary) }
-            }
         }
+        Spacer(Modifier.height(16.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (onCreateNew != null) {
+                SheetPillButton("管理我的词本", colors.textPrimary, modifier = Modifier.weight(1f), onClick = onCreateNew)
+            }
+            SheetPillButton("关闭", colors.primary, modifier = Modifier.weight(1f), onClick = onDismiss)
+        }
+    }
+}
+
+/** sheet 底部那颗药丸按钮：等宽、56 高、描边、无填充 */
+@Composable
+private fun SheetPillButton(
+    text: String,
+    textColor: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(
+        modifier =
+            modifier
+                .height(56.dp)
+                .clip(RoundedCornerShape(99.dp))
+                .background(colors.surface)
+                .border(BorderStroke(2.dp, colors.outlineStrong), RoundedCornerShape(99.dp))
+                .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.vikiType.button.copy(fontSize = 18.sp), color = textColor)
     }
 }

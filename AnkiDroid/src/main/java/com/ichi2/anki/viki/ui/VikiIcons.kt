@@ -55,6 +55,9 @@ object VikiIcons {
     val home: ImageVector by lazy {
         vikiIcon("viki_home", 24f, listOf(SvgPath("M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z", stroke = 1.7f)))
     }
+    val homeFilled: ImageVector by lazy {
+        vikiIcon("viki_home_filled", 24f, listOf(SvgPath("M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z", filled = true)))
+    }
     val book: ImageVector by lazy {
         vikiIcon(
             "viki_book",
@@ -78,6 +81,51 @@ object VikiIcons {
             ),
         )
     }
+
+    /**
+     * 合上的书（设计稿 01 首页「新词」入口）：封面 + 书脊 + 书签。
+     * 和 [book] 区分：那个是「词书」tab 用的翻开书。
+     */
+    val bookClosed: ImageVector by lazy {
+        vikiIcon(
+            "viki_book_closed",
+            24f,
+            listOf(
+                SvgPath("M6 4.5h11.5a1.5 1.5 0 0 1 1.5 1.5v13.5H7.5A1.5 1.5 0 0 1 6 18V4.5z", stroke = 1.7f),
+                SvgPath("M9.6 4.5v15", stroke = 1.5f),
+                SvgPath("M15.2 4.5v5.2l-1.7-1.4-1.7 1.4V4.5", stroke = 1.5f),
+            ),
+        )
+    }
+
+    /** 循环箭头（设计稿 01 首页「复习」入口） */
+    val refresh: ImageVector by lazy {
+        vikiIcon(
+            "viki_refresh",
+            24f,
+            listOf(
+                SvgPath("M20 12a8 8 0 1 1-2.4-5.7", stroke = 1.8f),
+                SvgPath("M20 3.6v4.8h-4.8", stroke = 1.8f),
+            ),
+        )
+    }
+
+    /** 带勾的写字板（设计稿 01 首页「小测」入口） */
+    val clipboard: ImageVector by lazy {
+        vikiIcon(
+            "viki_clipboard",
+            24f,
+            listOf(
+                SvgPath(
+                    "M8.8 5.4H7.5A1.5 1.5 0 0 0 6 6.9v12.6A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V6.9a1.5 1.5 0 0 0-1.5-1.5h-1.3",
+                    stroke = 1.7f,
+                ),
+                SvgPath("M9.2 3.8h5.6v3.2H9.2z", stroke = 1.6f),
+                SvgPath("M9.2 13.1l2 2 3.8-3.9", stroke = 1.9f),
+            ),
+        )
+    }
+
     val flame: ImageVector by lazy {
         vikiIcon(
             "viki_flame",

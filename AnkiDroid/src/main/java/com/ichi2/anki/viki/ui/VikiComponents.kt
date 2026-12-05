@@ -654,6 +654,14 @@ fun VikiRing(
 
 // ------------------------------------------------------------------ 底部导航
 
+/**
+ * tab 图标：选中的「首页」用实心房子（设计稿 ref-01），其余 tab 保持线性稿。
+ */
+private fun tabIcon(
+    tab: VikiTab,
+    isSelected: Boolean,
+): ImageVector = if (isSelected && tab == VikiTab.HOME) VikiIcons.homeFilled else tab.icon
+
 /** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
 @Composable
 fun VikiBottomBar(
@@ -687,7 +695,7 @@ fun VikiBottomBar(
                             .clip(RoundedCornerShape(16.dp))
                             .clickable { onSelect(tab) },
                 ) {
-                    Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                    Icon(tabIcon(tab, isSelected), contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(3.dp))
                     Text(
                         tab.label,
@@ -741,7 +749,7 @@ fun VikiSideRail(
                         .background(if (isSelected) c.primarySoft.copy(alpha = 0.5f) else Color.Transparent)
                         .clickable { onSelect(tab) },
             ) {
-                Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                Icon(tabIcon(tab, isSelected), contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.height(3.dp))
                 Text(
                     tab.label,

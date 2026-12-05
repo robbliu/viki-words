@@ -423,7 +423,7 @@ private fun EntryTiles(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         HomeEntryTile(
-            icon = VikiIcons.sprout,
+            icon = VikiIcons.bookClosed,
             tone = VikiTone.Green,
             title = "只看新词",
             count = stats?.dueNew ?: 0,
@@ -432,7 +432,7 @@ private fun EntryTiles(
             onClick = { onStartStudy(StudyMode.NEW_FIRST) },
         )
         HomeEntryTile(
-            icon = VikiIcons.hourglass,
+            icon = VikiIcons.refresh,
             tone = VikiTone.Yellow,
             title = "今天到期",
             count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
@@ -449,7 +449,7 @@ private fun EntryTiles(
             onClick = onOpenQuiz,
         ) {
             Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
-                VikiStickerIcon(VikiIcons.pencil, VikiTone.Purple, size = 46.dp, iconSize = 27.dp)
+                VikiStickerIcon(VikiIcons.clipboard, VikiTone.Purple, size = 46.dp, iconSize = 27.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                     Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = c.purpleDark)
                     Text(
