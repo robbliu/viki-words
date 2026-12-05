@@ -194,6 +194,21 @@ fun VikiSettingsScreen(
             // ---- 设置项数据：窄屏带一行说明，宽屏按 t15 平板稿只留「标题 + 橙色当前值 + ›」
             val amountRows =
                 listOf(
+                    // 顺序对齐 v15-settings「学习量」：先节奏，再今天的量，最后行为（屏幕常亮）
+                    RowSpec(
+                        title = "复习节奏",
+                        summary = ctx.getString(R.string.viki_deck_preset_summary),
+                        value = presetShortLabel(prefs.getString(PRESET_KEY, "standard") ?: "standard"),
+                    ) {
+                        openOptions(
+                            "复习节奏",
+                            R.array.viki_preset_values,
+                            R.array.viki_preset_entries,
+                            PRESET_KEY,
+                            "standard",
+                            gated = true,
+                        )
+                    },
                     RowSpec(
                         title = "每天学几个新词",
                         summary = "1 组 = 7 个；改这里也会同步每日新词上限",
@@ -216,7 +231,7 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天复习上限",
-                        summary = "到期太多时只清这么多，剩下的留到明天",
+                        summary = "到期太多时只清这么多个，剩下的留到明天。按词数算，不按分钟",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个",
                     ) {
                         withParentPin {
@@ -230,20 +245,6 @@ fun VikiSettingsScreen(
                                 revision++
                             }
                         }
-                    },
-                    RowSpec(
-                        title = "复习节奏",
-                        summary = ctx.getString(R.string.viki_deck_preset_summary),
-                        value = presetShortLabel(prefs.getString(PRESET_KEY, "standard") ?: "standard"),
-                    ) {
-                        openOptions(
-                            "复习节奏",
-                            R.array.viki_preset_values,
-                            R.array.viki_preset_entries,
-                            PRESET_KEY,
-                            "standard",
-                            gated = true,
-                        )
                     },
                     RowSpec(
                         title = ctx.getString(R.string.viki_batch_size_title),
@@ -265,6 +266,13 @@ fun VikiSettingsScreen(
                             gated = false,
                         )
                     },
+                    // 从「声音与显示」挪过来：它管的是学习时的行为，不是显示（用户定：只挪不换）
+                    RowSpec(
+                        title = ctx.getString(R.string.viki_keep_screen_on_title),
+                        summary = ctx.getString(R.string.viki_keep_screen_on_summary),
+                        switchChecked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
+                        onToggle = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
+                    ),
                 )
 
             val quizRows =
@@ -419,12 +427,6 @@ fun VikiSettingsScreen(
                         summary = "只切明暗，暖橙主色不变",
                         value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
                     ) { optionRequest = themeRequest(ctx) },
-                    RowSpec(
-                        title = ctx.getString(R.string.viki_keep_screen_on_title),
-                        summary = ctx.getString(R.string.viki_keep_screen_on_summary),
-                        switchChecked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
-                        onToggle = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
-                    ),
                 )
 
             val importRows =
@@ -472,13 +474,14 @@ fun VikiSettingsScreen(
                     }
                 }
 
-            // 「这台设备」只看不改：词库/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
+            // 「关于」只看不改：词库规模/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
             // 原来的「发音：美音 · ×1.0」只读行已删（2026-12-05）：「声音与显示」组里的发音口音 / 播放速度才是入口，
             // 这行只是拆项前留下的镜像，点了没反应，设计稿 v15 也没有它。
+            // 组名宽窄屏统一叫「关于」（原窄屏「关于」+ 宽屏「这台设备」两个名字，2026-12-05 合并）
             val deviceRows =
                 listOf(
                     RowSpec(
-                        title = "词库",
+                        title = "词库规模",
                         value = bookInfo?.let { "${it.first} 本 · ${it.second} 个词" } ?: "读取中…",
                         clickable = false,
                     ),
@@ -501,7 +504,7 @@ fun VikiSettingsScreen(
 
             if (wide) {
                 // t15-settings：左 rail 之外是 3 列卡片网格，两排：学习量 / 题型与难度 / 声音与显示，
-                // 词库导入 / 这台设备 / 家长密码
+                // 词书导入 / 关于 / 家长密码（组名与窄屏完全一致，2026-12-05 统一）
                 Column(
                     modifier =
                         Modifier
@@ -529,7 +532,7 @@ fun VikiSettingsScreen(
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             WideSettingsCard("学习量", amountRows)
                             WideSettingsCard(
-                                "词库导入",
+                                "词书导入",
                                 importRows,
                                 footnote = "选 .apkg 导入，可多选；导完回词书页自动刷新",
                             )
@@ -541,7 +544,7 @@ fun VikiSettingsScreen(
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             WideSettingsCard("题型与难度", quizRows)
-                            WideSettingsCard("这台设备", deviceRows, footnote = deviceFoot)
+                            WideSettingsCard("关于", deviceRows, footnote = deviceFoot)
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             WideSettingsCard("声音与显示", voiceRows)
@@ -575,11 +578,10 @@ fun VikiSettingsScreen(
                         })
                     }
 
-                    SettingsGroupSpec("每日学习目标", amountRows.take(2))
-                    SettingsGroupSpec(ctx.getString(R.string.viki_cat_amount), amountRows.drop(2))
+                    SettingsGroupSpec(ctx.getString(R.string.viki_cat_amount), amountRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_quiz), quizRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_voice), voiceRows)
-                    SettingsGroupSpec("词库", importRows)
+                    SettingsGroupSpec("词书导入", importRows)
                     SettingsGroupSpec("数据与备份", backupRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)
 
