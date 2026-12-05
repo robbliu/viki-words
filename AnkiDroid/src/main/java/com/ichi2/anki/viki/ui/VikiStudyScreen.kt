@@ -942,9 +942,8 @@ private fun LearnPanelV15(
                                                     modifier =
                                                         Modifier
                                                             .size(30.dp)
-                                                            .clip(RoundedCornerShape(6.dp))
-                                                            .background(colors.yellowBg)
-                                                            .border(BorderStroke(1.2.dp, colors.yellowBorder), RoundedCornerShape(6.dp)),
+                                                            .clip(RoundedCornerShape(8.dp))
+                                                            .background(colors.yellowBg),
                                                 ) {
                                                     Text(
                                                         sense.pos,
@@ -1089,9 +1088,9 @@ private fun LearnPanelV15(
                                                 modifier =
                                                     Modifier
                                                         .fillMaxWidth()
-                                                        .clip(RoundedCornerShape(14.dp))
+                                                        .clip(RoundedCornerShape(16.dp))
                                                         .background(colors.exampleBg)
-                                                        .padding(13.dp),
+                                                        .padding(14.dp),
                                             ) {
                                                 if (idx == 0) {
                                                     bitmap?.let { bmp ->
@@ -1120,7 +1119,7 @@ private fun LearnPanelV15(
                                                         contentAlignment = Alignment.Center,
                                                         modifier =
                                                             Modifier
-                                                                .size(40.dp)
+                                                                .size(44.dp)
                                                                 .clip(CircleShape)
                                                                 .background(colors.surface)
                                                                 .border(BorderStroke(1.2.dp, colors.yellowBorder), CircleShape)
@@ -1130,7 +1129,7 @@ private fun LearnPanelV15(
                                                             VikiIcons.speaker,
                                                             contentDescription = "朗读例句",
                                                             tint = colors.primaryDark,
-                                                            modifier = Modifier.size(19.dp),
+                                                            modifier = Modifier.size(22.dp),
                                                         )
                                                     }
                                                 }
@@ -1624,7 +1623,7 @@ private fun LearnPanelLegacy(
                             modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp),
                         )
                     }
-                    // 例句：1–3 条（note 的两个字段里按行一一对应），容器始终可滚；每句右侧 42dp 喇叭读整句
+                    // 例句：1–3 条（note 的两个字段里按行一一对应），容器始终可滚；每句右侧 44dp 小喇叭读整句
                     val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
                     // 进卡就把前两句交内置引擎先算好：真机 RTF≈1.35，点喇叭再算要干等 5 秒
                     LaunchedEffect(word.word) { examples.take(2).forEach { onPrefetchSentence(it.first) } }
@@ -1656,9 +1655,10 @@ private fun LearnPanelLegacy(
                                     }
                                     Box(
                                         Modifier
-                                            .size(42.dp)
+                                            .size(44.dp)
                                             .clip(CircleShape)
-                                            .background(colors.primarySoft)
+                                            .background(colors.surface)
+                                            .border(BorderStroke(1.2.dp, colors.yellowBorder), CircleShape)
                                             .clickable { onSpeakSentence(en) },
                                         contentAlignment = Alignment.Center,
                                     ) {
@@ -1666,7 +1666,7 @@ private fun LearnPanelLegacy(
                                             VikiIcons.speaker,
                                             contentDescription = "朗读例句",
                                             tint = colors.primaryDark,
-                                            modifier = Modifier.size(20.dp),
+                                            modifier = Modifier.size(22.dp),
                                         )
                                     }
                                 }

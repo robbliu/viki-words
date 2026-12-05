@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -1164,32 +1166,43 @@ private fun QuizChooser(
             style = MaterialTheme.vikiType.caption,
             color = colors.textTertiary,
         )
-        // 范围四选一：按 v15 设计稿一行四段（2026-12-05 用户选定 A 方案），
-        // 不做横向滚动——孩子不该为了选范围去划屏幕；字号降到 14sp 才塞得下四段
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-            ScopeChip(
-                "当前计划",
-                selected = scope == QuizScope.PLAN,
-                modifier = Modifier.weight(1f),
-            ) { onScope(QuizScope.PLAN) }
-            ScopeChip("全部已学", selected = scope == QuizScope.ALL, modifier = Modifier.weight(1f)) {
-                onScope(QuizScope.ALL)
+        // 范围四选一：v15 / ref-01 都是「一条白胶囊容器 + 内部四段」，只有选中那段铺橙色块，
+        // 段与段之间不画描边。容器总高保持 56dp（触控口径），内段视觉块 48dp。
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(colors.surface)
+                    .border(BorderStroke(1.dp, colors.outline), RoundedCornerShape(28.dp))
+                    .padding(4.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxSize()) {
+                ScopeChip(
+                    "当前计划",
+                    selected = scope == QuizScope.PLAN,
+                    modifier = Modifier.weight(1f),
+                ) { onScope(QuizScope.PLAN) }
+                ScopeChip("全部已学", selected = scope == QuizScope.ALL, modifier = Modifier.weight(1f)) {
+                    onScope(QuizScope.ALL)
+                }
+                ScopeChip("错题本 $weakCount", selected = scope == QuizScope.WEAK, modifier = Modifier.weight(1f)) {
+                    onScope(QuizScope.WEAK)
+                }
+                // 「我的词本」：文本区点一下就用当前这本，右边 ▾ 单独一块才弹换本浮层。
+                // 文字和箭头拆成两个点击区（和选项/小喇叭同一套做法），免得想换本却把范围切走。
+                val currentBook = wordbooks.firstOrNull { it.id == scopeBookId }
+                WordbookScopeChip(
+                    label = currentBook?.name ?: "我的词本",
+                    selected = scope == QuizScope.WORDBOOK,
+                    onSelectText = {
+                        if (currentBook == null) pickerOpen = true else onScope(QuizScope.WORDBOOK)
+                    },
+                    onOpenPicker = { pickerOpen = true },
+                    modifier = Modifier.weight(1f),
+                )
             }
-            ScopeChip("错题本 $weakCount", selected = scope == QuizScope.WEAK, modifier = Modifier.weight(1f)) {
-                onScope(QuizScope.WEAK)
-            }
-            // 「我的词本」：文本区点一下就用当前这本，右边 ▾ 单独一块才弹换本浮层。
-            // 文字和箭头拆成两个点击区（和选项/小喇叭同一套做法），免得想换本却把范围切走。
-            val currentBook = wordbooks.firstOrNull { it.id == scopeBookId }
-            WordbookScopeChip(
-                label = currentBook?.name ?: "我的词本",
-                selected = scope == QuizScope.WORDBOOK,
-                onSelectText = {
-                    if (currentBook == null) pickerOpen = true else onScope(QuizScope.WORDBOOK)
-                },
-                onOpenPicker = { pickerOpen = true },
-                modifier = Modifier.weight(1f),
-            )
         }
         // 第一次点（或还没选过词本时）：直接弹浮层挑一本，挑完顺手把范围切到「我的词本」
         if (pickerOpen) {
@@ -1339,10 +1352,9 @@ private fun ScopeChip(
         contentAlignment = Alignment.Center,
         modifier =
             modifier
-                .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (selected) colors.primary else colors.surface)
-                .border(1.dp, colors.outline, RoundedCornerShape(16.dp))
+                .fillMaxHeight()
+                .clip(RoundedCornerShape(24.dp))
+                .background(if (selected) colors.primary else Color.Transparent)
                 .clickable { onClick() },
     ) {
         Text(
@@ -1351,7 +1363,7 @@ private fun ScopeChip(
             color = if (selected) Color.White else colors.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 6.dp),
+            modifier = Modifier.padding(horizontal = 3.dp),
         )
     }
 }
@@ -1373,17 +1385,16 @@ private fun WordbookScopeChip(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
             modifier
-                .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (selected) colors.primary else colors.surface)
-                .border(1.dp, colors.outline, RoundedCornerShape(16.dp)),
+                .fillMaxHeight()
+                .clip(RoundedCornerShape(24.dp))
+                .background(if (selected) colors.primary else Color.Transparent),
     ) {
         Box(
             contentAlignment = Alignment.Center,
             modifier =
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 56.dp)
+                    .fillMaxHeight()
                     .clickable { onSelectText() },
         ) {
             Text(
@@ -1392,20 +1403,20 @@ private fun WordbookScopeChip(
                 color = if (selected) Color.White else colors.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 4.dp),
+                modifier = Modifier.padding(horizontal = 2.dp),
             )
         }
         Box(
             contentAlignment = Alignment.Center,
             modifier =
                 Modifier
-                    .width(24.dp)
-                    .heightIn(min = 56.dp)
+                    .width(20.dp)
+                    .fillMaxHeight()
                     .clickable { onOpenPicker() },
         ) {
             Text(
                 "▾",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                 color = if (selected) Color.White else colors.primary,
             )
         }

@@ -32,6 +32,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -226,21 +228,32 @@ private fun WeekBarsHome(minutes: IntArray) {
     }
 }
 
+/** 首页三入口卡的浅底色（ref-01 取样：浅绿 / 浅橙 / 浅紫）。深色主题按 16% 混回卡片底，避免刺眼。 */
+private val ENTRY_NEW_BG = Color(0xFFD9EEDB)
+private val ENTRY_REVIEW_BG = Color(0xFFFFDBBA)
+private val ENTRY_QUIZ_BG = Color(0xFFDCE0F9)
+
+private fun entryFill(c: VikiColors, light: Color): Color =
+    if (c.background.luminance() < 0.5f) lerp(c.surface, light, 0.16f) else light
+
 /** 首页两格：贴纸圆图标 + 标题 + 54/800 大数字 + 约 N 分钟。 */
 @Composable
 private fun HomeEntryTile(
     icon: ImageVector,
     artRes: Int? = null,
     tone: VikiTone,
+    fill: Color? = null,
     title: String,
     count: Int,
     hint: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
+    val c = MaterialTheme.vikiColors
     VikiCard(
         modifier = modifier,
         tone = tone,
+        fillOverride = fill ?: entryFill(c, tone.bg()),
         contentPaddingH = 14.dp,
         contentPaddingV = 12.dp,
         onClick = onClick,
@@ -446,6 +459,7 @@ private fun EntryTiles(
             icon = VikiIcons.bookClosed,
             artRes = R.drawable.viki_art_new_word,
             tone = VikiTone.Green,
+            fill = entryFill(MaterialTheme.vikiColors, ENTRY_NEW_BG),
             title = "只看新词",
             count = stats?.dueNew ?: 0,
             hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分钟",
@@ -456,6 +470,7 @@ private fun EntryTiles(
             icon = VikiIcons.refresh,
             artRes = R.drawable.viki_art_review,
             tone = VikiTone.Yellow,
+            fill = entryFill(MaterialTheme.vikiColors, ENTRY_REVIEW_BG),
             title = "今天到期",
             count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
             hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
@@ -466,6 +481,7 @@ private fun EntryTiles(
     Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
         VikiCard(
             tone = VikiTone.Purple,
+            fillOverride = entryFill(c, ENTRY_QUIZ_BG),
             contentPaddingH = 16.dp,
             contentPaddingV = 0.dp,
             onClick = onOpenQuiz,
