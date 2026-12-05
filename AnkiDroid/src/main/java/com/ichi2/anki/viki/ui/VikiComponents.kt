@@ -680,8 +680,8 @@ fun VikiRing(
 // ------------------------------------------------------------------ 底部导航
 
 /**
- * tab 图标：**四个一律用 v15 描边稿**，选中只换颜色不换图形。
- * （历史：曾按 ref-01 给「首页」在选中时换成实心房子，v15 稿没有这个实心态，已去掉。）
+ * tab 图标：**四个一律用 ref-01 的实心稿**（`VikiTab.solidIcon`），选中/未选中只换颜色不换图形。
+ * v15 稿是描边态、ref-01 底栏是实心态，两套并存时以 ref-01 为准（首页 01 页以 ref-01 为唯一参照）。
  */
 
 /** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
@@ -717,7 +717,7 @@ fun VikiBottomBar(
                             .clip(RoundedCornerShape(16.dp))
                             .clickable { onSelect(tab) },
                 ) {
-                    Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                    Icon(tab.solidIcon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(3.dp))
                     Text(
                         tab.label,
@@ -771,7 +771,7 @@ fun VikiSideRail(
                         .background(if (isSelected) c.primarySoft.copy(alpha = 0.5f) else Color.Transparent)
                         .clickable { onSelect(tab) },
             ) {
-                Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                Icon(tab.solidIcon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.height(3.dp))
                 Text(
                     tab.label,
