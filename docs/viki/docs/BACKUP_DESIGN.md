@@ -194,10 +194,11 @@ P0 单独就能解决「换机/误删」的 90%，建议先做 P0+P1，云同步
 | 覆盖 | 先清本机白名单内 key 再写入，二次确认 | `restore(overwrite=true)` |
 | 校验 | `format` 高版本拒绝、sha256 不符拒绝，不写半个包 | `read()` |
 | 设置入口 | 「数据与备份」组（备份到本机 / 从备份恢复 / 自动快照 / 撤销上次恢复），放「词库」与「关于」之间，宽屏也有对应卡片 | `VikiSettingsScreen` + `VikiSettingsActivity` |
+| 导入记录（format 2） | 第四个条目 `imports.json`：`viki_import_prefs` 里的 `imported_apkg` 去重键集合。恢复时取**并集**（本机导过的不丢、备份导过的不会被重复建卡）；老 format 1 包没有这一项，读出来是空集。校验多加 `sha256Imports` | `collectImports()` / `restore()` |
 
 还没做（按拍板口径本轮不做）：连词库本体的「高级导出」开关、云同步、多孩子切换、家长面板。
 
-验证状态：`compileFullDebugKotlin` 通过、`viki-1205-1213` 包已产出（324.7 MB）；真机验证待设备接入后补（导出→改数据→导入合并→撤销→自动快照这条链路）。
+验证状态：`compileFullDebugKotlin` 通过、`viki-1205-1303` 包已产出（340.5 MB，含 format 2 与 ETA 口径统一）；真机验证待设备接入后补（导出→改数据→导入合并→撤销→自动快照这条链路，外加「导出后再导入同一 apkg 应被跳过」）。
 
 
 
