@@ -231,7 +231,7 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天复习上限",
-                        summary = "到期太多时只清这么多个，剩下的留到明天。按词数算，不按分钟",
+                        summary = "按词数算：到期太多只清这么多个",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个",
                     ) {
                         withParentPin {
