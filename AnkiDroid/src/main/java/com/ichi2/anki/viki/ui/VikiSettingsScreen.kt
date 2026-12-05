@@ -211,7 +211,7 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天学几个新词",
-                        summary = "1 组 = 7 个；改这里也会同步每日新词上限",
+                        summary = "改了会同步 Anki 的每日新词上限",
                         value = "${vikiGoalNew(ctx)} 个",
                     ) {
                         withParentPin {
@@ -434,7 +434,7 @@ fun VikiSettingsScreen(
                     // SAF：shell 推进来的 content:// 才拿得到读权限
                     RowSpec(
                         title = "导入词书",
-                        summary = "选 .apkg 导入，可多选；导完回词书页自动刷新",
+                        summary = "选 .apkg 导入，可多选，导完自动刷新",
                         value = "选文件",
                     ) { onImportBooks?.invoke() },
                 )
@@ -445,14 +445,14 @@ fun VikiSettingsScreen(
                     add(
                         RowSpec(
                             title = "备份到本机",
-                            summary = "只含学习进度、设置和我的词本；落到 Download/VikiWords/",
+                            summary = "只含学习进度、设置和我的词本",
                             value = "导出",
                         ) { onExportBackup?.invoke() },
                     )
                     add(
                         RowSpec(
                             title = "从备份恢复",
-                            summary = "选 .viki 文件，先看差异，再合并（覆盖要再确认一次）",
+                            summary = "选 .viki 文件，先看差异再合并",
                             value = "选文件",
                         ) { onRestoreBackup?.invoke() },
                     )
@@ -534,7 +534,7 @@ fun VikiSettingsScreen(
                             WideSettingsCard(
                                 "词书导入",
                                 importRows,
-                                footnote = "选 .apkg 导入，可多选；导完回词书页自动刷新",
+                                footnote = "选 .apkg 导入，可多选，导完自动刷新",
                             )
                             WideSettingsCard(
                                 "数据与备份",

@@ -91,7 +91,7 @@
         <item>5</item>
     </string-array>
     <string name="viki_weak_limit_title">跨天写对几次算掌握</string>
-    <string name="viki_weak_limit_summary">拼写或听写在不同天答对这么多次，才算「会写」，同时移出错题本（1 次最快，3 次最稳）</string>
+    <string name="viki_weak_limit_summary">拼写或听写跨天答对，满次数移出错题本</string>
     <string-array name="viki_weak_limit_entries">
         <item>1 次</item>
         <item>2 次</item>
@@ -178,11 +178,11 @@
     <!-- 音效：只管「自动发声」；主动点喇叭一律出声 -->
     <string name="viki_sound_enabled_key">viki_sound_enabled</string>
     <string name="viki_sound_enabled_title">自动发音</string>
-    <string name="viki_sound_enabled_summary">进入单词和题目时自动读一遍；关掉后点喇叭照样出声</string>
+    <string name="viki_sound_enabled_summary">自动读单词和题目；关掉后点喇叭照样读</string>
 
     <!-- 发音音色：内置音频有美/英两版，默认美音 -->
     <string name="viki_voice_accent_title">发音口音</string>
-    <string name="viki_voice_accent_summary">单词音频有美英两版，默认美音；某个词缺一版时自动用另一版</string>
+    <string name="viki_voice_accent_summary">有美音和英音两版，缺一版时自动换另一版</string>
     <string-array name="viki_voice_accent_entries">
         <item>美音</item>
         <item>英音</item>
