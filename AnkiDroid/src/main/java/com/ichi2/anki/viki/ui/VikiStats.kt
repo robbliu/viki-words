@@ -129,10 +129,11 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 所以要减一天的秒数。
             val todayStartMs = (sched.dayCutoff - DAY_SEC) * 1000L
             // 今天这一天的星期几（Calendar.DAY_OF_WEEK，周日 = 1）。柱子的星期字必须按它算，
-            // 写死「一…日」会把今天永远标成周日。用 dayCutoff 的日界推，凌晨 0–4 点仍算前一天。
+            // 写死「一…日」会把今天永远标成周日。注意 dayCutoff 是「明天 4 点」，
+            // 直接拿它取星期会多算一天（周六被标成周日），必须用 todayStartMs。
             val todayDow =
                 java.util.Calendar.getInstance()
-                    .apply { timeInMillis = sched.dayCutoff * 1000L }
+                    .apply { timeInMillis = todayStartMs }
                     .get(java.util.Calendar.DAY_OF_WEEK)
 
             var answered = 0
