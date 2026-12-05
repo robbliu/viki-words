@@ -897,7 +897,7 @@ private fun WidePinCard(pinStored: Boolean) {
                 VikiIcons.lock,
                 contentDescription = null,
                 tint = c.coralDark,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(7.dp))
             Text(

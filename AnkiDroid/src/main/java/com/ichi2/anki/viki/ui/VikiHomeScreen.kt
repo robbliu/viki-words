@@ -487,7 +487,7 @@ private fun EntryTiles(
             onClick = onOpenQuiz,
         ) {
             Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
-                VikiArtIcon(R.drawable.viki_art_quiz, size = 46.dp)
+                VikiArtIcon(R.drawable.viki_art_quiz, size = 44.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                     Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = c.purpleDark)
                     Text(

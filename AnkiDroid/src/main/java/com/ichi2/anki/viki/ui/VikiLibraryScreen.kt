@@ -163,7 +163,7 @@ fun VikiLibraryScreen(
                                 ) {
                                     // 两卡必须同高：左卡内层也钉 min 56，右卡要为 56dp 换本触控留高
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
-                                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 25.dp)
+                                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 26.dp)
                                         Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                                             Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
                                             Text(
@@ -195,7 +195,7 @@ fun VikiLibraryScreen(
                                                         if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
                                                     }.padding(end = 38.dp),
                                         ) {
-                                            VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 25.dp)
+                                            VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 26.dp)
                                             Column(
                                                 Modifier.weight(1f).padding(start = 8.dp),
                                                 verticalArrangement = Arrangement.spacedBy(1.5.dp),
@@ -506,7 +506,7 @@ private fun BookCard(
                                 VikiIcons.chevron,
                                 contentDescription = null,
                                 tint = if (inPlan) c.primaryDark else c.textQuaternary,
-                                modifier = Modifier.size(18.dp),
+                                modifier = Modifier.size(20.dp),
                             )
                         }
                     }

@@ -1037,7 +1037,7 @@ private fun LearnPanelV15(
                                                                         VikiIcons.speaker,
                                                                         contentDescription = "朗读 ${item.en}",
                                                                         tint = colors.primaryDark,
-                                                                        modifier = Modifier.size(15.dp),
+                                                                        modifier = Modifier.size(16.dp),
                                                                     )
                                                                 }
                                                             }
@@ -1775,7 +1775,7 @@ private fun StudyHowToSideCard(
         contentPaddingV = 15.dp,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(VikiIcons.pencil, contentDescription = null, tint = c.primaryDark, modifier = Modifier.size(18.dp))
+            Icon(VikiIcons.pencil, contentDescription = null, tint = c.primaryDark, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(7.dp))
             Text("新词怎么记", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.textPrimary)
         }

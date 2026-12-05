@@ -178,7 +178,7 @@ fun VikiReportScreen(
                 Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
                     VikiCard(tone = VikiTone.Coral, contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenWeak) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 46.dp, iconSize = 29.dp)
+                            VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 44.dp, iconSize = 30.dp)
                             Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                                 Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
                                 Text(
@@ -212,7 +212,7 @@ fun VikiReportScreen(
                                     .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(29.dp))
+                                Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
                             }
                             Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                                 Text(

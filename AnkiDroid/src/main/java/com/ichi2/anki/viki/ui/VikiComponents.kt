@@ -526,7 +526,7 @@ fun VikiSearchField(
         )
         if (value.isNotEmpty() && onClear != null) {
             Box(Modifier.size(30.dp).clip(RoundedCornerShape(99.dp)).clickable(onClick = onClear), contentAlignment = Alignment.Center) {
-                Icon(VikiIcons.close, contentDescription = "清空", tint = c.textTertiary, modifier = Modifier.size(18.dp))
+                Icon(VikiIcons.close, contentDescription = "清空", tint = c.textTertiary, modifier = Modifier.size(20.dp))
             }
         }
     }
@@ -567,7 +567,7 @@ fun VikiPageHeader(
                         .background(c.surface)
                         .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape),
             ) {
-                Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(21.dp))
+                Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(22.dp))
             }
         }
         Spacer(Modifier.width(14.dp))
@@ -858,7 +858,7 @@ fun VikiEmptyState(
                 .background(tone.bg()),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(60.dp))
+            Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(56.dp))
         }
         Text(title, style = MaterialTheme.vikiType.h5, color = c.textPrimary, textAlign = TextAlign.Center)
         Text(desc, style = MaterialTheme.vikiType.b2, color = c.textTertiary, textAlign = TextAlign.Center)
@@ -891,7 +891,7 @@ fun VikiSearchEmpty(
                 .background(c.primarySoft.copy(alpha = 0.55f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(VikiIcons.search, contentDescription = null, tint = c.primary, modifier = Modifier.size(60.dp))
+            Icon(VikiIcons.search, contentDescription = null, tint = c.primary, modifier = Modifier.size(56.dp))
         }
         Text("没找到「$query」", style = MaterialTheme.vikiType.h4, color = c.textPrimary, textAlign = TextAlign.Center)
         Text("换个写法试试，或者只搜中文", style = MaterialTheme.vikiType.b2, color = c.textTertiary, textAlign = TextAlign.Center)
