@@ -11,6 +11,8 @@ function Convert-Inline([string]$s) {
 }
 
 $sb = New-Object System.Text.StringBuilder
+$toc = New-Object System.Collections.ArrayList
+$h1count = 0
 
 foreach ($file in ($Inputs -split ";")) {
     $lines = Get-Content -LiteralPath $file -Encoding UTF8
@@ -47,11 +49,15 @@ foreach ($file in ($Inputs -split ";")) {
             if ($listType) { [void]$sb.AppendLine("</$listType>"); $listType = $null }
             $lvl = $Matches[1].Length
             if ($lvl -eq 1) {
-                $slug = 'sec-' + [Guid]::NewGuid().ToString('N').Substring(0, 6)
+                $h1count++
+                $slug = if ($h1count -eq 1) { 'sec-diff' } else { 'sec-backup' }
                 [void]$sb.AppendLine("<section class='doc'><h1 id='$slug'>" + (Convert-Inline $Matches[2]) + '</h1>')
+            } elseif ($lvl -eq 2) {
+                $id = 'p' + $toc.Count
+                [void]$toc.Add([pscustomobject]@{ id = $id; text = $Matches[2] })
+                [void]$sb.AppendLine("<h2 id='$id'>" + (Convert-Inline $Matches[2]) + '</h2>')
             } else {
-                $tag = if ($lvl -eq 2) { 'h2' } else { 'h3' }
-                [void]$sb.AppendLine("<$tag>" + (Convert-Inline $Matches[2]) + "</$tag>")
+                [void]$sb.AppendLine('<h3>' + (Convert-Inline $Matches[2]) + '</h3>')
             }
             $i++; continue
         }
@@ -89,6 +95,7 @@ foreach ($file in ($Inputs -split ";")) {
     [void]$sb.AppendLine('</section>')
 }
 
+$navLinks = (($toc | ForEach-Object { "<a href='#" + $_.id + "'>" + [System.Net.WebUtility]::HtmlEncode($_.text) + '</a>' }) -join '' )
 $body = $sb.ToString()
 
 $html = @"
@@ -108,6 +115,9 @@ header p{margin:4px 0 0;font-size:12px;color:var(--dim)}
 nav{display:flex;gap:8px;padding:10px 18px 0;overflow-x:auto;position:sticky;top:64px;z-index:8;background:rgba(20,17,16,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-bottom:10px}
 nav a{flex:0 0 auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim);text-decoration:none;font-size:13px}
 nav a:active{background:var(--brand-dim);color:var(--brand);border-color:var(--brand)}
+nav.toc{top:112px;border-bottom:1px solid var(--line);font-size:12.5px}
+nav.toc a{padding:5px 10px;border-color:transparent;background:rgba(255,255,255,.03)}
+nav a.doc-tab{font-weight:600;color:var(--text)}
 main{max-width:880px;margin:0 auto;padding:18px 18px 60px}
 section.doc{margin-bottom:44px}
 h1{font-size:22px;margin:8px 0 6px}
@@ -134,8 +144,11 @@ a{color:var(--brand)}
   <p>2026-12-05 · 依据 v15 设计稿真机逐页对照</p>
 </header>
 <nav>
-  <a href="#sec-diff">差异清单</a>
-  <a href="#sec-backup">备份设计</a>
+  <a href="#sec-diff" class="doc-tab">差异清单</a>
+  <a href="#sec-backup" class="doc-tab">备份设计</a>
+</nav>
+<nav class="toc">
+$navLinks
 </nav>
 <main>
 $body
@@ -148,4 +161,6 @@ $dir = Split-Path -Parent $Out
 if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
 Set-Content -LiteralPath $Out -Value $html -Encoding UTF8
 Write-Output "written: $Out"
+
+
 
