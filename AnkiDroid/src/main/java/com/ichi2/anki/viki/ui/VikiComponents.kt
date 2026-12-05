@@ -5,6 +5,7 @@ package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -459,6 +461,23 @@ fun VikiStickerIcon(
     }
 }
 
+/**
+ * 彩色实心插画图标（ref-01 首页三入口用）：直接画位图，**不染色**。
+ * 首页三枚是彩色插画，不能用 Icon + tint（会被染成单色），所以走 painterResource。
+ */
+@Composable
+fun VikiArtIcon(
+    res: Int,
+    size: Dp = 40.dp,
+    modifier: Modifier = Modifier,
+) {
+    Image(
+        painter = painterResource(res),
+        contentDescription = null,
+        modifier = modifier.size(size),
+    )
+}
+
 // ------------------------------------------------------------------ 搜索框
 
 /** 搜索框（§6.7）：高 58、白底、18 圆角、左放大镜、占位字 16。 */
@@ -661,12 +680,9 @@ fun VikiRing(
 // ------------------------------------------------------------------ 底部导航
 
 /**
- * tab 图标：选中的「首页」用实心房子（设计稿 ref-01），其余 tab 保持线性稿。
+ * tab 图标：**四个一律用 v15 描边稿**，选中只换颜色不换图形。
+ * （历史：曾按 ref-01 给「首页」在选中时换成实心房子，v15 稿没有这个实心态，已去掉。）
  */
-private fun tabIcon(
-    tab: VikiTab,
-    isSelected: Boolean,
-): ImageVector = if (isSelected && tab == VikiTab.HOME) VikiIcons.homeFilled else tab.icon
 
 /** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
 @Composable
@@ -701,7 +717,7 @@ fun VikiBottomBar(
                             .clip(RoundedCornerShape(16.dp))
                             .clickable { onSelect(tab) },
                 ) {
-                    Icon(tabIcon(tab, isSelected), contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                    Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(3.dp))
                     Text(
                         tab.label,
@@ -755,7 +771,7 @@ fun VikiSideRail(
                         .background(if (isSelected) c.primarySoft.copy(alpha = 0.5f) else Color.Transparent)
                         .clickable { onSelect(tab) },
             ) {
-                Icon(tabIcon(tab, isSelected), contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.height(3.dp))
                 Text(
                     tab.label,

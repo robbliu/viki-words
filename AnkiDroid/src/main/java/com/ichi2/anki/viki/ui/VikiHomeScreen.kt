@@ -230,6 +230,7 @@ private fun WeekBarsHome(minutes: IntArray) {
 @Composable
 private fun HomeEntryTile(
     icon: ImageVector,
+    artRes: Int? = null,
     tone: VikiTone,
     title: String,
     count: Int,
@@ -247,7 +248,11 @@ private fun HomeEntryTile(
         Column(Modifier.height(104.dp), verticalArrangement = Arrangement.SpaceBetween) {
             // 标题挪到图标右侧、与图标垂直居中，省掉一整行高度
             Row(verticalAlignment = Alignment.CenterVertically) {
-                VikiStickerIcon(icon, tone, size = 40.dp, iconSize = 26.dp)
+                if (artRes != null) {
+                    VikiArtIcon(artRes, size = 40.dp)
+                } else {
+                    VikiStickerIcon(icon, tone, size = 40.dp, iconSize = 26.dp)
+                }
                 Text(
                     title,
                     style = MaterialTheme.vikiType.h5.copy(fontSize = 14.5.sp),
@@ -439,6 +444,7 @@ private fun EntryTiles(
     ) {
         HomeEntryTile(
             icon = VikiIcons.bookClosed,
+            artRes = R.drawable.viki_art_new_word,
             tone = VikiTone.Green,
             title = "只看新词",
             count = stats?.dueNew ?: 0,
@@ -448,6 +454,7 @@ private fun EntryTiles(
         )
         HomeEntryTile(
             icon = VikiIcons.refresh,
+            artRes = R.drawable.viki_art_review,
             tone = VikiTone.Yellow,
             title = "今天到期",
             count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
@@ -464,7 +471,7 @@ private fun EntryTiles(
             onClick = onOpenQuiz,
         ) {
             Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
-                VikiStickerIcon(VikiIcons.clipboard, VikiTone.Purple, size = 46.dp, iconSize = 27.dp)
+                VikiArtIcon(R.drawable.viki_art_quiz, size = 46.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                     Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = c.purpleDark)
                     Text(

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首页「只看新词」入口：绿封皮书（描自 ref-01 位图，v15 彩色实心风格） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- 书脊（深绿，与封面同高） -->
+    <path
+        android:fillColor="#4C9C36"
+        android:pathData="M7.6,4.6 h3.2 v22.8 h-3.2 a1.6,1.6 0 0 1 -1.6,-1.6 v-19.6 a1.6,1.6 0 0 1 1.6,-1.6 z" />
+    <!-- 书页（米色，右侧露出） -->
+    <path
+        android:fillColor="#F3E3BE"
+        android:pathData="M23.2,5.6 h3.0 a1.0,1.0 0 0 1 1.0,1.0 v18.8 a1.0,1.0 0 0 1 -1.0,1.0 h-3.0 z" />
+    <!-- 封面（亮绿） -->
+    <path
+        android:fillColor="#6CBE50"
+        android:pathData="M10.4,4.6 h12.8 a1.8,1.8 0 0 1 1.8,1.8 v19.2 a1.8,1.8 0 0 1 -1.8,1.8 h-12.8 z" />
+    <!-- 封面上的书签凹槽（米白） -->
+    <path
+        android:fillColor="#FBF3DE"
+        android:pathData="M13.4,9.2 h3.0 a0.9,0.9 0 0 1 0.9,0.9 v4.2 a0.9,0.9 0 0 1 -0.9,0.9 h-3.0 a0.9,0.9 0 0 1 -0.9,-0.9 v-4.2 a0.9,0.9 0 0 1 0.9,-0.9 z" />
+</vector>

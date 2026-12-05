@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首页「随手练一练」入口：蓝写字板带勾（描自 ref-01 位图） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- 板体 -->
+    <path
+        android:fillColor="#4C7FC0"
+        android:pathData="M7.4,4.4 h17.2 a2.2,2.2 0 0 1 2.2,2.2 v20.6 a2.2,2.2 0 0 1 -2.2,2.2 h-17.2 a2.2,2.2 0 0 1 -2.2,-2.2 v-20.6 a2.2,2.2 0 0 1 2.2,-2.2 z" />
+    <!-- 纸面 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9.4,8.6 h13.2 a1.6,1.6 0 0 1 1.6,1.6 v14.2 a1.6,1.6 0 0 1 -1.6,1.6 h-13.2 a1.6,1.6 0 0 1 -1.6,-1.6 v-14.2 a1.6,1.6 0 0 1 1.6,-1.6 z" />
+    <!-- 顶部夹子 -->
+    <path
+        android:fillColor="#2F5E9E"
+        android:pathData="M12.4,2.8 h7.2 a1.3,1.3 0 0 1 1.3,1.3 v2.4 a1.3,1.3 0 0 1 -1.3,1.3 h-7.2 a1.3,1.3 0 0 1 -1.3,-1.3 v-2.4 a1.3,1.3 0 0 1 1.3,-1.3 z" />
+    <!-- 对勾 -->
+    <path
+        android:strokeColor="#3F79C4"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M11.4,15.4 l2.8,2.8 l5.2,-5.6" />
+    <!-- 三条线 -->
+    <path
+        android:fillColor="#A9C2E0"
+        android:pathData="M11.2,21.2 h10.2 v1.5 h-10.2 z" />
+    <path
+        android:fillColor="#A9C2E0"
+        android:pathData="M11.2,24.2 h7.2 v1.5 h-7.2 z" />
+</vector>

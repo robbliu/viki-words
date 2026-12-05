@@ -1092,7 +1092,8 @@ private fun OptionDialog(
                                     Modifier
                                 },
                             ).clickable { selected = value }
-                            .padding(horizontal = if (checked) 14.dp else 2.dp),
+                            // 每行左右内缩必须一致：选中/未选中的自绘 radio 要落在同一条竖线上（v15 稿 radio 距行缘 22dp）
+                            .padding(start = 22.dp, end = 14.dp),
                 ) {
                     // 自绘 radio：26 外圈 + 13 内点（M3 默认偏小，v15 是 28/14 的粗环）
                     Box(

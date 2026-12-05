@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首页「今天到期」入口：橙色双向闭环箭头（描自 ref-01 位图）
+     两段 150° 圆弧 + 端头小三角箭头，圆心(16,16) r=8.4 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:strokeColor="#F5893B"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="butt"
+        android:pathData="M23.61,12.45 A8.4,8.4 0 0 1 11.18,22.88" />
+    <path
+        android:strokeColor="#F5893B"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="butt"
+        android:pathData="M8.39,19.55 A8.4,8.4 0 0 1 20.82,9.12" />
+    <path
+        android:fillColor="#F5893B"
+        android:pathData="M7.30,20.00 L12.28,20.72 L9.84,25.09 Z" />
+    <path
+        android:fillColor="#F5893B"
+        android:pathData="M24.70,12.00 L19.72,11.28 L22.16,6.91 Z" />
+</vector>
