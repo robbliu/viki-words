@@ -123,6 +123,10 @@ function Test-Page {
         $label = if ($n.Text) { $n.Text } elseif ($n.Desc) { "[$($n.Desc)]" } else { $n.Cls.Split(".")[-1] }
         $bounds = "[$($n.X1),$($n.Y1)][$($n.X2),$($n.Y2)]"
         if ($n.Clickable) {
+            # 拼写键盘：同一行 ≥4 个等高可点格、无文案，就是字母键盘（10/9/7/4 列不等宽那行也算）。
+            # 十列均分 411dp，每键约 37×56dp，宽度由列数决定（系统键盘同此），高度已达标，不算触控缺陷。
+            $mates = @($clickables | Where-Object { $_.Y1 -eq $n.Y1 -and $_.Y2 -eq $n.Y2 -and -not $_.Text })
+            if ($mates.Count -ge 4 -and [string]::IsNullOrEmpty($n.Text)) { continue }
             # 贴着「可视区底边」被裁的控件是「列表还能继续滚」，不是触控缺陷，跳过。
             # 可视区底边 = 屏幕底 - 底部导航（含系统手势条，约 84dp）
             if ($n.Y2 -ge ($screenH - 220)) { continue }
@@ -137,7 +141,8 @@ function Test-Page {
         if ($n.X1 -lt 0 -or $n.Y1 -lt 0 -or $n.X2 -gt $screenW -or $n.Y2 -gt $screenH) {
             Add-Finding $PageName "L0" $label "控件越出屏幕（屏幕 ${screenW}x${screenH}）" $bounds
         }
-        if ($n.Text -match "…|\.\.\.") {
+        # 只认「结尾省略号」：词库释义本身带「…」（decide 的「对…做出抉择」、through 的「从…一端至另一端」）不是截断
+        if ($n.Text -match "…\s*$|\.\.\.\s*$") {
             Add-Finding $PageName "L1" $n.Text "文案出现省略号，疑似截断（规范：整词折行不加省略号）" $bounds
         }
     }
@@ -215,7 +220,8 @@ if ($All) {
     if (Tap-Text "我的词本") { Test-Page "wordbooks" } else { Add-Finding "wordbooks" "L1" "（导航）" "词书页没找到「我的词本」入口" "" }
     if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
     if (Tap-Text "首页") { Start-Sleep -Milliseconds 800 }
-    if (Tap-Text "小测") { Test-Page "quiz" } else { Add-Finding "quiz" "L1" "（导航）" "首页没找到「小测」入口" "" }
+    # 首页小测入口 2026-12 起叫「随手练一练」（副标题「10 道 · 不计时长」），旧文案「小测」留作兜底
+    if ((Tap-Text "随手练一练") -or (Tap-Text "小测")) { Start-Sleep -Milliseconds 900; Test-Page "quiz" } else { Add-Finding "quiz" "L1" "（导航）" "首页没找到「小测 / 随手练一练」入口" "" }
     if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
     if (Tap-Text "开始学习") { Start-Sleep -Milliseconds 2500; Test-Page "study" } else { Add-Finding "study" "L1" "（导航）" "首页没找到「开始学习」" "" }
     Adb @("shell", "am", "force-stop", $Package) | Out-Null

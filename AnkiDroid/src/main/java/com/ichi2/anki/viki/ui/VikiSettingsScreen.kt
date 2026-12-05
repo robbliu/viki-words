@@ -852,7 +852,7 @@ private fun WideSettingRow(
             }
         }
     Column(Modifier.fillMaxWidth().then(if (tap != null) Modifier.clickable(onClick = tap) else Modifier)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 row.title,
                 style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold),

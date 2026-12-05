@@ -2457,7 +2457,7 @@ private fun RowScope.KeyCap(
         contentAlignment = Alignment.Center,
         modifier =
             modifier
-                .heightIn(min = 48.dp)
+                .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(if (enabled) colors.primarySoft else colors.surface)
                 .border(1.dp, colors.outline, RoundedCornerShape(10.dp))

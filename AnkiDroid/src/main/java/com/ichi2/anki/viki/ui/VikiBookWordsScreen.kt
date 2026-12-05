@@ -279,7 +279,8 @@ fun VikiBookWordsScreen(
                                         listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString(" "),
                                         style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
                                         color = colors.textSecondary,
-                                        maxLines = 1,
+                                        // 词库里有超长释义（through / decide），单行会硬切，按规范整词折行
+                                        maxLines = 2,
                                     )
                                 }
                                 // 设计稿这一页不放掌握档角标（会把释义行挤到截断），掌握程度统一去报告页看
@@ -442,7 +443,7 @@ internal fun WordDetailSheet(
                     contentAlignment = Alignment.Center,
                     modifier =
                         Modifier
-                            .size(48.dp)
+                            .size(56.dp)
                             .clip(CircleShape)
                             .background(colors.primarySoft)
                             .clickable { speaker.speakWordThenSyllables(word, syllableText, force = true) },

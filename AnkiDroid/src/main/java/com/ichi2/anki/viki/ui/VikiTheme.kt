@@ -279,7 +279,7 @@ data class VikiDimens(
     val statusBarHeight: Dp = 26.dp,
     val inputHeight: Dp = 58.dp,
     val pillHeight: Dp = 44.dp,
-    val chipHeight: Dp = 46.dp,
+    val chipHeight: Dp = 56.dp,
     val tagHeight: Dp = 30.dp,
     val rowHeight: Dp = 57.dp,
     val progressHeight: Dp = 11.dp,

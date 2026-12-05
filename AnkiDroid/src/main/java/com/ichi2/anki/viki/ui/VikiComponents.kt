@@ -494,7 +494,8 @@ fun VikiSearchField(
             cursorBrush =
                 androidx.compose.ui.graphics
                     .SolidColor(c.primary),
-            modifier = Modifier.weight(1f),
+            // 撑满 58dp 输入框，否则 EditText 默认 48dp 触控区（版式自检 L1）
+            modifier = Modifier.weight(1f).fillMaxHeight(),
             decorationBox = { inner ->
                 Box {
                     if (value.isEmpty()) {
@@ -533,17 +534,22 @@ fun VikiPageHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // v15：返回是 44dp 圆形图标按钮（白底细橙边），不再是「‹ 返回」文字
+        // 触控区按规范放大到 56dp，视觉圆仍 44dp（版式自检 L1）
         Box(
             contentAlignment = Alignment.Center,
-            modifier =
-                Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(c.surface)
-                    .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape)
-                    .clickable(onClick = onBack),
+            modifier = Modifier.size(56.dp).clickable(onClick = onBack),
         ) {
-            Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(21.dp))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(c.surface)
+                        .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape),
+            ) {
+                Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(21.dp))
+            }
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

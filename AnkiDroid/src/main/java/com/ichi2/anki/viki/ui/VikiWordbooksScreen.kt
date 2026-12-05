@@ -637,18 +637,22 @@ private fun WordRow(
                 }
             }
         }
-        // 右侧：圆 ✕ 移除
+        // 右侧：圆 ✕ 移除（触控 56dp，视觉圆 34dp）
         Box(
             contentAlignment = Alignment.Center,
-            modifier =
-                Modifier
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(colors.surface)
-                    .border(BorderStroke(1.2.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape)
-                    .clickable(onClick = onRemove),
+            modifier = Modifier.size(56.dp).clickable(onClick = onRemove),
         ) {
-            Icon(VikiIcons.close, contentDescription = "移出", tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(colors.surface)
+                        .border(BorderStroke(1.2.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape),
+            ) {
+                Icon(VikiIcons.close, contentDescription = "移出", tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+            }
         }
     }
 }
@@ -663,28 +667,33 @@ private fun WbActionPill(
 ) {
     val colors = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
+    // 触控区按规范 56dp，视觉胶囊仍 38dp（版式自检 L1）
     Box(
         contentAlignment = Alignment.Center,
-        modifier =
-            Modifier
-                .height(38.dp)
-                .clip(shape)
-                .background(if (highlight) Color(0xFFE9F1FC) else colors.surface)
-                .border(BorderStroke(1.2.dp, if (highlight) Color(0xFFBFD4EE) else colors.outline), shape)
-                .clickable(enabled = enabled, onClick = onClick)
-                .padding(horizontal = 14.dp),
+        modifier = Modifier.height(56.dp).clickable(enabled = enabled, onClick = onClick),
     ) {
-        Text(
-            text,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.5.sp, fontWeight = FontWeight.Bold),
-            color =
-                when {
-                    !enabled -> colors.textQuaternary
-                    highlight -> Color(0xFF3F6FA8)
-                    else -> colors.textPrimary
-                },
-            maxLines = 1,
-        )
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .height(38.dp)
+                    .clip(shape)
+                    .background(if (highlight) Color(0xFFE9F1FC) else colors.surface)
+                    .border(BorderStroke(1.2.dp, if (highlight) Color(0xFFBFD4EE) else colors.outline), shape)
+                    .padding(horizontal = 14.dp),
+        ) {
+            Text(
+                text,
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.5.sp, fontWeight = FontWeight.Bold),
+                color =
+                    when {
+                        !enabled -> colors.textQuaternary
+                        highlight -> Color(0xFF3F6FA8)
+                        else -> colors.textPrimary
+                    },
+                maxLines = 1,
+            )
+        }
     }
 }
 

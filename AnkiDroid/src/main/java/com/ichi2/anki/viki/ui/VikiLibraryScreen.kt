@@ -183,6 +183,7 @@ fun VikiLibraryScreen(
                                         Box(
                                             Modifier
                                                 .weight(1f)
+                                                .heightIn(min = 56.dp)
                                                 .clickable {
                                                     if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
                                                 },
@@ -213,7 +214,7 @@ fun VikiLibraryScreen(
                                         }
                                         Box(
                                             Modifier
-                                                .size(40.dp)
+                                                .size(56.dp)
                                                 .clip(CircleShape)
                                                 .clickable { pickerOpen = true },
                                             contentAlignment = Alignment.Center,
@@ -481,7 +482,7 @@ private fun BookCard(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier =
                                 Modifier
-                                    .heightIn(min = 44.dp)
+                                    .heightIn(min = 56.dp)
                                     .clip(RoundedCornerShape(99.dp))
                                     .clickable(onClick = onOpenWords)
                                     .padding(horizontal = 8.dp),

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -1276,18 +1277,26 @@ private fun SyllableChip(
 ) {
     val colors = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(8.dp)
-    Text(
-        text,
-        style = MaterialTheme.vikiType.b1.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
-        color = colors.yellowDark,
+    // 触控区按规范 56×56（单字母音节也不会低于 44dp 硬线），视觉胶囊靠内边距撑开
+    Box(
+        contentAlignment = Alignment.Center,
         modifier =
             Modifier
+                .heightIn(min = 56.dp)
+                .widthIn(min = 56.dp)
                 .clip(shape)
                 .background(colors.yellowBg)
                 .border(BorderStroke(1.2.dp, colors.yellowBorder), shape)
                 .clickable(onClick = onClick)
-                .padding(horizontal = 14.dp, vertical = 7.dp),
-    )
+                .padding(horizontal = 14.dp),
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.vikiType.b1.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+            color = colors.yellowDark,
+            maxLines = 1,
+        )
+    }
 }
 
 /** 释义里的一个义项：词性 + 中文 */
