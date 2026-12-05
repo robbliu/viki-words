@@ -59,9 +59,6 @@ object VikiIcons {
     val home: ImageVector by lazy {
         vikiIcon("viki_home", 24f, listOf(SvgPath("M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z", stroke = 1.7f)))
     }
-    val homeFilled: ImageVector by lazy {
-        vikiIcon("viki_home_filled", 24f, listOf(SvgPath("M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z", filled = true)))
-    }
     val book: ImageVector by lazy {
         vikiIcon(
             "viki_book",
@@ -86,53 +83,6 @@ object VikiIcons {
         )
     }
 
-    // ---------- 实心版（ref-01 底部导航用）：整块填色，细节用 EvenOdd 挖白
-    /** 实心翻开书（tab「词书」）：两页实心 + 三条书页线挖空 + 中缝留白。 */
-    val bookSolid: ImageVector by lazy {
-        vikiIcon(
-            "viki_book_solid",
-            24f,
-            listOf(
-                SvgPath(
-                    "M4.2 5.4a1.6 1.6 0 0 1 1.8-1.6c2.4.2 4.6.8 6 1.9v13.6c-1.4-1.1-3.6-1.7-6-1.9a1.6 1.6 0 0 0-1.8 1.6z" +
-                        "M19.8 5.4a1.6 1.6 0 0 0-1.8-1.6c-2.4.2-4.6.8-6 1.9v13.6c1.4-1.1 3.6-1.7 6-1.9a1.6 1.6 0 0 1 1.8 1.6z" +
-                        "M6.5 7.6h3.9v1.1H6.5zM6.5 10.3h2.8v1.1H6.5z" +
-                        "M13.6 7.6h3.9v1.1h-3.9zM14.7 10.3h2.8v1.1h-2.8z",
-                    filled = true,
-                    evenOdd = true,
-                ),
-            ),
-        )
-    }
-    /** 实心柱状图（tab「报告」）：四根圆头柱 + 底部粗基线。 */
-    val chartSolid: ImageVector by lazy {
-        vikiIcon(
-            "viki_chart_solid",
-            24f,
-            listOf(
-                SvgPath(
-                    "M3.4 14.2h2.9v5.2H3.4zM8.3 10.2h2.9v9.2H8.3zM13.2 12.6h2.9v6.8h-2.9zM18.1 6.2h2.9v13.2h-2.9z" +
-                        "M2.6 19.6h18.8v1.9H2.6z",
-                    filled = true,
-                ),
-            ),
-        )
-    }
-    /** 实心齿轮（tab「设置」）：八齿 + 中心孔（EvenOdd）。 */
-    val gearSolid: ImageVector by lazy {
-        vikiIcon(
-            "viki_gear_solid",
-            24f,
-            listOf(
-                SvgPath(
-                    "M20.3 13.2a8.4 8.4 0 0 0 0-2.4l1.7-1.3a0.5 0.5 0 0 0 0.1-0.6l-1.6-2.8a0.5 0.5 0 0 0-0.6-0.2l-2 0.8a7.6 7.6 0 0 0-2-1.2l-0.3-2.1a0.5 0.5 0 0 0-0.5-0.4h-3.2a0.5 0.5 0 0 0-0.5 0.4l-0.3 2.1a7.6 7.6 0 0 0-2 1.2l-2-0.8a0.5 0.5 0 0 0-0.6 0.2L3.9 8.9a0.5 0.5 0 0 0 0.1 0.6l1.7 1.3a8.4 8.4 0 0 0 0 2.4l-1.7 1.3a0.5 0.5 0 0 0-0.1 0.6l1.6 2.8a0.5 0.5 0 0 0 0.6 0.2l2-0.8a7.6 7.6 0 0 0 2 1.2l0.3 2.1a0.5 0.5 0 0 0 0.5 0.4h3.2a0.5 0.5 0 0 0 0.5-0.4l0.3-2.1a7.6 7.6 0 0 0 2-1.2l2 0.8a0.5 0.5 0 0 0 0.6-0.2l1.6-2.8a0.5 0.5 0 0 0-0.1-0.6z" +
-                        "M12 15.4a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8z",
-                    filled = true,
-                    evenOdd = true,
-                ),
-            ),
-        )
-    }
     /**
      * 合上的书（设计稿 01 首页「新词」入口）：封面 + 书脊 + 书签。
      * 和 [book] 区分：那个是「词书」tab 用的翻开书。

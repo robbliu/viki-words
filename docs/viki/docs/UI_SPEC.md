@@ -582,12 +582,16 @@ logo（两层 PNG 叠放，卡片 390px 宽）→ 今日目标卡（环 118dp + 
 **E.4 不需要改的**：图标作为 `Row` 的**兄弟节点**排在流式布局里的（词卡 ☆ 56、词表喇叭 56、词本 ✕ 56、`VikiPageHeader` 返回 56），它们已经真实占位、不会压字，保持原样即可。
 ---
 
-## 附录 F：底部导航图标用 ref-01 实心稿（2026-12-05）
+## 附录 F：底部导航图标用 ref-01「填充 + 描边」两层画法（2026-12-05 第二版）
 
-**F.1 口径**：底部导航（`VikiBottomBar`）与平板竖排导航（`VikiSideRail`）的四个 tab 图标，**一律用 `VikiTab.solidIcon` 的实心态**，选中/未选中只换颜色（`primary` / `textTertiary`），不换图形。
+**F.1 口径**：底部导航（`VikiBottomBar`）与平板竖排导航（`VikiSideRail`）的四个 tab 图标，都按 ref-01 底栏的**浅色填充 + 深色描边**画，**不是纯色块**。选中/未选中只换颜色，不换图形。
 
-**F.2 来源与冲突处理**：v15 稿底栏是描边态（`VikiIcons.home/book/chart/gear`），ref-01 稿底栏是实心态（实心房子带门洞 / 翻开书 / 四柱带基线 / 八齿齿轮）。两套并存时**以 ref-01 为准**——首页 01 页的唯一参照是 ref-01，底栏属于 01 页范围。
+**F.2 为什么不能用一个 Icon + tint**：ref-01 的图标至少有 2–4 个色层（书是奶油底 + 深棕轮廓 + 页线；齿轮是浅灰底 + 深棕轮廓 + 中心孔环），单个 `Icon(tint=…)` 只能出一色。所以改成**分层叠画**：每个图标拆成 `fill / door / line / detail` 四个独立 `ImageVector`，在 `VikiTabIcon` 里用 `Box` 叠多个 `Icon`，各自 tint。
 
-**F.3 实现**：`VikiIcons` 新增 `bookSolid` / `chartSolid` / `gearSolid`，复用已有的 `homeFilled`；`SvgPath` 增加 `evenOdd` 字段（`PathFillType.EvenOdd`），用来在实心图形里「挖」出书页线、齿轮中心孔等细节，避免多色填充。
+**F.3 代码位置**：`ui/VikiTabIcons.kt`（新文件）放几何真源 —— `TabPath(d, filled, stroke, evenOdd)` + `tabGlyph()` + `object VikiTabIcons { home / book / chart / gear }`；`VikiTab` 枚举字段由 `icon/solidIcon` 改为单个 `glyph: VikiTabGlyph`；渲染统一走 `VikiComponents.VikiTabIcon(glyph, selected, modifier, size = 26.dp)`。颜色映射：填充选中 `primary` / 未选中浅色 `surface` 系，描边选中 `primaryDark` / 未选中 `textTertiary`，房子门用 `surface`。
 
-**F.4 不再做的事**：不做「选中才换实心、未选中描边」的混搭——ref-01 四个图标同为实心，只有颜色区分。
+**F.4 齿轮必须参数化生成**：手写路径会出现「不圆、齿不对称」。八齿按 45° 均分算点（齿顶半径 9.6、齿根 7.4、齿顶半角 11°、齿根圆弧 12.8°~32.2°），改参数重新生成整条 path，禁止手改单个坐标。
+
+**F.5 描边粗细**：24 网格下主描边 `STROKE = 1.3`、页线等细节 `DETAIL_STROKE = 0.85`；ref-01 同尺寸实测轮廓约 0.9–1.2 单位，再粗会糊成一团。
+
+**F.6 不再做的事**：① 不做纯色实心 tab（已否决）；② 不做「选中实心 / 未选中描边」的混搭；③ 不用 v15 稿的单色描边图标（`VikiIcons.home/book/chart/gear` 仅保留给其它页面复用）。

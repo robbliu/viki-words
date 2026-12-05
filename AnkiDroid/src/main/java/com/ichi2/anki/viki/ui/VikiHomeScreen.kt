@@ -46,14 +46,12 @@ import com.ichi2.anki.viki.StudyMode
 /** 底部导航的四格。图标全部取自自绘 SVG（UI_SPEC §6.5，禁止 emoji）。 */
 enum class VikiTab(
     val label: String,
-    val icon: ImageVector,
-    /** ref-01 底栏用的实心版；导航栏两个形态都用它，保证和设计稿一致 */
-    val solidIcon: ImageVector,
+    val glyph: VikiTabGlyph,
 ) {
-    HOME("首页", VikiIcons.home, VikiIcons.homeFilled),
-    DECKS("词书", VikiIcons.book, VikiIcons.bookSolid),
-    REPORT("报告", VikiIcons.chart, VikiIcons.chartSolid),
-    SETTINGS("设置", VikiIcons.gear, VikiIcons.gearSolid),
+    HOME("首页", VikiTabIcons.home),
+    DECKS("词书", VikiTabIcons.book),
+    REPORT("报告", VikiTabIcons.chart),
+    SETTINGS("设置", VikiTabIcons.gear),
 }
 
 // 今日目标（2026-12-04 口径）：到期复习（最多 R 个）+ 新词 N 个，口径与进度见 VikiGoal.kt

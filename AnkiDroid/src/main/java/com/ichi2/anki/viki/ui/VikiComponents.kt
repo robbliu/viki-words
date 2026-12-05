@@ -680,9 +680,27 @@ fun VikiRing(
 // ------------------------------------------------------------------ 底部导航
 
 /**
- * tab 图标：**四个一律用 ref-01 的实心稿**（`VikiTab.solidIcon`），选中/未选中只换颜色不换图形。
- * v15 稿是描边态、ref-01 底栏是实心态，两套并存时以 ref-01 为准（首页 01 页以 ref-01 为唯一参照）。
+ * tab 图标：**ref-01 的「填充 + 描边」两层画法**（`VikiTabGlyph`），选中只换颜色不换图形。
+ * ref-01 底栏不是纯色块：书/柱状图/齿轮都是浅色填充压一道深色描边，房子是纯橙 + 浅色门。
+ * v15 稿的细线描边与 ref-01 不是一套，首页 01 页以 ref-01 为准。
  */
+@Composable
+fun VikiTabIcon(
+    glyph: VikiTabGlyph,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    size: Dp = 26.dp,
+) {
+    val c = MaterialTheme.vikiColors
+    val fillColor = if (selected) c.primary else c.outline
+    val lineColor = if (selected) c.primaryDark else c.textTertiary
+    Box(modifier.size(size)) {
+        Icon(glyph.fill, contentDescription = null, tint = fillColor, modifier = Modifier.fillMaxSize())
+        glyph.door?.let { Icon(it, contentDescription = null, tint = c.surface, modifier = Modifier.fillMaxSize()) }
+        glyph.line?.let { Icon(it, contentDescription = null, tint = lineColor, modifier = Modifier.fillMaxSize()) }
+        glyph.detail?.let { Icon(it, contentDescription = null, tint = lineColor, modifier = Modifier.fillMaxSize()) }
+    }
+}
 
 /** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
 @Composable
@@ -717,7 +735,7 @@ fun VikiBottomBar(
                             .clip(RoundedCornerShape(16.dp))
                             .clickable { onSelect(tab) },
                 ) {
-                    Icon(tab.solidIcon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                    VikiTabIcon(tab.glyph, isSelected, Modifier.size(26.dp))
                     Spacer(Modifier.height(3.dp))
                     Text(
                         tab.label,
@@ -771,7 +789,7 @@ fun VikiSideRail(
                         .background(if (isSelected) c.primarySoft.copy(alpha = 0.5f) else Color.Transparent)
                         .clickable { onSelect(tab) },
             ) {
-                Icon(tab.solidIcon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(26.dp))
+                VikiTabIcon(tab.glyph, isSelected, Modifier.size(26.dp))
                 Spacer(Modifier.height(3.dp))
                 Text(
                     tab.label,
