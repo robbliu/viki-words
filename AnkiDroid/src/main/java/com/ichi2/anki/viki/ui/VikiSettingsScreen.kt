@@ -429,8 +429,9 @@ fun VikiSettingsScreen(
                     ) { onImportBooks?.invoke() },
                 )
 
-            // 「这台设备」只看不改：词库/发音/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
-            val accentShort = if ((prefs.getString(ACCENT_KEY, "us") ?: "us") == "uk") "英音" else "美音"
+            // 「这台设备」只看不改：词库/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
+            // 原来的「发音：美音 · ×1.0」只读行已删（2026-12-05）：「声音与显示」组里的发音口音 / 播放速度才是入口，
+            // 这行只是拆项前留下的镜像，点了没反应，设计稿 v15 也没有它。
             val deviceRows =
                 listOf(
                     RowSpec(
@@ -438,7 +439,6 @@ fun VikiSettingsScreen(
                         value = bookInfo?.let { "${it.first} 本 · ${it.second} 个词" } ?: "读取中…",
                         clickable = false,
                     ),
-                    RowSpec(title = "发音", value = "$accentShort · $rateText", clickable = false),
                     RowSpec(
                         title = "版本",
                         value = BuildConfig.VERSION_NAME,
