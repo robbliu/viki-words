@@ -169,7 +169,7 @@ fun VikiHomeScreen(
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(20.dp))
-            VikiPrimaryButton("收下", onDismissNewBadges, height = 70.dp)
+            VikiPrimaryButton("收下", onDismissNewBadges)
         }
     }
 }
@@ -415,7 +415,6 @@ private fun GoalCard(
             VikiPrimaryButton(
                 text = "开始学习",
                 onClick = { onStartStudy(StudyMode.NORMAL) },
-                height = 58.dp,
                 modifier = Modifier.padding(top = 11.dp),
             )
             Text(

@@ -271,7 +271,7 @@ data class VikiDimens(
     /** 大卡内边 24 */
     val bigCardPadding: Dp = 24.dp,
     val touchMin: Dp = 56.dp,
-    val primaryButtonHeight: Dp = 74.dp,
+    val primaryButtonHeight: Dp = 76.dp,
     val secondaryButtonHeight: Dp = 64.dp,
     val compactButtonHeight: Dp = 54.dp,
     val toolButtonHeight: Dp = 38.dp,

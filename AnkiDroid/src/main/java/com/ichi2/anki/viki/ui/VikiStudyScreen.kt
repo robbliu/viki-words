@@ -1171,9 +1171,9 @@ private fun LearnPanelV15(
 
             val nextButton: @Composable () -> Unit = {
                 if (!revealed) {
-                    VikiPrimaryButton(text = "看释义", onClick = { revealed = true }, height = 66.dp)
+                    VikiPrimaryButton(text = "看释义", onClick = { revealed = true })
                 } else {
-                    VikiPrimaryButton(text = "记住了，下一个", onClick = onNext, height = 66.dp)
+                    VikiPrimaryButton(text = "记住了，下一个", onClick = onNext)
                 }
             }
             if (!wide) {
