@@ -145,7 +145,7 @@ fun VikiWordbooksScreen(
                         color = colors.textPrimary,
                     )
                     Text(
-                        "先建一本（比如「我的收藏」「易错形容词」）；以后学习卡上点 ☆ 就能选一本收进去，也能整批粘贴导入。",
+                        "先建一本（比如「我的词本」「易错形容词」）；以后学习卡上点 ☆ 就能选一本收进去，也能整批粘贴导入。",
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                         color = colors.textSecondary,
                         modifier = Modifier.padding(top = 4.dp),
@@ -173,7 +173,7 @@ fun VikiWordbooksScreen(
                     value = nameInput,
                     onValueChange = { nameInput = it },
                     singleLine = true,
-                    placeholder = { Text("比如：我的收藏") },
+                    placeholder = { Text("比如：我的词本") },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 )
             },

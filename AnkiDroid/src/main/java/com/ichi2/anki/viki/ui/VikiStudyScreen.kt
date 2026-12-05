@@ -98,7 +98,7 @@ fun VikiStudyScreen(
     wordbookWords: Set<String> = emptySet(),
     /** 这次会话限定在这些词里取（错题本 / 我的词本）；null = 走首页今日队列 */
     scopeWords: Set<String>? = null,
-    /** 限定范围的来源说明，例如「错题本」「我的收藏」 */
+    /** 限定范围的来源说明，例如「错题本」「我的词本」 */
     scopeLabel: String? = null,
     /** 收藏弹窗里可选的词本 */
     wordbooks: List<Wordbook> = emptyList(),
@@ -311,6 +311,7 @@ fun VikiStudyScreen(
                                 batchSize = learnWords.size,
                                 batchIndex = learnIndex + 1,
                                 studiedMinutes = (WordReport.todayUsedSec(ctx) / 60).toInt(),
+                                remainingMinutes = todayRemainingMinutes(ctx),
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
                                 onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
@@ -609,6 +610,20 @@ private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 // ------------------------------------------------------------------ 学习卡（v15 设计稿）
 
 /**
+ * 「今天还剩几分钟」：今日目标词量（新词上限 + 复习上限）× 每词 15 秒 − 今天已学分钟。
+ * 复习上限为 0（不限）时用新词上限同量做保守估计，不把 ETA 算成无穷。
+ * 一期先用固定 15 秒/词，等有稳定实测（作答间隔）再换成均值。
+ */
+private fun todayRemainingMinutes(ctx: android.content.Context): Int {
+    val usedMin = (WordReport.todayUsedSec(ctx) / 60).toInt()
+    val newCap = vikiGoalNew(ctx)
+    val revCap = vikiGoalReview(ctx)
+    val targetWords = (newCap + if (revCap > 0) revCap else newCap).coerceAtLeast(0)
+    val targetMin = targetWords / 4 // 15 秒/词
+    return (targetMin - usedMin).coerceAtLeast(0)
+}
+
+/**
  * 学习卡（v15 设计稿落地）。
  *
  * 版面：
@@ -635,6 +650,8 @@ private fun LearnPanelV15(
     batchIndex: Int = 1,
     /** 今天已学分钟数（底部提示） */
     studiedMinutes: Int,
+    /** 今天还剩几分钟：按今日目标词量 × 实测均速倒推，见 todayRemainingMinutes() */
+    remainingMinutes: Int = 0,
     onSpeak: () -> Unit,
     onSpeakChunk: (String, Int) -> Unit,
     onAutoSpeak: () -> Unit,
@@ -715,7 +732,7 @@ private fun LearnPanelV15(
                     Spacer(Modifier.width(14.dp))
                 }
                 Text(
-                    "先记一遍，再检查",
+                    "先看一遍卡，再检查",
                     style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
                     color = colors.textSecondary,
                     modifier = Modifier.weight(1f),
@@ -833,7 +850,7 @@ private fun LearnPanelV15(
                                 }
                                 Spacer(Modifier.height(26.dp))
                                 Text(
-                                    "先记住这个词，再翻面",
+                                    "先自己想一想意思，再翻面",
                                     style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
                                     color = colors.textTertiary,
                                 )
@@ -1132,7 +1149,7 @@ private fun LearnPanelV15(
                                 // 卡内底部两行提示（设计稿）：进度 + 下一步指引
                                 Spacer(Modifier.height(14.dp))
                                 Text(
-                                    "这一组还剩 $remainingInBatch 张 · 今天已学 $studiedMinutes 分钟",
+                                    "这一组还剩 $remainingInBatch 张 · 今天还剩 $remainingMinutes 分钟",
                                     style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                                     color = colors.textTertiary,
                                     textAlign = TextAlign.Center,
@@ -1140,7 +1157,7 @@ private fun LearnPanelV15(
                                 )
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    "点下面按钮，进下一张",
+                                    "记住了就点下面按钮",
                                     style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                                     color = colors.textQuaternary,
                                     textAlign = TextAlign.Center,
@@ -1156,7 +1173,7 @@ private fun LearnPanelV15(
                 if (!revealed) {
                     VikiPrimaryButton(text = "看释义", onClick = { revealed = true }, height = 66.dp)
                 } else {
-                    VikiPrimaryButton(text = "下一个", onClick = onNext, height = 66.dp)
+                    VikiPrimaryButton(text = "记住了，下一个", onClick = onNext, height = 66.dp)
                 }
             }
             if (!wide) {
@@ -1180,6 +1197,7 @@ private fun LearnPanelV15(
                                 batchSize = batchSize,
                                 remaining = remainingInBatch,
                                 studiedMinutes = studiedMinutes,
+                                remainingMinutes = remainingMinutes,
                             )
                             StudyHowToSideCard(chunks = chunks, pos = word.pos)
                         }
@@ -1652,7 +1670,7 @@ private fun LearnPanelLegacy(
         if (!revealed) {
             VikiPrimaryButton(text = "看释义", onClick = { revealed = true })
         } else {
-            VikiPrimaryButton(text = "下一个", onClick = onNext)
+            VikiPrimaryButton(text = "记住了，下一个", onClick = onNext)
         }
     }
 
@@ -1700,6 +1718,7 @@ private fun StudyBatchSideCard(
     batchSize: Int,
     remaining: Int,
     studiedMinutes: Int,
+    remainingMinutes: Int = 0,
 ) {
     val c = MaterialTheme.vikiColors
     val d = MaterialTheme.vikiDimens
@@ -1727,7 +1746,7 @@ private fun StudyBatchSideCard(
         }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("还剩 $remaining 张", style = MaterialTheme.vikiType.b3, color = c.textSecondary, modifier = Modifier.weight(1f))
-            Text("今天已学 $studiedMinutes 分钟", style = MaterialTheme.vikiType.b3, color = c.textQuaternary)
+            Text("今天还剩 $remainingMinutes 分钟", style = MaterialTheme.vikiType.b3, color = c.textQuaternary)
         }
     }
 }
@@ -1753,7 +1772,7 @@ private fun StudyHowToSideCard(
         }
         Box(Modifier.fillMaxWidth().heightIn(min = 96.dp), contentAlignment = Alignment.Center) {
             Text(
-                "先记住这个词，再翻面",
+                "先自己想一想意思，再翻面",
                 style = MaterialTheme.vikiType.b1.copy(fontSize = 17.sp),
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,

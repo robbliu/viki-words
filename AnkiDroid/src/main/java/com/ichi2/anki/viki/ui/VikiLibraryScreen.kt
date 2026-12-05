@@ -146,7 +146,7 @@ fun VikiLibraryScreen(
                             }
                         }
 
-                        // —— 两个本子：错题本（珊瑚） + 我的收藏 / 词本（淡蓝）；宽屏时搬到右栏
+                        // —— 两个本子：错题本（珊瑚） + 我的词本 / 词本（淡蓝）；宽屏时搬到右栏
                         if (!wide) {
                             Row(
                                 Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
@@ -587,7 +587,7 @@ private fun BookProgress(
 
 // ------------------------------------------------------------------ 宽屏右栏（t15 平板稿）
 
-/** 宽屏右栏：错题本 + 我的收藏，两张单行卡上下叠。 */
+/** 宽屏右栏：错题本 + 我的词本，两张单行卡上下叠。 */
 @Composable
 private fun WeakFavSideColumn(
     weakCount: Int,
@@ -630,7 +630,7 @@ private fun WeakFavSideColumn(
                 Modifier.weight(1f).padding(start = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text("我的收藏", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.blueDark)
+                Text("我的词本", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.blueDark)
                 Text(
                     when {
                         currentBook != null -> "${currentBook.words.size} 个词"

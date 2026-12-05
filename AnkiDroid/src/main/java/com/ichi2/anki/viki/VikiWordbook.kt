@@ -39,10 +39,13 @@ data class WordbookImportResult(
 )
 
 object VikiWordbook {
+    /** 默认词本名（设计稿口径：我的词本） */
+    private const val DEFAULT_NAME = "我的词本"
+
     /** 多本词本（新格式） */
     private const val KEY_BOOKS = "viki_wordbooks"
 
-    /** 老格式：一个扁平词单。升级时整体搬成一本「我的收藏」，老 key 保留不删 */
+    /** 老格式：一个扁平词单。升级时整体搬成一本「我的词本」，老 key 保留不删 */
     private const val KEY_LEGACY = "viki_wordbook"
 
     /** 上次收藏用的词本 id：☆ 弹窗默认落在这里 */
@@ -85,7 +88,7 @@ object VikiWordbook {
     fun books(ctx: Context): List<Wordbook> {
         val raw = prefs(ctx).getString(KEY_BOOKS, null)
         if (raw == null) {
-            // 首次升级：把老的扁平词单搬成一本「我的收藏」
+            // 首次升级：把老的扁平词单搬成一本「我的词本」
             val legacy = prefs(ctx).getString(KEY_LEGACY, null)
             val migrated = parseWords(legacy?.let { runCatching { JSONArray(it) }.getOrNull() })
             if (migrated.isEmpty()) return emptyList()
@@ -93,7 +96,7 @@ object VikiWordbook {
             val book =
                 Wordbook(
                     id = "wb_default",
-                    name = "我的收藏",
+                    name = DEFAULT_NAME,
                     createdAt = now,
                     updatedAt = now,
                     words = migrated,
@@ -101,21 +104,26 @@ object VikiWordbook {
             save(ctx, listOf(book))
             return listOf(book)
         }
-        return runCatching {
-            val arr = JSONArray(raw)
-            (0 until arr.length()).mapNotNull { i ->
-                val o = arr.optJSONObject(i) ?: return@mapNotNull null
-                val id = o.optString("id")
-                if (id.isBlank()) return@mapNotNull null
-                Wordbook(
-                    id = id,
-                    name = o.optString("name").ifBlank { "词本" },
-                    createdAt = o.optLong("createdAt"),
-                    updatedAt = o.optLong("updatedAt"),
-                    words = parseWords(o.optJSONArray("words")),
-                )
-            }
-        }.getOrDefault(emptyList())
+        val parsed =
+            runCatching {
+                val arr = JSONArray(raw)
+                (0 until arr.length()).mapNotNull { i ->
+                    val o = arr.optJSONObject(i) ?: return@mapNotNull null
+                    val id = o.optString("id")
+                    if (id.isBlank()) return@mapNotNull null
+                    Wordbook(
+                        id = id,
+                        name = o.optString("name").ifBlank { "词本" },
+                        createdAt = o.optLong("createdAt"),
+                        updatedAt = o.optLong("updatedAt"),
+                        words = parseWords(o.optJSONArray("words")),
+                    )
+                }
+            }.getOrDefault(emptyList())
+        // 老默认名「我的收藏」统一改成「我的词本」（只改等同默认名的那本，改动后回写一次）
+        val renamed = parsed.map { if (it.name == "我的收藏") it.copy(name = DEFAULT_NAME) else it }
+        if (renamed != parsed) save(ctx, renamed)
+        return renamed
     }
 
     private fun save(

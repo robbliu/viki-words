@@ -612,7 +612,11 @@ private fun SettingRow(
     val c = MaterialTheme.vikiColors
     // 值太长（> 10 字）就别挤在右边，挪到标题下面一行，否则标题会被压成竖排一列字
     val longValue = value != null && value.length > 10
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+    ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
@@ -706,8 +710,9 @@ private data class RowSpec(
     val switchChecked: Boolean? = null,
     /** false = 只读行：宽屏不出 ›，值用正文色 */
     val clickable: Boolean = true,
-    val onClick: () -> Unit = {},
     val onToggle: ((Boolean) -> Unit)? = null,
+    /** 必须放在最后一个参数：调用处一律用尾随 lambda 传点击，放反了会静默绑到 onToggle 上 */
+    val onClick: () -> Unit = {},
 )
 
 /** 窄屏分组：和改造前完全一样的卡 + 行样式，只是行数据来自 [RowSpec]。 */

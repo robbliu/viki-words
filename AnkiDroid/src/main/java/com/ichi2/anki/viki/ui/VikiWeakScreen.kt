@@ -5,14 +5,13 @@
 //   页头副标题一行；珊瑚统计卡（待复习 / 已毕业 / 本周新进）；
 //   大白卡词条（词 + 音标 / 释义 / 右侧「还差 N 次」珊瑚胶囊）；
 //   底部常驻「练这 N 个」+「选择题型再练」。
-// 选中不再用 Checkbox：点整行切换选中，和「我的收藏」页保持一致。
+// 选中不再用 Checkbox：点整行切换选中，和「我的词本」页保持一致。
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -184,23 +183,27 @@ fun VikiWeakScreen(
                     }
                 }
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp),
-                ) {
-                    VikiPrimaryButton(
-                        text = "练这 ${picked.size} 个",
-                        enabled = picked.isNotEmpty(),
-                        onClick = { onStartStudy(picked) },
-                        modifier = Modifier.weight(1.15f),
+                // 设计稿：底部只留一个满宽主按钮；「选择题型」收成下面一行小字次入口
+                VikiPrimaryButton(
+                    text = "练这 ${picked.size} 个",
+                    enabled = picked.isNotEmpty(),
+                    onClick = { onStartStudy(picked) },
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                )
+                if (picked.isNotEmpty()) {
+                    Text(
+                        "选择题型再练 ›",
+                        style = MaterialTheme.vikiType.b3,
+                        color = colors.primary,
+                        modifier =
+                            Modifier
+                                .align(Alignment.End)
+                                .combinedClickable(
+                                    onClick = { onStartPractice(picked) },
+                                ).padding(top = 10.dp, bottom = 4.dp),
                     )
-                    VikiSecondaryButton(
-                        text = "选择题型再练",
-                        enabled = picked.isNotEmpty(),
-                        onClick = { onStartPractice(picked) },
-                        modifier = Modifier.weight(1f),
-                    )
+                } else {
+                    Spacer(Modifier.height(4.dp))
                 }
             }
         }

@@ -282,11 +282,7 @@ fun VikiBookWordsScreen(
                                         maxLines = 1,
                                     )
                                 }
-                                // 右二：掌握档角标（§6.4 tag），点词条不影响这一档
-                                VikiMasteryBadge(
-                                    level = levels[word.word] ?: 0,
-                                    modifier = Modifier.padding(start = 8.dp),
-                                )
+                                // 设计稿这一页不放掌握档角标（会把释义行挤到截断），掌握程度统一去报告页看
                                 // 右侧：快速收词，独立 52dp 点击区
                                 val saved = favWords.contains(word.word.trim().lowercase())
                                 Box(
@@ -546,7 +542,7 @@ internal fun WordDetailSheet(
 }
 
 /**
- * 一键收词：收进「当前词本」（词书页 ▾ 记住的那本），没有就建一本「我的收藏」。
+ * 一键收词：收进「当前词本」（词书页 ▾ 记住的那本），没有就建一本「我的词本」。
  * 已经在任一词本里就不动；只写词本，不改学习计划与调度。
  */
 internal fun quickCollect(
@@ -560,7 +556,7 @@ internal fun quickCollect(
     val target =
         books.firstOrNull { it.id == remembered }?.id
             ?: books.firstOrNull()?.id
-            ?: VikiWordbook.create(ctx, "我的收藏").id
+            ?: VikiWordbook.create(ctx, "我的词本").id
     VikiWordbook.toggle(ctx, target, word.word, word.cn, word.pos, word.bookCode)
 }
 

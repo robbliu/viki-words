@@ -1547,6 +1547,13 @@ internal fun QuizRunner(
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = TextAlign.Center,
                         )
+                        Text(
+                            "选出正确的中文意思",
+                            style = MaterialTheme.vikiType.caption,
+                            color = colors.textSecondary,
+                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                            textAlign = TextAlign.Center,
+                        )
                     }
                     QuizMode.LISTEN -> {
                         // 只给声音：大喇叭按钮，点一下再听一遍；答完才揭晓是哪个词
