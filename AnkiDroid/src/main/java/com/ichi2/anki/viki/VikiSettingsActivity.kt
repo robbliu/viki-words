@@ -16,7 +16,9 @@ import com.ichi2.anki.DeckPicker
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiSettingsScreen
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -32,6 +34,14 @@ class VikiSettingsActivity : AnkiActivity() {
         registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
             if (uris.isNullOrEmpty()) return@registerForActivityResult
             importBooks(uris)
+        }
+
+    /** 备份包（.viki）没有固定 MIME，统一用通配 MIME 让系统文件选择器放行。 */
+    private val restoreLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@registerForActivityResult
+            val parsed = VikiBackup.read(this, uri)
+            previewRestore(parsed)
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,11 +71,148 @@ class VikiSettingsActivity : AnkiActivity() {
                             startActivity(Intent(this@VikiSettingsActivity, DeckPicker::class.java))
                         },
                         onImportBooks = ::askImportSource,
+                        onExportBackup = ::exportBackup,
+                        onRestoreBackup = { restoreLauncher.launch(arrayOf("*/*")) },
+                        onRestoreSnapshot = ::restoreLatestSnapshot,
+                        onUndoRestore = ::askUndoRestore,
                     )
                 }
             },
         )
     }
+
+    /** 导出：A 学习状态 + B 设置与计划 + B2 我的词本，落到 Download/VikiWords/ */
+    private fun exportBackup() {
+        lifecycleScope.launch {
+            val outcome =
+                withContext(Dispatchers.IO) {
+                    runCatching { VikiBackup.exportToDownloads(this@VikiSettingsActivity) }
+                }
+            outcome
+                .onSuccess { r ->
+                    Toast
+                        .makeText(
+                            this@VikiSettingsActivity,
+                            "已导出 ${r.words} 个词的学习状态、${r.settings} 项设置、${r.books} 本我的词本，共 ${sizeText(r.bytes)}\n${r.path}",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                }.onFailure { e ->
+                    Toast.makeText(this@VikiSettingsActivity, "导出失败：${e.message}", Toast.LENGTH_LONG).show()
+                }
+        }
+    }
+
+    private fun restoreLatestSnapshot() {
+        val file = VikiBackup.latestSnapshot(this)
+        if (file == null) {
+            Toast.makeText(this, "还没有自动快照", Toast.LENGTH_SHORT).show()
+            return
+        }
+        lifecycleScope.launch {
+            val parsed = withContext(Dispatchers.IO) { VikiBackup.read(file) }
+            previewRestore(parsed)
+        }
+    }
+
+    /** 预览：先给人看清楚「来自哪、装了什么、和本机差多少」，再决定合并还是覆盖 */
+    private fun previewRestore(parsed: com.ichi2.anki.viki.ParsedBackup) {
+        if (!parsed.ok) {
+            Toast.makeText(this, parsed.error ?: "备份包不可用", Toast.LENGTH_LONG).show()
+            return
+        }
+        val pv = VikiBackup.preview(this, parsed)
+        val info = pv.info
+        val text =
+            buildString {
+                appendLine("来自：${info.deviceName} · ${VikiBackup.prettyExportedAt(info)}")
+                appendLine(
+                    "包含：${info.wordCount} 个词的学习状态 / ${info.settingCount} 项设置 / ${pv.booksInPackage} 本我的词本",
+                )
+                appendLine(
+                    "对比：新增 ${pv.newWords} 个，进度更高 ${pv.improvedWords} 个，本机更高 ${pv.weakerWords} 个",
+                )
+                if (pv.bookWordAdds > 0) appendLine("我的词本：会并进 ${pv.bookWordAdds} 个新词")
+                if (pv.changedSettings > 0) {
+                    append("设置：${pv.changedSettings} 项会用备份里的值（设置整组以备份为准）")
+                }
+            }
+        androidx.appcompat.app.AlertDialog
+            .Builder(this)
+            .setTitle("恢复预览")
+            .setMessage(text)
+            .setPositiveButton("合并（推荐）") { _, _ -> doRestore(parsed, overwrite = false) }
+            .setNeutralButton("覆盖本机") { _, _ -> askOverwrite(parsed, info.wordCount) }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    private fun askOverwrite(
+        parsed: com.ichi2.anki.viki.ParsedBackup,
+        wordCount: Int,
+    ) {
+        androidx.appcompat.app.AlertDialog
+            .Builder(this)
+            .setTitle("覆盖本机？")
+            .setMessage("会先清掉本机这 $wordCount 个词的进度，再用备份里的状态整车替换。\n写入前会自动打一份恢复前快照，导入后可撤销。")
+            .setPositiveButton("确定覆盖") { _, _ -> doRestore(parsed, overwrite = true) }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    private fun doRestore(
+        parsed: com.ichi2.anki.viki.ParsedBackup,
+        overwrite: Boolean,
+    ) {
+        lifecycleScope.launch {
+            val outcome =
+                withContext(Dispatchers.IO) {
+                    runCatching { VikiBackup.restore(this@VikiSettingsActivity, parsed, overwrite) }
+                }
+            outcome
+                .onSuccess { r ->
+                    Toast
+                        .makeText(
+                            this@VikiSettingsActivity,
+                            "已${if (overwrite) "覆盖" else "合并"}：${r.words} 条词进度、${r.settings} 项设置、我的词本 ${r.books} 本，可撤销",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    recreate()
+                }.onFailure { e ->
+                    Toast.makeText(this@VikiSettingsActivity, "恢复失败：${e.message}", Toast.LENGTH_LONG).show()
+                }
+        }
+    }
+
+    private fun askUndoRestore() {
+        if (!VikiBackup.hasPreRestore(this)) {
+            Toast.makeText(this, "没有恢复前快照", Toast.LENGTH_SHORT).show()
+            return
+        }
+        androidx.appcompat.app.AlertDialog
+            .Builder(this)
+            .setTitle("撤销上次恢复")
+            .setMessage("把恢复前那一刻的学习状态和设置原样盖回来。这一步也会先打快照。")
+            .setPositiveButton("撤销") { _, _ ->
+                lifecycleScope.launch {
+                    val outcome = withContext(Dispatchers.IO) { runCatching { VikiBackup.undoRestore(this@VikiSettingsActivity) } }
+                    outcome
+                        .onSuccess {
+                            Toast.makeText(this@VikiSettingsActivity, "已撤销，回到恢复前的状态", Toast.LENGTH_LONG).show()
+                            recreate()
+                        }.onFailure { e ->
+                            Toast.makeText(this@VikiSettingsActivity, "撤销失败：${e.message}", Toast.LENGTH_LONG).show()
+                        }
+                }
+            }.setNegativeButton("取消", null)
+            .show()
+    }
+
+    private fun sizeText(bytes: Long): String =
+        when {
+            bytes >= 1024 * 1024 -> String.format("%.1f MB", bytes / 1024.0 / 1024.0)
+            bytes >= 1024 -> "${bytes / 1024} KB"
+            else -> "$bytes B"
+        }
 
     /**
      * 底部 tab 切页：首页 Activity 在栈里，用 CLEAR_TOP + SINGLE_TOP 复用同一个实例，

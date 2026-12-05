@@ -361,6 +361,8 @@ class VikiHomeActivity : AnkiActivity() {
         refreshLibrary()
         refreshWeakCount()
         refreshWordbook()
+        // 每天第一次进 App 打一份自动快照（同一天只写一份，保留 7 天）
+        lifecycleScope.launch(Dispatchers.IO) { VikiBackup.maybeDailySnapshot(this@VikiHomeActivity) }
     }
 
     /** 从设置页底部 tab 切回来时复用本实例，走这里改当前页；同时关掉叠在首页上的临时页。 */

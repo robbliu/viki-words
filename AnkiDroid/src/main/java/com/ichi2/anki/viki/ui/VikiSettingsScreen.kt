@@ -52,6 +52,7 @@ import androidx.preference.PreferenceManager
 import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.R
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.VikiBackup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -94,6 +95,10 @@ fun VikiSettingsScreen(
     onOpenReport: () -> Unit = onBack,
     onOpenAdmin: (() -> Unit)? = null,
     onImportBooks: (() -> Unit)? = null,
+    onExportBackup: (() -> Unit)? = null,
+    onRestoreBackup: (() -> Unit)? = null,
+    onRestoreSnapshot: (() -> Unit)? = null,
+    onUndoRestore: (() -> Unit)? = null,
 ) {
     VikiTheme {
         val ctx = LocalContext.current
@@ -158,6 +163,9 @@ fun VikiSettingsScreen(
 
         val streak = remember(revision) { WordReport.unknownStreak(ctx) }
         val pendingReports = remember(revision) { WordReport.pendingCount(ctx) }
+        // 快照/恢复前快照的显示值：只在进页面时读一次，恢复动作后重新进页面即可刷新
+        val snapshotText = remember { VikiBackup.snapshotLabel(ctx) }
+        val hasPreRestore = remember { VikiBackup.hasPreRestore(ctx) }
         var versionTaps by remember { mutableStateOf(0) }
 
         // 「这台设备」卡片要显示的实时数字：词库本数/词数、今日目标进度
@@ -429,6 +437,41 @@ fun VikiSettingsScreen(
                     ) { onImportBooks?.invoke() },
                 )
 
+            // 「数据与备份」：导出的只是 A 学习状态 + B 设置与计划 + B2 我的词本，不含词库本体
+            val backupRows =
+                buildList {
+                    add(
+                        RowSpec(
+                            title = "备份到本机",
+                            summary = "只含学习进度、设置和我的词本；落到 Download/VikiWords/",
+                            value = "导出",
+                        ) { onExportBackup?.invoke() },
+                    )
+                    add(
+                        RowSpec(
+                            title = "从备份恢复",
+                            summary = "选 .viki 文件，先看差异，再合并（覆盖要再确认一次）",
+                            value = "选文件",
+                        ) { onRestoreBackup?.invoke() },
+                    )
+                    add(
+                        RowSpec(
+                            title = "自动快照",
+                            summary = "每天 1 份，留最近 7 天；只有学习状态和设置",
+                            value = snapshotText,
+                        ) { onRestoreSnapshot?.invoke() },
+                    )
+                    if (hasPreRestore) {
+                        add(
+                            RowSpec(
+                                title = "撤销上次恢复",
+                                summary = "把恢复前那一刻的状态原样盖回来",
+                                value = "撤销",
+                            ) { onUndoRestore?.invoke() },
+                        )
+                    }
+                }
+
             // 「这台设备」只看不改：词库/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
             // 原来的「发音：美音 · ×1.0」只读行已删（2026-12-05）：「声音与显示」组里的发音口音 / 播放速度才是入口，
             // 这行只是拆项前留下的镜像，点了没反应，设计稿 v15 也没有它。
@@ -490,6 +533,11 @@ fun VikiSettingsScreen(
                                 importRows,
                                 footnote = "选 .apkg 导入，可多选；导完回词书页自动刷新",
                             )
+                            WideSettingsCard(
+                                "数据与备份",
+                                backupRows,
+                                footnote = "包只带学习进度、设置和我的词本；换机后重新导入同版词书即可",
+                            )
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             WideSettingsCard("题型与难度", quizRows)
@@ -532,6 +580,7 @@ fun VikiSettingsScreen(
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_quiz), quizRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_voice), voiceRows)
                     SettingsGroupSpec("词库", importRows)
+                    SettingsGroupSpec("数据与备份", backupRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)
 
                     Text(
