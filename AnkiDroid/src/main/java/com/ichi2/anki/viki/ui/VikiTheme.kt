@@ -61,6 +61,8 @@ data class VikiColors(
     val primarySoft: Color,
     /** 进度轨道 */
     val track: Color,
+    /** 底部 sheet 底色：设计稿是暖米白 #FFFBF4，不是纯白，和卡片区分开 */
+    val sheetBg: Color,
     /** 高亮卡底 */
     val highlight: Color,
     /** 例句块底 / 边 */
@@ -121,6 +123,7 @@ val VikiLightColors =
         primaryLight = Color(0xFFFF9558),
         primarySoft = Color(0xFFFFDCC4),
         track = Color(0xFFF6E3D4),
+        sheetBg = Color(0xFFFFFBF4),
         highlight = Color(0xFFFFF6EE),
         exampleBg = Color(0xFFFFF3E6),
         exampleBorder = Color(0xFFF9E0C8),
@@ -170,6 +173,7 @@ val VikiDarkColors =
         primaryLight = Color(0xFFFFAE7A),
         primarySoft = Color(0xFF3A2A20),
         track = Color(0xFF3B2E26),
+        sheetBg = Color(0xFF241C17),
         highlight = Color(0xFF2E241D),
         exampleBg = Color(0xFF2E241D),
         exampleBorder = Color(0xFF3F3128),

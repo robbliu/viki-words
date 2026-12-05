@@ -41,6 +41,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -772,7 +773,7 @@ fun VikiWordbookPickerSheet(
         remember(books, query) {
             if (query.isBlank()) books else books.filter { it.name.contains(query.trim(), ignoreCase = true) }
         }
-    VikiBottomSheet(onDismissRequest = onDismiss) {
+    VikiBottomSheet(onDismissRequest = onDismiss, showHandle = false, showOutline = false) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "选一本词本",
@@ -804,6 +805,15 @@ fun VikiWordbookPickerSheet(
             },
             shape = RoundedCornerShape(20.dp),
             singleLine = true,
+            // 设计稿 v15-sheet-book：搜索框描边是暖橙 #F9E0C8，不是 M3 默认那条灰线
+            colors =
+                OutlinedTextFieldDefaults.colors(
+                    unfocusedBorderColor = colors.exampleBorder,
+                    focusedBorderColor = colors.outlineStrong,
+                    unfocusedContainerColor = colors.surface,
+                    focusedContainerColor = colors.surface,
+                    cursorColor = colors.primary,
+                ),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         )
         Spacer(Modifier.height(6.dp))
@@ -833,14 +843,14 @@ fun VikiWordbookPickerSheet(
                                 Modifier
                                     .fillMaxWidth()
                                     .clickable { onPick(b.id) }
-                                    .padding(vertical = 10.dp),
+                                    .padding(vertical = 14.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Box(
                                 modifier =
                                     Modifier
-                                        .size(52.dp)
-                                        .clip(RoundedCornerShape(14.dp))
+                                        .size(56.dp)
+                                        .clip(RoundedCornerShape(16.dp))
                                         .background(if (isCurrent) colors.primarySoft else colors.neutralSoft),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -848,7 +858,7 @@ fun VikiWordbookPickerSheet(
                                     VikiIcons.book,
                                     contentDescription = null,
                                     tint = if (isCurrent) colors.primary else colors.textSecondary,
-                                    modifier = Modifier.size(24.dp),
+                                    modifier = Modifier.size(26.dp),
                                 )
                             }
                             Spacer(Modifier.width(14.dp))
@@ -889,7 +899,7 @@ fun VikiWordbookPickerSheet(
     }
 }
 
-/** sheet 底部那颗药丸按钮：等宽、56 高、描边、无填充 */
+/** sheet 底部那颗药丸按钮：等宽、56 高、描边 + 底部 3dp 硬阴影（设计稿 v15-sheet-book） */
 @Composable
 private fun SheetPillButton(
     text: String,
@@ -898,16 +908,28 @@ private fun SheetPillButton(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
-    Box(
-        modifier =
-            modifier
-                .height(56.dp)
-                .clip(RoundedCornerShape(99.dp))
-                .background(colors.surface)
-                .border(BorderStroke(2.dp, colors.outlineStrong), RoundedCornerShape(99.dp))
-                .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, style = MaterialTheme.vikiType.button.copy(fontSize = 18.sp), color = textColor)
+    val shape = RoundedCornerShape(99.dp)
+    Box(modifier = modifier.padding(bottom = 3.dp)) {
+        // 近层硬阴影：整块往下平移 3dp 再画一层浅橙
+        Box(
+            Modifier
+                .matchParentSize()
+                .offset(y = 3.dp)
+                .clip(shape)
+                .background(colors.primarySoft),
+        )
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .clip(shape)
+                    .background(colors.surface)
+                    .border(BorderStroke(2.2.dp, colors.outlineStrong), shape)
+                    .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text, style = MaterialTheme.vikiType.button.copy(fontSize = 18.sp), color = textColor)
+        }
     }
 }

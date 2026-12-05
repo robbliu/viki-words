@@ -982,37 +982,50 @@ fun VikiDialogButton(
     }
 }
 
-/** 贴底 sheet 外框（§6.9）：上圆角 32、白底、顶部 4dp 抓手，内容自己滚。 */
+/**
+ * 贴底 sheet 外框（§6.9）：上圆角 32、暖米白底（`sheetBg` #FFFBF4，与纯白卡片区分）。
+ *
+ * [showHandle] / [showOutline]：设计稿 v15-sheet-book 的选词本浮层没有抓手、没有描边，
+ * 那两处由调用方关掉；其余 sheet 沿用默认（有抓手、有描边）。
+ */
 @Composable
 fun VikiBottomSheet(
     onDismissRequest: () -> Unit,
+    showHandle: Boolean = true,
+    showOutline: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
     Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom) {
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                    .background(c.surface)
-                    .border(
-                        BorderStroke(2.dp, c.outline),
-                        RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                    .clip(shape)
+                    .background(c.sheetBg)
+                    .then(
+                        if (showOutline) {
+                            Modifier.border(BorderStroke(2.dp, c.outline), shape)
+                        } else {
+                            Modifier
+                        },
                     ).navigationBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 14.dp),
             ) {
                 Column {
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        Box(
-                            Modifier
-                                .width(56.dp)
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                                .background(c.neutralMid),
-                        )
+                    if (showHandle) {
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            Box(
+                                Modifier
+                                    .width(56.dp)
+                                    .height(4.dp)
+                                    .clip(RoundedCornerShape(99.dp))
+                                    .background(c.neutralMid),
+                            )
+                        }
+                        Spacer(Modifier.height(12.dp))
                     }
-                    Spacer(Modifier.height(12.dp))
                     content()
                 }
             }
