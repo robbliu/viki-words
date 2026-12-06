@@ -34,9 +34,23 @@ data class StudyWord(
     val confusable: String = "",
 )
 
+/**
+ * 只读单词卡要展示的补充信息（词形 / 常搭配 / 易混），原始串保持 note 里的换行 + `::` 写法，
+ * 由界面侧用同一套 parse 逻辑拆条，避免两处各写一份解析。
+ */
+data class StudyPhrases(
+    val form: String = "",
+    val collocation: String = "",
+    val confusable: String = "",
+) {
+    val filledCount: Int
+        get() = listOf(form, collocation, confusable).count { it.isNotBlank() }
+
+    val isEmpty: Boolean get() = filledCount == 0
+}
+
 /** 首页三个入口：新词优先 / 复习优先 / 正常（正常＝到期复习先清，余下的名额补新词） */
 enum class StudyMode { NORMAL, NEW_FIRST, REVIEW_FIRST }
-
 /** 一组词的取词顺序 */
 enum class BatchOrder {
     /** 新卡排前面（「新词」入口） */
@@ -230,6 +244,50 @@ object VikiStudy {
                 notes
             }
         }.getOrDefault(0)
+
+    /**
+     * 只读单词卡用的三字段（词形 / 常搭配 / 易混），取自 note 第 14–16 字段。
+     *
+     * 同一个词可能同时躺在好几册（甚至旧版百词斩包里）的笔记里，所以不能拿到第一条就用：
+     * [deckHint] 给了就优先同册牌组（牌组名含该册名）的笔记，再优先字段更全的那条。
+     * 学习卡走 [StudyWord] 自带字段，不走这里；这里只服务「词书点词」这种不碰学习状态的预览。
+     */
+    suspend fun phrasesOf(
+        word: String,
+        deckHint: String? = null,
+    ): StudyPhrases =
+        runCatching {
+            withCol {
+                val key = word.trim().lowercase()
+                if (key.isEmpty()) return@withCol StudyPhrases()
+                var best = StudyPhrases()
+                var bestScore = -1
+                db.query(
+                    "select n.flds, d.name from notes n " +
+                        "join cards c on c.nid = n.id join decks d on d.id = c.did",
+                ).use { cur ->
+                    while (cur.moveToNext()) {
+                        val fields = (cur.getString(0) ?: "").split('\u001f')
+                        if (fields.firstOrNull()?.trim()?.lowercase() != key) continue
+                        val cand =
+                            StudyPhrases(
+                                form = fields.getOrNull(13).orEmpty().trim(),
+                                collocation = fields.getOrNull(14).orEmpty().trim(),
+                                confusable = fields.getOrNull(15).orEmpty().trim(),
+                            )
+                        if (cand.isEmpty) continue
+                        val deck = cur.getString(1) ?: ""
+                        val sameBook = deckHint != null && deckHint.isNotBlank() && deck.contains(deckHint)
+                        val score = (if (sameBook) 100 else 0) + cand.filledCount
+                        if (score > bestScore) {
+                            best = cand
+                            bestScore = score
+                        }
+                    }
+                }
+                best
+            }
+        }.getOrElse { StudyPhrases() }
 
     /**
      * 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」。

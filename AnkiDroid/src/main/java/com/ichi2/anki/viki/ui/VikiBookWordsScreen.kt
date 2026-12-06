@@ -59,7 +59,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
+import com.ichi2.anki.viki.StudyPhrases
 import com.ichi2.anki.viki.VikiMastery
+import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWordbook
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
@@ -410,6 +412,9 @@ internal fun WordDetailSheet(
             if (syllableText.isBlank()) emptyList() else splitSyllableChunks(word, syllableText)
         }
     var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
+    // 词形 / 常搭配 / 易混：词库资产里没有这三个字段，按词回 note 里取（优先本册牌组）
+    var phrases by remember(word, bookCode) { mutableStateOf(StudyPhrases()) }
+    LaunchedEffect(word, bookTitle) { phrases = VikiStudy.phrasesOf(word, bookTitle) }
 
     LaunchedEffect(word, entry) {
         val name = entry?.image.orEmpty()
@@ -493,6 +498,61 @@ internal fun WordDetailSheet(
                     .joinToString("  ")
             if (headLine.isNotBlank()) {
                 Text(headLine, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 21.sp), color = colors.textPrimary)
+            }
+
+            // 词形 / 常搭配 / 易混：与学习卡背面同一套口径（标签 50dp + 奶黄小卡），没有就整块不显示
+            val phraseRows =
+                listOf(
+                    "词形" to parseSheetPhrases(phrases.form),
+                    "常搭配" to parseSheetPhrases(phrases.collocation),
+                    "易混" to parseSheetPhrases(phrases.confusable),
+                ).filter { it.second.isNotEmpty() }
+            if (phraseRows.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    phraseRows.forEach { (label, items) ->
+                        Row(verticalAlignment = Alignment.Top) {
+                            Text(
+                                label,
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                                color = colors.textTertiary,
+                                modifier = Modifier.width(50.dp).padding(top = 8.dp),
+                            )
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                items.forEach { item ->
+                                    val chipShape = RoundedCornerShape(12.dp)
+                                    Column(
+                                        modifier =
+                                            Modifier
+                                                .clip(chipShape)
+                                                .background(colors.yellowBg)
+                                                .border(BorderStroke(1.2.dp, colors.yellowBorder), chipShape)
+                                                .padding(horizontal = 11.dp, vertical = 7.dp),
+                                    ) {
+                                        Text(
+                                            item.en,
+                                            style =
+                                                MaterialTheme.vikiType.caption.copy(
+                                                    fontSize = 16.5.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                ),
+                                            color = colors.textPrimary,
+                                        )
+                                        if (item.cn.isNotBlank()) {
+                                            Text(
+                                                item.cn,
+                                                style = MaterialTheme.vikiType.caption.copy(fontSize = 12.5.sp),
+                                                color = colors.textSecondary,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             bitmap?.let { bmp ->
@@ -639,3 +699,18 @@ internal fun WordbookPickerSheet(
         }
     }
 }
+
+/** 只读卡里三字段的一条：英文（或形态）+ 中文 */
+private data class SheetPhrase(
+    val en: String,
+    val cn: String,
+)
+
+/** 与学习卡背面同一套解析：`watches::第三人称单数` 按行一条，没写 `::` 就整行当英文 */
+private fun parseSheetPhrases(raw: String): List<SheetPhrase> =
+    raw.split('\n').mapNotNull { line ->
+        val text = line.trim()
+        if (text.isEmpty()) return@mapNotNull null
+        val idx = text.indexOf("::")
+        if (idx <= 0) SheetPhrase(text, "") else SheetPhrase(text.substring(0, idx).trim(), text.substring(idx + 2).trim())
+    }

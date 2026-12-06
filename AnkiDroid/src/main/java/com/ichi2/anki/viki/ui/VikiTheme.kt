@@ -314,7 +314,9 @@ val VikiShapes =
         small = RoundedCornerShape(18.dp),
         medium = RoundedCornerShape(24.dp),
         large = RoundedCornerShape(32.dp),
-        extraLarge = RoundedCornerShape(99.dp),
+        // 24 = 弹层口径（§6.9）。Material3 的 AlertDialog / ModalBottomSheet 都默认取 extraLarge，
+        // 这里一旦放成 99（胶囊值），全站默认弹层会变成「近乎半圆」的大圆角。胶囊请各自用 99dp。
+        extraLarge = RoundedCornerShape(24.dp),
     )
 
 private val VikiTypeTokens = VikiType()

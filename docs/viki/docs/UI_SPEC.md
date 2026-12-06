@@ -805,3 +805,26 @@ logo（两层 PNG 叠放，卡片 390px 宽）→ 今日目标卡（环 118dp + 
 实测页头右侧余量 ≈ 500px（1080 宽），「99+ 」时胶囊约 250px，仍有余量。
 
 **O.6 未做**：暗色下的实际观感、以及 44dp 胶囊与 80dp 字标的垂直居中关系，都还没上真机核对。
+
+## 附录 P：Material3 默认圆角的坑（2026-12-06）
+
+**P.1 现象**：词书详情页点单词弹出的卡片、以及所有 `AlertDialog`（改名 / 删除 / 导入结果 / 换词本）
+的顶角都大得离谱——不是 24 也不是 32，而是**近乎半圆**：1080px 宽屏上顶部两角被切掉近 84px。
+
+**P.2 根因**：`VikiShapes` 曾把 `extraLarge` 定义成 `99dp`（那是 §5 的**胶囊**值），
+而 Material3 的 `ModalBottomSheet` 与 `AlertDialog` 的 shape 默认值都取 `MaterialTheme.shapes.extraLarge`。
+于是「给按钮用的胶囊半径」被弹层继承，9 个 `AlertDialog` 全部中招。
+
+**P.3 定规**：
+- `extraLarge` 固定为 **24dp**（= §6.9 的弹层口径）；胶囊请显式写 `RoundedCornerShape(99.dp)` 或 `dims.buttonCorner`，**不要**再借 `shapes.extraLarge`。
+- 贴底 sheet 的上圆角统一取 `VikiSheetShape`（24dp）；直接调 `ModalBottomSheet` 时必须显式传 `shape = VikiSheetShape`，
+  别依赖默认值——默认值会跟着主题走，改主题就会静默变脸。
+- 新增任何 Material3 弹层（`ModalBottomSheet` / `AlertDialog` / `BasicAlertDialog`）后，交付前必须真机看一眼顶角，
+  并在 `layout-selfcheck` 之外补一张截图对比。
+
+**P.4 已修**：`fix(ui)` 两次提交（99→32→24），真机三版对比图见
+`C:\Users\robb\viki-build\shots1206\30-sheet-radius-3up.png`（仅本机，未入库）。
+
+**P.5 只读单词卡 ≠ 学习卡**：词书点词弹的只读卡数据来自 `res/raw/viki_library.json`（w/ipa/cn/en/st/sc/syl/img），
+**不含**词形 / 常搭配 / 易混；这三个字段只能回 Anki note 第 14–16 字段取（`VikiStudy.phrasesOf(word, deckHint)`，
+同词跨册时优先同册牌组、再优先字段更全的那条）。以后给只读卡加字段，别指望词库资产里有。
