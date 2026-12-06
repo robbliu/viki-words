@@ -77,8 +77,14 @@ internal object VikiKokoro {
                                         voices = voices.absolutePath,
                                         tokens = tokens,
                                         dataDir = dataDir,
-                                        // 词典按朗读口音走，缺词再交给 espeak-ng 拼读
-                                        lexicon = File(dir, "lexicon-us-en.txt").absolutePath,
+                                        // 词典必须「美音在前、英音兜底」：sherpa 的 Kokoro 分词只认词典，
+                                        // 查不到的词会静默丢掉（不回落 espeak），真机上就是整词被吞。
+                                        // 实测 lexicon-us-en.txt 缺 wants / wanted / oranges 这些变形，
+                                        // 只有 lexicon-gb-en.txt 收录，所以必须两份都挂上。
+                                        lexicon =
+                                            File(dir, "lexicon-us-en.txt").absolutePath +
+                                                "," +
+                                                File(dir, "lexicon-gb-en.txt").absolutePath,
                                         lang = "en-us",
                                     ),
                                 numThreads = 4,

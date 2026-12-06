@@ -327,6 +327,7 @@ class VikiSpeaker(
             val samples =
                 kokoroCache.get(key)
                     ?: VikiKokoro.synthesize(appContext, text, sid, speed)?.also { kokoroCache.put(key, it) }
+            if (samples != null && samples.isNotEmpty()) dumpDebugWav(samples, text)
             mainHandler.post {
                 if (seq != kokoroSeq) {
                     Log.i(TAG, "stale kokoro result dropped '${text.take(24)}'")
@@ -343,6 +344,48 @@ class VikiSpeaker(
             }
         }
         return true
+    }
+
+    /**
+     * 调试用：把最近一次合成结果落成 wav（`files/tts/last_sentence.wav`）+ 文本，
+     * 方便把「设备上实际听到的」和本地复现的逐样本对账。命中缓存时也会落盘。
+     */
+    private fun dumpDebugWav(
+        samples: FloatArray,
+        text: String,
+    ) {
+        runCatching {
+            val dir = java.io.File(appContext.filesDir, "tts").apply { mkdirs() }
+            val f = java.io.File(dir, "last_sentence.wav")
+            java.io.DataOutputStream(java.io.BufferedOutputStream(f.outputStream())).use { out ->
+                val dataLen = samples.size * 2
+                fun le32(v: Int) {
+                    out.write(v and 0xFF)
+                    out.write((v shr 8) and 0xFF)
+                    out.write((v shr 16) and 0xFF)
+                    out.write((v shr 24) and 0xFF)
+                }
+                fun le16(v: Int) {
+                    out.write(v and 0xFF)
+                    out.write((v shr 8) and 0xFF)
+                }
+                out.writeBytes("RIFF")
+                le32(36 + dataLen)
+                out.writeBytes("WAVEfmt ")
+                le32(16)
+                le16(1)
+                le16(1)
+                le32(VikiKokoro.SAMPLE_RATE)
+                le32(VikiKokoro.SAMPLE_RATE * 2)
+                le16(2)
+                le16(16)
+                out.writeBytes("data")
+                le32(dataLen)
+                samples.forEach { s -> le16((s.coerceIn(-1f, 1f) * 32767f).toInt()) }
+            }
+            java.io.File(dir, "last_sentence.txt").writeText(text)
+            Log.i(TAG, "dump wav '${text.take(40)}' samples=${samples.size}")
+        }
     }
 
     /** 停掉内置引擎正在播的 PCM */
