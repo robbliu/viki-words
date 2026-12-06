@@ -40,7 +40,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/what-uk.mp3",
           "audio_us": "media/BJ-3A/audio/what-us.mp3",
-          "image": "media/BJ-3A/images/what.jpg"
+          "image": "media/BJ-3A/images/what.jpg",
+          "collocation": "what is this::这是什么\nwhat colour::什么颜色",
+          "confusable": "where::在哪里（what 问什么）"
         },
         {
           "id": "BJ-3A-u1-your",
@@ -69,7 +71,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/your-uk.mp3",
           "audio_us": "media/BJ-3A/audio/your-us.mp3",
-          "image": "media/BJ-3A/images/your.jpg"
+          "image": "media/BJ-3A/images/your.jpg",
+          "collocation": "your name::你的名字\nyour book::你的书",
+          "confusable": "you::你（your 是你的）"
         },
         {
           "id": "BJ-3A-u1-name",
@@ -98,7 +102,9 @@
           "audio_uk": "media/BJ-3A/audio/name-uk.mp3",
           "audio_us": "media/BJ-3A/audio/name-us.mp3",
           "image": "media/BJ-3A/images/name.jpg",
-          "form": "复数 names"
+          "form": "复数 names",
+          "collocation": "my name::我的名字\nWhat's your name::你叫什么名字",
+          "confusable": "nine::九（读音接近）"
         },
         {
           "id": "BJ-3A-u1-nice",
@@ -128,7 +134,9 @@
           "audio_uk": "media/BJ-3A/audio/nice-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nice-us.mp3",
           "image": "media/BJ-3A/images/nice.jpg",
-          "form": "比较级 nicer\n最高级 nicest"
+          "form": "比较级 nicer\n最高级 nicest",
+          "collocation": "nice to meet you::很高兴见到你\na nice day::美好的一天",
+          "confusable": "nine::九（读音像）"
         },
         {
           "id": "BJ-3A-u1-meet",
@@ -158,7 +166,9 @@
           "audio_uk": "media/BJ-3A/audio/meet-uk.mp3",
           "audio_us": "media/BJ-3A/audio/meet-us.mp3",
           "image": "media/BJ-3A/images/meet.jpg",
-          "form": "三单 meets\n过去式 met\n现在分词 meeting"
+          "form": "三单 meets\n过去式 met\n现在分词 meeting",
+          "collocation": "nice to meet you::很高兴认识你\nmeet my friend::见见我的朋友",
+          "confusable": "meat::肉（读音一样）"
         },
         {
           "id": "BJ-3A-u1-from",
@@ -187,7 +197,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/from-uk.mp3",
           "audio_us": "media/BJ-3A/audio/from-us.mp3",
-          "image": "media/BJ-3A/images/from.jpg"
+          "image": "media/BJ-3A/images/from.jpg",
+          "collocation": "I'm from China::我来自中国\nfrom Monday to Friday::周一到周五",
+          "confusable": "form::表格（from 是来自）"
         },
         {
           "id": "BJ-3A-u1-you",
@@ -216,7 +228,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/you-uk.mp3",
           "audio_us": "media/BJ-3A/audio/you-us.mp3",
-          "image": "media/BJ-3A/images/you.jpg"
+          "image": "media/BJ-3A/images/you.jpg",
+          "collocation": "thank you::谢谢你\nyou and me::你和我",
+          "confusable": "your::你的（you 是你）"
         },
         {
           "id": "BJ-3A-u1-this",
@@ -245,7 +259,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/this-uk.mp3",
           "audio_us": "media/BJ-3A/audio/this-us.mp3",
-          "image": "media/BJ-3A/images/this.jpg"
+          "image": "media/BJ-3A/images/this.jpg",
+          "collocation": "this is my mum::这是我妈妈\nthis book::这本书",
+          "confusable": "these::这些（this 是这个）"
         },
         {
           "id": "BJ-3A-u1-he",
@@ -273,7 +289,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/he-uk.mp3",
           "audio_us": "media/BJ-3A/audio/he-us.mp3",
-          "image": "media/BJ-3A/images/he.jpg"
+          "image": "media/BJ-3A/images/he.jpg",
+          "collocation": "he is my dad::他是我爸爸\nhe likes dogs::他喜欢狗",
+          "confusable": "she::她（he 是他）"
         },
         {
           "id": "BJ-3A-u1-good",
@@ -302,7 +320,9 @@
           "audio_uk": "media/BJ-3A/audio/good-uk.mp3",
           "audio_us": "media/BJ-3A/audio/good-us.mp3",
           "image": "media/BJ-3A/images/good.jpg",
-          "form": "比较级 better\n最高级 best"
+          "form": "比较级 better\n最高级 best",
+          "collocation": "good morning::早上好\na good boy::一个好男孩",
+          "confusable": "well::好地（good 是好）"
         },
         {
           "id": "BJ-3A-u1-morning",
@@ -332,7 +352,9 @@
           "audio_uk": "media/BJ-3A/audio/morning-uk.mp3",
           "audio_us": "media/BJ-3A/audio/morning-us.mp3",
           "image": "media/BJ-3A/images/morning.jpg",
-          "form": "复数 mornings"
+          "form": "复数 mornings",
+          "collocation": "good morning::早上好\nin the morning::在早上",
+          "confusable": "evening::晚上（一早一晚）"
         },
         {
           "id": "BJ-3A-u1-miss",
@@ -363,7 +385,9 @@
           "audio_uk": "media/BJ-3A/audio/miss-uk.mp3",
           "audio_us": "media/BJ-3A/audio/miss-us.mp3",
           "image": "media/BJ-3A/images/miss.jpg",
-          "form": "复数 misses"
+          "form": "复数 misses",
+          "collocation": "Miss Li::李老师（女）\nMiss Wang is kind::王老师很和善",
+          "confusable": "Mrs::夫人（已婚）"
         },
         {
           "id": "BJ-3A-u1-how",
@@ -393,7 +417,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/how-uk.mp3",
           "audio_us": "media/BJ-3A/audio/how-us.mp3",
-          "image": "media/BJ-3A/images/how.jpg"
+          "image": "media/BJ-3A/images/how.jpg",
+          "collocation": "how are you::你好吗\nhow old are you::你几岁了",
+          "confusable": "who::谁（how 问怎样）"
         },
         {
           "id": "BJ-3A-u1-fine",
@@ -423,7 +449,9 @@
           "audio_uk": "media/BJ-3A/audio/fine-uk.mp3",
           "audio_us": "media/BJ-3A/audio/fine-us.mp3",
           "image": "media/BJ-3A/images/fine.jpg",
-          "form": "比较级 finer\n最高级 finest"
+          "form": "比较级 finer\n最高级 finest",
+          "collocation": "I'm fine::我很好\na fine day::好天气",
+          "confusable": "find::找到（fine 是好的）"
         },
         {
           "id": "BJ-3A-u1-afternoon",
@@ -452,7 +480,9 @@
           "audio_uk": "media/BJ-3A/audio/afternoon-uk.mp3",
           "audio_us": "media/BJ-3A/audio/afternoon-us.mp3",
           "image": "media/BJ-3A/images/afternoon.jpg",
-          "form": "复数 afternoons"
+          "form": "复数 afternoons",
+          "collocation": "good afternoon::下午好\nin the afternoon::在下午",
+          "confusable": "morning::上午（一前一后）"
         },
         {
           "id": "BJ-3A-u1-mr",
@@ -480,7 +510,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/mr-uk.mp3",
           "audio_us": "media/BJ-3A/audio/mr-us.mp3",
-          "image": "media/BJ-3A/images/mr.jpg"
+          "image": "media/BJ-3A/images/mr.jpg",
+          "collocation": "Mr Li::李老师（男）\nMr Wang is tall::王老师很高",
+          "confusable": "Miss::女老师（Mr 是先生）"
         },
         {
           "id": "BJ-3A-u1-friend",
@@ -509,7 +541,9 @@
           "audio_uk": "media/BJ-3A/audio/friend-uk.mp3",
           "audio_us": "media/BJ-3A/audio/friend-us.mp3",
           "image": "media/BJ-3A/images/friend.jpg",
-          "form": "复数 friends"
+          "form": "复数 friends",
+          "collocation": "my best friend::我最好的朋友\nmake friends::交朋友",
+          "confusable": "Friday::星期五（开头像）"
         },
         {
           "id": "BJ-3A-u1-help",
@@ -538,7 +572,9 @@
           "audio_uk": "media/BJ-3A/audio/help-uk.mp3",
           "audio_us": "media/BJ-3A/audio/help-us.mp3",
           "image": "media/BJ-3A/images/help.jpg",
-          "form": "三单 helps\n过去式 helped\n现在分词 helping"
+          "form": "三单 helps\n过去式 helped\n现在分词 helping",
+          "collocation": "help me::帮帮我\nhelp my mum::帮我妈妈",
+          "confusable": "hope::希望（help 是帮忙）"
         },
         {
           "id": "BJ-3A-u1-evening",
@@ -567,7 +603,9 @@
           "audio_uk": "media/BJ-3A/audio/evening-uk.mp3",
           "audio_us": "media/BJ-3A/audio/evening-us.mp3",
           "image": "media/BJ-3A/images/evening.jpg",
-          "form": "复数 evenings"
+          "form": "复数 evenings",
+          "collocation": "good evening::晚上好\nin the evening::在晚上",
+          "confusable": "morning::早上（evening 是晚上）"
         },
         {
           "id": "BJ-3A-u1-night",
@@ -596,7 +634,9 @@
           "audio_uk": "media/BJ-3A/audio/night-uk.mp3",
           "audio_us": "media/BJ-3A/audio/night-us.mp3",
           "image": "media/BJ-3A/images/night.jpg",
-          "form": "复数 nights"
+          "form": "复数 nights",
+          "collocation": "good night::晚安\nat night::在夜里",
+          "confusable": "evening::傍晚（night 更晚）"
         },
         {
           "id": "BJ-3A-u1-class",
@@ -625,7 +665,9 @@
           "audio_uk": "media/BJ-3A/audio/class-uk.mp3",
           "audio_us": "media/BJ-3A/audio/class-us.mp3",
           "image": "media/BJ-3A/images/class.jpg",
-          "form": "复数 classes"
+          "form": "复数 classes",
+          "collocation": "in class::上课时\nour class::我们班",
+          "confusable": "glass::玻璃杯（class 是班）"
         },
         {
           "id": "BJ-3A-u1-there",
@@ -654,7 +696,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/there-uk.mp3",
           "audio_us": "media/BJ-3A/audio/there-us.mp3",
-          "image": "media/BJ-3A/images/there.jpg"
+          "image": "media/BJ-3A/images/there.jpg",
+          "collocation": "over there::在那边\nthere are five books::有五本书",
+          "confusable": "their::他们的（读音像）"
         },
         {
           "id": "BJ-3A-u1-hen",
@@ -683,7 +727,9 @@
           "audio_uk": "media/BJ-3A/audio/hen-uk.mp3",
           "audio_us": "media/BJ-3A/audio/hen-us.mp3",
           "image": "media/BJ-3A/images/hen.jpg",
-          "form": "复数 hens"
+          "form": "复数 hens",
+          "collocation": "a brown hen::一只棕色的母鸡\nhens lay eggs::母鸡下蛋",
+          "confusable": "pen::钢笔（读音像）"
         },
         {
           "id": "BJ-3A-u1-sheep",
@@ -712,7 +758,9 @@
           "audio_uk": "media/BJ-3A/audio/sheep-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sheep-us.mp3",
           "image": "media/BJ-3A/images/sheep.jpg",
-          "form": "复数 sheep"
+          "form": "复数 sheep",
+          "collocation": "a white sheep::一只白绵羊\ntwo sheep::两只绵羊",
+          "confusable": "ship::轮船（读音像）"
         },
         {
           "id": "BJ-3A-u1-goodbye",
@@ -740,7 +788,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/goodbye-uk.mp3",
           "audio_us": "media/BJ-3A/audio/goodbye-us.mp3",
-          "image": "media/BJ-3A/images/goodbye.jpg"
+          "image": "media/BJ-3A/images/goodbye.jpg",
+          "collocation": "goodbye, Mum::再见，妈妈\nsay goodbye::说再见",
+          "confusable": "good night::晚安（goodbye 是再见）"
         },
         {
           "id": "BJ-3A-u1-tall",
@@ -769,7 +819,9 @@
           "audio_uk": "media/BJ-3A/audio/tall-uk.mp3",
           "audio_us": "media/BJ-3A/audio/tall-us.mp3",
           "image": "media/BJ-3A/images/tall.jpg",
-          "form": "比较级 taller\n最高级 tallest"
+          "form": "比较级 taller\n最高级 tallest",
+          "collocation": "a tall boy::一个高个子男孩\ntall trees::高高的树",
+          "confusable": "short::矮的（一对反义）"
         },
         {
           "id": "BJ-3A-u1-show",
@@ -800,7 +852,9 @@
           "audio_uk": "media/BJ-3A/audio/show-uk.mp3",
           "audio_us": "media/BJ-3A/audio/show-us.mp3",
           "image": "media/BJ-3A/images/show.jpg",
-          "form": "三单 shows\n过去式 showed\n现在分词 showing"
+          "form": "三单 shows\n过去式 showed\n现在分词 showing",
+          "collocation": "show me::给我看看\nshow your photo::给大家看照片",
+          "confusable": "shoe::鞋（读音像）"
         },
         {
           "id": "BJ-3A-u1-everywhere",
@@ -829,7 +883,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/everywhere-uk.mp3",
           "audio_us": "media/BJ-3A/audio/everywhere-us.mp3",
-          "image": "media/BJ-3A/images/everywhere.jpg"
+          "image": "media/BJ-3A/images/everywhere.jpg",
+          "collocation": "flowers everywhere::到处是花\nlook everywhere::到处找",
+          "confusable": "everyone::每个人（everywhere 是到处）"
         },
         {
           "id": "BJ-3A-u1-brother",
@@ -858,7 +914,9 @@
           "audio_uk": "media/BJ-3A/audio/brother-uk.mp3",
           "audio_us": "media/BJ-3A/audio/brother-us.mp3",
           "image": "media/BJ-3A/images/brother.jpg",
-          "form": "复数 brothers"
+          "form": "复数 brothers",
+          "collocation": "my brother::我哥哥\nbig brother::大哥哥",
+          "confusable": "sister::姐妹（brother 是兄弟）"
         },
         {
           "id": "BJ-3A-u1-she",
@@ -886,7 +944,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/she-uk.mp3",
           "audio_us": "media/BJ-3A/audio/she-us.mp3",
-          "image": "media/BJ-3A/images/she.jpg"
+          "image": "media/BJ-3A/images/she.jpg",
+          "collocation": "she is my mum::她是我妈妈\nshe likes cats::她喜欢猫",
+          "confusable": "he::他（she 是她）"
         },
         {
           "id": "BJ-3A-u1-teacher",
@@ -915,7 +975,9 @@
           "audio_uk": "media/BJ-3A/audio/teacher-uk.mp3",
           "audio_us": "media/BJ-3A/audio/teacher-us.mp3",
           "image": "media/BJ-3A/images/teacher.jpg",
-          "form": "复数 teachers"
+          "form": "复数 teachers",
+          "collocation": "my English teacher::我的英语老师\na kind teacher::一位和善的老师",
+          "confusable": "doctor::医生（teacher 是老师）"
         }
       ]
     },
@@ -950,7 +1012,9 @@
           "audio_uk": "media/BJ-3A/audio/new-uk.mp3",
           "audio_us": "media/BJ-3A/audio/new-us.mp3",
           "image": "media/BJ-3A/images/new.jpg",
-          "form": "比较级 newer\n最高级 newest"
+          "form": "比较级 newer\n最高级 newest",
+          "collocation": "a new book::一本新书\nnew shoes::新鞋",
+          "confusable": "old::旧的（一对反义）"
         },
         {
           "id": "BJ-3A-u2-many",
@@ -979,7 +1043,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/many-uk.mp3",
           "audio_us": "media/BJ-3A/audio/many-us.mp3",
-          "image": "media/BJ-3A/images/many.jpg"
+          "image": "media/BJ-3A/images/many.jpg",
+          "collocation": "many books::许多书\nhow many::多少",
+          "confusable": "much::许多（many 数得清）"
         },
         {
           "id": "BJ-3A-u2-one",
@@ -1007,7 +1073,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/one-uk.mp3",
           "audio_us": "media/BJ-3A/audio/one-us.mp3",
-          "image": "media/BJ-3A/images/one.jpg"
+          "image": "media/BJ-3A/images/one.jpg",
+          "collocation": "one apple::一个苹果\none to ten::一到十",
+          "confusable": "on::在…上面（读音像）"
         },
         {
           "id": "BJ-3A-u2-two",
@@ -1035,7 +1103,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/two-uk.mp3",
           "audio_us": "media/BJ-3A/audio/two-us.mp3",
-          "image": "media/BJ-3A/images/two.jpg"
+          "image": "media/BJ-3A/images/two.jpg",
+          "collocation": "two cats::两只猫\ntwo and two::二加二",
+          "confusable": "too::也（读音一样）"
         },
         {
           "id": "BJ-3A-u2-three",
@@ -1063,7 +1133,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/three-uk.mp3",
           "audio_us": "media/BJ-3A/audio/three-us.mp3",
-          "image": "media/BJ-3A/images/three.jpg"
+          "image": "media/BJ-3A/images/three.jpg",
+          "collocation": "three birds::三只鸟\nthree books::三本书",
+          "confusable": "tree::树（读音像）"
         },
         {
           "id": "BJ-3A-u2-six",
@@ -1091,7 +1163,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/six-uk.mp3",
           "audio_us": "media/BJ-3A/audio/six-us.mp3",
-          "image": "media/BJ-3A/images/six.jpg"
+          "image": "media/BJ-3A/images/six.jpg",
+          "collocation": "six pens::六支笔\nsix o'clock::六点钟",
+          "confusable": "sit::坐（读音像）"
         },
         {
           "id": "BJ-3A-u2-pencil",
@@ -1120,7 +1194,9 @@
           "audio_uk": "media/BJ-3A/audio/pencil-uk.mp3",
           "audio_us": "media/BJ-3A/audio/pencil-us.mp3",
           "image": "media/BJ-3A/images/pencil.jpg",
-          "form": "复数 pencils"
+          "form": "复数 pencils",
+          "collocation": "a red pencil::一支红铅笔\npencil box::铅笔盒",
+          "confusable": "pen::钢笔（pencil 是铅笔）"
         },
         {
           "id": "BJ-3A-u2-old",
@@ -1150,7 +1226,9 @@
           "audio_uk": "media/BJ-3A/audio/old-uk.mp3",
           "audio_us": "media/BJ-3A/audio/old-us.mp3",
           "image": "media/BJ-3A/images/old.jpg",
-          "form": "比较级 older\n最高级 oldest"
+          "form": "比较级 older\n最高级 oldest",
+          "collocation": "an old man::一位老人\nold books::旧书",
+          "confusable": "new::新的（一对反义）"
         },
         {
           "id": "BJ-3A-u2-seven",
@@ -1178,7 +1256,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/seven-uk.mp3",
           "audio_us": "media/BJ-3A/audio/seven-us.mp3",
-          "image": "media/BJ-3A/images/seven.jpg"
+          "image": "media/BJ-3A/images/seven.jpg",
+          "collocation": "seven days::七天\nseven cats::七只猫",
+          "confusable": "eleven::十一（多一个 e）"
         },
         {
           "id": "BJ-3A-u2-eight",
@@ -1206,7 +1286,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/eight-uk.mp3",
           "audio_us": "media/BJ-3A/audio/eight-us.mp3",
-          "image": "media/BJ-3A/images/eight.jpg"
+          "image": "media/BJ-3A/images/eight.jpg",
+          "collocation": "eight books::八本书\neight o'clock::八点",
+          "confusable": "ate::吃了（读音一样）"
         },
         {
           "id": "BJ-3A-u2-nine",
@@ -1234,7 +1316,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/nine-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nine-us.mp3",
-          "image": "media/BJ-3A/images/nine.jpg"
+          "image": "media/BJ-3A/images/nine.jpg",
+          "collocation": "nine pens::九支笔\nnine years old::九岁",
+          "confusable": "nineteen::十九（多一个 teen）"
         },
         {
           "id": "BJ-3A-u2-yes",
@@ -1263,7 +1347,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/yes-uk.mp3",
           "audio_us": "media/BJ-3A/audio/yes-us.mp3",
-          "image": "media/BJ-3A/images/yes.jpg"
+          "image": "media/BJ-3A/images/yes.jpg",
+          "collocation": "yes, please::好的，请\nsay yes::说好",
+          "confusable": "no::不（一对反义）"
         },
         {
           "id": "BJ-3A-u2-sit",
@@ -1292,7 +1378,9 @@
           "audio_uk": "media/BJ-3A/audio/sit-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sit-us.mp3",
           "image": "media/BJ-3A/images/sit.jpg",
-          "form": "三单 sits\n过去式 sat\n现在分词 sitting"
+          "form": "三单 sits\n过去式 sat\n现在分词 sitting",
+          "collocation": "sit down::坐下\nsit here::坐这儿",
+          "confusable": "seat::座位（sit 是坐）"
         },
         {
           "id": "BJ-3A-u2-four",
@@ -1320,7 +1408,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/four-uk.mp3",
           "audio_us": "media/BJ-3A/audio/four-us.mp3",
-          "image": "media/BJ-3A/images/four.jpg"
+          "image": "media/BJ-3A/images/four.jpg",
+          "collocation": "four dogs::四只狗\nfour o'clock::四点钟",
+          "confusable": "for::为了（读音一样）"
         },
         {
           "id": "BJ-3A-u2-five",
@@ -1348,7 +1438,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/five-uk.mp3",
           "audio_us": "media/BJ-3A/audio/five-us.mp3",
-          "image": "media/BJ-3A/images/five.jpg"
+          "image": "media/BJ-3A/images/five.jpg",
+          "collocation": "five fingers::五个手指\nfive books::五本书",
+          "confusable": "four::四（差一个字母）"
         },
         {
           "id": "BJ-3A-u2-basketball",
@@ -1377,7 +1469,9 @@
           "audio_uk": "media/BJ-3A/audio/basketball-uk.mp3",
           "audio_us": "media/BJ-3A/audio/basketball-us.mp3",
           "image": "media/BJ-3A/images/basketball.jpg",
-          "form": "复数 basketballs"
+          "form": "复数 basketballs",
+          "collocation": "play basketball::打篮球\na new basketball::一个新篮球",
+          "confusable": "football::足球（basketball 是篮球）"
         },
         {
           "id": "BJ-3A-u2-ten",
@@ -1405,7 +1499,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/ten-uk.mp3",
           "audio_us": "media/BJ-3A/audio/ten-us.mp3",
-          "image": "media/BJ-3A/images/ten.jpg"
+          "image": "media/BJ-3A/images/ten.jpg",
+          "collocation": "ten fingers::十个手指\nten books::十本书",
+          "confusable": "then::然后（读音像）"
         },
         {
           "id": "BJ-3A-u2-eleven",
@@ -1433,7 +1529,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/eleven-uk.mp3",
           "audio_us": "media/BJ-3A/audio/eleven-us.mp3",
-          "image": "media/BJ-3A/images/eleven.jpg"
+          "image": "media/BJ-3A/images/eleven.jpg",
+          "collocation": "eleven kids::十一个孩子\neleven o'clock::十一点",
+          "confusable": "seven::七（开头多一个 e）"
         },
         {
           "id": "BJ-3A-u2-twelve",
@@ -1461,7 +1559,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/twelve-uk.mp3",
           "audio_us": "media/BJ-3A/audio/twelve-us.mp3",
-          "image": "media/BJ-3A/images/twelve.jpg"
+          "image": "media/BJ-3A/images/twelve.jpg",
+          "collocation": "twelve months::十二个月\ntwelve eggs::十二个鸡蛋",
+          "confusable": "twenty::二十（twelve 是十二）"
         },
         {
           "id": "BJ-3A-u2-star",
@@ -1490,7 +1590,9 @@
           "audio_uk": "media/BJ-3A/audio/star-uk.mp3",
           "audio_us": "media/BJ-3A/audio/star-us.mp3",
           "image": "media/BJ-3A/images/star.jpg",
-          "form": "复数 stars"
+          "form": "复数 stars",
+          "collocation": "a yellow star::一颗黄色的星\nstars at night::夜里的星星",
+          "confusable": "start::开始（star 是星）"
         },
         {
           "id": "BJ-3A-u2-thirteen",
@@ -1518,7 +1620,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/thirteen-uk.mp3",
           "audio_us": "media/BJ-3A/audio/thirteen-us.mp3",
-          "image": "media/BJ-3A/images/thirteen.jpg"
+          "image": "media/BJ-3A/images/thirteen.jpg",
+          "collocation": "thirteen books::十三本书\nthirteen kids::十三个孩子",
+          "confusable": "thirty::三十（thirteen 是十三）"
         },
         {
           "id": "BJ-3A-u2-fourteen",
@@ -1546,7 +1650,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/fourteen-uk.mp3",
           "audio_us": "media/BJ-3A/audio/fourteen-us.mp3",
-          "image": "media/BJ-3A/images/fourteen.jpg"
+          "image": "media/BJ-3A/images/fourteen.jpg",
+          "collocation": "fourteen days::十四天\nfourteen pens::十四支笔",
+          "confusable": "forty::四十（fourteen 是十四）"
         },
         {
           "id": "BJ-3A-u2-great",
@@ -1577,7 +1683,9 @@
           "audio_uk": "media/BJ-3A/audio/great-uk.mp3",
           "audio_us": "media/BJ-3A/audio/great-us.mp3",
           "image": "media/BJ-3A/images/great.jpg",
-          "form": "比较级 greater\n最高级 greatest"
+          "form": "比较级 greater\n最高级 greatest",
+          "collocation": "great job::干得好\na great day::很棒的一天",
+          "confusable": "green::绿色的（读音像）"
         },
         {
           "id": "BJ-3A-u2-fifteen",
@@ -1605,7 +1713,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/fifteen-uk.mp3",
           "audio_us": "media/BJ-3A/audio/fifteen-us.mp3",
-          "image": "media/BJ-3A/images/fifteen.jpg"
+          "image": "media/BJ-3A/images/fifteen.jpg",
+          "collocation": "fifteen kids::十五个孩子\nfifteen minutes::十五分钟",
+          "confusable": "fifty::五十（fifteen 是十五）"
         }
       ]
     },
@@ -1640,7 +1750,9 @@
           "audio_uk": "media/BJ-3A/audio/panda-uk.mp3",
           "audio_us": "media/BJ-3A/audio/panda-us.mp3",
           "image": "media/BJ-3A/images/panda.jpg",
-          "form": "复数 pandas"
+          "form": "复数 pandas",
+          "collocation": "a cute panda::一只可爱的熊猫\npandas eat bamboo::熊猫吃竹子",
+          "confusable": "bear::熊（熊猫长得像熊）"
         },
         {
           "id": "BJ-3A-u3-family",
@@ -1669,7 +1781,9 @@
           "audio_uk": "media/BJ-3A/audio/family-uk.mp3",
           "audio_us": "media/BJ-3A/audio/family-us.mp3",
           "image": "media/BJ-3A/images/family.jpg",
-          "form": "复数 families"
+          "form": "复数 families",
+          "collocation": "my family::我的家人\na big family::一个大家庭",
+          "confusable": "friend::朋友（家人不是朋友）"
         },
         {
           "id": "BJ-3A-u3-duck",
@@ -1698,7 +1812,9 @@
           "audio_uk": "media/BJ-3A/audio/duck-uk.mp3",
           "audio_us": "media/BJ-3A/audio/duck-us.mp3",
           "image": "media/BJ-3A/images/duck.jpg",
-          "form": "复数 ducks"
+          "form": "复数 ducks",
+          "collocation": "a little duck::一只小鸭子\nducks swim::鸭子游泳",
+          "confusable": "hen::母鸡（duck 是鸭子）"
         },
         {
           "id": "BJ-3A-u3-cow",
@@ -1727,7 +1843,9 @@
           "audio_uk": "media/BJ-3A/audio/cow-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cow-us.mp3",
           "image": "media/BJ-3A/images/cow.jpg",
-          "form": "复数 cows"
+          "form": "复数 cows",
+          "collocation": "a black and white cow::一头黑白奶牛\ncows give milk::奶牛产奶",
+          "confusable": "how::怎样（读音像）"
         },
         {
           "id": "BJ-3A-u3-horse",
@@ -1756,7 +1874,9 @@
           "audio_uk": "media/BJ-3A/audio/horse-uk.mp3",
           "audio_us": "media/BJ-3A/audio/horse-us.mp3",
           "image": "media/BJ-3A/images/horse.jpg",
-          "form": "复数 horses"
+          "form": "复数 horses",
+          "collocation": "a fast horse::一匹快马\nride a horse::骑马",
+          "confusable": "house::房子（读音像）"
         },
         {
           "id": "BJ-3A-u3-cute",
@@ -1785,7 +1905,9 @@
           "audio_uk": "media/BJ-3A/audio/cute-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cute-us.mp3",
           "image": "media/BJ-3A/images/cute.jpg",
-          "form": "比较级 cuter\n最高级 cutest"
+          "form": "比较级 cuter\n最高级 cutest",
+          "collocation": "a cute cat::一只可爱的猫\nso cute::好可爱",
+          "confusable": "cut::切（cute 是可爱）"
         },
         {
           "id": "BJ-3A-u3-that",
@@ -1814,7 +1936,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/that-uk.mp3",
           "audio_us": "media/BJ-3A/audio/that-us.mp3",
-          "image": "media/BJ-3A/images/that.jpg"
+          "image": "media/BJ-3A/images/that.jpg",
+          "collocation": "that is a panda::那是一只熊猫\nthat book::那本书",
+          "confusable": "this::这个（that 是那个）"
         },
         {
           "id": "BJ-3A-u3-big",
@@ -1843,7 +1967,9 @@
           "audio_uk": "media/BJ-3A/audio/big-uk.mp3",
           "audio_us": "media/BJ-3A/audio/big-us.mp3",
           "image": "media/BJ-3A/images/big.jpg",
-          "form": "比较级 bigger\n最高级 biggest"
+          "form": "比较级 bigger\n最高级 biggest",
+          "collocation": "a big elephant::一头大象\nbig eyes::大眼睛",
+          "confusable": "small::小的（一对反义）"
         },
         {
           "id": "BJ-3A-u3-elephant",
@@ -1872,7 +1998,9 @@
           "audio_uk": "media/BJ-3A/audio/elephant-uk.mp3",
           "audio_us": "media/BJ-3A/audio/elephant-us.mp3",
           "image": "media/BJ-3A/images/elephant.jpg",
-          "form": "复数 elephants"
+          "form": "复数 elephants",
+          "collocation": "a big elephant::一头大象\nan elephant's nose::大象的鼻子",
+          "confusable": "panda::熊猫（鼻子长短不同）"
         },
         {
           "id": "BJ-3A-u3-ear",
@@ -1901,7 +2029,9 @@
           "audio_uk": "media/BJ-3A/audio/ear-uk.mp3",
           "audio_us": "media/BJ-3A/audio/ear-us.mp3",
           "image": "media/BJ-3A/images/ear.jpg",
-          "form": "复数 ears"
+          "form": "复数 ears",
+          "collocation": "two ears::两只耳朵\na rabbit's ear::兔子的耳朵",
+          "confusable": "hear::听见（读音一样）"
         },
         {
           "id": "BJ-3A-u3-long",
@@ -1930,7 +2060,9 @@
           "audio_uk": "media/BJ-3A/audio/long-uk.mp3",
           "audio_us": "media/BJ-3A/audio/long-us.mp3",
           "image": "media/BJ-3A/images/long.jpg",
-          "form": "比较级 longer\n最高级 longest"
+          "form": "比较级 longer\n最高级 longest",
+          "collocation": "a long nose::长鼻子\nlong hair::长头发",
+          "confusable": "short::短的（一对反义）"
         },
         {
           "id": "BJ-3A-u3-nose",
@@ -1959,7 +2091,9 @@
           "audio_uk": "media/BJ-3A/audio/nose-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nose-us.mp3",
           "image": "media/BJ-3A/images/nose.jpg",
-          "form": "复数 noses"
+          "form": "复数 noses",
+          "collocation": "a red nose::红鼻子\ntouch your nose::摸摸鼻子",
+          "confusable": "noise::噪音（读音像）"
         },
         {
           "id": "BJ-3A-u3-lion",
@@ -1988,7 +2122,9 @@
           "audio_uk": "media/BJ-3A/audio/lion-uk.mp3",
           "audio_us": "media/BJ-3A/audio/lion-us.mp3",
           "image": "media/BJ-3A/images/lion.jpg",
-          "form": "复数 lions"
+          "form": "复数 lions",
+          "collocation": "a big lion::一头大狮子\nthe lion is strong::狮子很强壮",
+          "confusable": "line::线（读音像）"
         },
         {
           "id": "BJ-3A-u3-tiger",
@@ -2017,7 +2153,9 @@
           "audio_uk": "media/BJ-3A/audio/tiger-uk.mp3",
           "audio_us": "media/BJ-3A/audio/tiger-us.mp3",
           "image": "media/BJ-3A/images/tiger.jpg",
-          "form": "复数 tigers"
+          "form": "复数 tigers",
+          "collocation": "a tiger's tail::老虎的尾巴\ntigers run fast::老虎跑得快",
+          "confusable": "lion::狮子（老虎有条纹）"
         },
         {
           "id": "BJ-3A-u3-cat",
@@ -2046,7 +2184,9 @@
           "audio_uk": "media/BJ-3A/audio/cat-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cat-us.mp3",
           "image": "media/BJ-3A/images/cat.jpg",
-          "form": "复数 cats"
+          "form": "复数 cats",
+          "collocation": "a fat cat::一只肥猫\ncats like fish::猫爱吃鱼",
+          "confusable": "hat::帽子（读音像）"
         },
         {
           "id": "BJ-3A-u3-bird",
@@ -2075,7 +2215,9 @@
           "audio_uk": "media/BJ-3A/audio/bird-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bird-us.mp3",
           "image": "media/BJ-3A/images/bird.jpg",
-          "form": "复数 birds"
+          "form": "复数 birds",
+          "collocation": "a little bird::一只小鸟\nbirds sing::鸟在唱歌",
+          "confusable": "girl::女孩（读音像）"
         },
         {
           "id": "BJ-3A-u3-take care of",
@@ -2133,7 +2275,9 @@
           "audio_uk": "media/BJ-3A/audio/pet-uk.mp3",
           "audio_us": "media/BJ-3A/audio/pet-us.mp3",
           "image": "media/BJ-3A/images/pet.jpg",
-          "form": "复数 pets"
+          "form": "复数 pets",
+          "collocation": "a pet dog::一只宠物狗\nmy pet::我的宠物",
+          "confusable": "pot::锅（读音像）"
         },
         {
           "id": "BJ-3A-u3-tail",
@@ -2162,7 +2306,9 @@
           "audio_uk": "media/BJ-3A/audio/tail-uk.mp3",
           "audio_us": "media/BJ-3A/audio/tail-us.mp3",
           "image": "media/BJ-3A/images/tail.jpg",
-          "form": "复数 tails"
+          "form": "复数 tails",
+          "collocation": "a long tail::长尾巴\na dog's tail::狗的尾巴",
+          "confusable": "tall::高的（读音像）"
         },
         {
           "id": "BJ-3A-u3-beautiful",
@@ -2191,7 +2337,9 @@
           "audio_uk": "media/BJ-3A/audio/beautiful-uk.mp3",
           "audio_us": "media/BJ-3A/audio/beautiful-us.mp3",
           "image": "media/BJ-3A/images/beautiful.jpg",
-          "form": "比较级 more beautiful\n最高级 most beautiful"
+          "form": "比较级 more beautiful\n最高级 most beautiful",
+          "collocation": "a beautiful bird::一只美丽的鸟\nbeautiful flowers::美丽的花",
+          "confusable": "ugly::丑的（一对反义）"
         },
         {
           "id": "BJ-3A-u3-neck",
@@ -2220,7 +2368,9 @@
           "audio_uk": "media/BJ-3A/audio/neck-uk.mp3",
           "audio_us": "media/BJ-3A/audio/neck-us.mp3",
           "image": "media/BJ-3A/images/neck.jpg",
-          "form": "复数 necks"
+          "form": "复数 necks",
+          "collocation": "a long neck::长脖子\na giraffe's neck::长颈鹿的脖子",
+          "confusable": "next::下一个（读音像）"
         },
         {
           "id": "BJ-3A-u3-arm",
@@ -2250,7 +2400,9 @@
           "audio_uk": "media/BJ-3A/audio/arm-uk.mp3",
           "audio_us": "media/BJ-3A/audio/arm-us.mp3",
           "image": "media/BJ-3A/images/arm.jpg",
-          "form": "复数 arms"
+          "form": "复数 arms",
+          "collocation": "my left arm::我的左胳膊\ntwo arms::两条胳膊",
+          "confusable": "leg::腿（arm 是胳膊）"
         },
         {
           "id": "BJ-3A-u3-wing",
@@ -2279,7 +2431,9 @@
           "audio_uk": "media/BJ-3A/audio/wing-uk.mp3",
           "audio_us": "media/BJ-3A/audio/wing-us.mp3",
           "image": "media/BJ-3A/images/wing.jpg",
-          "form": "复数 wings"
+          "form": "复数 wings",
+          "collocation": "a bird's wing::鸟的翅膀\ntwo wings::两只翅膀",
+          "confusable": "wind::风（读音像）"
         },
         {
           "id": "BJ-3A-u3-bear",
@@ -2308,7 +2462,9 @@
           "audio_uk": "media/BJ-3A/audio/bear-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bear-us.mp3",
           "image": "media/BJ-3A/images/bear.jpg",
-          "form": "复数 bears"
+          "form": "复数 bears",
+          "collocation": "a big bear::一只大熊\na bear likes honey::熊爱吃蜂蜜",
+          "confusable": "pear::梨（读音像）"
         }
       ]
     },
@@ -2343,7 +2499,9 @@
           "audio_uk": "media/BJ-3A/audio/school-uk.mp3",
           "audio_us": "media/BJ-3A/audio/school-us.mp3",
           "image": "media/BJ-3A/images/school.jpg",
-          "form": "复数 schools"
+          "form": "复数 schools",
+          "collocation": "go to school::去上学\nour school::我们的学校",
+          "confusable": "class::班级（school 是学校）"
         },
         {
           "id": "BJ-3A-u4-can",
@@ -2373,7 +2531,9 @@
           "audio_uk": "media/BJ-3A/audio/can-uk.mp3",
           "audio_us": "media/BJ-3A/audio/can-us.mp3",
           "image": "media/BJ-3A/images/can.jpg",
-          "form": "三单 cans\n过去式 could\n现在分词 canning"
+          "form": "三单 cans\n过去式 could\n现在分词 canning",
+          "collocation": "I can swim::我会游泳\ncan you dance::你会跳舞吗",
+          "confusable": "car::汽车（can 是会）"
         },
         {
           "id": "BJ-3A-u4-do",
@@ -2404,7 +2564,9 @@
           "audio_uk": "media/BJ-3A/audio/do-uk.mp3",
           "audio_us": "media/BJ-3A/audio/do-us.mp3",
           "image": "media/BJ-3A/images/do.jpg",
-          "form": "三单 does\n过去式 did\n现在分词 doing"
+          "form": "三单 does\n过去式 did\n现在分词 doing",
+          "collocation": "do your homework::做作业\nwhat do you do::你做什么",
+          "confusable": "go::去（do 是做）"
         },
         {
           "id": "BJ-3A-u4-dance",
@@ -2434,7 +2596,9 @@
           "audio_uk": "media/BJ-3A/audio/dance-uk.mp3",
           "audio_us": "media/BJ-3A/audio/dance-us.mp3",
           "image": "media/BJ-3A/images/dance.jpg",
-          "form": "三单 dances\n过去式 danced\n现在分词 dancing"
+          "form": "三单 dances\n过去式 danced\n现在分词 dancing",
+          "collocation": "dance well::跳舞跳得好\nlet's dance::我们跳舞吧",
+          "confusable": "dancer::舞者（dance 是跳舞）"
         },
         {
           "id": "BJ-3A-u4-play",
@@ -2465,7 +2629,9 @@
           "audio_uk": "media/BJ-3A/audio/play-uk.mp3",
           "audio_us": "media/BJ-3A/audio/play-us.mp3",
           "image": "media/BJ-3A/images/play.jpg",
-          "form": "三单 plays\n过去式 played\n现在分词 playing"
+          "form": "三单 plays\n过去式 played\n现在分词 playing",
+          "collocation": "play football::踢足球\nplay the piano::弹钢琴",
+          "confusable": "player::球员（play 是玩）"
         },
         {
           "id": "BJ-3A-u4-piano",
@@ -2494,7 +2660,9 @@
           "audio_uk": "media/BJ-3A/audio/piano-uk.mp3",
           "audio_us": "media/BJ-3A/audio/piano-us.mp3",
           "image": "media/BJ-3A/images/piano.jpg",
-          "form": "复数 pianos"
+          "form": "复数 pianos",
+          "collocation": "play the piano::弹钢琴\na black piano::一架黑钢琴",
+          "confusable": "photo::照片（读音像）"
         },
         {
           "id": "BJ-3A-u4-sing",
@@ -2523,7 +2691,9 @@
           "audio_uk": "media/BJ-3A/audio/sing-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sing-us.mp3",
           "image": "media/BJ-3A/images/sing.jpg",
-          "form": "三单 sings\n过去式 sang\n现在分词 singing"
+          "form": "三单 sings\n过去式 sang\n现在分词 singing",
+          "collocation": "sing a song::唱首歌\nsing well::唱歌唱得好",
+          "confusable": "swim::游泳（sing 是唱）"
         },
         {
           "id": "BJ-3A-u4-we",
@@ -2551,7 +2721,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/we-uk.mp3",
           "audio_us": "media/BJ-3A/audio/we-us.mp3",
-          "image": "media/BJ-3A/images/we.jpg"
+          "image": "media/BJ-3A/images/we.jpg",
+          "collocation": "we are friends::我们是朋友\nwe like music::我们喜欢音乐",
+          "confusable": "me::我（we 是我们）"
         },
         {
           "id": "BJ-3A-u4-ping-pong",
@@ -2580,7 +2752,9 @@
           "audio_uk": "media/BJ-3A/audio/ping_pong-uk.mp3",
           "audio_us": "media/BJ-3A/audio/ping_pong-us.mp3",
           "image": "media/BJ-3A/images/ping_pong.jpg",
-          "form": "复数 ping-pongs"
+          "form": "复数 ping-pongs",
+          "collocation": "play ping-pong::打乒乓球\na ping-pong ball::一个乒乓球",
+          "confusable": "basketball::篮球（球拍不一样）"
         },
         {
           "id": "BJ-3A-u4-let",
@@ -2610,7 +2784,9 @@
           "audio_uk": "media/BJ-3A/audio/let-uk.mp3",
           "audio_us": "media/BJ-3A/audio/let-us.mp3",
           "image": "media/BJ-3A/images/let.jpg",
-          "form": "三单 lets\n过去式 let\n现在分词 letting"
+          "form": "三单 lets\n过去式 let\n现在分词 letting",
+          "collocation": "let me help::让我来帮忙\nlet's go::我们走吧",
+          "confusable": "net::网（读音像）"
         },
         {
           "id": "BJ-3A-u4-jump",
@@ -2639,7 +2815,9 @@
           "audio_uk": "media/BJ-3A/audio/jump-uk.mp3",
           "audio_us": "media/BJ-3A/audio/jump-us.mp3",
           "image": "media/BJ-3A/images/jump.jpg",
-          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping"
+          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping",
+          "collocation": "jump high::跳得高\njump rope::跳绳",
+          "confusable": "jeep::吉普车（读音像）"
         },
         {
           "id": "BJ-3A-u4-rope",
@@ -2669,7 +2847,9 @@
           "audio_uk": "media/BJ-3A/audio/rope-uk.mp3",
           "audio_us": "media/BJ-3A/audio/rope-us.mp3",
           "image": "media/BJ-3A/images/rope.jpg",
-          "form": "复数 ropes"
+          "form": "复数 ropes",
+          "collocation": "jump rope::跳绳\na long rope::一根长绳",
+          "confusable": "hope::希望（读音像）"
         },
         {
           "id": "BJ-3A-u4-no",
@@ -2699,7 +2879,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/no-uk.mp3",
           "audio_us": "media/BJ-3A/audio/no-us.mp3",
-          "image": "media/BJ-3A/images/no.jpg"
+          "image": "media/BJ-3A/images/no.jpg",
+          "collocation": "no, thanks::不用，谢谢\nthere is no milk::没有牛奶",
+          "confusable": "know::知道（读音一样）"
         },
         {
           "id": "BJ-3A-u4-easy",
@@ -2728,7 +2910,9 @@
           "audio_uk": "media/BJ-3A/audio/easy-uk.mp3",
           "audio_us": "media/BJ-3A/audio/easy-us.mp3",
           "image": "media/BJ-3A/images/easy.jpg",
-          "form": "比较级 easier\n最高级 easiest"
+          "form": "比较级 easier\n最高级 easiest",
+          "collocation": "very easy::很容易\nan easy question::一个简单的问题",
+          "confusable": "hard::难的（一对反义）"
         },
         {
           "id": "BJ-3A-u4-child",
@@ -2757,7 +2941,9 @@
           "audio_uk": "media/BJ-3A/audio/child-uk.mp3",
           "audio_us": "media/BJ-3A/audio/child-us.mp3",
           "image": "media/BJ-3A/images/child.jpg",
-          "form": "复数 children"
+          "form": "复数 children",
+          "collocation": "a happy child::一个快乐的孩子\nevery child::每个孩子",
+          "confusable": "children::孩子（复数）"
         },
         {
           "id": "BJ-3A-u4-our",
@@ -2785,7 +2971,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/our-uk.mp3",
           "audio_us": "media/BJ-3A/audio/our-us.mp3",
-          "image": "media/BJ-3A/images/our.jpg"
+          "image": "media/BJ-3A/images/our.jpg",
+          "collocation": "our class::我们班\nour teacher::我们的老师",
+          "confusable": "hour::一小时（读音一样）"
         },
         {
           "id": "BJ-3A-u4-clean",
@@ -2814,7 +3002,9 @@
           "audio_uk": "media/BJ-3A/audio/clean-uk.mp3",
           "audio_us": "media/BJ-3A/audio/clean-us.mp3",
           "image": "media/BJ-3A/images/clean.jpg",
-          "form": "比较级 cleaner\n最高级 cleanest"
+          "form": "比较级 cleaner\n最高级 cleanest",
+          "collocation": "clean the room::打扫房间\na clean desk::干净的书桌",
+          "confusable": "dirty::脏的（一对反义）"
         },
         {
           "id": "BJ-3A-u4-put",
@@ -2845,7 +3035,9 @@
           "audio_uk": "media/BJ-3A/audio/put-uk.mp3",
           "audio_us": "media/BJ-3A/audio/put-us.mp3",
           "image": "media/BJ-3A/images/put.jpg",
-          "form": "三单 puts\n过去式 put\n现在分词 putting"
+          "form": "三单 puts\n过去式 put\n现在分词 putting",
+          "collocation": "put it here::放这儿\nput on your coat::穿上外套",
+          "confusable": "cut::剪（put 是放）"
         },
         {
           "id": "BJ-3A-u4-sweep",
@@ -2874,7 +3066,9 @@
           "audio_uk": "media/BJ-3A/audio/sweep-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sweep-us.mp3",
           "image": "media/BJ-3A/images/sweep.jpg",
-          "form": "三单 sweeps\n过去式 swept\n现在分词 sweeping"
+          "form": "三单 sweeps\n过去式 swept\n现在分词 sweeping",
+          "collocation": "sweep the floor::扫地\nsweep the room::打扫房间",
+          "confusable": "sleep::睡觉（读音像）"
         },
         {
           "id": "BJ-3A-u4-floor",
@@ -2904,7 +3098,9 @@
           "audio_uk": "media/BJ-3A/audio/floor-uk.mp3",
           "audio_us": "media/BJ-3A/audio/floor-us.mp3",
           "image": "media/BJ-3A/images/floor.jpg",
-          "form": "复数 floors"
+          "form": "复数 floors",
+          "collocation": "on the floor::在地板上\nsweep the floor::扫地",
+          "confusable": "flower::花（读音像）"
         },
         {
           "id": "BJ-3A-u4-blackboard",
@@ -2933,7 +3129,9 @@
           "audio_uk": "media/BJ-3A/audio/blackboard-uk.mp3",
           "audio_us": "media/BJ-3A/audio/blackboard-us.mp3",
           "image": "media/BJ-3A/images/blackboard.jpg",
-          "form": "复数 blackboards"
+          "form": "复数 blackboards",
+          "collocation": "clean the blackboard::擦黑板\nlook at the blackboard::看黑板",
+          "confusable": "board::板子（blackboard 是黑板）"
         },
         {
           "id": "BJ-3A-u4-book",
@@ -2962,7 +3160,9 @@
           "audio_uk": "media/BJ-3A/audio/book-uk.mp3",
           "audio_us": "media/BJ-3A/audio/book-us.mp3",
           "image": "media/BJ-3A/images/book.jpg",
-          "form": "复数 books"
+          "form": "复数 books",
+          "collocation": "a story book::一本故事书\nread a book::看书",
+          "confusable": "look::看（读音像）"
         },
         {
           "id": "BJ-3A-u4-girl",
@@ -2991,7 +3191,9 @@
           "audio_uk": "media/BJ-3A/audio/girl-uk.mp3",
           "audio_us": "media/BJ-3A/audio/girl-us.mp3",
           "image": "media/BJ-3A/images/girl.jpg",
-          "form": "复数 girls"
+          "form": "复数 girls",
+          "collocation": "a little girl::一个小女孩\ntwo girls::两个女孩",
+          "confusable": "bird::鸟（读音像）"
         },
         {
           "id": "BJ-3A-u4-room",
@@ -3020,7 +3222,9 @@
           "audio_uk": "media/BJ-3A/audio/room-uk.mp3",
           "audio_us": "media/BJ-3A/audio/room-us.mp3",
           "image": "media/BJ-3A/images/room.jpg",
-          "form": "复数 rooms"
+          "form": "复数 rooms",
+          "collocation": "my room::我的房间\nclean the room::打扫房间",
+          "confusable": "moon::月亮（读音像）"
         },
         {
           "id": "BJ-3A-u4-wash",
@@ -3050,7 +3254,9 @@
           "audio_uk": "media/BJ-3A/audio/wash-uk.mp3",
           "audio_us": "media/BJ-3A/audio/wash-us.mp3",
           "image": "media/BJ-3A/images/wash.jpg",
-          "form": "三单 washes\n过去式 washed\n现在分词 washing"
+          "form": "三单 washes\n过去式 washed\n现在分词 washing",
+          "collocation": "wash my hands::洗手\nwash the dishes::洗碗",
+          "confusable": "watch::手表（读音像）"
         },
         {
           "id": "BJ-3A-u4-dish",
@@ -3080,7 +3286,9 @@
           "audio_uk": "media/BJ-3A/audio/dish-uk.mp3",
           "audio_us": "media/BJ-3A/audio/dish-us.mp3",
           "image": "media/BJ-3A/images/dish.jpg",
-          "form": "复数 dishes"
+          "form": "复数 dishes",
+          "collocation": "wash the dishes::洗碗\na clean dish::干净的盘子",
+          "confusable": "fish::鱼（读音像）"
         },
         {
           "id": "BJ-3A-u4-read",
@@ -3110,7 +3318,9 @@
           "audio_uk": "media/BJ-3A/audio/read-uk.mp3",
           "audio_us": "media/BJ-3A/audio/read-us.mp3",
           "image": "media/BJ-3A/images/read.jpg",
-          "form": "三单 reads\n过去式 read\n现在分词 reading"
+          "form": "三单 reads\n过去式 read\n现在分词 reading",
+          "collocation": "read a book::读书\nread to me::读给我听",
+          "confusable": "write::写（read 是读）"
         },
         {
           "id": "BJ-3A-u4-see",
@@ -3140,7 +3350,9 @@
           "audio_uk": "media/BJ-3A/audio/see-uk.mp3",
           "audio_us": "media/BJ-3A/audio/see-us.mp3",
           "image": "media/BJ-3A/images/see.jpg",
-          "form": "三单 sees\n过去式 saw\n现在分词 seeing"
+          "form": "三单 sees\n过去式 saw\n现在分词 seeing",
+          "collocation": "see a film::看电影\nI see::我明白了",
+          "confusable": "sea::大海（读音一样）"
         },
         {
           "id": "BJ-3A-u4-flower",
@@ -3169,7 +3381,9 @@
           "audio_uk": "media/BJ-3A/audio/flower-uk.mp3",
           "audio_us": "media/BJ-3A/audio/flower-us.mp3",
           "image": "media/BJ-3A/images/flower.jpg",
-          "form": "复数 flowers"
+          "form": "复数 flowers",
+          "collocation": "a red flower::一朵红花\nwater the flowers::浇花",
+          "confusable": "floor::地板（读音像）"
         },
         {
           "id": "BJ-3A-u4-singer",
@@ -3199,7 +3413,9 @@
           "audio_uk": "media/BJ-3A/audio/singer-uk.mp3",
           "audio_us": "media/BJ-3A/audio/singer-us.mp3",
           "image": "media/BJ-3A/images/singer.jpg",
-          "form": "复数 singers"
+          "form": "复数 singers",
+          "collocation": "a good singer::一位好歌手\nmy favourite singer::我喜欢的歌手",
+          "confusable": "song::歌曲（singer 是歌手）"
         },
         {
           "id": "BJ-3A-u4-doctor",
@@ -3228,7 +3444,9 @@
           "audio_uk": "media/BJ-3A/audio/doctor-uk.mp3",
           "audio_us": "media/BJ-3A/audio/doctor-us.mp3",
           "image": "media/BJ-3A/images/doctor.jpg",
-          "form": "复数 doctors"
+          "form": "复数 doctors",
+          "collocation": "see a doctor::看医生\na kind doctor::一位好心的医生",
+          "confusable": "teacher::老师（doctor 是医生）"
         }
       ]
     },
@@ -3264,7 +3482,9 @@
           "audio_uk": "media/BJ-3A/audio/black-uk.mp3",
           "audio_us": "media/BJ-3A/audio/black-us.mp3",
           "image": "media/BJ-3A/images/black.jpg",
-          "form": "比较级 blacker\n最高级 blackest"
+          "form": "比较级 blacker\n最高级 blackest",
+          "collocation": "a black cat::一只黑猫\nblack and white::黑色和白色",
+          "confusable": "white::白色（一对反义）"
         },
         {
           "id": "BJ-3A-u5-me",
@@ -3292,7 +3512,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/me-uk.mp3",
           "audio_us": "media/BJ-3A/audio/me-us.mp3",
-          "image": "media/BJ-3A/images/me.jpg"
+          "image": "media/BJ-3A/images/me.jpg",
+          "collocation": "look at me::看我\ngive it to me::给我",
+          "confusable": "my::我的（me 是宾格）"
         },
         {
           "id": "BJ-3A-u5-yellow",
@@ -3322,7 +3544,9 @@
           "audio_uk": "media/BJ-3A/audio/yellow-uk.mp3",
           "audio_us": "media/BJ-3A/audio/yellow-us.mp3",
           "image": "media/BJ-3A/images/yellow.jpg",
-          "form": "比较级 yellower\n最高级 yellowest"
+          "form": "比较级 yellower\n最高级 yellowest",
+          "collocation": "a yellow star::一颗黄色的星\nyellow flowers::黄色的花",
+          "confusable": "hello::你好（读音像）"
         },
         {
           "id": "BJ-3A-u5-bee",
@@ -3351,7 +3575,9 @@
           "audio_uk": "media/BJ-3A/audio/bee-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bee-us.mp3",
           "image": "media/BJ-3A/images/bee.jpg",
-          "form": "复数 bees"
+          "form": "复数 bees",
+          "collocation": "a busy bee::一只忙碌的蜜蜂\nbees like flowers::蜜蜂爱花",
+          "confusable": "be::是（读音一样）"
         },
         {
           "id": "BJ-3A-u5-blue",
@@ -3381,7 +3607,9 @@
           "audio_uk": "media/BJ-3A/audio/blue-uk.mp3",
           "audio_us": "media/BJ-3A/audio/blue-us.mp3",
           "image": "media/BJ-3A/images/blue.jpg",
-          "form": "比较级 bluer\n最高级 bluest"
+          "form": "比较级 bluer\n最高级 bluest",
+          "collocation": "a blue sky::蓝天\nblue eyes::蓝眼睛",
+          "confusable": "glue::胶水（读音像）"
         },
         {
           "id": "BJ-3A-u5-green",
@@ -3411,7 +3639,9 @@
           "audio_uk": "media/BJ-3A/audio/green-uk.mp3",
           "audio_us": "media/BJ-3A/audio/green-us.mp3",
           "image": "media/BJ-3A/images/green.jpg",
-          "form": "比较级 greener\n最高级 greenest"
+          "form": "比较级 greener\n最高级 greenest",
+          "collocation": "green leaves::绿叶\na green apple::一个青苹果",
+          "confusable": "great::很棒（读音像）"
         },
         {
           "id": "BJ-3A-u5-red",
@@ -3441,7 +3671,9 @@
           "audio_uk": "media/BJ-3A/audio/red-uk.mp3",
           "audio_us": "media/BJ-3A/audio/red-us.mp3",
           "image": "media/BJ-3A/images/red.jpg",
-          "form": "比较级 redder\n最高级 reddest"
+          "form": "比较级 redder\n最高级 reddest",
+          "collocation": "a red apple::一个红苹果\nred scarf::红领巾",
+          "confusable": "read::读（拼写多一个 a）"
         },
         {
           "id": "BJ-3A-u5-look",
@@ -3470,7 +3702,9 @@
           "audio_uk": "media/BJ-3A/audio/look-uk.mp3",
           "audio_us": "media/BJ-3A/audio/look-us.mp3",
           "image": "media/BJ-3A/images/look.jpg",
-          "form": "三单 looks\n过去式 looked\n现在分词 looking"
+          "form": "三单 looks\n过去式 looked\n现在分词 looking",
+          "collocation": "look at the sky::看天空\nlook here::看这儿",
+          "confusable": "book::书（读音像）"
         },
         {
           "id": "BJ-3A-u5-colour",
@@ -3499,7 +3733,9 @@
           "audio_uk": "media/BJ-3A/audio/colour-uk.mp3",
           "audio_us": "media/BJ-3A/audio/colour-us.mp3",
           "image": "media/BJ-3A/images/colour.jpg",
-          "form": "复数 colours"
+          "form": "复数 colours",
+          "collocation": "what colour::什么颜色\na bright colour::鲜亮的颜色",
+          "confusable": "color::美式写法，同 colour"
         },
         {
           "id": "BJ-3A-u5-mix",
@@ -3529,7 +3765,9 @@
           "audio_uk": "media/BJ-3A/audio/mix-uk.mp3",
           "audio_us": "media/BJ-3A/audio/mix-us.mp3",
           "image": "media/BJ-3A/images/mix.jpg",
-          "form": "三单 mixes\n过去式 mixed\n现在分词 mixing"
+          "form": "三单 mixes\n过去式 mixed\n现在分词 mixing",
+          "collocation": "mix red and blue::把红和蓝调在一起\nmix them up::把它们混在一起",
+          "confusable": "fix::修理（mix 是混合）"
         },
         {
           "id": "BJ-3A-u5-now",
@@ -3558,7 +3796,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/now-uk.mp3",
           "audio_us": "media/BJ-3A/audio/now-us.mp3",
-          "image": "media/BJ-3A/images/now.jpg"
+          "image": "media/BJ-3A/images/now.jpg",
+          "collocation": "do it now::现在就做\nright now::马上",
+          "confusable": "no::不（读音像）"
         },
         {
           "id": "BJ-3A-u5-orange",
@@ -3588,7 +3828,9 @@
           "audio_uk": "media/BJ-3A/audio/orange-uk.mp3",
           "audio_us": "media/BJ-3A/audio/orange-us.mp3",
           "image": "media/BJ-3A/images/orange.jpg",
-          "form": "复数 oranges"
+          "form": "复数 oranges",
+          "collocation": "an orange::一个橙子\norange juice::橙汁",
+          "confusable": "apple::苹果（orange 是橙子）"
         },
         {
           "id": "BJ-3A-u5-purple",
@@ -3618,7 +3860,9 @@
           "audio_uk": "media/BJ-3A/audio/purple-uk.mp3",
           "audio_us": "media/BJ-3A/audio/purple-us.mp3",
           "image": "media/BJ-3A/images/purple.jpg",
-          "form": "比较级 purpler\n最高级 purplest"
+          "form": "比较级 purpler\n最高级 purplest",
+          "collocation": "a purple flower::一朵紫色的花\npurple and pink::紫色和粉色",
+          "confusable": "people::人们（开头像）"
         },
         {
           "id": "BJ-3A-u5-magic",
@@ -3649,7 +3893,9 @@
           "audio_uk": "media/BJ-3A/audio/magic-uk.mp3",
           "audio_us": "media/BJ-3A/audio/magic-us.mp3",
           "image": "media/BJ-3A/images/magic.jpg",
-          "form": "复数 magics"
+          "form": "复数 magics",
+          "collocation": "a magic box::一个魔法盒\nmagic colours::神奇的颜色",
+          "confusable": "music::音乐（读音像）"
         },
         {
           "id": "BJ-3A-u5-like",
@@ -3678,7 +3924,9 @@
           "audio_uk": "media/BJ-3A/audio/like-uk.mp3",
           "audio_us": "media/BJ-3A/audio/like-us.mp3",
           "image": "media/BJ-3A/images/like.jpg",
-          "form": "三单 likes\n过去式 liked\n现在分词 liking"
+          "form": "三单 likes\n过去式 liked\n现在分词 liking",
+          "collocation": "I like cats::我喜欢猫\nlook like::看起来像",
+          "confusable": "lake::湖（读音像）"
         },
         {
           "id": "BJ-3A-u5-brown",
@@ -3708,7 +3956,9 @@
           "audio_uk": "media/BJ-3A/audio/brown-uk.mp3",
           "audio_us": "media/BJ-3A/audio/brown-us.mp3",
           "image": "media/BJ-3A/images/brown.jpg",
-          "form": "比较级 browner\n最高级 brownest"
+          "form": "比较级 browner\n最高级 brownest",
+          "collocation": "a brown bear::一只棕熊\nbrown shoes::棕色的鞋",
+          "confusable": "down::向下（读音像）"
         },
         {
           "id": "BJ-3A-u5-grape",
@@ -3737,7 +3987,9 @@
           "audio_uk": "media/BJ-3A/audio/grape-uk.mp3",
           "audio_us": "media/BJ-3A/audio/grape-us.mp3",
           "image": "media/BJ-3A/images/grape.jpg",
-          "form": "复数 grapes"
+          "form": "复数 grapes",
+          "collocation": "a purple grape::一颗紫葡萄\ngrapes are sweet::葡萄很甜",
+          "confusable": "group::小组（读音像）"
         },
         {
           "id": "BJ-3A-u5-red scarf",
@@ -3796,7 +4048,9 @@
           "audio_uk": "media/BJ-3A/audio/pink-uk.mp3",
           "audio_us": "media/BJ-3A/audio/pink-us.mp3",
           "image": "media/BJ-3A/images/pink.jpg",
-          "form": "比较级 pinker\n最高级 pinkest"
+          "form": "比较级 pinker\n最高级 pinkest",
+          "collocation": "a pink dress::一条粉色连衣裙\npink flowers::粉色的花",
+          "confusable": "pig::猪（读音像）"
         },
         {
           "id": "BJ-3A-u5-rainbow",
@@ -3825,7 +4079,9 @@
           "audio_uk": "media/BJ-3A/audio/rainbow-uk.mp3",
           "audio_us": "media/BJ-3A/audio/rainbow-us.mp3",
           "image": "media/BJ-3A/images/rainbow.jpg",
-          "form": "复数 rainbows"
+          "form": "复数 rainbows",
+          "collocation": "a rainbow in the sky::天上的彩虹\nseven colours of a rainbow::彩虹的七种颜色",
+          "confusable": "rain::雨（rainbow 是彩虹）"
         },
         {
           "id": "BJ-3A-u5-and",
@@ -3854,7 +4110,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/and-uk.mp3",
           "audio_us": "media/BJ-3A/audio/and-us.mp3",
-          "image": "media/BJ-3A/images/and.jpg"
+          "image": "media/BJ-3A/images/and.jpg",
+          "collocation": "you and me::你和我\ncats and dogs::猫和狗",
+          "confusable": "end::结束（读音像）"
         },
         {
           "id": "BJ-3A-u5-indigo",
@@ -3884,7 +4142,9 @@
           "audio_uk": "media/BJ-3A/audio/indigo-uk.mp3",
           "audio_us": "media/BJ-3A/audio/indigo-us.mp3",
           "image": "media/BJ-3A/images/indigo.jpg",
-          "form": "复数 indigoes"
+          "form": "复数 indigoes",
+          "collocation": "indigo is a deep blue::靛青是很深的蓝\nindigo in a rainbow::彩虹里的靛色",
+          "confusable": "index::索引（开头像）"
         },
         {
           "id": "BJ-3A-u5-make",
@@ -3914,7 +4174,9 @@
           "audio_uk": "media/BJ-3A/audio/make-uk.mp3",
           "audio_us": "media/BJ-3A/audio/make-us.mp3",
           "image": "media/BJ-3A/images/make.jpg",
-          "form": "三单 makes\n过去式 made\n现在分词 making"
+          "form": "三单 makes\n过去式 made\n现在分词 making",
+          "collocation": "make a cake::做蛋糕\nmake friends::交朋友",
+          "confusable": "take::拿（make 是做）"
         },
         {
           "id": "BJ-3A-u5-butterfly",
@@ -3943,7 +4205,9 @@
           "audio_uk": "media/BJ-3A/audio/butterfly-uk.mp3",
           "audio_us": "media/BJ-3A/audio/butterfly-us.mp3",
           "image": "media/BJ-3A/images/butterfly.jpg",
-          "form": "复数 butterflies"
+          "form": "复数 butterflies",
+          "collocation": "a colourful butterfly::一只彩色的蝴蝶\nbutterflies fly::蝴蝶飞",
+          "confusable": "butter::黄油（butterfly 是蝴蝶）"
         }
       ]
     },
@@ -3977,7 +4241,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/who-uk.mp3",
           "audio_us": "media/BJ-3A/audio/who-us.mp3",
-          "image": "media/BJ-3A/images/who.jpg"
+          "image": "media/BJ-3A/images/who.jpg",
+          "collocation": "who is he::他是谁\nwho are you::你是谁",
+          "confusable": "how::怎么样（who 问谁）"
         },
         {
           "id": "BJ-3A-u6-boy",
@@ -4006,7 +4272,9 @@
           "audio_uk": "media/BJ-3A/audio/boy-uk.mp3",
           "audio_us": "media/BJ-3A/audio/boy-us.mp3",
           "image": "media/BJ-3A/images/boy.jpg",
-          "form": "复数 boys"
+          "form": "复数 boys",
+          "collocation": "a good boy::一个好男孩\nboys and girls::男孩和女孩",
+          "confusable": "toy::玩具（读音像）"
         },
         {
           "id": "BJ-3A-u6-sister",
@@ -4035,7 +4303,9 @@
           "audio_uk": "media/BJ-3A/audio/sister-uk.mp3",
           "audio_us": "media/BJ-3A/audio/sister-us.mp3",
           "image": "media/BJ-3A/images/sister.jpg",
-          "form": "复数 sisters"
+          "form": "复数 sisters",
+          "collocation": "my sister::我姐姐\nlittle sister::小妹妹",
+          "confusable": "brother::兄弟（sister 是姐妹）"
         },
         {
           "id": "BJ-3A-u6-too",
@@ -4065,7 +4335,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/too-uk.mp3",
           "audio_us": "media/BJ-3A/audio/too-us.mp3",
-          "image": "media/BJ-3A/images/too.jpg"
+          "image": "media/BJ-3A/images/too.jpg",
+          "collocation": "me too::我也是\ntoo big::太大",
+          "confusable": "two::二（读音一样）"
         },
         {
           "id": "BJ-3A-u6-mum",
@@ -4094,7 +4366,9 @@
           "audio_uk": "media/BJ-3A/audio/mum-uk.mp3",
           "audio_us": "media/BJ-3A/audio/mum-us.mp3",
           "image": "media/BJ-3A/images/mum.jpg",
-          "form": "复数 mums"
+          "form": "复数 mums",
+          "collocation": "my mum::我妈妈\nMum and Dad::爸爸妈妈",
+          "confusable": "dad::爸爸（mum 是妈妈）"
         },
         {
           "id": "BJ-3A-u6-dad",
@@ -4123,7 +4397,9 @@
           "audio_uk": "media/BJ-3A/audio/dad-uk.mp3",
           "audio_us": "media/BJ-3A/audio/dad-us.mp3",
           "image": "media/BJ-3A/images/dad.jpg",
-          "form": "复数 dads"
+          "form": "复数 dads",
+          "collocation": "my dad::我爸爸\nDad is tall::爸爸很高",
+          "confusable": "mum::妈妈（dad 是爸爸）"
         },
         {
           "id": "BJ-3A-u6-photo",
@@ -4152,7 +4428,9 @@
           "audio_uk": "media/BJ-3A/audio/photo-uk.mp3",
           "audio_us": "media/BJ-3A/audio/photo-us.mp3",
           "image": "media/BJ-3A/images/photo.jpg",
-          "form": "复数 photos"
+          "form": "复数 photos",
+          "collocation": "a family photo::一张全家照\ntake a photo::拍张照",
+          "confusable": "piano::钢琴（读音像）"
         },
         {
           "id": "BJ-3A-u6-eye",
@@ -4181,7 +4459,9 @@
           "audio_uk": "media/BJ-3A/audio/eye-uk.mp3",
           "audio_us": "media/BJ-3A/audio/eye-us.mp3",
           "image": "media/BJ-3A/images/eye.jpg",
-          "form": "复数 eyes"
+          "form": "复数 eyes",
+          "collocation": "big eyes::大眼睛\nclose your eyes::闭上眼睛",
+          "confusable": "I::我（读音一样）"
         },
         {
           "id": "BJ-3A-u6-man",
@@ -4211,7 +4491,9 @@
           "audio_uk": "media/BJ-3A/audio/man-uk.mp3",
           "audio_us": "media/BJ-3A/audio/man-us.mp3",
           "image": "media/BJ-3A/images/man.jpg",
-          "form": "复数 men"
+          "form": "复数 men",
+          "collocation": "an old man::一位老人\na tall man::一个高个子男人",
+          "confusable": "men::man 的复数，men 是很多个"
         },
         {
           "id": "BJ-3A-u6-strong",
@@ -4240,7 +4522,9 @@
           "audio_uk": "media/BJ-3A/audio/strong-uk.mp3",
           "audio_us": "media/BJ-3A/audio/strong-us.mp3",
           "image": "media/BJ-3A/images/strong.jpg",
-          "form": "比较级 stronger\n最高级 strongest"
+          "form": "比较级 stronger\n最高级 strongest",
+          "collocation": "a strong man::一个强壮的男人\nstrong arms::有力的胳膊",
+          "confusable": "song::歌（读音像）"
         },
         {
           "id": "BJ-3A-u6-uncle",
@@ -4272,7 +4556,9 @@
           "audio_uk": "media/BJ-3A/audio/uncle-uk.mp3",
           "audio_us": "media/BJ-3A/audio/uncle-us.mp3",
           "image": "media/BJ-3A/images/uncle.jpg",
-          "form": "复数 uncles"
+          "form": "复数 uncles",
+          "collocation": "my uncle::我叔叔\nUncle Wang::王叔叔",
+          "confusable": "aunt::姑姑（uncle 是叔叔）"
         },
         {
           "id": "BJ-3A-u6-aunt",
@@ -4304,7 +4590,9 @@
           "audio_uk": "media/BJ-3A/audio/aunt-uk.mp3",
           "audio_us": "media/BJ-3A/audio/aunt-us.mp3",
           "image": "media/BJ-3A/images/aunt.jpg",
-          "form": "复数 aunts"
+          "form": "复数 aunts",
+          "collocation": "my aunt::我姑姑\nAunt Li::李阿姨",
+          "confusable": "uncle::叔叔（aunt 是女性）"
         },
         {
           "id": "BJ-3A-u6-hair",
@@ -4332,7 +4620,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/hair-uk.mp3",
           "audio_us": "media/BJ-3A/audio/hair-us.mp3",
-          "image": "media/BJ-3A/images/hair.jpg"
+          "image": "media/BJ-3A/images/hair.jpg",
+          "collocation": "long hair::长头发\nblack hair::黑头发",
+          "confusable": "air::空气（读音像）"
         },
         {
           "id": "BJ-3A-u6-cousin",
@@ -4362,7 +4652,9 @@
           "audio_uk": "media/BJ-3A/audio/cousin-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cousin-us.mp3",
           "image": "media/BJ-3A/images/cousin.jpg",
-          "form": "复数 cousins"
+          "form": "复数 cousins",
+          "collocation": "my cousin::我表哥\ntwo cousins::两个表兄妹",
+          "confusable": "cousin::不分男女，堂表都算"
         },
         {
           "id": "BJ-3A-u6-super",
@@ -4391,7 +4683,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/super-uk.mp3",
           "audio_us": "media/BJ-3A/audio/super-us.mp3",
-          "image": "media/BJ-3A/images/super.jpg"
+          "image": "media/BJ-3A/images/super.jpg",
+          "collocation": "super star::超级明星\nYou are super::你真棒",
+          "confusable": "supper::晚饭（读音像）"
         },
         {
           "id": "BJ-3A-u6-cook",
@@ -4420,7 +4714,9 @@
           "audio_uk": "media/BJ-3A/audio/cook-uk.mp3",
           "audio_us": "media/BJ-3A/audio/cook-us.mp3",
           "image": "media/BJ-3A/images/cook.jpg",
-          "form": "复数 cooks"
+          "form": "复数 cooks",
+          "collocation": "my dad cooks::我爸爸做饭\na good cook::一个好厨师",
+          "confusable": "cooker::锅（cook 是人）"
         },
         {
           "id": "BJ-3A-u6-driver",
@@ -4450,7 +4746,9 @@
           "audio_uk": "media/BJ-3A/audio/driver-uk.mp3",
           "audio_us": "media/BJ-3A/audio/driver-us.mp3",
           "image": "media/BJ-3A/images/driver.jpg",
-          "form": "复数 drivers"
+          "form": "复数 drivers",
+          "collocation": "a bus driver::公交车司机\nmy uncle is a driver::我叔叔是司机",
+          "confusable": "drive::开车（driver 是司机）"
         },
         {
           "id": "BJ-3A-u6-nurse",
@@ -4479,7 +4777,9 @@
           "audio_uk": "media/BJ-3A/audio/nurse-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nurse-us.mp3",
           "image": "media/BJ-3A/images/nurse.jpg",
-          "form": "复数 nurses"
+          "form": "复数 nurses",
+          "collocation": "a kind nurse::一位好心的护士\nmy aunt is a nurse::我姑姑是护士",
+          "confusable": "purse::钱包（读音像）"
         },
         {
           "id": "BJ-3A-u6-bed",
@@ -4508,7 +4808,9 @@
           "audio_uk": "media/BJ-3A/audio/bed-uk.mp3",
           "audio_us": "media/BJ-3A/audio/bed-us.mp3",
           "image": "media/BJ-3A/images/bed.jpg",
-          "form": "复数 beds"
+          "form": "复数 beds",
+          "collocation": "go to bed::上床睡觉\na big bed::一张大床",
+          "confusable": "bad::坏的（读音像）"
         },
         {
           "id": "BJ-3A-u6-parent",
@@ -4538,7 +4840,9 @@
           "audio_uk": "media/BJ-3A/audio/parent-uk.mp3",
           "audio_us": "media/BJ-3A/audio/parent-us.mp3",
           "image": "media/BJ-3A/images/parent.jpg",
-          "form": "复数 parents"
+          "form": "复数 parents",
+          "collocation": "my parents::我的父母\na parent::一位家长",
+          "confusable": "parents::复数，一对父母"
         },
         {
           "id": "BJ-3A-u6-kind",
@@ -4567,7 +4871,9 @@
           "audio_uk": "media/BJ-3A/audio/kind-uk.mp3",
           "audio_us": "media/BJ-3A/audio/kind-us.mp3",
           "image": "media/BJ-3A/images/kind.jpg",
-          "form": "比较级 kinder\n最高级 kindest"
+          "form": "比较级 kinder\n最高级 kindest",
+          "collocation": "a kind teacher::一位和善的老师\nbe kind to others::对别人好",
+          "confusable": "king::国王（读音像）"
         },
         {
           "id": "BJ-3A-u6-student",
@@ -4596,7 +4902,9 @@
           "audio_uk": "media/BJ-3A/audio/student-uk.mp3",
           "audio_us": "media/BJ-3A/audio/student-us.mp3",
           "image": "media/BJ-3A/images/student.jpg",
-          "form": "复数 students"
+          "form": "复数 students",
+          "collocation": "a good student::一个好学生\ntwo students::两个学生",
+          "confusable": "teacher::老师（student 是学生）"
         },
         {
           "id": "BJ-3A-u6-love",
@@ -4625,7 +4933,9 @@
           "audio_uk": "media/BJ-3A/audio/love-uk.mp3",
           "audio_us": "media/BJ-3A/audio/love-us.mp3",
           "image": "media/BJ-3A/images/love.jpg",
-          "form": "复数 loves"
+          "form": "复数 loves",
+          "collocation": "I love my family::我爱我的家人\nlove you::爱你",
+          "confusable": "like::喜欢（love 更深）"
         }
       ]
     }
