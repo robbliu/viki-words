@@ -267,10 +267,17 @@ private fun HomeLogo(
             modifier = Modifier.width(logoW).height(logoH),
         )
         Spacer(Modifier.weight(1f))
+        // 页头胶囊跟字标同一套「厚纸片」配色（米白卡面 + 卡框棕描边），
+        // 不再用浅橙底：那样会和下方「开始学习」的主按钮抢橙色。见 UI_SPEC 附录 O。
+        val streak = stats?.streakDays ?: 0
+        val vikiColors = MaterialTheme.vikiColors
         VikiPill(
-            text = "达标 ${stats?.streakDays ?: 0} 天",
+            text = if (streak > 99) "达标 99+ 天" else "达标 $streak 天",
             icon = VikiIcons.flame,
             tone = VikiTone.Orange,
+            bgOverride = vikiColors.logoCream,
+            lineOverride = vikiColors.logoFrame,
+            fgOverride = vikiColors.logoFrame,
             modifier = Modifier.padding(top = 12.dp),
         )
     }

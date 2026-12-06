@@ -89,6 +89,10 @@ data class VikiColors(
     val coralBorder: Color,
     val coral: Color,
     val coralDark: Color,
+    /** 字标厚纸卡的米白卡面（首页 logo / 页头胶囊同族） */
+    val logoCream: Color,
+    /** 字标卡框与硬投影色，页头胶囊的描边与文字也用它 */
+    val logoFrame: Color,
     // —— 中性浅底
     val neutralSoft: Color,
     val neutralMid: Color,
@@ -147,6 +151,8 @@ val VikiLightColors =
         coralBorder = Color(0xFFF8CFCF),
         coral = Color(0xFFD94848),
         coralDark = Color(0xFFB23434),
+        logoCream = Color(0xFFFDF6E9),
+        logoFrame = Color(0xFF8A5F45),
         neutralSoft = Color(0xFFF4E6D9),
         neutralMid = Color(0xFFEFE2D4),
         ratingAgain = Color(0xFFFFEDED),
@@ -197,6 +203,8 @@ val VikiDarkColors =
         coralBorder = Color(0xFF4E2E2B),
         coral = Color(0xFFF19A9A),
         coralDark = Color(0xFFE07F7F),
+        logoCream = Color(0xFF2E241D),
+        logoFrame = Color(0xFFE0B08F),
         neutralSoft = Color(0xFF33281F),
         neutralMid = Color(0xFF3B2E24),
         ratingAgain = Color(0xFF38211F),

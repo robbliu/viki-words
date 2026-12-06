@@ -357,13 +357,20 @@ fun VikiCompactButton(
 
 // ------------------------------------------------------------------ 胶囊 / chip / tag
 
-/** 状态胶囊（§6.3，不可点）：高 44，白底 + 描边，左图标 22。用于「连续 6 天」「在学 2 本」。 */
+/** 状态胶囊（§6.3，不可点）：高 44，白底 + 描边，左图标 22。用于「连续 6 天」「在学 2 本」。
+ *
+ * `bgOverride` / `lineOverride` / `fgOverride` 供「跟字标走」的场合覆盖配色
+ * （首页页头的「达标 N 天」用米白卡面 + 卡框棕，见 UI_SPEC 附录 O）。
+ */
 @Composable
 fun VikiPill(
     text: String,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     tone: VikiTone = VikiTone.Neutral,
+    bgOverride: Color? = null,
+    lineOverride: Color? = null,
+    fgOverride: Color? = null,
 ) {
     val c = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
@@ -372,14 +379,16 @@ fun VikiPill(
             modifier
                 .height(MaterialTheme.vikiDimens.pillHeight)
                 .clip(shape)
-                .background(c.surface)
-                .border(BorderStroke(1.6.dp, if (tone == VikiTone.Neutral) c.outline else tone.line()), shape)
+                .background(bgOverride ?: c.surface)
+                .border(BorderStroke(1.6.dp, lineOverride ?: if (tone == VikiTone.Neutral) c.outline else tone.line()), shape)
                 .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(22.dp))
-        Text(text, style = MaterialTheme.vikiType.pill, color = c.textPrimary, maxLines = 1)
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = fgOverride ?: tone.fg(), modifier = Modifier.size(22.dp))
+        }
+        Text(text, style = MaterialTheme.vikiType.pill, color = fgOverride ?: c.textPrimary, maxLines = 1)
     }
 }
 
