@@ -749,3 +749,27 @@ logo（两层 PNG 叠放，卡片 390px 宽）→ 今日目标卡（环 118dp + 
 
 **M.4 改字标时的硬约束**：两个词必须等高等重、水平摆放；不要出现「左重右轻 / 字标上扬」的排版。
 `Words` 若继续往浅调，注意它与卡框 `#8A5F45` 的色差——两者过近时整块 logo 会糊成一个色团。
+
+---
+
+## 附录 N：APP 启动器图标定稿（2026-12-06）
+
+**N.1 结论**：启动器图标换成 B 版——橙底 + 米白厚纸卡 + 两行 `Viki / Words` + 右上角星，
+与附录 M 的字标同字体、同配色、同描边，只是从横排改成两行（受方形画幅限制）。
+
+**N.2 配色（与 M 同一套）**：底 `#FF9558 → #FF7A3C`；卡面 `#FDF6E9`；卡框 `#8A5F45`；
+`Viki` `#FF7A3C`、`Words` `#A2623F`、字内描边 `#4A3025`、星 `#F7C948`。
+
+**N.3 资产与路径**：
+- 传统位图：`mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`（48/72/96/144/192，方图满幅）
+  与 `ic_launcher_round.png`（同尺寸，圆形裁切）；
+- 自适应图标：`mipmap-anydpi-v26/ic_launcher{,_round}.xml` → 背景 `drawable/viki_icon_bg.xml`（橙渐变）
+  + 前景 `drawable-xxxhdpi/viki_foreground.png`（432×432，内容收到 62% 安全区）；
+- **矢量源**：`docs/viki/design/icons/B/viki-icon.svg`（viewBox 1536，卡与星为几何路径，字母为描迹轮廓，
+  `fill-rule="evenodd"` 保字内孔洞）；原稿 `docs/viki/design/icons/B/B-master-1536.png`。
+
+**N.4 改图时的硬约束**：
+- 前景层**不能**用「圆形/矩形圈住星」的方式抠图——会把星周围一圈橙色背景一起带上，启动器上表现为一圈光晕；
+  必须按像素取星（黄 `#F7C948` + 其深棕描边）与卡片，二者之间留透明。
+- 前景内容只放 62% 安全区，别贴边：自适应图标会被系统按厂商形状裁到 72/108。
+- 方图（`ic_launcher.png`）保持四角不透明，圆图另出，别指望启动器自己裁。
