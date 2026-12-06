@@ -26,6 +26,8 @@ def variants(w):
         out |= {w[:-1] + "ies", w[:-1] + "ied"}
     if w.endswith("e"):
         out.add(w[:-1] + "ing")
+    out.add(w.replace(".", ""))
+    out.add(w.rstrip("."))
     return out
 
 

@@ -40,7 +40,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/northeast-uk.mp3",
           "audio_us": "media/BJ-6A/audio/northeast-us.mp3",
-          "form": "复数 northeasts"
+          "form": "复数 northeasts",
+          "collocation": "in the northeast::在东北部\nnortheast China::中国东北",
+          "confusable": "northeast::是东北，northwest 是西北"
         },
         {
           "id": "BJ-6A-u1-beach",
@@ -69,7 +71,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/beach-uk.mp3",
           "audio_us": "media/BJ-6A/audio/beach-us.mp3",
-          "form": "复数 beaches"
+          "form": "复数 beaches",
+          "collocation": "on the beach::在海滩上\na long beach::一片长长的海滩",
+          "confusable": "peach::桃子（读音像）"
         },
         {
           "id": "BJ-6A-u1-wonderful",
@@ -98,7 +102,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/wonderful-uk.mp3",
           "audio_us": "media/BJ-6A/audio/wonderful-us.mp3",
-          "form": "比较级 more wonderful\n最高级 most wonderful"
+          "form": "比较级 more wonderful\n最高级 most wonderful",
+          "collocation": "a wonderful day::美好的一天\nwonderful news::好消息",
+          "confusable": "wonder::想知道（wonderful 是极好的）"
         },
         {
           "id": "BJ-6A-u1-meaningful",
@@ -126,7 +132,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/meaningful-uk.mp3",
           "audio_us": "media/BJ-6A/audio/meaningful-us.mp3",
-          "form": "比较级 more meaningful\n最高级 most meaningful"
+          "form": "比较级 more meaningful\n最高级 most meaningful",
+          "collocation": "a meaningful trip::一次有意义的旅行\nmeaningful work::有意义的工作",
+          "confusable": "meaning::意思（meaningful 是有意义的）"
         },
         {
           "id": "BJ-6A-u1-national library of china",
@@ -267,7 +275,9 @@
           "audio_uk": "media/BJ-6A/audio/baby-uk.mp3",
           "audio_us": "media/BJ-6A/audio/baby-us.mp3",
           "image": "media/BJ-6A/images/baby.jpg",
-          "form": "复数 babies"
+          "form": "复数 babies",
+          "collocation": "a little baby::一个小宝宝\nbaby pandas::熊猫宝宝",
+          "confusable": "babies::baby 的复数是 babies"
         },
         {
           "id": "BJ-6A-u1-chick",
@@ -295,7 +305,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/chick-uk.mp3",
           "audio_us": "media/BJ-6A/audio/chick-us.mp3",
-          "form": "复数 chicks"
+          "form": "复数 chicks",
+          "collocation": "a little chick::一只小鸡\nchicks and hens::小鸡和母鸡",
+          "confusable": "chicken::鸡、鸡肉（chick 是小鸡）"
         },
         {
           "id": "BJ-6A-u1-sometimes",
@@ -322,7 +334,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/sometimes-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/sometimes-us.mp3"
+          "audio_us": "media/BJ-6A/audio/sometimes-us.mp3",
+          "collocation": "sometimes I walk::我有时走路\nsometimes it rains::有时下雨",
+          "confusable": "some times::好几次（sometimes 是有时）"
         },
         {
           "id": "BJ-6A-u1-go fishing",
@@ -377,7 +391,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/daytime-uk.mp3",
           "audio_us": "media/BJ-6A/audio/daytime-us.mp3",
-          "form": "复数 daytimes"
+          "form": "复数 daytimes",
+          "collocation": "in the daytime::在白天\ndaytime classes::白天的课",
+          "confusable": "night::夜晚（一对反义）"
         },
         {
           "id": "BJ-6A-u1-university",
@@ -405,7 +421,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/university-uk.mp3",
           "audio_us": "media/BJ-6A/audio/university-us.mp3",
-          "form": "复数 universities"
+          "form": "复数 universities",
+          "collocation": "at the university::在大学\na big university::一所好大学",
+          "confusable": "school::学校（university 是大学）"
         },
         {
           "id": "BJ-6A-u1-toronto",
@@ -432,7 +450,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/toronto-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/toronto-us.mp3"
+          "audio_us": "media/BJ-6A/audio/toronto-us.mp3",
+          "collocation": "in Toronto::在多伦多\nToronto is big::多伦多很大",
+          "confusable": "Toronto::是加拿大的城市"
         },
         {
           "id": "BJ-6A-u1-ottawa",
@@ -459,7 +479,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/ottawa-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/ottawa-us.mp3"
+          "audio_us": "media/BJ-6A/audio/ottawa-us.mp3",
+          "collocation": "in Ottawa::在渥太华\nOttawa is the capital::渥太华是首都",
+          "confusable": "Ottawa::是加拿大的首都"
         },
         {
           "id": "BJ-6A-u1-hospital",
@@ -488,7 +510,9 @@
           "audio_uk": "media/BJ-6A/audio/hospital-uk.mp3",
           "audio_us": "media/BJ-6A/audio/hospital-us.mp3",
           "image": "media/BJ-6A/images/hospital.jpg",
-          "form": "复数 hospitals"
+          "form": "复数 hospitals",
+          "collocation": "in the hospital::在医院\ngo to the hospital::去医院",
+          "confusable": "hotel::旅馆（读音接近）"
         },
         {
           "id": "BJ-6A-u1-move",
@@ -516,7 +540,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/move-uk.mp3",
           "audio_us": "media/BJ-6A/audio/move-us.mp3",
-          "form": "三单 moves\n过去式 moved\n现在分词 moving"
+          "form": "三单 moves\n过去式 moved\n现在分词 moving",
+          "collocation": "move to Beijing::搬到北京\nmove here::搬来这儿",
+          "confusable": "moved::move 的过去式"
         }
       ]
     },
@@ -551,7 +577,9 @@
           "audio_uk": "media/BJ-6A/audio/head-uk.mp3",
           "audio_us": "media/BJ-6A/audio/head-us.mp3",
           "image": "media/BJ-6A/images/head.jpg",
-          "form": "复数 heads"
+          "form": "复数 heads",
+          "collocation": "my head::我的头\nshake my head::摇头",
+          "confusable": "hand::手（head 是头）"
         },
         {
           "id": "BJ-6A-u2-helmet",
@@ -580,7 +608,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/helmet-uk.mp3",
           "audio_us": "media/BJ-6A/audio/helmet-us.mp3",
-          "form": "复数 helmets"
+          "form": "复数 helmets",
+          "collocation": "wear a helmet::戴头盔\na bike helmet::一个车头盔",
+          "confusable": "helmet::骑车要戴，不是帽子"
         },
         {
           "id": "BJ-6A-u2-follow",
@@ -610,7 +640,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/follow-uk.mp3",
           "audio_us": "media/BJ-6A/audio/follow-us.mp3",
-          "form": "三单 follows\n过去式 followed\n现在分词 following"
+          "form": "三单 follows\n过去式 followed\n现在分词 following",
+          "collocation": "follow me::跟着我\nfollow the rules::遵守规则",
+          "confusable": "followed::follow 的过去式"
         },
         {
           "id": "BJ-6A-u2-safety",
@@ -638,7 +670,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/safety-uk.mp3",
           "audio_us": "media/BJ-6A/audio/safety-us.mp3",
-          "form": "复数 safeties"
+          "form": "复数 safeties",
+          "collocation": "road safety::道路安全\nsafety first::安全第一",
+          "confusable": "safe::安全的（safety 是安全）"
         },
         {
           "id": "BJ-6A-u2-rule",
@@ -668,7 +702,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/rule-uk.mp3",
           "audio_us": "media/BJ-6A/audio/rule-us.mp3",
-          "form": "复数 rules"
+          "form": "复数 rules",
+          "collocation": "a school rule::一条校规\nfollow the rules::遵守规则",
+          "confusable": "rules::复数，好几条规则"
         },
         {
           "id": "BJ-6A-u2-stomachache",
@@ -697,7 +733,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/stomachache-uk.mp3",
           "audio_us": "media/BJ-6A/audio/stomachache-us.mp3",
-          "form": "复数 stomachaches"
+          "form": "复数 stomachaches",
+          "collocation": "have a stomachache::肚子疼\na bad stomachache::肚子疼得厉害",
+          "confusable": "stomach::胃（stomachache 是肚子疼）"
         },
         {
           "id": "BJ-6A-u2-touch",
@@ -726,7 +764,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/touch-uk.mp3",
           "audio_us": "media/BJ-6A/audio/touch-us.mp3",
-          "form": "三单 touches\n过去式 touched\n现在分词 touching"
+          "form": "三单 touches\n过去式 touched\n现在分词 touching",
+          "collocation": "don't touch it::别碰它\ntouch the wall::摸墙",
+          "confusable": "touched::touch 的过去式"
         },
         {
           "id": "BJ-6A-u2-bowl",
@@ -755,7 +795,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/bowl-uk.mp3",
           "audio_us": "media/BJ-6A/audio/bowl-us.mp3",
-          "form": "复数 bowls"
+          "form": "复数 bowls",
+          "collocation": "a bowl of rice::一碗米饭\na hot bowl::一个热碗",
+          "confusable": "ball::球（读音像）"
         },
         {
           "id": "BJ-6A-u2-advice",
@@ -785,7 +827,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/advice-uk.mp3",
           "audio_us": "media/BJ-6A/audio/advice-us.mp3",
-          "form": "复数 advices"
+          "form": "复数 advices",
+          "collocation": "a piece of advice::一条建议\nask for advice::征求意见",
+          "confusable": "advice::不可数名词，不加 s"
         },
         {
           "id": "BJ-6A-u2-too much",
@@ -867,7 +911,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/those-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/those-us.mp3"
+          "audio_us": "media/BJ-6A/audio/those-us.mp3",
+          "collocation": "those books::那些书\nthose are mine::那些是我的",
+          "confusable": "these::这些（those 是那些）"
         },
         {
           "id": "BJ-6A-u2-fire",
@@ -896,7 +942,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/fire-uk.mp3",
           "audio_us": "media/BJ-6A/audio/fire-us.mp3",
-          "form": "复数 fires"
+          "form": "复数 fires",
+          "collocation": "make a fire::生火\nthe fire is hot::火很热",
+          "confusable": "fire::表示火时不可数，不加 s"
         },
         {
           "id": "BJ-6A-u2-turn into",
@@ -952,7 +1000,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/candle-uk.mp3",
           "audio_us": "media/BJ-6A/audio/candle-us.mp3",
-          "form": "复数 candles"
+          "form": "复数 candles",
+          "collocation": "light a candle::点一根蜡烛\ntwo candles::两根蜡烛",
+          "confusable": "candles::复数，好几根蜡烛"
         },
         {
           "id": "BJ-6A-u2-danger",
@@ -981,7 +1031,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/danger-uk.mp3",
           "audio_us": "media/BJ-6A/audio/danger-us.mp3",
-          "form": "复数 dangers"
+          "form": "复数 dangers",
+          "collocation": "in danger::处于危险中\na great danger::很大的危险",
+          "confusable": "dangerous::危险的（danger 是危险）"
         },
         {
           "id": "BJ-6A-u2-talk",
@@ -1010,7 +1062,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/talk-uk.mp3",
           "audio_us": "media/BJ-6A/audio/talk-us.mp3",
-          "form": "三单 talks\n过去式 talked\n现在分词 talking"
+          "form": "三单 talks\n过去式 talked\n现在分词 talking",
+          "collocation": "talk to me::跟我说话\ntalk about it::谈论它",
+          "confusable": "say::说（talk 是交谈）"
         },
         {
           "id": "BJ-6A-u2-exit",
@@ -1038,7 +1092,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/exit-uk.mp3",
           "audio_us": "media/BJ-6A/audio/exit-us.mp3",
-          "form": "复数 exits"
+          "form": "复数 exits",
+          "collocation": "the exit door::出口的门\nat the exit::在出口处",
+          "confusable": "enter::进入（一对反义）"
         },
         {
           "id": "BJ-6A-u2-right away",
@@ -1095,7 +1151,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/cover-uk.mp3",
           "audio_us": "media/BJ-6A/audio/cover-us.mp3",
-          "form": "三单 covers\n过去式 covered\n现在分词 covering"
+          "form": "三单 covers\n过去式 covered\n现在分词 covering",
+          "collocation": "cover your mouth::捂住嘴\na book cover::一个书皮",
+          "confusable": "covered::cover 的过去式"
         },
         {
           "id": "BJ-6A-u2-lift",
@@ -1123,7 +1181,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/lift-uk.mp3",
           "audio_us": "media/BJ-6A/audio/lift-us.mp3",
-          "form": "复数 lifts"
+          "form": "复数 lifts",
+          "collocation": "lift the box::抬起箱子\nlift me up::把我举起来",
+          "confusable": "left::左边（读音像）"
         },
         {
           "id": "BJ-6A-u2-firefighter",
@@ -1151,7 +1211,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/firefighter-uk.mp3",
           "audio_us": "media/BJ-6A/audio/firefighter-us.mp3",
-          "form": "复数 firefighters"
+          "form": "复数 firefighters",
+          "collocation": "a brave firefighter::一位勇敢的消防员\ncall the firefighters::叫消防员",
+          "confusable": "fire::火（firefighter 是消防员）"
         },
         {
           "id": "BJ-6A-u2-put out",
@@ -1209,7 +1271,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/blow-uk.mp3",
           "audio_us": "media/BJ-6A/audio/blow-us.mp3",
-          "form": "三单 blows\n过去式 blew\n现在分词 blowing"
+          "form": "三单 blows\n过去式 blew\n现在分词 blowing",
+          "collocation": "blow out the candles::吹灭蜡烛\nthe wind blows::风在吹",
+          "confusable": "blew::blow 的过去式"
         },
         {
           "id": "BJ-6A-u2-or",
@@ -1238,7 +1302,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/or-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/or-us.mp3"
+          "audio_us": "media/BJ-6A/audio/or-us.mp3",
+          "collocation": "tea or coffee::茶还是咖啡\nhurry up, or we're late::快点，不然迟到了",
+          "confusable": "and::和（or 是或者）"
         },
         {
           "id": "BJ-6A-u2-cup",
@@ -1266,7 +1332,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/cup-uk.mp3",
           "audio_us": "media/BJ-6A/audio/cup-us.mp3",
-          "form": "复数 cups"
+          "form": "复数 cups",
+          "collocation": "a cup of tea::一杯茶\ntwo cups::两个杯子",
+          "confusable": "cap::帽子（读音像）"
         },
         {
           "id": "BJ-6A-u2-stranger",
@@ -1294,7 +1362,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/stranger-uk.mp3",
           "audio_us": "media/BJ-6A/audio/stranger-us.mp3",
-          "form": "复数 strangers"
+          "form": "复数 strangers",
+          "collocation": "don't talk to strangers::别和陌生人说话\na kind stranger::一位好心的陌生人",
+          "confusable": "strange::奇怪的（stranger 是陌生人）"
         },
         {
           "id": "BJ-6A-u2-body",
@@ -1324,7 +1394,9 @@
           "audio_uk": "media/BJ-6A/audio/body-uk.mp3",
           "audio_us": "media/BJ-6A/audio/body-us.mp3",
           "image": "media/BJ-6A/images/body.jpg",
-          "form": "复数 bodies"
+          "form": "复数 bodies",
+          "collocation": "my body::我的身体\na healthy body::一个健康的身体",
+          "confusable": "bodies::body 的复数是 bodies"
         },
         {
           "id": "BJ-6A-u2-someone",
@@ -1351,7 +1423,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/someone-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/someone-us.mp3"
+          "audio_us": "media/BJ-6A/audio/someone-us.mp3",
+          "collocation": "someone is knocking::有人在敲门\nhelp someone::帮某人",
+          "confusable": "somebody::某人（意思一样）"
         },
         {
           "id": "BJ-6A-u2-reason",
@@ -1380,7 +1454,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/reason-uk.mp3",
           "audio_us": "media/BJ-6A/audio/reason-us.mp3",
-          "form": "复数 reasons"
+          "form": "复数 reasons",
+          "collocation": "the reason for it::它的原因\nfor this reason::因为这个原因",
+          "confusable": "reasons::复数，好几个原因"
         },
         {
           "id": "BJ-6A-u2-uncomfortable",
@@ -1409,7 +1485,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/uncomfortable-uk.mp3",
           "audio_us": "media/BJ-6A/audio/uncomfortable-us.mp3",
-          "form": "比较级 more uncomfortable\n最高级 most uncomfortable"
+          "form": "比较级 more uncomfortable\n最高级 most uncomfortable",
+          "collocation": "feel uncomfortable::觉得不舒服\nan uncomfortable chair::一把不舒服的椅子",
+          "confusable": "comfortable::舒服（一对反义）"
         },
         {
           "id": "BJ-6A-u2-secret",
@@ -1437,7 +1515,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/secret-uk.mp3",
           "audio_us": "media/BJ-6A/audio/secret-us.mp3",
-          "form": "复数 secrets"
+          "form": "复数 secrets",
+          "collocation": "keep a secret::保守秘密\na big secret::一个大秘密",
+          "confusable": "secretary::秘书（读音接近）"
         },
         {
           "id": "BJ-6A-u2-keep in touch",
@@ -1492,7 +1572,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/platform-uk.mp3",
           "audio_us": "media/BJ-6A/audio/platform-us.mp3",
-          "form": "复数 platforms"
+          "form": "复数 platforms",
+          "collocation": "wait on the platform::在站台等\nthe train platform::火车站台",
+          "confusable": "form::形式（读音像）"
         },
         {
           "id": "BJ-6A-u2-for example",
@@ -1574,7 +1656,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/educator-uk.mp3",
           "audio_us": "media/BJ-6A/audio/educator-us.mp3",
-          "form": "复数 educators"
+          "form": "复数 educators",
+          "collocation": "a great educator::一位伟大的教育家\nan educator's job::教育工作者的工作",
+          "confusable": "education::教育（educator 是教育者）"
         },
         {
           "id": "BJ-6A-u2-worth",
@@ -1603,7 +1687,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/worth-uk.mp3",
           "audio_us": "media/BJ-6A/audio/worth-us.mp3",
-          "form": "比较级 worther\n最高级 worthest"
+          "form": "比较级 worther\n最高级 worthest",
+          "collocation": "be worth reading::值得一读\nworth a try::值得一试",
+          "confusable": "worthy::值得的（更正式）"
         },
         {
           "id": "BJ-6A-u2-inventor",
@@ -1631,7 +1717,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/inventor-uk.mp3",
           "audio_us": "media/BJ-6A/audio/inventor-us.mp3",
-          "form": "复数 inventors"
+          "form": "复数 inventors",
+          "collocation": "a great inventor::一位伟大的发明家\na young inventor::一位年轻发明家",
+          "confusable": "invent::发明（inventor 是人）"
         },
         {
           "id": "BJ-6A-u2-outdoors",
@@ -1659,7 +1747,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/outdoors-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/outdoors-us.mp3"
+          "audio_us": "media/BJ-6A/audio/outdoors-us.mp3",
+          "collocation": "play outdoors::在户外玩\noutdoors in winter::冬天的户外",
+          "confusable": "indoor::室内（一对反义）"
         },
         {
           "id": "BJ-6A-u2-uniform",
@@ -1687,7 +1777,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/uniform-uk.mp3",
           "audio_us": "media/BJ-6A/audio/uniform-us.mp3",
-          "form": "复数 uniforms"
+          "form": "复数 uniforms",
+          "collocation": "a school uniform::一套校服\nwear a uniform::穿制服",
+          "confusable": "form::形式（读音接近）"
         }
       ]
     },
@@ -1721,7 +1813,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/technology-uk.mp3",
           "audio_us": "media/BJ-6A/audio/technology-us.mp3",
-          "form": "复数 technologies"
+          "form": "复数 technologies",
+          "collocation": "new technology::新技术\nscience and technology::科学技术",
+          "confusable": "technique::技巧（读音接近）"
         },
         {
           "id": "BJ-6A-u3-tradition",
@@ -1750,7 +1844,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/tradition-uk.mp3",
           "audio_us": "media/BJ-6A/audio/tradition-us.mp3",
-          "form": "复数 traditions"
+          "form": "复数 traditions",
+          "collocation": "an old tradition::一个古老的传统\nkeep the tradition::保留传统",
+          "confusable": "traditional::传统的（tradition 是传统）"
         },
         {
           "id": "BJ-6A-u3-collect",
@@ -1778,7 +1874,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/collect-uk.mp3",
           "audio_us": "media/BJ-6A/audio/collect-us.mp3",
-          "form": "三单 collects\n过去式 collected\n现在分词 collecting"
+          "form": "三单 collects\n过去式 collected\n现在分词 collecting",
+          "collocation": "collect stamps::集邮\ncollect old books::收集旧书",
+          "confusable": "collected::collect 的过去式"
         },
         {
           "id": "BJ-6A-u3-in the past",
@@ -1835,7 +1933,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/change-uk.mp3",
           "audio_us": "media/BJ-6A/audio/change-us.mp3",
-          "form": "三单 changes\n过去式 changed\n现在分词 changing"
+          "form": "三单 changes\n过去式 changed\n现在分词 changing",
+          "collocation": "change a lot::变化很大\nchange my mind::改变主意",
+          "confusable": "changed::change 的过去式"
         },
         {
           "id": "BJ-6A-u3-communication",
@@ -1864,7 +1964,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/communication-uk.mp3",
           "audio_us": "media/BJ-6A/audio/communication-us.mp3",
-          "form": "复数 communications"
+          "form": "复数 communications",
+          "collocation": "good communication::良好的沟通\nby communication::通过交流",
+          "confusable": "communicate::交流（communication 是沟通）"
         },
         {
           "id": "BJ-6A-u3-anytime",
@@ -1891,7 +1993,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/anytime-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/anytime-us.mp3"
+          "audio_us": "media/BJ-6A/audio/anytime-us.mp3",
+          "collocation": "call me anytime::随时给我打电话\nanytime you like::你随时都行",
+          "confusable": "any time::任何时间（anytime 是一词）"
         },
         {
           "id": "BJ-6A-u3-anywhere",
@@ -1918,7 +2022,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/anywhere-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/anywhere-us.mp3"
+          "audio_us": "media/BJ-6A/audio/anywhere-us.mp3",
+          "collocation": "go anywhere::去任何地方\nanywhere in China::中国任何地方",
+          "confusable": "anywhere::多用于否定句和疑问句"
         },
         {
           "id": "BJ-6A-u3-reach",
@@ -1948,7 +2054,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/reach-uk.mp3",
           "audio_us": "media/BJ-6A/audio/reach-us.mp3",
-          "form": "三单 reaches\n过去式 reached\n现在分词 reaching"
+          "form": "三单 reaches\n过去式 reached\n现在分词 reaching",
+          "collocation": "reach the school::到达学校\nreach for it::伸手去够",
+          "confusable": "arrive::到达（reach 后面不加 to）"
         },
         {
           "id": "BJ-6A-u3-smart education of china",
@@ -2002,7 +2110,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/vr-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/vr-us.mp3"
+          "audio_us": "media/BJ-6A/audio/vr-us.mp3",
+          "collocation": "a VR game::一个虚拟现实游戏\nVR glasses::虚拟现实眼镜",
+          "confusable": "VR::虚拟现实，要大写"
         },
         {
           "id": "BJ-6A-u3-finland",
@@ -2029,7 +2139,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/finland-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/finland-us.mp3"
+          "audio_us": "media/BJ-6A/audio/finland-us.mp3",
+          "collocation": "in Finland::在芬兰\nfrom Finland::来自芬兰",
+          "confusable": "Finnish::芬兰语（Finland 是国家）"
         },
         {
           "id": "BJ-6A-u3-railway",
@@ -2058,7 +2170,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/railway-uk.mp3",
           "audio_us": "media/BJ-6A/audio/railway-us.mp3",
-          "form": "复数 railways"
+          "form": "复数 railways",
+          "collocation": "by railway::坐火车\na railway station::一个火车站",
+          "confusable": "road::公路（railway 是铁路）"
         },
         {
           "id": "BJ-6A-u3-connect",
@@ -2087,7 +2201,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/connect-uk.mp3",
           "audio_us": "media/BJ-6A/audio/connect-us.mp3",
-          "form": "三单 connects\n过去式 connected\n现在分词 connecting"
+          "form": "三单 connects\n过去式 connected\n现在分词 connecting",
+          "collocation": "connect two cities::连接两座城市\nconnect to the Internet::连上网",
+          "confusable": "connection::连接（connect 是连接）"
         },
         {
           "id": "BJ-6A-u3-go into service",
@@ -2143,7 +2259,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/think-uk.mp3",
           "audio_us": "media/BJ-6A/audio/think-us.mp3",
-          "form": "三单 thinks\n过去式 thought\n现在分词 thinking"
+          "form": "三单 thinks\n过去式 thought\n现在分词 thinking",
+          "collocation": "think about it::想一想\nI think so::我想是的",
+          "confusable": "thought::think 的过去式"
         },
         {
           "id": "BJ-6A-u3-build",
@@ -2172,7 +2290,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/build-uk.mp3",
           "audio_us": "media/BJ-6A/audio/build-us.mp3",
-          "form": "三单 builds\n过去式 built\n现在分词 building"
+          "form": "三单 builds\n过去式 built\n现在分词 building",
+          "collocation": "build a house::盖一座房子\nbuild a bridge::建一座桥",
+          "confusable": "built::build 的过去式"
         },
         {
           "id": "BJ-6A-u3-beidou navigation satellite system",
@@ -2226,7 +2346,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/earth-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/earth-us.mp3"
+          "audio_us": "media/BJ-6A/audio/earth-us.mp3",
+          "collocation": "on Earth::在地球上\nthe Earth is round::地球是圆的",
+          "confusable": "earth::大写指地球，小写指泥土"
         },
         {
           "id": "BJ-6A-u3-satellite",
@@ -2254,7 +2376,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/satellite-uk.mp3",
           "audio_us": "media/BJ-6A/audio/satellite-us.mp3",
-          "form": "复数 satellites"
+          "form": "复数 satellites",
+          "collocation": "a satellite::一颗卫星\nsatellites in space::太空里的卫星",
+          "confusable": "satellites::复数，好几颗卫星"
         },
         {
           "id": "BJ-6A-u3-machine",
@@ -2283,7 +2407,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/machine-uk.mp3",
           "audio_us": "media/BJ-6A/audio/machine-us.mp3",
-          "form": "复数 machines"
+          "form": "复数 machines",
+          "collocation": "a big machine::一台大机器\nwashing machine::洗衣机",
+          "confusable": "machines::复数，好几台机器"
         },
         {
           "id": "BJ-6A-u3-collection",
@@ -2312,7 +2438,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/collection-uk.mp3",
           "audio_us": "media/BJ-6A/audio/collection-us.mp3",
-          "form": "复数 collections"
+          "form": "复数 collections",
+          "collocation": "a stamp collection::一批邮票收藏\na big collection::一大批收藏",
+          "confusable": "collect::收集（collection 是收藏）"
         }
       ]
     },
@@ -2373,7 +2501,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/musician-uk.mp3",
           "audio_us": "media/BJ-6A/audio/musician-us.mp3",
-          "form": "复数 musicians"
+          "form": "复数 musicians",
+          "collocation": "a young musician::一位年轻音乐家\na folk musician::一位民间音乐家",
+          "confusable": "music::音乐（musician 是音乐家）"
         },
         {
           "id": "BJ-6A-u4-march of the volunteers",
@@ -2455,7 +2585,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/person-uk.mp3",
           "audio_us": "media/BJ-6A/audio/person-us.mp3",
-          "form": "复数 people"
+          "form": "复数 people",
+          "collocation": "a kind person::一个善良的人\nthree persons::三个人",
+          "confusable": "people::人们（复数更常用）"
         },
         {
           "id": "BJ-6A-u4-education",
@@ -2483,7 +2615,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/education-uk.mp3",
           "audio_us": "media/BJ-6A/audio/education-us.mp3",
-          "form": "复数 educations"
+          "form": "复数 educations",
+          "collocation": "get an education::受教育\ngood education::良好的教育",
+          "confusable": "educate::教育（education 是名词）"
         },
         {
           "id": "BJ-6A-u4-reader",
@@ -2511,7 +2645,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/reader-uk.mp3",
           "audio_us": "media/BJ-6A/audio/reader-us.mp3",
-          "form": "复数 readers"
+          "form": "复数 readers",
+          "collocation": "a young reader::一位小读者\na book reader::爱读书的人",
+          "confusable": "read::读（reader 是读者）"
         },
         {
           "id": "BJ-6A-u4-denmark",
@@ -2538,7 +2674,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/denmark-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/denmark-us.mp3"
+          "audio_us": "media/BJ-6A/audio/denmark-us.mp3",
+          "collocation": "in Denmark::在丹麦\nfrom Denmark::来自丹麦",
+          "confusable": "Danish::丹麦语（Denmark 是国家）"
         },
         {
           "id": "BJ-6A-u4-friendly",
@@ -2566,7 +2704,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/friendly-uk.mp3",
           "audio_us": "media/BJ-6A/audio/friendly-us.mp3",
-          "form": "比较级 friendlier\n最高级 friendliest"
+          "form": "比较级 friendlier\n最高级 friendliest",
+          "collocation": "a friendly boy::一个友好的男孩\nbe friendly to others::对别人友好",
+          "confusable": "friend::朋友（friendly 是友好的）"
         },
         {
           "id": "BJ-6A-u4-sugar pill",
@@ -2622,7 +2762,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/develop-uk.mp3",
           "audio_us": "media/BJ-6A/audio/develop-us.mp3",
-          "form": "三单 develops\n过去式 developed\n现在分词 developing"
+          "form": "三单 develops\n过去式 developed\n现在分词 developing",
+          "collocation": "develop a vaccine::研制疫苗\ndevelop fast::发展很快",
+          "confusable": "developed::develop 的过去式"
         },
         {
           "id": "BJ-6A-u4-polio",
@@ -2650,7 +2792,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/polio-uk.mp3",
           "audio_us": "media/BJ-6A/audio/polio-us.mp3",
-          "form": "复数 polioes"
+          "form": "复数 polioes",
+          "collocation": "a polio vaccine::小儿麻痹疫苗\nfight polio::抗击小儿麻痹",
+          "confusable": "polio::是小儿麻痹症"
         },
         {
           "id": "BJ-6A-u4-spread",
@@ -2679,7 +2823,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/spread-uk.mp3",
           "audio_us": "media/BJ-6A/audio/spread-us.mp3",
-          "form": "三单 spreads\n过去式 spread\n现在分词 spreading"
+          "form": "三单 spreads\n过去式 spread\n现在分词 spreading",
+          "collocation": "spread the news::传播消息\nthe disease spreads::疾病传播",
+          "confusable": "spread::过去式还是 spread，不加 ed"
         },
         {
           "id": "BJ-6A-u4-vaccine",
@@ -2707,7 +2853,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/vaccine-uk.mp3",
           "audio_us": "media/BJ-6A/audio/vaccine-us.mp3",
-          "form": "复数 vaccines"
+          "form": "复数 vaccines",
+          "collocation": "a new vaccine::一种新疫苗\nget a vaccine::打疫苗",
+          "confusable": "vaccines::复数，好几种疫苗"
         },
         {
           "id": "BJ-6A-u4-even",
@@ -2734,7 +2882,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/even-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/even-us.mp3"
+          "audio_us": "media/BJ-6A/audio/even-us.mp3",
+          "collocation": "even I know::连我都知道\neven better::更好",
+          "confusable": "even::后面跟要强调的词"
         },
         {
           "id": "BJ-6A-u4-december",
@@ -2762,7 +2912,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/december-uk.mp3",
           "audio_us": "media/BJ-6A/audio/december-us.mp3",
-          "image": "media/BJ-6A/images/december.jpg"
+          "image": "media/BJ-6A/images/december.jpg",
+          "collocation": "in December::在十二月\nDecember is cold::十二月很冷",
+          "confusable": "November::十一月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-6A-u4-million",
@@ -2790,7 +2942,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/million-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/million-us.mp3"
+          "audio_us": "media/BJ-6A/audio/million-us.mp3",
+          "collocation": "a million people::一百万人\ntwo million yuan::两百万元",
+          "confusable": "million::前面有数字时不加 s"
         },
         {
           "id": "BJ-6A-u4-save ... from",
@@ -2845,7 +2999,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/who-uk.mp3",
           "audio_us": "media/BJ-6A/audio/who-us.mp3",
-          "image": "media/BJ-6A/images/who.jpg"
+          "image": "media/BJ-6A/images/who.jpg",
+          "collocation": "WHO workers::世界卫生组织的工作人员\nin the WHO::在世界卫生组织里",
+          "confusable": "WHO::世界卫生组织，要大写"
         },
         {
           "id": "BJ-6A-u4-up to",
@@ -2929,7 +3085,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/invention-uk.mp3",
           "audio_us": "media/BJ-6A/audio/invention-us.mp3",
-          "form": "复数 inventions"
+          "form": "复数 inventions",
+          "collocation": "a great invention::一项伟大的发明\nthe invention of paper::纸的发明",
+          "confusable": "invent::发明（invention 是发明物）"
         },
         {
           "id": "BJ-6A-u4-knowledge",
@@ -2958,7 +3116,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/knowledge-uk.mp3",
           "audio_us": "media/BJ-6A/audio/knowledge-us.mp3",
-          "form": "复数 knowledges"
+          "form": "复数 knowledges",
+          "collocation": "a lot of knowledge::很多知识\nknowledge of science::科学知识",
+          "confusable": "knowledge::不可数名词，不加 s"
         },
         {
           "id": "BJ-6A-u4-light bulb",
@@ -3013,7 +3173,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/experiment-uk.mp3",
           "audio_us": "media/BJ-6A/audio/experiment-us.mp3",
-          "form": "复数 experiments"
+          "form": "复数 experiments",
+          "collocation": "do an experiment::做一个实验\na science experiment::一个科学实验",
+          "confusable": "experience::经历（读音接近）"
         },
         {
           "id": "BJ-6A-u4-poet",
@@ -3041,7 +3203,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/poet-uk.mp3",
           "audio_us": "media/BJ-6A/audio/poet-us.mp3",
-          "form": "复数 poets"
+          "form": "复数 poets",
+          "collocation": "a great poet::一位伟大的诗人\na Chinese poet::一位中国诗人",
+          "confusable": "poem::诗（poet 是诗人）"
         },
         {
           "id": "BJ-6A-u4-friendship",
@@ -3069,7 +3233,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/friendship-uk.mp3",
           "audio_us": "media/BJ-6A/audio/friendship-us.mp3",
-          "form": "复数 friendships"
+          "form": "复数 friendships",
+          "collocation": "a true friendship::真正的友谊\nfriendship between us::我们之间的友谊",
+          "confusable": "friend::朋友（friendship 是友谊）"
         },
         {
           "id": "BJ-6A-u4-recite",
@@ -3098,7 +3264,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/recite-uk.mp3",
           "audio_us": "media/BJ-6A/audio/recite-us.mp3",
-          "form": "三单 recites\n过去式 recited\n现在分词 reciting"
+          "form": "三单 recites\n过去式 recited\n现在分词 reciting",
+          "collocation": "recite a poem::背一首诗\nrecite it aloud::大声背出来",
+          "confusable": "recited::recite 的过去式"
         }
       ]
     },
@@ -3131,7 +3299,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/germany-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/germany-us.mp3"
+          "audio_us": "media/BJ-6A/audio/germany-us.mp3",
+          "collocation": "in Germany::在德国\nfrom Germany::来自德国",
+          "confusable": "German::德语、德国的（Germany 是国家）"
         },
         {
           "id": "BJ-6A-u5-lose",
@@ -3160,7 +3330,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/lose-uk.mp3",
           "audio_us": "media/BJ-6A/audio/lose-us.mp3",
-          "form": "三单 loses\n过去式 lost\n现在分词 losing"
+          "form": "三单 loses\n过去式 lost\n现在分词 losing",
+          "collocation": "lose the game::输掉比赛\ndon't lose it::别把它弄丢",
+          "confusable": "lost::lose 的过去式"
         },
         {
           "id": "BJ-6A-u5-speech",
@@ -3189,7 +3361,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/speech-uk.mp3",
           "audio_us": "media/BJ-6A/audio/speech-us.mp3",
-          "form": "复数 speeches"
+          "form": "复数 speeches",
+          "collocation": "give a speech::做一场演讲\na short speech::一个简短的演讲",
+          "confusable": "speak::说（speech 是演讲）"
         },
         {
           "id": "BJ-6A-u5-dress",
@@ -3217,7 +3391,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/dress-uk.mp3",
           "audio_us": "media/BJ-6A/audio/dress-us.mp3",
-          "form": "三单 dresses\n过去式 dressed\n现在分词 dressing"
+          "form": "三单 dresses\n过去式 dressed\n现在分词 dressing",
+          "collocation": "a red dress::一条红裙子\ndress up::打扮起来",
+          "confusable": "address::地址（多一个 ad）"
         },
         {
           "id": "BJ-6A-u5-a pair of",
@@ -3275,7 +3451,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/reuse-uk.mp3",
           "audio_us": "media/BJ-6A/audio/reuse-us.mp3",
-          "form": "三单 reuses\n过去式 reused\n现在分词 reusing"
+          "form": "三单 reuses\n过去式 reused\n现在分词 reusing",
+          "collocation": "reuse old paper::重复利用旧纸\nreuse the bag::重复用这个袋子",
+          "confusable": "recyclable::可回收的（reuse 是再用）"
         },
         {
           "id": "BJ-6A-u5-cut down on",
@@ -3360,7 +3538,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/useless-uk.mp3",
           "audio_us": "media/BJ-6A/audio/useless-us.mp3",
-          "form": "比较级 more useless\n最高级 most useless"
+          "form": "比较级 more useless\n最高级 most useless",
+          "collocation": "a useless box::一个没用的盒子\nit's useless::没用的",
+          "confusable": "useful::有用（一对反义）"
         },
         {
           "id": "BJ-6A-u5-make use of",
@@ -3414,7 +3594,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/health-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/health-us.mp3"
+          "audio_us": "media/BJ-6A/audio/health-us.mp3",
+          "collocation": "good health::良好的健康\nhealth is important::健康很重要",
+          "confusable": "healthy::健康的（health 是健康）"
         },
         {
           "id": "BJ-6A-u5-wrong",
@@ -3442,7 +3624,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/wrong-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/wrong-us.mp3"
+          "audio_us": "media/BJ-6A/audio/wrong-us.mp3",
+          "collocation": "the wrong answer::错误的答案\nwhat's wrong::怎么了",
+          "confusable": "right::正确（一对反义）"
         },
         {
           "id": "BJ-6A-u5-environment",
@@ -3470,7 +3654,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/environment-uk.mp3",
           "audio_us": "media/BJ-6A/audio/environment-us.mp3",
-          "form": "复数 environments"
+          "form": "复数 environments",
+          "collocation": "protect the environment::保护环境\na clean environment::干净的环境",
+          "confusable": "environment::不可数名词，不加 s"
         },
         {
           "id": "BJ-6A-u5-police",
@@ -3497,7 +3683,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/police-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/police-us.mp3"
+          "audio_us": "media/BJ-6A/audio/police-us.mp3",
+          "collocation": "call the police::叫警察\nthe police are here::警察来了",
+          "confusable": "police::是复数，动词要用 are"
         },
         {
           "id": "BJ-6A-u5-keep ... away",
@@ -3554,7 +3742,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/heat-uk.mp3",
           "audio_us": "media/BJ-6A/audio/heat-us.mp3",
-          "form": "复数 heats"
+          "form": "复数 heats",
+          "collocation": "the heat of the sun::太阳的热\nin the heat::在炎热中",
+          "confusable": "hot::热的（heat 是热）"
         },
         {
           "id": "BJ-6A-u5-glow",
@@ -3582,7 +3772,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/glow-uk.mp3",
           "audio_us": "media/BJ-6A/audio/glow-us.mp3",
-          "form": "三单 glows\n过去式 glowed\n现在分词 glowing"
+          "form": "三单 glows\n过去式 glowed\n现在分词 glowing",
+          "collocation": "glow in the dark::在黑暗中发光\na soft glow::柔和的光",
+          "confusable": "glowed::glow 的过去式"
         },
         {
           "id": "BJ-6A-u5-spacesuit",
@@ -3610,7 +3802,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/spacesuit-uk.mp3",
           "audio_us": "media/BJ-6A/audio/spacesuit-us.mp3",
-          "form": "复数 spacesuits"
+          "form": "复数 spacesuits",
+          "collocation": "wear a spacesuit::穿航天服\na heavy spacesuit::一件笨重的航天服",
+          "confusable": "space::太空（spacesuit 是航天服）"
         },
         {
           "id": "BJ-6A-u5-mask",
@@ -3639,7 +3833,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/mask-uk.mp3",
           "audio_us": "media/BJ-6A/audio/mask-us.mp3",
-          "form": "复数 masks"
+          "form": "复数 masks",
+          "collocation": "wear a mask::戴口罩\na face mask::一个口罩",
+          "confusable": "masks::复数，好几个口罩"
         },
         {
           "id": "BJ-6A-u5-mean",
@@ -3667,7 +3863,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/mean-uk.mp3",
           "audio_us": "media/BJ-6A/audio/mean-us.mp3",
-          "form": "三单 means\n过去式 meant\n现在分词 meaning"
+          "form": "三单 means\n过去式 meant\n现在分词 meaning",
+          "collocation": "what does it mean::它是什么意思\nit means yes::它表示同意",
+          "confusable": "meant::mean 的过去式"
         },
         {
           "id": "BJ-6A-u5-meaning",
@@ -3696,7 +3894,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/meaning-uk.mp3",
           "audio_us": "media/BJ-6A/audio/meaning-us.mp3",
-          "form": "复数 meanings"
+          "form": "复数 meanings",
+          "collocation": "the meaning of it::它的意思\na good meaning::好的含义",
+          "confusable": "mean::意思是（meaning 是名词）"
         }
       ]
     },
@@ -3730,7 +3930,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/zodiac-uk.mp3",
           "audio_us": "media/BJ-6A/audio/zodiac-us.mp3",
-          "form": "复数 zodiacs"
+          "form": "复数 zodiacs",
+          "collocation": "the Chinese zodiac::十二生肖\nin the zodiac::在十二生肖里",
+          "confusable": "zodiac::是十二生肖，不是星座"
         },
         {
           "id": "BJ-6A-u6-be named after",
@@ -3785,7 +3987,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/rat-uk.mp3",
           "audio_us": "media/BJ-6A/audio/rat-us.mp3",
-          "form": "复数 rats"
+          "form": "复数 rats",
+          "collocation": "a little rat::一只小老鼠\nthe year of the rat::鼠年",
+          "confusable": "rat::比 mouse 大一些"
         },
         {
           "id": "BJ-6A-u6-ox",
@@ -3813,7 +4017,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/ox-uk.mp3",
           "audio_us": "media/BJ-6A/audio/ox-us.mp3",
-          "form": "复数 oxes"
+          "form": "复数 oxes",
+          "collocation": "a strong ox::一头壮牛\nthe year of the ox::牛年",
+          "confusable": "ox::复数是 oxen"
         },
         {
           "id": "BJ-6A-u6-dragon",
@@ -3841,7 +4047,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/dragon-uk.mp3",
           "audio_us": "media/BJ-6A/audio/dragon-us.mp3",
-          "form": "复数 dragons"
+          "form": "复数 dragons",
+          "collocation": "a red dragon::一条红龙\nthe year of the dragon::龙年",
+          "confusable": "dragon::是龙，不是恐龙"
         },
         {
           "id": "BJ-6A-u6-snake",
@@ -3869,7 +4077,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/snake-uk.mp3",
           "audio_us": "media/BJ-6A/audio/snake-us.mp3",
-          "form": "复数 snakes"
+          "form": "复数 snakes",
+          "collocation": "a long snake::一条长蛇\nthe year of the snake::蛇年",
+          "confusable": "snake::里面的 s 不发音"
         },
         {
           "id": "BJ-6A-u6-goat",
@@ -3897,7 +4107,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/goat-uk.mp3",
           "audio_us": "media/BJ-6A/audio/goat-us.mp3",
-          "form": "复数 goats"
+          "form": "复数 goats",
+          "collocation": "a white goat::一只白羊\nthe year of the goat::羊年",
+          "confusable": "goat::是山羊，sheep 才是绵羊"
         },
         {
           "id": "BJ-6A-u6-paper-cutting",
@@ -3925,7 +4137,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/paper_cutting-uk.mp3",
           "audio_us": "media/BJ-6A/audio/paper_cutting-us.mp3",
-          "form": "复数 paper-cuttings"
+          "form": "复数 paper-cuttings",
+          "collocation": "Chinese paper-cutting::中国剪纸\nmake paper-cutting::做剪纸",
+          "confusable": "cut::剪（paper-cutting 是剪纸）"
         },
         {
           "id": "BJ-6A-u6-during",
@@ -3952,7 +4166,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/during-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/during-us.mp3"
+          "audio_us": "media/BJ-6A/audio/during-us.mp3",
+          "collocation": "during the holiday::在假期中\nduring the day::在白天",
+          "confusable": "during::后面跟一段时间"
         },
         {
           "id": "BJ-6A-u6-find out",
@@ -4008,7 +4224,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/stamp-uk.mp3",
           "audio_us": "media/BJ-6A/audio/stamp-us.mp3",
-          "form": "复数 stamps"
+          "form": "复数 stamps",
+          "collocation": "collect stamps::集邮\na stamp on the letter::信封上的邮票",
+          "confusable": "stamps::复数，好几张邮票"
         },
         {
           "id": "BJ-6A-u6-set",
@@ -4037,7 +4255,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/set-uk.mp3",
           "audio_us": "media/BJ-6A/audio/set-us.mp3",
-          "form": "复数 sets"
+          "form": "复数 sets",
+          "collocation": "a set of stamps::一套邮票\nset the table::摆桌子",
+          "confusable": "set::过去式还是 set，不加 ed"
         },
         {
           "id": "BJ-6A-u6-race",
@@ -4066,7 +4286,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/race-uk.mp3",
           "audio_us": "media/BJ-6A/audio/race-us.mp3",
-          "form": "复数 races"
+          "form": "复数 races",
+          "collocation": "win the race::赢得赛跑\na boat race::一场赛船",
+          "confusable": "raise::举起（读音像）"
         },
         {
           "id": "BJ-6A-u6-finish",
@@ -4094,7 +4316,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/finish-uk.mp3",
           "audio_us": "media/BJ-6A/audio/finish-us.mp3",
-          "form": "复数 finishes"
+          "form": "复数 finishes",
+          "collocation": "finish my work::做完我的工作\nfinish the race::跑完全程",
+          "confusable": "finished::finish 的过去式"
         },
         {
           "id": "BJ-6A-u6-winner",
@@ -4122,7 +4346,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/winner-uk.mp3",
           "audio_us": "media/BJ-6A/audio/winner-us.mp3",
-          "form": "复数 winners"
+          "form": "复数 winners",
+          "collocation": "the winner of the race::赛跑的获胜者\na happy winner::一个开心的获胜者",
+          "confusable": "win::赢（winner 是赢家）"
         },
         {
           "id": "BJ-6A-u6-stone",
@@ -4151,7 +4377,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/stone-uk.mp3",
           "audio_us": "media/BJ-6A/audio/stone-us.mp3",
-          "form": "复数 stones"
+          "form": "复数 stones",
+          "collocation": "a big stone::一块大石头\na stone bridge::一座石桥",
+          "confusable": "stones::复数，好几块石头"
         },
         {
           "id": "BJ-6A-u6-finally",
@@ -4179,7 +4407,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/finally-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/finally-us.mp3"
+          "audio_us": "media/BJ-6A/audio/finally-us.mp3",
+          "collocation": "finally we won::最后我们赢了\nfinally home::终于到家",
+          "confusable": "final::最后的（finally 是最后）"
         },
         {
           "id": "BJ-6A-u6-fall back",
