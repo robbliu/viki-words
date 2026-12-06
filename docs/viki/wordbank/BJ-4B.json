@@ -40,7 +40,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/hobby-uk.mp3",
           "audio_us": "media/BJ-4B/audio/hobby-us.mp3",
-          "form": "复数 hobbies"
+          "form": "复数 hobbies",
+          "collocation": "my hobby is reading::我的爱好是读书\na new hobby::一个新爱好",
+          "confusable": "habit::习惯（hobby 是爱好）"
         },
         {
           "id": "BJ-4B-u1-kind",
@@ -69,7 +71,9 @@
           "audio_uk": "media/BJ-4B/audio/kind-uk.mp3",
           "audio_us": "media/BJ-4B/audio/kind-us.mp3",
           "image": "media/BJ-4B/images/kind.jpg",
-          "form": "复数 kinds"
+          "form": "复数 kinds",
+          "collocation": "a kind of fruit::一种水果\nbe kind to others::对别人好",
+          "confusable": "kinds::复数，好几种（kind of 意为一类）"
         },
         {
           "id": "BJ-4B-u1-folk",
@@ -98,7 +102,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/folk-uk.mp3",
           "audio_us": "media/BJ-4B/audio/folk-us.mp3",
-          "form": "复数 folks"
+          "form": "复数 folks",
+          "collocation": "folk music::民间音乐\nfolk songs::民歌",
+          "confusable": "fork::叉子（读音像）"
         },
         {
           "id": "BJ-4B-u1-club",
@@ -127,7 +133,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/club-uk.mp3",
           "audio_us": "media/BJ-4B/audio/club-us.mp3",
-          "form": "复数 clubs"
+          "form": "复数 clubs",
+          "collocation": "in the art club::在美术社团\njoin a club::加入一个社团",
+          "confusable": "cup::杯子（读音像）"
         },
         {
           "id": "BJ-4B-u1-join",
@@ -155,7 +163,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/join-uk.mp3",
           "audio_us": "media/BJ-4B/audio/join-us.mp3",
-          "form": "三单 joins\n过去式 joined\n现在分词 joining"
+          "form": "三单 joins\n过去式 joined\n现在分词 joining",
+          "collocation": "join the club::加入社团\njoin us::加入我们",
+          "confusable": "joy::快乐（读音像）"
         },
         {
           "id": "BJ-4B-u1-because",
@@ -182,7 +192,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/because-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/because-us.mp3"
+          "audio_us": "media/BJ-4B/audio/because-us.mp3",
+          "collocation": "because I like it::因为我喜欢它\nbecause of the rain::因为下雨",
+          "confusable": "so::所以（because 因为）"
         },
         {
           "id": "BJ-4B-u1-science",
@@ -210,7 +222,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/science-uk.mp3",
           "audio_us": "media/BJ-4B/audio/science-us.mp3",
-          "form": "复数 sciences"
+          "form": "复数 sciences",
+          "collocation": "a science book::一本科学书\nscience class::科学课",
+          "confusable": "silence::安静（读音像）"
         },
         {
           "id": "BJ-4B-u1-chess",
@@ -238,7 +252,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/chess-uk.mp3",
           "audio_us": "media/BJ-4B/audio/chess-us.mp3",
-          "form": "复数 chesses"
+          "form": "复数 chesses",
+          "collocation": "play chess::下象棋\na chess game::一盘棋",
+          "confusable": "play the chess::棋类前面不用 the"
         },
         {
           "id": "BJ-4B-u1-well",
@@ -265,7 +281,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/well-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/well-us.mp3"
+          "audio_us": "media/BJ-4B/audio/well-us.mp3",
+          "collocation": "sing well::唱得好\nvery well::很好",
+          "confusable": "good::好的（good 是形容词）"
         },
         {
           "id": "BJ-4B-u1-why",
@@ -292,7 +310,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/why-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/why-us.mp3"
+          "audio_us": "media/BJ-4B/audio/why-us.mp3",
+          "collocation": "why not::为什么不呢\nwhy are you late::你为什么迟到",
+          "confusable": "because::因为（why 问原因）"
         },
         {
           "id": "BJ-4B-u1-fan",
@@ -321,7 +341,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/fan-uk.mp3",
           "audio_us": "media/BJ-4B/audio/fan-us.mp3",
-          "form": "复数 fans"
+          "form": "复数 fans",
+          "collocation": "a football fan::一个球迷\nan electric fan::一台电扇",
+          "confusable": "fun::有趣（读音像）"
         },
         {
           "id": "BJ-4B-u1-travel",
@@ -349,7 +371,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/travel-uk.mp3",
           "audio_us": "media/BJ-4B/audio/travel-us.mp3",
-          "form": "三单 travels\n过去式 traveled\n现在分词 traveling"
+          "form": "三单 travels\n过去式 traveled\n现在分词 traveling",
+          "collocation": "travel to Beijing::去北京旅行\ntravel by train::坐火车旅行",
+          "confusable": "trip::一次旅行（travel 是旅行本身）"
         },
         {
           "id": "BJ-4B-u1-study",
@@ -379,7 +403,9 @@
           "audio_uk": "media/BJ-4B/audio/study-uk.mp3",
           "audio_us": "media/BJ-4B/audio/study-us.mp3",
           "image": "media/BJ-4B/images/study.jpg",
-          "form": "三单 studies\n过去式 studied\n现在分词 studying"
+          "form": "三单 studies\n过去式 studied\n现在分词 studying",
+          "collocation": "study English::学英语\nstudy hard::努力学习",
+          "confusable": "student::学生（study 是学习）"
         },
         {
           "id": "BJ-4B-u1-face",
@@ -408,7 +434,9 @@
           "audio_uk": "media/BJ-4B/audio/face-uk.mp3",
           "audio_us": "media/BJ-4B/audio/face-us.mp3",
           "image": "media/BJ-4B/images/face.jpg",
-          "form": "复数 faces"
+          "form": "复数 faces",
+          "collocation": "wash my face::洗脸\na happy face::一张笑脸",
+          "confusable": "feel::感觉（读音接近）"
         },
         {
           "id": "BJ-4B-u1-feeling",
@@ -436,7 +464,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/feeling-uk.mp3",
           "audio_us": "media/BJ-4B/audio/feeling-us.mp3",
-          "form": "复数 feelings"
+          "form": "复数 feelings",
+          "collocation": "a good feeling::一种好感觉\nI have a feeling::我有种感觉",
+          "confusable": "feel::感觉（feeling 是名词）"
         }
       ]
     },
@@ -470,7 +500,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/throw-uk.mp3",
           "audio_us": "media/BJ-4B/audio/throw-us.mp3",
-          "form": "三单 throws\n过去式 threw\n现在分词 throwing"
+          "form": "三单 throws\n过去式 threw\n现在分词 throwing",
+          "collocation": "throw a ball::扔球\ndon't throw it::别扔它",
+          "confusable": "threw::throw 的过去式，表示扔过了"
         },
         {
           "id": "BJ-4B-u2-thing",
@@ -498,7 +530,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/thing-uk.mp3",
           "audio_us": "media/BJ-4B/audio/thing-us.mp3",
-          "form": "复数 things"
+          "form": "复数 things",
+          "collocation": "a good thing::一件好事\npack your things::收拾东西",
+          "confusable": "think::想（读音像）"
         },
         {
           "id": "BJ-4B-u2-out",
@@ -524,7 +558,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/out-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/out-us.mp3"
+          "audio_us": "media/BJ-4B/audio/out-us.mp3",
+          "collocation": "go out::出去\nout of the room::出房间",
+          "confusable": "in::在里面（一对反义）"
         },
         {
           "id": "BJ-4B-u2-safe",
@@ -551,7 +587,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/safe-uk.mp3",
           "audio_us": "media/BJ-4B/audio/safe-us.mp3",
-          "form": "比较级 safer\n最高级 safest"
+          "form": "比较级 safer\n最高级 safest",
+          "collocation": "be safe::注意安全\na safe place::安全的地方",
+          "confusable": "save::救、省（safe 是安全）"
         },
         {
           "id": "BJ-4B-u2-down",
@@ -577,7 +615,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/down-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/down-us.mp3"
+          "audio_us": "media/BJ-4B/audio/down-us.mp3",
+          "collocation": "sit down::坐下\ngo down the stairs::下楼梯",
+          "confusable": "up::向上（一对反义）"
         },
         {
           "id": "BJ-4B-u2-stair",
@@ -604,7 +644,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/stair-uk.mp3",
           "audio_us": "media/BJ-4B/audio/stair-us.mp3",
-          "form": "复数 stairs"
+          "form": "复数 stairs",
+          "collocation": "on the stairs::在楼梯上\ngo up the stairs::上楼梯",
+          "confusable": "star::星星（少一个 i）"
         },
         {
           "id": "BJ-4B-u2-skate",
@@ -631,7 +673,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/skate-uk.mp3",
           "audio_us": "media/BJ-4B/audio/skate-us.mp3",
-          "form": "复数 skates"
+          "form": "复数 skates",
+          "collocation": "go skating::去滑冰\nskate on the ice::在冰上滑",
+          "confusable": "skirt::裙子（读音像）"
         },
         {
           "id": "BJ-4B-u2-fall",
@@ -658,7 +702,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/fall-uk.mp3",
           "audio_us": "media/BJ-4B/audio/fall-us.mp3",
-          "form": "三单 falls\n过去式 fell\n现在分词 falling"
+          "form": "三单 falls\n过去式 fell\n现在分词 falling",
+          "collocation": "fall down::摔倒\nin the fall::在秋天",
+          "confusable": "fell::fall 的过去式，表示摔了"
         },
         {
           "id": "BJ-4B-u2-march",
@@ -685,7 +731,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/march-uk.mp3",
           "audio_us": "media/BJ-4B/audio/march-us.mp3",
-          "image": "media/BJ-4B/images/march.jpg"
+          "image": "media/BJ-4B/images/march.jpg",
+          "collocation": "in March::在三月\nthe eighth of March::三月八日",
+          "confusable": "match::比赛（读音很像）"
         },
         {
           "id": "BJ-4B-u2-thin",
@@ -712,7 +760,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/thin-uk.mp3",
           "audio_us": "media/BJ-4B/audio/thin-us.mp3",
-          "form": "比较级 thinner\n最高级 thinnest"
+          "form": "比较级 thinner\n最高级 thinnest",
+          "collocation": "a thin boy::一个瘦男孩\nthin paper::薄纸",
+          "confusable": "thick::厚（一对反义）"
         },
         {
           "id": "BJ-4B-u2-dangerous",
@@ -739,7 +789,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/dangerous-uk.mp3",
           "audio_us": "media/BJ-4B/audio/dangerous-us.mp3",
-          "form": "比较级 more dangerous\n最高级 most dangerous"
+          "form": "比较级 more dangerous\n最高级 most dangerous",
+          "collocation": "a dangerous road::危险的路\nit's dangerous::很危险",
+          "confusable": "danger::危险（dangerous 是危险的）"
         },
         {
           "id": "BJ-4B-u2-board",
@@ -766,7 +818,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/board-uk.mp3",
           "audio_us": "media/BJ-4B/audio/board-us.mp3",
-          "form": "复数 boards"
+          "form": "复数 boards",
+          "collocation": "on the board::在板上\na black board::一块黑板",
+          "confusable": "bored::无聊的（读音一样）"
         },
         {
           "id": "BJ-4B-u2-lake",
@@ -794,7 +848,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/lake-uk.mp3",
           "audio_us": "media/BJ-4B/audio/lake-us.mp3",
-          "form": "复数 lakes"
+          "form": "复数 lakes",
+          "collocation": "in the lake::在湖里\na big lake::一个大湖",
+          "confusable": "like::喜欢（读音像）"
         },
         {
           "id": "BJ-4B-u2-careful",
@@ -821,7 +877,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/careful-uk.mp3",
           "audio_us": "media/BJ-4B/audio/careful-us.mp3",
-          "form": "比较级 more careful\n最高级 most careful"
+          "form": "比较级 more careful\n最高级 most careful",
+          "collocation": "be careful::小心\na careful girl::一个细心的女孩",
+          "confusable": "carefully::仔细地（careful 是形容词）"
         },
         {
           "id": "BJ-4B-u2-push",
@@ -849,7 +907,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/push-uk.mp3",
           "audio_us": "media/BJ-4B/audio/push-us.mp3",
-          "form": "三单 pushes\n过去式 pushed\n现在分词 pushing"
+          "form": "三单 pushes\n过去式 pushed\n现在分词 pushing",
+          "collocation": "push the door::推门\ndon't push::别推",
+          "confusable": "pull::拉（一对反义）"
         },
         {
           "id": "BJ-4B-u2-crowd",
@@ -876,7 +936,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/crowd-uk.mp3",
           "audio_us": "media/BJ-4B/audio/crowd-us.mp3",
-          "form": "复数 crowds"
+          "form": "复数 crowds",
+          "collocation": "a big crowd::一大群人\nin the crowd::在人群里",
+          "confusable": "cloud::云（读音像）"
         },
         {
           "id": "BJ-4B-u2-slowly",
@@ -902,7 +964,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/slowly-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/slowly-us.mp3"
+          "audio_us": "media/BJ-4B/audio/slowly-us.mp3",
+          "collocation": "walk slowly::慢慢走\nspeak slowly::慢慢说",
+          "confusable": "fast::快（一对反义）"
         },
         {
           "id": "BJ-4B-u2-fast",
@@ -928,7 +992,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/fast-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/fast-us.mp3"
+          "audio_us": "media/BJ-4B/audio/fast-us.mp3",
+          "collocation": "run fast::跑得快\na fast car::一辆快车",
+          "confusable": "slow::慢（一对反义）"
         },
         {
           "id": "BJ-4B-u2-street",
@@ -955,7 +1021,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/street-uk.mp3",
           "audio_us": "media/BJ-4B/audio/street-us.mp3",
-          "form": "复数 streets"
+          "form": "复数 streets",
+          "collocation": "in the street::在街上\ncross the street::过街",
+          "confusable": "straight::直的（读音接近）"
         },
         {
           "id": "BJ-4B-u2-light",
@@ -983,7 +1051,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/light-uk.mp3",
           "audio_us": "media/BJ-4B/audio/light-us.mp3",
-          "form": "复数 lights"
+          "form": "复数 lights",
+          "collocation": "turn on the light::开灯\na light bag::一个轻包",
+          "confusable": "night::夜晚（读音像）"
         },
         {
           "id": "BJ-4B-u2-again",
@@ -1009,7 +1079,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/again-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/again-us.mp3"
+          "audio_us": "media/BJ-4B/audio/again-us.mp3",
+          "collocation": "try again::再试一次\nsee you again::再见",
+          "confusable": "against::反对（读音接近）"
         }
       ]
     },
@@ -1041,7 +1113,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/fun-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/fun-us.mp3"
+          "audio_us": "media/BJ-4B/audio/fun-us.mp3",
+          "collocation": "have fun::玩得开心\nit's fun::很好玩",
+          "confusable": "funny::滑稽的（fun 是有趣）"
         },
         {
           "id": "BJ-4B-u3-game",
@@ -1069,7 +1143,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/game-uk.mp3",
           "audio_us": "media/BJ-4B/audio/game-us.mp3",
-          "form": "复数 games"
+          "form": "复数 games",
+          "collocation": "play a game::玩游戏\na football game::一场足球赛",
+          "confusable": "name::名字（读音像）"
         },
         {
           "id": "BJ-4B-u3-be good at",
@@ -1121,7 +1197,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/seventy-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/seventy-us.mp3"
+          "audio_us": "media/BJ-4B/audio/seventy-us.mp3",
+          "collocation": "seventy students::七十个学生\nseventy yuan::七十元",
+          "confusable": "seventeen::十七（seventy 是七十）"
         },
         {
           "id": "BJ-4B-u3-eighty",
@@ -1148,7 +1226,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/eighty-uk.mp3",
           "audio_us": "media/BJ-4B/audio/eighty-us.mp3",
-          "form": "复数 eighties"
+          "form": "复数 eighties",
+          "collocation": "eighty pages::八十页\neighty kids::八十个孩子",
+          "confusable": "eighteen::十八（eighty 是八十）"
         },
         {
           "id": "BJ-4B-u3-ninety",
@@ -1174,7 +1254,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/ninety-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/ninety-us.mp3"
+          "audio_us": "media/BJ-4B/audio/ninety-us.mp3",
+          "collocation": "ninety minutes::九十分钟\nninety years::九十年",
+          "confusable": "nineteen::十九（ninety 是九十）"
         },
         {
           "id": "BJ-4B-u3-tired",
@@ -1201,7 +1283,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/tired-uk.mp3",
           "audio_us": "media/BJ-4B/audio/tired-us.mp3",
-          "form": "比较级 more tired\n最高级 most tired"
+          "form": "比较级 more tired\n最高级 most tired",
+          "collocation": "I'm tired::我累了\na tired boy::一个累了的男孩",
+          "confusable": "tried::试过（try 的过去式）"
         },
         {
           "id": "BJ-4B-u3-win",
@@ -1229,7 +1313,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/win-uk.mp3",
           "audio_us": "media/BJ-4B/audio/win-us.mp3",
-          "form": "三单 wins\n过去式 won\n现在分词 winning"
+          "form": "三单 wins\n过去式 won\n现在分词 winning",
+          "collocation": "win the game::赢得比赛\nwe win::我们赢了",
+          "confusable": "won::win 的过去式，表示赢了"
         },
         {
           "id": "BJ-4B-u3-hundred",
@@ -1257,7 +1343,9 @@
           "audio_uk": "media/BJ-4B/audio/hundred-uk.mp3",
           "audio_us": "media/BJ-4B/audio/hundred-us.mp3",
           "image": "media/BJ-4B/images/hundred.jpg",
-          "form": "复数 hundreds"
+          "form": "复数 hundreds",
+          "collocation": "one hundred::一百\ntwo hundred books::两百本书",
+          "confusable": "hundreds::许多（hundred 是百）"
         },
         {
           "id": "BJ-4B-u3-kung fu",
@@ -1311,7 +1399,9 @@
           "audio_uk": "media/BJ-4B/audio/leg-uk.mp3",
           "audio_us": "media/BJ-4B/audio/leg-us.mp3",
           "image": "media/BJ-4B/images/leg.jpg",
-          "form": "复数 legs"
+          "form": "复数 legs",
+          "collocation": "my left leg::我的左腿\ntwo legs::两条腿",
+          "confusable": "arm::胳膊（leg 是腿）"
         },
         {
           "id": "BJ-4B-u3-hurt",
@@ -1338,7 +1428,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/hurt-uk.mp3",
           "audio_us": "media/BJ-4B/audio/hurt-us.mp3",
-          "form": "三单 hurts\n过去式 hurt\n现在分词 hurting"
+          "form": "三单 hurts\n过去式 hurt\n现在分词 hurting",
+          "collocation": "my leg hurts::我的腿疼\nbe hurt::受伤了",
+          "confusable": "hot::热（读音像）"
         },
         {
           "id": "BJ-4B-u3-badly",
@@ -1364,7 +1456,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/badly-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/badly-us.mp3"
+          "audio_us": "media/BJ-4B/audio/badly-us.mp3",
+          "collocation": "hurt badly::伤得很重\ndo badly::做得差",
+          "confusable": "bad::坏的（badly 是严重地）"
         },
         {
           "id": "BJ-4B-u3-king",
@@ -1392,7 +1486,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/king-uk.mp3",
           "audio_us": "media/BJ-4B/audio/king-us.mp3",
-          "form": "复数 kings"
+          "form": "复数 kings",
+          "collocation": "a kind king::一位和善的国王\nthe king's castle::国王的城堡",
+          "confusable": "kind::种类（读音像）"
         },
         {
           "id": "BJ-4B-u3-visit",
@@ -1420,7 +1516,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/visit-uk.mp3",
           "audio_us": "media/BJ-4B/audio/visit-us.mp3",
-          "form": "三单 visits\n过去式 visited\n现在分词 visiting"
+          "form": "三单 visits\n过去式 visited\n现在分词 visiting",
+          "collocation": "visit my grandma::看望我奶奶\nvisit a museum::参观博物馆",
+          "confusable": "visitor::参观者（visit 是参观）"
         },
         {
           "id": "BJ-4B-u3-the great wall",
@@ -1474,7 +1572,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/hero-uk.mp3",
           "audio_us": "media/BJ-4B/audio/hero-us.mp3",
-          "form": "复数 heroes"
+          "form": "复数 heroes",
+          "collocation": "a great hero::一位伟大的英雄\nmy hero::我的英雄",
+          "confusable": "here::这里（读音接近）"
         },
         {
           "id": "BJ-4B-u3-him",
@@ -1500,7 +1600,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/him-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/him-us.mp3"
+          "audio_us": "media/BJ-4B/audio/him-us.mp3",
+          "collocation": "help him::帮他\ngive it to him::给他",
+          "confusable": "her::她（him 是他）"
         }
       ]
     },
@@ -1560,7 +1662,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/holiday-uk.mp3",
           "audio_us": "media/BJ-4B/audio/holiday-us.mp3",
-          "form": "复数 holidays"
+          "form": "复数 holidays",
+          "collocation": "on holiday::在度假\na long holiday::一个长假",
+          "confusable": "weekend::周末（holiday 是假期）"
         },
         {
           "id": "BJ-4B-u4-may",
@@ -1588,7 +1692,9 @@
           "audio_uk": "media/BJ-4B/audio/may-uk.mp3",
           "audio_us": "media/BJ-4B/audio/may-us.mp3",
           "image": "media/BJ-4B/images/may.jpg",
-          "form": "复数 mays"
+          "form": "复数 mays",
+          "collocation": "in May::在五月\nMay Day::五一节",
+          "confusable": "may::可以（大写才是五月）"
         },
         {
           "id": "BJ-4B-u4-chore",
@@ -1615,7 +1721,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/chore-uk.mp3",
           "audio_us": "media/BJ-4B/audio/chore-us.mp3",
-          "form": "复数 chores"
+          "form": "复数 chores",
+          "collocation": "do chores::做家务\na house chore::一件家务",
+          "confusable": "chores::复数，一堆家务要做"
         },
         {
           "id": "BJ-4B-u4-the usa",
@@ -1668,7 +1776,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/september-uk.mp3",
           "audio_us": "media/BJ-4B/audio/september-us.mp3",
-          "image": "media/BJ-4B/images/september.jpg"
+          "image": "media/BJ-4B/images/september.jpg",
+          "collocation": "in September::在九月\nschool starts in September::九月开学",
+          "confusable": "October::十月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-4B-u4-june",
@@ -1695,7 +1805,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/june-uk.mp3",
           "audio_us": "media/BJ-4B/audio/june-us.mp3",
-          "image": "media/BJ-4B/images/june.jpg"
+          "image": "media/BJ-4B/images/june.jpg",
+          "collocation": "in June::在六月\nJune is hot::六月很热",
+          "confusable": "July::七月（少一个 l）"
         },
         {
           "id": "BJ-4B-u4-november",
@@ -1722,7 +1834,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/november-uk.mp3",
           "audio_us": "media/BJ-4B/audio/november-us.mp3",
-          "image": "media/BJ-4B/images/november.jpg"
+          "image": "media/BJ-4B/images/november.jpg",
+          "collocation": "in November::在十一月\nNovember is cold::十一月很冷",
+          "confusable": "December::十二月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-4B-u4-canada",
@@ -1748,7 +1862,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/canada-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/canada-us.mp3"
+          "audio_us": "media/BJ-4B/audio/canada-us.mp3",
+          "collocation": "in Canada::在加拿大\nfrom Canada::来自加拿大",
+          "confusable": "China::中国（都是国家）"
         },
         {
           "id": "BJ-4B-u4-often",
@@ -1775,7 +1891,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/often-uk.mp3",
           "audio_us": "media/BJ-4B/audio/often-us.mp3",
-          "image": "media/BJ-4B/images/often.jpg"
+          "image": "media/BJ-4B/images/often.jpg",
+          "collocation": "often play::常常玩\nhow often::多久一次",
+          "confusable": "off::关掉（读音像）"
         },
         {
           "id": "BJ-4B-u4-cinema",
@@ -1803,7 +1921,9 @@
           "audio_uk": "media/BJ-4B/audio/cinema-uk.mp3",
           "audio_us": "media/BJ-4B/audio/cinema-us.mp3",
           "image": "media/BJ-4B/images/cinema.jpg",
-          "form": "复数 cinemas"
+          "form": "复数 cinemas",
+          "collocation": "go to the cinema::去看电影\nat the cinema::在电影院",
+          "confusable": "camera::相机（读音接近）"
         },
         {
           "id": "BJ-4B-u4-zoo",
@@ -1831,7 +1951,9 @@
           "audio_uk": "media/BJ-4B/audio/zoo-uk.mp3",
           "audio_us": "media/BJ-4B/audio/zoo-us.mp3",
           "image": "media/BJ-4B/images/zoo.jpg",
-          "form": "复数 zoos"
+          "form": "复数 zoos",
+          "collocation": "in the zoo::在动物园\ngo to the zoo::去动物园",
+          "confusable": "zero::零（读音接近）"
         },
         {
           "id": "BJ-4B-u4-national day",
@@ -1884,7 +2006,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/october-uk.mp3",
           "audio_us": "media/BJ-4B/audio/october-us.mp3",
-          "image": "media/BJ-4B/images/october.jpg"
+          "image": "media/BJ-4B/images/october.jpg",
+          "collocation": "in October::在十月\nOctober leaves::十月的树叶",
+          "confusable": "November::十一月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-4B-u4-flag",
@@ -1912,7 +2036,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/flag-uk.mp3",
           "audio_us": "media/BJ-4B/audio/flag-us.mp3",
-          "form": "复数 flags"
+          "form": "复数 flags",
+          "collocation": "raise the flag::升旗\na red flag::一面红旗",
+          "confusable": "flat::平的（读音像）"
         },
         {
           "id": "BJ-4B-u4-watch",
@@ -1940,7 +2066,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/watch-uk.mp3",
           "audio_us": "media/BJ-4B/audio/watch-us.mp3",
-          "form": "三单 watches\n过去式 watched\n现在分词 watching"
+          "form": "三单 watches\n过去式 watched\n现在分词 watching",
+          "collocation": "watch TV::看电视\nwatch a film::看电影",
+          "confusable": "wash::洗（读音像）"
         },
         {
           "id": "BJ-4B-u4-early",
@@ -1968,7 +2096,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/early-uk.mp3",
           "audio_us": "media/BJ-4B/audio/early-us.mp3",
-          "form": "比较级 earlier\n最高级 earliest"
+          "form": "比较级 earlier\n最高级 earliest",
+          "collocation": "get up early::早起\nearly in the morning::清早",
+          "confusable": "late::晚（一对反义）"
         },
         {
           "id": "BJ-4B-u4-special",
@@ -1995,7 +2125,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/special-uk.mp3",
           "audio_us": "media/BJ-4B/audio/special-us.mp3",
-          "form": "比较级 more special\n最高级 most special"
+          "form": "比较级 more special\n最高级 most special",
+          "collocation": "a special day::特别的一天\nsomething special::特别的东西",
+          "confusable": "especially::尤其（special 是特别的）"
         },
         {
           "id": "BJ-4B-u4-water-splashing festival",
@@ -2048,7 +2180,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/april-uk.mp3",
           "audio_us": "media/BJ-4B/audio/april-us.mp3",
-          "image": "media/BJ-4B/images/april.jpg"
+          "image": "media/BJ-4B/images/april.jpg",
+          "collocation": "in April::在四月\nApril rain::四月的雨",
+          "confusable": "apple::苹果（开头像）"
         },
         {
           "id": "BJ-4B-u4-inner mongolia",
@@ -2100,7 +2234,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/naadam-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/naadam-us.mp3"
+          "audio_us": "media/BJ-4B/audio/naadam-us.mp3",
+          "collocation": "the Naadam Festival::那达慕大会\nNaadam in Inner Mongolia::内蒙古的那达慕",
+          "confusable": "festival::Naadam 是蒙古族的节日"
         },
         {
           "id": "BJ-4B-u4-july",
@@ -2127,7 +2263,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/july-uk.mp3",
           "audio_us": "media/BJ-4B/audio/july-us.mp3",
-          "image": "media/BJ-4B/images/july.jpg"
+          "image": "media/BJ-4B/images/july.jpg",
+          "collocation": "in July::在七月\nJuly holiday::七月放假",
+          "confusable": "June::六月（多一个 l）"
         },
         {
           "id": "BJ-4B-u4-august",
@@ -2154,7 +2292,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/august-uk.mp3",
           "audio_us": "media/BJ-4B/audio/august-us.mp3",
-          "image": "media/BJ-4B/images/august.jpg"
+          "image": "media/BJ-4B/images/august.jpg",
+          "collocation": "in August::在八月\nAugust is hot::八月很热",
+          "confusable": "April::四月（开头像）"
         }
       ]
     },
@@ -2189,7 +2329,9 @@
           "audio_uk": "media/BJ-4B/audio/grandma-uk.mp3",
           "audio_us": "media/BJ-4B/audio/grandma-us.mp3",
           "image": "media/BJ-4B/images/grandma.jpg",
-          "form": "复数 grandmas"
+          "form": "复数 grandmas",
+          "collocation": "my grandma::我奶奶\nGrandma is kind::奶奶很和善",
+          "confusable": "grandpa::爷爷（grandma 是奶奶）"
         },
         {
           "id": "BJ-4B-u5-dear",
@@ -2216,7 +2358,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/dear-uk.mp3",
           "audio_us": "media/BJ-4B/audio/dear-us.mp3",
-          "form": "比较级 dearer\n最高级 dearest"
+          "form": "比较级 dearer\n最高级 dearest",
+          "collocation": "Dear Mum::亲爱的妈妈\nmy dear friend::我亲爱的朋友",
+          "confusable": "deer::鹿（读音一样）"
         },
         {
           "id": "BJ-4B-u5-grandpa",
@@ -2245,7 +2389,9 @@
           "audio_uk": "media/BJ-4B/audio/grandpa-uk.mp3",
           "audio_us": "media/BJ-4B/audio/grandpa-us.mp3",
           "image": "media/BJ-4B/images/grandpa.jpg",
-          "form": "复数 grandpas"
+          "form": "复数 grandpas",
+          "collocation": "my grandpa::我爷爷\nGrandpa is old::爷爷年纪大了",
+          "confusable": "grandma::奶奶（grandpa 是爷爷）"
         },
         {
           "id": "BJ-4B-u5-plant",
@@ -2273,7 +2419,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/plant-uk.mp3",
           "audio_us": "media/BJ-4B/audio/plant-us.mp3",
-          "form": "复数 plants"
+          "form": "复数 plants",
+          "collocation": "plant a tree::种一棵树\nwater the plants::给植物浇水",
+          "confusable": "plate::盘子（读音像）"
         },
         {
           "id": "BJ-4B-u5-kitchen",
@@ -2300,7 +2448,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/kitchen-uk.mp3",
           "audio_us": "media/BJ-4B/audio/kitchen-us.mp3",
-          "form": "复数 kitchens"
+          "form": "复数 kitchens",
+          "collocation": "in the kitchen::在厨房\na clean kitchen::干净的厨房",
+          "confusable": "chicken::鸡肉（读音像）"
         },
         {
           "id": "BJ-4B-u5-weekend",
@@ -2328,7 +2478,9 @@
           "audio_uk": "media/BJ-4B/audio/weekend-uk.mp3",
           "audio_us": "media/BJ-4B/audio/weekend-us.mp3",
           "image": "media/BJ-4B/images/weekend.jpg",
-          "form": "复数 weekends"
+          "form": "复数 weekends",
+          "collocation": "on the weekend::在周末\na happy weekend::一个快乐的周末",
+          "confusable": "week::星期（weekend 是周末）"
         },
         {
           "id": "BJ-4B-u5-people",
@@ -2355,7 +2507,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/people-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/people-us.mp3"
+          "audio_us": "media/BJ-4B/audio/people-us.mp3",
+          "collocation": "many people::许多人\nChinese people::中国人",
+          "confusable": "peoples::people 本身就是复数，不加 s"
         },
         {
           "id": "BJ-4B-u5-they",
@@ -2382,7 +2536,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/they-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/they-us.mp3"
+          "audio_us": "media/BJ-4B/audio/they-us.mp3",
+          "collocation": "they are students::他们是学生\nthey like music::他们喜欢音乐",
+          "confusable": "them::他们（宾格）"
         },
         {
           "id": "BJ-4B-u5-sky",
@@ -2410,7 +2566,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/sky-uk.mp3",
           "audio_us": "media/BJ-4B/audio/sky-us.mp3",
-          "form": "复数 skies"
+          "form": "复数 skies",
+          "collocation": "in the sky::在天上\na blue sky::蓝天",
+          "confusable": "ski::滑雪（读音像）"
         },
         {
           "id": "BJ-4B-u5-fly",
@@ -2438,7 +2596,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/fly-uk.mp3",
           "audio_us": "media/BJ-4B/audio/fly-us.mp3",
-          "form": "三单 flies\n过去式 flew\n现在分词 flying"
+          "form": "三单 flies\n过去式 flew\n现在分词 flying",
+          "collocation": "fly a kite::放风筝\nbirds fly::鸟会飞",
+          "confusable": "flew::fly 的过去式，表示飞过了"
         },
         {
           "id": "BJ-4B-u5-put",
@@ -2467,7 +2627,9 @@
           "audio_uk": "media/BJ-4B/audio/put-uk.mp3",
           "audio_us": "media/BJ-4B/audio/put-us.mp3",
           "image": "media/BJ-4B/images/put.jpg",
-          "form": "三单 puts\n过去式 put\n现在分词 putting"
+          "form": "三单 puts\n过去式 put\n现在分词 putting",
+          "collocation": "put it here::放这儿\nput on your hat::戴上帽子",
+          "confusable": "put::过去式还是 put，不加 ed"
         },
         {
           "id": "BJ-4B-u5-role",
@@ -2495,7 +2657,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/role-uk.mp3",
           "audio_us": "media/BJ-4B/audio/role-us.mp3",
-          "form": "复数 roles"
+          "form": "复数 roles",
+          "collocation": "play a role::扮演一个角色\nmy role::我的角色",
+          "confusable": "roll::滚动（读音一样）"
         },
         {
           "id": "BJ-4B-u5-paint",
@@ -2523,7 +2687,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/paint-uk.mp3",
           "audio_us": "media/BJ-4B/audio/paint-us.mp3",
-          "form": "三单 paints\n过去式 painted\n现在分词 painting"
+          "form": "三单 paints\n过去式 painted\n现在分词 painting",
+          "collocation": "paint a picture::画一幅画\npaint the wall::刷墙",
+          "confusable": "pain::疼痛（读音像）"
         },
         {
           "id": "BJ-4B-u5-funny",
@@ -2551,7 +2717,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/funny-uk.mp3",
           "audio_us": "media/BJ-4B/audio/funny-us.mp3",
-          "form": "比较级 funnier\n最高级 funniest"
+          "form": "比较级 funnier\n最高级 funniest",
+          "collocation": "a funny story::一个好笑的故事\na funny man::一个滑稽的人",
+          "confusable": "fun::有趣（funny 是滑稽）"
         },
         {
           "id": "BJ-4B-u5-brave",
@@ -2578,7 +2746,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/brave-uk.mp3",
           "audio_us": "media/BJ-4B/audio/brave-us.mp3",
-          "form": "比较级 braver\n最高级 bravest"
+          "form": "比较级 braver\n最高级 bravest",
+          "collocation": "a brave boy::一个勇敢的男孩\nbe brave::勇敢一点",
+          "confusable": "brake::刹车（读音一样）"
         },
         {
           "id": "BJ-4B-u5-enjoy",
@@ -2606,7 +2776,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/enjoy-uk.mp3",
           "audio_us": "media/BJ-4B/audio/enjoy-us.mp3",
-          "form": "三单 enjoys\n过去式 enjoyed\n现在分词 enjoying"
+          "form": "三单 enjoys\n过去式 enjoyed\n现在分词 enjoying",
+          "collocation": "enjoy the music::享受音乐\nenjoy yourself::玩得开心",
+          "confusable": "joy::快乐（enjoy 是享受）"
         },
         {
           "id": "BJ-4B-u5-world",
@@ -2633,7 +2805,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/world-uk.mp3",
           "audio_us": "media/BJ-4B/audio/world-us.mp3",
-          "form": "复数 worlds"
+          "form": "复数 worlds",
+          "collocation": "around the world::全世界\na beautiful world::美丽的世界",
+          "confusable": "word::单词（少一个 l）"
         },
         {
           "id": "BJ-4B-u5-woman",
@@ -2661,7 +2835,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/woman-uk.mp3",
           "audio_us": "media/BJ-4B/audio/woman-us.mp3",
-          "form": "复数 women"
+          "form": "复数 women",
+          "collocation": "a tall woman::一个高个子女人\na woman and two women::一个女人和两个女人",
+          "confusable": "women::woman 的复数"
         },
         {
           "id": "BJ-4B-u5-tea",
@@ -2689,7 +2865,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/tea-uk.mp3",
           "audio_us": "media/BJ-4B/audio/tea-us.mp3",
-          "image": "media/BJ-4B/images/tea.jpg"
+          "image": "media/BJ-4B/images/tea.jpg",
+          "collocation": "a cup of tea::一杯茶\ngreen tea::绿茶",
+          "confusable": "tee::球座（读音一样）"
         },
         {
           "id": "BJ-4B-u5-rabbit",
@@ -2717,7 +2895,9 @@
           "audio_uk": "media/BJ-4B/audio/rabbit-uk.mp3",
           "audio_us": "media/BJ-4B/audio/rabbit-us.mp3",
           "image": "media/BJ-4B/images/rabbit.jpg",
-          "form": "复数 rabbits"
+          "form": "复数 rabbits",
+          "collocation": "a white rabbit::一只白兔\nrabbits like carrots::兔子爱吃胡萝卜",
+          "confusable": "hare::野兔（rabbit 是家兔）"
         }
       ]
     },
@@ -2751,7 +2931,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/glad-uk.mp3",
           "audio_us": "media/BJ-4B/audio/glad-us.mp3",
-          "form": "比较级 gladder\n最高级 gladdest"
+          "form": "比较级 gladder\n最高级 gladdest",
+          "collocation": "I'm glad to see you::见到你很高兴\na glad face::一张高兴的脸",
+          "confusable": "grade::年级（读音接近）"
         },
         {
           "id": "BJ-4B-u6-need",
@@ -2778,7 +2960,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/need-uk.mp3",
           "audio_us": "media/BJ-4B/audio/need-us.mp3",
-          "form": "三单 needs\n过去式 needed\n现在分词 needing"
+          "form": "三单 needs\n过去式 needed\n现在分词 needing",
+          "collocation": "I need a pen::我需要一支笔\nneed help::需要帮忙",
+          "confusable": "seed::种子（读音像）"
         },
         {
           "id": "BJ-4B-u6-buy",
@@ -2806,7 +2990,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/buy-uk.mp3",
           "audio_us": "media/BJ-4B/audio/buy-us.mp3",
-          "form": "三单 buys\n过去式 bought\n现在分词 buying"
+          "form": "三单 buys\n过去式 bought\n现在分词 buying",
+          "collocation": "buy a book::买一本书\nbuy some milk::买些牛奶",
+          "confusable": "by::通过（读音一样）"
         },
         {
           "id": "BJ-4B-u6-tell",
@@ -2834,7 +3020,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/tell-uk.mp3",
           "audio_us": "media/BJ-4B/audio/tell-us.mp3",
-          "form": "三单 tells\n过去式 told\n现在分词 telling"
+          "form": "三单 tells\n过去式 told\n现在分词 telling",
+          "collocation": "tell me a story::给我讲个故事\ntell the truth::说实话",
+          "confusable": "tall::高的（读音像）"
         },
         {
           "id": "BJ-4B-u6-way",
@@ -2863,7 +3051,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/way-uk.mp3",
           "audio_us": "media/BJ-4B/audio/way-us.mp3",
-          "form": "复数 ways"
+          "form": "复数 ways",
+          "collocation": "this way::这边走\non my way home::在回家的路上",
+          "confusable": "weigh::称重（读音一样）"
         },
         {
           "id": "BJ-4B-u6-shop",
@@ -2891,7 +3081,9 @@
           "audio_uk": "media/BJ-4B/audio/shop-uk.mp3",
           "audio_us": "media/BJ-4B/audio/shop-us.mp3",
           "image": "media/BJ-4B/images/shop.jpg",
-          "form": "复数 shops"
+          "form": "复数 shops",
+          "collocation": "a toy shop::一家玩具店\nshop for food::买吃的",
+          "confusable": "stop::停（读音像）"
         },
         {
           "id": "BJ-4B-u6-near",
@@ -2917,7 +3109,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/near-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/near-us.mp3"
+          "audio_us": "media/BJ-4B/audio/near-us.mp3",
+          "collocation": "near the school::在学校附近\na shop near home::家附近的店",
+          "confusable": "far::远（一对反义）"
         },
         {
           "id": "BJ-4B-u6-front",
@@ -2945,7 +3139,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/front-uk.mp3",
           "audio_us": "media/BJ-4B/audio/front-us.mp3",
-          "form": "复数 fronts"
+          "form": "复数 fronts",
+          "collocation": "in front of me::在我前面\nthe front door::前门",
+          "confusable": "back::后面（一对反义）"
         },
         {
           "id": "BJ-4B-u6-in front of",
@@ -2998,7 +3194,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/building-uk.mp3",
           "audio_us": "media/BJ-4B/audio/building-us.mp3",
-          "form": "复数 buildings"
+          "form": "复数 buildings",
+          "collocation": "a tall building::一座高楼\na school building::教学楼",
+          "confusable": "build::建造（building 是楼）"
         },
         {
           "id": "BJ-4B-u6-far",
@@ -3024,7 +3222,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/far-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/far-us.mp3"
+          "audio_us": "media/BJ-4B/audio/far-us.mp3",
+          "collocation": "far away::很远\nhow far is it::有多远",
+          "confusable": "near::近（一对反义）"
         },
         {
           "id": "BJ-4B-u6-robot",
@@ -3051,7 +3251,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/robot-uk.mp3",
           "audio_us": "media/BJ-4B/audio/robot-us.mp3",
-          "form": "复数 robots"
+          "form": "复数 robots",
+          "collocation": "a smart robot::一个聪明的机器人\na robot dog::机器狗",
+          "confusable": "robber::强盗（读音接近）"
         },
         {
           "id": "BJ-4B-u6-know",
@@ -3079,7 +3281,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/know-uk.mp3",
           "audio_us": "media/BJ-4B/audio/know-us.mp3",
-          "form": "三单 knows\n过去式 knew\n现在分词 knowing"
+          "form": "三单 knows\n过去式 knew\n现在分词 knowing",
+          "collocation": "know the answer::知道答案\nI don't know::我不知道",
+          "confusable": "no::不（读音一样）"
         },
         {
           "id": "BJ-4B-u6-third",
@@ -3106,7 +3310,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/third-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/third-us.mp3"
+          "audio_us": "media/BJ-4B/audio/third-us.mp3",
+          "collocation": "the third floor::三楼\nthe third day::第三天",
+          "confusable": "three::三个（third 是第三）"
         },
         {
           "id": "BJ-4B-u6-shelf",
@@ -3133,7 +3339,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/shelf-uk.mp3",
           "audio_us": "media/BJ-4B/audio/shelf-us.mp3",
-          "form": "复数 shelves"
+          "form": "复数 shelves",
+          "collocation": "on the shelf::在架子上\na book shelf::一个书架",
+          "confusable": "shell::贝壳（读音像）"
         },
         {
           "id": "BJ-4B-u6-letter",
@@ -3161,7 +3369,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/letter-uk.mp3",
           "audio_us": "media/BJ-4B/audio/letter-us.mp3",
-          "form": "复数 letters"
+          "form": "复数 letters",
+          "collocation": "a letter to Mum::一封给妈妈的信\nwrite a letter::写一封信",
+          "confusable": "litter::垃圾（读音像）"
         },
         {
           "id": "BJ-4B-u6-second",
@@ -3188,7 +3398,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/second-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/second-us.mp3"
+          "audio_us": "media/BJ-4B/audio/second-us.mp3",
+          "collocation": "the second floor::二楼\nthe second day::第二天",
+          "confusable": "first::第一（second 是第二）"
         },
         {
           "id": "BJ-4B-u6-beside",
@@ -3214,7 +3426,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/beside-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/beside-us.mp3"
+          "audio_us": "media/BJ-4B/audio/beside-us.mp3",
+          "collocation": "sit beside me::坐在我旁边\nbeside the window::在窗边",
+          "confusable": "besides::而且（beside 在旁边）"
         },
         {
           "id": "BJ-4B-u6-playground",
@@ -3243,7 +3457,9 @@
           "audio_uk": "media/BJ-4B/audio/playground-uk.mp3",
           "audio_us": "media/BJ-4B/audio/playground-us.mp3",
           "image": "media/BJ-4B/images/playground.jpg",
-          "form": "复数 playgrounds"
+          "form": "复数 playgrounds",
+          "collocation": "on the playground::在操场上\na big playground::一个大操场",
+          "confusable": "play::玩（playground 是操场）"
         },
         {
           "id": "BJ-4B-u6-centre",
@@ -3270,7 +3486,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/centre-uk.mp3",
           "audio_us": "media/BJ-4B/audio/centre-us.mp3",
-          "form": "复数 centres"
+          "form": "复数 centres",
+          "collocation": "the shopping centre::购物中心\nin the centre of::在中间",
+          "confusable": "center::美式写法，同 centre"
         },
         {
           "id": "BJ-4B-u6-smart",
@@ -3298,7 +3516,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/smart-uk.mp3",
           "audio_us": "media/BJ-4B/audio/smart-us.mp3",
-          "form": "比较级 smarter\n最高级 smartest"
+          "form": "比较级 smarter\n最高级 smartest",
+          "collocation": "a smart boy::一个聪明的男孩\na smart phone::一部智能手机",
+          "confusable": "small::小（读音像）"
         },
         {
           "id": "BJ-4B-u6-community",
@@ -3325,7 +3545,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/community-uk.mp3",
           "audio_us": "media/BJ-4B/audio/community-us.mp3",
-          "form": "复数 communities"
+          "form": "复数 communities",
+          "collocation": "my community::我的社区\nin the community::在社区里",
+          "confusable": "communicate::交流（读音接近）"
         },
         {
           "id": "BJ-4B-u6-themselves",
@@ -3352,7 +3574,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/themselves-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/themselves-us.mp3"
+          "audio_us": "media/BJ-4B/audio/themselves-us.mp3",
+          "collocation": "they help themselves::他们自己来\nlook after themselves::照顾自己",
+          "confusable": "their::他们的（themselves 是他们自己）"
         },
         {
           "id": "BJ-4B-u6-dark",
@@ -3379,7 +3603,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/dark-uk.mp3",
           "audio_us": "media/BJ-4B/audio/dark-us.mp3",
-          "form": "比较级 darker\n最高级 darkest"
+          "form": "比较级 darker\n最高级 darkest",
+          "collocation": "a dark room::一间暗房间\ndark hair::深色的头发",
+          "confusable": "duck::鸭子（读音像）"
         },
         {
           "id": "BJ-4B-u6-toilet",
@@ -3407,7 +3633,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/toilet-uk.mp3",
           "audio_us": "media/BJ-4B/audio/toilet-us.mp3",
-          "form": "复数 toilets"
+          "form": "复数 toilets",
+          "collocation": "go to the toilet::去洗手间\na clean toilet::干净的洗手间",
+          "confusable": "toil::辛苦（读音像）"
         },
         {
           "id": "BJ-4B-u6-between",
@@ -3433,7 +3661,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/between-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/between-us.mp3"
+          "audio_us": "media/BJ-4B/audio/between-us.mp3",
+          "collocation": "between you and me::在你我之间\nbetween the two shops::两家店之间",
+          "confusable": "among::三者以上之间"
         },
         {
           "id": "BJ-4B-u6-supermarket",
@@ -3460,7 +3690,9 @@
           ],
           "audio_uk": "media/BJ-4B/audio/supermarket-uk.mp3",
           "audio_us": "media/BJ-4B/audio/supermarket-us.mp3",
-          "form": "复数 supermarkets"
+          "form": "复数 supermarkets",
+          "collocation": "in the supermarket::在超市里\ngo to the supermarket::去超市",
+          "confusable": "super::超级（supermarket 是超市）"
         },
         {
           "id": "BJ-4B-u6-quickly",
@@ -3486,7 +3718,9 @@
             "BJ-4B"
           ],
           "audio_uk": "media/BJ-4B/audio/quickly-uk.mp3",
-          "audio_us": "media/BJ-4B/audio/quickly-us.mp3"
+          "audio_us": "media/BJ-4B/audio/quickly-us.mp3",
+          "collocation": "run quickly::跑得快\ndo it quickly::快点做",
+          "confusable": "quick::快的（quickly 是快地）"
         }
       ]
     }
