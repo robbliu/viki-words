@@ -1234,8 +1234,7 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3A/audio/nine-uk.mp3",
           "audio_us": "media/BJ-3A/audio/nine-us.mp3",
-          "image": "media/BJ-3A/images/nine.jpg",
-          "form": "复数 nines"
+          "image": "media/BJ-3A/images/nine.jpg"
         },
         {
           "id": "BJ-3A-u2-yes",

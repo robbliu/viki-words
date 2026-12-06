@@ -77,19 +77,28 @@ def syll_of(w, raw_syllable=None):
     return syll_count(w)
 
 NO_FORM_POS = {"pron.", "prep.", "det.", "conj.", "int.", "art.", "abbr.", "num."}
+# 数字词：词表里 pos 常被标成 n.，但数字不做变位（nine 曾出过 nines）
+NUMERALS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+            "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+            "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "hundred"}
 # 不可数名词：不出复数
 UNCOUNTABLE = {"water", "milk", "juice", "tea", "coffee", "bread", "rice", "meat", "food",
                "homework", "music", "english", "chinese", "maths", "math", "cheese", "soup",
                "paper", "money", "hair", "news", "fruit", "chicken", "beef", "pork", "sugar",
                "salt", "ice", "snow", "fun", "weather", "art", "health", "biology",
-               "geography", "physics", "chemistry", "hometown_s", "pe", "china"}
+               "geography", "physics", "chemistry", "hometown_s", "pe", "china",
+               # 运动 / 学科类，一律不可数（tennis 曾出过 tennises）
+               "tennis", "football", "basketball", "volleyball", "baseball", "ping-pong",
+               "gymnastics", "athletics", "chess", "fun"}
 # 不可比较 / 本身已是比较级：不出比较级
 NON_GRADABLE = {"best", "better", "worst", "worse", "favourite", "own", "right", "wrong",
                 "born", "left", "middle", "past", "next", "last", "each", "other", "same",
                 "double", "single", "ok", "online", "public", "national", "international",
                 "british", "chinese", "english", "italian", "august", "northern", "southern",
                 "super", "more", "most", "both", "after-school", "well-kept",
-                "wooden", "golden", "daily", "alive"}
+                "wooden", "golden", "daily", "alive",
+                # 名词性更强 / 不做比较级（twin 曾出过 twinner）
+                "twin", "fun", "patient", "model", "helper", "partner", "member"}
 # 本身就是复数 / 成对出现，不再变位
 PLURAL_ONLY = {"clothes", "trousers", "pants", "jeans", "shoes", "glasses", "chopsticks",
                "socks", "shorts", "scissors", "noodles", "people", "police",
@@ -221,6 +230,8 @@ def main():
                     skip("词组"); continue
                 if raw[:1].isupper() and k not in lower_seen and k not in CAP_OK:
                     skip("专有名词"); continue
+                if k in NUMERALS:
+                    skip("数字词，不做变位"); continue
                 if k in PLURAL_ONLY:
                     skip("本身即复数/成对词"); continue
                 if k.endswith("s") and pos.startswith("n.") and (k[:-1] in keys or k[:-2] in keys):

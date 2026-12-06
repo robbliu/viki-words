@@ -67,7 +67,9 @@
           "audio_uk": "media/BJ-1A/audio/school-uk.mp3",
           "audio_us": "media/BJ-1A/audio/school-us.mp3",
           "image": "media/BJ-1A/images/school.jpg",
-          "form": "复数 schools"
+          "form": "复数 schools",
+          "collocation": "go to school::去上学\nafter school::放学后\nat school::在学校",
+          "confusable": "classroom::教室（具体那一间）\nclass::班（一起上课的一群人）"
         },
         {
           "id": "BJ-1A-u1-boys",
@@ -94,7 +96,9 @@
           ],
           "audio_uk": "media/BJ-1A/audio/boys-uk.mp3",
           "audio_us": "media/BJ-1A/audio/boys-us.mp3",
-          "image": "media/BJ-1A/images/boys.jpg"
+          "image": "media/BJ-1A/images/boys.jpg",
+          "collocation": "two boys::两个男孩\nboys and girls::男孩和女孩",
+          "confusable": "boy::单数，一个男孩（boys 是两个以上）"
         },
         {
           "id": "BJ-1A-u1-girls",
@@ -122,7 +126,9 @@
           "audio_uk": "media/BJ-1A/audio/girls-uk.mp3",
           "audio_us": "media/BJ-1A/audio/girls-us.mp3",
           "image": "media/BJ-1A/images/girls.jpg",
-          "ipa_us_source": "cmu"
+          "ipa_us_source": "cmu",
+          "collocation": "three girls::三个女孩\nboys and girls::男孩和女孩",
+          "confusable": "girl::单数，一个女孩（girls 是两个以上）"
         },
         {
           "id": "BJ-1A-u1-hi my name is lingling.",
@@ -205,7 +211,9 @@
           "audio_uk": "media/BJ-1A/audio/classroom-uk.mp3",
           "audio_us": "media/BJ-1A/audio/classroom-us.mp3",
           "image": "media/BJ-1A/images/classroom.jpg",
-          "form": "复数 classrooms"
+          "form": "复数 classrooms",
+          "collocation": "in the classroom::在教室里\nclean the classroom::打扫教室",
+          "confusable": "school::学校（整所学校）\nclass::班（一起上课的人）"
         },
         {
           "id": "BJ-1A-u1-ruler",
@@ -233,7 +241,9 @@
           "audio_uk": "media/BJ-1A/audio/ruler-uk.mp3",
           "audio_us": "media/BJ-1A/audio/ruler-us.mp3",
           "image": "media/BJ-1A/images/ruler.jpg",
-          "form": "复数 rulers"
+          "form": "复数 rulers",
+          "collocation": "a long ruler::一把长尺子\nmy ruler::我的尺子",
+          "confusable": "rule::规则（只差最后一个字母 r）"
         },
         {
           "id": "BJ-1A-u1-book",
@@ -261,7 +271,9 @@
           "audio_uk": "media/BJ-1A/audio/book-uk.mp3",
           "audio_us": "media/BJ-1A/audio/book-us.mp3",
           "image": "media/BJ-1A/images/book.jpg",
-          "form": "复数 books"
+          "form": "复数 books",
+          "collocation": "an English book::一本英语书\nread a book::看书\nopen your book::打开书",
+          "confusable": "notebook::笔记本（用来写字的本子）"
         },
         {
           "id": "BJ-1A-u1-pencil box",
@@ -316,7 +328,9 @@
           "audio_uk": "media/BJ-1A/audio/schoolbag-uk.mp3",
           "audio_us": "media/BJ-1A/audio/schoolbag-us.mp3",
           "image": "media/BJ-1A/images/schoolbag.jpg",
-          "form": "复数 schoolbags"
+          "form": "复数 schoolbags",
+          "collocation": "my schoolbag::我的书包\na new schoolbag::一个新书包",
+          "confusable": "bag::包（什么包都能叫 bag）"
         },
         {
           "id": "BJ-1A-u1-pencil",
@@ -344,7 +358,9 @@
           "audio_uk": "media/BJ-1A/audio/pencil-uk.mp3",
           "audio_us": "media/BJ-1A/audio/pencil-us.mp3",
           "image": "media/BJ-1A/images/pencil.jpg",
-          "form": "复数 pencils"
+          "form": "复数 pencils",
+          "collocation": "a red pencil::一支红铅笔\nsharpen the pencil::削铅笔",
+          "confusable": "pen::钢笔（不能擦掉，pencil 能擦）"
         },
         {
           "id": "BJ-1A-u1-eraser",
@@ -372,7 +388,9 @@
           "audio_uk": "media/BJ-1A/audio/eraser-uk.mp3",
           "audio_us": "media/BJ-1A/audio/eraser-us.mp3",
           "image": "media/BJ-1A/images/eraser.jpg",
-          "form": "复数 erasers"
+          "form": "复数 erasers",
+          "collocation": "my eraser::我的橡皮\na white eraser::一块白橡皮",
+          "confusable": "rubber::橡皮（英式说法，同一个东西）"
         },
         {
           "id": "BJ-1A-u1-family",
@@ -400,7 +418,9 @@
           "audio_uk": "media/BJ-1A/audio/family-uk.mp3",
           "audio_us": "media/BJ-1A/audio/family-us.mp3",
           "image": "media/BJ-1A/images/family.jpg",
-          "form": "复数 families"
+          "form": "复数 families",
+          "collocation": "my family::我的家（人）\nfamily photo::全家福",
+          "confusable": "home::家（住的地方）\nhouse::房子（那栋建筑）"
         },
         {
           "id": "BJ-1A-u1-grandma",
@@ -430,7 +450,9 @@
           "audio_uk": "media/BJ-1A/audio/grandma-uk.mp3",
           "audio_us": "media/BJ-1A/audio/grandma-us.mp3",
           "image": "media/BJ-1A/images/grandma.jpg",
-          "form": "复数 grandmas"
+          "form": "复数 grandmas",
+          "collocation": "my grandma::我的奶奶\nvisit grandma::看望奶奶",
+          "confusable": "grandpa::爷爷（男的，grandma 是女的）"
         },
         {
           "id": "BJ-1A-u1-grandpa",
@@ -460,7 +482,9 @@
           "audio_uk": "media/BJ-1A/audio/grandpa-uk.mp3",
           "audio_us": "media/BJ-1A/audio/grandpa-us.mp3",
           "image": "media/BJ-1A/images/grandpa.jpg",
-          "form": "复数 grandpas"
+          "form": "复数 grandpas",
+          "collocation": "my grandpa::我的爷爷\nvisit grandpa::看望爷爷",
+          "confusable": "grandma::奶奶（女的，grandpa 是男的）"
         },
         {
           "id": "BJ-1A-u1-mother",
@@ -489,7 +513,9 @@
           "audio_uk": "media/BJ-1A/audio/mother-uk.mp3",
           "audio_us": "media/BJ-1A/audio/mother-us.mp3",
           "image": "media/BJ-1A/images/mother.jpg",
-          "form": "复数 mothers"
+          "form": "复数 mothers",
+          "collocation": "my mother::我的妈妈\nMother's Day::母亲节",
+          "confusable": "mum::妈妈（口语，说给自己家人听）"
         },
         {
           "id": "BJ-1A-u1-father",
@@ -518,7 +544,9 @@
           "audio_uk": "media/BJ-1A/audio/father-uk.mp3",
           "audio_us": "media/BJ-1A/audio/father-us.mp3",
           "image": "media/BJ-1A/images/father.jpg",
-          "form": "复数 fathers"
+          "form": "复数 fathers",
+          "collocation": "my father::我的爸爸\nFather's Day::父亲节",
+          "confusable": "dad::爸爸（口语，家里这么说）"
         },
         {
           "id": "BJ-1A-u1-sister",
@@ -546,7 +574,9 @@
           "audio_uk": "media/BJ-1A/audio/sister-uk.mp3",
           "audio_us": "media/BJ-1A/audio/sister-us.mp3",
           "image": "media/BJ-1A/images/sister.jpg",
-          "form": "复数 sisters"
+          "form": "复数 sisters",
+          "collocation": "my sister::我的姐妹\nmy little sister::我的妹妹",
+          "confusable": "brother::兄弟（男的，sister 是女的）"
         },
         {
           "id": "BJ-1A-u1-brother",
@@ -574,7 +604,9 @@
           "audio_uk": "media/BJ-1A/audio/brother-uk.mp3",
           "audio_us": "media/BJ-1A/audio/brother-us.mp3",
           "image": "media/BJ-1A/images/brother.jpg",
-          "form": "复数 brothers"
+          "form": "复数 brothers",
+          "collocation": "my brother::我的兄弟\nmy big brother::我的哥哥",
+          "confusable": "sister::姐妹（女的，brother 是男的）"
         },
         {
           "id": "BJ-1A-u1-fish",
@@ -602,7 +634,9 @@
           "audio_uk": "media/BJ-1A/audio/fish-uk.mp3",
           "audio_us": "media/BJ-1A/audio/fish-us.mp3",
           "image": "media/BJ-1A/images/fish.jpg",
-          "form": "复数 fish"
+          "form": "复数 fish",
+          "collocation": "a big fish::一条大鱼\ntwo fish::两条鱼",
+          "confusable": "fishes::不同种类的鱼（平时说两条鱼用 fish）"
         },
         {
           "id": "BJ-1A-u1-jiaozi",
@@ -630,7 +664,9 @@
           "audio_uk": "media/BJ-1A/audio/jiaozi-uk.mp3",
           "audio_us": "media/BJ-1A/audio/jiaozi-us.mp3",
           "image": "media/BJ-1A/images/jiaozi.jpg",
-          "form": "复数 jiaozis"
+          "form": "复数 jiaozis",
+          "collocation": "make jiaozi::包饺子\neat jiaozi::吃饺子",
+          "confusable": "dumpling::饺子的英文说法"
         },
         {
           "id": "BJ-1A-u1-happy chinese new year",
@@ -684,7 +720,9 @@
           ],
           "audio_uk": "media/BJ-1A/audio/ears-uk.mp3",
           "audio_us": "media/BJ-1A/audio/ears-us.mp3",
-          "image": "media/BJ-1A/images/ears.jpg"
+          "image": "media/BJ-1A/images/ears.jpg",
+          "collocation": "long ears::长长的耳朵\ntouch your ears::摸摸耳朵",
+          "confusable": "ear::单只耳朵（ears 是两只）"
         },
         {
           "id": "BJ-1A-u1-face",
@@ -712,7 +750,9 @@
           "audio_uk": "media/BJ-1A/audio/face-uk.mp3",
           "audio_us": "media/BJ-1A/audio/face-us.mp3",
           "image": "media/BJ-1A/images/face.jpg",
-          "form": "复数 faces"
+          "form": "复数 faces",
+          "collocation": "wash my face::洗脸\na round face::圆脸",
+          "confusable": "head::头（脸是头前面那一块）"
         },
         {
           "id": "BJ-1A-u1-eyes",
@@ -739,7 +779,9 @@
           ],
           "audio_uk": "media/BJ-1A/audio/eyes-uk.mp3",
           "audio_us": "media/BJ-1A/audio/eyes-us.mp3",
-          "image": "media/BJ-1A/images/eyes.jpg"
+          "image": "media/BJ-1A/images/eyes.jpg",
+          "collocation": "big eyes::大眼睛\nopen your eyes::睁开眼睛",
+          "confusable": "eye::单只眼睛（eyes 是两只）"
         },
         {
           "id": "BJ-1A-u1-nose",
@@ -767,7 +809,9 @@
           "audio_uk": "media/BJ-1A/audio/nose-uk.mp3",
           "audio_us": "media/BJ-1A/audio/nose-us.mp3",
           "image": "media/BJ-1A/images/nose.jpg",
-          "form": "复数 noses"
+          "form": "复数 noses",
+          "collocation": "a small nose::小鼻子\ntouch your nose::摸摸鼻子",
+          "confusable": "mouth::嘴，用来吃和说"
         },
         {
           "id": "BJ-1A-u1-mouth",
@@ -795,7 +839,9 @@
           "audio_uk": "media/BJ-1A/audio/mouth-uk.mp3",
           "audio_us": "media/BJ-1A/audio/mouth-us.mp3",
           "image": "media/BJ-1A/images/mouth.jpg",
-          "form": "复数 mouths"
+          "form": "复数 mouths",
+          "collocation": "open your mouth::张开嘴\na big mouth::大嘴巴",
+          "confusable": "nose::鼻子（mouth 用来吃和说）"
         }
       ]
     }

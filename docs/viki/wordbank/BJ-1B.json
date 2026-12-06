@@ -67,7 +67,9 @@
           "audio_uk": "media/BJ-1B/audio/fine-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fine-us.mp3",
           "image": "media/BJ-1B/images/fine.jpg",
-          "form": "比较级 finer\n最高级 finest"
+          "form": "比较级 finer\n最高级 finest",
+          "collocation": "I'm fine::我很好\nfine and well::很好很好",
+          "confusable": "good::好（fine 多用来回答“你好吗”）"
         },
         {
           "id": "BJ-1B-u1-one",
@@ -94,7 +96,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/one-uk.mp3",
           "audio_us": "media/BJ-1B/audio/one-us.mp3",
-          "image": "media/BJ-1B/images/one.jpg"
+          "image": "media/BJ-1B/images/one.jpg",
+          "collocation": "one apple::一个苹果\none by one::一个一个地",
+          "confusable": "first::第一，讲顺序（one 讲数量）"
         },
         {
           "id": "BJ-1B-u1-two",
@@ -121,7 +125,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/two-uk.mp3",
           "audio_us": "media/BJ-1B/audio/two-us.mp3",
-          "image": "media/BJ-1B/images/two.jpg"
+          "image": "media/BJ-1B/images/two.jpg",
+          "collocation": "two books::两本书\ntwo and two::二加二",
+          "confusable": "too::也（同音，意思完全不同）"
         },
         {
           "id": "BJ-1B-u1-three",
@@ -148,7 +154,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/three-uk.mp3",
           "audio_us": "media/BJ-1B/audio/three-us.mp3",
-          "image": "media/BJ-1B/images/three.jpg"
+          "image": "media/BJ-1B/images/three.jpg",
+          "collocation": "three cats::三只猫\nthree of us::我们三个",
+          "confusable": "third::第三（three 是数量）"
         },
         {
           "id": "BJ-1B-u1-four",
@@ -175,7 +183,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/four-uk.mp3",
           "audio_us": "media/BJ-1B/audio/four-us.mp3",
-          "image": "media/BJ-1B/images/four.jpg"
+          "image": "media/BJ-1B/images/four.jpg",
+          "collocation": "four balls::四个球\nfour seasons::四季",
+          "confusable": "for::给、为了（同音）"
         },
         {
           "id": "BJ-1B-u1-five",
@@ -202,7 +212,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/five-uk.mp3",
           "audio_us": "media/BJ-1B/audio/five-us.mp3",
-          "image": "media/BJ-1B/images/five.jpg"
+          "image": "media/BJ-1B/images/five.jpg",
+          "collocation": "five fingers::五根手指\nfive o'clock::五点钟",
+          "confusable": "fifth::第五（five 是数量）"
         },
         {
           "id": "BJ-1B-u1-six",
@@ -229,7 +241,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/six-uk.mp3",
           "audio_us": "media/BJ-1B/audio/six-us.mp3",
-          "image": "media/BJ-1B/images/six.jpg"
+          "image": "media/BJ-1B/images/six.jpg",
+          "collocation": "six eggs::六个鸡蛋\nsix years old::六岁",
+          "confusable": "sixth::第六（six 是数量）"
         },
         {
           "id": "BJ-1B-u1-seven",
@@ -256,7 +270,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/seven-uk.mp3",
           "audio_us": "media/BJ-1B/audio/seven-us.mp3",
-          "image": "media/BJ-1B/images/seven.jpg"
+          "image": "media/BJ-1B/images/seven.jpg",
+          "collocation": "seven days::七天\nseven colours::七种颜色",
+          "confusable": "seventh::第七（seven 是数量）"
         },
         {
           "id": "BJ-1B-u1-eight",
@@ -283,7 +299,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/eight-uk.mp3",
           "audio_us": "media/BJ-1B/audio/eight-us.mp3",
-          "image": "media/BJ-1B/images/eight.jpg"
+          "image": "media/BJ-1B/images/eight.jpg",
+          "collocation": "eight oranges::八个橙子\neight o'clock::八点钟",
+          "confusable": "ate::吃（eat 的过去式，同音）"
         },
         {
           "id": "BJ-1B-u1-nine",
@@ -311,7 +329,8 @@
           "audio_uk": "media/BJ-1B/audio/nine-uk.mp3",
           "audio_us": "media/BJ-1B/audio/nine-us.mp3",
           "image": "media/BJ-1B/images/nine.jpg",
-          "form": "复数 nines"
+          "collocation": "nine years old::九岁\nnine pencils::九支铅笔",
+          "confusable": "ninth::第九（nine 是数量）"
         },
         {
           "id": "BJ-1B-u1-ten",
@@ -338,7 +357,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/ten-uk.mp3",
           "audio_us": "media/BJ-1B/audio/ten-us.mp3",
-          "image": "media/BJ-1B/images/ten.jpg"
+          "image": "media/BJ-1B/images/ten.jpg",
+          "collocation": "ten fingers::十根手指\nten to six::五点五十分",
+          "confusable": "tenth::第十（ten 是数量）"
         },
         {
           "id": "BJ-1B-u1-panda",
@@ -366,7 +387,9 @@
           "audio_uk": "media/BJ-1B/audio/panda-uk.mp3",
           "audio_us": "media/BJ-1B/audio/panda-us.mp3",
           "image": "media/BJ-1B/images/panda.jpg",
-          "form": "复数 pandas"
+          "form": "复数 pandas",
+          "collocation": "a cute panda::一只可爱的熊猫\npandas like bamboo::熊猫喜欢竹子",
+          "confusable": "bear::熊（panda 是黑白的那种熊）"
         },
         {
           "id": "BJ-1B-u1-panda house",
@@ -422,7 +445,9 @@
           "audio_uk": "media/BJ-1B/audio/run-uk.mp3",
           "audio_us": "media/BJ-1B/audio/run-us.mp3",
           "image": "media/BJ-1B/images/run.jpg",
-          "form": "三单 runs\n过去式 ran\n现在分词 running"
+          "form": "三单 runs\n过去式 ran\n现在分词 running",
+          "collocation": "run fast::跑得快\nrun to school::跑向学校",
+          "confusable": "walk::走（run 比 walk 快）"
         },
         {
           "id": "BJ-1B-u1-fly a kite",
@@ -506,7 +531,9 @@
           "audio_uk": "media/BJ-1B/audio/jump-uk.mp3",
           "audio_us": "media/BJ-1B/audio/jump-us.mp3",
           "image": "media/BJ-1B/images/jump.jpg",
-          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping"
+          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping",
+          "collocation": "jump high::跳得高\njump up and down::上下跳",
+          "confusable": "hop::单脚跳（jump 两只脚一起）"
         },
         {
           "id": "BJ-1B-u1-swim",
@@ -534,7 +561,9 @@
           "audio_uk": "media/BJ-1B/audio/swim-uk.mp3",
           "audio_us": "media/BJ-1B/audio/swim-us.mp3",
           "image": "media/BJ-1B/images/swim.jpg",
-          "form": "三单 swims\n过去式 swam\n现在分词 swimming"
+          "form": "三单 swims\n过去式 swam\n现在分词 swimming",
+          "collocation": "swim in the pool::在泳池里游泳\nlearn to swim::学游泳",
+          "confusable": "swimming::游泳（名词，go swimming）"
         },
         {
           "id": "BJ-1B-u1-i'm hungry",
@@ -588,7 +617,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/grapes-uk.mp3",
           "audio_us": "media/BJ-1B/audio/grapes-us.mp3",
-          "image": "media/BJ-1B/images/grapes.jpg"
+          "image": "media/BJ-1B/images/grapes.jpg",
+          "collocation": "a bunch of grapes::一串葡萄\nsweet grapes::甜葡萄",
+          "confusable": "grape::一颗葡萄（grapes 是一串）"
         },
         {
           "id": "BJ-1B-u1-cake",
@@ -616,7 +647,9 @@
           "audio_uk": "media/BJ-1B/audio/cake-uk.mp3",
           "audio_us": "media/BJ-1B/audio/cake-us.mp3",
           "image": "media/BJ-1B/images/cake.jpg",
-          "form": "复数 cakes"
+          "form": "复数 cakes",
+          "collocation": "a birthday cake::一个生日蛋糕\neat cake::吃蛋糕",
+          "confusable": "biscuit::饼干（小小的、脆的）"
         },
         {
           "id": "BJ-1B-u1-fish",
@@ -645,7 +678,9 @@
           "audio_uk": "media/BJ-1B/audio/fish-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fish-us.mp3",
           "image": "media/BJ-1B/images/fish.jpg",
-          "form": "复数 fish"
+          "form": "复数 fish",
+          "collocation": "fish and rice::鱼肉和米饭\nsome fish::一些鱼肉",
+          "confusable": "a fish::一条鱼（做菜吃的 fish 不可数）"
         },
         {
           "id": "BJ-1B-u1-rice",
@@ -672,7 +707,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/rice-uk.mp3",
           "audio_us": "media/BJ-1B/audio/rice-us.mp3",
-          "image": "media/BJ-1B/images/rice.jpg"
+          "image": "media/BJ-1B/images/rice.jpg",
+          "collocation": "a bowl of rice::一碗米饭\nrice and vegetables::米饭和蔬菜",
+          "confusable": "a bowl of rice::一碗米饭（不可数）"
         },
         {
           "id": "BJ-1B-u1-noodles",
@@ -699,7 +736,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/noodles-uk.mp3",
           "audio_us": "media/BJ-1B/audio/noodles-us.mp3",
-          "image": "media/BJ-1B/images/noodles.jpg"
+          "image": "media/BJ-1B/images/noodles.jpg",
+          "collocation": "a bowl of noodles::一碗面\nhot noodles::热面条",
+          "confusable": "noodle::一根面条（noodles 是一碗）"
         },
         {
           "id": "BJ-1B-u1-bread",
@@ -726,7 +765,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/bread-uk.mp3",
           "audio_us": "media/BJ-1B/audio/bread-us.mp3",
-          "image": "media/BJ-1B/images/bread.jpg"
+          "image": "media/BJ-1B/images/bread.jpg",
+          "collocation": "a piece of bread::一片面包\nbread and milk::面包和牛奶",
+          "confusable": "a piece of bread::一片面包（不可数）"
         },
         {
           "id": "BJ-1B-u1-eggs",
@@ -753,7 +794,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/eggs-uk.mp3",
           "audio_us": "media/BJ-1B/audio/eggs-us.mp3",
-          "image": "media/BJ-1B/images/eggs.jpg"
+          "image": "media/BJ-1B/images/eggs.jpg",
+          "collocation": "two eggs::两个鸡蛋\nfried eggs::煎蛋",
+          "confusable": "egg::一个鸡蛋（eggs 是两个以上）"
         },
         {
           "id": "BJ-1B-u1-pears",
@@ -780,7 +823,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/pears-uk.mp3",
           "audio_us": "media/BJ-1B/audio/pears-us.mp3",
-          "image": "media/BJ-1B/images/pears.jpg"
+          "image": "media/BJ-1B/images/pears.jpg",
+          "collocation": "three pears::三个梨\nsweet pears::甜梨",
+          "confusable": "pair::一双、一对（同音，pear 是梨）"
         },
         {
           "id": "BJ-1B-u1-apples",
@@ -807,7 +852,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/apples-uk.mp3",
           "audio_us": "media/BJ-1B/audio/apples-us.mp3",
-          "image": "media/BJ-1B/images/apples.jpg"
+          "image": "media/BJ-1B/images/apples.jpg",
+          "collocation": "two apples::两个苹果\nred apples::红苹果",
+          "confusable": "apple::一个苹果（apples 是两个以上）"
         },
         {
           "id": "BJ-1B-u1-watermelon",
@@ -835,7 +882,9 @@
           "audio_uk": "media/BJ-1B/audio/watermelon-uk.mp3",
           "audio_us": "media/BJ-1B/audio/watermelon-us.mp3",
           "image": "media/BJ-1B/images/watermelon.jpg",
-          "form": "复数 watermelons"
+          "form": "复数 watermelons",
+          "collocation": "a big watermelon::一个大西瓜\neat watermelon::吃西瓜",
+          "confusable": "melon::甜瓜（watermelon 是西瓜）"
         },
         {
           "id": "BJ-1B-u1-bananas",
@@ -862,7 +911,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/bananas-uk.mp3",
           "audio_us": "media/BJ-1B/audio/bananas-us.mp3",
-          "image": "media/BJ-1B/images/bananas.jpg"
+          "image": "media/BJ-1B/images/bananas.jpg",
+          "collocation": "yellow bananas::黄香蕉\ntwo bananas::两根香蕉",
+          "confusable": "banana::一根香蕉（bananas 是两根以上）"
         },
         {
           "id": "BJ-1B-u1-oranges",
@@ -889,7 +940,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/oranges-uk.mp3",
           "audio_us": "media/BJ-1B/audio/oranges-us.mp3",
-          "image": "media/BJ-1B/images/oranges.jpg"
+          "image": "media/BJ-1B/images/oranges.jpg",
+          "collocation": "three oranges::三个橙子\nsweet oranges::甜橙子",
+          "confusable": "orange::橙色（同形的颜色词）"
         },
         {
           "id": "BJ-1B-u1-yellow",
@@ -918,7 +971,9 @@
           "audio_uk": "media/BJ-1B/audio/yellow-uk.mp3",
           "audio_us": "media/BJ-1B/audio/yellow-us.mp3",
           "image": "media/BJ-1B/images/yellow.jpg",
-          "form": "比较级 yellower\n最高级 yellowest"
+          "form": "比较级 yellower\n最高级 yellowest",
+          "collocation": "a yellow hat::一顶黄帽子\nyellow leaves::黄叶子",
+          "confusable": "orange::橙色（黄色再偏红一点）"
         },
         {
           "id": "BJ-1B-u1-green",
@@ -947,7 +1002,9 @@
           "audio_uk": "media/BJ-1B/audio/green-uk.mp3",
           "audio_us": "media/BJ-1B/audio/green-us.mp3",
           "image": "media/BJ-1B/images/green.jpg",
-          "form": "比较级 greener\n最高级 greenest"
+          "form": "比较级 greener\n最高级 greenest",
+          "collocation": "green grass::绿草\na green tree::一棵绿树",
+          "confusable": "blue::蓝色（绿色由黄和蓝调出来）"
         },
         {
           "id": "BJ-1B-u1-blue",
@@ -976,7 +1033,9 @@
           "audio_uk": "media/BJ-1B/audio/blue-uk.mp3",
           "audio_us": "media/BJ-1B/audio/blue-us.mp3",
           "image": "media/BJ-1B/images/blue.jpg",
-          "form": "比较级 bluer\n最高级 bluest"
+          "form": "比较级 bluer\n最高级 bluest",
+          "collocation": "a blue sky::蓝天\na blue bag::一个蓝书包",
+          "confusable": "green::绿色（都和天空草地有关，别混）"
         },
         {
           "id": "BJ-1B-u1-orange",
@@ -1005,7 +1064,9 @@
           "audio_uk": "media/BJ-1B/audio/orange-uk.mp3",
           "audio_us": "media/BJ-1B/audio/orange-us.mp3",
           "image": "media/BJ-1B/images/orange.jpg",
-          "form": "复数 oranges"
+          "form": "复数 oranges",
+          "collocation": "an orange bag::一个橙色书包\norange juice::橙汁",
+          "confusable": "an orange::一个橙子（同形的水果）"
         },
         {
           "id": "BJ-1B-u1-red",
@@ -1034,7 +1095,9 @@
           "audio_uk": "media/BJ-1B/audio/red-uk.mp3",
           "audio_us": "media/BJ-1B/audio/red-us.mp3",
           "image": "media/BJ-1B/images/red.jpg",
-          "form": "比较级 redder\n最高级 reddest"
+          "form": "比较级 redder\n最高级 reddest",
+          "collocation": "a red apple::一个红苹果\nred flowers::红花",
+          "confusable": "read::读（过去式同形，拼写差一个 a）"
         },
         {
           "id": "BJ-1B-u1-colourful flowers",

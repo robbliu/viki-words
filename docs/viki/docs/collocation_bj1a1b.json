@@ -1,0 +1,509 @@
+{
+  "_note": "BJ-1A / BJ-1B 常搭配与易混（第一批，人工手写，教材级短语）。一行一条 en::cn；本文件只做数据源，落地由 apply_collocation.py 写进 wordbank json。",
+  "schema_version": "1.0",
+  "batch": "BJ-1A+1B",
+  "BJ-1A": {
+    "school": {
+      "collocation": [
+        "go to school::去上学",
+        "after school::放学后",
+        "at school::在学校"
+      ],
+      "confusable": [
+        "classroom::教室（具体那一间）",
+        "class::班（一起上课的一群人）"
+      ]
+    },
+    "boys": {
+      "collocation": [
+        "two boys::两个男孩",
+        "boys and girls::男孩和女孩"
+      ],
+      "confusable": [
+        "boy::单数，一个男孩（boys 是两个以上）"
+      ]
+    },
+    "girls": {
+      "collocation": [
+        "three girls::三个女孩",
+        "boys and girls::男孩和女孩"
+      ],
+      "confusable": [
+        "girl::单数，一个女孩（girls 是两个以上）"
+      ]
+    },
+    "classroom": {
+      "collocation": [
+        "in the classroom::在教室里",
+        "clean the classroom::打扫教室"
+      ],
+      "confusable": [
+        "school::学校（整所学校）",
+        "class::班（一起上课的人）"
+      ]
+    },
+    "ruler": {
+      "collocation": [
+        "a long ruler::一把长尺子",
+        "my ruler::我的尺子"
+      ],
+      "confusable": [
+        "rule::规则（只差最后一个字母 r）"
+      ]
+    },
+    "book": {
+      "collocation": [
+        "an English book::一本英语书",
+        "read a book::看书",
+        "open your book::打开书"
+      ],
+      "confusable": [
+        "notebook::笔记本（用来写字的本子）"
+      ]
+    },
+    "schoolbag": {
+      "collocation": [
+        "my schoolbag::我的书包",
+        "a new schoolbag::一个新书包"
+      ],
+      "confusable": [
+        "bag::包（什么包都能叫 bag）"
+      ]
+    },
+    "pencil": {
+      "collocation": [
+        "a red pencil::一支红铅笔",
+        "sharpen the pencil::削铅笔"
+      ],
+      "confusable": [
+        "pen::钢笔（不能擦掉，pencil 能擦）"
+      ]
+    },
+    "eraser": {
+      "collocation": [
+        "my eraser::我的橡皮",
+        "a white eraser::一块白橡皮"
+      ],
+      "confusable": [
+        "rubber::橡皮（英式说法，同一个东西）"
+      ]
+    },
+    "family": {
+      "collocation": [
+        "my family::我的家（人）",
+        "family photo::全家福"
+      ],
+      "confusable": [
+        "home::家（住的地方）",
+        "house::房子（那栋建筑）"
+      ]
+    },
+    "grandma": {
+      "collocation": [
+        "my grandma::我的奶奶",
+        "visit grandma::看望奶奶"
+      ],
+      "confusable": [
+        "grandpa::爷爷（男的，grandma 是女的）"
+      ]
+    },
+    "grandpa": {
+      "collocation": [
+        "my grandpa::我的爷爷",
+        "visit grandpa::看望爷爷"
+      ],
+      "confusable": [
+        "grandma::奶奶（女的，grandpa 是男的）"
+      ]
+    },
+    "mother": {
+      "collocation": [
+        "my mother::我的妈妈",
+        "Mother's Day::母亲节"
+      ],
+      "confusable": [
+        "mum::妈妈（口语，说给自己家人听）"
+      ]
+    },
+    "father": {
+      "collocation": [
+        "my father::我的爸爸",
+        "Father's Day::父亲节"
+      ],
+      "confusable": [
+        "dad::爸爸（口语，家里这么说）"
+      ]
+    },
+    "sister": {
+      "collocation": [
+        "my sister::我的姐妹",
+        "my little sister::我的妹妹"
+      ],
+      "confusable": [
+        "brother::兄弟（男的，sister 是女的）"
+      ]
+    },
+    "brother": {
+      "collocation": [
+        "my brother::我的兄弟",
+        "my big brother::我的哥哥"
+      ],
+      "confusable": [
+        "sister::姐妹（女的，brother 是男的）"
+      ]
+    },
+    "fish": {
+      "collocation": [
+        "a big fish::一条大鱼",
+        "two fish::两条鱼"
+      ],
+      "confusable": [
+        "fishes::不同种类的鱼（平时说两条鱼用 fish）"
+      ]
+    },
+    "jiaozi": {
+      "collocation": [
+        "make jiaozi::包饺子",
+        "eat jiaozi::吃饺子"
+      ],
+      "confusable": [
+        "dumpling::饺子的英文说法"
+      ]
+    },
+    "ears": {
+      "collocation": [
+        "long ears::长长的耳朵",
+        "touch your ears::摸摸耳朵"
+      ],
+      "confusable": [
+        "ear::单只耳朵（ears 是两只）"
+      ]
+    },
+    "face": {
+      "collocation": [
+        "wash my face::洗脸",
+        "a round face::圆脸"
+      ],
+      "confusable": [
+        "head::头（脸是头前面那一块）"
+      ]
+    },
+    "eyes": {
+      "collocation": [
+        "big eyes::大眼睛",
+        "open your eyes::睁开眼睛"
+      ],
+      "confusable": [
+        "eye::单只眼睛（eyes 是两只）"
+      ]
+    },
+    "nose": {
+      "collocation": [
+        "a small nose::小鼻子",
+        "touch your nose::摸摸鼻子"
+      ],
+      "confusable": [
+        "mouth::嘴，用来吃和说"
+      ]
+    },
+    "mouth": {
+      "collocation": [
+        "open your mouth::张开嘴",
+        "a big mouth::大嘴巴"
+      ],
+      "confusable": [
+        "nose::鼻子（mouth 用来吃和说）"
+      ]
+    }
+  },
+  "BJ-1B": {
+    "fine": {
+      "collocation": [
+        "I'm fine::我很好",
+        "fine and well::很好很好"
+      ],
+      "confusable": [
+        "good::好（fine 多用来回答“你好吗”）"
+      ]
+    },
+    "one": {
+      "collocation": [
+        "one apple::一个苹果",
+        "one by one::一个一个地"
+      ],
+      "confusable": [
+        "first::第一，讲顺序（one 讲数量）"
+      ]
+    },
+    "two": {
+      "collocation": [
+        "two books::两本书",
+        "two and two::二加二"
+      ],
+      "confusable": [
+        "too::也（同音，意思完全不同）"
+      ]
+    },
+    "three": {
+      "collocation": [
+        "three cats::三只猫",
+        "three of us::我们三个"
+      ],
+      "confusable": [
+        "third::第三（three 是数量）"
+      ]
+    },
+    "four": {
+      "collocation": [
+        "four balls::四个球",
+        "four seasons::四季"
+      ],
+      "confusable": [
+        "for::给、为了（同音）"
+      ]
+    },
+    "five": {
+      "collocation": [
+        "five fingers::五根手指",
+        "five o'clock::五点钟"
+      ],
+      "confusable": [
+        "fifth::第五（five 是数量）"
+      ]
+    },
+    "six": {
+      "collocation": [
+        "six eggs::六个鸡蛋",
+        "six years old::六岁"
+      ],
+      "confusable": [
+        "sixth::第六（six 是数量）"
+      ]
+    },
+    "seven": {
+      "collocation": [
+        "seven days::七天",
+        "seven colours::七种颜色"
+      ],
+      "confusable": [
+        "seventh::第七（seven 是数量）"
+      ]
+    },
+    "eight": {
+      "collocation": [
+        "eight oranges::八个橙子",
+        "eight o'clock::八点钟"
+      ],
+      "confusable": [
+        "ate::吃（eat 的过去式，同音）"
+      ]
+    },
+    "nine": {
+      "collocation": [
+        "nine years old::九岁",
+        "nine pencils::九支铅笔"
+      ],
+      "confusable": [
+        "ninth::第九（nine 是数量）"
+      ]
+    },
+    "ten": {
+      "collocation": [
+        "ten fingers::十根手指",
+        "ten to six::五点五十分"
+      ],
+      "confusable": [
+        "tenth::第十（ten 是数量）"
+      ]
+    },
+    "panda": {
+      "collocation": [
+        "a cute panda::一只可爱的熊猫",
+        "pandas like bamboo::熊猫喜欢竹子"
+      ],
+      "confusable": [
+        "bear::熊（panda 是黑白的那种熊）"
+      ]
+    },
+    "run": {
+      "collocation": [
+        "run fast::跑得快",
+        "run to school::跑向学校"
+      ],
+      "confusable": [
+        "walk::走（run 比 walk 快）"
+      ]
+    },
+    "jump": {
+      "collocation": [
+        "jump high::跳得高",
+        "jump up and down::上下跳"
+      ],
+      "confusable": [
+        "hop::单脚跳（jump 两只脚一起）"
+      ]
+    },
+    "swim": {
+      "collocation": [
+        "swim in the pool::在泳池里游泳",
+        "learn to swim::学游泳"
+      ],
+      "confusable": [
+        "swimming::游泳（名词，go swimming）"
+      ]
+    },
+    "grapes": {
+      "collocation": [
+        "a bunch of grapes::一串葡萄",
+        "sweet grapes::甜葡萄"
+      ],
+      "confusable": [
+        "grape::一颗葡萄（grapes 是一串）"
+      ]
+    },
+    "cake": {
+      "collocation": [
+        "a birthday cake::一个生日蛋糕",
+        "eat cake::吃蛋糕"
+      ],
+      "confusable": [
+        "biscuit::饼干（小小的、脆的）"
+      ]
+    },
+    "fish": {
+      "collocation": [
+        "fish and rice::鱼肉和米饭",
+        "some fish::一些鱼肉"
+      ],
+      "confusable": [
+        "a fish::一条鱼（做菜吃的 fish 不可数）"
+      ]
+    },
+    "rice": {
+      "collocation": [
+        "a bowl of rice::一碗米饭",
+        "rice and vegetables::米饭和蔬菜"
+      ],
+      "confusable": [
+        "a bowl of rice::一碗米饭（不可数）"
+      ]
+    },
+    "noodles": {
+      "collocation": [
+        "a bowl of noodles::一碗面",
+        "hot noodles::热面条"
+      ],
+      "confusable": [
+        "noodle::一根面条（noodles 是一碗）"
+      ]
+    },
+    "bread": {
+      "collocation": [
+        "a piece of bread::一片面包",
+        "bread and milk::面包和牛奶"
+      ],
+      "confusable": [
+        "a piece of bread::一片面包（不可数）"
+      ]
+    },
+    "eggs": {
+      "collocation": [
+        "two eggs::两个鸡蛋",
+        "fried eggs::煎蛋"
+      ],
+      "confusable": [
+        "egg::一个鸡蛋（eggs 是两个以上）"
+      ]
+    },
+    "pears": {
+      "collocation": [
+        "three pears::三个梨",
+        "sweet pears::甜梨"
+      ],
+      "confusable": [
+        "pair::一双、一对（同音，pear 是梨）"
+      ]
+    },
+    "apples": {
+      "collocation": [
+        "two apples::两个苹果",
+        "red apples::红苹果"
+      ],
+      "confusable": [
+        "apple::一个苹果（apples 是两个以上）"
+      ]
+    },
+    "watermelon": {
+      "collocation": [
+        "a big watermelon::一个大西瓜",
+        "eat watermelon::吃西瓜"
+      ],
+      "confusable": [
+        "melon::甜瓜（watermelon 是西瓜）"
+      ]
+    },
+    "bananas": {
+      "collocation": [
+        "yellow bananas::黄香蕉",
+        "two bananas::两根香蕉"
+      ],
+      "confusable": [
+        "banana::一根香蕉（bananas 是两根以上）"
+      ]
+    },
+    "oranges": {
+      "collocation": [
+        "three oranges::三个橙子",
+        "sweet oranges::甜橙子"
+      ],
+      "confusable": [
+        "orange::橙色（同形的颜色词）"
+      ]
+    },
+    "yellow": {
+      "collocation": [
+        "a yellow hat::一顶黄帽子",
+        "yellow leaves::黄叶子"
+      ],
+      "confusable": [
+        "orange::橙色（黄色再偏红一点）"
+      ]
+    },
+    "green": {
+      "collocation": [
+        "green grass::绿草",
+        "a green tree::一棵绿树"
+      ],
+      "confusable": [
+        "blue::蓝色（绿色由黄和蓝调出来）"
+      ]
+    },
+    "blue": {
+      "collocation": [
+        "a blue sky::蓝天",
+        "a blue bag::一个蓝书包"
+      ],
+      "confusable": [
+        "green::绿色（都和天空草地有关，别混）"
+      ]
+    },
+    "orange": {
+      "collocation": [
+        "an orange bag::一个橙色书包",
+        "orange juice::橙汁"
+      ],
+      "confusable": [
+        "an orange::一个橙子（同形的水果）"
+      ]
+    },
+    "red": {
+      "collocation": [
+        "a red apple::一个红苹果",
+        "red flowers::红花"
+      ],
+      "confusable": [
+        "read::读（过去式同形，拼写差一个 a）"
+      ]
+    }
+  }
+}
