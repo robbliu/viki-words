@@ -51,7 +51,7 @@
 | 词条音频 | `AnkiDroid/src/main/assets/audio/{us,uk}/<slug>.mp3` + `audio/manifest.json` |
 | 生成脚本 | `tools/make_base_words.py`、`make_word_forms.py`、`fill_syllables.py`、`fill_ipa_bj.py`、`fill_examples.py`、`build_apkg_all.py`、`build_audio.py`、`trim_audio_silence.py`（裁静音） |  
 
-## 2. 标准流程（七步）
+## 2. 标准流程（八步）
 
 ### 第 1 步：核对词数口径（**强制**）
 - 先算清「这册/这本词书到底多少词」，与教材目录或词书页数比对，误差超过 2% 先查清原因再往下做。
@@ -152,6 +152,19 @@
 - App 侧衔接：`VikiSpeech` 用 `wordSyllables` 查「词 + 序号」，`SYLLABLE_GAP_MS = 90`，按每段 `MediaPlayer.duration` 排下一段，不依赖 completion 回调。
 - 工具链：`ffmpeg` 用 `C:\Users\robb\opt\ffmpeg\ffmpeg.exe`。
 
+### 第 8 步：整句朗读词典补丁（**新增或改词后强制，2026-12-07 起**）
+
+App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（sherpa-onnx + Kokoro int8），走词典分词，**不是**第 7 步那套预生成 mp3。这条链路查不到的词会**直接跳过、不回落 espeak-ng**，表现就是句子读出来少一个词（`She wants to become a doctor.` 听成 `She to become a doctor.`），而且时长只短几十毫秒，人耳极易当成"读太快"。
+
+1. 抽新词库的英文文本：`notes.flds` 按 `\x1f` 和换行拆开 → 丢掉含中文的行 → 按 `[\s\-—–/]+` 切块 → 取 `[A-Za-z][A-Za-z']*` 去重（音节字段的 `be-come` 必须拆成 `be` / `come`，否则会把 `Af-ri-ca` 这种拼接串当词）。
+2. 生成补丁词典（用装好 `misaki[en]` 的 venv）：
+   `python tools/tts/make_lexicon_extra.py --model-dir <kokoro-int8-multi-lang-v1_0> --corpus-words <words.txt> --out AnkiDroid/src/main/assets/tts/kokoro/lexicon-extra.txt`
+   - 脚本自动跳过 us / gb 两份官方词典已收录的词，只写两份都没有的；**键一律小写**（官方词典全是小写，查询前也会转小写，写大写等于没写）。
+   - 有词因音素符号不在 `tokens.txt` 里被 skip 时脚本会打印，逐条人工看：改词条或明确接受"这个词不读"，**不许装没看见**。
+3. 出包后真机抽验：挑新增词里**最难读的 3 条**（缩写 `TV`/`CBD`、专有名词 `Baicizhan`、变形词 `wants`）点例句喇叭，然后
+   `adb exec-out run-as com.robb.vikiwords.debug cat files/tts/last_sentence.wav > x.wav`（**必须 `exec-out`**，用 PowerShell `>` 重定向会把二进制写坏），再 ASR 听写；同时 `adb logcat -d | Select-String "OOV"` **必须为空**。
+4. App 侧加载顺序固定 `lexicon-extra.txt → lexicon-us-en.txt → lexicon-gb-en.txt`（美音在前、英音兜底）。老版本已解压的目录只增量补 `lexicon-extra.txt`，不整包重解压 165MB。
+
 ## 3. 交付前校验清单
 
 1. `base_words.json` 的 `count` 与 `items` 实际数一致。
@@ -162,6 +175,7 @@
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
 5.1 音节胶囊：抽查 3 个短语/缩写词（如 `go to school`、`UN`、`LED`）确认界面上**不出现**音节胶囊；再抽 2 个多音节词确认胶囊数与音频数一致；再抽 1 个合并成单段的词（如 `button`、`drive`）确认**不显示胶囊**且整词仍能读。
 
+6. 整句朗读：新增/改动的词跑过第 8 步；真机抽查 ≥3 条陷阱例句（缩写 / 专有名词 / 变形词），`files/tts/last_sentence.wav` 的 ASR 听写完整，`logcat` 无 `OOV word skipped`。
 ## 4. 已知坑（踩过一次就别再踩）
 
 - **本机「删除」一律进回收站**：`os.remove`、`shutil.rmtree`、`Remove-Item` 实测都走回收站（不是删掉即消失）。所以合并音频**禁止 `rmtree` + `copytree` 整目录**——`us/uk/syl` 全量重拷一次就是 13,039 个文件进回收站，跑几轮就能堆出十几万文件、2 GB+。合并只走增量同步（`bcz\kk_sync.py`，`kk_merge2.py` 已改为只拷差异），删旧分片用 `os.remove` 且只删确定要删的那几个。
@@ -171,6 +185,7 @@
 - 音节片段里出现「听起来像别的音」的，先排查字符层面再怀疑模型：漏字（见上一条）、多出本不属于该段的弱元音（词首段多一个 `ə/ɪ` 会读成"一"）、浊擦音段尾清化（`ð` 在段尾读成 `θ`，规则 B 治的就是这个）。
 - **「有些词音色不一样」不是 bug**：46 条美音整词用的是 af_bella/af_sarah/af_nova，因为它们修好了 `af_heart` 的词尾增生 /i/ 缺陷（`club`→"clubby"）。**严禁为了"统一"把全库刷成单一音色**——回 af_heart 会让 45 个词复发，换 af_bella 要把 3571 条正常音频重造重验。`manifest.voices` 只是批次标签，不逐条记录实际音色，疑问一律查 `AUDIO_VOICE_NOTES.md`。
 - **音频缺陷只能靠听写发现**：文本正常、切分正常、加点标点改点语速全部无效，频谱上就是词尾多一段元音。新增词不跑 `audit_asr.py` 就等于没验；别用 tiny 模型跑（`base.en` 是下限，`trailing` 判空不代表没问题）。
+- **整句朗读丢词 ≠ 播放故障**：Kokoro 分词只认词典，缺词是**整词消失**，时长只短几十毫秒（`wants` 的 /s/ 只有 88ms、响度约元音的 1/5），别靠人耳也别只看时长——一律抓 `files/tts/last_sentence.wav` 过 ASR 定性。2026-12-07 已补 `lexicon-extra.txt`（全库 1350 词，`904a2ce45b`）；新增词库必须重跑 `tools/tts/make_lexicon_extra.py`，否则新词重演丢词。
 - 用「把两个音素串拼起来」想修复连读是无效的：`is_phonemes=True` 下合并 = 两段拼接减停顿，模型不会重排韵律；只能按 A/B/C 改分段或改音素。
 - 按能量谷从整词音频里找音节边界不可靠（`together` 会吞掉开头、`photographer` 末尾带爆破尾音），整词切片方案已废弃。
 - prepareStudyDeck 的 searchTerm **最多 2 个**，第三个会被静默忽略。
@@ -197,3 +212,4 @@
 - 词包 JSON 带 `schema_version`，图片与音频以文件存在为准（不写死清单）。
 - 音节音频变更记录：2026-12-03 定向修正 52 词（A 类 38 / B 类 14，规则见第 7 步第 2 条 A–E）；同日 4 词个案定稿（见 4.1）；同日全库 176 词删除段内次重音 `ˌ`（规则 F，只改音素、分段不动，176 段重合成）；`audit_syl.py` 全过，包 `viki-1203-1157`。
 - 2026-12-06：新增第 7 步「整词 ASR 听写」强制校验 + 音色纪律（`audit_asr.py`）；美音 46 词因词尾增生 /i/ 换音色（`c6ac62ca`），11 词回滚原音；音色权威说明见 `AUDIO_VOICE_NOTES.md`；同日启动 UK 全库听写审计。
+- 2026-12-07：整句朗读词典修复——`lexicon-us-en.txt` 缺 `wants/wanted/oranges` 等变形（只有英音词典收录），改为「美音+英音兜底」；两份都缺的 1350 个词用 misaki 生成 `lexicon-extra.txt` 打进 assets（`5fc6764711` / `904a2ce45b` / 文档 `e25ec38f1a`）。真机 `She wants to become a doctor.`、`We can watch TV at my house.` 抓实际 PCM 过 ASR 均完整，包 `viki-1207-0228`。本 SOP 新增第 8 步与清单第 6 条。
