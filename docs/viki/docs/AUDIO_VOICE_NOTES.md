@@ -87,3 +87,18 @@ python3 audit_asr.py --lang uk --workers 2   # 全库（2 核云机约 1.5~2 分
 - 流程入口：`docs/viki/docs/SOP_词库补充与扩充.md` 第 7 步音频 + 交付前校验清单（已加入 ASR 听写这一步）
 - 资产与哈希：`docs/viki/TTS_SETUP.md`
 - 修复提交：`c6ac62ca`（音频）、本节配套文档提交见 `git log docs/viki/docs/AUDIO_VOICE_NOTES.md`
+
+## 8. 整句朗读（Kokoro 内置引擎）的词典坑
+
+2026-12-07 排查「She wants to become a doctor. 听不到 wants」，结论是**合成阶段整词被丢**，不是播放、不是语速。
+
+- sherpa-onnx 的 Kokoro 分词**只认词典**：查不到的词会直接 `OOV word skipped` 跳过，
+  **不会回落 espeak-ng 拼读**（`data_dir` 里那份 espeak-ng-data 在这条链路上没起到兜底作用）。
+- `lexicon-us-en.txt` 缺变形词：`wants` / `wanted` / `oranges` 都查不到，只有 `lexicon-gb-en.txt` 收录。
+  所以**必须美音在前、英音兜底**（lexicon 里用逗号分隔多个文件，按顺序查）。
+- 两份都缺的词（全库 7599 个词里有 1350 个：`TV`、`Cities`、`Baicizhan`、音节切块 `Af`/`Ame` 等）
+  用 `tools/tts/make_lexicon_extra.py`（misaki，Kokoro 官方 G2P）生成 `lexicon-extra.txt` 打进 assets，
+  加载顺序 `extra → us → gb`。
+- 自检方法：抓设备实际合成的 PCM（debug 包把每次合成落到 `files/tts/last_sentence.wav`），
+  再跑一次 ASR；**别只靠人耳判断"少了某个词"**，也别只看时长——丢词前后时长只差几十毫秒。
+- 加词库后要重跑：`make_lexicon_extra.py` → 重出包。App 侧是增量补文件，不会整包重解压。
