@@ -406,22 +406,23 @@ internal fun VikiLookBackCard(
             verticalArrangement = Arrangement.spacedBy(dims.space8),
         ) {
             Text("刚才这题答错了，先看一遍再考一次", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp), color = colors.textTertiary)
-            Text(word, style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 46.sp), color = colors.textPrimary)
-            if (syllable.isNotBlank()) {
-                Text(syllable, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp), color = colors.textSecondary)
-            }
-            Text(
-                listOf(pos, cn).filter { it.isNotBlank() }.joinToString("  "),
-                style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
-                color = colors.textPrimary,
+            VikiWordHead(
+                word = word,
+                ipa = "",
+                chunks = syllableChunks(word, syllable),
+                onSpeak = { speaker.speak(word, force = true) },
+                onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word, idx) },
+                bigInLookBack = true,
             )
+            VikiSenseBlock(pos = pos, cn = cn, compact = true)
             if (exampleEn.isNotBlank()) {
-                VikiCard {
-                    Text(exampleEn, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 20.sp), color = colors.textPrimary)
-                    if (exampleCn.isNotBlank()) {
-                        Text(exampleCn, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 18.sp), color = colors.textSecondary)
-                    }
-                }
+                VikiExampleCard(
+                    en = exampleEn,
+                    cn = exampleCn,
+                    word = word,
+                    onSpeak = { speaker.speak(exampleEn, force = true) },
+                    compact = true,
+                )
             }
             VikiSpeakChip(text = "再听一遍", onClick = { speaker.speak(word, force = true) })
         }
