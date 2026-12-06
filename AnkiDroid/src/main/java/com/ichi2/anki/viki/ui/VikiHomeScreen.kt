@@ -258,20 +258,14 @@ private fun HomeLogo(
     Row(
         Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
     ) {
-        Box(Modifier.width(logoW).height(logoH)) {
-            Image(
-                painterResource(R.drawable.viki_logo_trails),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Image(
-                painterResource(R.drawable.viki_logo_card),
-                contentDescription = "Viki Words",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
+        // v16-logo：卡框自带硬投影，旧的两层（card + trails 拖尾）已合并成单张，
+        // 矢量源见 docs/viki/design/logo/viki-logo.svg
+        Image(
+            painterResource(R.drawable.viki_logo_card),
+            contentDescription = "Viki Words",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.width(logoW).height(logoH),
+        )
         Spacer(Modifier.weight(1f))
         VikiPill(
             text = "达标 ${stats?.streakDays ?: 0} 天",
