@@ -764,12 +764,13 @@ logo（两层 PNG 叠放，卡片 390px 宽）→ 今日目标卡（环 118dp + 
 - 传统位图：`mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`（48/72/96/144/192，方图满幅）
   与 `ic_launcher_round.png`（同尺寸，圆形裁切）；
 - 自适应图标：`mipmap-anydpi-v26/ic_launcher{,_round}.xml` → 背景 `drawable/viki_icon_bg.xml`（橙渐变）
-  + 前景 `drawable-xxxhdpi/viki_foreground.png`（432×432，内容收到 62% 安全区）；
+  + 前景 `drawable-xxxhdpi/viki_foreground.png`（432×432 画布＝108dp；内容占画布 52%，启动器裁到中间 72/108 后占可见区 78%，与方图同一视觉大小）；
 - **矢量源**：`docs/viki/design/icons/B/viki-icon.svg`（viewBox 1536，卡与星为几何路径，字母为描迹轮廓，
   `fill-rule="evenodd"` 保字内孔洞）；原稿 `docs/viki/design/icons/B/B-master-1536.png`。
 
 **N.4 改图时的硬约束**：
 - 前景层**不能**用「圆形/矩形圈住星」的方式抠图——会把星周围一圈橙色背景一起带上，启动器上表现为一圈光晕；
   必须按像素取星（黄 `#F7C948` + 其深棕描边）与卡片，二者之间留透明。
-- 前景内容只放 62% 安全区，别贴边：自适应图标会被系统按厂商形状裁到 72/108。
+- 自适应前景的画布是 108dp、系统只露中间 72dp（0.667）。要让图标在机器上看起来和方图一样大，内容就取画布的 0.78×0.667≈0.52，别按 100% 铺满，也别缩到 0.62（那样会比方图偏小）。
+- 底色不要继承原稿像素：原稿带渐晕，直接缩放会在边缘留一圈浅色环；整块换成 `#FF9558→#FF7A3C` 程序化渐变，与 `viki_icon_bg.xml` 对齐。
 - 方图（`ic_launcher.png`）保持四角不透明，圆图另出，别指望启动器自己裁。
