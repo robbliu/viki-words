@@ -63,6 +63,12 @@ internal const val SENTENCE_BASE_RATE = 0.9f
 /** 依次尝试的引擎：小米语音（自带英文）→ 其他已装引擎 → 系统默认。null = 系统默认 */
 private val ENGINES = listOf("com.xiaomi.mibrain.speech", "com.google.android.tts", null)
 
+/** 中文发音的候选 locale：释义、中文选项都走这三个里的第一个可用项 */
+private val ZH_LOCALES = listOf(Locale.SIMPLIFIED_CHINESE, Locale.CHINA, Locale.CHINESE)
+
+/** 文本里只要出现汉字，就进中文通道（中文引擎），不走内置神经音频 */
+internal fun isCjkText(text: String): Boolean = text.any { it in '\u4e00'..'\u9fff' }
+
 /** 优先美音 / 优先英音时的候选顺序，最后一个兜底 */
 private fun localeOrder(accent: String): List<Locale> =
     if (accent == "uk") listOf(Locale.UK, Locale.US, Locale.ENGLISH) else listOf(Locale.US, Locale.UK, Locale.ENGLISH)
@@ -73,6 +79,9 @@ class VikiSpeaker(
     private val appContext = context.applicationContext
     private var tts: TextToSpeech? = null
     private var ready = false
+
+    /** 绑定时挑中的英文 locale：中文读完后要把引擎语言切回来 */
+    private var enLocale: Locale? = null
     private var pending: Triple<String, Boolean, Float>? = null
 
     /** 音节序列念完后要回读的词 */
@@ -116,6 +125,7 @@ class VikiSpeaker(
                         return@OnInitListener
                     }
                     ready = true
+                    enLocale = available
                     tts?.language = available
                     // 音节序列念完后要回读整词，靠这个回调串起来。
                     // 这个编译目标里的 TextToSpeech 桩没有该方法（直接调用编译不过），只能反射挂，
@@ -184,6 +194,7 @@ class VikiSpeaker(
      * @param force true = 用户主动点了喇叭，忽略「音效开关」；false = 自动发声，受开关控制
      * @param baseRate 这一段的基础倍速（整句读时传 [SENTENCE_BASE_RATE]），会再乘上设置页的播放速度
      */
+    @Suppress("DEPRECATION")
     fun speak(
         text: String,
         force: Boolean = false,
@@ -192,6 +203,11 @@ class VikiSpeaker(
         if (text.isBlank()) return
         if (!force && !autoSoundEnabled()) {
             Log.i(TAG, "auto sound off, skip '$text'")
+            return
+        }
+        // 汉字走中文引擎：内置神经音频只有英文，拿去念中文只会读成拼音腔
+        if (isCjkText(text)) {
+            speakZh(text, force, baseRate)
             return
         }
         stopKokoro()
@@ -204,9 +220,53 @@ class VikiSpeaker(
             Log.i(TAG, "not ready, pending '$text'")
             return
         }
+        // 上一句可能是中文，读英文前把引擎语言切回来
+        runCatching {
+            val want = enLocale
+            if (want != null && engine.language != want) engine.language = want
+        }
         runCatching { engine.setSpeechRate(effective) }
         val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
         Log.i(TAG, "speak '$text' result=$result rate=$effective")
+    }
+
+    /**
+     * 读中文（释义 / 中文选项 / 中文题面）。
+     *
+     * 走系统中文 TTS：内置神经音频只有英文音色，拿英文音色念汉字出来是拼音腔。
+     * 引擎没有中文包时不硬读，只打日志——孩子点喇叭没反应，总比读出一串怪音节好。
+     */
+    @Suppress("DEPRECATION")
+    fun speakZh(
+        text: String,
+        force: Boolean = false,
+        baseRate: Float = 1.0f,
+    ) {
+        if (text.isBlank()) return
+        if (!force && !autoSoundEnabled()) {
+            Log.i(TAG, "auto sound off, skip zh '$text'")
+            return
+        }
+        stopKokoro()
+        val engine = tts
+        if (engine == null || !ready) {
+            pending = Triple(text, force, baseRate)
+            Log.i(TAG, "zh not ready, pending '$text'")
+            return
+        }
+        val zh =
+            ZH_LOCALES.firstOrNull {
+                runCatching { engine.isLanguageAvailable(it) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false)
+            }
+        if (zh == null) {
+            Log.w(TAG, "no chinese locale on engine=${ENGINES.getOrNull(engineIndex) ?: "default"}")
+            return
+        }
+        runCatching { engine.language = zh }
+        // 中文语速单独收一点：系统中文引擎 1.0 偏快，一年级听不清
+        runCatching { engine.setSpeechRate((rate() * baseRate * 0.9f).coerceIn(0.4f, 1.4f)) }
+        val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-zh-${text.hashCode()}")
+        Log.i(TAG, "speak zh '$text' result=$result locale=$zh")
     }
 
     /**

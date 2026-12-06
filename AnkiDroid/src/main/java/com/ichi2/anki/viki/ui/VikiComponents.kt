@@ -1860,3 +1860,172 @@ internal fun VikiAnswerFeedback(
         }
     }
 }
+
+// ------------------------------------------------------------------ 题面喇叭 / 倒计时按钮（1206 小测交互统一）
+
+/**
+ * 题面喇叭：小测九型统一这一颗。
+ *
+ * - 默认 56dp 圆钮（浅橙底 + 深橙图标），钉在题面卡右上角；
+ * - 纯听题（听音辨义 / 听写）传 [diameter] = 96dp，居中当整张题面用；
+ * - 图标随直径缩放（0.46），触控热区不小于 48dp——30dp 的旧音节小喇叭低于可点下限。
+ */
+@Composable
+fun VikiSpeakButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    diameter: Dp = 56.dp,
+) {
+    val c = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.size(if (diameter < 48.dp) 48.dp else diameter),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .size(if (diameter < 40.dp) 40.dp else maxOf(diameter, 48.dp))
+                    .clip(CircleShape)
+                    .background(if (diameter < 40.dp) Color.Transparent else c.primarySoft)
+                    .clickable(onClick = onClick),
+        ) {
+            if (diameter >= 40.dp) {
+                Icon(
+                    VikiIcons.speaker,
+                    contentDescription = "朗读",
+                    tint = c.primaryDark,
+                    modifier = Modifier.size(diameter * 0.46f),
+                )
+            }
+        }
+        // 小尺寸（拼写槽上的 36dp）只画图标，不带底色
+        if (diameter < 40.dp) {
+            Icon(
+                VikiIcons.speaker,
+                contentDescription = "朗读",
+                tint = c.primaryDark,
+                modifier = Modifier.size(diameter * 0.8f),
+            )
+        }
+    }
+}
+
+/** 答对后倒计时按钮的总时长（毫秒）：3 秒，够一年级读完「答对啦 + 中文」 */
+internal const val NEXT_COUNTDOWN_MS = 3000L
+
+/**
+ * 答对后的「下一题」按钮：主按钮外形不变，右侧多一个 3 秒计数环 + 剩余秒数。
+ *
+ * - 环从 12 点顺时针消掉，数字 = 剩余秒数向上取整；
+ * - [held] = 用户点了屏幕别处「停住」：环和数字整体消失，右侧换一个 ▶，此后不再自己跳；
+ * - 点按钮本身 = 立即前进，不必等环走完。
+ */
+@Composable
+internal fun VikiCountdownButton(
+    remainingMs: Long,
+    held: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    label: String = "下一题",
+) {
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(99.dp)
+    val frac = (remainingMs.toFloat() / NEXT_COUNTDOWN_MS).coerceIn(0f, 1f)
+    val secs = kotlin.math.ceil(remainingMs / 1000f).toInt().coerceAtLeast(1)
+    val interaction = remember { MutableInteractionSource() }
+    Box(modifier.fillMaxWidth()) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .offset(y = 5.5.dp)
+                .clip(shape)
+                .background(c.primaryDark),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(d.primaryButtonHeight)
+                .clip(shape)
+                .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
+                .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                label,
+                style = MaterialTheme.vikiType.button,
+                color = Color.White,
+                maxLines = 1,
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 18.dp),
+            ) {
+                if (held) {
+                    Canvas(Modifier.size(18.dp)) {
+                        val path =
+                            androidx.compose.ui.graphics.Path().apply {
+                                moveTo(size.width * 0.24f, size.height * 0.12f)
+                                lineTo(size.width * 0.86f, size.height * 0.5f)
+                                lineTo(size.width * 0.24f, size.height * 0.88f)
+                                close()
+                            }
+                        drawPath(path, Color.White)
+                    }
+                } else {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(46.dp)) {
+                        Canvas(Modifier.size(44.dp)) {
+                            val stroke = 3.dp.toPx()
+                            drawCircle(
+                                Color.White.copy(alpha = 0.35f),
+                                radius = (size.minDimension - stroke) / 2f,
+                                style = Stroke(width = stroke),
+                            )
+                            drawArc(
+                                color = Color.White,
+                                startAngle = -90f,
+                                sweepAngle = 360f * frac,
+                                useCenter = false,
+                                style = Stroke(width = stroke, cap = StrokeCap.Round),
+                            )
+                        }
+                        Text(
+                            "$secs",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp, fontWeight = FontWeight.ExtraBold),
+                            color = Color.White,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 填写类（拼写 / 听写 / 乱序 / 音节）在「还没填满」时占住底部按钮位的那条提示。
+ *
+ * 作用有两个：告诉孩子「不用找检查键，填满就判」，同时把 76dp 的按钮高度占住，
+ * 免得按钮一出现把键帽顶上去。
+ */
+@Composable
+internal fun VikiAutoJudgeHint(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(99.dp)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(d.primaryButtonHeight)
+                .clip(shape)
+                .background(c.neutralSoft)
+                .border(BorderStroke(1.4.dp, c.outline), shape),
+    ) {
+        Text(text, style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp), color = c.textSecondary)
+    }
+}

@@ -375,6 +375,7 @@ fun VikiStudyScreen(
                                         }
                                     }
                                 },
+                                lookBackOnWrong = false,
                                 onQuit = { confirmExit = true },
                             )
                         } else if (item == null) {

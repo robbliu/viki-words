@@ -4,6 +4,7 @@
 package com.ichi2.anki.viki.ui
 
 import android.content.Context
+import android.os.SystemClock
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -42,6 +44,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -54,6 +57,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -70,6 +75,7 @@ import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -998,6 +1004,7 @@ fun VikiQuizScreen(
                         advance()
                     },
                     onQuit = { confirmQuit = true },
+                    lookBackOnWrong = false,
                 )
             finished ->
                 QuizResult(
@@ -1436,27 +1443,40 @@ internal fun QuizRunner(
     onQuit: () -> Unit,
     /** 学习会话自己画了进度条，这里关掉避免两行 */
     showProgress: Boolean = true,
+    /** 回炉重考那一次没有再「看一遍」可走：答错就是收工，按钮文案退回「下一题」 */
+    lookBackOnWrong: Boolean = true,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val beepCtx = LocalContext.current
     var chosen by remember(question) { mutableStateOf(-1) }
     var revealed by remember(question) { mutableStateOf(false) }
     val shake = remember(question) { Animatable(0f) }
     var spelled by remember(question) { mutableStateOf("") }
-    var spellChecked by remember(question) { mutableStateOf(false) }
-    // 乱序拼词：已点选的字母块下标（按点选顺序）与是否已判过
+    // 填写类：填满后再等 300ms 才落判，给手滑留一个回神窗口
+    var judged by remember(question) { mutableStateOf(false) }
+    // 乱序拼词：已点选的字母块下标（按点选顺序）；音节拼词复用同一个
     var picked by remember(question) { mutableStateOf<List<Int>>(emptyList()) }
-    var unscrambleChecked by remember(question) { mutableStateOf(false) }
     // 看图选词：图片解码结果
     var bitmap by remember(question) { mutableStateOf<ImageBitmap?>(null) }
+    // 答对后的 3 秒倒计时：held = 用户点了屏幕别处停住
+    var held by remember(question) { mutableStateOf(false) }
+    var remaining by remember(question) { mutableLongStateOf(NEXT_COUNTDOWN_MS) }
+    // 一题只交一次：倒计时到点与点按钮可能撞在同一帧
+    var submitted by remember(question) { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
     // 答对/答错给一声短音效（音效开关关掉就不响）
-    val beepCtx = LocalContext.current
     val answer: (Boolean) -> Unit = { ok ->
         VikiBeep.play(beepCtx, ok)
         VikiStars.bump(beepCtx, ok)
         onAnswer(ok)
+    }
+    val finish: (Boolean) -> Unit = { ok ->
+        if (!submitted) {
+            submitted = true
+            answer(ok)
+        }
     }
 
     // 拼写提示：入门/标准给「首字母已填」，挑战不给（听写本来也不给）
@@ -1464,18 +1484,81 @@ internal fun QuizRunner(
         mode == QuizMode.SPELL && VikiQuizLevel.current(beepCtx) != QuizLevel.HARD
     val spellTypedTarget = if (spellHintFirst) question.word.drop(1) else question.word
 
-    // 应读尽读：进题自动读一遍（音效开关关掉时 speak 自己会静音）
-    // 听音/听写这类靠耳朵的题必须读；选择题（题面就是单词）、拼写题（听到读音再动手拼）
-    // 也按「读和写是两回事」默认读。看图/例句/看中文选英文不自动读——会直接把英文答案念出来。
-    LaunchedEffect(question) {
-        if (mode == QuizMode.LISTEN ||
+    val typing =
+        mode == QuizMode.SPELL ||
             mode == QuizMode.DICTATION ||
-            mode == QuizMode.CHOICE ||
-            mode == QuizMode.SPELL ||
+            mode == QuizMode.UNSCRAMBLE ||
             mode == QuizMode.SYLLABLE
-        ) {
-            speaker.speak(question.word)
+    val syllableTarget = question.syllableBlocks.joinToString("")
+    val scrambleBuilt = picked.map { question.letters.getOrElse(it) { ' ' } }.joinToString("")
+    val syllableBuilt = picked.joinToString("") { question.syllableChoices.getOrElse(it) { "" } }
+    val filled =
+        when (mode) {
+            QuizMode.SPELL, QuizMode.DICTATION -> spelled.length >= spellTypedTarget.length
+            QuizMode.UNSCRAMBLE -> picked.size >= question.word.length
+            QuizMode.SYLLABLE -> picked.size >= question.syllableBlocks.size
+            else -> false
         }
+    val filledHint =
+        when (mode) {
+            QuizMode.SPELL, QuizMode.DICTATION ->
+                "写满 ${spellTypedTarget.length} 个字母自动判 · ${spelled.length}/${spellTypedTarget.length}"
+            QuizMode.UNSCRAMBLE ->
+                "点满 ${question.word.length} 格自动判 · ${picked.size}/${question.word.length}"
+            QuizMode.SYLLABLE ->
+                "点满 ${question.syllableBlocks.size} 个音节自动判 · ${picked.size}/${question.syllableBlocks.size}"
+            else -> ""
+        }
+    LaunchedEffect(question, filled) {
+        if (filled && !judged) {
+            delay(300)
+            judged = true
+        }
+    }
+
+    val isEnglishOptions =
+        mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN
+    val rightAnswer = if (isEnglishOptions) question.word else question.cn
+    val answered = if (typing) judged else revealed
+    val right =
+        when (mode) {
+            QuizMode.SPELL, QuizMode.DICTATION ->
+                judged &&
+                    (if (spellHintFirst) question.word.take(1) + spelled else spelled)
+                        .trim()
+                        .equals(question.word, ignoreCase = true)
+            QuizMode.UNSCRAMBLE -> judged && scrambleBuilt.equals(question.word, ignoreCase = true)
+            QuizMode.SYLLABLE -> judged && syllableBuilt.equals(syllableTarget, ignoreCase = true)
+            else -> revealed && chosen >= 0 && question.options.getOrNull(chosen) == rightAnswer
+        }
+
+    // 答对后 3 秒自动前进；点屏幕别处就停住，停住后手动点
+    LaunchedEffect(question, answered, right, held) {
+        if (!answered || !right || held) return@LaunchedEffect
+        val start = SystemClock.elapsedRealtime()
+        while (true) {
+            val left = NEXT_COUNTDOWN_MS - (SystemClock.elapsedRealtime() - start)
+            remaining = left.coerceAtLeast(0L)
+            if (left <= 0L) {
+                finish(true)
+                break
+            }
+            delay(60)
+        }
+    }
+
+    // 喇叭读什么 = 题面写的是什么；看图/例句题面会把答案念出来，所以不给喇叭
+    val speakText: String? =
+        when (mode) {
+            QuizMode.CHOICE, QuizMode.LISTEN, QuizMode.DICTATION -> question.word
+            QuizMode.CN_EN, QuizMode.SPELL, QuizMode.UNSCRAMBLE, QuizMode.SYLLABLE -> question.cn
+            QuizMode.IMAGE, QuizMode.EXAMPLE -> null
+        }
+    // 进题自动读：只读题面。拼写/乱序读中文释义（读英文等于把答案念出来），音节拼词读单词
+    val autoText: String? =
+        if (mode == QuizMode.SYLLABLE) question.word else speakText
+    LaunchedEffect(question) {
+        autoText?.takeIf { it.isNotBlank() }?.let { speaker.speak(it) }
     }
 
     // 看图选词：只解一次图，失败保持空图不崩溃
@@ -1491,480 +1574,303 @@ internal fun QuizRunner(
     }
 
     // 顶栏与底部操作区钉住，只有中间的题面/作答区滚动：按钮位置不随题目长短乱跳
-    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(dims.cardGap)) {
-        if (showProgress) {
-            Spacer(Modifier.height(dims.space12))
-            // 顶栏：左侧轻量退出 + 中间进度胶囊 + 右侧 7/10（退出不做成大按钮）
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                VikiQuitChip(onClick = onQuit, modifier = Modifier.size(50.dp))
-                Spacer(Modifier.width(dims.space8))
-                VikiPillProgress(
-                    progress = (index.toFloat() + 1f) / total,
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(dims.space12))
-                Text("${index + 1}/$total", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
-            }
-        }
-
-        // 中间区：只有这里随内容滚动
-        Column(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-        ) {
-            VikiCard {
-                when (mode) {
-                    QuizMode.CHOICE -> {
-                        Text(
-                            question.word,
-                            style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
-                            color = colors.textPrimary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        // 题面就是这个词，读出来不泄题：给个小喇叭，方便听音记形
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(56.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primarySoft)
-                                        .clickable { speaker.speak(question.word, force = true) },
-                            ) {
-                                Icon(
-                                    VikiIcons.speaker,
-                                    contentDescription = "朗读",
-                                    tint = colors.primaryDark,
-                                    modifier = Modifier.size(26.dp),
-                                )
-                            }
-                            Spacer(Modifier.width(dims.space12))
-                            Text("听一听", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
-                        }
-                        Text(
-                            question.pos.ifBlank { " " },
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textTertiary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Text(
-                            "选出正确的中文意思",
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    QuizMode.LISTEN -> {
-                        // 只给声音：大喇叭按钮，点一下再听一遍；答完才揭晓是哪个词
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(72.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primarySoft)
-                                        .clickable { speaker.speak(question.word, force = true) },
-                            ) {
-                                Icon(
-                                    VikiIcons.speaker,
-                                    contentDescription = "朗读",
-                                    tint = colors.primaryDark,
-                                    modifier = Modifier.size(30.dp),
-                                )
-                            }
-                        }
-                        Text(
-                            if (revealed) question.word else "点喇叭再听一遍",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
-                            color = if (revealed) colors.primary else colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    QuizMode.IMAGE -> {
-                        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            val bmp = bitmap
-                            if (bmp != null) {
-                                Image(
-                                    bitmap = bmp,
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Fit,
-                                    modifier =
-                                        Modifier
-                                            .heightIn(max = 240.dp)
-                                            .clip(RoundedCornerShape(dims.innerCorner)),
-                                )
-                            } else {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier =
-                                        Modifier
-                                            .size(200.dp)
-                                            .clip(RoundedCornerShape(dims.innerCorner))
-                                            .background(colors.primarySoft),
-                                ) {
-                                    Text("图片加载中…", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
-                                }
-                            }
-                        }
-                        Text(
-                            "看图，选出对应的英文单词",
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    QuizMode.CN_EN -> {
-                        Text(
-                            question.cn,
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 30.sp),
-                            color = colors.textPrimary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Text(
-                            question.pos.ifBlank { " " },
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textTertiary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Text(
-                            "选出对应的英文单词",
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    QuizMode.DICTATION -> {
-                        // 只给声音，不给中文、不给首字母：听出来再拼，比「拼写」难一档
-                        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(96.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primarySoft)
-                                        .clickable { speaker.speak(question.word, force = true) },
-                            ) {
-                                Icon(
-                                    VikiIcons.speaker,
-                                    contentDescription = "朗读",
-                                    tint = colors.primaryDark,
-                                    modifier = Modifier.size(40.dp),
-                                )
-                            }
-                        }
-                        Text(
-                            if (revealed) question.word else "点喇叭，把听到的单词写出来",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
-                            color = if (revealed) colors.primary else colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    QuizMode.SPELL -> {
-                        Text(
-                            question.cn,
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
-                            color = colors.textPrimary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Text(
-                            question.pos.ifBlank { " " },
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textTertiary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(56.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primarySoft)
-                                        .clickable { speaker.speak(question.word, force = true) },
-                            ) {
-                                Icon(
-                                    VikiIcons.speaker,
-                                    contentDescription = "朗读",
-                                    tint = colors.primaryDark,
-                                    modifier = Modifier.size(26.dp),
-                                )
-                            }
-                            Spacer(Modifier.width(dims.space12))
-                            Text(
-                                "听一听",
-                                style = MaterialTheme.vikiType.exampleCn,
-                                color = colors.primary,
-                            )
-                        }
-                        Text(
-                            "首字母 ${question.word.first()} · ${question.word.length} 个字母" +
-                                syllableChunks(question.word, question.syllable)
-                                    .takeIf { it.size > 1 }
-                                    ?.let { " · ${it.size} 个音节" }
-                                    .orEmpty(),
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    QuizMode.EXAMPLE -> {
-                        Text(
-                            question.exampleBlank,
-                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 24.sp),
-                            color = colors.textPrimary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        if (revealed) {
-                            // 答完回显整句 + 中文，把这一句完整读一遍
-                            Text(
-                                question.exampleFull,
-                                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
-                                color = colors.textSecondary,
-                                modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                                textAlign = TextAlign.Center,
-                            )
-                            Text(
-                                question.exampleCn,
-                                style = MaterialTheme.vikiType.exampleCn,
-                                color = colors.textTertiary,
-                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                                textAlign = TextAlign.Center,
-                            )
-                            // 已经揭晓，读整句不再泄题：给个喇叭，跟着读一遍
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                                horizontalArrangement = Arrangement.Center,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier =
-                                        Modifier
-                                            .size(56.dp)
-                                            .clip(CircleShape)
-                                            .background(colors.primarySoft)
-                                            .clickable {
-                                                speaker.speak(
-                                                    question.exampleFull.ifBlank { question.word },
-                                                    force = true,
-                                                )
-                                            },
-                                ) {
-                                    Icon(
-                                        VikiIcons.speaker,
-                                        contentDescription = "朗读",
-                                        tint = colors.primaryDark,
-                                        modifier = Modifier.size(26.dp),
-                                    )
-                                }
-                                Spacer(Modifier.width(dims.space12))
-                                Text("读整句", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
+    // 倒计时期间点屏幕任意处 = 停住；只旁听不拦截，喇叭照样能点（点喇叭顺带停住）
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .pointerInput(answered, right, held) {
+                    if (!answered || !right || held) return@pointerInput
+                    awaitPointerEventScope {
+                        while (true) {
+                            val ev = awaitPointerEvent(PointerEventPass.Initial)
+                            if (ev.changes.any { it.pressed }) {
+                                held = true
+                                break
                             }
                         }
                     }
-                    // 音节拼词的中文题面、喇叭、答案槽都画在作答区，题面这一层不重复
-                    QuizMode.SYLLABLE -> Unit
-                    QuizMode.UNSCRAMBLE -> {
-                        Text(
-                            question.cn,
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
-                            color = colors.textPrimary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Text(
-                            question.pos.ifBlank { " " },
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textTertiary,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center,
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(56.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primarySoft)
-                                        .clickable { speaker.speak(question.word, force = true) },
-                            ) {
-                                Icon(
-                                    VikiIcons.speaker,
-                                    contentDescription = "朗读",
-                                    tint = colors.primaryDark,
-                                    modifier = Modifier.size(26.dp),
-                                )
-                            }
-                            Spacer(Modifier.width(dims.space12))
-                            Text("听一听，再点字母", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
-                        }
-                    }
-                }
-            }
-
-            when (mode) {
-                QuizMode.SPELL, QuizMode.DICTATION -> {
-                    SpellBoxes(
-                        word = question.word,
-                        syllable = question.syllable,
-                        value = spelled,
-                        enabled = !spellChecked,
-                        speaker = speaker,
-                        givenFirst = spellHintFirst,
+                },
+    ) {
+        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(dims.cardGap)) {
+            if (showProgress) {
+                Spacer(Modifier.height(dims.space12))
+                // 顶栏：左侧轻量退出 + 中间进度胶囊 + 右侧 7/10（退出不做成大按钮）
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    VikiQuitChip(onClick = onQuit, modifier = Modifier.size(50.dp))
+                    Spacer(Modifier.width(dims.space8))
+                    VikiPillProgress(
+                        progress = (index.toFloat() + 1f) / total,
+                        modifier = Modifier.weight(1f),
                     )
-                    if (!spellChecked) {
-                        // 自绘键盘：只收单词里可能出现的字符，长度不超过待填位数；点字母念字母音
-                        VikiKeyboard(
-                            enabled = true,
-                            onKey = { key ->
-                                val next = spelled + key
-                                if (next.length <= spellTypedTarget.length) spelled = next
-                            },
-                            onBackspace = { spelled = spelled.dropLast(1) },
-                            speaker = speaker,
-                        )
-                    }
+                    Spacer(Modifier.width(dims.space12))
+                    Text("${index + 1}/$total", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
                 }
-                QuizMode.UNSCRAMBLE -> {
-                    val letters = question.letters
-                    val slots = question.word.length
-                    // 答案格：点已填的格子可以退回到那一格
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                        repeat(slots) { i ->
-                            val letter = picked.getOrNull(i)?.let { letters[it].toString() } ?: ""
-                            val isCurrent = !unscrambleChecked && i == picked.size
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 52.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(colors.surface)
-                                        .border(
-                                            width = if (isCurrent) 2.dp else 1.dp,
-                                            color = if (isCurrent) colors.primary else colors.outline,
-                                            shape = RoundedCornerShape(12.dp),
-                                        ).clickable(enabled = !unscrambleChecked && picked.size > i) {
-                                            picked = picked.take(i)
-                                        },
-                            ) {
+            }
+
+            // 中间区：只有这里随内容滚动
+            Column(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+            ) {
+                VikiCard {
+                    when (mode) {
+                        QuizMode.CHOICE -> {
+                            QuizPane(speak = { speaker.speak(question.word, force = true) }) {
                                 Text(
-                                    letter,
-                                    style =
-                                        MaterialTheme.vikiType.definition.copy(
-                                            fontSize = 26.sp,
-                                            fontWeight = FontWeight.Bold,
-                                        ),
+                                    question.word,
+                                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
                                     color = colors.textPrimary,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    question.pos.ifBlank { " " },
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textTertiary,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    "选出正确的中文意思",
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    textAlign = TextAlign.Center,
                                 )
                             }
                         }
-                    }
-                    Spacer(Modifier.height(dims.space12))
-                    // 字母块：一行 7 个，点一个进一格
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        letters.indices.chunked(7).forEach { rowIdx ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                                rowIdx.forEach { idx ->
-                                    val used = picked.contains(idx)
-                                    Box(
-                                        contentAlignment = Alignment.Center,
-                                        modifier =
-                                            Modifier
-                                                .weight(1f)
-                                                .heightIn(min = 52.dp)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(if (used) colors.background else colors.primarySoft)
-                                                .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
-                                                .clickable(enabled = !unscrambleChecked && !used) { picked = picked + idx },
-                                    ) {
-                                        Text(
-                                            letters[idx].toString(),
-                                            style =
-                                                MaterialTheme.vikiType.definition.copy(
-                                                    fontSize = 24.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                ),
-                                            color = if (used) colors.textTertiary else colors.textPrimary,
+                        QuizMode.LISTEN -> {
+                            // 纯听题：喇叭就是题面，保留居中大钮，不缩到角落
+                            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                VikiSpeakButton(
+                                    onClick = { speaker.speak(question.word, force = true) },
+                                    diameter = 96.dp,
+                                )
+                            }
+                            Text(
+                                if (revealed) question.word else "点喇叭再听一遍",
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
+                                color = if (revealed) colors.primary else colors.textSecondary,
+                                modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                        QuizMode.IMAGE -> {
+                            QuizPane {
+                                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                    val bmp = bitmap
+                                    if (bmp != null) {
+                                        Image(
+                                            bitmap = bmp,
+                                            contentDescription = null,
+                                            contentScale = ContentScale.Fit,
+                                            modifier =
+                                                Modifier
+                                                    .heightIn(max = 240.dp)
+                                                    .clip(RoundedCornerShape(dims.innerCorner)),
                                         )
+                                    } else {
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier =
+                                                Modifier
+                                                    .size(200.dp)
+                                                    .clip(RoundedCornerShape(dims.innerCorner))
+                                                    .background(colors.primarySoft),
+                                        ) {
+                                            Text("图片加载中…", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                                        }
                                     }
                                 }
-                                repeat(7 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
+                                Text(
+                                    "看图，选出对应的英文单词",
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+                        QuizMode.CN_EN -> {
+                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
+                                Text(
+                                    question.cn,
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 30.sp),
+                                    color = colors.textPrimary,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 40.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    question.pos.ifBlank { " " },
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textTertiary,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    "选出对应的英文单词",
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+                        QuizMode.DICTATION -> {
+                            // 纯听题：96dp 居中，题面没有文字
+                            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                VikiSpeakButton(
+                                    onClick = { speaker.speak(question.word, force = true) },
+                                    diameter = 96.dp,
+                                )
+                            }
+                            Text(
+                                if (revealed) question.word else "点喇叭，把听到的单词写出来",
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
+                                color = if (revealed) colors.primary else colors.textSecondary,
+                                modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                        QuizMode.SPELL -> {
+                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
+                                Text(
+                                    question.cn,
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
+                                    color = colors.textPrimary,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    question.pos.ifBlank { " " },
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textTertiary,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    "首字母 ${question.word.first()} · ${question.word.length} 个字母" +
+                                        syllableChunks(question.word, question.syllable)
+                                            .takeIf { it.size > 1 }
+                                            ?.let { " · ${it.size} 个音节" }
+                                            .orEmpty(),
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+                        QuizMode.EXAMPLE -> {
+                            // 例句填空：填的空就是答案，题面不读；答完才出现喇叭读整句
+                            QuizPane(speak = if (revealed) ({ speaker.speak(question.exampleFull.ifBlank { question.word }, force = true) }) else null) {
+                                Text(
+                                    question.exampleBlank,
+                                    style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 24.sp),
+                                    color = colors.textPrimary,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                                if (revealed) {
+                                    Text(
+                                        question.exampleFull,
+                                        style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
+                                        color = colors.textSecondary,
+                                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                        textAlign = TextAlign.Center,
+                                    )
+                                    Text(
+                                        question.exampleCn,
+                                        style = MaterialTheme.vikiType.exampleCn,
+                                        color = colors.textTertiary,
+                                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
+                            }
+                        }
+                        QuizMode.SYLLABLE -> {
+                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
+                                Text(
+                                    question.cn,
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
+                                    color = colors.textPrimary,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    "听读音，按顺序点音节",
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+                        QuizMode.UNSCRAMBLE -> {
+                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
+                                Text(
+                                    question.cn,
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
+                                    color = colors.textPrimary,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    question.pos.ifBlank { " " },
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textTertiary,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    "把打乱的字母点成正确的单词",
+                                    style = MaterialTheme.vikiType.caption,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    textAlign = TextAlign.Center,
+                                )
                             }
                         }
                     }
                 }
-                QuizMode.SYLLABLE -> {
-                    val blocks = question.syllableBlocks
-                    val choices = question.syllableChoices
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(
-                            question.cn,
-                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
-                            color = colors.textPrimary,
+
+                when (mode) {
+                    QuizMode.SPELL, QuizMode.DICTATION -> {
+                        SpellBoxes(
+                            word = question.word,
+                            syllable = question.syllable,
+                            value = spelled,
+                            enabled = !judged,
+                            speaker = speaker,
+                            givenFirst = spellHintFirst,
                         )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(48.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primarySoft)
-                                        .clickable { speaker.speak(question.word, force = true) },
-                            ) {
-                                Icon(
-                                    VikiIcons.speaker,
-                                    contentDescription = "朗读",
-                                    tint = colors.primaryDark,
-                                    modifier = Modifier.size(22.dp),
-                                )
-                            }
-                            Spacer(Modifier.width(dims.space8))
-                            Text("听一听，再按顺序点音节", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
+                        if (!judged) {
+                            // 自绘键盘：只收单词里可能出现的字符，长度不超过待填位数；点字母念字母音
+                            VikiKeyboard(
+                                enabled = true,
+                                onKey = { key ->
+                                    val next = spelled + key
+                                    if (next.length <= spellTypedTarget.length) spelled = next
+                                },
+                                onBackspace = { spelled = spelled.dropLast(1) },
+                                speaker = speaker,
+                            )
                         }
-                        // 答案槽：一个音节一格，按顺序填
+                    }
+                    QuizMode.UNSCRAMBLE -> {
+                        val letters = question.letters
+                        val slots = question.word.length
+                        // 答案格：点已填的格子可以退回到那一格
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                            repeat(blocks.size) { i ->
-                                val filled = picked.getOrNull(i)?.let { choices.getOrElse(it) { "" } }.orEmpty()
-                                val isCurrent = !unscrambleChecked && i == picked.size
+                            repeat(slots) { i ->
+                                val letter = picked.getOrNull(i)?.let { letters[it].toString() } ?: ""
+                                val isCurrent = !judged && i == picked.size
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier =
@@ -1977,13 +1883,15 @@ internal fun QuizRunner(
                                                 width = if (isCurrent) 2.dp else 1.dp,
                                                 color = if (isCurrent) colors.primary else colors.outline,
                                                 shape = RoundedCornerShape(12.dp),
-                                            ).clickable(enabled = !unscrambleChecked && picked.size > i) { picked = picked.take(i) },
+                                            ).clickable(enabled = !judged && picked.size > i) {
+                                                picked = picked.take(i)
+                                            },
                                 ) {
                                     Text(
-                                        filled,
+                                        letter,
                                         style =
                                             MaterialTheme.vikiType.definition.copy(
-                                                fontSize = 24.sp,
+                                                fontSize = 26.sp,
                                                 fontWeight = FontWeight.Bold,
                                             ),
                                         color = colors.textPrimary,
@@ -1991,9 +1899,10 @@ internal fun QuizRunner(
                                 }
                             }
                         }
-                        // 候选音节：正确块 + 混淆块，一行 4 个
+                        Spacer(Modifier.height(dims.space12))
+                        // 字母块：一行 7 个，点一个进一格
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            choices.indices.chunked(4).forEach { rowIdx ->
+                            letters.indices.chunked(7).forEach { rowIdx ->
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                                     rowIdx.forEach { idx ->
                                         val used = picked.contains(idx)
@@ -2006,52 +1915,122 @@ internal fun QuizRunner(
                                                     .clip(RoundedCornerShape(12.dp))
                                                     .background(if (used) colors.background else colors.primarySoft)
                                                     .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
-                                                    .clickable(enabled = !unscrambleChecked && !used) { picked = picked + idx },
+                                                    .clickable(enabled = !judged && !used) { picked = picked + idx },
                                         ) {
                                             Text(
-                                                choices[idx],
+                                                letters[idx].toString(),
                                                 style =
                                                     MaterialTheme.vikiType.definition.copy(
-                                                        fontSize = 20.sp,
+                                                        fontSize = 24.sp,
                                                         fontWeight = FontWeight.Bold,
                                                     ),
                                                 color = if (used) colors.textTertiary else colors.textPrimary,
                                             )
                                         }
                                     }
-                                    repeat(4 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
+                                    repeat(7 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
                                 }
                             }
                         }
                     }
-                }
-                else -> {
-                    // 选择题 / 听音辨义选的是中文意思；看图选词选的是英文单词
-                    val englishOptions = mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN
-                    val rightAnswer = if (englishOptions) question.word else question.cn
-                    question.options.forEachIndexed { i, option ->
-                        val isRight = option == rightAnswer
-                        val isChosen = revealed && i == chosen
-                        val marked = revealed && (isRight || isChosen)
-                        val bg =
-                            when {
-                                !revealed -> colors.surface
-                                isRight -> colors.ratingGood
-                                isChosen -> colors.ratingAgain
-                                else -> colors.surface
+                    QuizMode.SYLLABLE -> {
+                        val blocks = question.syllableBlocks
+                        val choices = question.syllableChoices
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            // 音节题要听单词才知道怎么拼：这一行是唯一的英文入口
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                VikiSpeakButton(
+                                    onClick = { speaker.speak(question.word, force = true) },
+                                    diameter = 44.dp,
+                                )
+                                Spacer(Modifier.width(dims.space8))
+                                Text("听单词", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
                             }
-                        // 选项卡和喇叭是两个框：喇叭在卡片外面，点喇叭不会顺带选中这一项
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            // 长选项换到两行时整行变高，喇叭跟着拉满（不然一行高一行矮）
-                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).offset(x = shake.value.dp),
-                        ) {
+                            // 答案槽：一个音节一格，按顺序填
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                repeat(blocks.size) { i ->
+                                    val filledBlock = picked.getOrNull(i)?.let { choices.getOrElse(it) { "" } }.orEmpty()
+                                    val isCurrent = !judged && i == picked.size
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier =
+                                            Modifier
+                                                .weight(1f)
+                                                .heightIn(min = 52.dp)
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(colors.surface)
+                                                .border(
+                                                    width = if (isCurrent) 2.dp else 1.dp,
+                                                    color = if (isCurrent) colors.primary else colors.outline,
+                                                    shape = RoundedCornerShape(12.dp),
+                                                ).clickable(enabled = !judged && picked.size > i) { picked = picked.take(i) },
+                                    ) {
+                                        Text(
+                                            filledBlock,
+                                            style =
+                                                MaterialTheme.vikiType.definition.copy(
+                                                    fontSize = 24.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                ),
+                                            color = colors.textPrimary,
+                                        )
+                                    }
+                                }
+                            }
+                            // 候选音节：正确块 + 混淆块，一行 4 个
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                choices.indices.chunked(4).forEach { rowIdx ->
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                        rowIdx.forEach { idx ->
+                                            val used = picked.contains(idx)
+                                            Box(
+                                                contentAlignment = Alignment.Center,
+                                                modifier =
+                                                    Modifier
+                                                        .weight(1f)
+                                                        .heightIn(min = 52.dp)
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .background(if (used) colors.background else colors.primarySoft)
+                                                        .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
+                                                        .clickable(enabled = !judged && !used) { picked = picked + idx },
+                                            ) {
+                                                Text(
+                                                    choices[idx],
+                                                    style =
+                                                        MaterialTheme.vikiType.definition.copy(
+                                                            fontSize = 20.sp,
+                                                            fontWeight = FontWeight.Bold,
+                                                        ),
+                                                    color = if (used) colors.textTertiary else colors.textPrimary,
+                                                )
+                                            }
+                                        }
+                                        repeat(4 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    else -> {
+                        // 选择题 / 听音辨义选的是中文意思；看图 / 例句 / 看中文选的是英文单词
+                        question.options.forEachIndexed { i, option ->
+                            val isRight = option == rightAnswer
+                            val isChosen = revealed && i == chosen
+                            val marked = revealed && (isRight || isChosen)
+                            val bg =
+                                when {
+                                    !revealed -> colors.surface
+                                    isRight -> colors.ratingGood
+                                    isChosen -> colors.ratingAgain
+                                    else -> colors.surface
+                                }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier =
                                     Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 64.dp)
+                                        .fillMaxWidth()
+                                        .offset(x = shake.value.dp)
+                                        .heightIn(min = 60.dp)
                                         .clip(RoundedCornerShape(dims.innerCorner))
                                         .background(bg)
                                         .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
@@ -2066,7 +2045,7 @@ internal fun QuizRunner(
                                                     shake.animateTo(0f, tween(60))
                                                 }
                                             }
-                                        }.padding(horizontal = dims.space16, vertical = dims.space12),
+                                        }.padding(start = dims.space16, end = 12.dp, top = 10.dp, bottom = 10.dp),
                             ) {
                                 Box(
                                     contentAlignment = Alignment.Center,
@@ -2082,7 +2061,7 @@ internal fun QuizRunner(
                                 Text(
                                     option,
                                     style =
-                                        if (englishOptions) {
+                                        if (isEnglishOptions) {
                                             MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
                                         } else {
                                             MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
@@ -2099,160 +2078,105 @@ internal fun QuizRunner(
                                         color = if (isRight) colors.accentGreen else colors.errorSoft,
                                     )
                                 }
-                            }
-                            // 中文选项给个喇叭：一年级不认字也能点着听；英文选项不读，念出来等于送读音
-                            if (!englishOptions) {
-                                Spacer(Modifier.width(dims.space8))
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier =
-                                        Modifier
-                                            .width(64.dp)
-                                            .fillMaxHeight()
-                                            .clip(RoundedCornerShape(dims.innerCorner))
-                                            .background(colors.surface)
-                                            .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
-                                            .clickable { speaker.speak(option, force = true) },
-                                ) {
-                                    Icon(
-                                        VikiIcons.speaker,
-                                        contentDescription = "朗读",
-                                        tint = colors.primaryDark,
-                                        modifier = Modifier.size(22.dp),
+                                // 中文选项配 44dp 内嵌喇叭：一年级不认字也能听；英文选项不读，念出来等于送读音
+                                if (!isEnglishOptions) {
+                                    Spacer(Modifier.width(dims.space8))
+                                    VikiSpeakButton(
+                                        onClick = { speaker.speak(option, force = true) },
+                                        diameter = 44.dp,
                                     )
                                 }
                             }
                         }
                     }
                 }
+                Spacer(Modifier.height(dims.space8))
             }
-            Spacer(Modifier.height(dims.space8))
-        }
 
-        // 底部固定操作区：不论题面多长，按钮始终在同一高度
+            // 底部固定操作区：答对 = 3 秒倒计时按钮；答错 = 一颗「看一遍，再考一次」；
+            // 填写类没填满 = 「填满自动判」提示条（高度与按钮一致，按钮出现时键帽不跳）
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(dims.space8),
+            ) {
+                if (answered) {
+                    VikiAnswerFeedback(
+                        ok = right,
+                        main =
+                            if (right) {
+                                when (mode) {
+                                    QuizMode.SPELL, QuizMode.DICTATION -> "写对啦"
+                                    QuizMode.UNSCRAMBLE, QuizMode.SYLLABLE -> "拼对啦"
+                                    else -> "答对啦"
+                                }
+                            } else {
+                                "还差一点"
+                            },
+                        sub =
+                            if (right) {
+                                if (isEnglishOptions) "${question.word} · ${question.cn}" else ""
+                            } else {
+                                when (mode) {
+                                    QuizMode.SPELL, QuizMode.DICTATION ->
+                                        "正确答案：${question.word}" +
+                                            if (question.syllable.contains('-')) {
+                                                "　分音节：${question.syllable.replace("-", " · ")}"
+                                            } else {
+                                                ""
+                                            }
+                                    QuizMode.UNSCRAMBLE -> "正确答案：${question.word}"
+                                    QuizMode.SYLLABLE -> "正确答案：${question.syllableBlocks.joinToString("-")}"
+                                    else -> "正确答案：$rightAnswer"
+                                }
+                            },
+                    )
+                    if (right) {
+                        Text(
+                            if (held) "已停住 · 点按钮去下一题" else "点屏幕任意处停住",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                            color = colors.textTertiary,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                        VikiCountdownButton(
+                            remainingMs = remaining,
+                            held = held,
+                            onClick = { finish(true) },
+                        )
+                    } else {
+                        VikiPrimaryButton(
+                            text = if (lookBackOnWrong) "看一遍，再考一次" else "下一题",
+                            onClick = { finish(false) },
+                        )
+                    }
+                } else if (typing) {
+                    VikiAutoJudgeHint(filledHint)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 题面卡内容 + 右上角 56dp 喇叭。
+ * [speak] 传 null 时不画喇叭（看图 / 例句这种念出来就把答案送了的题）。
+ */
+@Composable
+private fun QuizPane(
+    speak: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Box(Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(dims.space8),
-        ) {
-            when (mode) {
-                QuizMode.SPELL, QuizMode.DICTATION -> {
-                    if (!spellChecked) {
-                        VikiPrimaryButton(
-                            text = "检查",
-                            enabled = spelled.length >= spellTypedTarget.length,
-                            onClick = { spellChecked = true },
-                        )
-                    } else if ((if (spellHintFirst) question.word.take(1) + spelled else spelled)
-                            .equals(question.word, ignoreCase = true)
-                    ) {
-                        VikiAnswerFeedback(ok = true, main = "写对啦")
-                        VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
-                    } else {
-                        VikiAnswerFeedback(
-                            ok = false,
-                            main = "还差一点",
-                            // 单音节词（bus）不给分音节，只有真能拆（Mon-day）才有帮助
-                            sub =
-                                "正确答案：${question.word}" +
-                                    if (question.syllable.contains('-')) {
-                                        "　分音节：${question.syllable.replace("-", " · ")}"
-                                    } else {
-                                        ""
-                                    },
-                        )
-                        VikiPrimaryButton(
-                            text = "再拼一次",
-                            onClick = {
-                                spelled = ""
-                                spellChecked = false
-                            },
-                        )
-                        VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })
-                    }
-                }
-
-                QuizMode.SYLLABLE -> {
-                    val built = picked.joinToString("") { question.syllableChoices.getOrElse(it) { "" } }
-                    val target = question.syllableBlocks.joinToString("")
-                    if (!unscrambleChecked) {
-                        VikiPrimaryButton(
-                            text = "检查",
-                            enabled = picked.size == question.syllableBlocks.size,
-                            onClick = { unscrambleChecked = true },
-                        )
-                    } else if (built.equals(target, ignoreCase = true)) {
-                        VikiAnswerFeedback(ok = true, main = "拼对啦")
-                    } else {
-                        VikiAnswerFeedback(
-                            ok = false,
-                            main = "还差一点",
-                            sub = "正确答案：${question.syllableBlocks.joinToString("-")}",
-                        )
-                        VikiPrimaryButton(
-                            text = "再拼一次",
-                            onClick = {
-                                picked = emptyList()
-                                unscrambleChecked = false
-                            },
-                        )
-                        VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })
-                    }
-                }
-
-                QuizMode.UNSCRAMBLE -> {
-                    val built = picked.map { question.letters.getOrElse(it) { ' ' } }.joinToString("")
-                    if (!unscrambleChecked) {
-                        VikiPrimaryButton(
-                            text = "检查",
-                            enabled = picked.size == question.word.length,
-                            onClick = { unscrambleChecked = true },
-                        )
-                    } else if (built.equals(question.word, ignoreCase = true)) {
-                        VikiAnswerFeedback(ok = true, main = "拼对啦")
-                        VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
-                    } else {
-                        VikiAnswerFeedback(ok = false, main = "还差一点", sub = "正确答案：${question.word}")
-                        VikiPrimaryButton(
-                            text = "再拼一次",
-                            onClick = {
-                                picked = emptyList()
-                                unscrambleChecked = false
-                            },
-                        )
-                        VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })
-                    }
-                }
-
-                else -> {
-                    if (revealed) {
-                        val rightAnswer =
-                            if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
-                                question.word
-                            } else {
-                                question.cn
-                            }
-                        val isRight = question.options.getOrNull(chosen) == rightAnswer
-                        if (isRight) {
-                            // 看图 / 例句 / 中英答对后补上中文释义与英文，形成一次完整记忆
-                            VikiAnswerFeedback(
-                                ok = true,
-                                main = "答对啦",
-                                sub =
-                                    if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
-                                        "${question.word} · ${question.cn}"
-                                    } else {
-                                        ""
-                                    },
-                            )
-                        } else {
-                            // 答错也给一句话：选项上的红叉与抖动照旧，这里补上答案，家长在旁能看懂
-                            VikiAnswerFeedback(ok = false, main = "还差一点", sub = "正确答案：$rightAnswer")
-                        }
-                        // 答错不写字、不要求重选：只看选项上的红叉与绿勾
-                        VikiPrimaryButton(text = "下一题", onClick = { answer(isRight) })
-                    }
-                }
-            }
+            horizontalAlignment = Alignment.CenterHorizontally,
+            content = content,
+        )
+        if (speak != null) {
+            VikiSpeakButton(
+                onClick = speak,
+                modifier = Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-6).dp),
+            )
         }
     }
 }
@@ -2320,21 +2244,16 @@ private fun SpellBoxes(
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
                                         .clip(CircleShape)
                                         .clickable(enabled = enabled) { speaker.speakSyllable(chunk, word, idx) }
-                                        .padding(vertical = 2.dp),
+                                        .padding(vertical = 4.dp),
                             ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.size(30.dp).clip(CircleShape).background(colors.primarySoft),
-                                ) {
-                                    Icon(
-                                        VikiIcons.speaker,
-                                        contentDescription = "朗读",
-                                        tint = colors.primaryDark,
-                                        modifier = Modifier.size(16.dp),
-                                    )
-                                }
+                                // 音节块上的小喇叭：36dp 钮，靠外层的整行热区（≥44dp）够到 48dp 下限
+                                VikiSpeakButton(
+                                    onClick = { speaker.speakSyllable(chunk, word, idx) },
+                                    diameter = 36.dp,
+                                )
                             }
                         }
                         Spacer(Modifier.height(6.dp))
