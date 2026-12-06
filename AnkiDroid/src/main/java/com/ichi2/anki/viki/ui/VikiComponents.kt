@@ -62,6 +62,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
@@ -514,25 +517,39 @@ fun VikiSearchField(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(VikiIcons.search, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(24.dp))
-        androidx.compose.foundation.text.BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            singleLine = true,
-            textStyle = MaterialTheme.vikiType.b1.copy(color = c.textPrimary),
-            cursorBrush =
-                androidx.compose.ui.graphics
-                    .SolidColor(c.primary),
-            // 撑满 58dp 输入框，否则 EditText 默认 48dp 触控区（版式自检 L1）
-            modifier = Modifier.weight(1f).fillMaxHeight(),
-            decorationBox = { inner ->
-                Box {
-                    if (value.isEmpty()) {
-                        Text(placeholder, style = MaterialTheme.vikiType.b1, color = c.textQuaternary, maxLines = 1)
+        // 文本/占位要跟放大镜一条水平中线：输入框本身只有一行高，撑满 58dp 后文字会贴顶，
+        // 所以外层 Box 负责居中 + 整块 58dp 都能点进焦点，内层 BasicTextField 只保留一行高度。
+        val focusRequester = remember { FocusRequester() }
+        Box(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .pointerInput(Unit) { detectTapGestures { focusRequester.requestFocus() } },
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            androidx.compose.foundation.text.BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = MaterialTheme.vikiType.b1.copy(color = c.textPrimary),
+                cursorBrush =
+                    androidx.compose.ui.graphics
+                        .SolidColor(c.primary),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
+                decorationBox = { inner ->
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                        if (value.isEmpty()) {
+                            Text(placeholder, style = MaterialTheme.vikiType.b1, color = c.textQuaternary, maxLines = 1)
+                        }
+                        inner()
                     }
-                    inner()
-                }
-            },
-        )
+                },
+            )
+        }
         if (value.isNotEmpty() && onClear != null) {
             Box(Modifier.size(30.dp).clip(RoundedCornerShape(99.dp)).clickable(onClick = onClear), contentAlignment = Alignment.Center) {
                 Icon(VikiIcons.close, contentDescription = "清空", tint = c.textTertiary, modifier = Modifier.size(20.dp))

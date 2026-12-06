@@ -802,6 +802,9 @@ class VikiSpeaker(
 
     private fun autoSoundEnabled(): Boolean = prefs().getBoolean(SOUND_KEY, true)
 
+    /** 音效开关状态：答对复读要不要出声，得先问这里，不能靠猜 */
+    fun autoSoundOn(): Boolean = autoSoundEnabled()
+
     private fun accent(): String = prefs().getString(ACCENT_KEY, DEFAULT_ACCENT) ?: DEFAULT_ACCENT
 
     private fun rate(): Float {

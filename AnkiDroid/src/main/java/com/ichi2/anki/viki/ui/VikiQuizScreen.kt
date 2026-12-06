@@ -1532,9 +1532,23 @@ internal fun QuizRunner(
             else -> revealed && chosen >= 0 && question.options.getOrNull(chosen) == rightAnswer
         }
 
-    // 答对后 3 秒自动前进；点屏幕别处就停住，停住后手动点
+    // 答对后先复读一遍，读完再起 3 秒倒计时；点屏幕别处就停住，停住后手动点
     LaunchedEffect(question, answered, right, held) {
         if (!answered || !right || held) return@LaunchedEffect
+        // 复读内容：单词题复读单词，例句题复读整句（题面已经把答案念出来的题型不再重复）
+        val replay =
+            when (mode) {
+                QuizMode.EXAMPLE -> question.exampleFull.ifBlank { question.word }
+                QuizMode.IMAGE -> question.word
+                else -> question.word
+            }
+        // 音效关掉时不出声，也不白等这一段（否则倒计时会莫名慢半拍）
+        if (speaker.autoSoundOn() && replay.isNotBlank()) {
+            speaker.speak(replay, baseRate = 0.95f)
+            // 播放没有回调可等：按字数估一个时长，读完才起表，避免倒计时把复读切掉
+            delay(estimateSpeechMs(replay))
+            if (held) return@LaunchedEffect
+        }
         val start = SystemClock.elapsedRealtime()
         while (true) {
             val left = NEXT_COUNTDOWN_MS - (SystemClock.elapsedRealtime() - start)
@@ -2471,4 +2485,9 @@ private fun QuizResult(
         VikiSecondaryButton(text = "返回首页", onClick = onExit)
         Spacer(Modifier.height(dims.space24))
     }
+
 }
+
+
+/** 复读时长估算：内置音频约 0.6~1.2s，按字符数给一个够用的窗口，读完再起倒计时 */
+private fun estimateSpeechMs(text: String): Long = (520L + text.length * 78L).coerceIn(600L, 3000L)
