@@ -1803,3 +1803,60 @@ internal fun VikiExampleCard(
         }
     }
 }
+
+/**
+ * 答题反馈条（方案 A）：整宽浅底 + 同色细边 + 左圆形图标。
+ * 位置固定在答题面板主按钮上方，答对答错共用一套；没有副行时压到 44dp，有副行 64dp。
+ */
+@Composable
+internal fun VikiAnswerFeedback(
+    ok: Boolean,
+    main: String,
+    sub: String = "",
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.vikiColors
+    val bg = if (ok) colors.greenBg else colors.coralBg
+    val bd = if (ok) colors.greenBorder else colors.coralBorder
+    val fg = if (ok) colors.green else colors.errorSoft
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = if (sub.isBlank()) 44.dp else 64.dp)
+                .clip(shape)
+                .background(bg)
+                .border(BorderStroke(1.2.dp, bd), shape)
+                .padding(horizontal = 14.dp, vertical = 11.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(26.dp).clip(CircleShape).background(fg),
+        ) {
+            Icon(
+                if (ok) VikiIcons.check else VikiIcons.refresh,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                main,
+                style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, fontWeight = FontWeight.ExtraBold),
+                color = fg,
+            )
+            if (sub.isNotBlank()) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    sub,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                    color = colors.textSecondary,
+                )
+            }
+        }
+    }
+}

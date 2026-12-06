@@ -2145,22 +2145,21 @@ internal fun QuizRunner(
                     } else if ((if (spellHintFirst) question.word.take(1) + spelled else spelled)
                             .equals(question.word, ignoreCase = true)
                     ) {
-                        Text("写对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                        VikiAnswerFeedback(ok = true, main = "写对啦")
                         VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
                     } else {
-                        Text(
-                            "再试一次，正确是 ${question.word}",
-                            style = MaterialTheme.vikiType.exampleCn,
-                            color = colors.errorSoft,
+                        VikiAnswerFeedback(
+                            ok = false,
+                            main = "还差一点",
+                            // 单音节词（bus）不给分音节，只有真能拆（Mon-day）才有帮助
+                            sub =
+                                "正确答案：${question.word}" +
+                                    if (question.syllable.contains('-')) {
+                                        "　分音节：${question.syllable.replace("-", " · ")}"
+                                    } else {
+                                        ""
+                                    },
                         )
-                        // 单音节词（bus）不显示，只有真能拆（Mon-day）才有帮助
-                        if (question.syllable.contains('-')) {
-                            Text(
-                                "分音节：${question.syllable.replace("-", " · ")}",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                                color = colors.textSecondary,
-                            )
-                        }
                         VikiPrimaryButton(
                             text = "再拼一次",
                             onClick = {
@@ -2182,13 +2181,12 @@ internal fun QuizRunner(
                             onClick = { unscrambleChecked = true },
                         )
                     } else if (built.equals(target, ignoreCase = true)) {
-                        Text("拼对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                        VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
+                        VikiAnswerFeedback(ok = true, main = "拼对啦")
                     } else {
-                        Text(
-                            "再试试，正确是 ${question.syllableBlocks.joinToString("-")}",
-                            style = MaterialTheme.vikiType.exampleCn,
-                            color = colors.errorSoft,
+                        VikiAnswerFeedback(
+                            ok = false,
+                            main = "还差一点",
+                            sub = "正确答案：${question.syllableBlocks.joinToString("-")}",
                         )
                         VikiPrimaryButton(
                             text = "再拼一次",
@@ -2210,14 +2208,10 @@ internal fun QuizRunner(
                             onClick = { unscrambleChecked = true },
                         )
                     } else if (built.equals(question.word, ignoreCase = true)) {
-                        Text("拼对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                        VikiAnswerFeedback(ok = true, main = "拼对啦")
                         VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
                     } else {
-                        Text(
-                            "再试试，正确是 ${question.word}",
-                            style = MaterialTheme.vikiType.exampleCn,
-                            color = colors.errorSoft,
-                        )
+                        VikiAnswerFeedback(ok = false, main = "还差一点", sub = "正确答案：${question.word}")
                         VikiPrimaryButton(
                             text = "再拼一次",
                             onClick = {
@@ -2239,15 +2233,20 @@ internal fun QuizRunner(
                             }
                         val isRight = question.options.getOrNull(chosen) == rightAnswer
                         if (isRight) {
-                            Text("答对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                            if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
-                                // 看图答对后补上中文释义与英文，形成一次完整记忆
-                                Text(
-                                    "${question.word} · ${question.cn}",
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                                    color = colors.textSecondary,
-                                )
-                            }
+                            // 看图 / 例句 / 中英答对后补上中文释义与英文，形成一次完整记忆
+                            VikiAnswerFeedback(
+                                ok = true,
+                                main = "答对啦",
+                                sub =
+                                    if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
+                                        "${question.word} · ${question.cn}"
+                                    } else {
+                                        ""
+                                    },
+                            )
+                        } else {
+                            // 答错也给一句话：选项上的红叉与抖动照旧，这里补上答案，家长在旁能看懂
+                            VikiAnswerFeedback(ok = false, main = "还差一点", sub = "正确答案：$rightAnswer")
                         }
                         // 答错不写字、不要求重选：只看选项上的红叉与绿勾
                         VikiPrimaryButton(text = "下一题", onClick = { answer(isRight) })
