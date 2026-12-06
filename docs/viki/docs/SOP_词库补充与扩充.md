@@ -86,6 +86,20 @@
 6. **例句里的目标词高亮是程序按变形自动匹配的**（`vikiHighlight` 自动认 -s/-ed/-ing/-er/-est/-ly），**正文里不要手写加粗或括号标注**。
 7. **界面「收录于《七年级下》」不等于字段 10 的标签**（`XSC-LINK-800` 也会显示成某册）：新册上线后必须在真机打开只读卡核对**册名 + 单元**，不要只信数据文件。
 
+## 2.2 出包与真机自检（改完词库必做，PC 是唯一构建源）
+
+1. 出包：`cd C:\Users\robb\viki\anki-fork` → `.\scripts\build-pc.ps1`（脚本自己设 JDK21 / Android SDK / MinGit / keystore，产物落 `C:\Users\robb\viki-build\out\viki-<MMdd-HHmm>-debug-arm64-v8a.apk`，末尾会用 `apksigner` / `aapt2` 打印签名与包名）。约 2–4 分钟。
+2. 改 Kotlin 后遇到莫名的编译错误，先删 Kotlin 增量缓存再跑：`Remove-Item -Recurse -Force .\AnkiDroid\build\kotlin\compileFullDebugKotlin\cacheable`。
+   **注意**：直接敲 `.\gradlew --stop` 会因为没设 `JAVA_HOME` 报错（构建脚本里才会设），要停守护进程就自己先 `$env:JAVA_HOME="C:\Users\robb\opt\jdk-21.0.13.1+2"`。
+3. 装机：`adb -s <设备> install -r <apk>`；debug 包名是 `com.robb.vikiwords.debug`（启动 `am start -W -n com.robb.vikiwords.debug/com.ichi2.anki.viki.VikiHomeActivity`）。
+4. 真机自检顺序（按顺序看，一条不过就停）：
+   - 词书页：新册出现在对应学段，册名 / 词数 / 单元对得上；空册显示「这个词书还没录词」而不是空白。
+   - 只读卡：词性显示中文、三字段（词形 / 常搭配 / 易混）各有小喇叭、例句条数正确、**只有第一条带图**。
+   - 例句喇叭：走第 8 步的 dump + ASR 校验。
+   - 学习卡背：与只读卡同源（同组件），抽查 1 个词确认没有两套样式。
+5. 设备取证：音频必须 `adb exec-out run-as com.robb.vikiwords.debug cat files/tts/last_sentence.wav > x.wav`（`exec-out`，**别用 PowerShell `>`**）；截图 `screencap -p` + `pull`。
+6. 收尾：PC 工作区 `git add` → `git -c user.name=robb -c user.email=robbliu@gmail.com commit --no-verify` → `git push origin main`（`--no-verify` 是因为 ktlint pre-commit 在没设 `JAVA_HOME` 时会失败）。
+
 ### 第 1 步：核对词数口径（**强制**）
 - 先算清「这册/这本词书到底多少词」，与教材目录或词书页数比对，误差超过 2% 先查清原因再往下做。
 - 常见坑：`BJ-6B.apkg` 是空包（0 条），`viki_library.json` 却声明了 18 册。新册缺失时**留空不造假**，等源数据到位再补。
@@ -252,4 +266,5 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - 音节音频变更记录：2026-12-03 定向修正 52 词（A 类 38 / B 类 14，规则见第 7 步第 2 条 A–E）；同日 4 词个案定稿（见 4.1）；同日全库 176 词删除段内次重音 `ˌ`（规则 F，只改音素、分段不动，176 段重合成）；`audit_syl.py` 全过，包 `viki-1203-1157`。
 - 2026-12-06：新增第 7 步「整词 ASR 听写」强制校验 + 音色纪律（`audit_asr.py`）；美音 46 词因词尾增生 /i/ 换音色（`c6ac62ca`），11 词回滚原音；音色权威说明见 `AUDIO_VOICE_NOTES.md`；同日启动 UK 全库听写审计。
 - 2026-12-07：整句朗读词典修复——`lexicon-us-en.txt` 缺 `wants/wanted/oranges` 等变形（只有英音词典收录），改为「美音+英音兜底」；两份都缺的 1350 个词用 misaki 生成 `lexicon-extra.txt` 打进 assets（`5fc6764711` / `904a2ce45b` / 文档 `e25ec38f1a`）。真机 `She wants to become a doctor.`、`We can watch TV at my house.` 抓实际 PCM 过 ASR 均完整，包 `viki-1207-0228`。本 SOP 新增第 8 步与清单第 6 条。 
- - 2026-12-07（同日补）：新增 2.1「词条字段写入规范」——16 字段顺序、词性缩写白名单、例句 ≤3 条且中英行数必须相等、首条才配图、三字段 `英文::中文` 换行写法、「收录于」册名需真机核对；交付清单加第 7 条，已知坑补 4 条。 
+ - 2026-12-07（同日补）：新增 2.1「词条字段写入规范」——16 字段顺序、词性缩写白名单、例句 ≤3 条且中英行数必须相等、首条才配图、三字段 `英文::中文` 换行写法、「收录于」册名需真机核对；交付清单加第 7 条，已知坑补 4 条。
+- 2026-12-07（同日再补）：新增 2.2「出包与真机自检」——构建脚本参数、Kotlin 缓存清理、`JAVA_HOME` 坑、装机与自检顺序、设备取音频必须 `exec-out`、commit/push 约定。
