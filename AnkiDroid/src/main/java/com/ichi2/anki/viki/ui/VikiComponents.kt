@@ -527,14 +527,14 @@ fun VikiSearchField(
     ) {
         Icon(VikiIcons.search, contentDescription = null, tint = c.textQuaternary, modifier = Modifier.size(24.dp))
         // 文本/占位要跟放大镜一条水平中线：输入框本身只有一行高，撑满 58dp 后文字会贴顶，
-        // 所以外层 Box 负责居中 + 整块 58dp 都能点进焦点，内层 BasicTextField 只保留一行高度。
+        // 所以外层 Box 负责居中，输入区自己撑满整块（别再在外层套 pointerInput 抢点击——
+        // 外层消费掉 tap 后，第三方输入法（如微信输入法）拿不到一次真正的点按，键盘弹不出来）。
         val focusRequester = remember { FocusRequester() }
         Box(
             modifier =
                 Modifier
                     .weight(1f)
-                    .fillMaxHeight()
-                    .pointerInput(Unit) { detectTapGestures { focusRequester.requestFocus() } },
+                    .fillMaxHeight(),
             contentAlignment = Alignment.CenterStart,
         ) {
             androidx.compose.foundation.text.BasicTextField(
@@ -555,6 +555,7 @@ fun VikiSearchField(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .fillMaxHeight()
                         .focusRequester(focusRequester),
                 decorationBox = { inner ->
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {

@@ -39,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -427,7 +428,15 @@ internal fun WordDetailSheet(
             }.getOrNull()
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = colors.background, shape = VikiSheetShape) {
+    // 只读卡一开就是全展开：默认允许半展开时，按一次返回只会缩到半屏，得按两次才关，
+    // 跟「按返回 = 关掉这个浮层」的直觉不符。
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = colors.background,
+        shape = VikiSheetShape,
+    ) {
         Column(
             modifier =
                 Modifier
@@ -654,6 +663,7 @@ internal fun WordbookPickerSheet(
     val dims = MaterialTheme.vikiDimens
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = colors.surface,
         shape = VikiSheetShape,
     ) {
