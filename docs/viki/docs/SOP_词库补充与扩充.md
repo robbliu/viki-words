@@ -248,6 +248,9 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - 图片生成模型容易把「米白底」画成场景背景，提示词要写死「背景完全留白，不画天空/云/树/地面」。
 - 中文提示词里要出文字必须用中文引号“”标注，否则可能漏字或错字；生成后必须逐张核对文本。
 
+- **云端克隆不能直接 `git add` 后提交**：仓库 2.2 万+ 文件，在云主机/新机器上 `git clone` 的 checkout 阶段可能失败（报 `Clone succeeded, but checkout failed`），此时**整个索引都被标成 deleted**，接着 `git add <一个文件>` 再 commit，就会把两万多条「删除」一起提交（2026-12-07 实际发生过）。正确做法：提交前先看 `git diff --cached --stat`，只有你要的那 1 个文件才 commit；已经提交错了就 `git reset --soft HEAD~1` → `git read-tree HEAD` → 重新只 add 那一个文件。
+- **云主机只有仓库读权限**：`GITHUB_TOKEN` 是空的，`git push` 一律 `could not read Username` / `Invalid username or token`。所以云端只用来读代码和跑复现；**文档与代码的提交必须在 PC 上做**。万一只在云端改好了，用 `git format-patch -1 <commit> --stdout > x.patch` 导出，回 PC `git am --3way x.patch` 落地，别手抄内容。
+
 ### 4.1 个案定稿（音频已听检通过，**勿回退**）
 
 | 词 | 分段 | 各段音素 | 定稿原因 |
@@ -268,3 +271,4 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - 2026-12-07：整句朗读词典修复——`lexicon-us-en.txt` 缺 `wants/wanted/oranges` 等变形（只有英音词典收录），改为「美音+英音兜底」；两份都缺的 1350 个词用 misaki 生成 `lexicon-extra.txt` 打进 assets（`5fc6764711` / `904a2ce45b` / 文档 `e25ec38f1a`）。真机 `She wants to become a doctor.`、`We can watch TV at my house.` 抓实际 PCM 过 ASR 均完整，包 `viki-1207-0228`。本 SOP 新增第 8 步与清单第 6 条。 
  - 2026-12-07（同日补）：新增 2.1「词条字段写入规范」——16 字段顺序、词性缩写白名单、例句 ≤3 条且中英行数必须相等、首条才配图、三字段 `英文::中文` 换行写法、「收录于」册名需真机核对；交付清单加第 7 条，已知坑补 4 条。
 - 2026-12-07（同日再补）：新增 2.2「出包与真机自检」——构建脚本参数、Kotlin 缓存清理、`JAVA_HOME` 坑、装机与自检顺序、设备取音频必须 `exec-out`、commit/push 约定。
+- 2026-12-07（同日三补）：已知坑补 2 条——云端克隆 checkout 失败会把整个索引标成 deleted（git add 单个文件就会提交两万多条删除）、云主机无 push 权限（文档必须在 PC 上提交，或云端用 format-patch 导出、PC 上 am --3way 落地）。
