@@ -243,7 +243,8 @@ object VikiStudy {
                             NOTE_CONTENT_FIELDS.count { fields.getOrNull(it).orEmpty().isNotBlank() }
                         val length =
                             NOTE_CONTENT_FIELDS.sumOf { fields.getOrNull(it).orEmpty().trim().length }
-                        val score = (if (inPlan) 100_000 else 0) + richness * 1_000 + length
+                        // 档位压过内容：计划内哪怕内容少也不换册——换册等于把进度算到另一本书的卡上
+                        val score = (if (inPlan) 1_000_000 else 0) + richness * 1_000 + length
                         val prev = bestByWord[key]
                         if (prev == null || score > prev.second) bestByWord[key] = cur.getLong(0) to score
                     }
