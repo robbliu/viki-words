@@ -79,14 +79,14 @@ private const val APP_THEME_KEY = "appTheme"
 private const val KEEP_SCREEN_ON_KEY = "keepScreenOn"
 
 /** 弹层按钮：label + 是否主按钮 + 点击动作 */
-internal data class VikiPromptAction(
+data class VikiPromptAction(
     val label: String,
     val primary: Boolean = false,
     val onPick: () -> Unit = {},
 )
 
 /** 站内统一样式的提示弹层内容 */
-internal data class VikiPrompt(
+data class VikiPrompt(
     val title: String,
     val message: String,
     val actions: List<VikiPromptAction>,

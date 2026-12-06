@@ -171,7 +171,7 @@ internal object VikiKokoro {
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                             .build(),
                     ).setTransferMode(AudioTrack.MODE_STATIC)
-                    .setBufferSizeInBytes(out.size * 4)
+                    .setBufferSizeInBytes(samples.size * 4)
                     .build()
             // 响度对齐：内置词音是归一化过的 mp3，模型直出的 PCM 峰值常常只有 0.3 左右，
             // 直接播会明显比单词小声。这里把峰值拉到 0.92 再写，句子与单词同一档音量（UI_SPEC 附录 P.8）
