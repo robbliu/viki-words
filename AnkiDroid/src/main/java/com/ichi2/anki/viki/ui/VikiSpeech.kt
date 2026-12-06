@@ -307,17 +307,23 @@ class VikiSpeaker(
         speed: Float,
     ): Boolean {
         if (VikiKokoro.isBroken()) return false
-        // 首次进 App 时引擎还在解压/加载（165MB，几秒级）。这时不要静默干等：
-        // 先把这句交给系统 TTS 出声，加载在后台继续，下一句就走内置引擎了。
-        if (!VikiKokoro.isReady()) {
-            VikiKokoro.worker.execute { VikiKokoro.prepare(appContext) }
-            return false
-        }
+        // 首次进 App 时引擎还在解压/加载（165MB，几秒级）。以前这里直接降级成系统 TTS，
+        // 结果就是「同一句话第一次听是机器音、还吞词」（小米英文 TTS 尤其明显）。
+        // 现在改成：先催一把加载，等最多 2.5 秒；等到了就用内置引擎，等不到才降级。
+        val needWait = !VikiKokoro.isReady()
+        if (needWait) VikiKokoro.worker.execute { VikiKokoro.prepare(appContext) }
         val sid = kokoroSid(accent())
         val key = "$sid|${(speed * 100).toInt()}|$text"
         // 连点几个喇叭时，合成是排队的；合成回来的旧请求不该再抢着播
         val seq = ++kokoroSeq
         VikiKokoro.worker.execute {
+            if (needWait) {
+                val deadline = System.currentTimeMillis() + 2500
+                while (!VikiKokoro.isReady() && !VikiKokoro.isBroken() && System.currentTimeMillis() < deadline) {
+                    Thread.sleep(50)
+                }
+                Log.i(TAG, "waited for kokoro ready=${VikiKokoro.isReady()} '${text.take(24)}'")
+            }
             val samples =
                 kokoroCache.get(key)
                     ?: VikiKokoro.synthesize(appContext, text, sid, speed)?.also { kokoroCache.put(key, it) }
