@@ -1,0 +1,3618 @@
+word,verdict,asr,tail,dur
+a_birthday_cake,exact,A birthday cake.,,1.216
+a_bit,exact,a bit.,,0.64
+a_block_of,exact,a block of,,1.003
+a_couple_of,exact,a couple of,,1.003
+a_few,exact,A few.,,0.704
+a_large_amount_of,exact,a large amount of,,1.387
+a_little,exact,A little.,,0.725
+a_lot,exact,a lot.,,0.661
+a_lot_of,exact,a lot of.,,0.981
+a_pair_of,exact,A pair of...,,1.088
+a_period_of_time,exact,A period of time.,,1.344
+a_piece_of_cake,exact,A piece of cake.,,1.195
+a_university_student,exact,A university student.,,1.515
+a_will_of_iron,exact,A will of iron.,,1.173
+ability,exact,ability,,0.811
+about,exact,about,,0.619
+above,exact,above,,0.597
+above_all,exact,Above all.,,0.789
+abroad,exact,Abroad.,,0.725
+absent,exact,absent,,0.747
+accident,exact,accident,,0.853
+accidental,exact,accidental,,0.96
+accidentally,exact,accidentally,,1.067
+according_to,exact,According to,,1.067
+account,exact,account,,0.704
+achievable,exact,achievable,,0.853
+achievement,exact,achievement,,0.896
+across,exact,across,,0.661
+acting,exact,Acting.,,0.683
+action,exact,action,,0.661
+active,exact,active,,0.661
+actively,exact,Actively.,,0.768
+activity,exact,activity,,0.832
+actress,exact,Actress,,0.725
+actually,exact,Actually...,,0.896
+adapt,exact,Adapt.,,0.633
+addition,exact,addition,,0.725
+address,exact,address,,0.683
+admirable,exact,Admirable.,,0.853
+admire,exact,admire,,0.811
+admit,exact,Admit.,,0.683
+adult,exact,Adult,,0.661
+advantage,exact,Advantage.,,1.024
+adventure,exact,adventure,,0.832
+advertise,exact,Advertise,,0.96
+advertisement,exact,advertisement,,1.088
+advice,exact,Advice,,0.725
+advise,exact,advise,,0.789
+affordable,exact,Affordable.,,0.789
+afraid,exact,Afraid.,,0.683
+africa,exact,Africa,,0.747
+african,exact,African,,0.811
+after,exact,after,,0.64
+after_all,exact,After all.,,0.853
+after_school,exact,after school,,0.917
+afternoon,exact,afternoon,,0.917
+afterwards,exact,Afterwards,,0.811
+again,exact,again,,0.619
+against,exact,against,,0.725
+ago,exact,ago,,0.661
+agree,exact,Agree.,,0.661
+agreement,exact,Agreement,,0.811
+ahead,exact,Ahead.,,0.558
+air_conditioning,exact,Air conditioning.,,1.216
+air_disaster,exact,Air disaster.,,1.109
+airplane,exact,airplane,,0.811
+airport,exact,Airport.,,0.725
+alarm,exact,alarm,,0.661
+alaska,exact,Alaska,,0.747
+all_around,exact,all around.,,0.981
+all_kinds_of,exact,All kinds of,,1.152
+all_of_a_sudden,exact,All of a sudden.,,1.088
+all_over,exact,all over.,,0.896
+all_the_time,exact,all the time.,,1.003
+all_year_round,exact,all year round.,,1.173
+allergic,exact,Allergic.,,0.768
+allow,exact,Allow,,0.619
+almost,exact,Almost.,,0.768
+alone,exact,alone.,,0.661
+along,exact,along.,,0.619
+already,exact,already,,0.747
+also,exact,Also,,0.725
+although,exact,although,,0.768
+altogether,exact,altogether,,0.917
+always,exact,always,,0.747
+amazed,exact,amazed,,0.768
+amazing,exact,Amazing.,,0.789
+america,exact,America,,0.768
+american,exact,American,,0.832
+amount,exact,amount,,0.661
+ancient,exact,ancient,,0.789
+and,exact,and,,0.458
+anger,exact,anger,,0.619
+angry,exact,angry,,0.661
+animal,exact,animal,,0.661
+announce,exact,announce,,0.704
+answer,exact,answer,,0.661
+anxious,exact,anxious,,0.704
+any,exact,Any,,0.554
+anybody,exact,Anybody?,,0.768
+anymore,exact,anymore,,0.768
+anyone,exact,Anyone,,0.725
+anything,exact,anything,,0.683
+anytime,exact,Anytime.,,0.875
+anyway,exact,"Anyway,",,0.725
+anywhere,exact,anywhere,,0.725
+apartment,exact,Apartment.,,0.96
+apology,exact,apology,,0.832
+appear,exact,appear,,0.64
+appearance,exact,appearance,,0.853
+apple,exact,Apple.,,0.619
+apples,exact,apples,,0.683
+application,exact,application,,1.003
+apply,exact,Apply,,0.704
+appointment,exact,appointment,,0.96
+april,exact,April,,0.661
+area,exact,area,,0.64
+argentina,exact,Argentina,,1.131
+army,exact,Army.,,0.597
+around,exact,around.,,0.789
+arrival,exact,Arrival.,,0.704
+article,exact,article,,0.747
+artificial,exact,artificial,,0.875
+artist,exact,artist,,0.704
+artistic,exact,artistic,,0.896
+as_before,exact,as before.,,0.981
+as_long_as,exact,as long as,,0.981
+as_quickly_as_possible,exact,as quickly as possible.,,1.515
+as_soon_as,exact,as soon as...,,1.024
+as_well,exact,as well.,,0.725
+as_well_as,exact,as well as,,0.981
+asian,exact,Asian,,0.683
+aside,exact,aside,,0.683
+assist,exact,Assist.,,0.683
+astronaut,exact,astronaut,,0.896
+astronautics,exact,Astronautics,,1.067
+at_first,exact,at first.,,0.768
+at_last,exact,at last.,,0.853
+athens,exact,Athens.,,0.747
+athlete,exact,athlete,,0.747
+athletic,exact,Athletic,,0.811
+attack,exact,The attack.,,0.661
+attend,exact,attend,,0.683
+attendance,exact,attendance,,0.875
+attention,exact,attention,,0.832
+attitude,exact,Attitude.,,0.853
+attract,exact,Attract.,,0.768
+attractive,exact,attractive,,0.853
+audience,exact,audience,,0.768
+august,exact,August.,,0.747
+australia,exact,Australia,,0.875
+australian,exact,Australian,,1.045
+austria,exact,Austria,,0.683
+autumn,exact,Autumn,,0.725
+available,exact,Available.,,0.747
+average,exact,average,,0.725
+avoid,exact,Avoid,,0.683
+awake,exact,awake,,0.597
+awaken,exact,Awaken.,,0.747
+awareness,exact,awareness,,0.768
+away,exact,Away.,,0.619
+awfulness,exact,Awfulness.,,0.832
+baby,exact,baby,,0.619
+back,exact,back,,0.479
+background,exact,background.,,0.853
+backpack,exact,Backpack,,0.704
+backpacker,exact,Backpacker.,,0.811
+backward,exact,Backward.,,0.683
+backyard,exact,Backyard.,,0.789
+badly,exact,badly,,0.683
+badminton,exact,Badminton,,0.981
+bag,exact,bag,,0.53
+baker,exact,Baker,,0.64
+balance,exact,Balance,,0.683
+balanced,exact,balanced,,0.725
+balloon,exact,balloon,,0.704
+bananas,exact,bananas,,0.832
+base,exact,base,,0.576
+base_on,exact,Base on.,,0.875
+baseball,exact,Baseball,,0.768
+based_on,exact,based on,,0.832
+basic,exact,Basic.,,0.654
+basically,exact,Basically.,,0.789
+basin,exact,Basin,,0.683
+basket,exact,basket,,0.789
+basketball,exact,basketball,,0.896
+bathroom,exact,Bathroom.,,0.789
+battery,exact,battery,,0.683
+battle,exact,battle,,0.64
+bds,exact,BDS.,,0.939
+be,exact,Be,,0.506
+be_able_to,exact,Be able to...,,1.045
+be_born,exact,Be Born.,,0.789
+be_crazy_about,exact,be crazy about.,,1.259
+be_good_at,exact,Be good at.,,0.875
+be_interested_in,exact,Be interested in.,,1.067
+be_named_after,exact,be named after.,,1.301
+beach,exact,Beach,,0.654
+bean,exact,Bean.,,0.604
+bear,exact,bear,,0.576
+beat,exact,Beat,,0.53
+beautiful,exact,beautiful,,0.768
+beautify,exact,beautify,,0.853
+beauty,exact,Beauty,,0.704
+because,exact,because,,0.661
+become,exact,Become,,0.661
+bedroom,exact,bedroom,,0.789
+bedtime,exact,Bedtime,,0.811
+beef,exact,Beef.,,0.53
+before,exact,before,,0.661
+begin,exact,Begin.,,0.704
+beginner,exact,beginner,,0.725
+beginning,exact,beginning,,0.768
+behave,exact,behave,,0.725
+behind,exact,behind,,0.789
+beijing_opera,exact,Beijing Opera,,1.216
+belief,exact,belief,,0.64
+believe,exact,Believe,,0.704
+bell_and_drum_towers,exact,Bell and Drum Towers,,1.451
+bellyache,exact,bellyache,,0.747
+belong,exact,Belong.,,0.683
+belong_to,exact,Belong to.,,0.917
+belongings,exact,Belongings,,0.789
+below,exact,below.,,0.661
+beneficial,exact,beneficial,,0.853
+benefit,exact,benefit,,0.811
+beside,exact,Beside,,0.725
+besides,exact,Besides,,0.789
+best,exact,best,,0.579
+better,exact,better,,0.597
+between,exact,between,,0.768
+bicycle,exact,bicycle,,0.789
+big,exact,Big.,,0.554
+big_ben,exact,Big Ben,,0.768
+bike,exact,bike,,0.506
+bill,exact,Bill.,,0.506
+biography,exact,Biography,,0.875
+biological,exact,biological,,1.045
+biologist,exact,biologist,,0.939
+biology,exact,Biology,,0.875
+birth,exact,Birth,,0.53
+birthday,exact,birthday,,0.747
+birthday_cake,exact,birthday cake,,1.045
+biscuit,exact,biscuit,,0.704
+bit,exact,bit,,0.479
+bite,exact,bite,,0.53
+black,exact,Black.,,0.53
+blackboard,exact,Blackboard,,0.747
+blind,exact,blind,,0.683
+block,exact,block,,0.506
+blog,exact,blog,,0.604
+blood,exact,blood,,0.576
+blossom,exact,Blossom,,0.661
+blow,exact,blow,,0.554
+blue,exact,Blue,,0.506
+blueberry,exact,Blueberry,,0.747
+boat,exact,boat,,0.554
+boating,exact,Boating.,,0.704
+body,exact,body,,0.554
+body_language,exact,Body language,,1.173
+boil,exact,Boil.,,0.576
+boiling,exact,boiling,,0.683
+book,exact,Book.,,0.454
+bookcase,exact,bookcase,,0.789
+bookshop,exact,Bookshop,,0.661
+bookstore,exact,bookstore,,0.747
+boot,exact,boot,,0.53
+boring,exact,boring,,0.683
+boston,exact,Boston,,0.661
+both,exact,both,,0.554
+bottle,exact,bottle,,0.64
+bottled,exact,bottled,,0.683
+bottom,exact,bottom,,0.725
+bounce,exact,bounce,,0.576
+bow,exact,Bow.,,0.53
+bowling,exact,Bowling,,0.683
+boy,exact,boy,,0.554
+boys,exact,boys,,0.619
+brain,exact,brain,,0.629
+brainstorming,exact,brainstorming,,1.067
+brainy,exact,Brainy.,,0.661
+branch,exact,branch,,0.661
+brand,exact,brand,,0.619
+bravely,exact,bravely,,0.725
+bravery,exact,bravery,,0.725
+brazil,exact,Brazil,,0.725
+break,exact,Break.,,0.579
+breakfast,exact,breakfast,,0.811
+breaking_news,exact,breaking news,,1.152
+breath,exact,breath,,0.554
+breathe,exact,Breathe.,,0.661
+bridge,exact,Bridge,,0.597
+bridgehead,exact,Bridgehead,,0.811
+bright,exact,bright,,0.597
+brightly,exact,brightly,,0.683
+bring,exact,bring,,0.576
+bring_back,exact,bring back,,0.789
+britain,exact,Britain,,0.683
+british,exact,British,,0.704
+british_people,exact,British people,,1.088
+broad,exact,Broad.,,0.597
+broadcasting,exact,broadcasting,,1.131
+broken,exact,broken,,0.747
+broken_down,exact,broken down,,1.003
+brown,exact,Brown,,0.64
+brush,exact,brush,,0.554
+budget,exact,budget,,0.597
+buenos_aires,exact,Buenos Aires,,1.216
+build,exact,build,,0.597
+building,exact,Building,,0.661
+bully,exact,bully,,0.554
+burn,exact,Burn.,,0.629
+business,exact,business,,0.704
+businessman,exact,Businessman,,1.003
+busy,exact,busy,,0.576
+but,exact,But,,0.506
+butter,exact,butter,,0.597
+butterfly,exact,butterfly,,0.875
+button,exact,button,,0.661
+by_the_way,exact,"By the way,",,0.896
+bye,exact,Bye!,,0.53
+cabbage,exact,cabbage,,0.704
+calendar,exact,calendar,,0.789
+call,exact,Call.,,0.554
+calm_down,exact,Calm down.,,1.003
+calmness,exact,calmness,,0.725
+camel,exact,Camel,,0.64
+camera,exact,camera,,0.661
+camp,exact,camp,,0.533
+campus,exact,campus,,0.747
+can,exact,can,,0.576
+canada,exact,Canada,,0.683
+canada_national_tower,exact,Canada National Tower,,1.515
+canadian,exact,Canadian,,0.853
+canberra,exact,Canberra,,0.725
+cancel,exact,Cancel,,0.704
+cancer,exact,cancer,,0.725
+candle,exact,candle,,0.661
+candy,exact,Candy,,0.683
+canton_tower,exact,Canton Tower,,1.109
+capable,exact,Capable.,,0.725
+capital,exact,capital,,0.768
+care,exact,care,,0.576
+careful,exact,Careful.,,0.704
+carefully,exact,Carefully.,,0.768
+careless,exact,careless,,0.704
+carelessly,exact,carelessly,,0.789
+carelessness,exact,carelessness,,0.981
+carrier,exact,carrier,,0.661
+carrot,exact,Carrot,,0.619
+cartoon,exact,cartoon,,0.811
+cartoonist,exact,cartoonist,,0.939
+case,exact,case,,0.597
+catch,exact,Catch.,,0.604
+cattle,exact,Cattle,,0.661
+cause,exact,Cause,,0.597
+cave,exact,Cave,,0.555
+cd,exact,A CD.,,0.725
+celebrate,exact,Celebrate.,,0.875
+celebration,exact,celebration,,1.045
+celebrity,exact,Celebrity,,0.853
+celsius,exact,Celsius.,,0.747
+central,exact,Central,,0.661
+central_asia,exact,Central Asia,,1.237
+century,exact,century,,0.725
+ceremonial,exact,ceremonial,,1.045
+ceremony,exact,ceremony,,0.747
+certain,exact,certain,,0.661
+certainly,exact,Certainly.,,0.747
+chain,exact,chain,,0.576
+chairman,exact,Chairman,,0.64
+challenge,exact,challenge,,0.789
+challenging,exact,challenging,,0.896
+chameleon,exact,Chameleon,,0.875
+champion,exact,champion,,0.747
+championship,exact,Championship,,0.939
+chance,exact,chance,,0.619
+change,exact,change,,0.683
+changeable,exact,changeable,,0.768
+character,exact,character,,0.747
+characteristic,exact,characteristic,,1.088
+charge,exact,charge,,0.53
+charity,exact,charity,,0.789
+chase,exact,Chase,,0.619
+chatbot,exact,chatbot,,0.725
+cheat,exact,Cheat.,,0.619
+check,exact,Check.,,0.483
+cheer_up,exact,cheer up,,0.832
+cheerful,exact,Cheerful.,,0.725
+cheetah,exact,Cheetah,,0.704
+chef,exact,Chef.,,0.458
+chemical,exact,chemical,,0.725
+chemist,exact,chemist,,0.661
+chemistry,exact,Chemistry,,0.768
+chicken,exact,chicken,,0.683
+chiefly,exact,chiefly,,0.747
+child,exact,child,,0.661
+childhood,exact,childhood,,0.725
+china,exact,China,,0.64
+china_science_and_technology_museum,exact,China Science and Technology Museum,,2.197
+chinatown,exact,Chinatown,,0.896
+chinese,exact,Chinese,,0.789
+chinese_new_year_s_day,exact,Chinese New Year's Day,,1.557
+chocolate,exact,chocolate,,0.683
+christmas,exact,Christmas,,0.747
+chug,exact,Chug,,0.555
+cinema,exact,cinema,,0.661
+circle,exact,circle,,0.661
+citizen,exact,Citizen,,0.747
+class,exact,class,,0.597
+classes,exact,classes,,0.725
+classic,exact,Classic,,0.683
+classical,exact,Classical,,0.832
+classmate,exact,A classmate.,,0.875
+classroom,exact,A classroom.,,0.875
+clay,exact,Clay,,0.576
+clean,exact,Clean.,,0.64
+cleaner,exact,Cleaner.,,0.704
+cleaning,exact,Cleaning.,,0.704
+clear,exact,Clear.,,0.597
+clearly,exact,Clearly.,,0.704
+clever,exact,Clever,,0.597
+cleverly,exact,Cleverly.,,0.704
+cleverness,exact,cleverness,,0.768
+click,exact,Click,,0.458
+climate,exact,climate,,0.704
+climb,exact,Climb,,0.661
+climber,exact,Climber.,,0.661
+climbing,exact,climbing,,0.704
+close,exact,close,,0.661
+closed,exact,closed,,0.704
+closely,exact,closely,,0.725
+closet,exact,Closet,,0.683
+clothes,exact,clothes,,0.747
+clothing,exact,clothing,,0.725
+cloud,exact,cloud,,0.64
+cloudy,exact,Cloudy.,,0.704
+clown,exact,clown,,0.64
+club,exact,club,,0.579
+coach,exact,Coach,,0.679
+coast,exact,coast,,0.64
+coastal,exact,Coastal.,,0.725
+coastline,exact,coastline,,0.896
+coat,exact,coat,,0.597
+coca_cola,exact,Coca-Cola,,0.939
+coffee,exact,Coffee,,0.597
+coin,exact,COIN,,0.597
+cola,exact,Cola,,0.64
+cold,exact,Cold,,0.64
+cold_blooded,exact,Cold-blooded.,,1.024
+colleague,exact,colleague,,0.725
+collect,exact,Collect.,,0.725
+collection,exact,a collection,,0.747
+collector,exact,collector,,0.768
+college,exact,College,,0.683
+come,exact,Come.,,0.508
+come_from,exact,come from,,0.896
+come_on,exact,Come on.,,0.725
+come_true,exact,Come true.,,0.917
+come_up_with,exact,come up with,,0.917
+comedy,exact,comedy,,0.683
+comfortable,exact,comfortable,,0.725
+comic,exact,Comic-,,0.597
+committee,exact,committee,,0.704
+communicate,exact,Communicate,,1.003
+communication,exact,Communication,,1.152
+community,exact,community,,0.896
+company,exact,company,,0.725
+compare,exact,compare,,0.747
+compete,exact,Compete.,,0.725
+competition,exact,Competition,,0.981
+competitive,exact,competitive,,1.067
+competitor,exact,competitor,,0.896
+complain,exact,complain,,0.875
+complete,exact,complete,,0.789
+completely,exact,Completely.,,0.917
+complex,exact,complex,,0.789
+compose,exact,compose,,0.768
+composer,exact,composer,,0.875
+compulsory,exact,compulsory,,0.96
+computer,exact,A computer.,,0.896
+concern,exact,concern,,0.811
+concerned,exact,concerned,,0.789
+concert_hall,exact,concert hall,,1.003
+conclude,exact,Conclude.,,0.768
+condition,exact,condition,,0.832
+confidence,exact,Confidence,,0.875
+confident,exact,Confident.,,0.875
+confidently,exact,confidently,,1.088
+confirm,exact,confirm,,0.875
+conflict,exact,conflict,,0.768
+confucius,exact,Confucius,,0.96
+congratulate,exact,congratulate,,1.088
+connect,exact,Connect.,,0.704
+connection,exact,A connection.,,0.768
+consider,exact,Consider,,0.747
+contact,exact,Contact,,0.811
+contest,exact,contest,,0.789
+continent,exact,continent,,0.875
+continue,exact,Continue.,,0.917
+continuous,exact,continuous,,1.109
+control,exact,control,,0.811
+convenience,exact,Convenience,,0.939
+convenient,exact,Convenient.,,0.96
+conversation,exact,conversation,,1.067
+converse,exact,Converse,,0.768
+cookie,exact,Cookie,,0.597
+cooking,exact,cooking,,0.683
+cool,exact,Cool,,0.597
+cooperate,exact,cooperate,,0.939
+cooperation,exact,cooperation,,1.067
+copenhagen,exact,Copenhagen,,1.152
+copy,exact,Copy.,,0.558
+copyist,exact,Copyist.,,0.789
+corner,exact,Corner,,0.661
+correct,exact,Correct.,,0.725
+correction,exact,correction,,0.747
+costly,exact,costly,,0.725
+costume,exact,The costume,,0.768
+cotton,exact,Cotton,,0.704
+could,exact,could,,0.576
+count,exact,count,,0.64
+countdown,exact,Countdown,,0.789
+country,exact,The country.,,0.683
+county,exact,County,,0.725
+couple,exact,couple,,0.64
+courage,exact,Courage,,0.704
+cousin,exact,cousin,,0.661
+cover,exact,cover,,0.576
+crayon,exact,crayon,,0.725
+crazy,exact,Crazy.,,0.704
+cream,exact,Cream,,0.64
+create,exact,Create,,0.725
+creation,exact,creation,,0.875
+creative,exact,creative,,0.853
+creativity,exact,Creativity,,1.024
+creature,exact,creature,,0.725
+crime,exact,crime,,0.64
+criminal,exact,criminal,,0.768
+crispy,exact,Crispy,,0.683
+crocodile,exact,Crocodile,,0.811
+cross_check,exact,cross check,,0.789
+cross_over,exact,cross over,,1.045
+crossing,exact,crossing,,0.704
+crowd,exact,crowd,,0.619
+crowded,exact,crowded,,0.704
+cry,exact,Cry,,0.597
+cube,exact,Cube.,,0.608
+cucumber,exact,cucumber,,0.768
+culture,exact,culture,,0.683
+curious,exact,curious,,0.768
+curly,exact,curly,,0.64
+current,exact,current,,0.661
+curtain,exact,curtain,,0.725
+custom,exact,The custom.,,0.704
+customer,exact,The customer,,0.704
+cut,exact,Cut.,,0.53
+cut_down_on,exact,Cut down on.,,1.131
+cute,exact,Cute.,,0.597
+cuter,exact,Cuter.,,0.683
+cutest,exact,cutest,,0.811
+cycle,exact,cycle,,0.661
+cycling,exact,Cycling,,0.725
+dad,exact,Dad,,0.554
+daddy,exact,Daddy,,0.597
+daily,exact,Daily.,,0.64
+damage,exact,Damage,,0.725
+dance,exact,Dance.,,0.619
+dancer,exact,Dancer,,0.683
+danger,exact,danger,,0.704
+dangerous,exact,dangerous,,0.811
+dark,exact,Dark,,0.533
+date,exact,Date,,0.619
+date_back_to,exact,Date back to,,1.067
+daughter,exact,daughter,,0.661
+day,exact,Day.,,0.554
+daydream,exact,Daydream,,0.896
+daylight,exact,daylight,,0.768
+daytime,exact,Daytime,,0.811
+dead,exact,Dead.,,0.579
+deal,exact,Deal.,,0.533
+deal_with,exact,deal with.,,0.875
+dear,exact,Dear.,,0.53
+death,exact,death,,0.53
+deceive,exact,Deceive.,,0.789
+december,exact,December,,0.747
+decent,exact,Decent,,0.747
+decide,exact,Decide,,0.725
+decide_to_do,exact,Decide to do.,,1.237
+decision,exact,decision,,0.747
+decrease,exact,decrease,,0.768
+deep,exact,Deep,,0.533
+deforestation,exact,deforestation,,1.259
+degree,exact,The degree,,0.747
+delete,exact,Delete.,,0.64
+delicious,exact,delicious,,0.768
+denmark,exact,Denmark,,0.768
+dental,exact,Dental,,0.683
+dentist,exact,dentist,,0.768
+dentistry,exact,Dentistry,,0.896
+depend,exact,depend,,0.768
+dependence,exact,dependence,,0.875
+describe,exact,Describe,,0.811
+desert,exact,Desert,,0.661
+design,exact,design,,0.725
+desk,exact,desk,,0.554
+dessert,exact,dessert,,0.747
+destiny,exact,Destiny,,0.768
+destroy,exact,Destroy,,0.768
+detail,exact,detail,,0.725
+develop,exact,Develop,,0.747
+developed,exact,developed,,0.768
+development,exact,development,,0.875
+developmental,exact,developmental,,1.045
+devote,exact,devote,,0.704
+dialogue,exact,dialogue,,0.811
+diary,exact,The diary.,,0.683
+dictionary,exact,Dictionary,,0.832
+die,exact,die,,0.555
+diet,exact,Diet,,0.64
+difference,exact,difference,,0.789
+different,exact,different,,0.747
+differently,exact,differently.,,0.853
+difficult,exact,difficult,,0.811
+difficulty,exact,difficulty,,0.939
+dig,exact,dig,,0.554
+digital,exact,Digital,,0.768
+dining,exact,Dining,,0.683
+dining_hall,exact,dining hall,,0.96
+dinner,exact,dinner,,0.576
+dinosaur,exact,dinosaur,,0.875
+direct,exact,direct,,0.789
+direction,exact,direction,,0.853
+directly,exact,directly,,0.853
+director,exact,Director,,0.832
+dirt,exact,dirt,,0.597
+dirty,exact,dirty,,0.725
+disability,exact,disability,,1.003
+disadvantage,exact,disadvantage,,1.173
+disagree,exact,disagree,,0.917
+disagreement,exact,disagreement,,1.045
+disappear,exact,Disappear.,,0.832
+disappearance,exact,disappearance,,1.024
+disappoint,exact,Disappoint.,,0.917
+disappointed,exact,disappointed.,,1.067
+disappointing,exact,Disappointing.,,1.131
+disaster,exact,disaster,,0.811
+discourage,exact,discourage,,0.917
+discouraged,exact,discouraged,,0.96
+discover,exact,Discover,,0.725
+discovery,exact,discovery,,0.811
+discuss,exact,discuss,,0.789
+discussion,exact,discussion,,0.789
+disease,exact,disease,,0.789
+dishonest,exact,dishonest,,0.811
+dislike,exact,dislike,,0.747
+display,exact,display,,0.747
+distance,exact,distance,,0.747
+dive,exact,dive,,0.597
+divide,exact,divide,,0.683
+do,exact,Do,,0.483
+doctor,exact,doctor,,0.661
+document,exact,Document,,0.875
+documentary,exact,Documentary,,1.088
+dollar,exact,dollar,,0.576
+dolphin,exact,Dolphin,,0.725
+domestic,exact,domestic,,0.832
+domestically,exact,domestically.,,0.939
+donate,exact,donate,,0.768
+donation,exact,donation,,0.853
+donkey,exact,Donkey,,0.661
+double,exact,double,,0.619
+doubt,exact,doubt,,0.597
+down,exact,Down.,,0.597
+download,exact,download,,0.768
+downtown,exact,Downtown,,0.875
+dozen,exact,dozen,,0.661
+dragon,exact,Dragon,,0.704
+dragonfly,exact,Dragonfly,,1.003
+drama,exact,drama,,0.661
+drama_group,exact,drama group,,1.045
+dramatic,exact,dramatic,,0.832
+draw,exact,Draw.,,0.554
+drawing,exact,drawing,,0.661
+dream,exact,dream,,0.64
+dress,exact,dress,,0.597
+dress_up,exact,Dress up.,,0.789
+dressmaker,exact,Dressmaker,,0.875
+drink,exact,drink,,0.597
+drive,exact,drive,,0.64
+drive_away,exact,drive away,,1.003
+drive_sb_mad,exact,drive SB mad,,1.365
+driver,exact,driver,,0.661
+driverless,exact,driverless,,0.811
+drum,exact,drum,,0.597
+drummer,exact,Drummer.,,0.619
+dry,exact,Dry.,,0.597
+duck,exact,Duck.,,0.506
+dull,exact,dull,,0.554
+dumpling,exact,the dumpling,,0.725
+during,exact,during,,0.725
+dustbin,exact,Dustbin,,0.768
+duty,exact,Duty.,,0.704
+dynasty,exact,Dynasty,,0.768
+e_book,exact,e-book,,0.683
+each_other,exact,each other.,,0.811
+eager,exact,Eager.,,0.597
+eagle,exact,Eagle.,,0.64
+early,exact,Early.,,0.576
+earthquake,exact,earthquake,,0.789
+easily,exact,easily,,0.704
+eastern,exact,Eastern,,0.683
+easy,exact,Easy.,,0.64
+eatery,exact,eatery.,,0.725
+eating,exact,eating,,0.725
+ecological,exact,Ecological,,0.917
+ecosystem,exact,ecosystem,,1.109
+edinburgh,exact,Edinburgh,,0.811
+editor,exact,editor,,0.704
+educate,exact,Educate.,,0.853
+educated,exact,educated,,1.003
+education,exact,education,,0.981
+educational,exact,educational,,1.003
+educator,exact,Educator,,0.939
+effect,exact,effect,,0.661
+effective,exact,effective,,0.789
+egypt,exact,Egypt.,,0.725
+either,exact,either.,,0.64
+elder,exact,elder,,0.64
+elderly,exact,elderly,,0.64
+electric,exact,Electric,,0.811
+electric_oven,exact,Electric oven,,1.152
+electrical,exact,electrical,,0.853
+electricity,exact,electricity,,1.003
+electronic,exact,Electronic,,0.896
+elephant,exact,Elephant,,0.747
+elevator,exact,elevator,,0.896
+else,exact,else,,0.554
+email,exact,email,,0.683
+embarrassed,exact,embarrassed,,0.768
+embarrassing,exact,embarrassing,,0.981
+embrace,exact,embrace,,0.811
+emerge,exact,emerge,,0.768
+emergency,exact,emergency,,0.896
+emoji,exact,emoji,,0.725
+emotion,exact,emotion,,0.768
+emotional,exact,emotional,,0.853
+emperor,exact,Emperor,,0.661
+empire,exact,Empire,,0.811
+empty,exact,Empty.,,0.683
+encourage,exact,Encourage.,,0.939
+encouragement,exact,encouragement,,1.067
+encouraging,exact,encouraging.,,0.917
+enemy,exact,Enemy,,0.64
+energetic,exact,energetic,,0.917
+energetically,exact,energetically.,,1.024
+energy,exact,energy,,0.683
+engineer,exact,Engineer,,0.853
+engineering,exact,engineering,,1.045
+england,exact,England,,0.725
+english,exact,English,,0.683
+english_chinese_dictionary,exact,English Chinese Dictionary,,1.6
+english_speaking,exact,English speaking,,1.195
+englishman,exact,Englishman,,0.896
+enjoy,exact,Enjoy!,,0.747
+enjoyable,exact,Enjoyable.,,0.811
+enough,exact,Enough.,,0.597
+enter,exact,Enter.,,0.64
+entertainment,exact,entertainment,,1.109
+entrance,exact,entrance,,0.768
+entry,exact,entry,,0.683
+environment,exact,environment,,1.024
+environmental,exact,environmental,,1.195
+equator,exact,Equator,,0.789
+equipment,exact,equipment,,0.896
+eraser,exact,Eraser,,0.747
+escape,exact,Escape,,0.683
+especially,exact,Especially,,0.811
+essay,exact,essay,,0.661
+establish,exact,establish,,0.811
+europe,exact,Europe,,0.619
+european,exact,European,,1.088
+evaluate,exact,evaluate,,0.917
+even,exact,Even,,0.64
+even_if,exact,even if,,0.875
+even_though,exact,even though,,0.896
+evening,exact,evening,,0.725
+event,exact,event,,0.64
+eventually,exact,eventually,,0.939
+ever,exact,ever,,0.53
+ever_since,exact,ever since.,,0.917
+every,exact,Every,,0.629
+every_day,exact,Every day.,,0.853
+everybody,exact,Everybody,,0.789
+everyone,exact,Everyone,,0.747
+everything,exact,everything,,0.811
+everywhere,exact,everywhere,,0.789
+evidence,exact,evidence,,0.725
+exact,exact,exact,,0.747
+exactly,exact,Exactly.,,0.811
+exam,exact,exam,,0.725
+examination,exact,examination,,1.131
+examine,exact,Examine,,0.811
+example,exact,example,,0.811
+excellent,exact,Excellent.,,0.789
+excellently,exact,Excellently.,,0.939
+exchange,exact,exchange,,0.96
+excite,exact,Excite.,,0.725
+excited,exact,Excited.,,0.832
+excitement,exact,Excitement,,0.981
+exciting,exact,exciting,,0.853
+exclude,exact,Exclude.,,0.768
+excuse,exact,excuse,,0.768
+excuse_me,exact,Excuse me.,,1.131
+exercise,exact,exercise,,0.917
+exhibition,exact,exhibition,,0.896
+exit,exact,Exit,,0.704
+expect,exact,Expect.,,0.725
+expected,exact,expected.,,0.811
+expense,exact,expense,,0.768
+expensive,exact,Expensive,,0.875
+experience,exact,experience,,0.917
+experiment,exact,experiment,,0.981
+expert,exact,expert,,0.747
+explain,exact,Explain,,0.789
+explanation,exact,explanation,,1.088
+exploration,exact,Exploration,,1.173
+explore,exact,Explore.,,0.661
+explorer,exact,Explorer,,0.811
+expression,exact,expression,,0.832
+extra,exact,Extra,,0.619
+extremely,exact,extremely,,0.981
+eyeball,exact,eyeball,,0.661
+eyes,exact,eyes,,0.619
+eyesight,exact,eyesight,,0.789
+face,exact,face,,0.597
+face_to_face,exact,face to face,,1.131
+facial,exact,facial,,0.683
+fact,exact,Fact,,0.579
+factor,exact,Factor,,0.704
+factory,exact,factory,,0.704
+failure,exact,failure,,0.661
+fairly,exact,fairly,,0.619
+fairness,exact,fairness,,0.683
+faith,exact,Faith,,0.597
+fall_back,exact,Fall back.,,0.832
+fall_behind,exact,Fall behind.,,1.152
+fall_over,exact,Fall over.,,0.96
+falls,exact,Falls.,,0.619
+family,exact,family,,0.64
+famous,exact,Famous,,0.661
+fantastic,exact,Fantastic.,,0.96
+fantasy,exact,fantasy,,0.811
+far_from,exact,Far from,,0.853
+farmland,exact,farmland,,0.789
+farthest,exact,farthest,,0.725
+fascinate,exact,Fascinate.,,0.853
+fashion,exact,fashion,,0.661
+fashionable,exact,fashionable,,0.832
+fast_food,exact,fast food,,0.853
+fat,exact,Fat.,,0.506
+father,exact,Father,,0.619
+father_s_day,exact,Father's Day.,,1.067
+faulty,exact,faulty,,0.725
+fear,exact,fear,,0.53
+fearless,exact,fearless,,0.683
+feather,exact,Feather,,0.619
+feature,exact,feature,,0.661
+february,exact,February,,0.96
+feel_like,exact,feel like.,,0.811
+feeling,exact,Feeling.,,0.64
+fellowship,exact,fellowship,,0.789
+female,exact,female,,0.725
+festival,exact,festival,,0.725
+fever,exact,fever,,0.619
+fiction,exact,Fiction,,0.683
+fictional,exact,fictional,,0.725
+field,exact,field,,0.64
+fifth,exact,Fifth,,0.554
+fight,exact,fight,,0.554
+fill_up,exact,fill up,,0.683
+final,exact,final,,0.64
+final_decision,exact,Final decision,,1.216
+finally,exact,Finally,,0.683
+finance,exact,Finance,,0.768
+find,exact,Find,,0.661
+find_out,exact,Find out.,,0.96
+finger,exact,finger,,0.619
+finish,exact,Finish,,0.619
+finland,exact,Finland,,0.725
+fire_station,exact,Fire station,,1.173
+firefighter,exact,firefighter,,0.96
+firefighting,exact,firefighting,,1.088
+firework,exact,firework,,0.725
+first,exact,first,,0.619
+first_aid,exact,First aid.,,1.024
+first_of_all,exact,First of all...,,1.003
+first_time,exact,first time,,0.939
+fisher,exact,Fisher,,0.619
+fisherman,exact,fisherman,,0.789
+fishing,exact,Fishing,,0.683
+fit,exact,Fit,,0.506
+fitness,exact,fitness,,0.704
+fix,exact,Fix.,,0.554
+fixed,exact,Fixed.,,0.579
+flag,exact,flag,,0.619
+flashlight,exact,flashlight,,0.832
+flat,exact,Flat.,,0.554
+flea_market,exact,flea market,,0.96
+flight,exact,flight,,0.576
+flood,exact,Flood.,,0.597
+flooded,exact,flooded,,0.619
+florida,exact,Florida,,0.661
+flower,exact,Flower,,0.597
+flowers,exact,flowers,,0.704
+flute,exact,flute,,0.576
+fly,exact,fly,,0.576
+fly_a_kite,exact,Fly a kite,,1.067
+focus,exact,Focus,,0.747
+focused,exact,focused,,0.789
+foggy,exact,foggy,,0.597
+fold,exact,fold,,0.64
+folk_song,exact,Folk song,,0.832
+following,exact,following,,0.725
+food,exact,Food,,0.619
+foolish,exact,Foolish,,0.683
+football,exact,football,,0.747
+footprint,exact,Footprint,,0.768
+footway,exact,Footway,,0.661
+for_example,exact,For example,,0.96
+for_sure,exact,For sure.,,0.704
+force,exact,Force.,,0.597
+forecast,exact,forecast,,0.811
+forest,exact,forest,,0.64
+forever,exact,forever,,0.64
+forget,exact,Forget.,,0.661
+forgettable,exact,Forgettable.,,0.789
+forgive,exact,Forgive.,,0.64
+formally,exact,formally,,0.661
+fortune,exact,Fortune,,0.768
+forward,exact,forward,,0.661
+founding,exact,Founding,,0.704
+free,exact,Free,,0.533
+freedom,exact,Freedom,,0.725
+freeze,exact,freeze,,0.683
+freezing,exact,freezing,,0.683
+french,exact,French,,0.64
+french_fries,exact,French fries,,1.045
+fresh,exact,fresh,,0.579
+friday,exact,Friday,,0.725
+fridge,exact,fridge,,0.619
+friend,exact,friend,,0.619
+friendly,exact,friendly,,0.661
+friendship,exact,friendship,,0.768
+frighten,exact,Frighten,,0.725
+frightened,exact,Frightened.,,0.789
+frightening,exact,Frightening.,,0.832
+from,exact,from,,0.53
+from_father_to_son,exact,from father to son.,,1.387
+from_now_on,exact,From now on.,,1.152
+from_then_on,exact,from then on.,,1.109
+from_time_to_time,exact,from time to time.,,1.344
+front,exact,front,,0.619
+fruit,exact,fruit,,0.597
+fruitful,exact,Fruitful.,,0.747
+fully,exact,fully,,0.576
+fun,exact,fun,,0.53
+funny,exact,Funny.,,0.619
+furniture,exact,furniture,,0.768
+further,exact,further,,0.64
+furthest,exact,furthest,,0.789
+future,exact,future,,0.725
+game,exact,game,,0.576
+garden,exact,garden,,0.683
+gardener,exact,Gardener.,,0.768
+gardening,exact,Gardening.,,0.768
+gasoline,exact,Gasoline,,0.832
+gate,exact,gate,,0.576
+gather,exact,gather,,0.661
+gathering,exact,The gathering.,,0.704
+general,exact,General,,0.661
+generally,exact,Generally,,0.768
+generation,exact,generation,,0.939
+generous,exact,generous,,0.725
+gentle,exact,gentle,,0.683
+geographical,exact,geographical,,0.96
+geography,exact,Geography,,0.789
+german,exact,German,,0.64
+germany,exact,Germany,,0.725
+get,exact,Get,,0.53
+get_back_at,exact,Get back at,,0.939
+get_dressed,exact,Get dressed.,,0.832
+get_together,exact,Get together.,,1.003
+get_up,exact,Get up.,,0.661
+ghost,exact,Ghost,,0.661
+giant,exact,giant,,0.619
+gift,exact,Gift,,0.558
+giraffe,exact,Giraffe,,0.64
+girls,exact,girls,,0.619
+give_back,exact,Give back.,,0.747
+give_out,exact,Give out.,,0.768
+give_up,exact,Give up.,,0.704
+glad,exact,Glad.,,0.597
+glasgow,exact,Glasgow,,0.747
+glass,exact,glass,,0.597
+glasses,exact,glasses,,0.725
+global,exact,Global.,,0.683
+glow,exact,glow,,0.554
+glue,exact,glue,,0.554
+go,exact,Go.,,0.554
+go_around,exact,Go around.,,1.045
+go_away,exact,Go away.,,0.853
+go_fishing,exact,Go fishing!,,0.896
+go_home,exact,Go home.,,0.853
+go_into_service,exact,go into service,,1.28
+go_out,exact,go out,,0.747
+go_over,exact,Go over.,,0.853
+go_shopping,exact,Go shopping!,,0.939
+go_skiing,exact,Go skiing!,,0.917
+go_to_a_concert,exact,Go to a concert.,,1.323
+go_to_bed,exact,Go to bed.,,1.003
+go_to_school,exact,Go to school.,,1.045
+go_well,exact,Go well.,,0.725
+go_well_with,exact,Go well with.,,1.365
+goalkeeper,exact,Goalkeeper,,0.832
+goat,exact,goat,,0.597
+god,exact,God.,,0.554
+goddess,exact,Goddess,,0.661
+gold,exact,gold,,0.64
+golden,exact,Golden,,0.725
+good,exact,Good.,,0.554
+good_looking,exact,Good looking.,,0.875
+good_morning,exact,Good morning.,,1.003
+goodbye,exact,Goodbye.,,0.704
+gorilla,exact,Gorilla,,0.704
+government,exact,Government,,0.789
+governmental,exact,Governmental,,1.003
+gradually,exact,Gradually.,,0.875
+graduate,exact,graduate,,0.853
+graduation,exact,graduation,,1.088
+grandchildren,exact,grandchildren,,1.024
+grandfather,exact,grandfather,,0.939
+grandma,exact,Grandma,,0.832
+grandmother,exact,grandmother,,0.832
+grandpa,exact,Grandpa,,0.747
+grandparent,exact,Grandparent,,1.088
+grapes,exact,grapes,,0.661
+grassland,exact,Grassland,,0.832
+grassy,exact,Grassy.,,0.725
+great,exact,Great.,,0.64
+great_britain,exact,Great Britain,,1.067
+greece,exact,Greece,,0.64
+green,exact,Green,,0.661
+green_beans,exact,Green beans,,1.067
+green_leaves,exact,Green leaves,,0.981
+greeting,exact,greeting,,0.747
+ground,exact,the ground,,0.661
+grow,exact,Grow.,,0.597
+grown_up,exact,grown up,,0.747
+guess,exact,guess,,0.554
+guest,exact,guest,,0.604
+guidance,exact,guidance,,0.747
+guide,exact,Guide,,0.64
+guinness_book_of_world_records,exact,Guinness Book of World Records,,1.899
+guitar,exact,guitar,,0.704
+gun,exact,Gun.,,0.554
+guy,exact,guy,,0.533
+gymnastics,exact,Gymnastics.,,0.939
+had_better,exact,had better.,,0.832
+halfway,exact,halfway,,0.725
+hamburger,exact,hamburger,,0.768
+hamster,exact,hamster,,0.747
+handbag,exact,handbag,,0.789
+handsome,exact,Handsome.,,0.747
+handwriting,exact,handwriting,,1.067
+hang_out,exact,Hang out.,,0.768
+happening,exact,Happening.,,0.789
+happily,exact,Happily.,,0.725
+happiness,exact,Happiness.,,0.832
+happy,exact,Happy,,0.619
+happy_birthday,exact,Happy Birthday.,,1.109
+happy_chinese_new_year,exact,Happy Chinese New Year.,,1.536
+hardly,exact,Hardly.,,0.683
+hardship,exact,hardship,,0.789
+harmless,exact,harmless,,0.725
+harvest,exact,Harvest,,0.747
+has,exact,has,,0.576
+hate,exact,Hate.,,0.579
+haunt,exact,Haunt.,,0.619
+have,exact,Have,,0.53
+have_a_good_time,exact,Have a good time.,,1.195
+have_a_high_fever,exact,Have a high fever.,,1.365
+have_a_look,exact,Have a look.,,0.789
+have_a_try,exact,Have a try.,,0.917
+hawaii,exact,Hawaii,,0.768
+head,exact,head,,0.53
+head_coach,exact,Head coach,,0.917
+head_teacher,exact,Head teacher,,1.045
+headache,exact,headache,,0.725
+headmaster,exact,Headmaster,,0.811
+headphones,exact,headphones,,0.875
+health,exact,Health,,0.576
+healthcare,exact,healthcare,,0.747
+healthy,exact,healthy,,0.704
+heart_and_soul,exact,Heart and soul,,0.917
+heat,exact,Heat,,0.579
+heating,exact,heating,,0.725
+heavy,exact,Heavy.,,0.533
+height,exact,Height,,0.554
+hello,exact,Hello,,0.64
+helmet,exact,helmet,,0.683
+helpful,exact,helpful,,0.683
+helpless,exact,Helpless.,,0.789
+here,exact,here,,0.554
+here_you_are,exact,Here you are.,,1.024
+heritage,exact,Heritage,,0.875
+hers,exact,hers,,0.619
+herself,exact,herself.,,0.768
+hey,exact,Hey,,0.53
+hi,exact,Hi,,0.554
+hide,exact,Hide.,,0.597
+hiding,exact,Hiding.,,0.683
+high_five,exact,high five,,0.939
+high_heeled,exact,High Heeled,,0.811
+high_school,exact,High school.,,0.853
+high_speed,exact,High speed,,0.832
+high_speed_train,exact,High speed train,,1.237
+highlight,exact,highlight,,0.789
+highway,exact,highway,,0.683
+hike,exact,Hike,,0.576
+hiking,exact,hiking,,0.683
+him,exact,him.,,0.508
+himself,exact,himself.,,0.789
+his,exact,his,,0.576
+historian,exact,Historian,,0.917
+historic,exact,historic,,0.832
+historical,exact,historical,,0.875
+history,exact,history,,0.725
+hit,exact,Hit.,,0.53
+hold,exact,Hold.,,0.64
+hold_on_to,exact,Hold on to,,1.003
+holiday,exact,holiday,,0.704
+home,exact,home,,0.619
+homeless,exact,homeless,,0.725
+hometown,exact,hometown,,0.811
+homework,exact,homework,,0.747
+honest,exact,Honest.,,0.661
+honestly,exact,Honestly,,0.747
+honesty,exact,Honesty,,0.725
+honey,exact,Honey,,0.619
+honeybee,exact,Honeybee,,0.768
+hooray,exact,hooray,,0.725
+hopeful,exact,Hopeful,,0.661
+host,exact,host,,0.619
+hostess,exact,Hostess,,0.747
+hot,exact,Hot.,,0.53
+hot_dog,exact,Hot dog.,,0.853
+hot_pot,exact,Hot pot.,,0.747
+hotel,exact,hotel,,0.747
+house,exact,house,,0.597
+house_warming,exact,house warming,,0.96
+housework,exact,Housework,,0.768
+how_are_you_today,exact,How are you today?,,1.216
+how_come,exact,How come?,,0.789
+how_many,exact,How many?,,0.853
+however,exact,"However,",,0.704
+huge,exact,Huge.,,0.554
+human,exact,Human.,,0.725
+humor,exact,humor,,0.619
+humorous,exact,humorous,,0.768
+hunger,exact,hunger,,0.64
+hungry,exact,Hungry,,0.725
+hunt,exact,Hunt.,,0.576
+hunter,exact,Hunter,,0.683
+hurricane,exact,Hurricane,,0.917
+hurried,exact,hurried,,0.64
+hurry,exact,Hurry.,,0.555
+hurt,exact,hurt,,0.579
+husband,exact,husband,,0.725
+hybrid_rice,exact,Hybrid rice,,1.131
+hyde_park,exact,Hyde Park,,0.896
+i_m_hungry,exact,I'm hungry.,,1.024
+ice_cream,exact,ice cream,,0.917
+ice_hockey,exact,Ice hockey,,0.896
+ice_skating,exact,ice skating,,1.003
+idea,exact,idea,,0.704
+ideal,exact,ideal,,0.768
+if,exact,If.,,0.333
+illness,exact,illness,,0.683
+image,exact,image,,0.619
+imaginative,exact,imaginative,,1.173
+imagine,exact,Imagine,,0.811
+imitation,exact,imitation,,0.981
+immobile,exact,immobile,,0.789
+impatient,exact,Impatient,,0.939
+imperfect,exact,imperfect.,,0.875
+impolite,exact,impolite.,,0.832
+impolitely,exact,impolitely.,,0.917
+importance,exact,importance,,0.917
+important,exact,important,,0.917
+impossible,exact,impossible,,0.832
+impressed,exact,impressed,,0.789
+improvement,exact,improvement,,0.896
+in_a_deep_sleep,exact,in a deep sleep.,,1.173
+in_addition,exact,in addition.,,0.917
+in_fact,exact,"In fact,",,0.747
+in_front_of,exact,in front of,,1.067
+in_need,exact,in need.,,0.747
+in_one_way_or_another,exact,in one way or another.,,1.536
+in_order,exact,in order.,,0.747
+in_order_to,exact,in order to,,0.96
+in_peace,exact,in peace.,,0.768
+in_practice,exact,in practice.,,0.917
+in_short,exact,in short.,,0.747
+in_the_end,exact,in the end.,,0.768
+in_the_fields,exact,in the fields.,,0.917
+in_the_near_future,exact,in the near future.,,1.429
+in_the_past,exact,in the past.,,0.853
+in_the_playground,exact,in the playground.,,1.152
+in_time,exact,in time.,,0.832
+include,exact,include,,0.725
+including,exact,including,,0.939
+incomplete,exact,incomplete,,1.024
+inconvenient,exact,inconvenient,,1.152
+incorrect,exact,incorrect,,0.811
+increase,exact,increase,,0.789
+incredible,exact,incredible,,0.875
+indeed,exact,Indeed.,,0.768
+independence,exact,Independence,,1.067
+independent,exact,independent,,1.067
+independently,exact,independently.,,1.216
+india,exact,India.,,0.661
+indigo,exact,Indigo,,0.725
+indirect,exact,indirect.,,0.917
+industry,exact,industry,,0.811
+infer,exact,Infer.,,0.747
+influence,exact,influence,,0.853
+informal,exact,informal,,0.789
+information,exact,information,,0.981
+inner_mongolia,exact,Inner Mongolia,,1.237
+insect,exact,insect,,0.768
+inside,exact,Inside,,0.789
+insider,exact,insider,,0.789
+insist,exact,insist,,0.725
+inspire,exact,inspire,,0.789
+instead,exact,Instead,,0.725
+instruction,exact,instruction,,0.832
+instrument,exact,instrument,,0.875
+intelligent,exact,intelligent,,1.003
+interest,exact,interest,,0.768
+interested,exact,Interested.,,1.045
+interesting,exact,Interesting.,,0.981
+international,exact,International,,1.024
+internet,exact,Internet,,0.768
+interview,exact,interview,,0.789
+interviewer,exact,interviewer,,0.96
+introduce,exact,Introduce.,,1.003
+introduction,exact,introduction,,0.939
+invent,exact,invent,,0.725
+invention,exact,invention,,0.811
+inventor,exact,inventor,,0.811
+invitation,exact,invitation,,0.981
+invite,exact,invite,,0.725
+involve,exact,Involve.,,0.725
+iron_clothes,exact,Iron Clothes,,1.173
+irony,exact,irony,,0.747
+is,exact,is,,0.434
+island,exact,Island,,0.725
+it,exact,It,,0.333
+italian,exact,Italian,,0.832
+italy,exact,Italy,,0.683
+itself,exact,itself.,,0.712
+jacket,exact,jacket,,0.683
+jamaica,exact,Jamaica,,0.747
+january,exact,January,,0.768
+jasmine,exact,Jasmine,,0.747
+jazz,exact,jazz,,0.619
+jeep,exact,Jeep.,,0.53
+job,exact,Job,,0.554
+join,exact,Join.,,0.576
+join_the_club,exact,Join the club.,,1.045
+joke,exact,Joke.,,0.508
+journal,exact,Journal,,0.64
+journalist,exact,journalist,,0.811
+journey,exact,Journey,,0.661
+joy,exact,Joy.,,0.554
+joyful,exact,joyful,,0.683
+judge,exact,Judge,,0.604
+juice,exact,juice,,0.619
+juicy,exact,Juicy.,,0.704
+july,exact,July,,0.661
+jump,exact,Jump.,,0.558
+jump_high,exact,Jump high.,,0.896
+jump_rope,exact,Jump rope.,,0.853
+jumper,exact,jumper,,0.64
+june,exact,June.,,0.576
+junior,exact,Junior.,,0.683
+junk,exact,Junk.,,0.508
+junk_food,exact,junk food,,0.875
+just,exact,Just,,0.619
+kangaroo,exact,Kangaroo,,0.768
+keep_away_from,exact,Keep away from,,1.173
+keep_in_touch,exact,Keep in touch.,,1.152
+keep_up_with,exact,Keep up with,,0.939
+kenya,exact,Kenya,,0.64
+keyboard,exact,keyboard,,0.733
+keyword,exact,keyword,,0.725
+kg,exact,KG,,0.768
+kid,exact,Kid,,0.576
+kilo,exact,Kilo,,0.661
+kilogram,exact,kilogram,,0.896
+kind,exact,Kind,,0.683
+kindness,exact,kindness,,0.939
+king,exact,King,,0.554
+kingdom,exact,Kingdom,,0.704
+kitchen,exact,kitchen,,0.683
+kite,exact,kite,,0.579
+kitten,exact,kitten,,0.683
+knowledge,exact,Knowledge,,0.704
+knowledgeable,exact,knowledgeable,,0.832
+koala,exact,koala,,0.747
+kung_fu,exact,Kung Fu,,0.832
+lab,exact,lab,,0.579
+labor_day,exact,Labor Day,,1.067
+laboratory,exact,Laboratory,,0.832
+lady,exact,lady,,0.64
+ladybird,exact,Ladybird,,0.768
+lake,exact,Lake,,0.554
+lamp,exact,lamp,,0.554
+land,exact,land,,0.619
+landfill,exact,landfill,,0.747
+landmark,exact,landmark,,0.811
+landscape,exact,landscape,,0.875
+language,exact,language,,0.832
+lantern,exact,lantern,,0.747
+large,exact,Large,,0.64
+last,exact,last,,0.64
+lastly,exact,Lastly,,0.725
+late,exact,late,,0.597
+lately,exact,lately,,0.683
+later,exact,later,,0.704
+latest,exact,latest,,0.789
+laughter,exact,laughter,,0.747
+launch,exact,launch,,0.768
+lawyer,exact,Lawyer,,0.619
+lay,exact,Lay,,0.554
+laziness,exact,laziness,,0.853
+lazy,exact,Lazy,,0.683
+lead,exact,Lead,,0.597
+leader,exact,leader,,0.661
+leadership,exact,leadership,,0.789
+leading,exact,leading,,0.661
+leaf,exact,Leaf.,,0.554
+learner,exact,learner,,0.619
+least,exact,least,,0.64
+lecture,exact,lecture,,0.725
+left,exact,Left.,,0.576
+leg,exact,leg,,0.597
+lemon,exact,Lemon,,0.661
+lend,exact,LEND,,0.661
+less,exact,less,,0.555
+lesson,exact,a lesson,,0.661
+let,exact,Let,,0.53
+letter,exact,letter,,0.64
+level,exact,Level.,,0.597
+liberation,exact,Liberation,,0.917
+librarian,exact,Librarian,,1.003
+library,exact,library,,0.853
+library_card,exact,library card,,1.216
+license,exact,license,,0.789
+lick,exact,lick,,0.458
+life,exact,life,,0.512
+life_jacket,exact,life jacket,,1.067
+lifelong,exact,lifelong,,0.853
+lifestyle,exact,lifestyle,,0.875
+lifetime,exact,Lifetime,,0.917
+lift,exact,Lift.,,0.597
+light,exact,light,,0.597
+light_bulb,exact,light bulb,,0.853
+like,exact,like,,0.554
+likely,exact,likely,,0.725
+limit,exact,limit,,0.64
+line,exact,line.,,0.619
+lion,exact,Lion.,,0.661
+lion_dance,exact,Lion dance,,1.003
+list,exact,list,,0.597
+listen,exact,Listen,,0.661
+literary,exact,literary,,0.832
+literature,exact,literature,,0.811
+litter,exact,litter,,0.597
+little,exact,little,,0.64
+little_by_little,exact,Little by little.,,1.344
+lively,exact,lively,,0.683
+living,exact,living,,0.661
+lizard,exact,Lizard,,0.661
+local,exact,Local,,0.704
+locate,exact,locate,,0.768
+location,exact,location,,0.896
+lockable,exact,Lockable.,,0.704
+london,exact,London,,0.683
+loneliness,exact,loneliness,,0.875
+lonely,exact,lonely,,0.661
+long,exact,long,,0.597
+long_march,exact,Long March,,1.003
+long_term,exact,Long term,,0.853
+look,exact,Look.,,0.508
+look_after,exact,Look after.,,0.896
+look_at,exact,Look at,,0.683
+look_for,exact,look for,,0.704
+look_forward_to,exact,Look forward to,,1.131
+lose,exact,lose,,0.64
+loss,exact,loss,,0.533
+lost,exact,lost,,0.597
+lot,exact,lot,,0.576
+lots_of,exact,Lots of,,0.896
+lottery,exact,Lottery,,0.704
+loud,exact,Loud,,0.64
+loudly,exact,loudly,,0.725
+love,exact,Love.,,0.554
+lovely,exact,Lovely.,,0.661
+low,exact,low,,0.576
+low_fat,exact,low fat.,,0.789
+low_price,exact,low price,,1.024
+luck,exact,luck,,0.483
+luckily,exact,Luckily,,0.704
+lucky,exact,Lucky.,,0.64
+lunch,exact,lunch,,0.661
+lunchtime,exact,lunchtime,,0.917
+machine,exact,machine,,0.725
+machine_gun,exact,machine gun,,0.96
+machinery,exact,machinery,,0.853
+mad,exact,mad,,0.597
+madam,exact,Madam.,,0.683
+magazine,exact,magazine,,0.853
+magic,exact,Magic,,0.704
+magical,exact,Magical,,0.789
+mainly,exact,Mainly.,,0.661
+make_a_decision,exact,Make a decision.,,1.216
+make_fun_of,exact,Make fun of,,1.152
+make_progress,exact,Make progress.,,1.088
+make_sure,exact,Make sure,,0.768
+make_use_of,exact,Make use of,,1.152
+maker,exact,The Maker,,0.683
+malaysia,exact,Malaysia,,0.789
+manage,exact,manage,,0.768
+management,exact,management,,0.896
+manager,exact,manager,,0.747
+manufacture,exact,manufacture,,1.088
+march_of_the_volunteers,exact,March of the Volunteers,,1.621
+mark,exact,Mark,,0.558
+marker,exact,Marker,,0.661
+market,exact,market,,0.747
+master,exact,Master,,0.725
+match,exact,a match,,0.619
+material,exact,material,,0.896
+maths,exact,Maths,,0.619
+maybe,exact,Maybe.,,0.661
+meaningless,exact,meaningless,,0.811
+meatball,exact,a meatball,,0.768
+medal,exact,The medal.,,0.619
+media,exact,media,,0.768
+medical,exact,medical,,0.704
+medium,exact,medium,,0.789
+meeting,exact,a meeting,,0.747
+memorize,exact,memorize,,1.024
+mental,exact,The mental.,,0.704
+mention,exact,a mention,,0.704
+message,exact,A message.,,0.747
+messy,exact,Messy.,,0.64
+metal,exact,metal,,0.683
+method,exact,method,,0.661
+mid_autumn_festival,exact,Mid-Autumn Festival,,1.451
+middle,exact,middle,,0.619
+midnight,exact,midnight,,0.832
+might,exact,MIGHT,,0.619
+milan,exact,Milan,,0.683
+milestone,exact,milestone,,0.853
+milk,exact,The milk.,,0.576
+million,exact,million,,0.704
+mind,exact,mind,,0.683
+mindset,exact,mindset,,0.811
+minus,exact,minus,,0.704
+minute,exact,minute,,0.683
+mirror,exact,The mirror.,,0.576
+missing,exact,Missing.,,0.704
+mistake,exact,mistake,,0.811
+misunderstand,exact,misunderstand,,1.195
+mix,exact,A mix.,,0.604
+mixed,exact,mixed,,0.608
+mixture,exact,Mixture,,0.725
+mobile,exact,mobile,,0.725
+mobile_phone,exact,mobile phone,,1.003
+mobility,exact,mobility,,0.939
+mode,exact,mode,,0.619
+model,exact,model,,0.619
+modern,exact,Modern,,0.661
+modest,exact,modest,,0.683
+moment,exact,moment,,0.683
+monday,exact,Monday.,,0.704
+monkey,exact,a monkey,,0.704
+monster,exact,monster,,0.725
+month,exact,A month.,,0.576
+monthly,exact,monthly,,0.725
+moon,exact,The moon.,,0.619
+moonlight,exact,moonlight,,0.832
+more_than,exact,more than,,0.789
+moscow,exact,Moscow,,0.725
+mosquito,exact,mosquito,,0.811
+most,exact,Most,,0.64
+mostly,exact,Mostly.,,0.725
+mother,exact,Mother,,0.512
+mother_s_day,exact,Mother's Day.,,1.024
+mother_tongue,exact,Mother tongue,,1.003
+motto,exact,motto,,0.661
+mountain,exact,mountain,,0.768
+mouse,exact,mouse,,0.619
+moved,exact,Moved,,0.683
+movement,exact,movement,,0.768
+movie,exact,The movie.,,0.619
+moving,exact,The moving.,,0.704
+mr,exact,Mr.,,0.704
+mrs,exact,Mrs.,,0.704
+much,exact,much,,0.533
+mud,exact,mud,,0.576
+mum,exact,Mum.,,0.533
+mummy,exact,Mummy.,,0.597
+munich,exact,Munich,,0.597
+muscle,exact,muscle,,0.683
+museum,exact,Museum,,0.896
+music,exact,Music,,0.704
+musical,exact,musical,,0.811
+musician,exact,musician,,0.789
+mutton,exact,A mutton.,,0.683
+my,exact,My,,0.576
+myself,exact,myself.,,0.832
+mysterious,exact,mysterious,,0.939
+mystery,exact,mystery,,0.747
+nation,exact,nation,,0.704
+national,exact,The National,,0.747
+national_anthem,exact,National Anthem,,1.237
+national_day,exact,National Day,,1.088
+national_library_of_china,exact,National Library of China,,1.664
+nationality,exact,nationality,,1.088
+nationally,exact,nationally,,0.811
+native,exact,native,,0.747
+native_language,exact,native language,,1.301
+naturally,exact,naturally,,0.832
+nature,exact,Nature,,0.704
+naughty,exact,naughty,,0.725
+nearby,exact,nearby,,0.811
+nearest,exact,nearest,,0.768
+nearly,exact,Nearly.,,0.661
+necessary,exact,necessary,,0.832
+neck,exact,neck,,0.483
+necklace,exact,Necklace.,,0.704
+negative,exact,negative,,0.811
+neither,exact,Neither.,,0.725
+nervous,exact,nervous,,0.704
+nest,exact,Nest.,,0.597
+never,exact,Never.,,0.597
+new_delhi,exact,New Delhi,,0.832
+new_york,exact,New York.,,0.811
+new_zealand,exact,New Zealand.,,1.024
+next,exact,Next,,0.629
+nice,exact,Nice.,,0.597
+nice_to_meet_you,exact,Nice to meet you.,,1.237
+nickname,exact,nickname,,0.853
+night,exact,night,,0.597
+night_safari,exact,Night Safari,,1.195
+nighttime,exact,Nighttime,,0.853
+no,exact,No.,,0.533
+nobel_prize,exact,Nobel Prize,,1.152
+nobody,exact,Nobody.,,0.704
+noise,exact,noise,,0.619
+noisily,exact,Noisily.,,0.789
+noisy,exact,noisy,,0.683
+non_official,exact,non-official,,0.896
+none,exact,None.,,0.555
+noodle,exact,Noodle,,0.683
+noodles,exact,Noodles,,0.747
+normally,exact,Normally,,0.683
+north,exact,North,,0.583
+north_africa,exact,North Africa,,1.109
+north_america,exact,North America,,1.195
+northern,exact,Northern,,0.704
+nose,exact,nose,,0.619
+not,exact,not,,0.629
+not_only_but_also,exact,not only but also.,,1.493
+not_really,exact,Not really.,,1.003
+note,exact,note,,0.619
+notebook,exact,notebook,,0.768
+nothing,exact,Nothing.,,0.619
+notice,exact,notice,,0.704
+novel,exact,The novel.,,0.661
+novelist,exact,novelist,,0.811
+november,exact,November,,0.789
+now,exact,now,,0.533
+nowadays,exact,Nowadays,,0.875
+numb,exact,Numb.,,0.555
+number,exact,number,,0.619
+nurse,exact,nurse,,0.597
+nursery,exact,nursery,,0.704
+nursing,exact,nursing,,0.725
+object,exact,object,,0.704
+objection,exact,Objection,,0.789
+objective,exact,objective,,0.811
+observe,exact,Observe.,,0.683
+obviously,exact,Obviously.,,0.875
+ocean,exact,ocean,,0.64
+october,exact,October,,0.768
+of_course,exact,Of course.,,0.768
+office,exact,office,,0.661
+officer,exact,Officer,,0.704
+official,exact,official,,0.747
+offline,exact,offline,,0.704
+often,exact,Often,,0.576
+ohio,exact,Ohio,,0.747
+oil,exact,oil,,0.576
+oily,exact,oily,,0.597
+old,exact,old,,0.597
+old_fashioned,exact,Old fashioned,,1.045
+older,exact,older,,0.683
+olympic,exact,Olympic,,0.768
+olympics,exact,Olympics,,0.811
+on_duty,exact,on duty.,,0.917
+on_one_s_own,exact,on one's own.,,1.173
+on_sale,exact,on sale,,0.768
+on_the_other_hand,exact,On the other hand,,1.301
+on_the_playground,exact,on the playground.,,1.195
+on_time,exact,on time.,,0.875
+once,exact,once,,0.576
+one,exact,One.,,0.508
+one_by_one,exact,one by one.,,1.088
+online,exact,online.,,0.661
+only,exact,only,,0.661
+only_if,exact,Only if.,,0.875
+open,exact,open,,0.64
+opening,exact,Opening,,0.725
+operate,exact,operate,,0.747
+operation,exact,operation,,0.896
+operator,exact,operator,,0.853
+opinion,exact,opinion,,0.875
+opposite,exact,opposite,,0.789
+opposition,exact,Opposition,,0.811
+or_else,exact,or else.,,0.808
+orange,exact,orange,,0.725
+oranges,exact,oranges,,0.811
+orchestra,exact,Orchestra,,0.811
+order,exact,Order.,,0.554
+ordinary,exact,Ordinary.,,0.768
+organise,exact,Organise,,0.875
+organization,exact,Organization,,1.237
+ourselves,exact,ourselves,,0.917
+out,exact,out,,0.53
+outdoor,exact,outdoor,,0.725
+outdoors,exact,outdoors,,0.768
+outgoing,exact,outgoing,,0.853
+output,exact,Output,,0.704
+outside,exact,Outside,,0.811
+outstanding,exact,Outstanding.,,1.045
+oven,exact,oven,,0.619
+over,exact,over,,0.619
+over_and_over,exact,over and over.,,1.28
+over_there,exact,over there.,,0.96
+overall,exact,overall,,0.789
+overcoat,exact,overcoat,,0.811
+overcome,exact,overcome,,0.811
+overground,exact,Overground.,,1.024
+overnight,exact,overnight,,0.853
+overreact,exact,overreact.,,0.917
+overseas,exact,overseas,,0.981
+overtake,exact,overtake,,0.875
+ownership,exact,ownership,,0.747
+packaging,exact,packaging,,0.789
+page,exact,page,,0.704
+pain,exact,pain,,0.583
+painful,exact,painful,,0.704
+painfully,exact,Painfully.,,0.725
+paint,exact,paint,,0.654
+painting,exact,painting,,0.725
+palace,exact,Palace,,0.64
+palawan_beach,exact,Palawan Beach,,1.216
+pancake,exact,pancake,,0.789
+panda,exact,panda,,0.619
+panda_house,exact,Panda house,,1.131
+panel,exact,panel,,0.619
+paper_cutting,exact,paper cutting,,1.003
+paraglider,exact,Paraglider,,0.917
+paragliding,exact,Paragliding,,0.981
+pardon,exact,pardon,,0.683
+parent,exact,parent,,0.747
+parental,exact,parental,,0.747
+parents,exact,Parents,,0.747
+paris,exact,Paris,,0.64
+parking,exact,parking,,0.747
+parrot,exact,parrot,,0.619
+particularly,exact,Particularly,,0.96
+partner,exact,partner,,0.683
+party,exact,party,,0.683
+passage,exact,passage,,0.747
+passenger,exact,passenger,,0.939
+passion,exact,passion,,0.661
+passport,exact,passport,,0.768
+password,exact,password,,0.725
+patience,exact,patience,,0.789
+patient,exact,patient,,0.811
+pattern,exact,pattern,,0.661
+pavement,exact,pavement,,0.768
+pay,exact,pay,,0.533
+pay_off,exact,pay off,,0.725
+peace,exact,Peace!,,0.533
+peaceful,exact,Peaceful.,,0.704
+peacefully,exact,peacefully,,0.768
+peanut,exact,Peanut,,0.704
+pencil,exact,pencil,,0.661
+pencil_box,exact,pencil box,,1.088
+pencil_case,exact,Pencil case,,1.045
+penguin,exact,Penguin,,0.704
+penny,exact,Penny,,0.64
+people,exact,people,,0.661
+people_s_liberation_army,exact,People's Liberation Army,,1.643
+people_s_republic_of_china,exact,People's Republic of China,,1.728
+percent,exact,percent,,0.683
+perfect,exact,Perfect.,,0.747
+perfectly,exact,perfectly,,0.853
+performance,exact,performance,,0.832
+perhaps,exact,Perhaps.,,0.704
+period,exact,period,,0.747
+permission,exact,permission,,0.768
+permit,exact,permit,,0.661
+person,exact,person,,0.747
+personal,exact,personal,,0.747
+personality,exact,personality,,1.067
+personally,exact,personally,,0.853
+phone,exact,phone.,,0.576
+photo,exact,photo,,0.725
+photograph,exact,photograph,,0.875
+photographer,exact,photographer,,0.939
+physical,exact,physical,,0.725
+physics,exact,Physics,,0.683
+pianist,exact,pianist,,0.747
+piano,exact,Piano,,0.725
+pick,exact,Pick.,,0.458
+pick_up,exact,Pick up.,,0.704
+picnic,exact,picnic,,0.64
+picture,exact,picture,,0.64
+pigeon,exact,Pigeon,,0.661
+piggy_bank,exact,piggy bank,,0.832
+pilot,exact,pilot,,0.683
+ping_pong,exact,ping pong,,0.747
+pink,exact,pink,,0.483
+pioneer,exact,pioneer,,0.811
+pitiful,exact,pitiful,,0.768
+pity,exact,pity,,0.619
+pizza,exact,pizza,,0.704
+place,exact,Place,,0.619
+placement,exact,placement,,0.832
+plan,exact,plan,,0.558
+plane,exact,plane,,0.619
+planet,exact,planet,,0.661
+plant,exact,plant,,0.597
+plastic,exact,plastic,,0.725
+plate,exact,plate,,0.597
+platform,exact,platform,,0.789
+play,exact,Play,,0.508
+play_basketball,exact,Play basketball.,,1.28
+play_chess,exact,Play chess,,0.853
+play_football,exact,Play football,,0.96
+player,exact,player,,0.619
+playground,exact,playground,,0.875
+playing_field,exact,playing field,,1.088
+playtime,exact,playtime,,0.875
+pleasant,exact,pleasant,,0.704
+please,exact,Please,,0.661
+pleasure,exact,pleasure,,0.661
+plenty,exact,plenty,,0.725
+plot,exact,Plot.,,0.554
+pm,exact,PM,,0.704
+pocket,exact,Pocket.,,0.64
+pocket_money,exact,Pocket money.,,1.088
+poet,exact,Poet,,0.619
+poetry,exact,Poetry,,0.747
+point,exact,point,,0.654
+point_of_view,exact,point of view,,1.003
+poland,exact,Poland,,0.768
+polar_bear,exact,polar bear,,1.003
+police,exact,police,,0.725
+police_officer,exact,Police Officer,,1.301
+police_station,exact,police station,,1.173
+policeman,exact,policeman,,0.896
+policy,exact,policy,,0.768
+polio,exact,polio,,0.683
+polite,exact,polite,,0.704
+politely,exact,politely,,0.768
+pollute,exact,pollute,,0.619
+polluted,exact,polluted,,0.768
+pollution,exact,pollution,,0.789
+pop_music,exact,Pop music,,0.917
+popcorn,exact,popcorn,,0.747
+popular,exact,popular,,0.747
+popularity,exact,popularity,,1.024
+population,exact,Population,,1.024
+porridge,exact,porridge,,0.64
+position,exact,position,,0.747
+positive,exact,positive,,0.789
+possibility,exact,possibility,,1.024
+possible,exact,possible,,0.683
+possibly,exact,possibly,,0.725
+post,exact,Post,,0.619
+post_office,exact,Post Office,,1.067
+postcard,exact,postcard,,0.832
+posthouse,exact,Posthouse,,0.832
+postman,exact,Postman,,0.768
+potato,exact,potato,,0.853
+pound,exact,pound,,0.661
+poverty,exact,poverty,,0.747
+power,exact,Power,,0.619
+powerful,exact,Powerful,,0.725
+practice,exact,practice,,0.768
+praise,exact,praise,,0.64
+precious,exact,Precious,,0.789
+predict,exact,predict,,0.725
+predictable,exact,predictable,,0.896
+prediction,exact,prediction,,0.832
+prefer,exact,Prefer,,0.768
+preparation,exact,Preparation,,1.024
+prepare,exact,prepare,,0.789
+prepared,exact,prepared,,0.853
+present,exact,present,,0.661
+presentation,exact,presentation,,1.131
+president,exact,President,,0.832
+press,exact,press,,0.579
+pressure,exact,pressure,,0.64
+pretend,exact,pretend,,0.853
+pretty,exact,pretty,,0.661
+prevent,exact,prevent,,0.704
+preview,exact,preview,,0.725
+price,exact,price,,0.619
+priceless,exact,priceless,,0.789
+pride,exact,pride,,0.619
+primary,exact,primary,,0.832
+primary_school,exact,primary school,,1.088
+primary_school_teachers,exact,primary school teachers,,1.557
+prime,exact,Prime,,0.64
+prince,exact,Prince,,0.629
+princess,exact,Princess,,0.811
+print,exact,Print,,0.654
+printer,exact,Printer,,0.704
+printing,exact,printing,,0.725
+prison,exact,prison,,0.768
+private,exact,private,,0.704
+prize,exact,prize,,0.619
+probably,exact,Probably.,,0.704
+problem,exact,problem,,0.704
+process,exact,process,,0.789
+produce,exact,produce,,0.896
+producer,exact,producer,,0.917
+product,exact,product,,0.704
+production,exact,Production,,0.789
+productivity,exact,productivity,,0.981
+profession,exact,profession,,0.811
+professional,exact,professional,,1.003
+program,exact,program,,0.747
+programmer,exact,Programmer,,0.875
+progress,exact,progress,,0.811
+project,exact,Project,,0.747
+promise,exact,promise,,0.747
+pronouncement,exact,pronouncement,,1.045
+pronunciation,exact,pronunciation,,1.173
+proper,exact,proper,,0.597
+properly,exact,properly,,0.661
+protect,exact,Protect.,,0.768
+protection,exact,protection,,0.896
+proud,exact,proud,,0.597
+provide,exact,provide,,0.725
+province,exact,Province,,0.747
+public,exact,public,,0.619
+publication,exact,publication,,1.088
+publish,exact,Publish,,0.725
+publish_a_paper,exact,Publish a paper.,,1.323
+pull_up,exact,Pull up.,,0.619
+punctuation,exact,punctuation,,1.067
+punish,exact,Punish,,0.64
+punishment,exact,Punishment,,0.917
+pupil,exact,pupil,,0.661
+purple,exact,Purple,,0.661
+purpose,exact,purpose,,0.768
+push_up,exact,push up,,0.661
+put_away,exact,put away,,0.811
+put_effort_into,exact,put effort into,,1.387
+put_out,exact,put out,,0.725
+put_up,exact,Put up.,,0.661
+puzzle,exact,puzzle,,0.64
+pyramid,exact,Pyramid,,0.811
+quality,exact,quality,,0.725
+quarrel,exact,Quarrel.,,0.597
+quarter,exact,quarter,,0.64
+quarterly,exact,quarterly,,0.661
+queen,exact,Queen,,0.597
+question,exact,Question,,0.683
+quick,exact,Quick.,,0.483
+quickly,exact,Quickly.,,0.683
+quiet,exact,Quiet.,,0.64
+quietly,exact,Quietly.,,0.768
+quietness,exact,Quietness,,0.875
+quilt,exact,quilt,,0.597
+quit,exact,Quit.,,0.53
+quite,exact,Quite.,,0.554
+quite_a_few,exact,Quite a few.,,1.024
+rabbit,exact,rabbit,,0.64
+race,exact,race,,0.619
+radio,exact,radio,,0.747
+railroad,exact,railroad,,0.811
+railway,exact,railway,,0.683
+rainbow,exact,Rainbow,,0.704
+raincoat,exact,raincoat,,0.789
+rainforest,exact,rainforest,,0.896
+rainwater,exact,Rainwater,,0.875
+rainy,exact,Rainy.,,0.619
+raise,exact,raise,,0.597
+rapid,exact,rapid,,0.683
+rapidly,exact,rapidly,,0.789
+rather,exact,Rather,,0.661
+reach,exact,a reach,,0.597
+reader,exact,reader,,0.704
+ready,exact,Ready.,,0.597
+real,exact,real,,0.597
+reality,exact,reality,,0.832
+realize,exact,realize,,0.725
+really,exact,Really,,0.661
+really_and_truly,exact,really and truly,,1.216
+reason,exact,reason,,0.725
+reasonable,exact,reasonable,,0.896
+receive,exact,receive,,0.768
+recent,exact,recent,,0.747
+recently,exact,recently,,0.832
+recite,exact,recite,,0.725
+recognize,exact,Recognize,,0.939
+recommend,exact,recommend,,1.003
+record,exact,record,,0.733
+recyclable,exact,recyclable,,0.981
+recycle,exact,recycle,,0.789
+recycled,exact,recycled,,0.875
+red,exact,Red,,0.597
+red_leaves,exact,Red leaves,,0.896
+red_scarf,exact,Red scarf,,0.832
+reduce,exact,reduce,,0.896
+reflect,exact,reflect,,0.789
+reflection,exact,Reflection,,0.853
+refrigerator,exact,Refrigerator,,1.067
+refuse,exact,refuse,,0.789
+regard,exact,regard,,0.725
+regret,exact,regret,,0.747
+regular,exact,regular,,0.832
+regularly,exact,regularly,,0.896
+reject,exact,reject,,0.768
+relate,exact,relate,,0.704
+relation,exact,relation,,0.832
+relationship,exact,relationship,,1.088
+relative,exact,relative,,0.747
+relax,exact,Relax.,,0.725
+relaxed,exact,relaxed,,0.768
+relaxing,exact,relaxing,,0.789
+remember,exact,Remember,,0.768
+remind,exact,Remind,,0.789
+repair,exact,repair,,0.747
+repairer,exact,Repairer,,0.811
+repeat,exact,Repeat.,,0.725
+replace,exact,Replace.,,0.875
+reply,exact,reply,,0.747
+report,exact,report,,0.747
+reporter,exact,Reporter,,0.768
+represent,exact,Represent.,,0.896
+request,exact,request,,0.789
+require,exact,Require,,0.811
+requirement,exact,requirement,,0.96
+rescue,exact,rescue,,0.704
+research,exact,research,,0.853
+researcher,exact,researcher,,0.853
+resolution,exact,resolution,,0.96
+resource,exact,resource,,0.789
+respect,exact,Respect.,,0.789
+respected,exact,respected,,0.853
+responsibility,exact,responsibility,,1.323
+responsible,exact,responsible,,0.917
+rest,exact,Rest.,,0.619
+restaurant,exact,restaurant,,0.789
+restroom,exact,Restroom,,0.811
+result,exact,result,,0.725
+return,exact,return,,0.811
+reunion,exact,Reunion,,0.939
+reusable,exact,reusable,,0.939
+reuse,exact,reuse,,0.832
+review,exact,review,,0.704
+reward,exact,reward,,0.747
+rice,exact,Rice,,0.576
+rich,exact,Rich.,,0.597
+riches,exact,Riches,,0.704
+riddle,exact,Riddle.,,0.619
+right,exact,Right.,,0.554
+right_after,exact,right after,,0.981
+right_away,exact,right away,,0.811
+right_now,exact,right now,,0.917
+ring,exact,ring,,0.576
+rio,exact,Rio.,,0.597
+rio_de_janeiro,exact,Rio de Janeiro,,1.387
+rise,exact,rise,,0.619
+risk,exact,Risk.,,0.597
+river,exact,River,,0.533
+river_thames,exact,River Thames,,1.067
+road,exact,Road,,0.597
+robot,exact,robot,,0.725
+robotic,exact,Robotic,,0.853
+rock_music,exact,Rock music,,0.939
+rocket,exact,Rocket,,0.704
+roller_coaster,exact,roller coaster,,1.152
+rooster,exact,Rooster,,0.704
+rope,exact,Rope.,,0.597
+rose,exact,Rose,,0.661
+round,exact,Round,,0.683
+routine,exact,routine,,0.789
+rsvp,exact,RSVP,,1.067
+rubbish,exact,rubbish,,0.704
+rugby,exact,Rugby,,0.661
+ruin,exact,Ruin,,0.683
+ruler,exact,ruler,,0.661
+run,exact,Run,,0.533
+run_after,exact,run after,,0.917
+rush,exact,Rush,,0.597
+russia,exact,Russia,,0.583
+russian,exact,Russian,,0.64
+sadness,exact,sadness,,0.747
+safe,exact,Safe.,,0.533
+safety,exact,safety,,0.747
+salad,exact,salad,,0.64
+salt,exact,Salt,,0.583
+salty,exact,Salty,,0.725
+same,exact,same,,0.619
+sample,exact,sample,,0.661
+sandwich,exact,sandwich,,0.853
+satellite,exact,satellite,,0.896
+satisfaction,exact,satisfaction,,1.088
+satisfied,exact,satisfied,,1.003
+satisfy,exact,Satisfy,,0.917
+satisfying,exact,satisfying,,1.088
+saturday,exact,Saturday,,0.789
+sausage,exact,The sausage.,,0.704
+save_up,exact,Save up.,,0.789
+say,exact,say,,0.508
+saying,exact,saying,,0.619
+scared,exact,Scared.,,0.64
+scary,exact,Scary,,0.683
+scene,exact,scene.,,0.558
+scenery,exact,scenery,,0.725
+schedule,exact,schedule,,0.704
+school,exact,school,,0.619
+school_supply,exact,school supply,,1.216
+schoolmate,exact,schoolmate,,0.832
+schoolwork,exact,Schoolwork.,,0.768
+science,exact,Science,,0.661
+scientific,exact,scientific,,0.939
+scientist,exact,scientist,,0.875
+scotland,exact,Scotland,,0.747
+scottish,exact,Scottish,,0.704
+screen,exact,screen,,0.661
+script,exact,The script.,,0.619
+seafood,exact,Seafood.,,0.725
+search,exact,Search,,0.608
+seashell,exact,seashell,,0.725
+season,exact,season,,0.704
+seasonal,exact,Seasonal.,,0.853
+seat,exact,seat,,0.579
+second,exact,Second,,0.704
+secondly,exact,Secondly,,0.789
+secret,exact,secret,,0.725
+secretary,exact,secretary,,0.768
+secretly,exact,secretly,,0.768
+seldom,exact,seldom,,0.661
+selfless,exact,Selfless,,0.725
+send,exact,Send.,,0.633
+senior,exact,Senior,,0.704
+sense,exact,The sense.,,0.576
+sensible,exact,Sensible,,0.725
+sensitive,exact,Sensitive,,0.832
+sentence,exact,a sentence,,0.789
+separate,exact,separate,,0.704
+separation,exact,Separation,,1.024
+september,exact,September,,0.789
+serious,exact,serious,,0.789
+seriously,exact,seriously,,0.896
+servant,exact,Servant,,0.704
+service,exact,service,,0.661
+set_off,exact,the set off.,,0.725
+set_up,exact,set up,,0.725
+seven_wonders_of_the_world,exact,Seven Wonders of the World,,1.621
+several,exact,Several,,0.619
+shake,exact,Shake.,,0.483
+shallow,exact,shallow,,0.597
+shame,exact,Shame.,,0.576
+shameful,exact,shameful,,0.704
+shanghai_oriental_pearl_radio_and_tv_tower,exact,Shanghai Oriental Pearl Radio and TV Tower,,2.816
+shape,exact,shape,,0.508
+share,exact,share,,0.483
+shark,exact,Shark!,,0.483
+shed,exact,shed,,0.555
+shelf,exact,Shelf,,0.533
+shell,exact,Shell,,0.508
+shelter,exact,shelter,,0.661
+shine,exact,Shine.,,0.597
+shiny,exact,Shiny.,,0.64
+shirt,exact,shirt,,0.533
+shoot,exact,Shoot.,,0.533
+shopkeeper,exact,Shopkeeper,,0.747
+shopping,exact,shopping,,0.64
+short,exact,Short.,,0.533
+shortage,exact,shortage,,0.725
+shortcoming,exact,shortcoming,,0.939
+should,exact,should,,0.508
+shoulder,exact,shoulder,,0.704
+shoulder_high,exact,shoulder high,,0.896
+shout,exact,shout,,0.508
+show,exact,show,,0.458
+shut,exact,Shut.,,0.458
+shut_down,exact,Shut down.,,0.789
+shy,exact,Shy.,,0.508
+shyness,exact,shyness,,0.661
+sick,exact,Sick.,,0.454
+sickness,exact,Sickness,,0.725
+side,exact,side,,0.619
+sidewalk,exact,sidewalk,,0.789
+signal,exact,signal,,0.683
+silence,exact,Silence,,0.725
+silent,exact,Silent,,0.704
+silken,exact,Silken,,0.704
+silkworm,exact,Silkworm,,0.832
+silky,exact,Silky,,0.704
+silly,exact,Silly,,0.555
+silver,exact,Silver,,0.597
+similar,exact,similar,,0.64
+similarity,exact,similarity,,1.003
+simple,exact,Simple.,,0.704
+simply,exact,simply,,0.725
+since,exact,since,,0.597
+sing,exact,Sing!,,0.555
+sing_and_dance,exact,Sing and dance.,,0.939
+singapore,exact,Singapore,,0.789
+singer,exact,Singer.,,0.555
+single,exact,single,,0.64
+singly,exact,singly,,0.64
+sister,exact,Sister,,0.725
+sit_up,exact,Sit up.,,0.747
+site,exact,Site,,0.576
+situation,exact,situation,,1.024
+size,exact,size,,0.661
+skate,exact,Skate.,,0.64
+skateboard,exact,skateboard,,0.811
+skater,exact,Skater,,0.725
+skiing,exact,Skiing.,,0.683
+skill,exact,skill,,0.576
+skin,exact,skin,,0.555
+skip,exact,Skip.,,0.508
+sky,exact,Sky,,0.576
+sled,exact,Sled.,,0.576
+sleep,exact,Sleep.,,0.583
+sleepy,exact,Sleepy.,,0.704
+slim,exact,Slim,,0.576
+slip,exact,Slip.,,0.533
+slow,exact,slow,,0.576
+slowly,exact,Slowly.,,0.725
+small,exact,Small.,,0.597
+smart,exact,Smart.,,0.619
+smart_education_of_china,exact,Smart education of China,,1.856
+smartphone,exact,Smartphone.,,0.811
+smell,exact,Smell.,,0.555
+smiling,exact,smiling,,0.747
+smoke,exact,smoke,,0.619
+smoker,exact,Smoker,,0.747
+smoking,exact,smoking,,0.747
+smooth,exact,smooth,,0.704
+snake,exact,Snake,,0.576
+snow,exact,Snow,,0.555
+snowball,exact,Snowball,,0.768
+snowman,exact,Snowman,,0.704
+snowy,exact,Snowy.,,0.64
+so,exact,So,,0.508
+sociable,exact,sociable,,0.789
+social,exact,Social,,0.704
+social_media,exact,Social media,,1.216
+society,exact,Society,,0.832
+sofa,exact,sofa,,0.661
+soft_drink,exact,soft drink,,0.939
+soften,exact,Soften.,,0.661
+soil,exact,soil,,0.576
+solar,exact,solar,,0.64
+solar_term,exact,solar term,,1.173
+soldier,exact,Soldier,,0.725
+solution,exact,solution,,0.768
+solve,exact,Solve.,,0.558
+somebody,exact,somebody,,0.704
+someday,exact,Someday.,,0.704
+someone,exact,Someone,,0.661
+something,exact,Something.,,0.661
+sometime,exact,sometime,,0.896
+sometimes,exact,Sometimes,,0.896
+somewhere,exact,Somewhere,,0.704
+songwriter,exact,songwriter,,0.811
+soon,exact,Soon.,,0.597
+sorbonne_university,exact,Sorbonne University,,1.472
+sorry,exact,Sorry.,,0.576
+sort,exact,Sort.,,0.555
+sound,exact,sound,,0.661
+south,exact,South,,0.508
+southern,exact,Southern,,0.633
+space_capsule,exact,Space capsule,,1.195
+spaceship,exact,The spaceship.,,0.768
+spacesuit,exact,A spacesuit.,,0.832
+spain,exact,Spain,,0.619
+spanish,exact,Spanish,,0.704
+spare,exact,spare,,0.555
+speak,exact,Speak.,,0.579
+speaker,exact,speaker,,0.704
+special,exact,special,,0.661
+speech,exact,The speech.,,0.661
+spend,exact,spend,,0.661
+spicy,exact,Spicy,,0.733
+spider,exact,spider,,0.64
+spirit,exact,Spirit,,0.661
+spoken,exact,spoken,,0.725
+spoon,exact,spoon,,0.64
+sport,exact,sport,,0.608
+sporty,exact,Sporty,,0.683
+spread,exact,Spread.,,0.619
+spring,exact,spring,,0.64
+spring_festival,exact,Spring Festival,,1.216
+spring_festival_gala,exact,Spring Festival Gala,,1.621
+square,exact,square,,0.619
+stadium,exact,Stadium,,0.768
+stage,exact,stage.,,0.661
+stand,exact,Stand.,,0.64
+standard,exact,standard,,0.704
+start,exact,Start.,,0.619
+start_off,exact,start off,,0.811
+state,exact,State,,0.597
+statement,exact,Statement,,0.811
+station,exact,station,,0.725
+stay,exact,Stay,,0.555
+stay_up,exact,Stay up.,,0.768
+steel,exact,steel,,0.64
+steep,exact,Steep.,,0.558
+stem,exact,STEM,,0.576
+step,exact,Step,,0.554
+step_by_step,exact,Step by step.,,1.131
+step_on,exact,Step on.,,0.768
+stick,exact,Stick.,,0.508
+stick_to,exact,Stick to,,0.768
+sticker,exact,Sticker.,,0.64
+still,exact,Still,,0.576
+stomach,exact,stomach,,0.661
+stomach_ache,exact,stomach ache,,0.96
+stomachache,exact,stomachache,,0.811
+stone,exact,Stone,,0.64
+stonehenge,exact,Stonehenge,,0.981
+storage,exact,Storage,,0.789
+store_up,exact,Store up.,,0.811
+storm,exact,Storm,,0.64
+stormy,exact,Stormy.,,0.704
+story,exact,Story,,0.661
+straight,exact,straight,,0.683
+stranger,exact,stranger,,0.768
+strategy,exact,strategy,,0.832
+strawberry,exact,Strawberry,,0.747
+stream,exact,stream,,0.704
+street,exact,The street.,,0.64
+strength,exact,strength,,0.661
+stress,exact,The stress.,,0.64
+stressful,exact,stressful,,0.747
+strict,exact,Strict.,,0.64
+string,exact,string,,0.64
+stroke,exact,stroke,,0.64
+strong,exact,Strong.,,0.64
+structure,exact,Structure,,0.725
+struggle,exact,struggle,,0.704
+stuck,exact,Stuck.,,0.554
+student,exact,A student.,,0.768
+study,exact,Study,,0.619
+stuff,exact,Stuff.,,0.576
+style,exact,style,,0.608
+stylish,exact,stylish,,0.704
+subject,exact,Subject,,0.768
+subjective,exact,Subjective,,0.832
+subway,exact,Subway,,0.725
+succeed,exact,Succeed.,,0.768
+success,exact,Success.,,0.725
+successful,exact,successful,,0.811
+successfully,exact,successfully,,0.853
+sudden,exact,sudden,,0.64
+sudden_change,exact,sudden change,,1.152
+suddenly,exact,Suddenly,,0.725
+suffering,exact,suffering,,0.725
+sugar,exact,Sugar.,,0.533
+sugary,exact,Sugary,,0.661
+suggest,exact,suggest,,0.747
+suggestion,exact,suggestion,,0.853
+suit,exact,suit,,0.558
+suitable,exact,Suitable.,,0.704
+summary,exact,summary,,0.704
+summer,exact,summer,,0.555
+sunday,exact,Sunday.,,0.704
+sunflower,exact,Sunflower,,0.896
+sunglasses,exact,sunglasses,,0.896
+sunlight,exact,sunlight,,0.704
+sunny,exact,Sunny.,,0.619
+sunrise,exact,sunrise,,0.875
+sunshine,exact,Sunshine,,0.789
+super,exact,Super,,0.64
+superhero,exact,superhero,,1.003
+supermarket,exact,Supermarket,,0.939
+supper,exact,Supper,,0.533
+support,exact,Support.,,0.747
+supporter,exact,supporter,,0.789
+supportive,exact,supportive,,0.832
+suppose,exact,suppose,,0.747
+sure,exact,Sure.,,0.483
+surf,exact,surf,,0.533
+surface,exact,surface,,0.725
+surprise,exact,surprise,,0.811
+surprised,exact,surprised,,0.811
+surprising,exact,surprising.,,0.917
+surroundings,exact,surroundings,,0.981
+survey,exact,survey,,0.661
+survival,exact,Survival,,0.747
+survive,exact,Survive.,,0.725
+survivor,exact,Survivor,,0.747
+sushi,exact,Sushi,,0.64
+swan,exact,Swan.,,0.576
+sweat,exact,sweat,,0.554
+sweater,exact,sweater,,0.64
+swim,exact,swim,,0.576
+swimmer,exact,Swimmer,,0.576
+swimming,exact,swimming,,0.64
+swimsuit,exact,swimsuit,,0.768
+swing,exact,swing,,0.597
+sydney,exact,Sydney,,0.661
+symbol,exact,symbol,,0.619
+system,exact,A system.,,0.725
+t_shirt,exact,t-shirt,,0.768
+table,exact,Table,,0.64
+table_tennis,exact,Table tennis.,,1.131
+tai_chi,exact,Tai Chi,,0.683
+tail,exact,tail,,0.576
+taj_mahal,exact,Taj Mahal,,1.045
+take_a_deep_breath,exact,Take a deep breath.,,1.259
+take_action,exact,Take action.,,0.981
+take_away,exact,Take away.,,0.832
+take_care_of,exact,Take care of.,,1.237
+take_in,exact,Take in.,,0.789
+take_notes,exact,Take notes.,,0.896
+take_out,exact,Take out.,,0.811
+take_part,exact,Take part.,,0.853
+take_part_in,exact,Take part in,,1.131
+take_place,exact,Take place.,,1.003
+take_turns,exact,Take turns.,,1.003
+takeaway,exact,Takeaway,,0.875
+talent,exact,Talent,,0.661
+talented,exact,Talented.,,0.853
+tape,exact,tape,,0.508
+taste,exact,taste,,0.64
+tasty,exact,tasty,,0.768
+taxi,exact,Taxi,,0.725
+teacher,exact,A teacher.,,0.661
+team,exact,team,,0.619
+teammate,exact,Teammate,,0.747
+teamwork,exact,Teamwork,,0.747
+technological,exact,Technological,,1.024
+technologist,exact,Technologist,,1.024
+technology,exact,technology,,0.981
+teen,exact,Teen.,,0.583
+teenage,exact,A teenage.,,0.939
+teenager,exact,Teenager,,0.939
+telephone,exact,the telephone,,0.853
+television,exact,television,,0.853
+temperature,exact,temperature,,0.853
+temple,exact,Temple,,0.683
+term,exact,term,,0.619
+terrible,exact,Terrible.,,0.661
+terribly,exact,Terribly.,,0.704
+test,exact,test,,0.619
+text,exact,text,,0.629
+textbook,exact,textbook,,0.725
+thailand,exact,Thailand,,0.768
+thank_you,exact,Thank you.,,0.853
+thanks,exact,Thanks.,,0.597
+thanksgiving,exact,Thanksgiving.,,0.917
+that,exact,That,,0.506
+the_andes,exact,The Andes,,0.896
+the_british_museum,exact,The British Museum,,1.301
+the_communist_party_of_china,exact,The Communist Party of China,,1.835
+the_eiffel_tower,exact,The Eiffel Tower,,1.28
+the_forbidden_city,exact,The Forbidden City,,1.344
+the_globe_theatre,exact,The Globe Theatre,,1.28
+the_golden_tower,exact,The Golden Tower,,1.344
+the_great_pyramid,exact,The Great Pyramid,,1.237
+the_great_wall,exact,The Great Wall,,1.045
+the_international_day_of_friendship,exact,the International Day of Friendship.,,1.856
+the_international_olympic_committee,exact,The International Olympic Committee,,1.963
+the_london_eye,exact,The London Eye,,1.152
+the_medal_of_the_republic,exact,The Medal of the Republic,,1.493
+the_middle_east,exact,The Middle East.,,1.088
+the_national_museum_of_china,exact,The National Museum of China,,1.749
+the_olympic_games,exact,The Olympic Games,,1.237
+the_olympics,exact,the Olympics,,0.896
+the_palace_museum,exact,The Palace Museum,,1.323
+the_red_army,exact,The Red Army,,1.067
+the_silk_road,exact,The Silk Road,,1.131
+the_summer_palace,exact,The summer palace,,1.131
+the_total_amount_of,exact,the total amount of,,1.429
+the_tourist_industry,exact,The tourist industry,,1.493
+the_usa,exact,The USA,,1.088
+them,exact,them,,0.554
+thematic,exact,thematic,,0.811
+themselves,exact,themselves.,,0.853
+then,exact,Then,,0.576
+there,exact,there,,0.555
+therefore,exact,Therefore,,0.704
+these,exact,these,,0.64
+they,exact,They,,0.458
+thing,exact,Thing.,,0.53
+think,exact,Think.,,0.554
+third,exact,Third.,,0.579
+this,exact,this,,0.53
+those,exact,those,,0.619
+though,exact,though,,0.554
+thousand,exact,thousand,,0.811
+throat,exact,throat,,0.64
+through,exact,through,,0.576
+throughout,exact,throughout,,0.747
+thunder,exact,Thunder,,0.64
+thunderstorm,exact,Thunderstorm,,0.96
+thursday,exact,Thursday.,,0.789
+ticket,exact,ticket,,0.661
+tidiness,exact,tidiness,,0.789
+tiger,exact,Tiger,,0.661
+tight_headband_spell,exact,Tight headband spell,,1.387
+till,exact,Till...,,0.554
+time,exact,time,,0.619
+timetable,exact,timetable,,0.896
+tiny,exact,Tiny.,,0.683
+tip,exact,Tip!,,0.483
+tired,exact,tired,,0.683
+title,exact,title,,0.683
+tivoli_gardens,exact,Tivoli Gardens,,1.28
+to_begin_with,exact,to begin with.,,1.195
+today,exact,today,,0.64
+toe,exact,toe,,0.554
+tofu,exact,Tofu,,0.704
+together,exact,Together.,,0.704
+togetherness,exact,togetherness,,0.896
+toilet,exact,toilet,,0.683
+tokyo,exact,Tokyo,,0.725
+tomato,exact,tomato,,0.768
+tomb,exact,tomb,,0.619
+tomb_sweeping_day,exact,Tomb Sweeping Day,,1.28
+tomorrow,exact,tomorrow,,0.725
+ton,exact,TON!,,0.555
+tone,exact,tone,,0.576
+tonight,exact,tonight.,,0.704
+too_much,exact,Too much.,,0.811
+tooth,exact,Tooth,,0.576
+toothbrush,exact,Toothbrush,,0.853
+topic,exact,topic.,,0.619
+torch,exact,torch,,0.654
+toronto,exact,Toronto,,0.768
+tortoise,exact,Tortoise,,0.747
+total,exact,total,,0.704
+totally,exact,totally,,0.725
+touching,exact,Touching,,0.725
+tour_guide,exact,tour guide,,0.917
+tourist,exact,tourist,,0.725
+towards,exact,Towards,,0.768
+tower,exact,Tower,,0.576
+town,exact,Town,,0.619
+toy,exact,Toy,,0.483
+track,exact,track,,0.554
+trade,exact,Trade,,0.619
+tradition,exact,tradition,,0.832
+traditional,exact,traditional,,0.96
+traditional_chinese_medicine,exact,traditional Chinese medicine,,1.792
+traffic,exact,Traffic,,0.725
+tragedy,exact,tragedy,,0.768
+train,exact,Train,,0.619
+trainer,exact,trainer,,0.661
+training,exact,training,,0.704
+trait,exact,Trait,,0.619
+tram,exact,Tram,,0.555
+translate,exact,translate,,0.896
+translation,exact,translation,,1.067
+translator,exact,Translator,,1.003
+transport,exact,transport,,0.832
+transportation,exact,transportation,,1.259
+travel,exact,travel,,0.64
+travel_guide,exact,Travel Guide,,1.109
+treasure,exact,treasure,,0.704
+treatment,exact,treatment,,0.832
+tree,exact,Tree,,0.555
+trees,exact,trees,,0.683
+trick,exact,Trick.,,0.483
+trickery,exact,trickery,,0.704
+tricky,exact,Tricky.,,0.64
+trip,exact,Trip!,,0.53
+trouble,exact,trouble,,0.64
+troublesome,exact,troublesome,,0.917
+trousers,exact,Trousers,,0.768
+truck,exact,Truck.,,0.53
+true,exact,True.,,0.555
+truly,exact,Truly.,,0.661
+trust,exact,Trust.,,0.619
+truth,exact,truth,,0.619
+truthful,exact,Truthful.,,0.725
+try,exact,Try,,0.597
+try_on,exact,try on,,0.853
+tuesday,exact,Tuesday.,,0.768
+turkey,exact,Turkey,,0.683
+turn,exact,turn,,0.619
+turn_down,exact,Turn down.,,0.896
+turn_into,exact,Turn into,,1.067
+turn_off,exact,Turn off.,,0.832
+turn_on,exact,Turn on.,,0.811
+turn_up,exact,Turn up.,,0.811
+turn_yellow,exact,Turn yellow.,,0.896
+turtle,exact,Turtle,,0.725
+tv,exact,TV,,0.747
+twice,exact,twice,,0.64
+twin,exact,twin,,0.555
+type,exact,type,,0.533
+typical,exact,Typical,,0.725
+typically,exact,Typically,,0.768
+uk,exact,UK,,0.747
+umbrella,exact,umbrella,,0.789
+unable,exact,unable,,0.747
+unbalanced,exact,Unbalanced,,0.917
+unbeaten,exact,unbeaten,,0.896
+unbelievable,exact,Unbelievable.,,0.939
+unchanged,exact,unchanged,,1.088
+uncle,exact,Uncle,,0.661
+uncomfortable,exact,uncomfortable,,0.939
+uncommon,exact,uncommon,,0.939
+uncrowded,exact,uncrowded,,0.917
+under,exact,under,,0.619
+underground,exact,Underground,,1.088
+understand,exact,Understand,,0.981
+understanding,exact,understanding,,1.088
+underwater,exact,underwater,,0.917
+uneasy,exact,uneasy,,0.789
+unexpected,exact,unexpected,,1.024
+unfamiliar,exact,unfamiliar,,1.067
+unfold,exact,unfold,,0.811
+unforgettable,exact,Unforgettable,,1.024
+unfortunate,exact,unfortunate,,1.109
+unfriendly,exact,unfriendly,,0.96
+unhappily,exact,unhappily,,0.832
+unhappiness,exact,unhappiness,,0.96
+unhappy,exact,unhappy,,0.832
+unhealthy,exact,unhealthy,,0.832
+uniform,exact,Uniform,,0.896
+unintelligent,exact,unintelligent,,1.045
+union,exact,Union,,0.704
+universe,exact,universe,,0.768
+university,exact,University,,1.024
+unkind,exact,unkind,,0.853
+unless,exact,unless,,0.704
+unluckily,exact,Unluckily,,0.853
+unlucky,exact,unlucky,,0.768
+unnecessary,exact,unnecessary,,1.088
+unsafe,exact,unsafe,,0.832
+until,exact,until,,0.725
+unusual,exact,unusual,,0.917
+unusually,exact,unusually,,0.96
+unwilling,exact,unwilling,,0.875
+up_to,exact,up to,,0.704
+up_to_date,exact,up to date.,,0.853
+updated,exact,updated,,0.875
+upload,exact,Upload,,0.683
+upon,exact,Upon.,,0.64
+ups_and_downs,exact,ups and downs.,,1.152
+urban,exact,Urban,,0.64
+usa,exact,USA,,0.917
+useful,exact,useful,,0.704
+usefully,exact,usefully.,,0.704
+useless,exact,useless,,0.725
+usual,exact,usual,,0.725
+usually,exact,Usually.,,0.832
+vacation,exact,vacation,,0.917
+vaccine,exact,vaccine.,,0.789
+valley,exact,Valley,,0.597
+valuable,exact,valuable,,0.853
+value,exact,value.,,0.661
+vegetable,exact,vegetable,,0.853
+vegetarian,exact,vegetarian,,1.088
+venice,exact,Venice,,0.64
+very,exact,Very,,0.597
+victory,exact,victory,,0.747
+video,exact,video.,,0.64
+vienna,exact,Vienna,,0.661
+view,exact,View,,0.458
+viewer,exact,Viewer,,0.533
+viking_ship_museum,exact,Viking Ship Museum,,1.472
+village,exact,village,,0.661
+villager,exact,Villager,,0.704
+violin,exact,violin,,0.768
+violinist,exact,violinist,,0.896
+viral,exact,viral,,0.661
+virus,exact,virus,,0.725
+visit,exact,Visit,,0.64
+visitor,exact,visitor,,0.725
+vocabulary,exact,Vocabulary,,1.131
+voice,exact,voice,,0.619
+voluntary,exact,Voluntary,,0.789
+volunteer,exact,volunteer,,0.875
+vote,exact,vote,,0.597
+wait,exact,Wait.,,0.555
+waiter,exact,waiter,,0.661
+waitress,exact,Waitress,,0.725
+wake,exact,Wake.,,0.508
+wallet,exact,wallet,,0.597
+wallpaper,exact,wallpaper,,0.853
+want,exact,Want,,0.576
+was,exact,was,,0.508
+wash_away,exact,wash away,,0.811
+washing_machine,exact,washing machine,,1.131
+washroom,exact,washroom,,0.747
+waste,exact,waste,,0.64
+watch,exact,watch,,0.579
+watch_out,exact,watch out,,0.768
+water,exact,water,,0.683
+water_splashing_festival,exact,Water Splashing Festival,,1.6
+watermelon,exact,Watermelon,,0.939
+wave,exact,wave,,0.533
+wavy,exact,Wavy,,0.576
+wealthy,exact,wealthy,,0.725
+wear_out,exact,Wear out.,,0.853
+weather,exact,weather,,0.64
+website,exact,website,,0.789
+wednesday,exact,Wednesday,,0.747
+week,exact,week,,0.53
+weekday,exact,weekday,,0.704
+weekend,exact,weekend,,0.811
+weekly,exact,weekly,,0.704
+welcome,exact,Welcome.,,0.725
+well_behaved,exact,well behaved,,0.917
+well_built,exact,Well built.,,0.832
+well_kept,exact,Well kept.,,0.853
+well_known,exact,well known.,,0.789
+wellington,exact,Wellington,,0.853
+west,exact,West,,0.583
+western,exact,Western,,0.704
+westerner,exact,Westerner,,0.704
+wet,exact,Wet.,,0.508
+what,exact,What?,,0.483
+what_a_pity,exact,What a pity.,,1.067
+what_s_more,exact,What's more?,,0.875
+whatever,exact,whatever,,0.725
+when,exact,When,,0.458
+whenever,exact,whenever,,0.725
+which,exact,Which,,0.533
+while,exact,while,,0.558
+whisper,exact,Whisper,,0.64
+white,exact,white,,0.555
+whoever,exact,Whoever,,0.64
+widely,exact,widely,,0.661
+wild,exact,wild,,0.619
+wildlife,exact,wildlife,,0.811
+will,exact,will,,0.554
+win,exact,Win,,0.533
+wind,exact,wind,,0.619
+windless,exact,Windless.,,0.768
+window,exact,window,,0.683
+wing,exact,wing,,0.555
+wingless,exact,wingless,,0.683
+winner,exact,winner,,0.576
+winter,exact,winter,,0.661
+wireless,exact,Wireless,,0.789
+wisdom,exact,Wisdom.,,0.725
+wise,exact,wise,,0.64
+wisely,exact,wisely,,0.747
+wish,exact,Wish,,0.533
+with,exact,with,,0.576
+within,exact,Within,,0.704
+without,exact,without,,0.747
+without_doubt,exact,without doubt.,,0.981
+without_effort,exact,without effort.,,1.024
+wonder,exact,Wonder.,,0.64
+wonderful,exact,Wonderful.,,0.725
+wood,exact,Wood,,0.533
+wooden,exact,wooden,,0.64
+wooden_box,exact,wooden box,,0.896
+word,exact,word,,0.555
+work,exact,Work.,,0.508
+workday,exact,Workday,,0.725
+worker,exact,worker,,0.683
+workplace,exact,Workplace,,0.811
+world,exact,World,,0.619
+world_cup,exact,World Cup,,0.811
+world_war_i,exact,World War I,,1.237
+worldwide,exact,worldwide,,0.811
+worried,exact,worried,,0.619
+worry,exact,worry,,0.555
+worrying,exact,worrying,,0.725
+worse,exact,worse,,0.597
+worst,exact,worst,,0.619
+worth,exact,worth,,0.576
+worthless,exact,worthless,,0.747
+worthy,exact,Worthy.,,0.64
+would_rather,exact,would rather,,0.853
+wound,exact,wound,,0.661
+wounded,exact,Wounded.,,0.725
+writer,exact,writer,,0.683
+wrong,exact,Wrong.,,0.555
+x_ray,exact,x-ray,,0.811
+yakutsk,exact,Yakutsk.,,0.789
+yard,exact,yard,,0.597
+yellow,exact,Yellow,,0.576
+yellow_crane_tower,exact,Yellow Crane Tower,,1.323
+yes,exact,Yes.,,0.576
+yesterday,exact,Yesterday.,,0.853
+yet,exact,Yet.,,0.533
+yogurt,exact,yogurt,,0.704
+you,exact,you,,0.434
+you_re_welcome,exact,You're welcome.,,1.024
+young,exact,Young,,0.576
+younger,exact,younger,,0.64
+yours,exact,yours,,0.597
+yours_truly,exact,yours truly,,1.003
+yourself,exact,yourself.,,0.725
+youth,exact,Youth,,0.576
+youth_day,exact,Youth Day,,0.811
+youthful,exact,Youthful.,,0.704
+yummy,exact,Yummy.,,0.619
+zebra,exact,Zebra,,0.661
+zebra_crossing,exact,Zebra Crossing,,1.173
+zero,exact,zero,,0.597
+zipper,exact,zipper,,0.597
+zodiac,exact,Zodiac,,0.789
+belt,inflection,Belted.,ed,0.579
+brother,inflection,Brothers.,s,0.579
+cheer,inflection,Cheers!,s,0.555
+congratulation,inflection,Congratulations.,s,1.237
+do_the_cleaning,inflection,Do the cleanings.,s,1.067
+fail,inflection,failed,ed,0.576
+fill,inflection,filled,ed,0.53
+film,inflection,Filmed.,ed,0.558
+fire,inflection,fired,ed,0.597
+firm,inflection,Firmed.,ed,0.597
+follow,inflection,Followed.,ed,0.597
+football_match,inflection,Football matching,ing,1.195
+glove,inflection,gloves,s,0.579
+guard,inflection,Guarding.,ing,0.579
+happen,inflection,Happened.,ed,0.661
+have_no_idea,inflection,Have no ideas.,s,1.259
+hill,inflection,Hilled.,ed,0.554
+hole,inflection,hold,d,0.576
+hope,inflection,Hoping,ing,0.508
+hot_air_balloon,inflection,Hot air balloons,s,1.216
+human_being,inflection,Human beings.,s,1.067
+learn,inflection,learned,ed,0.597
+living_room,inflection,living rooms,s,1.003
+mail,inflection,Mailed.,ed,0.555
+packed_lunch,inflection,packed lunches,es,1.045
+pronounce,inflection,pronounced,ed,0.768
+rain,inflection,Rained.,ed,0.583
+remain,inflection,remained,ed,0.725
+remove,inflection,Removes.,s,0.725
+save,inflection,Saved.,ed,0.555
+scare,inflection,Scared.,ed,0.533
+serve,inflection,serving,ing,0.558
+shower,inflection,showers,s,0.555
+sign,inflection,Signed.,ed,0.619
+smile,inflection,smiled,ed,0.64
+sour,inflection,Soured.,ed,0.576
+spell,inflection,spelled,ed,0.533
+suffer,inflection,Suffering.,ing,0.558
+warmly_welcome,inflection,warmly welcomed,ed,1.152
+a_an,other,a slash n,,1.152
+a_m,other,8 Ms,,0.96
+able,other,Abel.,,0.619
+ably,other,Sabley.,,0.597
+accept,other,Except...,,0.683
+accompany,other,a company.,,0.832
+ache,other,like,,0.53
+achieve,other,Achievable.,,0.633
+act,other,like to,,0.508
+act_as,other,Lactors,,0.811
+act_out,other,Lacked out.,,0.811
+actor,other,Active.,,0.64
+add,other,Let's do this.,,0.506
+addressee,other,addressy,,0.768
+addresser,other,Addrescer,,0.768
+affect,other,effect.,,0.661
+afford,other,I forward.,,0.725
+afterschool,other,After school.,,0.917
+age,other,Lage.,,0.64
+aid,other,8.,,0.604
+aim,other,same,,0.554
+air,other,There.,,0.53
+alive,other,a life.,,0.64
+all,other,Holy...,,0.508
+aloud,other,allowed,,0.683
+am,other,let me,,0.408
+amuse,other,I'm Hughes.,,0.789
+another,other,and now that...,,0.587
+ant,other,and,,0.554
+anyplace,other,and it plays.,,0.875
+apart,other,Laporte.,,0.661
+apologise,other,Apologize.,,0.981
+app,other,Lapid.,,0.434
+are,other,Like,,0.383
+argue,other,I'll give...,,0.64
+arm,other,Um,,0.506
+arrive,other,Arise.,,0.704
+art,other,Not,,0.53
+artwork,other,"Ah, Twig.",,0.747
+as,other,Bye.,,0.383
+as_as,other,as it has.,,0.981
+asia,other,later,,0.619
+ask,other,Let's go.,,0.554
+asleep,other,a sleep.,,0.683
+at,other,Let it go.,,0.358
+at_peace,other,That piece.,,0.747
+aunt,other,and,,0.554
+author,other,North a,,0.619
+averagely,other,Averidly.,,0.747
+award,other,I would.,,0.661
+aware,other,Awa-,,0.619
+awful,other,"Aw, Phil.",,0.64
+bad,other,But...,,0.53
+ball,other,both,,0.53
+bamboo,other,to Bamboo.,,0.747
+banana,other,It's been on a...,,0.747
+band,other,Bend.,,0.597
+bangkok,other,Then cook.,,0.725
+bank,other,Thanks.,,0.53
+bar,other,But...,,0.479
+bat,other,But...,,0.479
+bath,other,birthday,,0.479
+bathtub,other,Bastob,,0.747
+bce,other,B.C.E.,,1.003
+bee,other,Be,,0.506
+beep,other,Deep.,,0.506
+beer,other,Be a,,0.554
+behaviour,other,behavior,,0.789
+beidou_navigation_satellite_system,other,Bay do navigation satellite system,,2.219
+beijing_roast_duck,other,Beijing Rose Duck,,1.387
+believable,other,It's believable.,,0.875
+bell,other,built,,0.506
+beyond,other,to be on.,,0.725
+bin,other,been,,0.506
+bird,other,But,,0.576
+bird_s_eye_view,other,Birds Eye View,,1.067
+bird_s_nest,other,Birds nest.,,1.024
+bleed,other,Blade.,,0.597
+block_off,other,block it off.,,0.789
+blouse,other,Blows,,0.64
+board,other,Borted.,,0.53
+bookmark,other,Dick Mark.,,0.725
+bookshelf,other,Book self,,0.754
+bored,other,Borted.,,0.53
+borrow,other,all right,,0.597
+borrower,other,Borrow it.,,0.768
+bowl,other,Bell,,0.597
+brake,other,Break.,,0.579
+brave,other,braised,,0.619
+bread,other,Bredho.,,0.554
+bulb,other,Bellbeat.,,0.533
+bull,other,Build,,0.506
+bus,other,Buzz it.,,0.53
+businesswoman,other,Business women,,1.088
+buy,other,Bye!,,0.53
+by_mistake,other,Bye mistake.,,1.024
+cab,other,tablet,,0.508
+cafe,other,Kathy,,0.704
+cairo,other,Kyru,,0.64
+cake,other,Take a,,0.508
+calligraphy,other,Caligraphy,,0.853
+calm,other,Come.,,0.554
+car,other,cut,,0.554
+car_wash,other,Kerwash,,0.853
+career,other,Korea,,0.704
+caring,other,Tearing,,0.704
+carry,other,Carrie.,,0.64
+cash,other,gosh,,0.619
+cashier,other,Akashia,,0.704
+cat,other,Can't do.,,0.483
+cent,other,Sent.,,0.533
+centre,other,Center,,0.704
+chair,other,Cheers!,,0.483
+chalk,other,Joke.,,0.554
+chat,other,Ciao!,,0.483
+cheaply,other,Cheap play.,,0.725
+cheapness,other,Jeepness,,0.811
+cheep,other,Cheaper.,,0.558
+cheese,other,Jeez.,,0.64
+chess,other,Jess.,,0.576
+chick,other,Check.,,0.483
+choice,other,Joyce,,0.597
+choose,other,Chose.,,0.64
+chopstick,other,and chopstick.,,0.768
+chopsticks,other,and chopsticks.,,0.811
+chore,other,Joe.,,0.454
+city,other,sitting,,0.576
+clerk,other,It's like...,,0.554
+cloth,other,close,,0.576
+coal,other,cold,,0.555
+cock,other,Cook it.,,0.483
+colour,other,color,,0.604
+coloured,other,colored,,0.619
+colourful,other,colorful,,0.747
+colourful_flowers,other,colorful flowers,,1.216
+come_out,other,You come out.,,0.768
+comfort,other,Come fit.,,0.725
+common,other,Coming.,,0.64
+concert,other,Consit.,,0.725
+construct,other,and construct.,,0.832
+cooker,other,cooking,,0.576
+corn,other,Cone.,,0.583
+corridor,other,Corridou,,0.747
+cost,other,coast,,0.654
+cough,other,Coffee,,0.53
+countryside,other,Contraside,,1.088
+course,other,Of course.,,0.619
+courtyard,other,caught dead.,,0.733
+cow,other,count,,0.483
+cowal_highland_gathering,other,Cowell Highland Gathering,,1.515
+crew,other,free,,0.508
+cross,other,Gross.,,0.604
+cultural,other,culture,,0.747
+cup,other,Copy.,,0.458
+cupcake,other,Cup take.,,0.768
+dadu_river,other,Dardu River,,1.024
+dairy,other,Derry,,0.64
+dare,other,Daya,,0.555
+deaf,other,death,,0.53
+deeply,other,Deep play.,,0.683
+deer,other,Dear.,,0.53
+dine,other,Stein,,0.597
+diner,other,Dina,,0.661
+dish,other,this,,0.554
+dog,other,Okay.,,0.579
+door,other,doh,,0.506
+dot,other,.,empty,0.554
+double_ninth_festival,other,Double 9th Festival,,1.472
+drop_out,other,Dropout.,,0.811
+due,other,do,,0.458
+e_card,other,E-code,,0.708
+e_mail,other,email,,0.747
+e_pal,other,Deep health.,,0.683
+each,other,Later.,,0.579
+ear,other,Leah.,,0.483
+ears,other,is,,0.619
+earth,other,No.,,0.508
+east,other,Please don't.,,0.583
+eat,other,late,,0.53
+effort,other,and effort.,,0.619
+egg,other,leg,,0.479
+eggs,other,Exhale.,,0.554
+eight,other,late,,0.554
+eighteen,other,18,,0.704
+eighth,other,Late.,,0.579
+eightieth,other,80th,,0.747
+eighty,other,80,,0.683
+elbow,other,sailboat,,0.64
+eleven,other,11,,0.704
+end,other,and,,0.508
+er,other,that,,0.408
+erase,other,arrays,,0.704
+especial,other,special,,0.725
+eve,other,Ava.,,0.508
+everyday,other,Every day.,,0.896
+excellence,other,Excellent.,,0.811
+except,other,Accept.,,0.725
+express,other,Let's press.,,0.789
+extreme,other,Xtreme,,0.811
+eye,other,light,,0.53
+fair,other,said,,0.555
+fairy,other,Sorry.,,0.64
+fairy_tale,other,fairytale,,1.067
+fall,other,So late.,,0.506
+false,other,Folsky.,,0.619
+fame,other,same,,0.576
+familiar,other,Familia,,0.747
+fan,other,fund,,0.53
+far,other,third,,0.479
+faraway,other,far away,,0.917
+farm,other,Fund.,,0.576
+farmer,other,Summit.,,0.619
+farming,other,Sarming.,,0.661
+farther,other,Father,,0.619
+fast,other,first,,0.619
+fault,other,Felt.,,0.597
+favour,other,favor,,0.597
+favourite,other,favorite,,0.725
+fax,other,Thanks!,,0.579
+feed,other,Fade.,,0.64
+ferry,other,Sorry.,,0.576
+few,other,Feud.,,0.479
+fifteen,other,15,,0.725
+fifteenth,other,15th,,0.789
+fifty,other,50,,0.661
+fine,other,signed,,0.597
+fireman,other,Simon,,0.725
+fish,other,Vishla.,,0.554
+fist,other,VIST,,0.576
+five,other,5.,,0.576
+flash,other,flush,,0.619
+floor,other,float,,0.53
+fog,other,SUG!,,0.579
+folk,other,Soak.,,0.554
+folk_art,other,Fogue art.,,0.811
+fond,other,fund,,0.597
+fool,other,Soon.,,0.576
+foot,other,30.,,0.506
+for,other,third,,0.458
+foreign,other,Thorin,,0.661
+foreigner,other,Thorina,,0.683
+fork,other,So good.,,0.53
+form,other,So I'm...,,0.576
+forty,other,40,,0.725
+forty_five,other,45,,0.96
+four,other,thought,,0.554
+fourteen,other,14,,0.725
+fourth,other,Soath.,,0.576
+france,other,Friends,,0.619
+freezer,other,Freeza.,,0.683
+full,other,Fold.,,0.53
+fur,other,third,,0.554
+gain,other,again,,0.597
+gas,other,guess,,0.576
+gentleman,other,Gentlemen,,0.853
+ghana,other,It's gonna,,0.64
+girl,other,Go!,,0.554
+give,other,Gave film.,,0.483
+give_in,other,given,,0.704
+go_on,other,to go on.,,0.725
+goal,other,Go!,,0.576
+goods,other,Good.,,0.597
+gourd,other,Good.,,0.64
+grade,other,Great.,,0.64
+grammar,other,Grandma.,,0.619
+grape,other,Great.,,0.604
+grass,other,Grasp.,,0.597
+gray,other,It's grey.,,0.597
+greet,other,Great.,,0.576
+grey,other,It's grey.,,0.597
+group,other,Great.,,0.604
+growth,other,Gross,,0.64
+gulf_stream,other,Gulfstream,,0.981
+gym,other,Jim.,,0.53
+habit,other,A bit.,,0.64
+hacker,other,that could,,0.619
+hair,other,hit,,0.576
+half,other,Hoth.,,0.533
+hall,other,Hold it.,,0.533
+hallway,other,whole way,,0.704
+hammer,other,Damnit.,,0.597
+hang,other,Thank you.,,0.579
+hard,other,hurt you,,0.579
+hard_working,other,hardworking,,1.024
+hare,other,hit,,0.576
+harm,other,Time to...,,0.53
+harmful,other,Humsil.,,0.704
+hat,other,hurt,,0.53
+he,other,Sade.,,0.434
+hear,other,here,,0.554
+heart,other,hurt,,0.558
+heartache,other,Hot take.,,0.747
+heavily,other,It's heavy.,,0.725
+heel,other,Sield.,,0.554
+helper,other,help it,,0.64
+hen,other,Hand.,,0.53
+her,other,Head.,,0.434
+hero,other,Tiero,,0.64
+heroine,other,Terruin.,,0.789
+hi_my_name_is_lingling,other,Hi my name is Lingaling.,,1.707
+high,other,Hi,,0.554
+hobby,other,hubby,,0.576
+honour,other,Zone it.,,0.533
+horn,other,Hoenn.,,0.597
+horse,other,Hoist.,,0.597
+hospital,other,of hospital,,0.832
+hospitality,other,of hospitality,,1.088
+hour,other,I wish.,,0.576
+how,other,Hout!,,0.53
+humour,other,humor,,0.619
+hundred,other,100,,0.683
+i,other,light,,0.53
+ice,other,Nice.,,0.554
+ice_skate,other,Icegate,,0.853
+ict,other,liked,,0.554
+icy,other,I see.,,0.661
+ignore,other,Signal.,,0.725
+ill,other,Silt.,,0.506
+ill_treat,other,L-Treat,,0.789
+imbalance,other,in balance,,0.875
+improper,other,in proper,,0.687
+improve,other,in praise.,,0.811
+in,other,Send.,,0.479
+in_shifts,other,in shift.,,0.811
+indoor,other,Thindor.,,0.64
+injure,other,Inja.,,0.64
+inn,other,Send.,,0.479
+inner,other,Senna.,,0.506
+into,other,enter,,0.533
+iq,other,Let's go.,,0.383
+iron,other,I am.,,0.64
+iron_hammer,other,I and Hammer.,,1.045
+its,other,It's a,,0.408
+jam,other,Gem,,0.533
+jeans,other,James,,0.64
+jiaozi,other,Jaya Rosie,,0.917
+jog,other,Jug.,,0.579
+judgement,other,judgment,,0.768
+junky,other,Junkie,,0.64
+keep,other,people,,0.508
+keep_away,other,Keeps away.,,1.173
+keeper,other,Keep it.,,0.619
+key,other,Okay.,,0.483
+kick,other,Keck.,,0.483
+kilometre,other,Kilometer,,0.939
+king_s_cross_station,other,Kings Cross station,,1.365
+km,other,K.M.,,0.747
+knee,other,A nay.,,0.629
+knife,other,Nice.,,0.576
+knock,other,NUC.,,0.533
+know,other,No.,,0.533
+known,other,It's known.,,0.619
+krill,other,Crill,,0.533
+label,other,Slable,,0.661
+labour,other,Labor.,,0.619
+labour_day,other,Labor Day,,1.067
+lack,other,like,,0.508
+lamb,other,Slam,,0.576
+lantern_festival,other,London Festival,,1.259
+laugh,other,Left.,,0.554
+laugh_at,other,Luffet,,0.768
+law,other,Lord,,0.554
+led,other,Lead,,0.554
+let_sb_down,other,Let S be down.,,1.259
+lettuce,other,letters,,0.683
+lie,other,like,,0.576
+lie_in,other,fly in,,0.789
+lightning,other,lighting,,0.747
+live,other,life,,0.576
+liveliness,other,Liveness,,0.875
+lock,other,Look.,,0.483
+loong,other,little,,0.597
+lorry,other,Glory.,,0.597
+luding_bridge,other,looting bridge,,1.173
+lunar,other,Luna,,0.661
+machu_picchu,other,matchy picko,,1.003
+mailman,other,It's mailman.,,0.661
+main,other,It's Maine.,,0.619
+make,other,and make.,,0.533
+make_sense,other,Makes sense.,,0.875
+make_sth_up,other,Make SDH up.,,1.365
+make_up,other,Makeup,,0.768
+malawi,other,Smell are we?,,0.747
+male,other,Mailed.,,0.555
+mall,other,smell,,0.597
+man,other,It's man.,,0.576
+man_made,other,Manmate,,0.789
+mango,other,to mango.,,0.747
+manner,other,It's managed.,,0.597
+many,other,Medi.,,0.619
+maori,other,It's Maori.,,0.661
+march,other,Much.,,0.597
+marry,other,It's Mary.,,0.619
+matter,other,No matter.,,0.661
+maxwell_food_centre,other,Maxwell Food Center,,1.557
+may,other,to make,,0.576
+may_fourth_movement,other,May 4th Movement,,1.301
+me,other,I'm eight.,,0.597
+meal,other,Me as well.,,0.508
+mean,other,It's Maine.,,0.619
+meaning,other,meeting,,0.661
+meaningful,other,The meaning full.,,0.811
+means,other,mains,,0.683
+meat,other,I meet.,,0.533
+medicine,other,Emetson,,0.747
+meet,other,I meet.,,0.533
+melt,other,and melt.,,0.576
+member,other,Remember,,0.661
+memory,other,It's memory.,,0.747
+menu,other,to menu,,0.683
+merlion_park,other,Merlin Park,,1.067
+merry,other,It's Mary.,,0.576
+mess,other,You missed.,,0.555
+metre,other,meter,,0.725
+miaow,other,Meet out.,,0.619
+micro_film,other,microfilmy,,1.28
+mile,other,smile,,0.619
+mine,other,It's mine.,,0.619
+miss,other,A mess.,,0.604
+money,other,Muddy.,,0.619
+mooncake,other,Moon take.,,0.875
+more,other,Am I?,,0.579
+moreover,other,more over,,0.747
+morning,other,Good morning.,,0.704
+mount,other,amount,,0.619
+mouth,other,mouse,,0.597
+movable_type_printing,other,moveable type printing,,1.536
+move,other,Amazing.,,0.533
+ms,other,LMS,,0.661
+mule,other,to Mule.,,0.619
+naadam,other,Nardim.,,0.704
+name,other,It's named.,,0.661
+narrow,other,It's Narrow.,,0.661
+natural,other,in natural,,0.747
+near,other,Nia.,,0.597
+nearer,other,Sneera.,,0.725
+neat,other,and eat them.,,0.558
+need,other,Nate,,0.619
+neighbour,other,neighbor,,0.64
+neighbourhood,other,neighborhood,,0.789
+new,other,and you.,,0.619
+news,other,and news.,,0.704
+news_stand,other,New standard,,1.131
+newspaper,other,News paper.,,0.896
+next_to,other,the next two,,0.811
+nine,other,9,,0.555
+nineteen,other,19,,0.811
+ninety,other,90,,0.768
+ninth,other,9th,,0.64
+noon,other,Soon.,,0.64
+nor,other,No,,0.597
+normal,other,It's normal.,,0.64
+northeast,other,North East,,0.789
+nosebleed,other,No split.,,0.832
+not_any_more,other,Not anymore.,,1.003
+o_clock,other,a clock,,0.64
+octopus,other,Lock to piss.,,0.747
+odd,other,Lord,,0.506
+of,other,Love you.,,0.358
+off,other,Lost.,,0.506
+offer,other,Lothy.,,0.597
+oh,other,load,,0.506
+on,other,Go on.,,0.53
+on_foot,other,on fit.,,0.747
+onion,other,On Ian.,,0.661
+onto,other,on to,,0.64
+opera,other,"Oh, Paris.",,0.64
+or,other,Good.,,0.379
+organisation,other,Organization,,1.237
+organised,other,Organized.,,0.981
+organize,other,Organise,,0.875
+organizer,other,Organiser,,1.067
+ostrich,other,All stretch.,,0.768
+other,other,Nothing.,,0.458
+ottawa,other,October.,,0.683
+ought_to,other,or two,,0.747
+our,other,There we go.,,0.53
+ours,other,hours,,0.64
+owl,other,Ow.,,0.554
+own,other,sound,,0.554
+owner,other,Sony,,0.597
+ox,other,Loxie.,,0.53
+p_m,other,PMs,,1.237
+pack,other,Perkins.,,0.458
+packet,other,Pack it.,,0.661
+painter,other,pain to,,0.747
+pair,other,Pay it.,,0.533
+pal,other,pellet,,0.508
+pale,other,Pailed.,,0.533
+pan,other,pun,,0.533
+pants,other,Pensed.,,0.554
+papa_westray,other,Papar Westray,,1.259
+paper,other,tapered,,0.619
+paragraph,other,Taragrass,,0.768
+park,other,Perky.,,0.508
+pass,other,Phelous Phelous Phelous Phelous Phelous,,0.533
+passer_by,other,Pass a bye.,,0.896
+path,other,Percy.,,0.506
+pe,other,Take.,,0.508
+pea,other,Take.,,0.508
+peach,other,Patreon.,,0.604
+pear,other,Pay it.,,0.533
+pears,other,Pairs,,0.661
+peer,other,Pia.,,0.533
+pen,other,10,,0.483
+pepper,other,tepid,,0.533
+peppery,other,Teppory.,,0.661
+per_cent,other,percent,,0.789
+perform,other,to film.,,0.747
+performer,other,to form it.,,0.704
+peru,other,Terre.,,0.64
+phew,other,Feud.,,0.479
+pie,other,Bye!,,0.554
+piece,other,Peace!,,0.533
+pierce,other,Peace!,,0.619
+pig,other,peg,,0.554
+pigsy,other,Pixie.,,0.725
+pill,other,Tilt,,0.483
+play_ping_pong,other,Plaping pong,,1.088
+pleased,other,Please,,0.747
+pod,other,Party.,,0.458
+poem,other,Toe him.,,0.64
+policewoman,other,Police women.,,1.088
+pond,other,PUNT!,,0.583
+pool,other,Two will.,,0.555
+poor,other,Put,,0.508
+pop,other,Copy.,,0.458
+pork,other,Tokyo,,0.508
+poster,other,Post it.,,0.683
+postwoman,other,post-women,,0.875
+pot,other,Party,,0.53
+pour,other,Good,,0.458
+practise,other,practice,,0.768
+probable,other,probably,,0.725
+programme,other,program,,0.747
+proof,other,praised,,0.604
+prove,other,Praise.,,0.597
+pull,other,Totally.,,0.483
+puppet,other,Pop it.,,0.619
+puppy,other,Tuppy.,,0.597
+queue,other,Cute.,,0.483
+raindrop,other,Range up.,,0.747
+rarely,other,really,,0.619
+rat,other,Rhett,,0.555
+ray,other,rate,,0.579
+realise,other,realize,,0.725
+recall,other,Rico.,,0.768
+recognise,other,Recognize,,0.939
+refer,other,research,,0.704
+relief,other,release,,0.683
+ride,other,Right,,0.533
+robe,other,rope,,0.633
+robots,other,robot,,0.747
+rock,other,Ruck.,,0.458
+role,other,Rode.,,0.558
+role_model,other,row model,,0.875
+roll,other,Road.,,0.558
+rome,other,Rame.,,0.597
+room,other,Rame.,,0.597
+root,other,a route,,0.576
+ropeway,other,Rope way,,0.768
+row,other,Rave.,,0.576
+rubber,other,Rubbish.,,0.533
+rude,other,Road,,0.64
+rule,other,Rail.,,0.597
+run_fast,other,Run first.,,0.875
+sad,other,said,,0.555
+sadden,other,Saden,,0.683
+sale,other,Sailed,,0.508
+saleable,other,Salable.,,0.725
+sand,other,Sunday.,,0.608
+sat,other,That's it.,,0.508
+save_from,other,Save you from,,1.259
+scarf,other,Let's go.,,0.608
+schoolbag,other,School bag.,,0.832
+scissors,other,Assissors.,,0.704
+score,other,Let's go.,,0.576
+sea,other,Save.,,0.508
+seahorse,other,I see horse.,,0.768
+seal,other,See you.,,0.583
+seashore,other,See you soon.,,0.683
+see,other,Save.,,0.508
+see_a_doctor,other,See ya doctor.,,1.067
+seed,other,SADE,,0.583
+sell,other,celled,,0.483
+set,other,That's it.,,0.483
+seven,other,7,,0.64
+seventeen,other,17,,0.96
+seventh,other,7th,,0.683
+seventieth,other,70th,,1.024
+seventy,other,70,,0.768
+shadow,other,Shaddoo,,0.683
+shall,other,Shelled,,0.508
+she,other,See you.,,0.408
+ship,other,Shit.,,0.458
+shock,other,Shotgun.,,0.458
+shoe,other,show,,0.508
+shorts,other,Short.,,0.597
+shyly,other,Shiley,,0.619
+sight,other,Site,,0.576
+sincere,other,Sinceya,,0.725
+sir,other,Suck.,,0.458
+sit,other,That's it.,,0.483
+six,other,The sex.,,0.508
+sixteen,other,16,,0.747
+sixth,other,6th.,,0.558
+sixtieth,other,60th,,0.768
+sixty,other,60,,0.725
+ski,other,Escape,,0.554
+skirt,other,It's good.,,0.604
+sky_wheel,other,Skywheel,,0.853
+snack,other,It's not,,0.576
+so_called,other,so cold,,0.832
+soccer,other,Sucka.,,0.555
+sock,other,So good.,,0.458
+someplace,other,Some place.,,0.789
+son,other,Sunday.,,0.508
+song,other,Sung,,0.555
+sore,other,So,,0.533
+soul,other,So,,0.533
+soup,other,Super,,0.583
+source,other,So...,,0.597
+space,other,in space.,,0.619
+spacewoman,other,Space women,,0.917
+speak_in_a_low_voice,other,Speaking a low voice,,1.472
+specially,other,Especially,,0.725
+speed,other,Spade.,,0.661
+spot,other,The spout.,,0.619
+staff,other,the stuff,,0.597
+stair,other,Stay up.,,0.597
+stamp,other,Stump,,0.619
+star,other,Stuck.,,0.53
+stare,other,Stay up.,,0.597
+stare_at,other,Stay Rutt.,,0.789
+steak,other,Stay cool.,,0.597
+steal,other,steel,,0.64
+store,other,Stood.,,0.508
+strange,other,strained,,1.045
+straw,other,Strolled.,,0.619
+strawberry_jam,other,Strawberry Gem,,1.067
+stressed,other,is dressed.,,0.725
+such,other,As such.,,0.558
+such_as,other,such is,,0.768
+sugar_pill,other,Sugarpill,,0.789
+sweep,other,Sweet.,,0.583
+sweet,other,That's weight.,,0.619
+swoosh,other,Swish,,0.64
+symbolise,other,symbolize,,0.896
+taikonaut,other,Take a note.,,0.853
+take_lesson,other,Take a lesson.,,1.109
+tale,other,tail,,0.576
+tall,other,Totally.,,0.533
+task,other,to ask,,0.654
+tea,other,See,,0.533
+teach,other,Let's eat.,,0.654
+teachers_day,other,Teacher's Day,,1.024
+tear,other,Tia.,,0.554
+tell,other,Tailed,,0.53
+ten,other,10,,0.555
+tennis,other,10 is,,0.704
+tent,other,10.,,0.597
+tenth,other,10th,,0.554
+than,other,Then,,0.487
+thankful,other,Thanks for watching.,,0.683
+thaw,other,So,,0.53
+the,other,that,,0.358
+the_kawhia_kai_festival,other,The Kohia Kai Festival,,1.557
+theatre,other,theater,,0.768
+their,other,there,,0.434
+theirs,other,There's,,0.661
+theme,other,same,,0.597
+thick,other,Second.,,0.479
+thin,other,Sin.,,0.53
+thirsty,other,Thursday.,,0.789
+thirteen,other,13,,0.768
+thirteenth,other,13th,,0.789
+thirty,other,30,,0.725
+three,other,3,,0.576
+throw,other,throat,,0.619
+thumb,other,Stumb,,0.53
+tian_anmen_square_complex,other,Tiananmen Square Complex,,1.707
+tick_tock,other,TikTok,,0.747
+tidy,other,SIDI,,0.661
+tie,other,tight,,0.576
+tire,other,Tyre.,,0.619
+tireless,other,Tylus,,0.768
+to,other,Two,,0.483
+to_one_s_surprise,other,to one surprise.,,1.344
+tongue,other,Tung,,0.554
+too,other,2,,0.508
+tool,other,2.,,0.597
+toothache,other,Too thick.,,0.789
+top,other,Stop it.,,0.483
+touch,other,Search.,,0.554
+touched,other,Touching.,,0.579
+tour,other,to a,,0.53
+trader,other,Traitor,,0.661
+traffic_jam,other,Traffic Gem,,1.003
+traveller,other,Traveler,,0.704
+treat,other,Dreat.,,0.629
+trucker,other,Drucker,,0.661
+trunk,other,Shrunk,,0.597
+turpan,other,chirpan,,0.747
+twelfth,other,12th,,0.661
+twelve,other,12,,0.597
+twentieth,other,20th,,0.768
+twenty,other,20.,,0.661
+two,other,2,,0.508
+ugly,other,Suggly.,,0.64
+un,other,QN,,0.683
+unfair,other,on sale,,0.768
+unlike,other,sunlight,,0.725
+up,other,Love you.,,0.429
+upset,other,opposite,,0.661
+upward,other,Lockwood.,,0.64
+urgh,other,Okay.,,0.508
+us,other,No.,,0.53
+use,other,Yes,,0.576
+van,other,then,,0.555
+vet,other,that,,0.506
+volleyball,other,Volible.,,0.768
+vr,other,See ya!,,0.619
+wag,other,work,,0.597
+walk,other,Work.,,0.554
+wall,other,was,,0.533
+war,other,What?,,0.53
+warm,other,One.,,0.608
+warmth,other,Womps,,0.619
+warn,other,WON'T,,0.608
+warsaw,other,What's up?,,0.725
+wash,other,Wush.,,0.554
+waterfall,other,What a fool.,,0.747
+way,other,wait,,0.483
+we,other,Wait.,,0.458
+weak,other,week,,0.53
+weakly,other,weekly,,0.704
+wealth,other,Well soon.,,0.533
+wear,other,with,,0.576
+weigh,other,wait,,0.483
+weight,other,Wait.,,0.555
+whale,other,Wailed,,0.537
+wheat,other,Wait.,,0.554
+wheel,other,We'll,,0.508
+where,other,with,,0.576
+whether,other,weather,,0.64
+who,other,Two,,0.554
+whole,other,hold,,0.576
+whom,other,Tamed.,,0.597
+whose,other,Who's,,0.597
+why,other,white,,0.558
+wide,other,white,,0.597
+wife,other,Wice.,,0.576
+wiltshire,other,Wilcher,,0.683
+wind_bell,other,Windbell,,0.789
+windy,other,Wendy,,0.661
+wolf,other,Wilson,,0.555
+woman,other,Women,,0.619
+woodenly,other,Wood and lay.,,0.725
+woof,other,waste,,0.576
+woollen,other,Willing.,,0.64
+would,other,Wood,,0.533
+write,other,Right.,,0.554
+write_down,other,Right down.,,0.939
+yeah,other,Yes.,,0.508
+year,other,Yeah.,,0.597
+your,other,You're...,,0.458
+among,trailing,Amongst,st,0.562
+at_least,trailing,at least a,a,0.853
+bake,trailing,Baker,r,0.506
+bed,trailing,Bedoule,oule,0.479
+born,trailing,Borne.,e,0.629
+boss,trailing,BOSSIT!,it,0.53
+box,trailing,Boxy.,y,0.53
+bump,trailing,bump it,it,0.506
+by,trailing,Bye!,e,0.53
+cap,trailing,Captain,tain,0.483
+card,trailing,Cardi.,i,0.554
+catch_up_with,trailing,catch up with it,it,1.067
+central_axis,trailing,Central Axisia,ia,1.259
+cheap,trailing,Cheaper.,er,0.558
+chip,trailing,Chippo.,po,0.458
+clap,trailing,Clap it.,it,0.533
+clock,trailing,Clocky.,y,0.554
+cook,trailing,Cookie.,ie,0.483
+crop,trailing,Crop it.,it,0.554
+depth,trailing,Depth of the day.,of the day,0.506
+doll,trailing,Dolly.,y,0.533
+drop,trailing,Drop it.,it,0.554
+feel,trailing,Feel it.,it,0.508
+flu,trailing,Fluid,id,0.508
+fox,trailing,Foxy.,y,0.579
+frog,trailing,Froggy.,gy,0.533
+hand,trailing,hand do.,do,0.558
+help,trailing,Help us.,us,0.558
+hug,trailing,Huggy.,gy,0.554
+in_support_of,trailing,in support of the,the,1.216
+in_the_front_of,trailing,in the front of it.,it,1.088
+kiss,trailing,Kiss me.,me,0.483
+leave,trailing,Leave them.,them,0.533
+map,trailing,mapped,ped,0.533
+marked,trailing,marked it.,it,0.608
+mask,trailing,mask it.,it,0.608
+must,trailing,Must it.,it,0.597
+nod,trailing,node,e,0.576
+ok,trailing,Okay,ay,0.683
+part,trailing,party,y,0.554
+past,trailing,Pasty.,y,0.629
+pearl,trailing,Pearly.,y,0.533
+peel,trailing,Peel it.,it,0.508
+pet,trailing,petal,al,0.483
+push,trailing,Push it.,it,0.508
+put,trailing,put it,it,0.479
+read,trailing,Read it.,it,0.508
+seek,trailing,The seeker.,er,0.533
+seem,trailing,Seema.,a,0.533
+self,trailing,Self-being.,being,0.554
+sharp,trailing,Sharpie.,ie,0.483
+sheep,trailing,Sheepa.,a,0.508
+shocked,trailing,Shocked it.,it,0.558
+shop,trailing,Shop it.,it,0.458
+silk,trailing,Silky.,y,0.483
+smog,trailing,Smog it.,it,0.562
+soft,trailing,Softly.,ly,0.583
+some,trailing,Somebody,body,0.434
+squirrel,trailing,Squirrell,l,0.725
+stop,trailing,Stop it.,it,0.483
+sun,trailing,Sunday.,day,0.508
+take,trailing,Take a,a,0.508
+talk,trailing,Talkie!,ie,0.558
+tap,trailing,Tap it.,it,0.508
+thank,trailing,Thank you.,you,0.554
+thanks_to,trailing,Thanks too.,o,0.811
+thought,trailing,thoughty,y,0.558
+well,trailing,Well done.,done,0.508
+wrap,trailing,Wrapped.,ped,0.483
+zoo,trailing,Zoom.,m,0.483
