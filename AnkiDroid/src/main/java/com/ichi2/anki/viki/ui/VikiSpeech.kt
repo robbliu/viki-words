@@ -55,10 +55,11 @@ internal const val DEFAULT_ACCENT = "us"
 internal const val DEFAULT_RATE = "1.0"
 
 /**
- * 整句（例句）在读时的基准速度：系统 TTS 念长句默认偏快，先压到 0.9。
- * 最终速度 = 这个基准 × 设置页「播放速度」，所以设置 0.9 时实际是 0.81 倍。
+ * 整句（例句）在读时的基准速度：长句比单词更容易听不清，压到 0.85。
+ * 最终速度 = 这个基准 x 设置页「播放速度」，设置页仍然是唯一的总开关。
+ * 2026-12-07：用户反馈句子比单词快、也比单词小声，基准 0.9 -> 0.85，并在 Kokoro 侧做峰值归一化。
  */
-internal const val SENTENCE_BASE_RATE = 0.9f
+internal const val SENTENCE_BASE_RATE = 0.85f
 
 /** 依次尝试的引擎：小米语音（自带英文）→ 其他已装引擎 → 系统默认。null = 系统默认 */
 private val ENGINES = listOf("com.xiaomi.mibrain.speech", "com.google.android.tts", null)

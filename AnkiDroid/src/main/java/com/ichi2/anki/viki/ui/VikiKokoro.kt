@@ -171,10 +171,20 @@ internal object VikiKokoro {
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                             .build(),
                     ).setTransferMode(AudioTrack.MODE_STATIC)
-                    .setBufferSizeInBytes(samples.size * 4)
+                    .setBufferSizeInBytes(out.size * 4)
                     .build()
-            track.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING)
-            track.setNotificationMarkerPosition(samples.size)
+            // 响度对齐：内置词音是归一化过的 mp3，模型直出的 PCM 峰值常常只有 0.3 左右，
+            // 直接播会明显比单词小声。这里把峰值拉到 0.92 再写，句子与单词同一档音量（UI_SPEC 附录 P.8）
+            val peak = samples.maxOfOrNull { kotlin.math.abs(it) } ?: 0f
+            val gain = if (peak in 0.05f..0.91f) 0.92f / peak else 1f
+            val out =
+                if (gain == 1f) {
+                    samples
+                } else {
+                    FloatArray(samples.size) { i -> (samples[i] * gain).coerceIn(-1f, 1f) }
+                }
+            track.write(out, 0, out.size, AudioTrack.WRITE_BLOCKING)
+            track.setNotificationMarkerPosition(out.size)
             // 播完一定自己释放：以前只在传了 onDone 时才挂监听，没传就等着下一次
             // 点喇叭被 stopKokoro 顺手收掉，等于常驻一台 AudioTrack 不还
             track.setPlaybackPositionUpdateListener(
