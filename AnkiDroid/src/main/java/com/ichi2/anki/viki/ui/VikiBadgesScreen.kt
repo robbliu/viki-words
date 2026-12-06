@@ -76,7 +76,8 @@ fun VikiBadgesScreen(
             VikiPageHeader(
                 title = "成就徽章",
                 onBack = onBack,
-                subtitle = "七个维度各三档 · 已点亮 $lightCount / $total",
+                // 副标题形态定稿为 B（2026-12-06）：进度前置，先看到「点亮几枚」，再说结构
+                subtitle = "已点亮 $lightCount / $total 枚 · 七个维度各三档",
             )
 
             VIKI_BADGE_GROUPS.forEach { group ->
