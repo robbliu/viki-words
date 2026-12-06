@@ -422,7 +422,7 @@ internal fun WordDetailSheet(
             }.getOrNull()
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = colors.background) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = colors.background, shape = VikiSheetShape) {
         Column(
             modifier =
                 Modifier
@@ -578,6 +578,7 @@ internal fun WordbookPickerSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = colors.surface,
+        shape = VikiSheetShape,
     ) {
         Column(
             modifier =

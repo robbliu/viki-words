@@ -1062,6 +1062,15 @@ fun VikiDialogButton(
 }
 
 /**
+ * 贴底 sheet 的圆角（§6.9）：只有上圆角 32。
+ *
+ * 必须显式传给 Material3 的 `ModalBottomSheet(shape = ...)`：它的默认值是
+ * `MaterialTheme.shapes.extraLarge`，而本站把 extraLarge 定义成 99dp（胶囊，给按钮用），
+ * 不传就会得到一个顶角接近半圆的「巨大圆角」弹层。
+ */
+val VikiSheetShape: RoundedCornerShape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+
+/**
  * 贴底 sheet 外框（§6.9）：上圆角 32、暖米白底（`sheetBg` #FFFBF4，与纯白卡片区分）。
  *
  * [showHandle] / [showOutline]：设计稿 v15-sheet-book 的选词本浮层没有抓手、没有描边，
@@ -1075,7 +1084,7 @@ fun VikiBottomSheet(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
-    val shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+    val shape = VikiSheetShape
     Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom) {
             Box(
