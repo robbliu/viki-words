@@ -501,7 +501,7 @@ internal fun WordDetailSheet(
                 Text(headLine, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 21.sp), color = colors.textPrimary)
             }
 
-            // 词形 / 常搭配 / 易混：与学习卡背面同一套口径（标签 50dp + 奶黄小卡），没有就整块不显示
+            // 词形 / 常搭配 / 易混：与学习卡背面同一套口径（标签 56dp + 奶黄小卡），没有就整块不显示
             val phraseRows =
                 listOf(
                     "词形" to parseSheetPhrases(phrases.form),
@@ -509,14 +509,15 @@ internal fun WordDetailSheet(
                     "易混" to parseSheetPhrases(phrases.confusable),
                 ).filter { it.second.isNotEmpty() }
             if (phraseRows.isNotEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Spacer(Modifier.height(10.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     phraseRows.forEach { (label, items) ->
                         Row(verticalAlignment = Alignment.Top) {
                             Text(
                                 label,
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
                                 color = colors.textTertiary,
-                                modifier = Modifier.width(50.dp).padding(top = 8.dp),
+                                modifier = Modifier.width(56.dp).padding(top = 9.dp),
                             )
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -537,6 +538,7 @@ internal fun WordDetailSheet(
                                             style =
                                                 MaterialTheme.vikiType.caption.copy(
                                                     fontSize = 16.5.sp,
+                                                    lineHeight = 21.sp,
                                                     fontWeight = FontWeight.Bold,
                                                 ),
                                             color = colors.textPrimary,
@@ -544,7 +546,11 @@ internal fun WordDetailSheet(
                                         if (item.cn.isNotBlank()) {
                                             Text(
                                                 item.cn,
-                                                style = MaterialTheme.vikiType.caption.copy(fontSize = 12.5.sp),
+                                                style =
+                                                    MaterialTheme.vikiType.caption.copy(
+                                                        fontSize = 12.5.sp,
+                                                        lineHeight = 17.sp,
+                                                    ),
                                                 color = colors.textSecondary,
                                             )
                                         }
@@ -563,7 +569,9 @@ internal fun WordDetailSheet(
                     contentScale = ContentScale.Fit,
                     modifier =
                         Modifier
-                            .fillMaxWidth()
+                            .align(Alignment.CenterHorizontally)
+                            .padding(top = 12.dp)
+                            .fillMaxWidth(0.62f)
                             .heightIn(max = 124.dp)
                             .clip(RoundedCornerShape(14.dp)),
                 )
