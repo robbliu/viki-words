@@ -533,16 +533,36 @@ internal fun WordDetailSheet(
                                                 .border(BorderStroke(1.2.dp, colors.yellowBorder), chipShape)
                                                 .padding(horizontal = 11.dp, vertical = 7.dp),
                                     ) {
-                                        Text(
-                                            item.en,
-                                            style =
-                                                MaterialTheme.vikiType.caption.copy(
-                                                    fontSize = 16.5.sp,
-                                                    lineHeight = 21.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                ),
-                                            color = colors.textPrimary,
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                        ) {
+                                            Text(
+                                                item.en,
+                                                style =
+                                                    MaterialTheme.vikiType.caption.copy(
+                                                        fontSize = 16.5.sp,
+                                                        lineHeight = 21.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                    ),
+                                                color = colors.textPrimary,
+                                            )
+                                            // 和学习卡背面一致：每条英文后面带小喇叭，点哪条读哪条
+                                            Box(
+                                                Modifier
+                                                    .size(24.dp)
+                                                    .clip(CircleShape)
+                                                    .clickable { speaker.speakSentence(item.en) },
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                Icon(
+                                                    VikiIcons.speaker,
+                                                    contentDescription = "朗读 ${item.en}",
+                                                    tint = colors.primaryDark,
+                                                    modifier = Modifier.size(16.dp),
+                                                )
+                                            }
+                                        }
                                         if (item.cn.isNotBlank()) {
                                             Text(
                                                 item.cn,

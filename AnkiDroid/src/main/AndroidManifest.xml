@@ -251,6 +251,7 @@
             android:name="com.ichi2.anki.viki.VikiHomeActivity"
             android:exported="true"
             android:configChanges="keyboardHidden|orientation|screenSize"
+            android:windowSoftInputMode="adjustResize"
             >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

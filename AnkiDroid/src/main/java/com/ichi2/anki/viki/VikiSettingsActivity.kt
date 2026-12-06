@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.WindowCompat
@@ -15,6 +16,8 @@ import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
+import com.ichi2.anki.viki.ui.VikiPrompt
+import com.ichi2.anki.viki.ui.VikiPromptAction
 import com.ichi2.anki.viki.ui.VikiSettingsScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,6 +32,9 @@ import java.io.File
  * 关于里的版本号连点 5 次仍是暗门，从这里进 Anki 的 DeckPicker。
  */
 class VikiSettingsActivity : AnkiActivity() {
+    /** 站内统一样式的提示弹层（导入来源 / 恢复预览 / 覆盖确认 / 撤销） */
+    private val prompt = mutableStateOf<VikiPrompt?>(null)
+
     /** 系统文件选择器：可一次多选 .apkg。用通配 MIME 是因为各家 apkg 报的 type 不一致。 */
     private val importApkgLauncher =
         registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
@@ -75,6 +81,8 @@ class VikiSettingsActivity : AnkiActivity() {
                         onRestoreBackup = { restoreLauncher.launch(arrayOf("*/*")) },
                         onRestoreSnapshot = ::restoreLatestSnapshot,
                         onUndoRestore = ::askUndoRestore,
+                        prompt = prompt.value,
+                        onPromptDismiss = { prompt.value = null },
                     )
                 }
             },
@@ -136,27 +144,33 @@ class VikiSettingsActivity : AnkiActivity() {
                     append("设置：${pv.changedSettings} 项会用备份里的值（设置整组以备份为准）")
                 }
             }
-        androidx.appcompat.app.AlertDialog
-            .Builder(this)
-            .setTitle("恢复预览")
-            .setMessage(text)
-            .setPositiveButton("合并（推荐）") { _, _ -> doRestore(parsed, overwrite = false) }
-            .setNeutralButton("覆盖本机") { _, _ -> askOverwrite(parsed, info.wordCount) }
-            .setNegativeButton("取消", null)
-            .show()
+        prompt.value =
+            VikiPrompt(
+                title = "恢复预览",
+                message = text.trimEnd(),
+                actions =
+                    listOf(
+                        VikiPromptAction(label = "合并（推荐）", primary = true) { doRestore(parsed, overwrite = false) },
+                        VikiPromptAction(label = "覆盖本机") { askOverwrite(parsed, info.wordCount) },
+                        VikiPromptAction(label = "取消"),
+                    ),
+            )
     }
 
     private fun askOverwrite(
         parsed: com.ichi2.anki.viki.ParsedBackup,
         wordCount: Int,
     ) {
-        androidx.appcompat.app.AlertDialog
-            .Builder(this)
-            .setTitle("覆盖本机？")
-            .setMessage("会先清掉本机这 $wordCount 个词的进度，再用备份里的状态整车替换。\n写入前会自动打一份恢复前快照，导入后可撤销。")
-            .setPositiveButton("确定覆盖") { _, _ -> doRestore(parsed, overwrite = true) }
-            .setNegativeButton("取消", null)
-            .show()
+        prompt.value =
+            VikiPrompt(
+                title = "覆盖本机？",
+                message = "会先清掉本机这 $wordCount 个词的进度，再用备份里的状态整车替换。\n写入前会自动打一份恢复前快照，导入后可撤销。",
+                actions =
+                    listOf(
+                        VikiPromptAction(label = "确定覆盖", primary = true) { doRestore(parsed, overwrite = true) },
+                        VikiPromptAction(label = "取消"),
+                    ),
+            )
     }
 
     private fun doRestore(
@@ -188,23 +202,28 @@ class VikiSettingsActivity : AnkiActivity() {
             Toast.makeText(this, "没有恢复前快照", Toast.LENGTH_SHORT).show()
             return
         }
-        androidx.appcompat.app.AlertDialog
-            .Builder(this)
-            .setTitle("撤销上次恢复")
-            .setMessage("把恢复前那一刻的学习状态和设置原样盖回来。这一步也会先打快照。")
-            .setPositiveButton("撤销") { _, _ ->
-                lifecycleScope.launch {
-                    val outcome = withContext(Dispatchers.IO) { runCatching { VikiBackup.undoRestore(this@VikiSettingsActivity) } }
-                    outcome
-                        .onSuccess {
-                            Toast.makeText(this@VikiSettingsActivity, "已撤销，回到恢复前的状态", Toast.LENGTH_LONG).show()
-                            recreate()
-                        }.onFailure { e ->
-                            Toast.makeText(this@VikiSettingsActivity, "撤销失败：${e.message}", Toast.LENGTH_LONG).show()
-                        }
-                }
-            }.setNegativeButton("取消", null)
-            .show()
+        prompt.value =
+            VikiPrompt(
+                title = "撤销上次恢复",
+                message = "把恢复前那一刻的学习状态和设置原样盖回来。这一步也会先打快照。",
+                actions =
+                    listOf(
+                        VikiPromptAction(label = "撤销", primary = true) {
+                            lifecycleScope.launch {
+                                val outcome =
+                                    withContext(Dispatchers.IO) { runCatching { VikiBackup.undoRestore(this@VikiSettingsActivity) } }
+                                outcome
+                                    .onSuccess {
+                                        Toast.makeText(this@VikiSettingsActivity, "已撤销，回到恢复前的状态", Toast.LENGTH_LONG).show()
+                                        recreate()
+                                    }.onFailure { e ->
+                                        Toast.makeText(this@VikiSettingsActivity, "撤销失败：${e.message}", Toast.LENGTH_LONG).show()
+                                    }
+                            }
+                        },
+                        VikiPromptAction(label = "取消"),
+                    ),
+            )
     }
 
     private fun sizeText(bytes: Long): String =
@@ -232,21 +251,25 @@ class VikiSettingsActivity : AnkiActivity() {
     private fun askImportSource() {
         val folder = VikiImport.downloadDir()
         val count = VikiImport.apkgFilesIn(folder).size
-        androidx.appcompat.app.AlertDialog
-            .Builder(this)
-            .setTitle("导入词书")
-            .setItems(
-                arrayOf(
-                    "从 Download/viki 导入（找到 $count 个 .apkg）",
-                    "从系统文件选择器挑选",
-                ),
-            ) { _, which ->
-                if (which == 0) {
-                    importFolder(folder)
-                } else {
-                    importApkgLauncher.launch(arrayOf("*/*"))
-                }
-            }.show()
+        prompt.value =
+            VikiPrompt(
+                title = "导入词书",
+                message =
+                    if (count > 0) {
+                        "Download/viki 里找到 $count 个 .apkg。也可以从别的目录挑文件。"
+                    } else {
+                        "Download/viki 里还没放 .apkg。可以从手机其他目录挑文件。"
+                    },
+                actions =
+                    listOf(
+                        VikiPromptAction(
+                            label = if (count > 0) "从 Download/viki 导入（$count 个）" else "从 Download/viki 导入",
+                            primary = true,
+                        ) { importFolder(folder) },
+                        VikiPromptAction(label = "从系统文件选择器挑选") { importApkgLauncher.launch(arrayOf("*/*")) },
+                        VikiPromptAction(label = "取消"),
+                    ),
+            )
     }
 
     private fun importFolder(dir: File) {

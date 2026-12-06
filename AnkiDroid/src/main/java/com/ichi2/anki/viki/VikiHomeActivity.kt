@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
@@ -172,15 +173,7 @@ class VikiHomeActivity : AnkiActivity() {
                                         StudyMode.REVIEW_FIRST -> "先清今天到期的复习"
                                         StudyMode.NORMAL -> "先清复习，再学新词"
                                     },
-                                onExit = {
-                                    studyOpen.value = false
-                                    studyScope.value = null
-                                    studyScopeLabel.value = null
-                                    refreshStats()
-                                    refreshLibrary()
-                                    refreshWeakCount()
-                                    refreshWordbook()
-                                },
+                                onExit = ::exitStudy,
                                 wordbookWords = wordbookWords.value,
                                 scopeWords = studyScope.value,
                                 scopeLabel = studyScopeLabel.value,
@@ -265,13 +258,7 @@ class VikiHomeActivity : AnkiActivity() {
                             VikiQuizScreen(
                                 library = library.value,
                                 planCodes = planCodes.value,
-                                onExit = {
-                                    quizOpen.value = false
-                                    drillWords.value = emptyList()
-                                    drillMode.value = null
-                                    refreshStats()
-                                    refreshLibrary()
-                                },
+                                onExit = ::exitQuiz,
                                 startWords = drillWords.value,
                                 startMode = drillMode.value,
                                 wordbooks = wordbooks.value,
@@ -349,6 +336,77 @@ class VikiHomeActivity : AnkiActivity() {
                 }
             }
         setContentView(root)
+        // 系统返回键 / 侧边滑动返回：先按页面层级往回退，退到底才真的退出 App。
+        // 以前没接管，任何叠层（学习页、词书详情、词本、小测、报告页）一按返回就直接回桌面。
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (handleVikiBack()) return
+                    // 已经是最外层：关掉自己这个回调，交回系统默认行为（退出 App）
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            },
+        )
+    }
+
+    /** 有叠层就退一层并返回 true；已在最外层返回 false。 */
+    private fun handleVikiBack(): Boolean =
+        when {
+            studyOpen.value -> {
+                exitStudy()
+                true
+            }
+            quizOpen.value -> {
+                exitQuiz()
+                true
+            }
+            weakOpen.value -> {
+                weakOpen.value = false
+                true
+            }
+            bookWords.value != null -> {
+                bookWords.value = null
+                true
+            }
+            openBookId.value != null -> {
+                openBookId.value = null
+                refreshWordbook()
+                true
+            }
+            wordbooksOpen.value -> {
+                wordbooksOpen.value = false
+                refreshWordbook()
+                true
+            }
+            badgesOpen.value -> {
+                badgesOpen.value = false
+                true
+            }
+            tab.value != VikiTab.HOME -> {
+                tab.value = VikiTab.HOME
+                true
+            }
+            else -> false
+        }
+
+    private fun exitStudy() {
+        studyOpen.value = false
+        studyScope.value = null
+        studyScopeLabel.value = null
+        refreshStats()
+        refreshLibrary()
+        refreshWeakCount()
+        refreshWordbook()
+    }
+
+    private fun exitQuiz() {
+        quizOpen.value = false
+        drillWords.value = emptyList()
+        drillMode.value = null
+        refreshStats()
+        refreshLibrary()
     }
 
     override fun onResume() {

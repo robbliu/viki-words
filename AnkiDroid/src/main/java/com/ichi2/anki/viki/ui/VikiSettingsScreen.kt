@@ -78,6 +78,20 @@ private const val PIN_KEY = "viki_parent_pin"
 private const val APP_THEME_KEY = "appTheme"
 private const val KEEP_SCREEN_ON_KEY = "keepScreenOn"
 
+/** 弹层按钮：label + 是否主按钮 + 点击动作 */
+internal data class VikiPromptAction(
+    val label: String,
+    val primary: Boolean = false,
+    val onPick: () -> Unit = {},
+)
+
+/** 站内统一样式的提示弹层内容 */
+internal data class VikiPrompt(
+    val title: String,
+    val message: String,
+    val actions: List<VikiPromptAction>,
+)
+
 private data class OptionRequest(
     val title: String,
     val values: Array<String>,
@@ -106,6 +120,9 @@ fun VikiSettingsScreen(
     onRestoreBackup: (() -> Unit)? = null,
     onRestoreSnapshot: (() -> Unit)? = null,
     onUndoRestore: (() -> Unit)? = null,
+    /** 恢复预览 / 覆盖确认 / 撤销 / 导入来源：统一走站内弹层样式（原来是系统 AlertDialog，风格不搭） */
+    prompt: VikiPrompt? = null,
+    onPromptDismiss: () -> Unit = {},
 ) {
     VikiTheme {
         val ctx = LocalContext.current
@@ -221,7 +238,7 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天学几个新词",
-                        summary = "改了会同步 Anki 的每日新词上限",
+                        summary = "每天先学这么多，学完这组就等明天",
                         value = "${vikiGoalNew(ctx)} 个",
                     ) {
                         withParentPin {
@@ -230,7 +247,7 @@ fun VikiSettingsScreen(
                                 listOf("3", "5", "7", "10", "14", "21"),
                                 listOf("3 个", "5 个", "7 个（1 组）", "10 个", "14 个（2 组）", "21 个（3 组）"),
                                 vikiGoalNew(ctx).toString(),
-                                summary = "改了会同步 Anki 的每日新词上限",
+                                summary = "每天先学这么多，学完这组就等明天",
                             ) { picked ->
                                 val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
                                 setVikiGoalNew(ctx, n)
@@ -509,6 +526,8 @@ fun VikiSettingsScreen(
                         title = "版本",
                         value = BuildConfig.VERSION_NAME,
                         clickable = true,
+                        // 版本号只留「连点 5 次」暗门，不给 ›：「词库规模」「版本」都不是能跳的页
+                        chevron = false,
                     ) {
                         versionTaps++
                         if (versionTaps >= 5) {
@@ -516,7 +535,6 @@ fun VikiSettingsScreen(
                             onOpenAdmin?.invoke()
                         }
                     },
-                    RowSpec(title = "开源许可", value = "GPL-3.0", clickable = true) { openLicense(ctx) },
                 )
 
             val deviceFoot =
@@ -615,6 +633,35 @@ fun VikiSettingsScreen(
             }
         }
 
+        // 备份预览、覆盖确认、撤销、导入来源：和站内其他弹层同一套（VikiDialogCard + 胶囊按钮）
+        prompt?.let { p ->
+            VikiDialogCard(onDismissRequest = onPromptDismiss, alignStart = true) {
+                Text(
+                    p.title,
+                    style = MaterialTheme.vikiType.h5.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+                    color = colors.textPrimary,
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    p.message,
+                    style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp, lineHeight = 22.sp),
+                    color = colors.textSecondary,
+                )
+                Spacer(Modifier.height(18.dp))
+                p.actions.forEach { action ->
+                    VikiDialogButton(
+                        text = action.label,
+                        primary = action.primary,
+                        onClick = {
+                            onPromptDismiss()
+                            action.onPick()
+                        },
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
+            }
+        }
+
         optionRequest?.let { req ->
             OptionDialog(
                 request = req,
@@ -678,6 +725,7 @@ private fun SettingRow(
     summary: String,
     value: String?,
     last: Boolean = false,
+    showChevron: Boolean = true,
     onClick: () -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
@@ -719,12 +767,15 @@ private fun SettingRow(
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
-            Icon(
-                VikiIcons.chevron,
-                contentDescription = null,
-                tint = Color(0xFFC9B4A2),
-                modifier = Modifier.padding(start = 4.dp).size(20.dp),
-            )
+            // 只读行 / 不跳转的行不要 ›，否则会给人「点了会进下一页」的错觉（2026-12-07）
+            if (showChevron) {
+                Icon(
+                    VikiIcons.chevron,
+                    contentDescription = null,
+                    tint = Color(0xFFC9B4A2),
+                    modifier = Modifier.padding(start = 4.dp).size(20.dp),
+                )
+            }
         }
         if (!last) VikiHairLine()
     }
@@ -781,6 +832,8 @@ private data class RowSpec(
     val switchChecked: Boolean? = null,
     /** false = 只读行：宽屏不出 ›，值用正文色 */
     val clickable: Boolean = true,
+    /** 可点但不跳页的行（如版本号暗门）也关掉 › */
+    val chevron: Boolean = true,
     val onToggle: ((Boolean) -> Unit)? = null,
     /** 必须放在最后一个参数：调用处一律用尾随 lambda 传点击，放反了会静默绑到 onToggle 上 */
     val onClick: () -> Unit = {},
@@ -799,7 +852,7 @@ private fun SettingsGroupSpec(
             if (checked != null) {
                 SwitchSettingRow(row.title, row.summary, checked, { row.onToggle?.invoke(it) }, last)
             } else {
-                SettingRow(row.title, row.summary, row.value, last, row.onClick)
+                SettingRow(row.title, row.summary, row.value, last, row.clickable && row.chevron, row.onClick)
             }
         }
     }

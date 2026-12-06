@@ -541,6 +541,13 @@ fun VikiSearchField(
                 value = value,
                 onValueChange = onValueChange,
                 singleLine = true,
+                // 微信输入法等第三方 IME 需要明确的输入类型与动作，否则只是拿到焦点不弹候选条
+                // （2026-12-07：配合 Activity 的 adjustResize 一起修）
+                keyboardOptions =
+                    androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
+                        imeAction = androidx.compose.ui.text.input.ImeAction.Search,
+                    ),
                 textStyle = MaterialTheme.vikiType.b1.copy(color = c.textPrimary),
                 cursorBrush =
                     androidx.compose.ui.graphics
@@ -1534,6 +1541,28 @@ internal data class VikiSense(
     val cn: String,
 )
 
+/** 词性缩写 -> 中文。只影响显示，数据里仍是 n./v. 这种原样 */
+private val POS_CN =
+    mapOf(
+        "n." to "名词",
+        "v." to "动词",
+        "vt." to "及物动词",
+        "vi." to "不及物动词",
+        "adj." to "形容词",
+        "adv." to "副词",
+        "prep." to "介词",
+        "conj." to "连词",
+        "pron." to "代词",
+        "num." to "数词",
+        "art." to "冠词",
+        "int." to "感叹词",
+        "aux." to "助动词",
+        "phr." to "短语",
+    )
+
+/** 把 `adj.` 这类缩写翻成「形容词」；认不出的原样返回 */
+internal fun posCn(pos: String): String = POS_CN[pos.trim().lowercase()] ?: pos
+
 /**
  * 把 POS / CN 合并成「一词性一行」。
  *
@@ -1735,25 +1764,28 @@ internal fun VikiSenseBlock(
         senses.forEach { sense ->
             Row(verticalAlignment = Alignment.Top) {
                 if (sense.pos.isNotBlank()) {
+                    // 词性用中文显示（n. -> 名词）。原来是 26/30dp 的方徽标，中文词性有 2–4 个字，
+                    // 改成固定高度 + 左右内边距，宽度跟着字数走，别把字挤出框（UI_SPEC 附录 P.7）
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier =
                             Modifier
-                                .size(if (compact) 26.dp else 30.dp)
+                                .heightIn(min = if (compact) 26.dp else 30.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(colors.yellowBg),
+                                .background(colors.yellowBg)
+                                .padding(horizontal = if (compact) 7.dp else 8.dp, vertical = 2.dp),
                     ) {
                         Text(
-                            sense.pos,
+                            posCn(sense.pos),
                             style =
                                 MaterialTheme.vikiType.pill.copy(
-                                    fontSize = if (compact) 13.sp else 15.sp,
+                                    fontSize = if (compact) 12.5.sp else 14.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                 ),
                             color = colors.yellowDark,
                         )
                     }
-                    Spacer(Modifier.width(if (compact) 10.dp else 12.dp))
+                    Spacer(Modifier.width(if (compact) 8.dp else 10.dp))
                 }
                 Text(
                     sense.cn,
