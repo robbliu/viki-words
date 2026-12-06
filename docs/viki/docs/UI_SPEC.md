@@ -765,6 +765,9 @@ logo（两层 PNG 叠放，卡片 390px 宽）→ 今日目标卡（环 118dp + 
   与 `ic_launcher_round.png`（同尺寸，圆形裁切）；
 - 自适应图标：`mipmap-anydpi-v26/ic_launcher{,_round}.xml` → 背景 `drawable/viki_icon_bg.xml`（橙渐变）
   + 前景 `drawable-xxxhdpi/viki_foreground.png`（432×432 画布＝108dp；内容占画布 52%，启动器裁到中间 72/108 后占可见区 78%，与方图同一视觉大小）；
+- 单色层（Android 13+ 主题图标）：`drawable-xxxhdpi/viki_monochrome.png`（432×432，卡面实心 + 星实心 + 字母挖空，
+  系统按壁纸取色着色）；自适应 XML 里 `<monochrome>` 指向它。单色层里星与卡之间留了一道 11px 透明缝，
+  不留缝的话星会和卡并成一坨、看不出星形。
 - **矢量源**：`docs/viki/design/icons/B/viki-icon.svg`（viewBox 1536，卡与星为几何路径，字母为描迹轮廓，
   `fill-rule="evenodd"` 保字内孔洞）；原稿 `docs/viki/design/icons/B/B-master-1536.png`。
 

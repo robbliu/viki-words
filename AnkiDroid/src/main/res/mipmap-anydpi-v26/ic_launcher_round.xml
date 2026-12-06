@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Viki Words：B 版图标（两行 Viki / Words 厚纸卡 + 星）。
-     前景为位图 viki_foreground.png，内容收到 62% 安全区，启动器裁切到 72dp 后构图即为 B 版。 -->
+     前景为位图 viki_foreground.png，内容占画布 52%（裁切后占可见区 78%），启动器裁切到 72dp 后构图即为 B 版。 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/viki_icon_bg"/>
     <foreground android:drawable="@drawable/viki_foreground"/>
+    <!-- Android 13+ 主题图标：单色层由系统着色 -->
+    <monochrome android:drawable="@drawable/viki_monochrome"/>
 </adaptive-icon>
