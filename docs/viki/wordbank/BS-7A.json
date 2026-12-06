@@ -38,7 +38,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 grandparents"
+          "form": "复数 grandparents",
+          "collocation": "my grandparents::我的祖父母\nvisit my grandparents::看望祖父母",
+          "confusable": "grandparents::常用复数，指一对祖父母"
         },
         {
           "id": "BS-7A-u1-husband",
@@ -61,7 +63,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 husbands"
+          "form": "复数 husbands",
+          "collocation": "my husband::我的丈夫\nhusband and wife::丈夫和妻子",
+          "confusable": "wife::妻子（husband 是丈夫）"
         },
         {
           "id": "BS-7A-u1-wife",
@@ -84,7 +88,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 wives"
+          "form": "复数 wives",
+          "collocation": "my wife::我的妻子\nhusband and wife::夫妻",
+          "confusable": "wives::wife 的复数是 wives"
         },
         {
           "id": "BS-7A-u1-daughter",
@@ -107,7 +113,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 daughters"
+          "form": "复数 daughters",
+          "collocation": "my daughter::我的女儿\na daughter and a son::一个女儿和一个儿子",
+          "confusable": "son::儿子（daughter 是女儿）"
         },
         {
           "id": "BS-7A-u1-son",
@@ -130,7 +138,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 sons"
+          "form": "复数 sons",
+          "collocation": "my son::我的儿子\na son of mine::我的一个儿子",
+          "confusable": "sun::太阳（读音一样）"
         },
         {
           "id": "BS-7A-u1-same",
@@ -153,7 +163,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the same as::和什么一样\nthe same day::同一天",
+          "confusable": "different::不同（一对反义）"
         },
         {
           "id": "BS-7A-u1-policeman",
@@ -176,7 +188,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 policemen"
+          "form": "复数 policemen",
+          "collocation": "a brave policeman::一位勇敢的警察\nask a policeman::问警察",
+          "confusable": "policemen::复数，好几位警察"
         },
         {
           "id": "BS-7A-u1-only",
@@ -199,7 +213,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "only one::只有一个\nan only child::独生子女",
+          "confusable": "lonely::孤独的（读音接近）"
         },
         {
           "id": "BS-7A-u1-together",
@@ -222,7 +238,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "work together::一起工作\ntogether with me::和我一起",
+          "confusable": "altogether::总共（together 是一起）"
         },
         {
           "id": "BS-7A-u1-member",
@@ -246,7 +264,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 members"
+          "form": "复数 members",
+          "collocation": "a family member::一位家庭成员\na club member::一位社团成员",
+          "confusable": "members::复数，好几位成员"
         },
         {
           "id": "BS-7A-u1-sweet",
@@ -270,7 +290,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 sweeter\n最高级 sweetest"
+          "form": "比较级 sweeter\n最高级 sweetest",
+          "collocation": "a sweet cake::一块甜蛋糕\nsweet music::好听的音乐",
+          "confusable": "sweets::复数指糖果"
         },
         {
           "id": "BS-7A-u1-active",
@@ -294,7 +316,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more active\n最高级 most active"
+          "form": "比较级 more active\n最高级 most active",
+          "collocation": "an active boy::一个活跃的男孩\nbe active in class::课上很积极",
+          "confusable": "activity::活动（active 是积极的）"
         },
         {
           "id": "BS-7A-u1-caring",
@@ -318,7 +342,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 more caring\n最高级 most caring"
+          "form": "比较级 more caring\n最高级 most caring",
+          "collocation": "a caring mother::一位体贴的妈妈\nbe caring to others::对别人很体贴",
+          "confusable": "care::关心（caring 是体贴的）"
         },
         {
           "id": "BS-7A-u1-polite",
@@ -341,7 +367,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more polite\n最高级 most polite"
+          "form": "比较级 more polite\n最高级 most polite",
+          "collocation": "a polite student::一个有礼貌的学生\nbe polite to others::对人有礼貌",
+          "confusable": "police::警察（读音像）"
         },
         {
           "id": "BS-7A-u1-noisy",
@@ -364,7 +392,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 noisier\n最高级 noisiest"
+          "form": "比较级 noisier\n最高级 noisiest",
+          "collocation": "a noisy classroom::一间吵闹的教室\nnoisy children::吵闹的孩子们",
+          "confusable": "noise::噪音（noisy 是吵闹的）"
         },
         {
           "id": "BS-7A-u1-violin",
@@ -387,7 +417,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 violins"
+          "form": "复数 violins",
+          "collocation": "play the violin::拉小提琴\na new violin::一把新的小提琴",
+          "confusable": "violin::前面要加 the"
         },
         {
           "id": "BS-7A-u1-hers",
@@ -409,7 +441,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the book is hers::这本书是她的\na friend of hers::她的一位朋友",
+          "confusable": "her::她的（hers 后面不接名词）"
         },
         {
           "id": "BS-7A-u1-pilot",
@@ -432,7 +466,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 pilots"
+          "form": "复数 pilots",
+          "collocation": "a plane pilot::一位飞机驾驶员\nbe a pilot::当飞行员",
+          "confusable": "pilot::是飞行员，不是司机"
         },
         {
           "id": "BS-7A-u1-lots of",
@@ -477,7 +513,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 biscuits"
+          "form": "复数 biscuits",
+          "collocation": "a sweet biscuit::一块甜饼干\ntwo biscuits::两块饼干",
+          "confusable": "biscuit::是饼干，cake 是蛋糕"
         },
         {
           "id": "BS-7A-u1-burn",
@@ -501,7 +539,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 burns\n过去式 burnt\n现在分词 burning"
+          "form": "三单 burns\n过去式 burnt\n现在分词 burning",
+          "collocation": "burn the paper::烧纸\ndon't burn your hand::别烫到手",
+          "confusable": "burnt::burn 的过去式，也指烧焦的"
         },
         {
           "id": "BS-7A-u1-chess",
@@ -524,7 +564,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 chesses"
+          "form": "复数 chesses",
+          "collocation": "play chess::下国际象棋\na chess game::一盘棋",
+          "confusable": "chess::前面不加 the"
         },
         {
           "id": "BS-7A-u1-play chess",
@@ -568,7 +610,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "really good::真的很好\noh, really::哦，真的吗",
+          "confusable": "real::真的（really 是确实）"
         },
         {
           "id": "BS-7A-u1-mine",
@@ -590,7 +634,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the pen is mine::这支笔是我的\na friend of mine::我的一位朋友",
+          "confusable": "my::我的（mine 后面不接名词）"
         },
         {
           "id": "BS-7A-u1-yours",
@@ -612,7 +658,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the book is yours::这本书是你的\na friend of yours::你的一位朋友",
+          "confusable": "your::你的（yours 后面不接名词）"
         },
         {
           "id": "BS-7A-u1-ours",
@@ -634,7 +682,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the room is ours::这个房间是我们的\na friend of ours::我们的一位朋友",
+          "confusable": "our::我们的（ours 后面不接名词）"
         },
         {
           "id": "BS-7A-u1-theirs",
@@ -656,7 +706,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the toys are theirs::这些玩具是他们的\na friend of theirs::他们的一位朋友",
+          "confusable": "their::他们的（theirs 后面不接名词）"
         },
         {
           "id": "BS-7A-u1-character",
@@ -681,7 +733,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 characters"
+          "form": "复数 characters",
+          "collocation": "a kind character::和善的性格\nthe main character::主要人物",
+          "confusable": "character::也指汉字，要看上下文"
         },
         {
           "id": "BS-7A-u1-trait",
@@ -705,7 +759,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 traits"
+          "form": "复数 traits",
+          "collocation": "a good trait::一个好特点\nfamily traits::家族特征",
+          "confusable": "train::火车（读音接近）"
         },
         {
           "id": "BS-7A-u1-hobby",
@@ -728,7 +784,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 hobbies"
+          "form": "复数 hobbies",
+          "collocation": "my hobby is singing::我的爱好是唱歌\na new hobby::一个新爱好",
+          "confusable": "habit::习惯（hobby 是爱好）"
         },
         {
           "id": "BS-7A-u1-activity",
@@ -751,7 +809,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 activities"
+          "form": "复数 activities",
+          "collocation": "an outdoor activity::一项户外活动\nafter-school activities::课外活动",
+          "confusable": "activities::activity 的复数"
         },
         {
           "id": "BS-7A-u1-handsome",
@@ -774,7 +834,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more handsome\n最高级 most handsome"
+          "form": "比较级 more handsome\n最高级 most handsome",
+          "collocation": "a handsome boy::一个英俊的男孩\na handsome man::一位英俊的男士",
+          "confusable": "beautiful::漂亮（handsome 多形容男性）"
         },
         {
           "id": "BS-7A-u1-pretty",
@@ -798,7 +860,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 prettier\n最高级 prettiest"
+          "form": "比较级 prettier\n最高级 prettiest",
+          "collocation": "a pretty girl::一个漂亮的女孩\npretty flowers::漂亮的花",
+          "confusable": "pretty::也指相当，如 pretty good"
         },
         {
           "id": "BS-7A-u1-smart",
@@ -822,7 +886,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 smarter\n最高级 smartest"
+          "form": "比较级 smarter\n最高级 smartest",
+          "collocation": "a smart boy::一个聪明的男孩\na smart phone::一部智能手机",
+          "confusable": "small::小（读音像）"
         },
         {
           "id": "BS-7A-u1-patient",
@@ -846,7 +912,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 patients\n比较级 more patient\n最高级 most patient"
+          "form": "复数 patients\n比较级 more patient\n最高级 most patient",
+          "collocation": "be patient with kids::对孩子有耐心\na sick patient::一位病人",
+          "confusable": "patient::既是形容词也是名词"
         },
         {
           "id": "BS-7A-u1-model",
@@ -870,7 +938,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 models"
+          "form": "复数 models",
+          "collocation": "a model plane::一架模型飞机\na fashion model::一位时装模特",
+          "confusable": "modal::情态动词（读音像）"
         },
         {
           "id": "BS-7A-u1-play basketball",
@@ -914,7 +984,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 houseworks"
+          "form": "复数 houseworks",
+          "collocation": "do the housework::做家务\nshare the housework::分担家务",
+          "confusable": "homework::作业（housework 是家务）"
         },
         {
           "id": "BS-7A-u1-twin",
@@ -938,7 +1010,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 twins"
+          "form": "复数 twins",
+          "collocation": "my twin brother::我的双胞胎哥哥\ntwin sisters::双胞胎姐妹",
+          "confusable": "twins::twins 指一对双胞胎"
         },
         {
           "id": "BS-7A-u1-different",
@@ -961,7 +1035,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 more different\n最高级 most different"
+          "form": "比较级 more different\n最高级 most different",
+          "collocation": "different from mine::和我的不一样\ndifferent colours::不同的颜色",
+          "confusable": "difficult::难的（different 是不同）"
         },
         {
           "id": "BS-7A-u1-both",
@@ -984,7 +1060,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "both of us::我们两个都\nboth my parents::我父母两人都",
+          "confusable": "both::后面跟复数，动词用 are"
         },
         {
           "id": "BS-7A-u1-weekend",
@@ -1007,7 +1085,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 weekends"
+          "form": "复数 weekends",
+          "collocation": "on the weekend::在周末\na happy weekend::一个快乐的周末",
+          "confusable": "weekdays::工作日（weekend 是周末）"
         },
         {
           "id": "BS-7A-u1-water",
@@ -1031,7 +1111,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 waters\n过去式 watered\n现在分词 watering"
+          "form": "三单 waters\n过去式 watered\n现在分词 watering",
+          "collocation": "drink water::喝水\nwater the flowers::浇花",
+          "confusable": "water::作动词是浇水"
         },
         {
           "id": "BS-7A-u1-cleaning",
@@ -1055,7 +1137,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 cleanings"
+          "form": "复数 cleanings",
+          "collocation": "do the cleaning::打扫卫生\nthe cleaning is done::打扫完了",
+          "confusable": "clean::干净（cleaning 是打扫）"
         },
         {
           "id": "BS-7A-u1-do the cleaning",
@@ -1100,7 +1184,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 tidies\n过去式 tidied\n现在分词 tidying\n比较级 tidier\n最高级 tidiest"
+          "form": "三单 tidies\n过去式 tidied\n现在分词 tidying\n比较级 tidier\n最高级 tidiest",
+          "collocation": "a tidy room::一间整洁的房间\ntidy your desk::整理你的书桌",
+          "confusable": "tidy::既是形容词也是动词"
         },
         {
           "id": "BS-7A-u1-sunday",
@@ -1122,7 +1208,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "on Sunday::在星期日\nSunday morning::星期日早上",
+          "confusable": "Sunday::首字母要大写"
         },
         {
           "id": "BS-7A-u1-spend",
@@ -1146,7 +1234,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 spends\n过去式 spent\n现在分词 spending"
+          "form": "三单 spends\n过去式 spent\n现在分词 spending",
+          "collocation": "spend two hours::花两个小时\nspend time with family::和家人共度时光",
+          "confusable": "spent::spend 的过去式"
         },
         {
           "id": "BS-7A-u1-fun",
@@ -1169,7 +1259,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "have fun::玩得开心\nit's fun::很有意思",
+          "confusable": "funny::滑稽的（fun 是有趣）"
         },
         {
           "id": "BS-7A-u1-usually",
@@ -1191,7 +1283,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "usually get up at six::通常六点起床\nusually on foot::通常走路",
+          "confusable": "usual::平常的（usually 是通常）"
         },
         {
           "id": "BS-7A-u1-yard",
@@ -1214,7 +1308,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 yards"
+          "form": "复数 yards",
+          "collocation": "in the yard::在院子里\na small yard::一个小院子",
+          "confusable": "yard::是院子，garden 是花园"
         },
         {
           "id": "BS-7A-u1-dumpling",
@@ -1237,7 +1333,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 dumplings"
+          "form": "复数 dumplings",
+          "collocation": "make dumplings::包饺子\na meat dumpling::一个肉饺子",
+          "confusable": "dumplings::常用复数，一盘饺子"
         },
         {
           "id": "BS-7A-u1-delicious",
@@ -1260,7 +1358,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more delicious\n最高级 most delicious"
+          "form": "比较级 more delicious\n最高级 most delicious",
+          "collocation": "delicious food::美味的食物\nit's delicious::很好吃",
+          "confusable": "delicious::只说食物好吃"
         },
         {
           "id": "BS-7A-u1-chat",
@@ -1284,7 +1384,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 chats\n三单 chats\n过去式 chatted\n现在分词 chatting"
+          "form": "复数 chats\n三单 chats\n过去式 chatted\n现在分词 chatting",
+          "collocation": "chat with friends::和朋友聊天\nhave a chat::聊一会儿",
+          "confusable": "chat::的过去式 chatted，双写 t"
         },
         {
           "id": "BS-7A-u1-introduce",
@@ -1307,7 +1409,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 introduces\n过去式 introduced\n现在分词 introducing"
+          "form": "三单 introduces\n过去式 introduced\n现在分词 introducing",
+          "collocation": "introduce myself::介绍我自己\nintroduce her to us::把她介绍给我们",
+          "confusable": "introduction::介绍（introduce 是动词）"
         },
         {
           "id": "BS-7A-u1-number",
@@ -1331,7 +1435,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 numbers"
+          "form": "复数 numbers",
+          "collocation": "my phone number::我的电话号码\na number of books::一些书",
+          "confusable": "numbers::数字，用复数"
         },
         {
           "id": "BS-7A-u1-teach",
@@ -1355,7 +1461,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 teaches\n过去式 taught\n现在分词 teaching"
+          "form": "三单 teaches\n过去式 taught\n现在分词 teaching",
+          "collocation": "teach English::教英语\nteach me to swim::教我游泳",
+          "confusable": "taught::teach 的过去式"
         },
         {
           "id": "BS-7A-u1-engineer",
@@ -1378,7 +1486,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 engineers"
+          "form": "复数 engineers",
+          "collocation": "a young engineer::一位年轻工程师\nbecome an engineer::成为工程师",
+          "confusable": "engine::发动机（engineer 是工程师）"
         },
         {
           "id": "BS-7A-u1-be good at",
@@ -1423,7 +1533,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 funnier\n最高级 funniest"
+          "form": "比较级 funnier\n最高级 funniest",
+          "collocation": "a funny story::一个好笑的故事\na funny man::一个滑稽的人",
+          "confusable": "fun::有趣（funny 是滑稽）"
         },
         {
           "id": "BS-7A-u1-forward",
@@ -1445,7 +1557,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "look forward::向前看\nmove forward::向前走",
+          "confusable": "look forward to::期待，to 后面接动名词"
         },
         {
           "id": "BS-7A-u1-look forward to",
@@ -1490,7 +1604,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 classmates"
+          "form": "复数 classmates",
+          "collocation": "my classmate::我的同班同学\na new classmate::一位新同学",
+          "confusable": "schoolmate::校友，不一定同班"
         },
         {
           "id": "BS-7A-u1-pleased",
@@ -1514,7 +1630,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more pleased\n最高级 most pleased"
+          "form": "比较级 more pleased\n最高级 most pleased",
+          "collocation": "pleased to meet you::很高兴见到你\nbe pleased with it::对它满意",
+          "confusable": "please::请（pleased 是高兴的）"
         },
         {
           "id": "BS-7A-u1-have a good time",
@@ -1587,7 +1705,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 lives"
+          "form": "复数 lives",
+          "collocation": "a happy life::快乐的生活\nin my life::在我的一生中",
+          "confusable": "live::住（life 是生活）"
         },
         {
           "id": "BS-7A-u2-history",
@@ -1610,7 +1730,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 histories"
+          "form": "复数 histories",
+          "collocation": "in history::在历史上\nhistory class::历史课",
+          "confusable": "story::故事（history 是历史）"
         },
         {
           "id": "BS-7A-u2-geography",
@@ -1632,7 +1754,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "a geography lesson::一节地理课\nthe geography of China::中国地理",
+          "confusable": "geometry::几何（读音接近）"
         },
         {
           "id": "BS-7A-u2-information",
@@ -1656,7 +1780,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 informations"
+          "form": "复数 informations",
+          "collocation": "some information::一些信息\na piece of information::一条信息",
+          "confusable": "information::不可数，不加 s"
         },
         {
           "id": "BS-7A-u2-communication",
@@ -1680,7 +1806,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 communications"
+          "form": "复数 communications",
+          "collocation": "good communication::良好的沟通\ncommunication skills::沟通技巧",
+          "confusable": "communicate::交流（communication 是沟通）"
         },
         {
           "id": "BS-7A-u2-technology",
@@ -1704,7 +1832,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 technologies"
+          "form": "复数 technologies",
+          "collocation": "new technology::新技术\nscience and technology::科学技术",
+          "confusable": "technique::技巧（读音接近）"
         },
         {
           "id": "BS-7A-u2-ict",
@@ -1726,7 +1856,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "an ICT lesson::一节信息技术课\nthe ICT room::信息技术教室",
+          "confusable": "ICT::信息技术，要大写"
         },
         {
           "id": "BS-7A-u2-chemistry",
@@ -1748,7 +1880,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "a chemistry lesson::一节化学课\nthe chemistry lab::化学实验室",
+          "confusable": "chemist::化学家（chemistry 是化学）"
         },
         {
           "id": "BS-7A-u2-biology",
@@ -1770,7 +1904,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "a biology lesson::一节生物课\nstudy biology::学生物",
+          "confusable": "biography::传记（读音接近）"
         },
         {
           "id": "BS-7A-u2-physics",
@@ -1792,7 +1928,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "a physics lesson::一节物理课\nphysics is hard::物理很难",
+          "confusable": "physical::身体的（physics 是物理）"
         },
         {
           "id": "BS-7A-u2-paint",
@@ -1817,7 +1955,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 paints\n三单 paints\n过去式 painted\n现在分词 painting"
+          "form": "复数 paints\n三单 paints\n过去式 painted\n现在分词 painting",
+          "collocation": "paint a picture::画一幅画\npaint the wall::刷墙",
+          "confusable": "pain::疼痛（读音像）"
         },
         {
           "id": "BS-7A-u2-gymnastics",
@@ -1839,7 +1979,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "do gymnastics::做体操\na gymnastics class::一节体操课",
+          "confusable": "gym::体育馆（gymnastics 是体操）"
         },
         {
           "id": "BS-7A-u2-more",
@@ -1862,7 +2004,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "more books::更多的书\none more::再来一个",
+          "confusable": "most::最多（more 是更多）"
         },
         {
           "id": "BS-7A-u2-quite",
@@ -1885,7 +2029,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "quite good::相当好\nquite a few::不少",
+          "confusable": "quiet::安静（多一个 e）"
         },
         {
           "id": "BS-7A-u2-after-school",
@@ -1908,7 +2054,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "after-school activities::课外活动\nan after-school club::一个课后社团",
+          "confusable": "after school::放学后（after-school 作定语）"
         },
         {
           "id": "BS-7A-u2-break",
@@ -1932,7 +2080,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 breaks\n三单 breaks\n过去式 broke\n现在分词 breaking"
+          "form": "复数 breaks\n三单 breaks\n过去式 broke\n现在分词 breaking",
+          "collocation": "have a break::休息一下\nbreak the window::打碎窗户",
+          "confusable": "broke::break 的过去式"
         },
         {
           "id": "BS-7A-u2-practice",
@@ -1955,7 +2105,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 practices\n三单 practices\n过去式 practiced\n现在分词 practicing"
+          "form": "复数 practices\n三单 practices\n过去式 practiced\n现在分词 practicing",
+          "collocation": "practice makes perfect::熟能生巧\nneed more practice::需要多练习",
+          "confusable": "practise::英式动词写法，名词用 practice"
         },
         {
           "id": "BS-7A-u2-club",
@@ -1979,7 +2131,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 clubs"
+          "form": "复数 clubs",
+          "collocation": "join a club::加入一个社团\nan art club::一个美术社团",
+          "confusable": "cup::杯子（读音像）"
         },
         {
           "id": "BS-7A-u2-start",
@@ -2002,7 +2156,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 starts\n过去式 started\n现在分词 starting"
+          "form": "三单 starts\n过去式 started\n现在分词 starting",
+          "collocation": "start at eight::八点开始\nstart to run::开始跑",
+          "confusable": "begin::开始（意思很接近）"
         },
         {
           "id": "BS-7A-u2-a.m.",
@@ -2024,7 +2180,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "at eight a.m.::上午八点\nan eight a.m. class::上午八点的课",
+          "confusable": "p.m.::下午（a.m. 是上午）"
         },
         {
           "id": "BS-7A-u2-end",
@@ -2048,7 +2206,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 ends\n三单 ends\n过去式 ended\n现在分词 ending"
+          "form": "复数 ends\n三单 ends\n过去式 ended\n现在分词 ending",
+          "collocation": "at the end of::在什么末尾\nthe class ends::下课了",
+          "confusable": "and::和（读音像）"
         },
         {
           "id": "BS-7A-u2-p.m.",
@@ -2070,7 +2230,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "at three p.m.::下午三点\na three p.m. class::下午三点的课",
+          "confusable": "a.m.::上午（p.m. 是下午）"
         },
         {
           "id": "BS-7A-u2-exciting",
@@ -2093,7 +2255,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more exciting\n最高级 most exciting"
+          "form": "比较级 more exciting\n最高级 most exciting",
+          "collocation": "an exciting game::一场激动人心的比赛\nvery exciting::很激动人心",
+          "confusable": "excited::感到激动的（说人）"
         },
         {
           "id": "BS-7A-u2-country",
@@ -2117,7 +2281,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 countries"
+          "form": "复数 countries",
+          "collocation": "a big country::一个大国家\nin the country::在乡下",
+          "confusable": "county::县（少一个 r）"
         },
         {
           "id": "BS-7A-u2-noon",
@@ -2141,7 +2307,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 noons"
+          "form": "复数 noons",
+          "collocation": "at noon::在正午\nbefore noon::中午之前",
+          "confusable": "noon::前面用 at，不用 in"
         },
         {
           "id": "BS-7A-u2-until",
@@ -2163,7 +2331,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "wait until six::等到六点\nuntil then::到那时",
+          "confusable": "till::until 的简写，意思一样"
         },
         {
           "id": "BS-7A-u2-finish",
@@ -2187,7 +2357,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 finishes\n过去式 finished\n现在分词 finishing"
+          "form": "三单 finishes\n过去式 finished\n现在分词 finishing",
+          "collocation": "finish my homework::做完作业\nfinish the race::跑完全程",
+          "confusable": "finished::finish 的过去式"
         },
         {
           "id": "BS-7A-u2-preparation",
@@ -2211,7 +2383,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 preparations"
+          "form": "复数 preparations",
+          "collocation": "make preparations::做准备\nexam preparation::备考",
+          "confusable": "prepare::准备（preparation 是名词）"
         },
         {
           "id": "BS-7A-u2-prepare",
@@ -2234,7 +2408,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 prepares\n过去式 prepared\n现在分词 preparing"
+          "form": "三单 prepares\n过去式 prepared\n现在分词 preparing",
+          "collocation": "prepare for the exam::为考试做准备\nprepare dinner::准备晚饭",
+          "confusable": "preparation::准备工作（prepare 是动词）"
         },
         {
           "id": "BS-7A-u2-notebook",
@@ -2257,7 +2433,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 notebooks"
+          "form": "复数 notebooks",
+          "collocation": "write in my notebook::在本子上写\na new notebook::一个新本子",
+          "confusable": "textbook::课本（notebook 是本子）"
         },
         {
           "id": "BS-7A-u2-textbook",
@@ -2281,7 +2459,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 textbooks"
+          "form": "复数 textbooks",
+          "collocation": "open your textbook::打开课本\na maths textbook::一本数学课本",
+          "confusable": "notebook::本子（textbook 是课本）"
         },
         {
           "id": "BS-7A-u2-tape",
@@ -2305,7 +2485,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 tapes"
+          "form": "复数 tapes",
+          "collocation": "a tape of the song::这首歌的磁带\nuse tape::用胶带",
+          "confusable": "tap::轻敲（少一个 e）"
         },
         {
           "id": "BS-7A-u2-bottle",
@@ -2328,7 +2510,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 bottles"
+          "form": "复数 bottles",
+          "collocation": "a bottle of water::一瓶水\ntwo bottles::两个瓶子",
+          "confusable": "battle::战斗（读音像）"
         },
         {
           "id": "BS-7A-u2-snack",
@@ -2352,7 +2536,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 snacks"
+          "form": "复数 snacks",
+          "collocation": "a quick snack::一份快餐小食\nsnacks for the trip::旅行带的零食",
+          "confusable": "snake::蛇（读音像）"
         },
         {
           "id": "BS-7A-u2-case",
@@ -2377,7 +2563,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 cases"
+          "form": "复数 cases",
+          "collocation": "in that case::那样的话\na pencil case::一个铅笔盒",
+          "confusable": "case::既指箱子也指情况"
         },
         {
           "id": "BS-7A-u2-pencil case",
@@ -2421,7 +2609,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "everything is ready::一切都准备好了\ntell me everything::全都告诉我",
+          "confusable": "everyone::每个人（every 开头）"
         },
         {
           "id": "BS-7A-u2-ready",
@@ -2444,7 +2634,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 readier\n最高级 readiest"
+          "form": "比较级 readier\n最高级 readiest",
+          "collocation": "be ready for class::准备好上课\nget ready::准备好",
+          "confusable": "ready::后面常接 for"
         },
         {
           "id": "BS-7A-u2-check",
@@ -2468,7 +2660,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 checks\n三单 checks\n过去式 checked\n现在分词 checking"
+          "form": "复数 checks\n三单 checks\n过去式 checked\n现在分词 checking",
+          "collocation": "check my answers::检查我的答案\ncheck it again::再核对一下",
+          "confusable": "checked::check 的过去式"
         },
         {
           "id": "BS-7A-u2-dining",
@@ -2492,7 +2686,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 dinings"
+          "form": "复数 dinings",
+          "collocation": "the dining hall::食堂\nthe dining room::餐厅",
+          "confusable": "dinner::晚饭（dining 是用餐）"
         },
         {
           "id": "BS-7A-u2-hall",
@@ -2516,7 +2712,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 halls"
+          "form": "复数 halls",
+          "collocation": "in the hall::在大厅里\nthe school hall::学校礼堂",
+          "confusable": "hill::小山（读音像）"
         },
         {
           "id": "BS-7A-u2-dining hall",
@@ -2561,7 +2759,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 labs"
+          "form": "复数 labs",
+          "collocation": "in the lab::在实验室\na science lab::一个科学实验室",
+          "confusable": "laboratory::实验室的全称"
         },
         {
           "id": "BS-7A-u2-field",
@@ -2586,7 +2786,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 fields"
+          "form": "复数 fields",
+          "collocation": "on the playing field::在操场上\na field of rice::一片稻田",
+          "confusable": "field::也指领域，要看上下文"
         },
         {
           "id": "BS-7A-u2-playing field",
@@ -2632,7 +2834,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 gyms"
+          "form": "复数 gyms",
+          "collocation": "in the gym::在体育馆\ngo to the gym::去健身房",
+          "confusable": "gym::是 gymnasium 的缩写"
         },
         {
           "id": "BS-7A-u2-head teacher",
@@ -2677,7 +2881,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 experiments"
+          "form": "复数 experiments",
+          "collocation": "do an experiment::做一个实验\na science experiment::一个科学实验",
+          "confusable": "experience::经历（读音接近）"
         },
         {
           "id": "BS-7A-u2-skill",
@@ -2701,7 +2907,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 skills"
+          "form": "复数 skills",
+          "collocation": "a good skill::一项好技能\nreading skills::阅读技巧",
+          "confusable": "skills::常用复数，指多项技能"
         },
         {
           "id": "BS-7A-u2-special",
@@ -2725,7 +2933,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more special\n最高级 most special"
+          "form": "比较级 more special\n最高级 most special",
+          "collocation": "a special day::特别的一天\nsomething special::特别的东西",
+          "confusable": "especially::尤其（special 是特别的）"
         },
         {
           "id": "BS-7A-u2-monday",
@@ -2747,7 +2957,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "on Monday::在星期一\nMonday morning::星期一早上",
+          "confusable": "Monday::首字母要大写"
         },
         {
           "id": "BS-7A-u2-tuesday",
@@ -2769,7 +2981,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "on Tuesday::在星期二\nTuesday afternoon::星期二下午",
+          "confusable": "Thursday::星期四（拼写像）"
         },
         {
           "id": "BS-7A-u2-friday",
@@ -2791,7 +3005,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "on Friday::在星期五\nFriday evening::星期五晚上",
+          "confusable": "Friday::首字母要大写"
         },
         {
           "id": "BS-7A-u2-outside",
@@ -2815,7 +3031,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 outsides"
+          "form": "复数 outsides",
+          "collocation": "play outside::在外面玩\noutside the door::在门外",
+          "confusable": "inside::在里面（一对反义）"
         },
         {
           "id": "BS-7A-u2-during",
@@ -2837,7 +3055,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "during the holiday::在假期中\nduring the class::在课上",
+          "confusable": "during::后面跟一段时间"
         },
         {
           "id": "BS-7A-u2-enjoy",
@@ -2861,7 +3081,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 enjoys\n过去式 enjoyed\n现在分词 enjoying"
+          "form": "三单 enjoys\n过去式 enjoyed\n现在分词 enjoying",
+          "collocation": "enjoy the music::享受音乐\nenjoy yourself::玩得开心",
+          "confusable": "joy::快乐（enjoy 是享受）"
         },
         {
           "id": "BS-7A-u2-blog",
@@ -2884,7 +3106,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 blogs"
+          "form": "复数 blogs",
+          "collocation": "write a blog::写博客\non my blog::在我的博客上",
+          "confusable": "log::原木（读音一样）"
         },
         {
           "id": "BS-7A-u2-post",
@@ -2908,7 +3132,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 posts\n三单 posts\n过去式 posted\n现在分词 posting"
+          "form": "复数 posts\n三单 posts\n过去式 posted\n现在分词 posting",
+          "collocation": "post a photo::发一张照片\nby post::邮寄",
+          "confusable": "posted::post 的过去式"
         },
         {
           "id": "BS-7A-u2-how many",
@@ -2972,7 +3198,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "play tennis::打网球\na tennis ball::一个网球",
+          "confusable": "tennis::前面不加 the"
         },
         {
           "id": "BS-7A-u2-excuse",
@@ -2996,7 +3224,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 excuses\n三单 excuses\n过去式 excused\n现在分词 excusing"
+          "form": "复数 excuses\n三单 excuses\n过去式 excused\n现在分词 excusing",
+          "collocation": "excuse me::打扰一下\nmake an excuse::找个借口",
+          "confusable": "excuse::里的 s 读 z 的音"
         },
         {
           "id": "BS-7A-u2-excuse me.",
@@ -3041,7 +3271,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "三单 carries\n过去式 carried\n现在分词 carrying"
+          "form": "三单 carries\n过去式 carried\n现在分词 carrying",
+          "collocation": "carry a bag::提一个包\ncarry water::运水",
+          "confusable": "carried::carry 的过去式"
         },
         {
           "id": "BS-7A-u2-weekday",
@@ -3064,7 +3296,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 weekdays"
+          "form": "复数 weekdays",
+          "collocation": "on weekdays::在工作日\na busy weekday::忙碌的工作日",
+          "confusable": "weekend::周末（一对反义）"
         }
       ]
     },
@@ -3093,7 +3327,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 furnitures"
+          "form": "复数 furnitures",
+          "collocation": "new furniture::新家具\na piece of furniture::一件家具",
+          "confusable": "furniture::不可数名词，不加 s"
         },
         {
           "id": "BS-7A-u3-equipment",
@@ -3117,7 +3353,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 equipments"
+          "form": "复数 equipments",
+          "collocation": "sports equipment::运动器材\na piece of equipment::一件设备",
+          "confusable": "equipment::不可数名词，不加 s"
         },
         {
           "id": "BS-7A-u3-living room",
@@ -3162,7 +3400,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 bathrooms"
+          "form": "复数 bathrooms",
+          "collocation": "in the bathroom::在浴室\na clean bathroom::干净的浴室",
+          "confusable": "bath::洗澡（bathroom 是浴室）"
         },
         {
           "id": "BS-7A-u3-bedroom",
@@ -3185,7 +3425,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 bedrooms"
+          "form": "复数 bedrooms",
+          "collocation": "my bedroom::我的卧室\ntwo bedrooms::两间卧室",
+          "confusable": "bed::床（bedroom 是卧室）"
         },
         {
           "id": "BS-7A-u3-bookcase",
@@ -3209,7 +3451,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 bookcases"
+          "form": "复数 bookcases",
+          "collocation": "on the bookcase::在书柜上\na new bookcase::一个新书柜",
+          "confusable": "bookshelf::书架（bookcase 是书柜）"
         },
         {
           "id": "BS-7A-u3-machine",
@@ -3232,7 +3476,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 machines"
+          "form": "复数 machines",
+          "collocation": "a big machine::一台大机器\nwashing machine::洗衣机",
+          "confusable": "machines::复数，好几台机器"
         },
         {
           "id": "BS-7A-u3-washing machine",
@@ -3276,7 +3522,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 fridges"
+          "form": "复数 fridges",
+          "collocation": "in the fridge::在冰箱里\nopen the fridge::打开冰箱",
+          "confusable": "refrigerator::冰箱的全称"
         },
         {
           "id": "BS-7A-u3-cooker",
@@ -3300,7 +3548,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 cookers"
+          "form": "复数 cookers",
+          "collocation": "an electric cooker::一个电饭锅\na gas cooker::一个煤气灶",
+          "confusable": "cook::厨师（cooker 是炊具）"
         },
         {
           "id": "BS-7A-u3-sofa",
@@ -3323,7 +3573,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 sofas"
+          "form": "复数 sofas",
+          "collocation": "on the sofa::在沙发上\na soft sofa::一张软沙发",
+          "confusable": "sofa::比 chair 长，能坐两三个人"
         },
         {
           "id": "BS-7A-u3-flat",
@@ -3347,7 +3599,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 flats\n比较级 flatter\n最高级 flattest"
+          "form": "复数 flats\n比较级 flatter\n最高级 flattest",
+          "collocation": "a new flat::一套新公寓\nin a flat::在一套公寓里",
+          "confusable": "floor::地板（flat 是公寓）"
         },
         {
           "id": "BS-7A-u3-sound",
@@ -3371,7 +3625,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 sounds\n三单 sounds\n过去式 sounded\n现在分词 sounding"
+          "form": "复数 sounds\n三单 sounds\n过去式 sounded\n现在分词 sounding",
+          "collocation": "a loud sound::很大的声音\nsounds good::听起来不错",
+          "confusable": "sound like::听起来像"
         },
         {
           "id": "BS-7A-u3-thing",
@@ -3395,7 +3651,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 things"
+          "form": "复数 things",
+          "collocation": "a good thing::一件好事\npack your things::收拾东西",
+          "confusable": "think::想（读音像）"
         },
         {
           "id": "BS-7A-u3-shower",
@@ -3419,7 +3677,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 showers"
+          "form": "复数 showers",
+          "collocation": "take a shower::洗个淋浴\na hot shower::热水淋浴",
+          "confusable": "show::展示（shower 是淋浴）"
         },
         {
           "id": "BS-7A-u3-comfortable",
@@ -3442,7 +3702,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 more comfortable\n最高级 most comfortable"
+          "form": "比较级 more comfortable\n最高级 most comfortable",
+          "collocation": "a comfortable sofa::一张舒服的沙发\nfeel comfortable::觉得舒服",
+          "confusable": "comfort::舒服（comfortable 是舒服的）"
         },
         {
           "id": "BS-7A-u3-cream",
@@ -3466,7 +3728,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 creams"
+          "form": "复数 creams",
+          "collocation": "ice cream::冰淇淋\nface cream::面霜",
+          "confusable": "cream::指冰淇淋时常不加 s"
         },
         {
           "id": "BS-7A-u3-all kinds of",
@@ -3510,7 +3774,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "inside the house::在屋里\ngo inside::进去",
+          "confusable": "outside::在外面（一对反义）"
         },
         {
           "id": "BS-7A-u3-dictionary",
@@ -3534,7 +3800,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 dictionaries"
+          "form": "复数 dictionaries",
+          "collocation": "look it up in a dictionary::查词典\nan English dictionary::一本英语词典",
+          "confusable": "dictionaries::复数去 y 加 ies"
         },
         {
           "id": "BS-7A-u3-bookshelf",
@@ -3557,7 +3825,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 bookshelfs"
+          "form": "复数 bookshelfs",
+          "collocation": "on the bookshelf::在书架上\na new bookshelf::一个新书架",
+          "confusable": "bookcase::书柜（bookshelf 是书架）"
         },
         {
           "id": "BS-7A-u3-next to",
@@ -3602,7 +3872,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 needs\n三单 needs\n过去式 needed\n现在分词 needing"
+          "form": "复数 needs\n三单 needs\n过去式 needed\n现在分词 needing",
+          "collocation": "need help::需要帮忙\nI need a pen::我需要一支笔",
+          "confusable": "needs::need 的第三人称单数"
         },
         {
           "id": "BS-7A-u3-either",
@@ -3625,7 +3897,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "I don't like it either::我也不喜欢\neither one::任何一个",
+          "confusable": "too::也（either 用于否定句）"
         },
         {
           "id": "BS-7A-u3-messy",
@@ -3648,7 +3922,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 messier\n最高级 messiest"
+          "form": "比较级 messier\n最高级 messiest",
+          "collocation": "a messy room::一间乱糟糟的房间\nmessy hair::乱头发",
+          "confusable": "mess::乱（messy 是凌乱的）"
         },
         {
           "id": "BS-7A-u3-guess",
@@ -3672,7 +3948,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 guesses\n三单 guesses\n过去式 guessed\n现在分词 guessing"
+          "form": "复数 guesses\n三单 guesses\n过去式 guessed\n现在分词 guessing",
+          "collocation": "guess what::猜猜看\nguess the answer::猜答案",
+          "confusable": "guest::客人（读音像）"
         },
         {
           "id": "BS-7A-u3-easily",
@@ -3694,7 +3972,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "do it easily::轻松做到\nfind it easily::很容易找到",
+          "confusable": "easy::容易的（easily 是容易地）"
         },
         {
           "id": "BS-7A-u3-building",
@@ -3718,7 +3998,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 buildings"
+          "form": "复数 buildings",
+          "collocation": "a tall building::一座高楼\na school building::教学楼",
+          "confusable": "build::建造（building 是建筑物）"
         },
         {
           "id": "BS-7A-u3-crop",
@@ -3742,7 +4024,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 crops"
+          "form": "复数 crops",
+          "collocation": "grow crops::种庄稼\nthe crops are ready::庄稼熟了",
+          "confusable": "crops::复数，多种庄稼"
         },
         {
           "id": "BS-7A-u3-mall",
@@ -3765,7 +4049,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 malls"
+          "form": "复数 malls",
+          "collocation": "a shopping mall::一家购物中心\nin the mall::在购物中心里",
+          "confusable": "mall::比 shop 大很多"
         },
         {
           "id": "BS-7A-u3-e-pal",
@@ -3789,7 +4075,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 e-pals"
+          "form": "复数 e-pals",
+          "collocation": "my e-pal::我的网友\nwrite to my e-pal::给网友写信",
+          "confusable": "e-pal::e 表示电子，网友"
         },
         {
           "id": "BS-7A-u3-central",
@@ -3813,7 +4101,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more central\n最高级 most central"
+          "form": "比较级 more central\n最高级 most central",
+          "collocation": "Central Park::中央公园\ncentral China::华中",
+          "confusable": "centre::中心（central 是中心的）"
         },
         {
           "id": "BS-7A-u3-community",
@@ -3837,7 +4127,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 communities"
+          "form": "复数 communities",
+          "collocation": "my community::我的社区\ncommunity service::社区服务",
+          "confusable": "communicate::交流（读音接近）"
         },
         {
           "id": "BS-7A-u3-around",
@@ -3860,7 +4152,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "look around::四处看看\naround the school::在学校周围",
+          "confusable": "round::圆的（读音像）"
         },
         {
           "id": "BS-7A-u3-friendly",
@@ -3883,7 +4177,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 friendlier\n最高级 friendliest"
+          "form": "比较级 friendlier\n最高级 friendliest",
+          "collocation": "a friendly boy::一个友好的男孩\nbe friendly to others::对别人友好",
+          "confusable": "friend::朋友（friendly 是友好的）"
         },
         {
           "id": "BS-7A-u3-neighbourhood",
@@ -3907,7 +4203,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 neighbourhoods"
+          "form": "复数 neighbourhoods",
+          "collocation": "in my neighbourhood::在我住的小区\na quiet neighbourhood::一个安静街区",
+          "confusable": "neighbour::邻居（neighbourhood 是街区）"
         },
         {
           "id": "BS-7A-u3-luckily",
@@ -3929,7 +4227,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "luckily, I'm fine::幸运的是我没事\nluckily for us::我们很幸运",
+          "confusable": "lucky::幸运的（luckily 是幸运地）"
         },
         {
           "id": "BS-7A-u3-describe",
@@ -3952,7 +4252,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 describes\n过去式 described\n现在分词 describing"
+          "form": "三单 describes\n过去式 described\n现在分词 describing",
+          "collocation": "describe your room::描述你的房间\ndescribe it to me::向我描述它",
+          "confusable": "description::描述（describe 是动词）"
         },
         {
           "id": "BS-7A-u3-dream",
@@ -3976,7 +4278,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 dreams\n三单 dreams\n过去式 dreamed\n现在分词 dreaming"
+          "form": "复数 dreams\n三单 dreams\n过去式 dreamed\n现在分词 dreaming",
+          "collocation": "a sweet dream::一个甜美的梦\ndream of flying::梦想飞翔",
+          "confusable": "dream::既指梦也指梦想"
         },
         {
           "id": "BS-7A-u3-forest",
@@ -3999,7 +4303,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 forests"
+          "form": "复数 forests",
+          "collocation": "in the forest::在森林里\na big forest::一片大森林",
+          "confusable": "tree::树（forest 是森林）"
         },
         {
           "id": "BS-7A-u3-fresh",
@@ -4022,7 +4328,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 fresher\n最高级 freshest"
+          "form": "比较级 fresher\n最高级 freshest",
+          "collocation": "fresh air::新鲜空气\nfresh food::新鲜的食物",
+          "confusable": "flesh::肉（少一个 r）"
         },
         {
           "id": "BS-7A-u3-view",
@@ -4046,7 +4354,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 views"
+          "form": "复数 views",
+          "collocation": "a good view::好风景\nin my view::在我看来",
+          "confusable": "see::看见（view 是景色）"
         },
         {
           "id": "BS-7A-u3-magic",
@@ -4070,7 +4380,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 magics\n比较级 more magic\n最高级 most magic"
+          "form": "复数 magics\n比较级 more magic\n最高级 most magic",
+          "collocation": "a magic show::一场魔术表演\nmagic words::神奇的话",
+          "confusable": "magical::神奇的（magic 是魔法）"
         },
         {
           "id": "BS-7A-u3-cloud",
@@ -4093,7 +4405,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 clouds"
+          "form": "复数 clouds",
+          "collocation": "a white cloud::一朵白云\ndark clouds::乌云",
+          "confusable": "cloudy::多云的（cloud 是云）"
         },
         {
           "id": "BS-7A-u3-fantastic",
@@ -4117,7 +4431,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more fantastic\n最高级 most fantastic"
+          "form": "比较级 more fantastic\n最高级 most fantastic",
+          "collocation": "a fantastic day::极好的一天\nit's fantastic::太棒了",
+          "confusable": "fantasy::幻想（fantastic 是极好的）"
         },
         {
           "id": "BS-7A-u3-office",
@@ -4140,7 +4456,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 offices"
+          "form": "复数 offices",
+          "collocation": "in the office::在办公室\na post office::一家邮局",
+          "confusable": "officer::官员（office 是办公室）"
         },
         {
           "id": "BS-7A-u3-post office",
@@ -4204,7 +4522,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "jump onto the bed::跳到床上\nget onto the bus::上车",
+          "confusable": "onto::是一个词，表示到上面"
         },
         {
           "id": "BS-7A-u3-road",
@@ -4228,7 +4548,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 roads"
+          "form": "复数 roads",
+          "collocation": "on the road::在路上\ncross the road::过马路",
+          "confusable": "rode::ride 的过去式，拼写像"
         },
         {
           "id": "BS-7A-u3-opposite",
@@ -4252,7 +4574,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more opposite\n最高级 most opposite"
+          "form": "比较级 more opposite\n最高级 most opposite",
+          "collocation": "opposite the school::在学校对面\nthe opposite answer::相反的答案",
+          "confusable": "across from::在对面（意思很近）"
         },
         {
           "id": "BS-7A-u3-station",
@@ -4275,7 +4599,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 stations"
+          "form": "复数 stations",
+          "collocation": "at the station::在车站\na police station::一个警察局",
+          "confusable": "stations::复数，好几个车站"
         },
         {
           "id": "BS-7A-u3-police station",
@@ -4320,7 +4646,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "walk along the road::沿着路走\nalong the river::沿着河",
+          "confusable": "alone::独自（读音接近）"
         },
         {
           "id": "BS-7A-u3-past",
@@ -4344,7 +4672,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 pasts"
+          "form": "复数 pasts",
+          "collocation": "walk past the shop::走过商店\nin the past::在过去",
+          "confusable": "passed::pass 的过去式，拼写像"
         },
         {
           "id": "BS-7A-u3-bookshop",
@@ -4367,7 +4697,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 bookshops"
+          "form": "复数 bookshops",
+          "collocation": "in the bookshop::在书店\na small bookshop::一家小书店",
+          "confusable": "bookstore::书店的美式说法"
         },
         {
           "id": "BS-7A-u3-block",
@@ -4391,7 +4723,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 blocks"
+          "form": "复数 blocks",
+          "collocation": "a block of flats::一栋公寓楼\ntwo blocks away::两个街区远",
+          "confusable": "blocks::复数，好几个街区"
         },
         {
           "id": "BS-7A-u3-row",
@@ -4415,7 +4749,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 rows"
+          "form": "复数 rows",
+          "collocation": "in a row::排成一排\na row of houses::一排房子",
+          "confusable": "low::低（读音像）"
         },
         {
           "id": "BS-7A-u3-shape",
@@ -4438,7 +4774,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 shapes"
+          "form": "复数 shapes",
+          "collocation": "a round shape::一个圆形状\nin the shape of::呈什么形状",
+          "confusable": "shirt::衬衫（读音接近）"
         }
       ]
     },
@@ -4467,7 +4805,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 practises\n过去式 practised\n现在分词 practising"
+          "form": "三单 practises\n过去式 practised\n现在分词 practising",
+          "collocation": "practise the guitar::练吉他\npractise every day::每天练习",
+          "confusable": "practice::美式写法，英式名词也用它"
         },
         {
           "id": "BS-7A-u4-guitar",
@@ -4490,7 +4830,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 guitars"
+          "form": "复数 guitars",
+          "collocation": "play the guitar::弹吉他\nan electric guitar::一把电吉他",
+          "confusable": "guitar::前面要加 the"
         },
         {
           "id": "BS-7A-u4-interested",
@@ -4513,7 +4855,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more interested\n最高级 most interested"
+          "form": "比较级 more interested\n最高级 most interested",
+          "collocation": "be interested in music::对音乐感兴趣\nan interested look::感兴趣的神情",
+          "confusable": "interesting::有趣的（说事物）"
         },
         {
           "id": "BS-7A-u4-be interested in",
@@ -4558,7 +4902,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 crazier\n最高级 craziest"
+          "form": "比较级 crazier\n最高级 craziest",
+          "collocation": "be crazy about football::对足球着迷\na crazy idea::一个疯狂的想法",
+          "confusable": "crazy::常和 about 连用"
         },
         {
           "id": "BS-7A-u4-be crazy about",
@@ -4603,7 +4949,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 futures"
+          "form": "复数 futures",
+          "collocation": "in the future::在将来\nmy future job::我未来的工作",
+          "confusable": "past::过去（一对反义）"
         },
         {
           "id": "BS-7A-u4-ice-skate",
@@ -4626,7 +4974,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 ice-skates\n过去式 ice-skated\n现在分词 ice-skating"
+          "form": "三单 ice-skates\n过去式 ice-skated\n现在分词 ice-skating",
+          "collocation": "ice-skate in winter::冬天滑冰\nlearn to ice-skate::学滑冰",
+          "confusable": "skate::滑冰、滑板（ice-skate 在冰上）"
         },
         {
           "id": "BS-7A-u4-ski",
@@ -4650,7 +5000,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 skis\n三单 skis\n过去式 skied\n现在分词 skiing"
+          "form": "复数 skis\n三单 skis\n过去式 skied\n现在分词 skiing",
+          "collocation": "ski in the mountains::在山里滑雪\na pair of skis::一副滑雪板",
+          "confusable": "ski::既指滑雪也指滑雪板"
         },
         {
           "id": "BS-7A-u4-swimmer",
@@ -4674,7 +5026,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 swimmers"
+          "form": "复数 swimmers",
+          "collocation": "a good swimmer::一个游泳好手\nan Olympic swimmer::一位奥运游泳选手",
+          "confusable": "swim::游泳（swimmer 是人）"
         },
         {
           "id": "BS-7A-u4-writer",
@@ -4698,7 +5052,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 writers"
+          "form": "复数 writers",
+          "collocation": "a famous writer::一位著名作家\na story writer::故事作家",
+          "confusable": "write::写（writer 是作家）"
         },
         {
           "id": "BS-7A-u4-artist",
@@ -4722,7 +5078,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 artists"
+          "form": "复数 artists",
+          "collocation": "a young artist::一位年轻画家\na great artist::一位伟大的艺术家",
+          "confusable": "art::艺术（artist 是艺术家）"
         },
         {
           "id": "BS-7A-u4-scientist",
@@ -4745,7 +5103,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 scientists"
+          "form": "复数 scientists",
+          "collocation": "a great scientist::一位伟大的科学家\na young scientist::一位年轻科学家",
+          "confusable": "science::科学（scientist 是科学家）"
         },
         {
           "id": "BS-7A-u4-musician",
@@ -4768,7 +5128,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 musicians"
+          "form": "复数 musicians",
+          "collocation": "a young musician::一位年轻音乐家\na folk musician::一位民间音乐家",
+          "confusable": "music::音乐（musician 是音乐家）"
         },
         {
           "id": "BS-7A-u4-singer",
@@ -4791,7 +5153,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 singers"
+          "form": "复数 singers",
+          "collocation": "a pop singer::一位流行歌手\na good singer::一位好歌手",
+          "confusable": "sing::唱（singer 是歌手）"
         },
         {
           "id": "BS-7A-u4-energetic",
@@ -4814,7 +5178,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more energetic\n最高级 most energetic"
+          "form": "比较级 more energetic\n最高级 most energetic",
+          "collocation": "an energetic boy::一个精力充沛的男孩\nfeel energetic::觉得有劲",
+          "confusable": "energy::能量（energetic 是精力充沛的）"
         },
         {
           "id": "BS-7A-u4-hope",
@@ -4837,7 +5203,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 hopes\n三单 hopes\n过去式 hoped\n现在分词 hoping"
+          "form": "复数 hopes\n三单 hopes\n过去式 hoped\n现在分词 hoping",
+          "collocation": "hope to see you::希望见到你\nI hope so::希望如此",
+          "confusable": "hoped::hope 的过去式"
         },
         {
           "id": "BS-7A-u4-olympic",
@@ -4859,7 +5227,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the Olympic Games::奥运会\nan Olympic medal::一枚奥运奖牌",
+          "confusable": "Olympics::奥运会（Olympic 是奥运的）"
         },
         {
           "id": "BS-7A-u4-amazing",
@@ -4883,7 +5253,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more amazing\n最高级 most amazing"
+          "form": "比较级 more amazing\n最高级 most amazing",
+          "collocation": "an amazing view::令人惊叹的景色\nit's amazing::太棒了",
+          "confusable": "amazed::感到惊讶的（说人）"
         },
         {
           "id": "BS-7A-u4-voice",
@@ -4907,7 +5279,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 voices"
+          "form": "复数 voices",
+          "collocation": "a sweet voice::甜美的嗓音\nin a low voice::低声地",
+          "confusable": "sound::声音（voice 是人声）"
         },
         {
           "id": "BS-7A-u4-relaxed",
@@ -4930,7 +5304,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more relaxed\n最高级 most relaxed"
+          "form": "比较级 more relaxed\n最高级 most relaxed",
+          "collocation": "feel relaxed::觉得放松\na relaxed smile::放松的微笑",
+          "confusable": "relax::放松（relaxed 是放松的）"
         },
         {
           "id": "BS-7A-u4-curious",
@@ -4953,7 +5329,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more curious\n最高级 most curious"
+          "form": "比较级 more curious\n最高级 most curious",
+          "collocation": "a curious child::一个好奇的孩子\nbe curious about it::对它好奇",
+          "confusable": "curiosity::好奇心（curious 是好奇的）"
         },
         {
           "id": "BS-7A-u4-especially",
@@ -4976,7 +5354,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "especially in summer::尤其在夏天\nespecially you::尤其是你",
+          "confusable": "special::特别的（especially 是尤其）"
         },
         {
           "id": "BS-7A-u4-nature",
@@ -5000,7 +5380,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 natures"
+          "form": "复数 natures",
+          "collocation": "in nature::在大自然中\nlove nature::热爱自然",
+          "confusable": "natural::自然的（nature 是自然）"
         },
         {
           "id": "BS-7A-u4-join",
@@ -5024,7 +5406,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 joins\n过去式 joined\n现在分词 joining"
+          "form": "三单 joins\n过去式 joined\n现在分词 joining",
+          "collocation": "join the club::加入社团\njoin us::加入我们",
+          "confusable": "joy::快乐（读音像）"
         },
         {
           "id": "BS-7A-u4-drama",
@@ -5048,7 +5432,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 dramas"
+          "form": "复数 dramas",
+          "collocation": "a drama club::一个戏剧社团\nwatch a drama::看一部戏剧",
+          "confusable": "drum::鼓（读音像）"
         },
         {
           "id": "BS-7A-u4-dragon",
@@ -5071,7 +5457,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 dragons"
+          "form": "复数 dragons",
+          "collocation": "a red dragon::一条红龙\nthe year of the dragon::龙年",
+          "confusable": "dragon::是龙，不是恐龙"
         },
         {
           "id": "BS-7A-u4-matter",
@@ -5095,7 +5483,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 matters\n三单 matters\n过去式 mattered\n现在分词 mattering"
+          "form": "复数 matters\n三单 matters\n过去式 mattered\n现在分词 mattering",
+          "collocation": "what's the matter::怎么了\nit doesn't matter::没关系",
+          "confusable": "matters::matter 的第三人称单数"
         },
         {
           "id": "BS-7A-u4-disability",
@@ -5119,7 +5509,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 disabilities"
+          "form": "复数 disabilities",
+          "collocation": "people with a disability::有残疾的人\na physical disability::身体残疾",
+          "confusable": "disabled::残疾的（disability 是残疾）"
         },
         {
           "id": "BS-7A-u4-type",
@@ -5143,7 +5535,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 types\n三单 types\n过去式 typed\n现在分词 typing"
+          "form": "复数 types\n三单 types\n过去式 typed\n现在分词 typing",
+          "collocation": "this type of music::这种音乐\ntype a letter::打一封信",
+          "confusable": "typical::典型的（type 是类型）"
         },
         {
           "id": "BS-7A-u4-language",
@@ -5166,7 +5560,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 languages"
+          "form": "复数 languages",
+          "collocation": "a foreign language::一门外语\nbody language::肢体语言",
+          "confusable": "languages::复数，好几门语言"
         },
         {
           "id": "BS-7A-u4-still",
@@ -5189,7 +5585,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "still waiting::还在等\nstill here::还在这儿",
+          "confusable": "still::表示仍然，不是静止的"
         },
         {
           "id": "BS-7A-u4-manage",
@@ -5213,7 +5611,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 manages\n过去式 managed\n现在分词 managing"
+          "form": "三单 manages\n过去式 managed\n现在分词 managing",
+          "collocation": "manage to finish::设法完成\nmanage a team::管理一个团队",
+          "confusable": "management::管理（manage 是设法）"
         },
         {
           "id": "BS-7A-u4-own",
@@ -5237,7 +5637,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 owns\n过去式 owned\n现在分词 owning"
+          "form": "三单 owns\n过去式 owned\n现在分词 owning",
+          "collocation": "my own room::我自己的房间\nown a bike::拥有一辆自行车",
+          "confusable": "owner::主人（own 是自己的）"
         },
         {
           "id": "BS-7A-u4-on one's own",
@@ -5282,7 +5684,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 songwriters"
+          "form": "复数 songwriters",
+          "collocation": "a young songwriter::一位年轻词曲作者\na pop songwriter::一位流行歌曲作者",
+          "confusable": "song::歌（songwriter 写歌）"
         },
         {
           "id": "BS-7A-u4-key",
@@ -5307,7 +5711,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 keys\n比较级 keyer\n最高级 keyest"
+          "form": "复数 keys\n比较级 keyer\n最高级 keyest",
+          "collocation": "the key to the door::门钥匙\na key point::一个关键点",
+          "confusable": "key::后面常接 to，不接 of"
         },
         {
           "id": "BS-7A-u4-each",
@@ -5330,7 +5736,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "each student::每个学生\neach of them::他们每一个",
+          "confusable": "every::每个（each 更强调单个）"
         },
         {
           "id": "BS-7A-u4-other",
@@ -5353,7 +5761,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "other people::其他人\nthe other one::另一个",
+          "confusable": "another::另一个（other 后面跟名词）"
         },
         {
           "id": "BS-7A-u4-each other",
@@ -5421,7 +5831,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 records\n三单 records\n过去式 recorded\n现在分词 recording"
+          "form": "复数 records\n三单 records\n过去式 recorded\n现在分词 recording",
+          "collocation": "break the record::打破纪录\nrecord a song::录一首歌",
+          "confusable": "record::作名词时重音在前"
         },
         {
           "id": "BS-7A-u4-winner",
@@ -5445,7 +5857,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 winners"
+          "form": "复数 winners",
+          "collocation": "the winner of the race::赛跑的获胜者\na happy winner::一个开心的获胜者",
+          "confusable": "win::赢（winner 是赢家）"
         },
         {
           "id": "BS-7A-u4-talent",
@@ -5469,7 +5883,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 talents"
+          "form": "复数 talents",
+          "collocation": "a great talent::一种了不起的天赋\nshow your talent::展示你的才艺",
+          "confusable": "talented::有天赋的（talent 是天赋）"
         },
         {
           "id": "BS-7A-u4-himself",
@@ -5491,7 +5907,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "he did it himself::他自己做的\nby himself::独自",
+          "confusable": "his::他的（himself 是他自己）"
         },
         {
           "id": "BS-7A-u4-just",
@@ -5514,7 +5932,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "just now::刚才\njust a minute::等一下",
+          "confusable": "must::必须（just 是刚刚）"
         },
         {
           "id": "BS-7A-u4-effort",
@@ -5538,7 +5958,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 efforts"
+          "form": "复数 efforts",
+          "collocation": "make an effort::做出努力\na big effort::很大的努力",
+          "confusable": "effort::常用 make an effort"
         },
         {
           "id": "BS-7A-u4-application",
@@ -5562,7 +5984,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 applications"
+          "form": "复数 applications",
+          "collocation": "an application form::一张申请表\nfill in the application::填申请表",
+          "confusable": "apply::申请（application 是申请）"
         },
         {
           "id": "BS-7A-u4-festival",
@@ -5586,7 +6010,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 festivals"
+          "form": "复数 festivals",
+          "collocation": "the Spring Festival::春节\na music festival::一个音乐节",
+          "confusable": "festivals::复数，好几个节日"
         },
         {
           "id": "BS-7A-u4-volunteer",
@@ -5610,7 +6036,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "复数 volunteers\n三单 volunteers\n过去式 volunteered\n现在分词 volunteering"
+          "form": "复数 volunteers\n三单 volunteers\n过去式 volunteered\n现在分词 volunteering",
+          "collocation": "a young volunteer::一位年轻志愿者\nvolunteer to help::自愿帮忙",
+          "confusable": "volunteers::复数，好几位志愿者"
         },
         {
           "id": "BS-7A-u4-grade",
@@ -5634,7 +6062,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 grades"
+          "form": "复数 grades",
+          "collocation": "in Grade Seven::在七年级\nget a good grade::取得好成绩",
+          "confusable": "grade::既指年级也指成绩"
         },
         {
           "id": "BS-7A-u4-personality",
@@ -5658,7 +6088,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 personalities"
+          "form": "复数 personalities",
+          "collocation": "a good personality::好性格\na strong personality::很强的个性",
+          "confusable": "person::人（personality 是个性）"
         },
         {
           "id": "BS-7A-u4-creative",
@@ -5681,7 +6113,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "比较级 more creative\n最高级 most creative"
+          "form": "比较级 more creative\n最高级 most creative",
+          "collocation": "a creative boy::一个有创造力的男孩\ncreative work::创造性的工作",
+          "confusable": "create::创造（creative 是有创造力的）"
         },
         {
           "id": "BS-7A-u4-teamwork",
@@ -5704,7 +6138,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 teamworks"
+          "form": "复数 teamworks",
+          "collocation": "good teamwork::良好的团队合作\nteamwork matters::团队合作很重要",
+          "confusable": "team::团队（teamwork 是合作）"
         },
         {
           "id": "BS-7A-u4-apply",
@@ -5728,7 +6164,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 applies\n过去式 applied\n现在分词 applying"
+          "form": "三单 applies\n过去式 applied\n现在分词 applying",
+          "collocation": "apply for a job::申请一份工作\napply the rule::应用这条规则",
+          "confusable": "application::申请表（apply 是申请）"
         },
         {
           "id": "BS-7A-u4-as",
@@ -5751,7 +6189,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "as a teacher::作为一名老师\nas fast as you can::尽可能快",
+          "confusable": "as::也表示像，如 as big as"
         },
         {
           "id": "BS-7A-u4-consider",
@@ -5775,7 +6215,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "三单 considers\n过去式 considered\n现在分词 considering"
+          "form": "三单 considers\n过去式 considered\n现在分词 considering",
+          "collocation": "consider the idea::考虑这个主意\nconsider it done::就当它做完了",
+          "confusable": "consideration::考虑（consider 是考虑）"
         },
         {
           "id": "BS-7A-u4-instrument",
@@ -5799,7 +6241,9 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "form": "复数 instruments"
+          "form": "复数 instruments",
+          "collocation": "play an instrument::演奏一件乐器\na musical instrument::一件乐器",
+          "confusable": "instruments::复数，好几件乐器"
         },
         {
           "id": "BS-7A-u4-afraid",
@@ -5822,7 +6266,9 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "form": "比较级 more afraid\n最高级 most afraid"
+          "form": "比较级 more afraid\n最高级 most afraid",
+          "collocation": "be afraid of dogs::怕狗\ndon't be afraid::别怕",
+          "confusable": "scared::害怕的（意思很近）"
         },
         {
           "id": "BS-7A-u4-guinness book of world records",
@@ -5908,7 +6354,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Africa::在非洲\nfrom Africa::来自非洲",
+          "confusable": "Africa::是洲，不是国家"
         },
         {
           "id": "BS-7A-u4-argentina",
@@ -5930,7 +6378,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Argentina::在阿根廷\nfrom Argentina::来自阿根廷",
+          "confusable": "Argentina::是南美洲的国家"
         },
         {
           "id": "BS-7A-u4-australia",
@@ -5952,7 +6402,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Australia::在澳大利亚\nfrom Australia::来自澳大利亚",
+          "confusable": "Australian::澳大利亚人"
         },
         {
           "id": "BS-7A-u4-brazil",
@@ -5974,7 +6426,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Brazil::在巴西\nfrom Brazil::来自巴西",
+          "confusable": "Brazil::是南美洲的国家"
         },
         {
           "id": "BS-7A-u4-british",
@@ -5997,7 +6451,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "a British boy::一个英国男孩\nBritish food::英国食物",
+          "confusable": "Britain::不列颠（British 是英国的）"
         },
         {
           "id": "BS-7A-u4-canada",
@@ -6019,7 +6475,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Canada::在加拿大\nfrom Canada::来自加拿大",
+          "confusable": "Canadian::加拿大人"
         },
         {
           "id": "BS-7A-u4-china",
@@ -6041,7 +6499,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in China::在中国\na map of China::一张中国地图",
+          "confusable": "Chinese::中国人、汉语"
         },
         {
           "id": "BS-7A-u4-england",
@@ -6064,7 +6524,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in England::在英格兰\nfrom England::来自英格兰",
+          "confusable": "English::英语（England 是英格兰）"
         },
         {
           "id": "BS-7A-u4-florida",
@@ -6086,7 +6548,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Florida::在佛罗里达\nFlorida is warm::佛罗里达很暖和",
+          "confusable": "Florida::是美国的州，不是国家"
         },
         {
           "id": "BS-7A-u4-france",
@@ -6108,7 +6572,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in France::在法国\nfrom France::来自法国",
+          "confusable": "French::法语（France 是法国）"
         },
         {
           "id": "BS-7A-u4-glasgow",
@@ -6130,7 +6596,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "cmu"
+          "ipa_us_source": "cmu",
+          "collocation": "in Glasgow::在格拉斯哥\nGlasgow is in Scotland::格拉斯哥在苏格兰",
+          "confusable": "Glasgow::是苏格兰的城市"
         },
         {
           "id": "BS-7A-u4-italian",
@@ -6153,7 +6621,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "an Italian song::一首意大利歌\nItalian food::意大利食物",
+          "confusable": "Italy::意大利（Italian 是意大利的）"
         },
         {
           "id": "BS-7A-u4-italy",
@@ -6175,7 +6645,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Italy::在意大利\nfrom Italy::来自意大利",
+          "confusable": "Italian::意大利人（Italy 是国家）"
         },
         {
           "id": "BS-7A-u4-kenya",
@@ -6197,7 +6669,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Kenya::在肯尼亚\nfrom Kenya::来自肯尼亚",
+          "confusable": "Kenya::是非洲的国家"
         },
         {
           "id": "BS-7A-u4-london",
@@ -6219,7 +6693,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in London::在伦敦\nLondon is big::伦敦很大",
+          "confusable": "London::是英国首都"
         },
         {
           "id": "BS-7A-u4-malawi",
@@ -6241,7 +6717,9 @@
             "L3"
           ],
           "syllable_source": "manual",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Malawi::在马拉维\nfrom Malawi::来自马拉维",
+          "confusable": "Malawi::是非洲的国家"
         },
         {
           "id": "BS-7A-u4-ohio",
@@ -6263,7 +6741,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Ohio::在俄亥俄\nOhio is in the USA::俄亥俄在美国",
+          "confusable": "Ohio::是美国的州"
         },
         {
           "id": "BS-7A-u4-poland",
@@ -6285,7 +6765,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Poland::在波兰\nfrom Poland::来自波兰",
+          "confusable": "Polish::波兰语（Poland 是波兰）"
         },
         {
           "id": "BS-7A-u4-scotland",
@@ -6307,7 +6789,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "in Scotland::在苏格兰\nfrom Scotland::来自苏格兰",
+          "confusable": "Scottish::苏格兰的"
         },
         {
           "id": "BS-7A-u4-uk",
@@ -6329,7 +6813,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the UK::英国\nin the UK::在英国",
+          "confusable": "UK::前面要加 the"
         },
         {
           "id": "BS-7A-u4-usa",
@@ -6351,7 +6837,9 @@
             "L3"
           ],
           "syllable_source": "machine",
-          "ipa_us_source": "youdao"
+          "ipa_us_source": "youdao",
+          "collocation": "the USA::美国\nin the USA::在美国",
+          "confusable": "USA::前面要加 the"
         }
       ]
     }

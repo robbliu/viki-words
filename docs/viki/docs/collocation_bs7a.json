@@ -1,0 +1,2203 @@
+{
+  "_note": "北师大版 BS-7A（初中）常搭配与易混，人工手写，初一可读。词组跳过不写。",
+  "schema_version": "1.0",
+  "batch": "BS-7A",
+  "BS-7A": {
+    "grandparent": {
+      "collocation": [
+        "my grandparents::我的祖父母",
+        "visit my grandparents::看望祖父母"
+      ],
+      "confusable": [
+        "grandparents::常用复数，指一对祖父母"
+      ]
+    },
+    "husband": {
+      "collocation": [
+        "my husband::我的丈夫",
+        "husband and wife::丈夫和妻子"
+      ],
+      "confusable": [
+        "wife::妻子（husband 是丈夫）"
+      ]
+    },
+    "wife": {
+      "collocation": [
+        "my wife::我的妻子",
+        "husband and wife::夫妻"
+      ],
+      "confusable": [
+        "wives::wife 的复数是 wives"
+      ]
+    },
+    "daughter": {
+      "collocation": [
+        "my daughter::我的女儿",
+        "a daughter and a son::一个女儿和一个儿子"
+      ],
+      "confusable": [
+        "son::儿子（daughter 是女儿）"
+      ]
+    },
+    "son": {
+      "collocation": [
+        "my son::我的儿子",
+        "a son of mine::我的一个儿子"
+      ],
+      "confusable": [
+        "sun::太阳（读音一样）"
+      ]
+    },
+    "same": {
+      "collocation": [
+        "the same as::和什么一样",
+        "the same day::同一天"
+      ],
+      "confusable": [
+        "different::不同（一对反义）"
+      ]
+    },
+    "policeman": {
+      "collocation": [
+        "a brave policeman::一位勇敢的警察",
+        "ask a policeman::问警察"
+      ],
+      "confusable": [
+        "policemen::复数，好几位警察"
+      ]
+    },
+    "only": {
+      "collocation": [
+        "only one::只有一个",
+        "an only child::独生子女"
+      ],
+      "confusable": [
+        "lonely::孤独的（读音接近）"
+      ]
+    },
+    "together": {
+      "collocation": [
+        "work together::一起工作",
+        "together with me::和我一起"
+      ],
+      "confusable": [
+        "altogether::总共（together 是一起）"
+      ]
+    },
+    "member": {
+      "collocation": [
+        "a family member::一位家庭成员",
+        "a club member::一位社团成员"
+      ],
+      "confusable": [
+        "members::复数，好几位成员"
+      ]
+    },
+    "sweet": {
+      "collocation": [
+        "a sweet cake::一块甜蛋糕",
+        "sweet music::好听的音乐"
+      ],
+      "confusable": [
+        "sweets::复数指糖果"
+      ]
+    },
+    "active": {
+      "collocation": [
+        "an active boy::一个活跃的男孩",
+        "be active in class::课上很积极"
+      ],
+      "confusable": [
+        "activity::活动（active 是积极的）"
+      ]
+    },
+    "caring": {
+      "collocation": [
+        "a caring mother::一位体贴的妈妈",
+        "be caring to others::对别人很体贴"
+      ],
+      "confusable": [
+        "care::关心（caring 是体贴的）"
+      ]
+    },
+    "polite": {
+      "collocation": [
+        "a polite student::一个有礼貌的学生",
+        "be polite to others::对人有礼貌"
+      ],
+      "confusable": [
+        "police::警察（读音像）"
+      ]
+    },
+    "noisy": {
+      "collocation": [
+        "a noisy classroom::一间吵闹的教室",
+        "noisy children::吵闹的孩子们"
+      ],
+      "confusable": [
+        "noise::噪音（noisy 是吵闹的）"
+      ]
+    },
+    "violin": {
+      "collocation": [
+        "play the violin::拉小提琴",
+        "a new violin::一把新的小提琴"
+      ],
+      "confusable": [
+        "violin::前面要加 the"
+      ]
+    },
+    "hers": {
+      "collocation": [
+        "the book is hers::这本书是她的",
+        "a friend of hers::她的一位朋友"
+      ],
+      "confusable": [
+        "her::她的（hers 后面不接名词）"
+      ]
+    },
+    "pilot": {
+      "collocation": [
+        "a plane pilot::一位飞机驾驶员",
+        "be a pilot::当飞行员"
+      ],
+      "confusable": [
+        "pilot::是飞行员，不是司机"
+      ]
+    },
+    "biscuit": {
+      "collocation": [
+        "a sweet biscuit::一块甜饼干",
+        "two biscuits::两块饼干"
+      ],
+      "confusable": [
+        "biscuit::是饼干，cake 是蛋糕"
+      ]
+    },
+    "burn": {
+      "collocation": [
+        "burn the paper::烧纸",
+        "don't burn your hand::别烫到手"
+      ],
+      "confusable": [
+        "burnt::burn 的过去式，也指烧焦的"
+      ]
+    },
+    "chess": {
+      "collocation": [
+        "play chess::下国际象棋",
+        "a chess game::一盘棋"
+      ],
+      "confusable": [
+        "chess::前面不加 the"
+      ]
+    },
+    "really": {
+      "collocation": [
+        "really good::真的很好",
+        "oh, really::哦，真的吗"
+      ],
+      "confusable": [
+        "real::真的（really 是确实）"
+      ]
+    },
+    "mine": {
+      "collocation": [
+        "the pen is mine::这支笔是我的",
+        "a friend of mine::我的一位朋友"
+      ],
+      "confusable": [
+        "my::我的（mine 后面不接名词）"
+      ]
+    },
+    "yours": {
+      "collocation": [
+        "the book is yours::这本书是你的",
+        "a friend of yours::你的一位朋友"
+      ],
+      "confusable": [
+        "your::你的（yours 后面不接名词）"
+      ]
+    },
+    "ours": {
+      "collocation": [
+        "the room is ours::这个房间是我们的",
+        "a friend of ours::我们的一位朋友"
+      ],
+      "confusable": [
+        "our::我们的（ours 后面不接名词）"
+      ]
+    },
+    "theirs": {
+      "collocation": [
+        "the toys are theirs::这些玩具是他们的",
+        "a friend of theirs::他们的一位朋友"
+      ],
+      "confusable": [
+        "their::他们的（theirs 后面不接名词）"
+      ]
+    },
+    "character": {
+      "collocation": [
+        "a kind character::和善的性格",
+        "the main character::主要人物"
+      ],
+      "confusable": [
+        "character::也指汉字，要看上下文"
+      ]
+    },
+    "trait": {
+      "collocation": [
+        "a good trait::一个好特点",
+        "family traits::家族特征"
+      ],
+      "confusable": [
+        "train::火车（读音接近）"
+      ]
+    },
+    "hobby": {
+      "collocation": [
+        "my hobby is singing::我的爱好是唱歌",
+        "a new hobby::一个新爱好"
+      ],
+      "confusable": [
+        "habit::习惯（hobby 是爱好）"
+      ]
+    },
+    "activity": {
+      "collocation": [
+        "an outdoor activity::一项户外活动",
+        "after-school activities::课外活动"
+      ],
+      "confusable": [
+        "activities::activity 的复数"
+      ]
+    },
+    "handsome": {
+      "collocation": [
+        "a handsome boy::一个英俊的男孩",
+        "a handsome man::一位英俊的男士"
+      ],
+      "confusable": [
+        "beautiful::漂亮（handsome 多形容男性）"
+      ]
+    },
+    "pretty": {
+      "collocation": [
+        "a pretty girl::一个漂亮的女孩",
+        "pretty flowers::漂亮的花"
+      ],
+      "confusable": [
+        "pretty::也指相当，如 pretty good"
+      ]
+    },
+    "smart": {
+      "collocation": [
+        "a smart boy::一个聪明的男孩",
+        "a smart phone::一部智能手机"
+      ],
+      "confusable": [
+        "small::小（读音像）"
+      ]
+    },
+    "patient": {
+      "collocation": [
+        "be patient with kids::对孩子有耐心",
+        "a sick patient::一位病人"
+      ],
+      "confusable": [
+        "patient::既是形容词也是名词"
+      ]
+    },
+    "model": {
+      "collocation": [
+        "a model plane::一架模型飞机",
+        "a fashion model::一位时装模特"
+      ],
+      "confusable": [
+        "modal::情态动词（读音像）"
+      ]
+    },
+    "housework": {
+      "collocation": [
+        "do the housework::做家务",
+        "share the housework::分担家务"
+      ],
+      "confusable": [
+        "homework::作业（housework 是家务）"
+      ]
+    },
+    "twin": {
+      "collocation": [
+        "my twin brother::我的双胞胎哥哥",
+        "twin sisters::双胞胎姐妹"
+      ],
+      "confusable": [
+        "twins::twins 指一对双胞胎"
+      ]
+    },
+    "different": {
+      "collocation": [
+        "different from mine::和我的不一样",
+        "different colours::不同的颜色"
+      ],
+      "confusable": [
+        "difficult::难的（different 是不同）"
+      ]
+    },
+    "both": {
+      "collocation": [
+        "both of us::我们两个都",
+        "both my parents::我父母两人都"
+      ],
+      "confusable": [
+        "both::后面跟复数，动词用 are"
+      ]
+    },
+    "weekend": {
+      "collocation": [
+        "on the weekend::在周末",
+        "a happy weekend::一个快乐的周末"
+      ],
+      "confusable": [
+        "weekdays::工作日（weekend 是周末）"
+      ]
+    },
+    "water": {
+      "collocation": [
+        "drink water::喝水",
+        "water the flowers::浇花"
+      ],
+      "confusable": [
+        "water::作动词是浇水"
+      ]
+    },
+    "cleaning": {
+      "collocation": [
+        "do the cleaning::打扫卫生",
+        "the cleaning is done::打扫完了"
+      ],
+      "confusable": [
+        "clean::干净（cleaning 是打扫）"
+      ]
+    },
+    "tidy": {
+      "collocation": [
+        "a tidy room::一间整洁的房间",
+        "tidy your desk::整理你的书桌"
+      ],
+      "confusable": [
+        "tidy::既是形容词也是动词"
+      ]
+    },
+    "sunday": {
+      "collocation": [
+        "on Sunday::在星期日",
+        "Sunday morning::星期日早上"
+      ],
+      "confusable": [
+        "Sunday::首字母要大写"
+      ]
+    },
+    "spend": {
+      "collocation": [
+        "spend two hours::花两个小时",
+        "spend time with family::和家人共度时光"
+      ],
+      "confusable": [
+        "spent::spend 的过去式"
+      ]
+    },
+    "fun": {
+      "collocation": [
+        "have fun::玩得开心",
+        "it's fun::很有意思"
+      ],
+      "confusable": [
+        "funny::滑稽的（fun 是有趣）"
+      ]
+    },
+    "usually": {
+      "collocation": [
+        "usually get up at six::通常六点起床",
+        "usually on foot::通常走路"
+      ],
+      "confusable": [
+        "usual::平常的（usually 是通常）"
+      ]
+    },
+    "yard": {
+      "collocation": [
+        "in the yard::在院子里",
+        "a small yard::一个小院子"
+      ],
+      "confusable": [
+        "yard::是院子，garden 是花园"
+      ]
+    },
+    "dumpling": {
+      "collocation": [
+        "make dumplings::包饺子",
+        "a meat dumpling::一个肉饺子"
+      ],
+      "confusable": [
+        "dumplings::常用复数，一盘饺子"
+      ]
+    },
+    "delicious": {
+      "collocation": [
+        "delicious food::美味的食物",
+        "it's delicious::很好吃"
+      ],
+      "confusable": [
+        "delicious::只说食物好吃"
+      ]
+    },
+    "chat": {
+      "collocation": [
+        "chat with friends::和朋友聊天",
+        "have a chat::聊一会儿"
+      ],
+      "confusable": [
+        "chat::的过去式 chatted，双写 t"
+      ]
+    },
+    "introduce": {
+      "collocation": [
+        "introduce myself::介绍我自己",
+        "introduce her to us::把她介绍给我们"
+      ],
+      "confusable": [
+        "introduction::介绍（introduce 是动词）"
+      ]
+    },
+    "number": {
+      "collocation": [
+        "my phone number::我的电话号码",
+        "a number of books::一些书"
+      ],
+      "confusable": [
+        "numbers::数字，用复数"
+      ]
+    },
+    "teach": {
+      "collocation": [
+        "teach English::教英语",
+        "teach me to swim::教我游泳"
+      ],
+      "confusable": [
+        "taught::teach 的过去式"
+      ]
+    },
+    "engineer": {
+      "collocation": [
+        "a young engineer::一位年轻工程师",
+        "become an engineer::成为工程师"
+      ],
+      "confusable": [
+        "engine::发动机（engineer 是工程师）"
+      ]
+    },
+    "funny": {
+      "collocation": [
+        "a funny story::一个好笑的故事",
+        "a funny man::一个滑稽的人"
+      ],
+      "confusable": [
+        "fun::有趣（funny 是滑稽）"
+      ]
+    },
+    "forward": {
+      "collocation": [
+        "look forward::向前看",
+        "move forward::向前走"
+      ],
+      "confusable": [
+        "look forward to::期待，to 后面接动名词"
+      ]
+    },
+    "classmate": {
+      "collocation": [
+        "my classmate::我的同班同学",
+        "a new classmate::一位新同学"
+      ],
+      "confusable": [
+        "schoolmate::校友，不一定同班"
+      ]
+    },
+    "pleased": {
+      "collocation": [
+        "pleased to meet you::很高兴见到你",
+        "be pleased with it::对它满意"
+      ],
+      "confusable": [
+        "please::请（pleased 是高兴的）"
+      ]
+    },
+    "life": {
+      "collocation": [
+        "a happy life::快乐的生活",
+        "in my life::在我的一生中"
+      ],
+      "confusable": [
+        "live::住（life 是生活）"
+      ]
+    },
+    "history": {
+      "collocation": [
+        "in history::在历史上",
+        "history class::历史课"
+      ],
+      "confusable": [
+        "story::故事（history 是历史）"
+      ]
+    },
+    "geography": {
+      "collocation": [
+        "a geography lesson::一节地理课",
+        "the geography of China::中国地理"
+      ],
+      "confusable": [
+        "geometry::几何（读音接近）"
+      ]
+    },
+    "information": {
+      "collocation": [
+        "some information::一些信息",
+        "a piece of information::一条信息"
+      ],
+      "confusable": [
+        "information::不可数，不加 s"
+      ]
+    },
+    "communication": {
+      "collocation": [
+        "good communication::良好的沟通",
+        "communication skills::沟通技巧"
+      ],
+      "confusable": [
+        "communicate::交流（communication 是沟通）"
+      ]
+    },
+    "technology": {
+      "collocation": [
+        "new technology::新技术",
+        "science and technology::科学技术"
+      ],
+      "confusable": [
+        "technique::技巧（读音接近）"
+      ]
+    },
+    "ict": {
+      "collocation": [
+        "an ICT lesson::一节信息技术课",
+        "the ICT room::信息技术教室"
+      ],
+      "confusable": [
+        "ICT::信息技术，要大写"
+      ]
+    },
+    "chemistry": {
+      "collocation": [
+        "a chemistry lesson::一节化学课",
+        "the chemistry lab::化学实验室"
+      ],
+      "confusable": [
+        "chemist::化学家（chemistry 是化学）"
+      ]
+    },
+    "biology": {
+      "collocation": [
+        "a biology lesson::一节生物课",
+        "study biology::学生物"
+      ],
+      "confusable": [
+        "biography::传记（读音接近）"
+      ]
+    },
+    "physics": {
+      "collocation": [
+        "a physics lesson::一节物理课",
+        "physics is hard::物理很难"
+      ],
+      "confusable": [
+        "physical::身体的（physics 是物理）"
+      ]
+    },
+    "paint": {
+      "collocation": [
+        "paint a picture::画一幅画",
+        "paint the wall::刷墙"
+      ],
+      "confusable": [
+        "pain::疼痛（读音像）"
+      ]
+    },
+    "gymnastics": {
+      "collocation": [
+        "do gymnastics::做体操",
+        "a gymnastics class::一节体操课"
+      ],
+      "confusable": [
+        "gym::体育馆（gymnastics 是体操）"
+      ]
+    },
+    "more": {
+      "collocation": [
+        "more books::更多的书",
+        "one more::再来一个"
+      ],
+      "confusable": [
+        "most::最多（more 是更多）"
+      ]
+    },
+    "quite": {
+      "collocation": [
+        "quite good::相当好",
+        "quite a few::不少"
+      ],
+      "confusable": [
+        "quiet::安静（多一个 e）"
+      ]
+    },
+    "after-school": {
+      "collocation": [
+        "after-school activities::课外活动",
+        "an after-school club::一个课后社团"
+      ],
+      "confusable": [
+        "after school::放学后（after-school 作定语）"
+      ]
+    },
+    "break": {
+      "collocation": [
+        "have a break::休息一下",
+        "break the window::打碎窗户"
+      ],
+      "confusable": [
+        "broke::break 的过去式"
+      ]
+    },
+    "practice": {
+      "collocation": [
+        "practice makes perfect::熟能生巧",
+        "need more practice::需要多练习"
+      ],
+      "confusable": [
+        "practise::英式动词写法，名词用 practice"
+      ]
+    },
+    "club": {
+      "collocation": [
+        "join a club::加入一个社团",
+        "an art club::一个美术社团"
+      ],
+      "confusable": [
+        "cup::杯子（读音像）"
+      ]
+    },
+    "start": {
+      "collocation": [
+        "start at eight::八点开始",
+        "start to run::开始跑"
+      ],
+      "confusable": [
+        "begin::开始（意思很接近）"
+      ]
+    },
+    "a.m.": {
+      "collocation": [
+        "at eight a.m.::上午八点",
+        "an eight a.m. class::上午八点的课"
+      ],
+      "confusable": [
+        "p.m.::下午（a.m. 是上午）"
+      ]
+    },
+    "end": {
+      "collocation": [
+        "at the end of::在什么末尾",
+        "the class ends::下课了"
+      ],
+      "confusable": [
+        "and::和（读音像）"
+      ]
+    },
+    "p.m.": {
+      "collocation": [
+        "at three p.m.::下午三点",
+        "a three p.m. class::下午三点的课"
+      ],
+      "confusable": [
+        "a.m.::上午（p.m. 是下午）"
+      ]
+    },
+    "exciting": {
+      "collocation": [
+        "an exciting game::一场激动人心的比赛",
+        "very exciting::很激动人心"
+      ],
+      "confusable": [
+        "excited::感到激动的（说人）"
+      ]
+    },
+    "country": {
+      "collocation": [
+        "a big country::一个大国家",
+        "in the country::在乡下"
+      ],
+      "confusable": [
+        "county::县（少一个 r）"
+      ]
+    },
+    "noon": {
+      "collocation": [
+        "at noon::在正午",
+        "before noon::中午之前"
+      ],
+      "confusable": [
+        "noon::前面用 at，不用 in"
+      ]
+    },
+    "until": {
+      "collocation": [
+        "wait until six::等到六点",
+        "until then::到那时"
+      ],
+      "confusable": [
+        "till::until 的简写，意思一样"
+      ]
+    },
+    "finish": {
+      "collocation": [
+        "finish my homework::做完作业",
+        "finish the race::跑完全程"
+      ],
+      "confusable": [
+        "finished::finish 的过去式"
+      ]
+    },
+    "preparation": {
+      "collocation": [
+        "make preparations::做准备",
+        "exam preparation::备考"
+      ],
+      "confusable": [
+        "prepare::准备（preparation 是名词）"
+      ]
+    },
+    "prepare": {
+      "collocation": [
+        "prepare for the exam::为考试做准备",
+        "prepare dinner::准备晚饭"
+      ],
+      "confusable": [
+        "preparation::准备工作（prepare 是动词）"
+      ]
+    },
+    "notebook": {
+      "collocation": [
+        "write in my notebook::在本子上写",
+        "a new notebook::一个新本子"
+      ],
+      "confusable": [
+        "textbook::课本（notebook 是本子）"
+      ]
+    },
+    "textbook": {
+      "collocation": [
+        "open your textbook::打开课本",
+        "a maths textbook::一本数学课本"
+      ],
+      "confusable": [
+        "notebook::本子（textbook 是课本）"
+      ]
+    },
+    "tape": {
+      "collocation": [
+        "a tape of the song::这首歌的磁带",
+        "use tape::用胶带"
+      ],
+      "confusable": [
+        "tap::轻敲（少一个 e）"
+      ]
+    },
+    "bottle": {
+      "collocation": [
+        "a bottle of water::一瓶水",
+        "two bottles::两个瓶子"
+      ],
+      "confusable": [
+        "battle::战斗（读音像）"
+      ]
+    },
+    "snack": {
+      "collocation": [
+        "a quick snack::一份快餐小食",
+        "snacks for the trip::旅行带的零食"
+      ],
+      "confusable": [
+        "snake::蛇（读音像）"
+      ]
+    },
+    "case": {
+      "collocation": [
+        "in that case::那样的话",
+        "a pencil case::一个铅笔盒"
+      ],
+      "confusable": [
+        "case::既指箱子也指情况"
+      ]
+    },
+    "everything": {
+      "collocation": [
+        "everything is ready::一切都准备好了",
+        "tell me everything::全都告诉我"
+      ],
+      "confusable": [
+        "everyone::每个人（every 开头）"
+      ]
+    },
+    "ready": {
+      "collocation": [
+        "be ready for class::准备好上课",
+        "get ready::准备好"
+      ],
+      "confusable": [
+        "ready::后面常接 for"
+      ]
+    },
+    "check": {
+      "collocation": [
+        "check my answers::检查我的答案",
+        "check it again::再核对一下"
+      ],
+      "confusable": [
+        "checked::check 的过去式"
+      ]
+    },
+    "dining": {
+      "collocation": [
+        "the dining hall::食堂",
+        "the dining room::餐厅"
+      ],
+      "confusable": [
+        "dinner::晚饭（dining 是用餐）"
+      ]
+    },
+    "hall": {
+      "collocation": [
+        "in the hall::在大厅里",
+        "the school hall::学校礼堂"
+      ],
+      "confusable": [
+        "hill::小山（读音像）"
+      ]
+    },
+    "lab": {
+      "collocation": [
+        "in the lab::在实验室",
+        "a science lab::一个科学实验室"
+      ],
+      "confusable": [
+        "laboratory::实验室的全称"
+      ]
+    },
+    "field": {
+      "collocation": [
+        "on the playing field::在操场上",
+        "a field of rice::一片稻田"
+      ],
+      "confusable": [
+        "field::也指领域，要看上下文"
+      ]
+    },
+    "gym": {
+      "collocation": [
+        "in the gym::在体育馆",
+        "go to the gym::去健身房"
+      ],
+      "confusable": [
+        "gym::是 gymnasium 的缩写"
+      ]
+    },
+    "experiment": {
+      "collocation": [
+        "do an experiment::做一个实验",
+        "a science experiment::一个科学实验"
+      ],
+      "confusable": [
+        "experience::经历（读音接近）"
+      ]
+    },
+    "skill": {
+      "collocation": [
+        "a good skill::一项好技能",
+        "reading skills::阅读技巧"
+      ],
+      "confusable": [
+        "skills::常用复数，指多项技能"
+      ]
+    },
+    "special": {
+      "collocation": [
+        "a special day::特别的一天",
+        "something special::特别的东西"
+      ],
+      "confusable": [
+        "especially::尤其（special 是特别的）"
+      ]
+    },
+    "monday": {
+      "collocation": [
+        "on Monday::在星期一",
+        "Monday morning::星期一早上"
+      ],
+      "confusable": [
+        "Monday::首字母要大写"
+      ]
+    },
+    "tuesday": {
+      "collocation": [
+        "on Tuesday::在星期二",
+        "Tuesday afternoon::星期二下午"
+      ],
+      "confusable": [
+        "Thursday::星期四（拼写像）"
+      ]
+    },
+    "friday": {
+      "collocation": [
+        "on Friday::在星期五",
+        "Friday evening::星期五晚上"
+      ],
+      "confusable": [
+        "Friday::首字母要大写"
+      ]
+    },
+    "outside": {
+      "collocation": [
+        "play outside::在外面玩",
+        "outside the door::在门外"
+      ],
+      "confusable": [
+        "inside::在里面（一对反义）"
+      ]
+    },
+    "during": {
+      "collocation": [
+        "during the holiday::在假期中",
+        "during the class::在课上"
+      ],
+      "confusable": [
+        "during::后面跟一段时间"
+      ]
+    },
+    "enjoy": {
+      "collocation": [
+        "enjoy the music::享受音乐",
+        "enjoy yourself::玩得开心"
+      ],
+      "confusable": [
+        "joy::快乐（enjoy 是享受）"
+      ]
+    },
+    "blog": {
+      "collocation": [
+        "write a blog::写博客",
+        "on my blog::在我的博客上"
+      ],
+      "confusable": [
+        "log::原木（读音一样）"
+      ]
+    },
+    "post": {
+      "collocation": [
+        "post a photo::发一张照片",
+        "by post::邮寄"
+      ],
+      "confusable": [
+        "posted::post 的过去式"
+      ]
+    },
+    "tennis": {
+      "collocation": [
+        "play tennis::打网球",
+        "a tennis ball::一个网球"
+      ],
+      "confusable": [
+        "tennis::前面不加 the"
+      ]
+    },
+    "excuse": {
+      "collocation": [
+        "excuse me::打扰一下",
+        "make an excuse::找个借口"
+      ],
+      "confusable": [
+        "excuse::里的 s 读 z 的音"
+      ]
+    },
+    "carry": {
+      "collocation": [
+        "carry a bag::提一个包",
+        "carry water::运水"
+      ],
+      "confusable": [
+        "carried::carry 的过去式"
+      ]
+    },
+    "weekday": {
+      "collocation": [
+        "on weekdays::在工作日",
+        "a busy weekday::忙碌的工作日"
+      ],
+      "confusable": [
+        "weekend::周末（一对反义）"
+      ]
+    },
+    "furniture": {
+      "collocation": [
+        "new furniture::新家具",
+        "a piece of furniture::一件家具"
+      ],
+      "confusable": [
+        "furniture::不可数名词，不加 s"
+      ]
+    },
+    "equipment": {
+      "collocation": [
+        "sports equipment::运动器材",
+        "a piece of equipment::一件设备"
+      ],
+      "confusable": [
+        "equipment::不可数名词，不加 s"
+      ]
+    },
+    "bathroom": {
+      "collocation": [
+        "in the bathroom::在浴室",
+        "a clean bathroom::干净的浴室"
+      ],
+      "confusable": [
+        "bath::洗澡（bathroom 是浴室）"
+      ]
+    },
+    "bedroom": {
+      "collocation": [
+        "my bedroom::我的卧室",
+        "two bedrooms::两间卧室"
+      ],
+      "confusable": [
+        "bed::床（bedroom 是卧室）"
+      ]
+    },
+    "bookcase": {
+      "collocation": [
+        "on the bookcase::在书柜上",
+        "a new bookcase::一个新书柜"
+      ],
+      "confusable": [
+        "bookshelf::书架（bookcase 是书柜）"
+      ]
+    },
+    "machine": {
+      "collocation": [
+        "a big machine::一台大机器",
+        "washing machine::洗衣机"
+      ],
+      "confusable": [
+        "machines::复数，好几台机器"
+      ]
+    },
+    "fridge": {
+      "collocation": [
+        "in the fridge::在冰箱里",
+        "open the fridge::打开冰箱"
+      ],
+      "confusable": [
+        "refrigerator::冰箱的全称"
+      ]
+    },
+    "cooker": {
+      "collocation": [
+        "an electric cooker::一个电饭锅",
+        "a gas cooker::一个煤气灶"
+      ],
+      "confusable": [
+        "cook::厨师（cooker 是炊具）"
+      ]
+    },
+    "sofa": {
+      "collocation": [
+        "on the sofa::在沙发上",
+        "a soft sofa::一张软沙发"
+      ],
+      "confusable": [
+        "sofa::比 chair 长，能坐两三个人"
+      ]
+    },
+    "flat": {
+      "collocation": [
+        "a new flat::一套新公寓",
+        "in a flat::在一套公寓里"
+      ],
+      "confusable": [
+        "floor::地板（flat 是公寓）"
+      ]
+    },
+    "sound": {
+      "collocation": [
+        "a loud sound::很大的声音",
+        "sounds good::听起来不错"
+      ],
+      "confusable": [
+        "sound like::听起来像"
+      ]
+    },
+    "thing": {
+      "collocation": [
+        "a good thing::一件好事",
+        "pack your things::收拾东西"
+      ],
+      "confusable": [
+        "think::想（读音像）"
+      ]
+    },
+    "shower": {
+      "collocation": [
+        "take a shower::洗个淋浴",
+        "a hot shower::热水淋浴"
+      ],
+      "confusable": [
+        "show::展示（shower 是淋浴）"
+      ]
+    },
+    "comfortable": {
+      "collocation": [
+        "a comfortable sofa::一张舒服的沙发",
+        "feel comfortable::觉得舒服"
+      ],
+      "confusable": [
+        "comfort::舒服（comfortable 是舒服的）"
+      ]
+    },
+    "cream": {
+      "collocation": [
+        "ice cream::冰淇淋",
+        "face cream::面霜"
+      ],
+      "confusable": [
+        "cream::指冰淇淋时常不加 s"
+      ]
+    },
+    "inside": {
+      "collocation": [
+        "inside the house::在屋里",
+        "go inside::进去"
+      ],
+      "confusable": [
+        "outside::在外面（一对反义）"
+      ]
+    },
+    "dictionary": {
+      "collocation": [
+        "look it up in a dictionary::查词典",
+        "an English dictionary::一本英语词典"
+      ],
+      "confusable": [
+        "dictionaries::复数去 y 加 ies"
+      ]
+    },
+    "bookshelf": {
+      "collocation": [
+        "on the bookshelf::在书架上",
+        "a new bookshelf::一个新书架"
+      ],
+      "confusable": [
+        "bookcase::书柜（bookshelf 是书架）"
+      ]
+    },
+    "need": {
+      "collocation": [
+        "need help::需要帮忙",
+        "I need a pen::我需要一支笔"
+      ],
+      "confusable": [
+        "needs::need 的第三人称单数"
+      ]
+    },
+    "either": {
+      "collocation": [
+        "I don't like it either::我也不喜欢",
+        "either one::任何一个"
+      ],
+      "confusable": [
+        "too::也（either 用于否定句）"
+      ]
+    },
+    "messy": {
+      "collocation": [
+        "a messy room::一间乱糟糟的房间",
+        "messy hair::乱头发"
+      ],
+      "confusable": [
+        "mess::乱（messy 是凌乱的）"
+      ]
+    },
+    "guess": {
+      "collocation": [
+        "guess what::猜猜看",
+        "guess the answer::猜答案"
+      ],
+      "confusable": [
+        "guest::客人（读音像）"
+      ]
+    },
+    "easily": {
+      "collocation": [
+        "do it easily::轻松做到",
+        "find it easily::很容易找到"
+      ],
+      "confusable": [
+        "easy::容易的（easily 是容易地）"
+      ]
+    },
+    "building": {
+      "collocation": [
+        "a tall building::一座高楼",
+        "a school building::教学楼"
+      ],
+      "confusable": [
+        "build::建造（building 是建筑物）"
+      ]
+    },
+    "crop": {
+      "collocation": [
+        "grow crops::种庄稼",
+        "the crops are ready::庄稼熟了"
+      ],
+      "confusable": [
+        "crops::复数，多种庄稼"
+      ]
+    },
+    "mall": {
+      "collocation": [
+        "a shopping mall::一家购物中心",
+        "in the mall::在购物中心里"
+      ],
+      "confusable": [
+        "mall::比 shop 大很多"
+      ]
+    },
+    "e-pal": {
+      "collocation": [
+        "my e-pal::我的网友",
+        "write to my e-pal::给网友写信"
+      ],
+      "confusable": [
+        "e-pal::e 表示电子，网友"
+      ]
+    },
+    "central": {
+      "collocation": [
+        "Central Park::中央公园",
+        "central China::华中"
+      ],
+      "confusable": [
+        "centre::中心（central 是中心的）"
+      ]
+    },
+    "community": {
+      "collocation": [
+        "my community::我的社区",
+        "community service::社区服务"
+      ],
+      "confusable": [
+        "communicate::交流（读音接近）"
+      ]
+    },
+    "around": {
+      "collocation": [
+        "look around::四处看看",
+        "around the school::在学校周围"
+      ],
+      "confusable": [
+        "round::圆的（读音像）"
+      ]
+    },
+    "friendly": {
+      "collocation": [
+        "a friendly boy::一个友好的男孩",
+        "be friendly to others::对别人友好"
+      ],
+      "confusable": [
+        "friend::朋友（friendly 是友好的）"
+      ]
+    },
+    "neighbourhood": {
+      "collocation": [
+        "in my neighbourhood::在我住的小区",
+        "a quiet neighbourhood::一个安静街区"
+      ],
+      "confusable": [
+        "neighbour::邻居（neighbourhood 是街区）"
+      ]
+    },
+    "luckily": {
+      "collocation": [
+        "luckily, I'm fine::幸运的是我没事",
+        "luckily for us::我们很幸运"
+      ],
+      "confusable": [
+        "lucky::幸运的（luckily 是幸运地）"
+      ]
+    },
+    "describe": {
+      "collocation": [
+        "describe your room::描述你的房间",
+        "describe it to me::向我描述它"
+      ],
+      "confusable": [
+        "description::描述（describe 是动词）"
+      ]
+    },
+    "dream": {
+      "collocation": [
+        "a sweet dream::一个甜美的梦",
+        "dream of flying::梦想飞翔"
+      ],
+      "confusable": [
+        "dream::既指梦也指梦想"
+      ]
+    },
+    "forest": {
+      "collocation": [
+        "in the forest::在森林里",
+        "a big forest::一片大森林"
+      ],
+      "confusable": [
+        "tree::树（forest 是森林）"
+      ]
+    },
+    "fresh": {
+      "collocation": [
+        "fresh air::新鲜空气",
+        "fresh food::新鲜的食物"
+      ],
+      "confusable": [
+        "flesh::肉（少一个 r）"
+      ]
+    },
+    "view": {
+      "collocation": [
+        "a good view::好风景",
+        "in my view::在我看来"
+      ],
+      "confusable": [
+        "see::看见（view 是景色）"
+      ]
+    },
+    "magic": {
+      "collocation": [
+        "a magic show::一场魔术表演",
+        "magic words::神奇的话"
+      ],
+      "confusable": [
+        "magical::神奇的（magic 是魔法）"
+      ]
+    },
+    "cloud": {
+      "collocation": [
+        "a white cloud::一朵白云",
+        "dark clouds::乌云"
+      ],
+      "confusable": [
+        "cloudy::多云的（cloud 是云）"
+      ]
+    },
+    "fantastic": {
+      "collocation": [
+        "a fantastic day::极好的一天",
+        "it's fantastic::太棒了"
+      ],
+      "confusable": [
+        "fantasy::幻想（fantastic 是极好的）"
+      ]
+    },
+    "office": {
+      "collocation": [
+        "in the office::在办公室",
+        "a post office::一家邮局"
+      ],
+      "confusable": [
+        "officer::官员（office 是办公室）"
+      ]
+    },
+    "onto": {
+      "collocation": [
+        "jump onto the bed::跳到床上",
+        "get onto the bus::上车"
+      ],
+      "confusable": [
+        "onto::是一个词，表示到上面"
+      ]
+    },
+    "road": {
+      "collocation": [
+        "on the road::在路上",
+        "cross the road::过马路"
+      ],
+      "confusable": [
+        "rode::ride 的过去式，拼写像"
+      ]
+    },
+    "opposite": {
+      "collocation": [
+        "opposite the school::在学校对面",
+        "the opposite answer::相反的答案"
+      ],
+      "confusable": [
+        "across from::在对面（意思很近）"
+      ]
+    },
+    "station": {
+      "collocation": [
+        "at the station::在车站",
+        "a police station::一个警察局"
+      ],
+      "confusable": [
+        "stations::复数，好几个车站"
+      ]
+    },
+    "along": {
+      "collocation": [
+        "walk along the road::沿着路走",
+        "along the river::沿着河"
+      ],
+      "confusable": [
+        "alone::独自（读音接近）"
+      ]
+    },
+    "past": {
+      "collocation": [
+        "walk past the shop::走过商店",
+        "in the past::在过去"
+      ],
+      "confusable": [
+        "passed::pass 的过去式，拼写像"
+      ]
+    },
+    "bookshop": {
+      "collocation": [
+        "in the bookshop::在书店",
+        "a small bookshop::一家小书店"
+      ],
+      "confusable": [
+        "bookstore::书店的美式说法"
+      ]
+    },
+    "block": {
+      "collocation": [
+        "a block of flats::一栋公寓楼",
+        "two blocks away::两个街区远"
+      ],
+      "confusable": [
+        "blocks::复数，好几个街区"
+      ]
+    },
+    "row": {
+      "collocation": [
+        "in a row::排成一排",
+        "a row of houses::一排房子"
+      ],
+      "confusable": [
+        "low::低（读音像）"
+      ]
+    },
+    "shape": {
+      "collocation": [
+        "a round shape::一个圆形状",
+        "in the shape of::呈什么形状"
+      ],
+      "confusable": [
+        "shirt::衬衫（读音接近）"
+      ]
+    },
+    "practise": {
+      "collocation": [
+        "practise the guitar::练吉他",
+        "practise every day::每天练习"
+      ],
+      "confusable": [
+        "practice::美式写法，英式名词也用它"
+      ]
+    },
+    "guitar": {
+      "collocation": [
+        "play the guitar::弹吉他",
+        "an electric guitar::一把电吉他"
+      ],
+      "confusable": [
+        "guitar::前面要加 the"
+      ]
+    },
+    "interested": {
+      "collocation": [
+        "be interested in music::对音乐感兴趣",
+        "an interested look::感兴趣的神情"
+      ],
+      "confusable": [
+        "interesting::有趣的（说事物）"
+      ]
+    },
+    "crazy": {
+      "collocation": [
+        "be crazy about football::对足球着迷",
+        "a crazy idea::一个疯狂的想法"
+      ],
+      "confusable": [
+        "crazy::常和 about 连用"
+      ]
+    },
+    "future": {
+      "collocation": [
+        "in the future::在将来",
+        "my future job::我未来的工作"
+      ],
+      "confusable": [
+        "past::过去（一对反义）"
+      ]
+    },
+    "ice-skate": {
+      "collocation": [
+        "ice-skate in winter::冬天滑冰",
+        "learn to ice-skate::学滑冰"
+      ],
+      "confusable": [
+        "skate::滑冰、滑板（ice-skate 在冰上）"
+      ]
+    },
+    "ski": {
+      "collocation": [
+        "ski in the mountains::在山里滑雪",
+        "a pair of skis::一副滑雪板"
+      ],
+      "confusable": [
+        "ski::既指滑雪也指滑雪板"
+      ]
+    },
+    "swimmer": {
+      "collocation": [
+        "a good swimmer::一个游泳好手",
+        "an Olympic swimmer::一位奥运游泳选手"
+      ],
+      "confusable": [
+        "swim::游泳（swimmer 是人）"
+      ]
+    },
+    "writer": {
+      "collocation": [
+        "a famous writer::一位著名作家",
+        "a story writer::故事作家"
+      ],
+      "confusable": [
+        "write::写（writer 是作家）"
+      ]
+    },
+    "artist": {
+      "collocation": [
+        "a young artist::一位年轻画家",
+        "a great artist::一位伟大的艺术家"
+      ],
+      "confusable": [
+        "art::艺术（artist 是艺术家）"
+      ]
+    },
+    "scientist": {
+      "collocation": [
+        "a great scientist::一位伟大的科学家",
+        "a young scientist::一位年轻科学家"
+      ],
+      "confusable": [
+        "science::科学（scientist 是科学家）"
+      ]
+    },
+    "musician": {
+      "collocation": [
+        "a young musician::一位年轻音乐家",
+        "a folk musician::一位民间音乐家"
+      ],
+      "confusable": [
+        "music::音乐（musician 是音乐家）"
+      ]
+    },
+    "singer": {
+      "collocation": [
+        "a pop singer::一位流行歌手",
+        "a good singer::一位好歌手"
+      ],
+      "confusable": [
+        "sing::唱（singer 是歌手）"
+      ]
+    },
+    "energetic": {
+      "collocation": [
+        "an energetic boy::一个精力充沛的男孩",
+        "feel energetic::觉得有劲"
+      ],
+      "confusable": [
+        "energy::能量（energetic 是精力充沛的）"
+      ]
+    },
+    "hope": {
+      "collocation": [
+        "hope to see you::希望见到你",
+        "I hope so::希望如此"
+      ],
+      "confusable": [
+        "hoped::hope 的过去式"
+      ]
+    },
+    "olympic": {
+      "collocation": [
+        "the Olympic Games::奥运会",
+        "an Olympic medal::一枚奥运奖牌"
+      ],
+      "confusable": [
+        "Olympics::奥运会（Olympic 是奥运的）"
+      ]
+    },
+    "amazing": {
+      "collocation": [
+        "an amazing view::令人惊叹的景色",
+        "it's amazing::太棒了"
+      ],
+      "confusable": [
+        "amazed::感到惊讶的（说人）"
+      ]
+    },
+    "voice": {
+      "collocation": [
+        "a sweet voice::甜美的嗓音",
+        "in a low voice::低声地"
+      ],
+      "confusable": [
+        "sound::声音（voice 是人声）"
+      ]
+    },
+    "relaxed": {
+      "collocation": [
+        "feel relaxed::觉得放松",
+        "a relaxed smile::放松的微笑"
+      ],
+      "confusable": [
+        "relax::放松（relaxed 是放松的）"
+      ]
+    },
+    "curious": {
+      "collocation": [
+        "a curious child::一个好奇的孩子",
+        "be curious about it::对它好奇"
+      ],
+      "confusable": [
+        "curiosity::好奇心（curious 是好奇的）"
+      ]
+    },
+    "especially": {
+      "collocation": [
+        "especially in summer::尤其在夏天",
+        "especially you::尤其是你"
+      ],
+      "confusable": [
+        "special::特别的（especially 是尤其）"
+      ]
+    },
+    "nature": {
+      "collocation": [
+        "in nature::在大自然中",
+        "love nature::热爱自然"
+      ],
+      "confusable": [
+        "natural::自然的（nature 是自然）"
+      ]
+    },
+    "join": {
+      "collocation": [
+        "join the club::加入社团",
+        "join us::加入我们"
+      ],
+      "confusable": [
+        "joy::快乐（读音像）"
+      ]
+    },
+    "drama": {
+      "collocation": [
+        "a drama club::一个戏剧社团",
+        "watch a drama::看一部戏剧"
+      ],
+      "confusable": [
+        "drum::鼓（读音像）"
+      ]
+    },
+    "dragon": {
+      "collocation": [
+        "a red dragon::一条红龙",
+        "the year of the dragon::龙年"
+      ],
+      "confusable": [
+        "dragon::是龙，不是恐龙"
+      ]
+    },
+    "matter": {
+      "collocation": [
+        "what's the matter::怎么了",
+        "it doesn't matter::没关系"
+      ],
+      "confusable": [
+        "matters::matter 的第三人称单数"
+      ]
+    },
+    "disability": {
+      "collocation": [
+        "people with a disability::有残疾的人",
+        "a physical disability::身体残疾"
+      ],
+      "confusable": [
+        "disabled::残疾的（disability 是残疾）"
+      ]
+    },
+    "type": {
+      "collocation": [
+        "this type of music::这种音乐",
+        "type a letter::打一封信"
+      ],
+      "confusable": [
+        "typical::典型的（type 是类型）"
+      ]
+    },
+    "language": {
+      "collocation": [
+        "a foreign language::一门外语",
+        "body language::肢体语言"
+      ],
+      "confusable": [
+        "languages::复数，好几门语言"
+      ]
+    },
+    "still": {
+      "collocation": [
+        "still waiting::还在等",
+        "still here::还在这儿"
+      ],
+      "confusable": [
+        "still::表示仍然，不是静止的"
+      ]
+    },
+    "manage": {
+      "collocation": [
+        "manage to finish::设法完成",
+        "manage a team::管理一个团队"
+      ],
+      "confusable": [
+        "management::管理（manage 是设法）"
+      ]
+    },
+    "own": {
+      "collocation": [
+        "my own room::我自己的房间",
+        "own a bike::拥有一辆自行车"
+      ],
+      "confusable": [
+        "owner::主人（own 是自己的）"
+      ]
+    },
+    "songwriter": {
+      "collocation": [
+        "a young songwriter::一位年轻词曲作者",
+        "a pop songwriter::一位流行歌曲作者"
+      ],
+      "confusable": [
+        "song::歌（songwriter 写歌）"
+      ]
+    },
+    "key": {
+      "collocation": [
+        "the key to the door::门钥匙",
+        "a key point::一个关键点"
+      ],
+      "confusable": [
+        "key::后面常接 to，不接 of"
+      ]
+    },
+    "each": {
+      "collocation": [
+        "each student::每个学生",
+        "each of them::他们每一个"
+      ],
+      "confusable": [
+        "every::每个（each 更强调单个）"
+      ]
+    },
+    "other": {
+      "collocation": [
+        "other people::其他人",
+        "the other one::另一个"
+      ],
+      "confusable": [
+        "another::另一个（other 后面跟名词）"
+      ]
+    },
+    "record": {
+      "collocation": [
+        "break the record::打破纪录",
+        "record a song::录一首歌"
+      ],
+      "confusable": [
+        "record::作名词时重音在前"
+      ]
+    },
+    "winner": {
+      "collocation": [
+        "the winner of the race::赛跑的获胜者",
+        "a happy winner::一个开心的获胜者"
+      ],
+      "confusable": [
+        "win::赢（winner 是赢家）"
+      ]
+    },
+    "talent": {
+      "collocation": [
+        "a great talent::一种了不起的天赋",
+        "show your talent::展示你的才艺"
+      ],
+      "confusable": [
+        "talented::有天赋的（talent 是天赋）"
+      ]
+    },
+    "himself": {
+      "collocation": [
+        "he did it himself::他自己做的",
+        "by himself::独自"
+      ],
+      "confusable": [
+        "his::他的（himself 是他自己）"
+      ]
+    },
+    "just": {
+      "collocation": [
+        "just now::刚才",
+        "just a minute::等一下"
+      ],
+      "confusable": [
+        "must::必须（just 是刚刚）"
+      ]
+    },
+    "effort": {
+      "collocation": [
+        "make an effort::做出努力",
+        "a big effort::很大的努力"
+      ],
+      "confusable": [
+        "effort::常用 make an effort"
+      ]
+    },
+    "application": {
+      "collocation": [
+        "an application form::一张申请表",
+        "fill in the application::填申请表"
+      ],
+      "confusable": [
+        "apply::申请（application 是申请）"
+      ]
+    },
+    "festival": {
+      "collocation": [
+        "the Spring Festival::春节",
+        "a music festival::一个音乐节"
+      ],
+      "confusable": [
+        "festivals::复数，好几个节日"
+      ]
+    },
+    "volunteer": {
+      "collocation": [
+        "a young volunteer::一位年轻志愿者",
+        "volunteer to help::自愿帮忙"
+      ],
+      "confusable": [
+        "volunteers::复数，好几位志愿者"
+      ]
+    },
+    "grade": {
+      "collocation": [
+        "in Grade Seven::在七年级",
+        "get a good grade::取得好成绩"
+      ],
+      "confusable": [
+        "grade::既指年级也指成绩"
+      ]
+    },
+    "personality": {
+      "collocation": [
+        "a good personality::好性格",
+        "a strong personality::很强的个性"
+      ],
+      "confusable": [
+        "person::人（personality 是个性）"
+      ]
+    },
+    "creative": {
+      "collocation": [
+        "a creative boy::一个有创造力的男孩",
+        "creative work::创造性的工作"
+      ],
+      "confusable": [
+        "create::创造（creative 是有创造力的）"
+      ]
+    },
+    "teamwork": {
+      "collocation": [
+        "good teamwork::良好的团队合作",
+        "teamwork matters::团队合作很重要"
+      ],
+      "confusable": [
+        "team::团队（teamwork 是合作）"
+      ]
+    },
+    "apply": {
+      "collocation": [
+        "apply for a job::申请一份工作",
+        "apply the rule::应用这条规则"
+      ],
+      "confusable": [
+        "application::申请表（apply 是申请）"
+      ]
+    },
+    "as": {
+      "collocation": [
+        "as a teacher::作为一名老师",
+        "as fast as you can::尽可能快"
+      ],
+      "confusable": [
+        "as::也表示像，如 as big as"
+      ]
+    },
+    "consider": {
+      "collocation": [
+        "consider the idea::考虑这个主意",
+        "consider it done::就当它做完了"
+      ],
+      "confusable": [
+        "consideration::考虑（consider 是考虑）"
+      ]
+    },
+    "instrument": {
+      "collocation": [
+        "play an instrument::演奏一件乐器",
+        "a musical instrument::一件乐器"
+      ],
+      "confusable": [
+        "instruments::复数，好几件乐器"
+      ]
+    },
+    "afraid": {
+      "collocation": [
+        "be afraid of dogs::怕狗",
+        "don't be afraid::别怕"
+      ],
+      "confusable": [
+        "scared::害怕的（意思很近）"
+      ]
+    },
+    "africa": {
+      "collocation": [
+        "in Africa::在非洲",
+        "from Africa::来自非洲"
+      ],
+      "confusable": [
+        "Africa::是洲，不是国家"
+      ]
+    },
+    "argentina": {
+      "collocation": [
+        "in Argentina::在阿根廷",
+        "from Argentina::来自阿根廷"
+      ],
+      "confusable": [
+        "Argentina::是南美洲的国家"
+      ]
+    },
+    "australia": {
+      "collocation": [
+        "in Australia::在澳大利亚",
+        "from Australia::来自澳大利亚"
+      ],
+      "confusable": [
+        "Australian::澳大利亚人"
+      ]
+    },
+    "brazil": {
+      "collocation": [
+        "in Brazil::在巴西",
+        "from Brazil::来自巴西"
+      ],
+      "confusable": [
+        "Brazil::是南美洲的国家"
+      ]
+    },
+    "british": {
+      "collocation": [
+        "a British boy::一个英国男孩",
+        "British food::英国食物"
+      ],
+      "confusable": [
+        "Britain::不列颠（British 是英国的）"
+      ]
+    },
+    "canada": {
+      "collocation": [
+        "in Canada::在加拿大",
+        "from Canada::来自加拿大"
+      ],
+      "confusable": [
+        "Canadian::加拿大人"
+      ]
+    },
+    "china": {
+      "collocation": [
+        "in China::在中国",
+        "a map of China::一张中国地图"
+      ],
+      "confusable": [
+        "Chinese::中国人、汉语"
+      ]
+    },
+    "england": {
+      "collocation": [
+        "in England::在英格兰",
+        "from England::来自英格兰"
+      ],
+      "confusable": [
+        "English::英语（England 是英格兰）"
+      ]
+    },
+    "florida": {
+      "collocation": [
+        "in Florida::在佛罗里达",
+        "Florida is warm::佛罗里达很暖和"
+      ],
+      "confusable": [
+        "Florida::是美国的州，不是国家"
+      ]
+    },
+    "france": {
+      "collocation": [
+        "in France::在法国",
+        "from France::来自法国"
+      ],
+      "confusable": [
+        "French::法语（France 是法国）"
+      ]
+    },
+    "glasgow": {
+      "collocation": [
+        "in Glasgow::在格拉斯哥",
+        "Glasgow is in Scotland::格拉斯哥在苏格兰"
+      ],
+      "confusable": [
+        "Glasgow::是苏格兰的城市"
+      ]
+    },
+    "italian": {
+      "collocation": [
+        "an Italian song::一首意大利歌",
+        "Italian food::意大利食物"
+      ],
+      "confusable": [
+        "Italy::意大利（Italian 是意大利的）"
+      ]
+    },
+    "italy": {
+      "collocation": [
+        "in Italy::在意大利",
+        "from Italy::来自意大利"
+      ],
+      "confusable": [
+        "Italian::意大利人（Italy 是国家）"
+      ]
+    },
+    "kenya": {
+      "collocation": [
+        "in Kenya::在肯尼亚",
+        "from Kenya::来自肯尼亚"
+      ],
+      "confusable": [
+        "Kenya::是非洲的国家"
+      ]
+    },
+    "london": {
+      "collocation": [
+        "in London::在伦敦",
+        "London is big::伦敦很大"
+      ],
+      "confusable": [
+        "London::是英国首都"
+      ]
+    },
+    "malawi": {
+      "collocation": [
+        "in Malawi::在马拉维",
+        "from Malawi::来自马拉维"
+      ],
+      "confusable": [
+        "Malawi::是非洲的国家"
+      ]
+    },
+    "ohio": {
+      "collocation": [
+        "in Ohio::在俄亥俄",
+        "Ohio is in the USA::俄亥俄在美国"
+      ],
+      "confusable": [
+        "Ohio::是美国的州"
+      ]
+    },
+    "poland": {
+      "collocation": [
+        "in Poland::在波兰",
+        "from Poland::来自波兰"
+      ],
+      "confusable": [
+        "Polish::波兰语（Poland 是波兰）"
+      ]
+    },
+    "scotland": {
+      "collocation": [
+        "in Scotland::在苏格兰",
+        "from Scotland::来自苏格兰"
+      ],
+      "confusable": [
+        "Scottish::苏格兰的"
+      ]
+    },
+    "uk": {
+      "collocation": [
+        "the UK::英国",
+        "in the UK::在英国"
+      ],
+      "confusable": [
+        "UK::前面要加 the"
+      ]
+    },
+    "usa": {
+      "collocation": [
+        "the USA::美国",
+        "in the USA::在美国"
+      ],
+      "confusable": [
+        "USA::前面要加 the"
+      ]
+    }
+  }
+}
