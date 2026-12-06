@@ -494,10 +494,11 @@ internal fun WordDetailSheet(
             }
 
             // 释义：note 里有词性 + 中文就按词性分行（和学习卡背面同一个组件），没有才回落到资产的一行
+            // 弹层比整页窄，用 compact 档（20sp / 26dp 药丸）避免长释义把最后一个词劈成两行（见 UI_SPEC 附录 P.6）
             val sensePos = detail.pos.ifBlank { entry?.pos.orEmpty() }
             val senseCn = detail.cn.ifBlank { entry?.cn.orEmpty() }
             if (sensePos.isNotBlank() || senseCn.isNotBlank()) {
-                VikiSenseBlock(pos = sensePos, cn = senseCn)
+                VikiSenseBlock(pos = sensePos, cn = senseCn, compact = true)
             }
 
             // 词形 / 常搭配 / 易混：与学习卡背面同一套口径（标签 56dp + 奶黄小卡），没有就整块不显示
