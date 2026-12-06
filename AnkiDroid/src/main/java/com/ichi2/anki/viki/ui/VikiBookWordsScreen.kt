@@ -577,11 +577,7 @@ internal fun WordDetailSheet(
                 )
             }
 
-            val en = entry?.en.orEmpty()
-            if (en.isNotBlank()) {
-                Text(en, style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = colors.textTertiary)
-            }
-
+            // 英文释义不显示：学习卡背面没有这块，只读卡与卡背严格对齐（2026-12-07）
             Spacer(Modifier.height(dims.space4))
             if (bookTitle != null) {
                 Text(
