@@ -82,7 +82,11 @@ internal object VikiKokoro {
                                         // 实测 lexicon-us-en.txt 缺 wants / wanted / oranges 这些变形，
                                         // 只有 lexicon-gb-en.txt 收录，所以必须两份都挂上。
                                         lexicon =
-                                            File(dir, "lexicon-us-en.txt").absolutePath +
+                                            // 补丁词典（全库 OOV 词，见 tools/tts/make_lexicon_extra.py）必须排最前，
+                                            // 它只收 us/gb 两份词典都没有的词，不影响正常词条。
+                                            File(dir, "lexicon-extra.txt").absolutePath +
+                                                "," +
+                                                File(dir, "lexicon-us-en.txt").absolutePath +
                                                 "," +
                                                 File(dir, "lexicon-gb-en.txt").absolutePath,
                                         lang = "en-us",
@@ -215,11 +219,29 @@ internal object VikiKokoro {
     private fun ensureAssets(context: Context): File {
         val root = File(context.filesDir, "tts/$ASSET_VERSION")
         val marker = File(root, ".ready")
-        if (marker.exists()) return root
+        if (marker.exists()) {
+            // 老版本解压出来的目录没有后来加的补丁词典，这里只补缺的那一个文件，
+            // 不整包重解压（165MB，重来一次要好几秒）
+            val extra = File(root, "lexicon-extra.txt")
+            if (!extra.exists()) {
+                context.assets.open("$ASSET_ROOT/lexicon-extra.txt").use { input ->
+                    extra.outputStream().use { out -> input.copyTo(out, 1 shl 16) }
+                }
+            }
+            return root
+        }
         root.deleteRecursively()
         root.mkdirs()
         val t0 = System.currentTimeMillis()
-        val want = listOf("model.int8.onnx", "voices.bin", "tokens.txt", "lexicon-us-en.txt", "lexicon-gb-en.txt")
+        val want =
+            listOf(
+                "model.int8.onnx",
+                "voices.bin",
+                "tokens.txt",
+                "lexicon-extra.txt",
+                "lexicon-us-en.txt",
+                "lexicon-gb-en.txt",
+            )
         for (name in want) {
             context.assets.open("$ASSET_ROOT/$name").use { input ->
                 File(root, name).outputStream().use { out -> input.copyTo(out, 1 shl 16) }
