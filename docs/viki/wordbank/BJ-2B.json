@@ -41,7 +41,9 @@
           "audio_uk": "media/BJ-2B/audio/spring-uk.mp3",
           "audio_us": "media/BJ-2B/audio/spring-us.mp3",
           "image": "media/BJ-2B/images/spring.jpg",
-          "form": "复数 springs"
+          "form": "复数 springs",
+          "collocation": "in spring::在春天\nspring flowers::春天的花",
+          "confusable": "summer::夏天（spring 是春天）"
         },
         {
           "id": "BJ-2B-u1-summer",
@@ -70,7 +72,9 @@
           "audio_uk": "media/BJ-2B/audio/summer-uk.mp3",
           "audio_us": "media/BJ-2B/audio/summer-us.mp3",
           "image": "media/BJ-2B/images/summer.jpg",
-          "form": "复数 summers"
+          "form": "复数 summers",
+          "collocation": "in summer::在夏天\nsummer holiday::暑假",
+          "confusable": "winter::冬天（一热一冷）"
         },
         {
           "id": "BJ-2B-u1-autumn",
@@ -99,7 +103,9 @@
           "audio_uk": "media/BJ-2B/audio/autumn-uk.mp3",
           "audio_us": "media/BJ-2B/audio/autumn-us.mp3",
           "image": "media/BJ-2B/images/autumn.jpg",
-          "form": "复数 autumns"
+          "form": "复数 autumns",
+          "collocation": "in autumn::在秋天\nautumn leaves::秋天的树叶",
+          "confusable": "fall::秋天（美语说法，同 autumn）"
         },
         {
           "id": "BJ-2B-u1-winter",
@@ -128,7 +134,9 @@
           "audio_uk": "media/BJ-2B/audio/winter-uk.mp3",
           "audio_us": "media/BJ-2B/audio/winter-us.mp3",
           "image": "media/BJ-2B/images/winter.jpg",
-          "form": "复数 winters"
+          "form": "复数 winters",
+          "collocation": "in winter::在冬天\ncold winter::寒冷的冬天",
+          "confusable": "spring::春天（winter 最冷）"
         },
         {
           "id": "BJ-2B-u1-trees",
@@ -156,7 +164,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/trees-uk.mp3",
           "audio_us": "media/BJ-2B/audio/trees-us.mp3",
-          "image": "media/BJ-2B/images/trees.jpg"
+          "image": "media/BJ-2B/images/trees.jpg",
+          "collocation": "tall trees::高高的树\nplant trees::种树",
+          "confusable": "tree::单数，一棵树（trees 是许多棵）"
         },
         {
           "id": "BJ-2B-u1-flowers",
@@ -184,7 +194,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/flowers-uk.mp3",
           "audio_us": "media/BJ-2B/audio/flowers-us.mp3",
-          "image": "media/BJ-2B/images/flowers.jpg"
+          "image": "media/BJ-2B/images/flowers.jpg",
+          "collocation": "red flowers::红色的花\nwater the flowers::给花浇水",
+          "confusable": "flower::单数，一朵花（flowers 是许多朵）"
         },
         {
           "id": "BJ-2B-u1-green leaves",
@@ -275,7 +287,9 @@
           "audio_uk": "media/BJ-2B/audio/rainy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/rainy-us.mp3",
           "image": "media/BJ-2B/images/rainy.jpg",
-          "form": "比较级 rainier\n最高级 rainiest"
+          "form": "比较级 rainier\n最高级 rainiest",
+          "collocation": "a rainy day::一个雨天\nIt's rainy today::今天下雨",
+          "confusable": "rain::雨（rainy 是下雨的）"
         },
         {
           "id": "BJ-2B-u2-sunny",
@@ -304,7 +318,9 @@
           "audio_uk": "media/BJ-2B/audio/sunny-uk.mp3",
           "audio_us": "media/BJ-2B/audio/sunny-us.mp3",
           "image": "media/BJ-2B/images/sunny.jpg",
-          "form": "比较级 sunnier\n最高级 sunniest"
+          "form": "比较级 sunnier\n最高级 sunniest",
+          "collocation": "a sunny day::一个晴天\nIt's sunny::天晴了",
+          "confusable": "sun::太阳（sunny 是晴朗的）"
         },
         {
           "id": "BJ-2B-u2-windy",
@@ -333,7 +349,9 @@
           "audio_uk": "media/BJ-2B/audio/windy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/windy-us.mp3",
           "image": "media/BJ-2B/images/windy.jpg",
-          "form": "比较级 windier\n最高级 windiest"
+          "form": "比较级 windier\n最高级 windiest",
+          "collocation": "a windy day::一个有风的日子\nIt's windy::刮风了",
+          "confusable": "wind::风（windy 是有风的）"
         },
         {
           "id": "BJ-2B-u2-cloudy",
@@ -362,7 +380,9 @@
           "audio_uk": "media/BJ-2B/audio/cloudy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cloudy-us.mp3",
           "image": "media/BJ-2B/images/cloudy.jpg",
-          "form": "比较级 cloudier\n最高级 cloudiest"
+          "form": "比较级 cloudier\n最高级 cloudiest",
+          "collocation": "a cloudy day::一个阴天\nIt's cloudy::多云天",
+          "confusable": "cloud::云（cloudy 是多云的）"
         },
         {
           "id": "BJ-2B-u2-hot",
@@ -391,7 +411,9 @@
           "audio_uk": "media/BJ-2B/audio/hot-uk.mp3",
           "audio_us": "media/BJ-2B/audio/hot-us.mp3",
           "image": "media/BJ-2B/images/hot.jpg",
-          "form": "比较级 hotter\n最高级 hottest"
+          "form": "比较级 hotter\n最高级 hottest",
+          "collocation": "hot water::热水\nIt's hot today::今天很热",
+          "confusable": "cold::冷（一热一冷）"
         },
         {
           "id": "BJ-2B-u2-cold",
@@ -420,7 +442,9 @@
           "audio_uk": "media/BJ-2B/audio/cold-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cold-us.mp3",
           "image": "media/BJ-2B/images/cold.jpg",
-          "form": "比较级 colder\n最高级 coldest"
+          "form": "比较级 colder\n最高级 coldest",
+          "collocation": "cold water::凉水\nI'm cold::我冷",
+          "confusable": "cool::凉快（cold 要冷得多）"
         },
         {
           "id": "BJ-2B-u2-warm",
@@ -449,7 +473,9 @@
           "audio_uk": "media/BJ-2B/audio/warm-uk.mp3",
           "audio_us": "media/BJ-2B/audio/warm-us.mp3",
           "image": "media/BJ-2B/images/warm.jpg",
-          "form": "比较级 warmer\n最高级 warmest"
+          "form": "比较级 warmer\n最高级 warmest",
+          "collocation": "a warm coat::一件暖和的外套\nIt's warm::天暖和",
+          "confusable": "hot::热（warm 只是温暖）"
         },
         {
           "id": "BJ-2B-u2-cool",
@@ -478,7 +504,9 @@
           "audio_uk": "media/BJ-2B/audio/cool-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cool-us.mp3",
           "image": "media/BJ-2B/images/cool.jpg",
-          "form": "比较级 cooler\n最高级 coolest"
+          "form": "比较级 cooler\n最高级 coolest",
+          "collocation": "a cool day::凉爽的一天\ncool water::凉水",
+          "confusable": "cold::冷（cool 只是凉快）"
         },
         {
           "id": "BJ-2B-u2-snow",
@@ -506,7 +534,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/snow-uk.mp3",
           "audio_us": "media/BJ-2B/audio/snow-us.mp3",
-          "image": "media/BJ-2B/images/snow.jpg"
+          "image": "media/BJ-2B/images/snow.jpg",
+          "collocation": "white snow::白雪\nIt snows in winter::冬天下雪",
+          "confusable": "snowy::下雪的（snow 是雪）"
         },
         {
           "id": "BJ-2B-u2-shirt",
@@ -535,7 +565,9 @@
           "audio_uk": "media/BJ-2B/audio/shirt-uk.mp3",
           "audio_us": "media/BJ-2B/audio/shirt-us.mp3",
           "image": "media/BJ-2B/images/shirt.jpg",
-          "form": "复数 shirts"
+          "form": "复数 shirts",
+          "collocation": "a white shirt::一件白衬衫\nput on a shirt::穿上衬衫",
+          "confusable": "T-shirt::T 恤（shirt 有领子）"
         },
         {
           "id": "BJ-2B-u2-t-shirt",
@@ -564,7 +596,9 @@
           "audio_uk": "media/BJ-2B/audio/t_shirt-uk.mp3",
           "audio_us": "media/BJ-2B/audio/t_shirt-us.mp3",
           "image": "media/BJ-2B/images/t_shirt.jpg",
-          "form": "复数 t-shirts"
+          "form": "复数 t-shirts",
+          "collocation": "a blue T-shirt::一件蓝 T 恤\nwear a T-shirt::穿 T 恤",
+          "confusable": "shirt::衬衫（T 恤没有领子）"
         },
         {
           "id": "BJ-2B-u2-hat",
@@ -593,7 +627,9 @@
           "audio_uk": "media/BJ-2B/audio/hat-uk.mp3",
           "audio_us": "media/BJ-2B/audio/hat-us.mp3",
           "image": "media/BJ-2B/images/hat.jpg",
-          "form": "复数 hats"
+          "form": "复数 hats",
+          "collocation": "a new hat::一顶新帽子\nput on a hat::戴上帽子",
+          "confusable": "cat::猫（读音像）"
         },
         {
           "id": "BJ-2B-u2-coat",
@@ -622,7 +658,9 @@
           "audio_uk": "media/BJ-2B/audio/coat-uk.mp3",
           "audio_us": "media/BJ-2B/audio/coat-us.mp3",
           "image": "media/BJ-2B/images/coat.jpg",
-          "form": "复数 coats"
+          "form": "复数 coats",
+          "collocation": "a warm coat::一件暖和的大衣\nput on your coat::穿上大衣",
+          "confusable": "cost::花费（coat 是外套）"
         },
         {
           "id": "BJ-2B-u2-sweater",
@@ -651,7 +689,9 @@
           "audio_uk": "media/BJ-2B/audio/sweater-uk.mp3",
           "audio_us": "media/BJ-2B/audio/sweater-us.mp3",
           "image": "media/BJ-2B/images/sweater.jpg",
-          "form": "复数 sweaters"
+          "form": "复数 sweaters",
+          "collocation": "a red sweater::一件红毛衣\nwear a sweater::穿毛衣",
+          "confusable": "sweat::汗水（sweater 是毛衣）"
         }
       ]
     },
@@ -685,7 +725,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/january-uk.mp3",
           "audio_us": "media/BJ-2B/audio/january-us.mp3",
-          "image": "media/BJ-2B/images/january.jpg"
+          "image": "media/BJ-2B/images/january.jpg",
+          "collocation": "in January::在一月\nthe first of January::一月一日",
+          "confusable": "June::六月（开头都是 J）"
         },
         {
           "id": "BJ-2B-u3-february",
@@ -713,7 +755,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/february-uk.mp3",
           "audio_us": "media/BJ-2B/audio/february-us.mp3",
-          "image": "media/BJ-2B/images/february.jpg"
+          "image": "media/BJ-2B/images/february.jpg",
+          "collocation": "in February::在二月\nFebruary is cold::二月很冷",
+          "confusable": "January::一月（拼写最难的一个）"
         },
         {
           "id": "BJ-2B-u3-march",
@@ -741,7 +785,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/march-uk.mp3",
           "audio_us": "media/BJ-2B/audio/march-us.mp3",
-          "image": "media/BJ-2B/images/march.jpg"
+          "image": "media/BJ-2B/images/march.jpg",
+          "collocation": "in March::在三月\nthe eighth of March::三月八日",
+          "confusable": "match::比赛（读音很像）"
         },
         {
           "id": "BJ-2B-u3-april",
@@ -769,7 +815,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/april-uk.mp3",
           "audio_us": "media/BJ-2B/audio/april-us.mp3",
-          "image": "media/BJ-2B/images/april.jpg"
+          "image": "media/BJ-2B/images/april.jpg",
+          "collocation": "in April::在四月\nApril rain::四月的雨",
+          "confusable": "apple::苹果（开头像）"
         },
         {
           "id": "BJ-2B-u3-may",
@@ -798,7 +846,9 @@
           "audio_uk": "media/BJ-2B/audio/may-uk.mp3",
           "audio_us": "media/BJ-2B/audio/may-us.mp3",
           "image": "media/BJ-2B/images/may.jpg",
-          "form": "复数 mays"
+          "form": "复数 mays",
+          "collocation": "in May::在五月\nMay Day::五一节",
+          "confusable": "may::可以（大写才是五月）"
         },
         {
           "id": "BJ-2B-u3-june",
@@ -826,7 +876,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/june-uk.mp3",
           "audio_us": "media/BJ-2B/audio/june-us.mp3",
-          "image": "media/BJ-2B/images/june.jpg"
+          "image": "media/BJ-2B/images/june.jpg",
+          "collocation": "in June::在六月\nJune is hot::六月很热",
+          "confusable": "July::七月（少一个 l）"
         },
         {
           "id": "BJ-2B-u3-july",
@@ -854,7 +906,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/july-uk.mp3",
           "audio_us": "media/BJ-2B/audio/july-us.mp3",
-          "image": "media/BJ-2B/images/july.jpg"
+          "image": "media/BJ-2B/images/july.jpg",
+          "collocation": "in July::在七月\nsummer in July::七月的夏天",
+          "confusable": "June::六月（多一个 l）"
         },
         {
           "id": "BJ-2B-u3-august",
@@ -882,7 +936,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/august-uk.mp3",
           "audio_us": "media/BJ-2B/audio/august-us.mp3",
-          "image": "media/BJ-2B/images/august.jpg"
+          "image": "media/BJ-2B/images/august.jpg",
+          "collocation": "in August::在八月\nAugust is hot::八月很热",
+          "confusable": "April::四月（开头像）"
         },
         {
           "id": "BJ-2B-u3-september",
@@ -910,7 +966,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/september-uk.mp3",
           "audio_us": "media/BJ-2B/audio/september-us.mp3",
-          "image": "media/BJ-2B/images/september.jpg"
+          "image": "media/BJ-2B/images/september.jpg",
+          "collocation": "in September::在九月\nschool starts in September::九月开学",
+          "confusable": "October::十月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-2B-u3-october",
@@ -938,7 +996,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/october-uk.mp3",
           "audio_us": "media/BJ-2B/audio/october-us.mp3",
-          "image": "media/BJ-2B/images/october.jpg"
+          "image": "media/BJ-2B/images/october.jpg",
+          "collocation": "in October::在十月\nOctober leaves::十月的树叶",
+          "confusable": "November::十一月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-2B-u3-november",
@@ -966,7 +1026,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/november-uk.mp3",
           "audio_us": "media/BJ-2B/audio/november-us.mp3",
-          "image": "media/BJ-2B/images/november.jpg"
+          "image": "media/BJ-2B/images/november.jpg",
+          "collocation": "in November::在十一月\nNovember is cold::十一月很冷",
+          "confusable": "December::十二月（都是 -ber 结尾）"
         },
         {
           "id": "BJ-2B-u3-december",
@@ -994,7 +1056,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/december-uk.mp3",
           "audio_us": "media/BJ-2B/audio/december-us.mp3",
-          "image": "media/BJ-2B/images/december.jpg"
+          "image": "media/BJ-2B/images/december.jpg",
+          "collocation": "in December::在十二月\nthe end of December::十二月底",
+          "confusable": "November::十一月（都是 -ber 结尾）"
         }
       ]
     },
@@ -1057,7 +1121,9 @@
           "audio_uk": "media/BJ-2B/audio/cake-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cake-us.mp3",
           "image": "media/BJ-2B/images/cake.jpg",
-          "form": "复数 cakes"
+          "form": "复数 cakes",
+          "collocation": "a birthday cake::一个生日蛋糕\nmake a cake::做蛋糕",
+          "confusable": "cook::做饭（cake 是蛋糕）"
         },
         {
           "id": "BJ-2B-u4-birthday cake",
@@ -1114,7 +1180,9 @@
           "audio_uk": "media/BJ-2B/audio/card-uk.mp3",
           "audio_us": "media/BJ-2B/audio/card-us.mp3",
           "image": "media/BJ-2B/images/card.jpg",
-          "form": "复数 cards"
+          "form": "复数 cards",
+          "collocation": "a birthday card::一张生日卡片\nmake a card::做一张卡片",
+          "confusable": "car::小汽车（card 多一个 d）"
         },
         {
           "id": "BJ-2B-u4-mum",
@@ -1143,7 +1211,9 @@
           "audio_uk": "media/BJ-2B/audio/mum-uk.mp3",
           "audio_us": "media/BJ-2B/audio/mum-us.mp3",
           "image": "media/BJ-2B/images/mum.jpg",
-          "form": "复数 mums"
+          "form": "复数 mums",
+          "collocation": "my mum::我妈妈\nMum and Dad::爸爸妈妈",
+          "confusable": "dad::爸爸（mum 是妈妈）"
         }
       ]
     },
@@ -1177,7 +1247,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/please-uk.mp3",
           "audio_us": "media/BJ-2B/audio/please-us.mp3",
-          "image": "media/BJ-2B/images/please.jpg"
+          "image": "media/BJ-2B/images/please.jpg",
+          "collocation": "Sit down, please.::请坐下。\nYes, please.::好的，谢谢。",
+          "confusable": "pleased::高兴的（please 是请）"
         },
         {
           "id": "BJ-2B-u5-thank you",

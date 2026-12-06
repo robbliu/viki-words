@@ -14,7 +14,7 @@ import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WB = os.path.join(ROOT, "docs/viki/wordbank")
-SRC = os.path.join(ROOT, "docs/viki/docs/collocation_bj1a1b.json")
+SRC = os.environ.get("COLLOC_SRC") or os.path.join(ROOT, "docs/viki/docs/collocation_bj1a1b.json")
 
 WORD_RE = re.compile(r"^[A-Za-z][A-Za-z',.!? -]*$")
 

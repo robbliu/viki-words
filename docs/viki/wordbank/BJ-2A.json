@@ -39,7 +39,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/monday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/monday-us.mp3",
-          "image": "media/BJ-2A/images/monday.jpg"
+          "image": "media/BJ-2A/images/monday.jpg",
+          "collocation": "on Monday::在星期一\nMonday morning::星期一上午",
+          "confusable": "Sunday::星期日（一周的最后一天）"
         },
         {
           "id": "BJ-2A-u1-cook",
@@ -67,7 +69,9 @@
           "audio_uk": "media/BJ-2A/audio/cook-uk.mp3",
           "audio_us": "media/BJ-2A/audio/cook-us.mp3",
           "image": "media/BJ-2A/images/cook.jpg",
-          "form": "复数 cooks"
+          "form": "复数 cooks",
+          "collocation": "cook rice::煮饭\nmy mother cooks::我妈妈做饭",
+          "confusable": "cooker::锅（cook 是人和做饭）"
         },
         {
           "id": "BJ-2A-u1-get up",
@@ -121,7 +125,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/tuesday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/tuesday-us.mp3",
-          "image": "media/BJ-2A/images/tuesday.jpg"
+          "image": "media/BJ-2A/images/tuesday.jpg",
+          "collocation": "on Tuesday::在星期二\nTuesday afternoon::星期二下午",
+          "confusable": "Thursday::星期四（多一个 s）"
         },
         {
           "id": "BJ-2A-u1-bus",
@@ -149,7 +155,9 @@
           "audio_uk": "media/BJ-2A/audio/bus-uk.mp3",
           "audio_us": "media/BJ-2A/audio/bus-us.mp3",
           "image": "media/BJ-2A/images/bus.jpg",
-          "form": "复数 buses"
+          "form": "复数 buses",
+          "collocation": "by bus::坐公共汽车\ntake a bus::乘公共汽车",
+          "confusable": "car::小汽车（bus 是公交，能坐很多人）"
         },
         {
           "id": "BJ-2A-u1-car",
@@ -177,7 +185,9 @@
           "audio_uk": "media/BJ-2A/audio/car-uk.mp3",
           "audio_us": "media/BJ-2A/audio/car-us.mp3",
           "image": "media/BJ-2A/images/car.jpg",
-          "form": "复数 cars"
+          "form": "复数 cars",
+          "collocation": "by car::坐汽车\na red car::一辆红色小汽车",
+          "confusable": "bus::公共汽车（比 car 大得多）"
         },
         {
           "id": "BJ-2A-u1-walk",
@@ -205,7 +215,9 @@
           "audio_uk": "media/BJ-2A/audio/walk-uk.mp3",
           "audio_us": "media/BJ-2A/audio/walk-us.mp3",
           "image": "media/BJ-2A/images/walk.jpg",
-          "form": "三单 walks\n过去式 walked\n现在分词 walking"
+          "form": "三单 walks\n过去式 walked\n现在分词 walking",
+          "collocation": "walk to school::走路上学\ntake a walk::散散步",
+          "confusable": "work::工作（walk 是走）"
         },
         {
           "id": "BJ-2A-u1-bike",
@@ -233,7 +245,9 @@
           "audio_uk": "media/BJ-2A/audio/bike-uk.mp3",
           "audio_us": "media/BJ-2A/audio/bike-us.mp3",
           "image": "media/BJ-2A/images/bike.jpg",
-          "form": "复数 bikes"
+          "form": "复数 bikes",
+          "collocation": "ride a bike::骑自行车\nby bike::骑自行车去",
+          "confusable": "back::后面（bike 是自行车）"
         },
         {
           "id": "BJ-2A-u1-wednesday",
@@ -260,7 +274,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/wednesday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/wednesday-us.mp3",
-          "image": "media/BJ-2A/images/wednesday.jpg"
+          "image": "media/BJ-2A/images/wednesday.jpg",
+          "collocation": "on Wednesday::在星期三\nWednesday morning::星期三上午",
+          "confusable": "Tuesday::星期二（拼写只差几个字母）"
         },
         {
           "id": "BJ-2A-u1-write",
@@ -288,7 +304,9 @@
           "audio_uk": "media/BJ-2A/audio/write-uk.mp3",
           "audio_us": "media/BJ-2A/audio/write-us.mp3",
           "image": "media/BJ-2A/images/write.jpg",
-          "form": "三单 writes\n过去式 wrote\n现在分词 writing"
+          "form": "三单 writes\n过去式 wrote\n现在分词 writing",
+          "collocation": "write a letter::写一封信\nwrite down::写下来",
+          "confusable": "right::右边、正确的（读音一样）"
         },
         {
           "id": "BJ-2A-u1-draw",
@@ -316,7 +334,9 @@
           "audio_uk": "media/BJ-2A/audio/draw-uk.mp3",
           "audio_us": "media/BJ-2A/audio/draw-us.mp3",
           "image": "media/BJ-2A/images/draw.jpg",
-          "form": "三单 draws\n过去式 drew\n现在分词 drawing"
+          "form": "三单 draws\n过去式 drew\n现在分词 drawing",
+          "collocation": "draw a picture::画一幅画\ndraw a cat::画一只猫",
+          "confusable": "drink::喝（draw 是画）"
         },
         {
           "id": "BJ-2A-u1-thursday",
@@ -343,7 +363,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/thursday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/thursday-us.mp3",
-          "image": "media/BJ-2A/images/thursday.jpg"
+          "image": "media/BJ-2A/images/thursday.jpg",
+          "collocation": "on Thursday::在星期四\nThursday evening::星期四晚上",
+          "confusable": "Tuesday::星期二（开头两个字母一样）"
         },
         {
           "id": "BJ-2A-u1-read",
@@ -371,7 +393,9 @@
           "audio_uk": "media/BJ-2A/audio/read-uk.mp3",
           "audio_us": "media/BJ-2A/audio/read-us.mp3",
           "image": "media/BJ-2A/images/read.jpg",
-          "form": "三单 reads\n过去式 read\n现在分词 reading"
+          "form": "三单 reads\n过去式 read\n现在分词 reading",
+          "collocation": "read a book::读一本书\nread aloud::大声读",
+          "confusable": "write::写（read 是读）"
         },
         {
           "id": "BJ-2A-u1-friday",
@@ -398,7 +422,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/friday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/friday-us.mp3",
-          "image": "media/BJ-2A/images/friday.jpg"
+          "image": "media/BJ-2A/images/friday.jpg",
+          "collocation": "on Friday::在星期五\nFriday night::星期五晚上",
+          "confusable": "friend::朋友（开头三个字母一样）"
         },
         {
           "id": "BJ-2A-u1-clean",
@@ -427,7 +453,9 @@
           "audio_uk": "media/BJ-2A/audio/clean-uk.mp3",
           "audio_us": "media/BJ-2A/audio/clean-us.mp3",
           "image": "media/BJ-2A/images/clean.jpg",
-          "form": "比较级 cleaner\n最高级 cleanest"
+          "form": "比较级 cleaner\n最高级 cleanest",
+          "collocation": "clean the room::打扫房间\nclean the blackboard::擦黑板",
+          "confusable": "clear::清楚的（clean 是干净）"
         },
         {
           "id": "BJ-2A-u1-go home",
@@ -483,7 +511,9 @@
           "audio_uk": "media/BJ-2A/audio/weekend-uk.mp3",
           "audio_us": "media/BJ-2A/audio/weekend-us.mp3",
           "image": "media/BJ-2A/images/weekend.jpg",
-          "form": "复数 weekends"
+          "form": "复数 weekends",
+          "collocation": "on the weekend::在周末\nhave a nice weekend::周末愉快",
+          "confusable": "week::星期（weekend 是周末两天）"
         },
         {
           "id": "BJ-2A-u1-saturday",
@@ -510,7 +540,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/saturday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/saturday-us.mp3",
-          "image": "media/BJ-2A/images/saturday.jpg"
+          "image": "media/BJ-2A/images/saturday.jpg",
+          "collocation": "on Saturday::在星期六\nSaturday morning::星期六上午",
+          "confusable": "Sunday::星期日（都是休息日）"
         },
         {
           "id": "BJ-2A-u1-sunday",
@@ -537,7 +569,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/sunday-uk.mp3",
           "audio_us": "media/BJ-2A/audio/sunday-us.mp3",
-          "image": "media/BJ-2A/images/sunday.jpg"
+          "image": "media/BJ-2A/images/sunday.jpg",
+          "collocation": "on Sunday::在星期日\nSunday afternoon::星期日下午",
+          "confusable": "Saturday::星期六（Sun 是太阳）"
         },
         {
           "id": "BJ-2A-u1-go shopping",
@@ -620,7 +654,9 @@
           "audio_uk": "media/BJ-2A/audio/bear-uk.mp3",
           "audio_us": "media/BJ-2A/audio/bear-us.mp3",
           "image": "media/BJ-2A/images/bear.jpg",
-          "form": "三单 bears\n过去式 bore\n现在分词 bearing"
+          "form": "三单 bears\n过去式 bore\n现在分词 bearing",
+          "collocation": "a brown bear::一只棕熊\npolar bear::北极熊",
+          "confusable": "pear::梨（读音像）"
         },
         {
           "id": "BJ-2A-u1-play ping-pong",
@@ -675,7 +711,9 @@
           "audio_uk": "media/BJ-2A/audio/duck-uk.mp3",
           "audio_us": "media/BJ-2A/audio/duck-us.mp3",
           "image": "media/BJ-2A/images/duck.jpg",
-          "form": "复数 ducks"
+          "form": "复数 ducks",
+          "collocation": "a yellow duck::一只黄鸭子\nducks swim::鸭子会游泳",
+          "confusable": "dog::狗（都是 d 开头）"
         },
         {
           "id": "BJ-2A-u1-play football",
@@ -757,7 +795,9 @@
           "audio_uk": "media/BJ-2A/audio/elephant-uk.mp3",
           "audio_us": "media/BJ-2A/audio/elephant-us.mp3",
           "image": "media/BJ-2A/images/elephant.jpg",
-          "form": "复数 elephants"
+          "form": "复数 elephants",
+          "collocation": "a big elephant::一头大象\nan elephant's nose::大象的长鼻子",
+          "confusable": "tiger::老虎（大象鼻子最长）"
         },
         {
           "id": "BJ-2A-u1-tiger",
@@ -785,7 +825,9 @@
           "audio_uk": "media/BJ-2A/audio/tiger-uk.mp3",
           "audio_us": "media/BJ-2A/audio/tiger-us.mp3",
           "image": "media/BJ-2A/images/tiger.jpg",
-          "form": "复数 tigers"
+          "form": "复数 tigers",
+          "collocation": "a strong tiger::一只强壮的老虎\ntigers run fast::老虎跑得快",
+          "confusable": "lion::狮子（老虎有条纹）"
         },
         {
           "id": "BJ-2A-u1-rabbit",
@@ -813,7 +855,9 @@
           "audio_uk": "media/BJ-2A/audio/rabbit-uk.mp3",
           "audio_us": "media/BJ-2A/audio/rabbit-us.mp3",
           "image": "media/BJ-2A/images/rabbit.jpg",
-          "form": "复数 rabbits"
+          "form": "复数 rabbits",
+          "collocation": "a white rabbit::一只白兔\nrabbits like carrots::兔子爱吃胡萝卜",
+          "confusable": "carrot::胡萝卜（兔子最爱吃）"
         },
         {
           "id": "BJ-2A-u1-leg",
@@ -841,7 +885,9 @@
           "audio_uk": "media/BJ-2A/audio/leg-uk.mp3",
           "audio_us": "media/BJ-2A/audio/leg-us.mp3",
           "image": "media/BJ-2A/images/leg.jpg",
-          "form": "复数 legs"
+          "form": "复数 legs",
+          "collocation": "my left leg::我的左腿\ntwo legs::两条腿",
+          "confusable": "arm::胳膊（leg 是腿）"
         },
         {
           "id": "BJ-2A-u1-run fast",
@@ -896,7 +942,9 @@
           "audio_uk": "media/BJ-2A/audio/cat-uk.mp3",
           "audio_us": "media/BJ-2A/audio/cat-us.mp3",
           "image": "media/BJ-2A/images/cat.jpg",
-          "form": "复数 cats"
+          "form": "复数 cats",
+          "collocation": "a black cat::一只黑猫\ncats like fish::猫爱吃鱼",
+          "confusable": "cap::帽子（读音像）"
         },
         {
           "id": "BJ-2A-u1-dog",
@@ -924,7 +972,9 @@
           "audio_uk": "media/BJ-2A/audio/dog-uk.mp3",
           "audio_us": "media/BJ-2A/audio/dog-us.mp3",
           "image": "media/BJ-2A/images/dog.jpg",
-          "form": "复数 dogs"
+          "form": "复数 dogs",
+          "collocation": "a big dog::一只大狗\nwalk the dog::遛狗",
+          "confusable": "duck::鸭子（都是 d 开头）"
         },
         {
           "id": "BJ-2A-u1-monkey",
@@ -952,7 +1002,9 @@
           "audio_uk": "media/BJ-2A/audio/monkey-uk.mp3",
           "audio_us": "media/BJ-2A/audio/monkey-us.mp3",
           "image": "media/BJ-2A/images/monkey.jpg",
-          "form": "复数 monkeys"
+          "form": "复数 monkeys",
+          "collocation": "a little monkey::一只小猴子\nmonkeys like bananas::猴子爱香蕉",
+          "confusable": "money::钱（读音像）"
         },
         {
           "id": "BJ-2A-u1-jump high",

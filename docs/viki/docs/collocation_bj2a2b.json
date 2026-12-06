@@ -1,0 +1,567 @@
+{
+  "_note": "BJ-2A / BJ-2B 常搭配与易混（第二批，人工手写，二年级可读）。一行一条 en::cn；本文件只做数据源，落地由 apply_collocation.py 写进 wordbank json。",
+  "schema_version": "1.0",
+  "batch": "BJ-2A+2B",
+  "BJ-2A": {
+    "monday": {
+      "collocation": [
+        "on Monday::在星期一",
+        "Monday morning::星期一上午"
+      ],
+      "confusable": [
+        "Sunday::星期日（一周的最后一天）"
+      ]
+    },
+    "cook": {
+      "collocation": [
+        "cook rice::煮饭",
+        "my mother cooks::我妈妈做饭"
+      ],
+      "confusable": [
+        "cooker::锅（cook 是人和做饭）"
+      ]
+    },
+    "tuesday": {
+      "collocation": [
+        "on Tuesday::在星期二",
+        "Tuesday afternoon::星期二下午"
+      ],
+      "confusable": [
+        "Thursday::星期四（多一个 s）"
+      ]
+    },
+    "bus": {
+      "collocation": [
+        "by bus::坐公共汽车",
+        "take a bus::乘公共汽车"
+      ],
+      "confusable": [
+        "car::小汽车（bus 是公交，能坐很多人）"
+      ]
+    },
+    "car": {
+      "collocation": [
+        "by car::坐汽车",
+        "a red car::一辆红色小汽车"
+      ],
+      "confusable": [
+        "bus::公共汽车（比 car 大得多）"
+      ]
+    },
+    "walk": {
+      "collocation": [
+        "walk to school::走路上学",
+        "take a walk::散散步"
+      ],
+      "confusable": [
+        "work::工作（walk 是走）"
+      ]
+    },
+    "bike": {
+      "collocation": [
+        "ride a bike::骑自行车",
+        "by bike::骑自行车去"
+      ],
+      "confusable": [
+        "back::后面（bike 是自行车）"
+      ]
+    },
+    "wednesday": {
+      "collocation": [
+        "on Wednesday::在星期三",
+        "Wednesday morning::星期三上午"
+      ],
+      "confusable": [
+        "Tuesday::星期二（拼写只差几个字母）"
+      ]
+    },
+    "write": {
+      "collocation": [
+        "write a letter::写一封信",
+        "write down::写下来"
+      ],
+      "confusable": [
+        "right::右边、正确的（读音一样）"
+      ]
+    },
+    "draw": {
+      "collocation": [
+        "draw a picture::画一幅画",
+        "draw a cat::画一只猫"
+      ],
+      "confusable": [
+        "drink::喝（draw 是画）"
+      ]
+    },
+    "thursday": {
+      "collocation": [
+        "on Thursday::在星期四",
+        "Thursday evening::星期四晚上"
+      ],
+      "confusable": [
+        "Tuesday::星期二（开头两个字母一样）"
+      ]
+    },
+    "read": {
+      "collocation": [
+        "read a book::读一本书",
+        "read aloud::大声读"
+      ],
+      "confusable": [
+        "write::写（read 是读）"
+      ]
+    },
+    "friday": {
+      "collocation": [
+        "on Friday::在星期五",
+        "Friday night::星期五晚上"
+      ],
+      "confusable": [
+        "friend::朋友（开头三个字母一样）"
+      ]
+    },
+    "clean": {
+      "collocation": [
+        "clean the room::打扫房间",
+        "clean the blackboard::擦黑板"
+      ],
+      "confusable": [
+        "clear::清楚的（clean 是干净）"
+      ]
+    },
+    "weekend": {
+      "collocation": [
+        "on the weekend::在周末",
+        "have a nice weekend::周末愉快"
+      ],
+      "confusable": [
+        "week::星期（weekend 是周末两天）"
+      ]
+    },
+    "saturday": {
+      "collocation": [
+        "on Saturday::在星期六",
+        "Saturday morning::星期六上午"
+      ],
+      "confusable": [
+        "Sunday::星期日（都是休息日）"
+      ]
+    },
+    "sunday": {
+      "collocation": [
+        "on Sunday::在星期日",
+        "Sunday afternoon::星期日下午"
+      ],
+      "confusable": [
+        "Saturday::星期六（Sun 是太阳）"
+      ]
+    },
+    "bear": {
+      "collocation": [
+        "a brown bear::一只棕熊",
+        "polar bear::北极熊"
+      ],
+      "confusable": [
+        "pear::梨（读音像）"
+      ]
+    },
+    "duck": {
+      "collocation": [
+        "a yellow duck::一只黄鸭子",
+        "ducks swim::鸭子会游泳"
+      ],
+      "confusable": [
+        "dog::狗（都是 d 开头）"
+      ]
+    },
+    "elephant": {
+      "collocation": [
+        "a big elephant::一头大象",
+        "an elephant's nose::大象的长鼻子"
+      ],
+      "confusable": [
+        "tiger::老虎（大象鼻子最长）"
+      ]
+    },
+    "tiger": {
+      "collocation": [
+        "a strong tiger::一只强壮的老虎",
+        "tigers run fast::老虎跑得快"
+      ],
+      "confusable": [
+        "lion::狮子（老虎有条纹）"
+      ]
+    },
+    "rabbit": {
+      "collocation": [
+        "a white rabbit::一只白兔",
+        "rabbits like carrots::兔子爱吃胡萝卜"
+      ],
+      "confusable": [
+        "carrot::胡萝卜（兔子最爱吃）"
+      ]
+    },
+    "leg": {
+      "collocation": [
+        "my left leg::我的左腿",
+        "two legs::两条腿"
+      ],
+      "confusable": [
+        "arm::胳膊（leg 是腿）"
+      ]
+    },
+    "cat": {
+      "collocation": [
+        "a black cat::一只黑猫",
+        "cats like fish::猫爱吃鱼"
+      ],
+      "confusable": [
+        "cap::帽子（读音像）"
+      ]
+    },
+    "dog": {
+      "collocation": [
+        "a big dog::一只大狗",
+        "walk the dog::遛狗"
+      ],
+      "confusable": [
+        "duck::鸭子（都是 d 开头）"
+      ]
+    },
+    "monkey": {
+      "collocation": [
+        "a little monkey::一只小猴子",
+        "monkeys like bananas::猴子爱香蕉"
+      ],
+      "confusable": [
+        "money::钱（读音像）"
+      ]
+    }
+  },
+  "BJ-2B": {
+    "spring": {
+      "collocation": [
+        "in spring::在春天",
+        "spring flowers::春天的花"
+      ],
+      "confusable": [
+        "summer::夏天（spring 是春天）"
+      ]
+    },
+    "summer": {
+      "collocation": [
+        "in summer::在夏天",
+        "summer holiday::暑假"
+      ],
+      "confusable": [
+        "winter::冬天（一热一冷）"
+      ]
+    },
+    "autumn": {
+      "collocation": [
+        "in autumn::在秋天",
+        "autumn leaves::秋天的树叶"
+      ],
+      "confusable": [
+        "fall::秋天（美语说法，同 autumn）"
+      ]
+    },
+    "winter": {
+      "collocation": [
+        "in winter::在冬天",
+        "cold winter::寒冷的冬天"
+      ],
+      "confusable": [
+        "spring::春天（winter 最冷）"
+      ]
+    },
+    "trees": {
+      "collocation": [
+        "tall trees::高高的树",
+        "plant trees::种树"
+      ],
+      "confusable": [
+        "tree::单数，一棵树（trees 是许多棵）"
+      ]
+    },
+    "flowers": {
+      "collocation": [
+        "red flowers::红色的花",
+        "water the flowers::给花浇水"
+      ],
+      "confusable": [
+        "flower::单数，一朵花（flowers 是许多朵）"
+      ]
+    },
+    "rainy": {
+      "collocation": [
+        "a rainy day::一个雨天",
+        "It's rainy today::今天下雨"
+      ],
+      "confusable": [
+        "rain::雨（rainy 是下雨的）"
+      ]
+    },
+    "sunny": {
+      "collocation": [
+        "a sunny day::一个晴天",
+        "It's sunny::天晴了"
+      ],
+      "confusable": [
+        "sun::太阳（sunny 是晴朗的）"
+      ]
+    },
+    "windy": {
+      "collocation": [
+        "a windy day::一个有风的日子",
+        "It's windy::刮风了"
+      ],
+      "confusable": [
+        "wind::风（windy 是有风的）"
+      ]
+    },
+    "cloudy": {
+      "collocation": [
+        "a cloudy day::一个阴天",
+        "It's cloudy::多云天"
+      ],
+      "confusable": [
+        "cloud::云（cloudy 是多云的）"
+      ]
+    },
+    "hot": {
+      "collocation": [
+        "hot water::热水",
+        "It's hot today::今天很热"
+      ],
+      "confusable": [
+        "cold::冷（一热一冷）"
+      ]
+    },
+    "cold": {
+      "collocation": [
+        "cold water::凉水",
+        "I'm cold::我冷"
+      ],
+      "confusable": [
+        "cool::凉快（cold 要冷得多）"
+      ]
+    },
+    "warm": {
+      "collocation": [
+        "a warm coat::一件暖和的外套",
+        "It's warm::天暖和"
+      ],
+      "confusable": [
+        "hot::热（warm 只是温暖）"
+      ]
+    },
+    "cool": {
+      "collocation": [
+        "a cool day::凉爽的一天",
+        "cool water::凉水"
+      ],
+      "confusable": [
+        "cold::冷（cool 只是凉快）"
+      ]
+    },
+    "snow": {
+      "collocation": [
+        "white snow::白雪",
+        "It snows in winter::冬天下雪"
+      ],
+      "confusable": [
+        "snowy::下雪的（snow 是雪）"
+      ]
+    },
+    "shirt": {
+      "collocation": [
+        "a white shirt::一件白衬衫",
+        "put on a shirt::穿上衬衫"
+      ],
+      "confusable": [
+        "T-shirt::T 恤（shirt 有领子）"
+      ]
+    },
+    "t-shirt": {
+      "collocation": [
+        "a blue T-shirt::一件蓝 T 恤",
+        "wear a T-shirt::穿 T 恤"
+      ],
+      "confusable": [
+        "shirt::衬衫（T 恤没有领子）"
+      ]
+    },
+    "hat": {
+      "collocation": [
+        "a new hat::一顶新帽子",
+        "put on a hat::戴上帽子"
+      ],
+      "confusable": [
+        "cat::猫（读音像）"
+      ]
+    },
+    "coat": {
+      "collocation": [
+        "a warm coat::一件暖和的大衣",
+        "put on your coat::穿上大衣"
+      ],
+      "confusable": [
+        "cost::花费（coat 是外套）"
+      ]
+    },
+    "sweater": {
+      "collocation": [
+        "a red sweater::一件红毛衣",
+        "wear a sweater::穿毛衣"
+      ],
+      "confusable": [
+        "sweat::汗水（sweater 是毛衣）"
+      ]
+    },
+    "january": {
+      "collocation": [
+        "in January::在一月",
+        "the first of January::一月一日"
+      ],
+      "confusable": [
+        "June::六月（开头都是 J）"
+      ]
+    },
+    "february": {
+      "collocation": [
+        "in February::在二月",
+        "February is cold::二月很冷"
+      ],
+      "confusable": [
+        "January::一月（拼写最难的一个）"
+      ]
+    },
+    "march": {
+      "collocation": [
+        "in March::在三月",
+        "the eighth of March::三月八日"
+      ],
+      "confusable": [
+        "match::比赛（读音很像）"
+      ]
+    },
+    "april": {
+      "collocation": [
+        "in April::在四月",
+        "April rain::四月的雨"
+      ],
+      "confusable": [
+        "apple::苹果（开头像）"
+      ]
+    },
+    "may": {
+      "collocation": [
+        "in May::在五月",
+        "May Day::五一节"
+      ],
+      "confusable": [
+        "may::可以（大写才是五月）"
+      ]
+    },
+    "june": {
+      "collocation": [
+        "in June::在六月",
+        "June is hot::六月很热"
+      ],
+      "confusable": [
+        "July::七月（少一个 l）"
+      ]
+    },
+    "july": {
+      "collocation": [
+        "in July::在七月",
+        "summer in July::七月的夏天"
+      ],
+      "confusable": [
+        "June::六月（多一个 l）"
+      ]
+    },
+    "august": {
+      "collocation": [
+        "in August::在八月",
+        "August is hot::八月很热"
+      ],
+      "confusable": [
+        "April::四月（开头像）"
+      ]
+    },
+    "september": {
+      "collocation": [
+        "in September::在九月",
+        "school starts in September::九月开学"
+      ],
+      "confusable": [
+        "October::十月（都是 -ber 结尾）"
+      ]
+    },
+    "october": {
+      "collocation": [
+        "in October::在十月",
+        "October leaves::十月的树叶"
+      ],
+      "confusable": [
+        "November::十一月（都是 -ber 结尾）"
+      ]
+    },
+    "november": {
+      "collocation": [
+        "in November::在十一月",
+        "November is cold::十一月很冷"
+      ],
+      "confusable": [
+        "December::十二月（都是 -ber 结尾）"
+      ]
+    },
+    "december": {
+      "collocation": [
+        "in December::在十二月",
+        "the end of December::十二月底"
+      ],
+      "confusable": [
+        "November::十一月（都是 -ber 结尾）"
+      ]
+    },
+    "cake": {
+      "collocation": [
+        "a birthday cake::一个生日蛋糕",
+        "make a cake::做蛋糕"
+      ],
+      "confusable": [
+        "cook::做饭（cake 是蛋糕）"
+      ]
+    },
+    "card": {
+      "collocation": [
+        "a birthday card::一张生日卡片",
+        "make a card::做一张卡片"
+      ],
+      "confusable": [
+        "car::小汽车（card 多一个 d）"
+      ]
+    },
+    "mum": {
+      "collocation": [
+        "my mum::我妈妈",
+        "Mum and Dad::爸爸妈妈"
+      ],
+      "confusable": [
+        "dad::爸爸（mum 是妈妈）"
+      ]
+    },
+    "please": {
+      "collocation": [
+        "Sit down, please.::请坐下。",
+        "Yes, please.::好的，谢谢。"
+      ],
+      "confusable": [
+        "pleased::高兴的（please 是请）"
+      ]
+    }
+  }
+}
