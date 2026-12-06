@@ -49,6 +49,35 @@ data class StudyPhrases(
     val isEmpty: Boolean get() = filledCount == 0
 }
 
+/**
+ * 只读单词卡要展示的整条内容，全部来自 note 的同一行——释义按词性分行、例句 1–3 条、三字段，
+ * 口径与学习卡背面完全一致（学习卡走 [StudyWord]，词书预览走这里）。
+ *
+ * 词库资产 `viki_library.json` 只有单个 pos/cn 和 1 条例句，所以预览卡不再以资产为准，
+ * 有 note 就用 note，note 缺才回落到资产。
+ */
+data class StudyDetail(
+    val pos: String = "",
+    val cn: String = "",
+    /** 第 5 字段：例句英文，多行 */
+    val exampleEn: String = "",
+    /** 第 6 字段：例句中文，与英文行一一对应 */
+    val exampleCn: String = "",
+    val form: String = "",
+    val collocation: String = "",
+    val confusable: String = "",
+) {
+    val phrases: StudyPhrases get() = StudyPhrases(form, collocation, confusable)
+
+    /** 内容完整度：同词跨册时用来挑「字段最全」的那条笔记 */
+    val filledCount: Int
+        get() =
+            listOf(pos, cn, exampleEn, exampleCn, form, collocation, confusable)
+                .count { it.isNotBlank() }
+
+    val isEmpty: Boolean get() = cn.isBlank() && exampleEn.isBlank() && phrases.isEmpty
+}
+
 /** 首页三个入口：新词优先 / 复习优先 / 正常（正常＝到期复习先清，余下的名额补新词） */
 enum class StudyMode { NORMAL, NEW_FIRST, REVIEW_FIRST }
 /** 一组词的取词顺序 */
@@ -69,6 +98,9 @@ object VikiStudy {
 
     /** 设置项 key：一组取几个词 */
     const val BATCH_SIZE_KEY = "viki_batch_size"
+
+    /** 判断「字段更全」用的 note 字段下标：2 词性 / 3 释义 / 4-5 例句 / 6 配图 / 13-15 三字段 */
+    private val NOTE_CONTENT_FIELDS = listOf(2, 3, 4, 5, 6, 13, 14, 15)
 
     /** 读设置里「一组几个词」，缺省 / 非法值回落默认 7 */
     fun batchSize(ctx: android.content.Context): Int =
@@ -167,69 +199,97 @@ object VikiStudy {
      * 和首页取词走同一套口径：卡是 new 的进「看卡」阶段，学过的（learn/review）直接进检测；
      * 顺序按 DUE_FIRST，先安排已学的、新词垫底。范围外的词一律不取。
      *
+     * 同一个词可能躺在好几册（甚至旧版百词斩包里）的笔记里（全库 394 个跨册重名），
+     * 以前按 flds 头扫到哪条算哪条，会抽到字段空着的旧笔记，学习卡背就少内容。
+     * 这里按分数挑一条：**在当前学习计划里（或就在「今日学习」筛牌组里）> 字段更全 > 内容更长**，
+     * 每个词只留一条笔记，之后取卡也只用这些笔记。
+     *
      * @param words 范围内的词（大小写不敏感）
+     * @param ctx 传了就按「当前学习计划各册」加权；不传只看字段完整度
      */
     suspend fun nextBatchInWords(
         words: Set<String>,
         order: BatchOrder = BatchOrder.DUE_FIRST,
         size: Int = BATCH_SIZE,
+        ctx: android.content.Context? = null,
     ): List<StudyWord> =
         runCatching {
             withCol {
                 val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
                 if (keys.isEmpty()) return@withCol emptyList<StudyWord>()
 
-                // 按 Word 字段（flds 的第一段）挑 note：一个词可能出现在多册里，所以是复数的
-                val noteIds = mutableListOf<Long>()
-                db.query("select id, flds from notes").use { cur ->
+                val planNames =
+                    if (ctx == null) {
+                        emptyList()
+                    } else {
+                        runCatching {
+                            with(VikiPlan) { deckNamesForPlan(ctx, books(ctx)) }
+                        }.getOrDefault(emptyList())
+                    }
+
+                // 每个词挑一条笔记：nid -> 分数
+                val bestByWord = HashMap<String, Pair<Long, Int>>()
+                db.query(
+                    "select n.id, n.flds, d.name from notes n " +
+                        "join cards c on c.nid = n.id join decks d on d.id = c.did",
+                ).use { cur ->
                     while (cur.moveToNext()) {
-                        val head =
-                            (cur.getString(1) ?: "")
-                                .split('\u001f')
-                                .firstOrNull()
-                                .orEmpty()
-                                .trim()
-                        if (head.lowercase() in keys) noteIds.add(cur.getLong(0))
+                        val fields = (cur.getString(1) ?: "").split('\u001f')
+                        val key = fields.firstOrNull()?.trim()?.lowercase().orEmpty()
+                        if (key !in keys) continue
+                        val deck = cur.getString(2) ?: ""
+                        val inPlan = deck == VikiPlan.STUDY_DECK_NAME || planNames.any { deck.contains(it) }
+                        val richness =
+                            NOTE_CONTENT_FIELDS.count { fields.getOrNull(it).orEmpty().isNotBlank() }
+                        val length =
+                            NOTE_CONTENT_FIELDS.sumOf { fields.getOrNull(it).orEmpty().trim().length }
+                        val score = (if (inPlan) 100_000 else 0) + richness * 1_000 + length
+                        val prev = bestByWord[key]
+                        if (prev == null || score > prev.second) bestByWord[key] = cur.getLong(0) to score
                     }
                 }
-                if (noteIds.isEmpty()) return@withCol emptyList<StudyWord>()
+                if (bestByWord.isEmpty()) return@withCol emptyList<StudyWord>()
 
-                // cardId / due / 是否新卡（type == 0）
-                val rows = mutableListOf<Triple<Long, Long, Boolean>>()
-                db.query("select id, type, due from cards where nid in (${noteIds.joinToString(",")})").use { cur ->
+                val noteIds = bestByWord.values.map { it.first }.distinct()
+                // cardId / nid / due / 是否新卡（type == 0）
+                val rows = mutableListOf<LongArray>()
+                db.query(
+                    "select id, nid, type, due from cards where nid in (${noteIds.joinToString(",")})",
+                ).use { cur ->
                     while (cur.moveToNext()) {
-                        rows.add(Triple(cur.getLong(0), cur.getLong(2), cur.getInt(1) == 0))
+                        rows.add(longArrayOf(cur.getLong(0), cur.getLong(1), cur.getInt(2).toLong(), cur.getLong(3)))
                     }
                 }
                 if (rows.isEmpty()) return@withCol emptyList<StudyWord>()
 
+                val isNewOf: (LongArray) -> Boolean = { it[2] == 0L }
                 val ordered =
                     when (order) {
-                        BatchOrder.NEW_FIRST -> rows.sortedWith(compareBy({ if (it.third) 0 else 1 }, { it.second }))
-                        BatchOrder.QUEUE_AS_IS -> rows.sortedBy { it.second }
-                        BatchOrder.DUE_FIRST -> rows.sortedWith(compareBy({ if (it.third) 1 else 0 }, { it.second }))
+                        BatchOrder.NEW_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 0 else 1 }, { it[3] }))
+                        BatchOrder.QUEUE_AS_IS -> rows.sortedBy { it[3] }
+                        BatchOrder.DUE_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 1 else 0 }, { it[3] }))
                     }
 
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()
                 for (row in ordered) {
                     if (out.size >= size) break
-                    val card = Card(this, row.first)
+                    if (!seenNotes.add(row[1])) continue
+                    val card = Card(this, row[0])
                     val note = card.note(this)
-                    if (!seenNotes.add(note.id)) continue
-                    out.add(studyWordOf(row.first, note.fields, row.third) ?: continue)
+                    out.add(studyWordOf(row[0], note.fields, isNewOf(row)) ?: continue)
                 }
                 out
             }
         }.getOrElse { emptyList() }
 
-    /** 指定词集里有几条词条（界面上「本范围共 N 个词」用） */
+    /** 指定词集里有几个**不同的词**（界面上「本范围共 N 个词」用；一个词多册只算一次） */
     suspend fun countInWords(words: Set<String>): Int =
         runCatching {
             withCol {
                 val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
                 if (keys.isEmpty()) return@withCol 0
-                var notes = 0
+                val hits = HashSet<String>()
                 db.query("select flds from notes").use { cur ->
                     while (cur.moveToNext()) {
                         val head =
@@ -238,29 +298,30 @@ object VikiStudy {
                                 .firstOrNull()
                                 .orEmpty()
                                 .trim()
-                        if (head.lowercase() in keys) notes++
+                        val key = head.lowercase()
+                        if (key in keys) hits.add(key)
                     }
                 }
-                notes
+                hits.size
             }
         }.getOrDefault(0)
 
     /**
-     * 只读单词卡用的三字段（词形 / 常搭配 / 易混），取自 note 第 14–16 字段。
+     * 只读单词卡的整条内容（词性/释义 / 例句 / 词形 / 常搭配 / 易混），取自 note 同一行，
+     * 和学习卡背面共用字段口径。
      *
      * 同一个词可能同时躺在好几册（甚至旧版百词斩包里）的笔记里，所以不能拿到第一条就用：
      * [deckHint] 给了就优先同册牌组（牌组名含该册名）的笔记，再优先字段更全的那条。
-     * 学习卡走 [StudyWord] 自带字段，不走这里；这里只服务「词书点词」这种不碰学习状态的预览。
      */
-    suspend fun phrasesOf(
+    suspend fun detailOf(
         word: String,
         deckHint: String? = null,
-    ): StudyPhrases =
+    ): StudyDetail =
         runCatching {
             withCol {
                 val key = word.trim().lowercase()
-                if (key.isEmpty()) return@withCol StudyPhrases()
-                var best = StudyPhrases()
+                if (key.isEmpty()) return@withCol StudyDetail()
+                var best = StudyDetail()
                 var bestScore = -1
                 db.query(
                     "select n.flds, d.name from notes n " +
@@ -270,7 +331,11 @@ object VikiStudy {
                         val fields = (cur.getString(0) ?: "").split('\u001f')
                         if (fields.firstOrNull()?.trim()?.lowercase() != key) continue
                         val cand =
-                            StudyPhrases(
+                            StudyDetail(
+                                pos = fields.getOrNull(2).orEmpty().trim(),
+                                cn = fields.getOrNull(3).orEmpty().trim(),
+                                exampleEn = fields.getOrNull(4).orEmpty().trim(),
+                                exampleCn = fields.getOrNull(5).orEmpty().trim(),
                                 form = fields.getOrNull(13).orEmpty().trim(),
                                 collocation = fields.getOrNull(14).orEmpty().trim(),
                                 confusable = fields.getOrNull(15).orEmpty().trim(),
@@ -287,7 +352,13 @@ object VikiStudy {
                 }
                 best
             }
-        }.getOrElse { StudyPhrases() }
+        }.getOrElse { StudyDetail() }
+
+    /** 只读卡的三字段（[detailOf] 的子集，保留这个入口给只需要三字段的地方） */
+    suspend fun phrasesOf(
+        word: String,
+        deckHint: String? = null,
+    ): StudyPhrases = detailOf(word, deckHint).phrases
 
     /**
      * 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」。

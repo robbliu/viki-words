@@ -6,7 +6,6 @@ package com.ichi2.anki.viki.ui
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,13 +53,12 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
-import com.ichi2.anki.viki.StudyPhrases
+import com.ichi2.anki.viki.StudyDetail
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWordbook
@@ -413,9 +411,10 @@ internal fun WordDetailSheet(
             if (syllableText.isBlank()) emptyList() else splitSyllableChunks(word, syllableText)
         }
     var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
-    // 词形 / 常搭配 / 易混：词库资产里没有这三个字段，按词回 note 里取（优先本册牌组）
-    var phrases by remember(word, bookCode) { mutableStateOf(StudyPhrases()) }
-    LaunchedEffect(word, bookTitle) { phrases = VikiStudy.phrasesOf(word, bookTitle) }
+    // 词性/释义、例句、三字段：词库资产只有「单个 pos+cn、1 条例句」，所以按词回 note 取整条，
+    // 用和学习卡背面同一套字段；note 缺内容才回落到资产。
+    var detail by remember(word, bookCode) { mutableStateOf(StudyDetail()) }
+    LaunchedEffect(word, bookTitle) { detail = VikiStudy.detailOf(word, bookTitle) }
 
     LaunchedEffect(word, entry) {
         val name = entry?.image.orEmpty()
@@ -494,19 +493,19 @@ internal fun WordDetailSheet(
                 }
             }
 
-            val headLine =
-                listOfNotNull(entry?.pos?.takeIf { it.isNotBlank() }, entry?.cn?.takeIf { it.isNotBlank() })
-                    .joinToString("  ")
-            if (headLine.isNotBlank()) {
-                Text(headLine, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 21.sp), color = colors.textPrimary)
+            // 释义：note 里有词性 + 中文就按词性分行（和学习卡背面同一个组件），没有才回落到资产的一行
+            val sensePos = detail.pos.ifBlank { entry?.pos.orEmpty() }
+            val senseCn = detail.cn.ifBlank { entry?.cn.orEmpty() }
+            if (sensePos.isNotBlank() || senseCn.isNotBlank()) {
+                VikiSenseBlock(pos = sensePos, cn = senseCn)
             }
 
             // 词形 / 常搭配 / 易混：与学习卡背面同一套口径（标签 56dp + 奶黄小卡），没有就整块不显示
             val phraseRows =
                 listOf(
-                    "词形" to parseSheetPhrases(phrases.form),
-                    "常搭配" to parseSheetPhrases(phrases.collocation),
-                    "易混" to parseSheetPhrases(phrases.confusable),
+                    "词形" to parseSheetPhrases(detail.form),
+                    "常搭配" to parseSheetPhrases(detail.collocation),
+                    "易混" to parseSheetPhrases(detail.confusable),
                 ).filter { it.second.isNotEmpty() }
             if (phraseRows.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
@@ -562,28 +561,20 @@ internal fun WordDetailSheet(
                 }
             }
 
-            bitmap?.let { bmp ->
-                Image(
-                    bitmap = bmp,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier =
-                        Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .padding(top = 12.dp)
-                            .fillMaxWidth(0.62f)
-                            .heightIn(max = 124.dp)
-                            .clip(RoundedCornerShape(14.dp)),
+            // 例句：note 的 ExampleEn/ExampleCn 换行分隔，最多 3 条，第一条带配图；note 没有才用资产那一条
+            val sheetExamples =
+                parseSheetExamples(
+                    detail.exampleEn.ifBlank { entry?.sent.orEmpty() },
+                    detail.exampleCn.ifBlank { entry?.sentCn.orEmpty() },
                 )
-            }
-
-            val sent = entry?.sent.orEmpty()
-            if (sent.isNotBlank()) {
-                Text(sent, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp), color = colors.textPrimary)
-                val sentCn = entry?.sentCn.orEmpty()
-                if (sentCn.isNotBlank()) {
-                    Text(sentCn, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 15.sp), color = colors.textSecondary)
-                }
+            sheetExamples.forEachIndexed { idx, example ->
+                VikiExampleCard(
+                    en = example.first,
+                    cn = example.second,
+                    word = word,
+                    onSpeak = { speaker.speakSentence(example.first) },
+                    image = if (idx == 0) bitmap else null,
+                )
             }
 
             val en = entry?.en.orEmpty()
@@ -723,3 +714,13 @@ private fun parseSheetPhrases(raw: String): List<SheetPhrase> =
         val idx = text.indexOf("::")
         if (idx <= 0) SheetPhrase(text, "") else SheetPhrase(text.substring(0, idx).trim(), text.substring(idx + 2).trim())
     }
+
+/** 只读卡的例句：英文/中文按行一一对应，最多 3 条（与学习卡同一口径，老的单行数据天然兼容） */
+private fun parseSheetExamples(
+    en: String,
+    cn: String,
+): List<Pair<String, String>> {
+    val ens = en.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
+    val cns = cn.split('\n').map { it.trim() }
+    return ens.mapIndexed { i, e -> e to (cns.getOrNull(i) ?: "") }.take(3)
+}

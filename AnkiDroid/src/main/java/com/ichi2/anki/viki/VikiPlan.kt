@@ -22,7 +22,9 @@ object VikiPlan {
     const val PREF_PLAN_BOOKS = "viki_plan_books"
 
     /** 筛牌组固定名：不叫「今日学习」而挂在 Viki Words 下，牌组树里不至于和教材混在一起 */
-    private const val DECK_NAME = "Viki Words::今日学习"
+    /** 「今日学习」筛牌组的名字；学习会话取词时用它判断「这张卡正在学」 */
+    internal const val STUDY_DECK_NAME = "Viki Words::今日学习"
+    private const val DECK_NAME = STUDY_DECK_NAME
 
     /**
      * 上次重建筛牌组时的「配方指纹」：日期 + 计划册 + 两个上限。
@@ -81,7 +83,7 @@ object VikiPlan {
      * 注意不能用 `VikiLibrary.read(ctx).books.deckNames`：那是**静态**词库（deckNames 恒为空），
      * 牌组名只有 `loadVikiLibraryWithProgress` 才回填。这里直接按「版本名/册名」去匹配 decks 表。
      */
-    private fun Collection.deckNamesForPlan(
+    internal fun Collection.deckNamesForPlan(
         ctx: Context,
         codes: List<String>,
     ): List<String> {

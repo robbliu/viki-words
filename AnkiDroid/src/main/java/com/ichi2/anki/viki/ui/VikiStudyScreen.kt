@@ -173,7 +173,7 @@ fun VikiStudyScreen(
                 // 错题本 / 词本：范围是用户挑的那批词；首页：今日队列
                 val scope = scopeWords
                 if (scope != null) {
-                    VikiStudy.nextBatchInWords(scope, order, size)
+                    VikiStudy.nextBatchInWords(scope, order, size, ctx)
                 } else {
                     VikiStudy.nextBatch(order, size, onlyNew = onlyNew, onlyDue = onlyDue)
                 }
