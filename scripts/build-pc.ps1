@@ -16,6 +16,8 @@
 param(
     [string]$Abi = "arm64-v8a",
     [string]$Out = "C:\Users\robb\viki-build\out",
+    # 出包后只保留最近几个 APK，其余物理删除（用户口径：留最近 3 个）
+    [int]$KeepApks = 3,
     [string]$JdkHome = "C:\Users\robb\opt\jdk-21.0.13.1+2",
     [string]$SdkHome = "C:\Users\robb\AppData\Local\Android\Sdk",
     [string]$GitHome = "C:\Users\robb\opt\mingit\cmd",
@@ -83,3 +85,25 @@ Copy-Item $apk $dest -Force
 & "$SdkHome\build-tools\36.0.0\aapt2.exe" dump badging $dest | Select-String "package: name|application-label:"
 
 Get-Item $dest | Select-Object FullName, @{n = "MB"; e = { [math]::Round($_.Length / 1MB, 1) } }
+
+# —— APK 留存策略：只留最近 $KeepApks 个 debug 包，更旧的直接物理删除（不进回收站）——
+# 一个 330MB，攒十几个就吃掉 3GB+；C 盘常年告急，所以默认只留 3 个。
+$apks = Get-ChildItem -LiteralPath $Out -File -Filter "viki-*-debug-*.apk" |
+        Sort-Object LastWriteTime -Descending
+$stale = $apks | Select-Object -Skip $KeepApks
+if ($stale) {
+    $freedMb = 0
+    foreach ($a in $stale) {
+        try {
+            $mb = $a.Length / 1MB
+            [System.IO.File]::Delete($a.FullName)
+            $freedMb += $mb
+            Write-Host ("[clean] 删除旧包 {0}（{1:N0} MB）" -f $a.Name, $mb) -ForegroundColor DarkGray
+        } catch {
+            Write-Warning ("[clean] 删不掉 {0}：{1}" -f $a.Name, $_.Exception.Message)
+        }
+    }
+    Write-Host ("[clean] 已清理 {0} 个旧包，释放 {1:N0} MB；当前保留 {2} 个" -f $stale.Count, $freedMb, $KeepApks) -ForegroundColor Cyan
+} else {
+    Write-Host ("[clean] 保留 {0} 个，无需清理" -f $apks.Count) -ForegroundColor DarkGray
+}
