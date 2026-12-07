@@ -13,7 +13,7 @@
       "words": 28,
       "media": 84,
       "apkg": "BJ-1A.apkg",
-      "sha256_16": "e5abd1750022c898",
+      "sha256_16": "5f1e4178b6909964",
       "sample": false
     },
     {
@@ -27,7 +27,7 @@
       "words": 38,
       "media": 114,
       "apkg": "BJ-1B.apkg",
-      "sha256_16": "ba99db3e4af09c78",
+      "sha256_16": "6c0f5c93bd68f48b",
       "sample": false
     },
     {
@@ -41,7 +41,7 @@
       "words": 36,
       "media": 108,
       "apkg": "BJ-2A.apkg",
-      "sha256_16": "6ef8ab2fff9e4ba2",
+      "sha256_16": "b2ee960d46fc4142",
       "sample": false
     },
     {
@@ -59,7 +59,7 @@
       "words": 44,
       "media": 132,
       "apkg": "BJ-2B.apkg",
-      "sha256_16": "51c881259459ca51",
+      "sha256_16": "80515d8df495156b",
       "sample": false
     },
     {
@@ -78,7 +78,7 @@
       "words": 157,
       "media": 471,
       "apkg": "BJ-3A.apkg",
-      "sha256_16": "aba50d6896cf6a87",
+      "sha256_16": "38c557141dc38242",
       "sample": false
     },
     {
@@ -97,7 +97,7 @@
       "words": 144,
       "media": 432,
       "apkg": "BJ-3B.apkg",
-      "sha256_16": "8a6a45d574f2794a",
+      "sha256_16": "77433c308ee841d9",
       "sample": false
     },
     {
@@ -116,7 +116,7 @@
       "words": 134,
       "media": 289,
       "apkg": "BJ-4A.apkg",
-      "sha256_16": "56311143e16afe65",
+      "sha256_16": "542babcee01a5da4",
       "sample": false
     },
     {
@@ -135,7 +135,7 @@
       "words": 126,
       "media": 277,
       "apkg": "BJ-4B.apkg",
-      "sha256_16": "b2e85723bba4d436",
+      "sha256_16": "9848648b03c4f25b",
       "sample": false
     },
     {
@@ -154,7 +154,7 @@
       "words": 169,
       "media": 347,
       "apkg": "BJ-5A.apkg",
-      "sha256_16": "184a255ddac48542",
+      "sha256_16": "3ee90eec4c7d655c",
       "sample": false
     },
     {
@@ -173,7 +173,7 @@
       "words": 154,
       "media": 317,
       "apkg": "BJ-5B.apkg",
-      "sha256_16": "16bad59840f7255a",
+      "sha256_16": "8e18ea04b6d13a35",
       "sample": false
     },
     {
@@ -192,7 +192,7 @@
       "words": 148,
       "media": 302,
       "apkg": "BJ-6A.apkg",
-      "sha256_16": "36ba5744b2d21ea5",
+      "sha256_16": "f2e4fd9665c5c15e",
       "sample": false
     },
     {
@@ -206,7 +206,7 @@
       "words": 0,
       "media": 0,
       "apkg": "BJ-6B.apkg",
-      "sha256_16": "0f13ffc844d1cb31",
+      "sha256_16": "223d39b8adbb84a7",
       "sample": false
     },
     {
@@ -223,7 +223,7 @@
       "words": 274,
       "media": 822,
       "apkg": "BS-7A.apkg",
-      "sha256_16": "21301d5d8c676fbd",
+      "sha256_16": "c1458681f9b62c43",
       "sample": false
     },
     {
@@ -237,7 +237,7 @@
       "words": 428,
       "media": 428,
       "apkg": "BS-7B.apkg",
-      "sha256_16": "dacd50e252896c7d",
+      "sha256_16": "6001fa24171c8372",
       "sample": false
     },
     {
@@ -251,7 +251,7 @@
       "words": 513,
       "media": 513,
       "apkg": "BS-8A.apkg",
-      "sha256_16": "55a0c72c49468a8d",
+      "sha256_16": "13b35ab287ba3a7e",
       "sample": false
     },
     {
@@ -265,7 +265,7 @@
       "words": 296,
       "media": 296,
       "apkg": "BS-8B.apkg",
-      "sha256_16": "5c67724aa673e955",
+      "sha256_16": "d8172d2db11f8d69",
       "sample": false
     },
     {
@@ -279,7 +279,7 @@
       "words": 231,
       "media": 231,
       "apkg": "BS-9A.apkg",
-      "sha256_16": "61baec8f2f2d1acd",
+      "sha256_16": "824db9eee9618750",
       "sample": false
     }
   ]

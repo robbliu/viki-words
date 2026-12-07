@@ -28,8 +28,8 @@
       "弹跳，颠簸，蹦跳",
       "拒付（支票）"
      ],
-     "example_en": "The ball bounced and hit his face.",
-     "example_cn": "这个球弹起来砸到了他的脸。",
+     "example_en": "The ball bounced and hit his face.\nThe ball bounces high.\nThe baby bounces on the bed.",
+     "example_cn": "这个球弹起来砸到了他的脸。\n球弹得很高。\n宝宝在床上蹦跳。",
      "syllable": "bounce",
      "image": "media/BS-9A/images/bounce.webp",
      "audio_uk": "",
@@ -41,7 +41,8 @@
      "source": "baicizhan",
      "form": "bouncing::现在分词\nbounced::过去分词\nbounced::过去式\nbounces::第三人称单数",
      "collocation": "bounce off sth.::（使）弹起；从…弹开；反射\nbounce sb. from sth.::解雇；开除；撵走；逐出\nbounce up and down::上下跳动",
-     "confusable": "pounce::猛扑\nbound::必然的\nbounty::奖金"
+     "confusable": "pounce::猛扑\nbound::必然的\nbounty::奖金",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-disagreement",
@@ -54,8 +55,8 @@
       "不一致",
       "争吵"
      ],
-     "example_en": "They had a disagreement about what to build with their toys.",
-     "example_cn": "他们在用这些积木造什么上产生了分歧。",
+     "example_en": "They had a disagreement about what to build with their toys.\nThey had a small disagreement.\nWe settled our disagreement.",
+     "example_cn": "他们在用这些积木造什么上产生了分歧。\n他们有一点分歧。\n我们解决了分歧。",
      "syllable": "dis-agree-ment",
      "image": "media/BS-9A/images/disagreement.webp",
      "audio_uk": "",
@@ -68,7 +69,8 @@
      "source": "baicizhan",
      "form": "disagreements::复数",
      "collocation": "in disagreement with::与…不一致；与…意见相左",
-     "confusable": "disability::残疾\ndisplacement::移位\ndisarmament::裁军"
+     "confusable": "disability::残疾\ndisplacement::移位\ndisarmament::裁军",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-encouragement",
@@ -80,8 +82,8 @@
       "鼓励",
       "怂恿"
      ],
-     "example_en": "The trainer offered words of encouragement to the girl as she was running.",
-     "example_cn": "女孩跑步的时候，教练用言语鼓励她。",
+     "example_en": "The trainer offered words of encouragement to the girl as she was running.\nHer words gave me encouragement.\nThanks for your encouragement.",
+     "example_cn": "女孩跑步的时候，教练用言语鼓励她。\n她的话给了我鼓励。\n谢谢你的鼓励。",
      "syllable": "en-cour-age-ment",
      "image": "media/BS-9A/images/encouragement.webp",
      "audio_uk": "",
@@ -93,7 +95,8 @@
      "source": "baicizhan",
      "form": "encouragements::复数",
      "collocation": "words of encouragement::鼓励的话",
-     "confusable": "engagement::订婚\nendorsement::代言\nencounter::邂逅"
+     "confusable": "engagement::订婚\nendorsement::代言\nencounter::邂逅",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fearless",
@@ -104,8 +107,8 @@
      "cn": [
       "勇敢的，无畏的"
      ],
-     "example_en": "Only fearless people can scale great heights.",
-     "example_cn": "无畏才能攀登得高。",
+     "example_en": "Only fearless people can scale great heights.\nThe fearless boy saved the cat.\nShe is fearless in the dark.",
+     "example_cn": "无畏才能攀登得高。\n这个无畏的男孩救了猫。\n她在黑暗中一点也不怕。",
      "syllable": "fear-less",
      "image": "media/BS-9A/images/fearless.webp",
      "audio_uk": "",
@@ -116,7 +119,8 @@
      ],
      "source": "baicizhan",
      "collocation": "fearless leader::无畏的领导者\nfearless courage::无畏的勇气",
-     "confusable": "feckless::不负责任的\npeerless::无与伦比的\nflawless::完美的"
+     "confusable": "feckless::不负责任的\npeerless::无与伦比的\nflawless::完美的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-historical",
@@ -129,8 +133,8 @@
       "有关历史的",
       "历史题材（为基础）的"
      ],
-     "example_en": "The statue is of historical significance.",
-     "example_cn": "这具雕像很有历史意义。",
+     "example_en": "The statue is of historical significance.\nWe visited a historical place.\nThis is a historical story.",
+     "example_cn": "这具雕像很有历史意义。\n我们参观了一个历史遗迹。\n这是一个历史故事。",
      "syllable": "his-to-ri-cal",
      "image": "media/BS-9A/images/historical.webp",
      "audio_uk": "",
@@ -142,7 +146,8 @@
      ],
      "source": "baicizhan",
      "collocation": "historical figure::历史人物\nhistorical context::历史背景；历史语境\nhistorical records::历史记录；史料",
-     "confusable": "historian::历史学家\nrhetorical::修辞的\nhysterical::歇斯底里的"
+     "confusable": "historian::历史学家\nrhetorical::修辞的\nhysterical::歇斯底里的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-imaginative",
@@ -153,8 +158,8 @@
      "cn": [
       "富于想象力的，想象力丰富的"
      ],
-     "example_en": "He is very imaginative; he's always coming up with new ideas.",
-     "example_cn": "他非常有想象力，总是想出新点子。",
+     "example_en": "He is very imaginative; he's always coming up with new ideas.\nShe is an imaginative child.\nThe story is imaginative.",
+     "example_cn": "他非常有想象力，总是想出新点子。\n她是个富有想象力的孩子。\n这个故事很有想象力。",
      "syllable": "ima-gi-na-tive",
      "image": "media/BS-9A/images/imaginative.webp",
      "audio_uk": "",
@@ -165,7 +170,8 @@
      ],
      "source": "baicizhan",
      "collocation": "highly imaginative::极富想象力的",
-     "confusable": "imminent::迫近的\ninventive::有发明才能的\nimitative::模仿的"
+     "confusable": "imminent::迫近的\ninventive::有发明才能的\nimitative::模仿的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-liberation",
@@ -178,8 +184,8 @@
       "解脱，解放",
       "摆脱"
      ],
-     "example_en": "The liberation of Paris marked a turning point in World War II.",
-     "example_cn": "巴黎的解放标志着二战的一个转折点。",
+     "example_en": "The liberation of Paris marked a turning point in World War II.\nWe celebrate the liberation of the city.\nThe book is about liberation.",
+     "example_cn": "巴黎的解放标志着二战的一个转折点。\n我们庆祝这座城市的解放。\n这本书讲的是解放。",
      "syllable": "lib-e-ra-tion",
      "image": "media/BS-9A/images/liberation.webp",
      "audio_uk": "",
@@ -190,7 +196,8 @@
      ],
      "source": "baicizhan",
      "collocation": "liberation from sth.::从……中解放\nwomen's liberation::妇女解放运动",
-     "confusable": "laceration::撕裂\nalliteration::头韵\nliberal::自由主义的"
+     "confusable": "laceration::撕裂\nalliteration::头韵\nliberal::自由主义的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-literary",
@@ -203,8 +210,8 @@
       "精通文学的",
       "以写作为职业的"
      ],
-     "example_en": "She put many famous literary books on her bookshelf.",
-     "example_cn": "她在书架上放了很多文学名著。",
+     "example_en": "She put many famous literary books on her bookshelf.\nHe writes literary books.\nShe won a literary prize.",
+     "example_cn": "她在书架上放了很多文学名著。\n他写文学作品。\n她获得了文学奖。",
      "syllable": "lit-er-ary",
      "image": "media/BS-9A/images/literary.webp",
      "audio_uk": "",
@@ -216,7 +223,8 @@
      "source": "baicizhan",
      "form": "more literary::比较级\nmost literary::最高级",
      "collocation": "literary criticism::文学批评\nliterary works::文学作品\nliterary fiction::纯文学小说",
-     "confusable": "literate::能读会写的\nlibrary::图书馆\nliteral::字面上的"
+     "confusable": "literate::能读会写的\nlibrary::图书馆\nliteral::字面上的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-unwilling",
@@ -227,8 +235,8 @@
      "cn": [
       "不愿意的，不情愿的，勉强的"
      ],
-     "example_en": "The dog is unwilling to follow its master.",
-     "example_cn": "这只狗不愿意跟着它的主人走。",
+     "example_en": "The dog is unwilling to follow its master.\nHe is unwilling to leave.\nShe was unwilling to speak.",
+     "example_cn": "这只狗不愿意跟着它的主人走。\n他不愿意离开。\n她不愿意说话。",
      "syllable": "un-will-ing",
      "image": "media/BS-9A/images/unwilling.webp",
      "audio_uk": "",
@@ -239,7 +247,8 @@
      ],
      "source": "baicizhan",
      "collocation": "be unwilling to do sth.::不愿意做某事\nunwilling to help::不愿意帮忙\nunwilling participant::不情愿的参与者",
-     "confusable": "unwitting::不知情的\nunwieldy::笨重的\nfulfilling::令人满足的"
+     "confusable": "unwitting::不知情的\nunwieldy::笨重的\nfulfilling::令人满足的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-source",
@@ -252,8 +261,8 @@
       "提供消息者，消息来源",
       "河的源头"
      ],
-     "example_en": "The lake is the source of the river.",
-     "example_cn": "这片湖是这条河的发源地。",
+     "example_en": "The lake is the source of the river.\nThe sun is a source of light.\nDo you know the source of the news?",
+     "example_cn": "这片湖是这条河的发源地。\n太阳是光的来源。\n你知道这个消息的来源吗？",
      "syllable": "source",
      "image": "media/BS-9A/images/source.webp",
      "audio_uk": "",
@@ -265,7 +274,8 @@
      "source": "baicizhan",
      "form": "sourcing::现在分词\nsourced::过去分词\nsourced::过去式\nsources::第三人称单数",
      "collocation": "at source::在源头；从一开始\naccording to a source::据某消息来源；根据某资料",
-     "confusable": "scarce::缺乏的\nscourge::鞭笞\ncourse::课程"
+     "confusable": "scarce::缺乏的\nscourge::鞭笞\ncourse::课程",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-roll",
@@ -278,8 +288,8 @@
       "使翻转",
       "卷"
      ],
-     "example_en": "The dog loves to roll in the grass.",
-     "example_cn": "那只小狗喜欢在草地上打滚。",
+     "example_en": "The dog loves to roll in the grass.\nThe ball rolls down the hill.\nRoll up your sleeves.",
+     "example_cn": "那只小狗喜欢在草地上打滚。\n球滚下山坡。\n把袖子卷起来。",
      "syllable": "roll",
      "image": "media/BS-9A/images/roll.webp",
      "audio_uk": "",
@@ -292,7 +302,8 @@
      "source": "baicizhan",
      "form": "rolling::现在分词\nrolled::过去分词\nrolled::过去式\nrolls::第三人称单数",
      "collocation": "roll over::翻身；翻转；翻倒\nroll sth. up::把某物卷起来；使成卷状",
-     "confusable": "droll::滑稽的\ntoll::通行费\nrail::铁轨"
+     "confusable": "droll::滑稽的\ntoll::通行费\nrail::铁轨",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-finance",
@@ -305,8 +316,8 @@
       "为…提供资金",
       "财政"
      ],
-     "example_en": "Mrs Bourne is the finance director of a big company.",
-     "example_cn": "鲍恩夫人是一家大公司的财务总监。",
+     "example_en": "Mrs Bourne is the finance director of a big company.\nHe studies finance.\nThe school needs more finance.",
+     "example_cn": "鲍恩夫人是一家大公司的财务总监。\n他学金融。\n学校需要更多资金。",
      "syllable": "fi-nance",
      "image": "media/BS-9A/images/finance.webp",
      "audio_uk": "",
@@ -318,7 +329,8 @@
      "source": "baicizhan",
      "form": "financing::现在分词\nfinanced::过去分词\nfinanced::过去式\nfinances::第三人称单数",
      "collocation": "be financed through sth.::通过…融资\nbe financed with sth.::用…资金支付\nseek advice on finance::寻求财务建议",
-     "confusable": "attendance::出席\nfascism::法西斯主义\nfanaticism::狂热"
+     "confusable": "attendance::出席\nfascism::法西斯主义\nfanaticism::狂热",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-conflict",
@@ -331,8 +343,8 @@
       "争端",
       "与某事物矛盾"
      ],
-     "example_en": "I have a tiny scheduling conflict.",
-     "example_cn": "我有个小小的行程冲突。",
+     "example_en": "I have a tiny scheduling conflict.\nThey had a conflict about money.\nWe must avoid conflict.",
+     "example_cn": "我有个小小的行程冲突。\n他们因钱发生冲突。\n我们必须避免冲突。",
      "syllable": "con-flict",
      "image": "media/BS-9A/images/conflict.webp",
      "audio_uk": "",
@@ -345,7 +357,8 @@
      "source": "baicizhan",
      "form": "conflicting::现在分词\nconflicted::过去分词\nconflicted::过去式\nconflicts::第三人称单数",
      "collocation": "conflict between A and B::A和B之间的冲突",
-     "confusable": "convict::犯人\nconfide::倾诉\nconflate::合并"
+     "confusable": "convict::犯人\nconfide::倾诉\nconflate::合并",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-promise",
@@ -358,8 +371,8 @@
       "承诺，诺言",
       "成功前景"
      ],
-     "example_en": "I promise that I am telling you the truth.",
-     "example_cn": "我保证我所言属实。",
+     "example_en": "I promise that I am telling you the truth.\nHe promised to help me.\nShe kept her promise.",
+     "example_cn": "我保证我所言属实。\n他答应帮我。\n她遵守了诺言。",
      "syllable": "promise",
      "image": "media/BS-9A/images/promise.webp",
      "audio_uk": "",
@@ -372,7 +385,8 @@
      "source": "baicizhan",
      "form": "promising::现在分词\npromised::过去分词\npromised::过去式\npromises::第三人称单数",
      "collocation": "make a promise::许下诺言；做出承诺",
-     "confusable": "premise::前提\npromote::宣传\nprovide::提供"
+     "confusable": "premise::前提\npromote::宣传\nprovide::提供",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fault",
@@ -385,8 +399,8 @@
       "缺点，缺陷，故障",
       "断层"
      ],
-     "example_en": "It's the boy's fault that the window was broken.",
-     "example_cn": "窗户破了是这个男孩的错。",
+     "example_en": "It's the boy's fault that the window was broken.\nIt is my fault, sorry.\nThe fault is not yours.",
+     "example_cn": "窗户破了是这个男孩的错。\n是我的错，对不起。\n这不是你的错。",
      "syllable": "fault",
      "image": "media/BS-9A/images/fault.webp",
      "audio_uk": "",
@@ -399,7 +413,8 @@
      "source": "baicizhan",
      "form": "faulting::现在分词\nfaulted::过去分词\nfaulted::过去式\nfaults::第三人称单数",
      "collocation": "find fault with sb./sth.::挑毛病；找茬儿\nto a fault::过分地；过头地\nfault sb. for doing sth.::因做某事而责备某人",
-     "confusable": "faculty::教职工\nvault::保险库\nadult::成年人"
+     "confusable": "faculty::教职工\nvault::保险库\nadult::成年人",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-compose",
@@ -412,8 +427,8 @@
       "作曲",
       "组成"
      ],
-     "example_en": "The man composes new songs on his keyboard.",
-     "example_cn": "这位男士在他的键盘上创作新歌。",
+     "example_en": "The man composes new songs on his keyboard.\nHe composes music at night.\nWater is composed of two gases.",
+     "example_cn": "这位男士在他的键盘上创作新歌。\n他晚上作曲。\n水由两种气体组成。",
      "syllable": "com-pose",
      "image": "media/BS-9A/images/compose.webp",
      "audio_uk": "",
@@ -425,7 +440,8 @@
      "source": "baicizhan",
      "form": "composing::现在分词\ncomposed::过去分词\ncomposed::过去式\ncomposes::第三人称单数",
      "collocation": "compose oneself::使自己镇定\ncompose a love letter::写一封情书\ncompose a piece of music::创作一首乐曲",
-     "confusable": "decompose::（使）腐烂，腐败；分\ncompete::参加比赛\ncompromise::妥协"
+     "confusable": "decompose::（使）腐烂，腐败；分\ncompete::参加比赛\ncompromise::妥协",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-precious",
@@ -438,8 +454,8 @@
       "（口）宝贝，心爱的人",
       "贵重的，宝贵的"
      ],
-     "example_en": "Precious gems like diamonds are very valuable.",
-     "example_cn": "钻石之类的珍贵宝石是很贵重的。",
+     "example_en": "Precious gems like diamonds are very valuable.\nTime is precious.\nThis ring is precious to me.",
+     "example_cn": "钻石之类的珍贵宝石是很贵重的。\n时间是宝贵的。\n这枚戒指对我很珍贵。",
      "syllable": "pre-cious",
      "image": "media/BS-9A/images/precious.webp",
      "audio_uk": "",
@@ -450,7 +466,8 @@
      ],
      "source": "baicizhan",
      "collocation": "precious little::极少；少得可怜\nprecious few::极少；少得可怜",
-     "confusable": "precocious::早慧的\nprevious::先前的\nprecis::摘要"
+     "confusable": "precocious::早慧的\nprevious::先前的\nprecis::摘要",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-monster",
@@ -463,8 +480,8 @@
       "巨兽，巨大的东西",
       "极其残酷的人，恶人，恶魔"
      ],
-     "example_en": "The blue monster is both scary and funny.",
-     "example_cn": "这个蓝色的怪兽既可怕又好笑。",
+     "example_en": "The blue monster is both scary and funny.\nThe monster in the film is big.\nThere is no monster in the dark.",
+     "example_cn": "这个蓝色的怪兽既可怕又好笑。\n电影里的怪物很大。\n黑暗里没有怪物。",
      "syllable": "mon-ster",
      "image": "media/BS-9A/images/monster.webp",
      "audio_uk": "",
@@ -477,7 +494,8 @@
      "source": "baicizhan",
      "form": "monsters::复数",
      "collocation": "monster movie::怪兽电影",
-     "confusable": "monastery::修道院\nminister::部长\nlobster::龙虾"
+     "confusable": "monastery::修道院\nminister::部长\nlobster::龙虾",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-forgive",
@@ -490,8 +508,8 @@
       "请原谅",
       "原谅自己"
      ],
-     "example_en": "The kitty has forgiven its master for hugging other cats.",
-     "example_cn": "小猫原谅主人抱了别的猫。",
+     "example_en": "The kitty has forgiven its master for hugging other cats.\nPlease forgive my mistake.\nI forgive you this time.",
+     "example_cn": "小猫原谅主人抱了别的猫。\n请原谅我的错误。\n这次我原谅你。",
      "syllable": "for-give",
      "image": "media/BS-9A/images/forgive.webp",
      "audio_uk": "",
@@ -503,7 +521,8 @@
      "source": "baicizhan",
      "form": "forgiving::现在分词\nforgiven::过去分词\nforgave::过去式\nforgives::第三人称单数",
      "collocation": "forgive sb. for sth.::原谅某人某事\nforgive and forget::不念旧恶；不记仇",
-     "confusable": "forge::熔炉\nforage::饲料\nfurtive::偷偷的"
+     "confusable": "forge::熔炉\nforage::饲料\nfurtive::偷偷的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-biography",
@@ -514,8 +533,8 @@
      "cn": [
       "传记"
      ],
-     "example_en": "On the shelf, you can find many biographies of famous people.",
-     "example_cn": "你可以在书架上找到许多名人传记。",
+     "example_en": "On the shelf, you can find many biographies of famous people.\nI read a biography of a writer.\nHer biography is interesting.",
+     "example_cn": "你可以在书架上找到许多名人传记。\n我读了一位作家的传记。\n她的传记很有意思。",
      "syllable": "bi-og-ra-phy",
      "image": "media/BS-9A/images/biography.webp",
      "audio_uk": "",
@@ -527,7 +546,8 @@
      "source": "baicizhan",
      "form": "biographies::复数",
      "collocation": "write a biography::写传记\ncomprehensive biography::全面传记\nread a biography of sb.::阅读某人的传记",
-     "confusable": "demography::人口统计学\ncalligraphy::书法\nphotography::摄影"
+     "confusable": "demography::人口统计学\ncalligraphy::书法\nphotography::摄影",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-feature",
@@ -540,8 +560,8 @@
       "以……为特色",
       "起重要作用，作为主要角色"
      ],
-     "example_en": "The thick lips are a feature of Lord Bao.",
-     "example_cn": "厚嘴唇是包大人的一个特征。",
+     "example_en": "The thick lips are a feature of Lord Bao.\nThe main feature is the lake.\nThis phone has a new feature.",
+     "example_cn": "厚嘴唇是包大人的一个特征。\n主要特色是这个湖。\n这款手机有一个新功能。",
      "syllable": "fea-ture",
      "image": "media/BS-9A/images/feature.webp",
      "audio_uk": "",
@@ -554,7 +574,8 @@
      "source": "baicizhan",
      "form": "featuring::现在分词\nfeatured::过去分词\nfeatured::过去式\nfeatures::第三人称单数",
      "collocation": "feature on sb./sth.::在…中出现；在…中占重要地位",
-     "confusable": "creature::动物\nfracture::骨折\nfeather::羽毛"
+     "confusable": "creature::动物\nfracture::骨折\nfeather::羽毛",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-audience",
@@ -567,8 +588,8 @@
       "正式会见",
       "读者，受众"
      ],
-     "example_en": "The audience in the conference hall stayed quiet during his speech.",
-     "example_cn": "他讲话时，会议厅里的听众都很安静。",
+     "example_en": "The audience in the conference hall stayed quiet during his speech.\nThe audience clapped loudly.\nThe audience was very quiet.",
+     "example_cn": "他讲话时，会议厅里的听众都很安静。\n观众大声鼓掌。\n观众非常安静。",
      "syllable": "au-di-ence",
      "image": "media/BS-9A/images/audience.webp",
      "audio_uk": "",
@@ -581,7 +602,8 @@
      "source": "baicizhan",
      "form": "audiences::复数",
      "collocation": "target audience::目标观众\nlive audience::现场观众\nvirtual audience::虚拟观众",
-     "confusable": "ambience::气氛\nobedience::服从\npatience::耐心"
+     "confusable": "ambience::气氛\nobedience::服从\npatience::耐心",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-talented",
@@ -592,8 +614,8 @@
      "cn": [
       "才华横溢的"
      ],
-     "example_en": "Although I'm a little boy, I'm very talented in math.",
-     "example_cn": "虽然我只是个小男孩儿，但我在数学上很有天赋。",
+     "example_en": "Although I'm a little boy, I'm very talented in math.\nShe is a talented singer.\nHe is talented at drawing.",
+     "example_cn": "虽然我只是个小男孩儿，但我在数学上很有天赋。\n她是个有才华的歌手。\n他画画很有天赋。",
      "syllable": "tal-ent-ed",
      "image": "media/BS-9A/images/talented.webp",
      "audio_uk": "",
@@ -606,7 +628,8 @@
      "source": "baicizhan",
      "form": "more talented::比较级\nmost talented::最高级",
      "collocation": "talented musician::有才华的音乐家\ntalented athlete::有天赋的运动员\ntalented writer::才华横溢的作家",
-     "confusable": "trend::趋势\ntolerant::容忍的\nlatent ::（芽、静止期等）休眠"
+     "confusable": "trend::趋势\ntolerant::容忍的\nlatent ::（芽、静止期等）休眠",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-involve",
@@ -619,8 +642,8 @@
       "牵涉",
       "吸引"
      ],
-     "example_en": "I involved myself in working with them.",
-     "example_cn": "我加入他们一起工作。",
+     "example_en": "I involved myself in working with them.\nThe game involves two teams.\nDo not involve me in it.",
+     "example_cn": "我加入他们一起工作。\n这个游戏涉及两个队。\n别把我牵扯进去。",
      "syllable": "in-volve",
      "image": "media/BS-9A/images/involve.webp",
      "audio_uk": "",
@@ -632,7 +655,8 @@
      "source": "baicizhan",
      "form": "involving::现在分词\ninvolved::过去分词\ninvolved::过去式\ninvolves::第三人称单数",
      "collocation": "involve oneself in sth.::使自己参与某事；投身于某事",
-     "confusable": "revolve::旋转\ndevolve::移交\ninvoice::发票"
+     "confusable": "revolve::旋转\ndevolve::移交\ninvoice::发票",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-junior",
@@ -645,8 +669,8 @@
       "下级的",
       "低下的"
      ],
-     "example_en": "Junior students are more active.",
-     "example_cn": "低年级的学生更好动。",
+     "example_en": "Junior students are more active.\nHe is a junior player.\nMy junior brother is five.",
+     "example_cn": "低年级的学生更好动。\n他是个少年选手。\n我弟弟五岁。",
      "syllable": "ju-nior",
      "image": "media/BS-9A/images/junior.webp",
      "audio_uk": "",
@@ -658,7 +682,8 @@
      "source": "baicizhan",
      "form": "juniors::复数",
      "collocation": "be junior to sb.::比某人小；比某人小……岁\njunior to sb.::级别低于某人；职位低于某人\nlearn at junior level::初级阶段学习",
-     "confusable": "junta::团体\njuror::审查委员\njunction::连接"
+     "confusable": "junta::团体\njuror::审查委员\njunction::连接",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-stroke",
@@ -671,8 +696,8 @@
       "一击",
       "一次"
      ],
-     "example_en": "Look at these golden paint strokes, so shiny.",
-     "example_cn": "看看这些金色的笔触，真闪亮。",
+     "example_en": "Look at these golden paint strokes, so shiny.\nHe writes with quick strokes.\nThe clock struck nine.",
+     "example_cn": "看看这些金色的笔触，真闪亮。\n他飞快地一笔一笔写。\n钟敲了九下。",
      "syllable": "stroke",
      "image": "media/BS-9A/images/stroke.webp",
      "audio_uk": "",
@@ -684,7 +709,8 @@
      "source": "baicizhan",
      "form": "stroking::现在分词\nstroked::过去分词\nstroked::过去式\nstrokes::第三人称单数",
      "collocation": "at a stroke::一下子；一举\nat one stroke::一下子；一举\non the stroke of::在……整点；准时地",
-     "confusable": "stock::现货\nstoke::添加燃料\nstroll::漫步"
+     "confusable": "stock::现货\nstoke::添加燃料\nstroll::漫步",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-increase",
@@ -697,8 +723,8 @@
       "增长",
       "增强"
      ],
-     "example_en": "The population has increased dramatically in recent years.",
-     "example_cn": "近年来，人口急剧增加。",
+     "example_en": "The population has increased dramatically in recent years.\nThe price is increasing.\nWe must increase our speed.",
+     "example_cn": "近年来，人口急剧增加。\n价格在上涨。\n我们必须加快速度。",
      "syllable": "in-crease",
      "image": "media/BS-9A/images/increase.webp",
      "audio_uk": "",
@@ -711,7 +737,8 @@
      "source": "baicizhan",
      "form": "increasing::现在分词\nincreased::过去分词\nincreased::过去式\nincreases::第三人称单数",
      "collocation": "increase from A to B::从A增加到B\nincrease by sth.::增加了某个数量；增幅为\nincrease in sth.::在某方面的增加；…的增长",
-     "confusable": "include::包括\nincense::香\nintroduce::介绍"
+     "confusable": "include::包括\nincense::香\nintroduce::介绍",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-opera",
@@ -724,8 +751,8 @@
       "歌剧团",
       "歌剧院"
      ],
-     "example_en": "The woman is performing a wonderful opera on the stage.",
-     "example_cn": "那位女士正在舞台上表演一场精彩的歌剧。",
+     "example_en": "The woman is performing a wonderful opera on the stage.\nWe watched an opera last night.\nShe loves Beijing opera.",
+     "example_cn": "那位女士正在舞台上表演一场精彩的歌剧。\n昨晚我们看了歌剧。\n她喜欢京剧。",
      "syllable": "opera",
      "image": "media/BS-9A/images/opera.webp",
      "audio_uk": "",
@@ -738,7 +765,8 @@
      "source": "baicizhan",
      "form": "operas::复数",
      "collocation": "opera house::歌剧院\nsoap opera::肥皂剧\ngo to the opera::去听歌剧",
-     "confusable": "open::打开的\noperate::做手术\nopposite::相反的"
+     "confusable": "open::打开的\noperate::做手术\nopposite::相反的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-kingdom",
@@ -751,8 +779,8 @@
       "领域",
       "界"
      ],
-     "example_en": "The lion rules the animal kingdom with the help of his friends.",
-     "example_cn": "狮子在朋友们的帮助下统治动物王国。",
+     "example_en": "The lion rules the animal kingdom with the help of his friends.\nThe story is about a kingdom.\nLions are the kings of the animal kingdom.",
+     "example_cn": "狮子在朋友们的帮助下统治动物王国。\n这个故事讲一个王国。\n狮子是动物王国之王。",
      "syllable": "king-dom",
      "image": "media/BS-9A/images/kingdom.webp",
      "audio_uk": "",
@@ -764,7 +792,8 @@
      "source": "baicizhan",
      "form": "kingdoms::复数",
      "collocation": "till kingdom come::永远\nuntil kingdom come::直到很久以后\nrule over a vast kingdom::统治一个广大的王国",
-     "confusable": "kindle::点燃\nwisdom::智慧\nrandom::随机的"
+     "confusable": "kindle::点燃\nwisdom::智慧\nrandom::随机的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-valley",
@@ -775,8 +804,8 @@
      "cn": [
       "山谷"
      ],
-     "example_en": "From the top of the mountain I could see the entire valley below.",
-     "example_cn": "从山顶上我能看见下面整个山谷。",
+     "example_en": "From the top of the mountain I could see the entire valley below.\nThe village is in a valley.\nA river runs through the valley.",
+     "example_cn": "从山顶上我能看见下面整个山谷。\n村子在一个山谷里。\n一条河穿过山谷。",
      "syllable": "val-ley",
      "image": "media/BS-9A/images/valley.webp",
      "audio_uk": "",
@@ -788,7 +817,8 @@
      "source": "baicizhan",
      "form": "valleys::复数",
      "collocation": "valley floor::山谷底部\ndeep valley::深谷\nvalley view::山谷景色",
-     "confusable": "alley::小巷\ngallery::美术馆\nvolley::齐射"
+     "confusable": "alley::小巷\ngallery::美术馆\nvolley::齐射",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-journey",
@@ -801,8 +831,8 @@
       "历程，过程",
       "路程"
      ],
-     "example_en": "The family is going on a journey soon.",
-     "example_cn": "这家人马上要去旅行。",
+     "example_en": "The family is going on a journey soon.\nThe journey took three hours.\nHave a good journey!",
+     "example_cn": "这家人马上要去旅行。\n这段旅程花了三小时。\n祝你旅途愉快！",
      "syllable": "jour-ney",
      "image": "media/BS-9A/images/journey.webp",
      "audio_uk": "",
@@ -815,7 +845,8 @@
      "source": "baicizhan",
      "form": "journeying::现在分词\njourneyed::过去分词\njourneyed::过去式\njourneys::第三人称单数",
      "collocation": "journey from to::从…到…的旅程\non a journey::在旅途中；在旅行中\njourney to sb./sth.::到…的旅程；前往…",
-     "confusable": "journalist::新闻记者\njournal::定期刊物\ncourtesy::礼貌"
+     "confusable": "journalist::新闻记者\njournal::定期刊物\ncourtesy::礼貌",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-painting",
@@ -828,8 +859,8 @@
       "画",
       "上漆"
      ],
-     "example_en": "The kid is focused on her painting of a small house.",
-     "example_cn": "这个孩子正专注于她那幅画着小房子的绘画作品。",
+     "example_en": "The kid is focused on her painting of a small house.\nThis painting is old.\nShe likes painting flowers.",
+     "example_cn": "这个孩子正专注于她那幅画着小房子的绘画作品。\n这幅画很古老。\n她喜欢画花。",
      "syllable": "paint-ing",
      "image": "media/BS-9A/images/painting.webp",
      "audio_uk": "",
@@ -842,7 +873,8 @@
      "source": "baicizhan",
      "form": "paintings::复数",
      "collocation": "landscape painting::风景画\nwatercolor painting::水彩画\nportrait painting::肖像画",
-     "confusable": "abutting::邻接的\nwanting::欠缺的\nparting::分手"
+     "confusable": "abutting::邻接的\nwanting::欠缺的\nparting::分手",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-classical",
@@ -854,8 +886,8 @@
       "古典的",
       "传统的，古典的（指传统方式或观念）"
      ],
-     "example_en": "I love classical music.",
-     "example_cn": "我热爱古典音乐。",
+     "example_en": "I love classical music.\nI like classical music.\nHe studies classical Chinese.",
+     "example_cn": "我热爱古典音乐。\n我喜欢古典音乐。\n他学文言文。",
      "syllable": "clas-si-cal",
      "image": "media/BS-9A/images/classical.webp",
      "audio_uk": "",
@@ -867,7 +899,8 @@
      ],
      "source": "baicizhan",
      "collocation": "classical literature::古典文学\nclassical ballet::古典芭蕾\nclassical studies::古典研究",
-     "confusable": "clinical::临床的\nclassify::把……分类\nclerical::牧师的"
+     "confusable": "clinical::临床的\nclassify::把……分类\nclerical::牧师的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-jazz",
@@ -880,8 +913,8 @@
       "热情奔放",
       "胡扯"
      ],
-     "example_en": "Jazz music has become popular all over the world.",
-     "example_cn": "爵士乐在全球流行了。",
+     "example_en": "Jazz music has become popular all over the world.\nDad listens to jazz.\nJazz is full of feeling.",
+     "example_cn": "爵士乐在全球流行了。\n爸爸听爵士乐。\n爵士乐充满感情。",
      "syllable": "jazz",
      "image": "media/BS-9A/images/jazz.webp",
      "audio_uk": "",
@@ -892,7 +925,8 @@
      ],
      "source": "baicizhan",
      "collocation": "and all that jazz::以及诸如此类的东西；等等\nthe rhythm of jazz music::爵士音乐的节奏\nsb.'s love for jazz::某人对爵士的热爱",
-     "confusable": "jaw::颌\ngaze::凝视\nfizz::(液体)(发)嘶嘶声"
+     "confusable": "jaw::颌\ngaze::凝视\nfizz::(液体)(发)嘶嘶声",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-harvest",
@@ -905,8 +939,8 @@
       "收成",
       "收获，收割"
      ],
-     "example_en": "The machine is harvesting wheat in the field.",
-     "example_cn": "这台机器正在田间收割小麦。",
+     "example_en": "The machine is harvesting wheat in the field.\nFarmers harvest rice in autumn.\nIt was a good harvest.",
+     "example_cn": "这台机器正在田间收割小麦。\n农民在秋天收稻子。\n今年收成很好。",
      "syllable": "har-vest",
      "image": "media/BS-9A/images/harvest.webp",
      "audio_uk": "",
@@ -918,7 +952,8 @@
      "source": "baicizhan",
      "form": "harvesting::现在分词\nharvested::过去分词\nharvested::过去式\nharvests::第三人称单数",
      "collocation": "reap a rich harvest::获得丰硕成果；取得丰收\na good harvest::丰收；好收成\nreap a bountiful harvest::收获丰富",
-     "confusable": "heaven::天堂\nharness::治理\narrest::逮捕"
+     "confusable": "heaven::天堂\nharness::治理\narrest::逮捕",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-powerful",
@@ -931,8 +966,8 @@
       "很有效的",
       "浓烈的"
      ],
-     "example_en": "He lifts us up easily with his powerful arms.",
-     "example_cn": "他用强健的手臂轻松地把我们举起来了。",
+     "example_en": "He lifts us up easily with his powerful arms.\nThe lion is a powerful animal.\nWords are powerful.",
+     "example_cn": "他用强健的手臂轻松地把我们举起来了。\n狮子是强大的动物。\n语言很有力量。",
      "syllable": "pow-er-ful",
      "image": "media/BS-9A/images/powerful.webp",
      "audio_uk": "",
@@ -944,7 +979,8 @@
      "source": "baicizhan",
      "form": "more powerful::比较级\nmost powerful::最高级",
      "collocation": "powerful drug::强效药；特效药；剧药\npowerful machine::强力电机；强力机器\na powerful impact on sb.::对某人产生强烈影响",
-     "confusable": "powder::粉末\nwonderful::极好的\npowerless::无力的"
+     "confusable": "powder::粉末\nwonderful::极好的\npowerless::无力的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-display",
@@ -957,8 +993,8 @@
       "显示",
       "展示，显示"
      ],
-     "example_en": "The salesman displayed the latest laptop.",
-     "example_cn": "销售人员展示了最新型的笔记本电脑。",
+     "example_en": "The salesman displayed the latest laptop.\nThe paintings are on display.\nHe displayed his new bike.",
+     "example_cn": "销售人员展示了最新型的笔记本电脑。\n这些画在展出。\n他展示了他的新自行车。",
      "syllable": "dis-play",
      "image": "media/BS-9A/images/display.webp",
      "audio_uk": "",
@@ -970,7 +1006,8 @@
      ],
      "source": "baicizhan",
      "form": "displaying::现在分词\ndisplayed::过去分词\ndisplayed::过去式\ndisplays::第三人称单数",
-     "confusable": "displace::取代\ndismay::失望\ndisplease::使不愉快"
+     "confusable": "displace::取代\ndismay::失望\ndisplease::使不愉快",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-track",
@@ -983,8 +1020,8 @@
       "跑道",
       "行动路线"
      ],
-     "example_en": "He follows the footprints to track the bad guy.",
-     "example_cn": "他跟着脚印追踪那个坏蛋。",
+     "example_en": "He follows the footprints to track the bad guy.\nFollow the track to the lake.\nThe train runs on the track.",
+     "example_cn": "他跟着脚印追踪那个坏蛋。\n沿着这条小路去湖边。\n火车在轨道上跑。",
      "syllable": "track",
      "image": "media/BS-9A/images/track.webp",
      "audio_uk": "",
@@ -996,7 +1033,8 @@
      "source": "baicizhan",
      "form": "tracking::现在分词\ntracked::过去分词\ntracked::过去式\ntracks::第三人称单数",
      "collocation": "off the beaten track::偏远的；人迹罕至的\nbe on track::步入正轨；做法对头",
-     "confusable": "crack::（使）破裂，打碎；断\ntract::一大片地\ntrade::贸易"
+     "confusable": "crack::（使）破裂，打碎；断\ntract::一大片地\ntrade::贸易",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-attitude",
@@ -1008,8 +1046,8 @@
       "态度",
       "姿势"
      ],
-     "example_en": "A positive attitude is what you need to solve problems.",
-     "example_cn": "你需要以积极的态度来解决问题。",
+     "example_en": "A positive attitude is what you need to solve problems.\nHe has a good attitude to work.\nHer attitude changed.",
+     "example_cn": "你需要以积极的态度来解决问题。\n他对工作态度很好。\n她的态度变了。",
      "syllable": "at-ti-tude",
      "image": "media/BS-9A/images/attitude.webp",
      "audio_uk": "",
@@ -1021,7 +1059,8 @@
      "source": "baicizhan",
      "form": "attitudes::复数",
      "collocation": "attitude toward sb./sth.::对某人/某事的态度；看法\nattitude to sb./sth.::对某人或某事的态度",
-     "confusable": "altitude::海拔\naptitude::天资\nlatitude::纬度"
+     "confusable": "altitude::海拔\naptitude::天资\nlatitude::纬度",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-imagine",
@@ -1034,8 +1073,8 @@
       "设想，猜想",
       "料想"
      ],
-     "example_en": "The girl imagines a universe in the book.",
-     "example_cn": "小女孩想象书中有宇宙。",
+     "example_en": "The girl imagines a universe in the book.\nImagine you are a bird.\nI cannot imagine life without books.",
+     "example_cn": "小女孩想象书中有宇宙。\n想象你是一只鸟。\n我无法想象没有书的生活。",
      "syllable": "imag-ine",
      "image": "media/BS-9A/images/imagine.webp",
      "audio_uk": "",
@@ -1047,7 +1086,8 @@
      "source": "baicizhan",
      "form": "imagining::现在分词\nimagined::过去分词\nimagined::过去式\nimagines::第三人称单数",
      "collocation": "imagine wh-::设想…",
-     "confusable": "engine::引擎\naubergine::茄子\nmarine::海洋的"
+     "confusable": "engine::引擎\naubergine::茄子\nmarine::海洋的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-exhibition",
@@ -1060,8 +1100,8 @@
       "展示",
       "展览品"
      ],
-     "example_en": "They are visiting a new oil painting exhibition.",
-     "example_cn": "他们正在参观一场新的油画展览。",
+     "example_en": "They are visiting a new oil painting exhibition.\nWe went to an art exhibition.\nThe exhibition is free.",
+     "example_cn": "他们正在参观一场新的油画展览。\n我们去看了艺术展。\n这个展览是免费的。",
      "syllable": "ex-hi-bi-tion",
      "image": "media/BS-9A/images/exhibition.webp",
      "audio_uk": "",
@@ -1073,7 +1113,8 @@
      "source": "baicizhan",
      "form": "exhibitions::复数",
      "collocation": "on exhibition::展出中；在展览中\nan exhibition of sth.::某物的展览；一批展品\nattend an art exhibition::参加艺术展览",
-     "confusable": "expedition::探险\nexhaustion::筋疲力尽\nexplosion::爆炸"
+     "confusable": "expedition::探险\nexhaustion::筋疲力尽\nexplosion::爆炸",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-literature",
@@ -1086,8 +1127,8 @@
       "专题文献",
       "宣传册"
      ],
-     "example_en": "These four books are the classics of Chinese literature.",
-     "example_cn": "这四本书是中国文学的经典。",
+     "example_en": "These four books are the classics of Chinese literature.\nShe studies English literature.\nHe loves Chinese literature.",
+     "example_cn": "这四本书是中国文学的经典。\n她学英国文学。\n他喜欢中国文学。",
      "syllable": "lit-e-ra-ture",
      "image": "media/BS-9A/images/literature.webp",
      "audio_uk": "",
@@ -1099,7 +1140,8 @@
      "source": "baicizhan",
      "form": "literatures::复数",
      "collocation": "literature on sth.::（某学科的）文献；著作；资料\nliterature about sth.::（某学科的）文献；著作；资料\nliterature review::文献综述",
-     "confusable": "liberate::解放\nlicense::执照\nliability::责任"
+     "confusable": "liberate::解放\nlicense::执照\nliability::责任",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-faith",
@@ -1111,8 +1153,8 @@
       "信心，信任",
       "宗教信仰"
      ],
-     "example_en": "This cat has great faith in the man, so it jumps down from the roof.",
-     "example_cn": "这只猫很信任这个男人，所以它从屋顶上跳了下来。",
+     "example_en": "This cat has great faith in the man, so it jumps down from the roof.\nHave faith in yourself.\nShe has great faith.",
+     "example_cn": "这只猫很信任这个男人，所以它从屋顶上跳了下来。\n相信你自己。\n她有很强的信心。",
      "syllable": "faith",
      "image": "media/BS-9A/images/faith.webp",
      "audio_uk": "",
@@ -1124,7 +1166,8 @@
      "source": "baicizhan",
      "form": "faiths::复数",
      "collocation": "have faith in sb./sth.::对…有信心；信任…\nfaith in sb./sth.::对…的信任；对…的信心\nkeep the faith in sb.::对某人保持信任",
-     "confusable": "faint::微弱的\nfair::合理的\nfairy::小精灵"
+     "confusable": "faint::微弱的\nfair::合理的\nfairy::小精灵",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-beat",
@@ -1137,8 +1180,8 @@
       "打",
       "打败，击败"
      ],
-     "example_en": "The little boy was beaten up by his father.",
-     "example_cn": "这个小男孩被他爸爸打了一顿。",
+     "example_en": "The little boy was beaten up by his father.\nOur team beat theirs.\nHis heart beats fast.",
+     "example_cn": "这个小男孩被他爸爸打了一顿。\n我们队打败了他们。\n他的心跳得很快。",
      "syllable": "beat",
      "image": "media/BS-9A/images/beat.webp",
      "audio_uk": "",
@@ -1151,7 +1194,8 @@
      "source": "baicizhan",
      "form": "beating::现在分词\nbeaten::过去分词\nbeat::过去式\nbeats::第三人称单数",
      "collocation": "beat sb. to sth.::抢先某人一步做某事；抢在前面\nbeat the summer heat::消暑降温",
-     "confusable": "bleat::咩咩叫\nbear::熊\nbeast::野兽"
+     "confusable": "bleat::咩咩叫\nbear::熊\nbeast::野兽",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-stuff",
@@ -1164,8 +1208,8 @@
       "原料",
       "素材，资料"
      ],
-     "example_en": "I want to buy some baby stuff.",
-     "example_cn": "我想买一些婴儿用品。",
+     "example_en": "I want to buy some baby stuff.\nPut your stuff in the bag.\nThis stuff is soft.",
+     "example_cn": "我想买一些婴儿用品。\n把你的东西放进包里。\n这东西很软。",
      "syllable": "stuff",
      "image": "media/BS-9A/images/stuff.webp",
      "audio_uk": "",
@@ -1177,7 +1221,8 @@
      "source": "baicizhan",
      "form": "stuffing::现在分词\nstuffed::过去分词\nstuffed::过去式\nstuffs::第三人称单数",
      "collocation": "stuff A with B::用B把A塞满；把A填满B\nbe made of sterner stuff::性格更坚强；更有毅力",
-     "confusable": "snuff::（伤风时）用鼻子使劲\nsniff::用力吸\nstaff::工作人员"
+     "confusable": "snuff::（伤风时）用鼻子使劲\nsniff::用力吸\nstaff::工作人员",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-afford",
@@ -1190,8 +1235,8 @@
       "支付得起",
       "提供"
      ],
-     "example_en": "Finally, I can afford this car.",
-     "example_cn": "我终于买得起这辆车了。",
+     "example_en": "Finally, I can afford this car.\nWe cannot afford a car.\nCan you afford the time?",
+     "example_cn": "我终于买得起这辆车了。\n我们买不起车。\n你抽得出时间吗？",
      "syllable": "af-ford",
      "image": "media/BS-9A/images/afford.webp",
      "audio_uk": "",
@@ -1204,7 +1249,8 @@
      "source": "baicizhan",
      "form": "affording::现在分词\nafforded::过去分词\nafforded::过去式\naffords::第三人称单数",
      "collocation": "afford sb. sth.::提供；给予\nafford sb. a chance::给某人一个机会\nafford sb. great comfort::给某人很大的安慰",
-     "confusable": "effort::努力\nafraid::害怕的\naffair::事情"
+     "confusable": "effort::努力\nafraid::害怕的\naffair::事情",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-reflect",
@@ -1217,8 +1263,8 @@
       "反射",
       "显示"
      ],
-     "example_en": "She gave the signal by reflecting light from her mirror.",
-     "example_cn": "她利用镜子反光来传递信号。",
+     "example_en": "She gave the signal by reflecting light from her mirror.\nThe lake reflects the trees.\nHer face reflects her joy.",
+     "example_cn": "她利用镜子反光来传递信号。\n湖面映出树木。\n她的脸上映出喜悦。",
      "syllable": "re-flect",
      "image": "media/BS-9A/images/reflect.webp",
      "audio_uk": "",
@@ -1231,7 +1277,8 @@
      "source": "baicizhan",
      "form": "reflecting::现在分词\nreflected::过去分词\nreflected::过去式\nreflects::第三人称单数",
      "collocation": "reflect on/upon sth.::认真思考；沉思\nreflect on sb.'s life::反思某人的生活\nreflect in sb.'s eyes::在某人眼中反映",
-     "confusable": "respect::敬重\nretract::缩回\nselect::选择"
+     "confusable": "respect::敬重\nretract::缩回\nselect::选择",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-silent",
@@ -1244,8 +1291,8 @@
       "沉默的，不说话的",
       "未说出来的"
      ],
-     "example_en": "We should keep silent in the library.",
-     "example_cn": "在图书馆里我们应当保持安静。",
+     "example_en": "We should keep silent in the library.\nThe room was silent.\nHe stayed silent all day.",
+     "example_cn": "在图书馆里我们应当保持安静。\n房间里很安静。\n他一整天都没说话。",
      "syllable": "silent",
      "image": "media/BS-9A/images/silent.webp",
      "audio_uk": "",
@@ -1257,7 +1304,8 @@
      ],
      "source": "baicizhan",
      "collocation": "silent about sth.::对某事保持沉默\nsilent on sth.::对某事不作说明\nthe silent majority::沉默的大多数",
-     "confusable": "violent::暴力的\nsalient::突出的\ntalent::天赋"
+     "confusable": "violent::暴力的\nsalient::突出的\ntalent::天赋",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-ignore",
@@ -1270,8 +1318,8 @@
       "不理睬，佯装未见",
       "忽略，忽视"
      ],
-     "example_en": "The boy's parents ignored him as they were doing their own things.",
-     "example_cn": "男孩的父母忽略了他，只顾着自己的事。",
+     "example_en": "The boy's parents ignored him as they were doing their own things.\nDo not ignore your homework.\nHe ignored my question.",
+     "example_cn": "男孩的父母忽略了他，只顾着自己的事。\n别忽视你的作业。\n他无视了我的问题。",
      "syllable": "ig-nore",
      "image": "media/BS-9A/images/ignore.webp",
      "audio_uk": "",
@@ -1284,7 +1332,8 @@
      "source": "baicizhan",
      "form": "ignoring::现在分词\nignored::过去分词\nignored::过去式\nignores::第三人称单数",
      "collocation": "ignore sb.'s advice::不理会某人的建议\nignore a warning::忽视警告",
-     "confusable": "ignite::点燃\ninvite::邀请\ninure::使…习惯"
+     "confusable": "ignite::点燃\ninvite::邀请\ninure::使…习惯",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-disappear",
@@ -1297,8 +1346,8 @@
       "失踪",
       "灭绝，消亡"
      ],
-     "example_en": "How amazing it is that he can make a bird disappear!",
-     "example_cn": "他能把一只鸟变没了，真是太神奇了！",
+     "example_en": "How amazing it is that he can make a bird disappear!\nThe sun disappeared behind clouds.\nMy pen disappeared.",
+     "example_cn": "他能把一只鸟变没了，真是太神奇了！\n太阳消失在云后。\n我的笔不见了。",
      "syllable": "dis-ap-pear",
      "image": "media/BS-9A/images/disappear.webp",
      "audio_uk": "",
@@ -1310,7 +1359,8 @@
      "source": "baicizhan",
      "form": "disappearing::现在分词\ndisappeared::过去分词\ndisappeared::过去式\ndisappears::第三人称单数",
      "collocation": "disappear into thin air::突然消失；不翼而飞\ndisappear without trace::消失得无影无踪\nmake the pain disappear::消除疼痛",
-     "confusable": "dapper::干净利落的\ndisaster::天灾\ndiaper::尿布"
+     "confusable": "dapper::干净利落的\ndisaster::天灾\ndiaper::尿布",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-encouraging",
@@ -1321,8 +1371,8 @@
      "cn": [
       "令人鼓舞的"
      ],
-     "example_en": "It was encouraging to hear his boss say, \"Well done!\"",
-     "example_cn": "听到老板说“做得好”让他非常受鼓舞。",
+     "example_en": "It was encouraging to hear his boss say, \"Well done!\"\nThe news is encouraging.\nHer smile was encouraging.",
+     "example_cn": "听到老板说“做得好”让他非常受鼓舞。\n这个消息令人鼓舞。\n她的微笑给人鼓励。",
      "syllable": "en-cour-ag-ing",
      "image": "media/BS-9A/images/encouraging.webp",
      "audio_uk": "",
@@ -1333,7 +1383,8 @@
      ],
      "source": "baicizhan",
      "collocation": "encouraging results::令人鼓舞的结果",
-     "confusable": "discouraging::使人沮丧的\nengaging::迷人的\nentourage::随从"
+     "confusable": "discouraging::使人沮丧的\nengaging::迷人的\nentourage::随从",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-passion",
@@ -1346,8 +1397,8 @@
       "酷爱",
       "盛怒，激愤"
      ],
-     "example_en": "He shouted \"Passion!\" and conveyed the idea that \"passion changes lives.\"",
-     "example_cn": "他高喊 “激情！”，并传达了 “激情改变生活 ”的理念。",
+     "example_en": "He shouted \"Passion!\" and conveyed the idea that \"passion changes lives.\"\nShe has a passion for music.\nHe works with passion.",
+     "example_cn": "他高喊 “激情！”，并传达了 “激情改变生活 ”的理念。\n她热爱音乐。\n他满怀热情地工作。",
      "syllable": "pas-sion",
      "image": "media/BS-9A/images/passion.webp",
      "audio_uk": "",
@@ -1360,7 +1411,8 @@
      "source": "baicizhan",
      "form": "passions::复数",
      "collocation": "with a passion::极其；非常；带着强烈热情\nwith passion::充满激情地；带着强烈情感地",
-     "confusable": "mission::任务\nsession::会议\npassive::被动的"
+     "confusable": "mission::任务\nsession::会议\npassive::被动的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fiction",
@@ -1373,8 +1425,8 @@
       "虚构的事",
       "错觉"
      ],
-     "example_en": "This is a work of fiction about wizards and dragons.",
-     "example_cn": "这是一本关于巫师和龙的小说。",
+     "example_en": "This is a work of fiction about wizards and dragons.\nI like science fiction.\nThis story is fiction.",
+     "example_cn": "这是一本关于巫师和龙的小说。\n我喜欢科幻小说。\n这个故事是虚构的。",
      "syllable": "fic-tion",
      "image": "media/BS-9A/images/fiction.webp",
      "audio_uk": "",
@@ -1387,7 +1439,8 @@
      "source": "baicizhan",
      "form": "fictions::复数",
      "collocation": "work of fiction::虚构作品\nscience fiction::科幻小说；科幻作品\nfact or fiction::事实还是虚构",
-     "confusable": "friction::摩擦\nfunction::功能\nfaction::派别"
+     "confusable": "friction::摩擦\nfunction::功能\nfaction::派别",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-entertainment",
@@ -1400,8 +1453,8 @@
       "招待，款待",
       "文娱节目"
      ],
-     "example_en": "Which kind of entertainment do you enjoy? Games, movies, or TV?",
-     "example_cn": "你喜欢哪种娱乐方式，玩游戏、看电影，还是看电视？",
+     "example_en": "Which kind of entertainment do you enjoy? Games, movies, or TV?\nMusic is good entertainment.\nThe park has much entertainment.",
+     "example_cn": "你喜欢哪种娱乐方式，玩游戏、看电影，还是看电视？\n音乐是很好的娱乐。\n这个公园有很多娱乐项目。",
      "syllable": "en-ter-tain-ment",
      "image": "media/BS-9A/images/entertainment.webp",
      "audio_uk": "",
@@ -1412,7 +1465,8 @@
      ],
      "source": "baicizhan",
      "collocation": "in-flight entertainment::机上娱乐\nmass entertainment::大众娱乐\nentertainment value::娱乐价值；消遣价值",
-     "confusable": "enlightenment::启示\nattainment::获得\nagreement::意见一致"
+     "confusable": "enlightenment::启示\nattainment::获得\nagreement::意见一致",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fame",
@@ -1423,8 +1477,8 @@
      "cn": [
       "名气"
      ],
-     "example_en": "The actor enjoys fame and loves the attention that it brings him.",
-     "example_cn": "这位男演员沉浸在名望中，并享受着由此带来的关注度。",
+     "example_en": "The actor enjoys fame and loves the attention that it brings him.\nHe won fame at a young age.\nFame is not everything.",
+     "example_cn": "这位男演员沉浸在名望中，并享受着由此带来的关注度。\n他年纪轻轻就出名了。\n名气不是一切。",
      "syllable": "fame",
      "image": "media/BS-9A/images/fame.webp",
      "audio_uk": "",
@@ -1436,7 +1490,8 @@
      "source": "baicizhan",
      "form": "faming::现在分词\nfamed::过去分词\nfamed::过去式\nfames::第三人称单数",
      "collocation": "rise to fame quickly::迅速成名\nstrive for lasting fame::追求持久名声",
-     "confusable": "flame::火焰\nframe::画框\nfarm::农场"
+     "confusable": "flame::火焰\nframe::画框\nfarm::农场",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-outstanding",
@@ -1449,8 +1504,8 @@
       "显著的，突出的",
       "未偿还的，未付的，未完成的，未解决的"
      ],
-     "example_en": "He is an outstanding example of entrepreneurs.",
-     "example_cn": "他是企业家中的杰出代表。",
+     "example_en": "He is an outstanding example of entrepreneurs.\nShe is an outstanding student.\nHis work is outstanding.",
+     "example_cn": "他是企业家中的杰出代表。\n她是个出色的学生。\n他的工作很出色。",
      "syllable": "out-stand-ing",
      "image": "media/BS-9A/images/outstanding.webp",
      "audio_uk": "",
@@ -1461,7 +1516,8 @@
      ],
      "source": "baicizhan",
      "collocation": "outstanding performance::出色表现；杰出表现\noutstanding achievement::杰出成就；卓越成就\noutstanding issues::未解决的问题；悬而未决的问题",
-     "confusable": "freestanding::［建］独立式的\noutnumber::在数量上超过\noutlandish::稀奇古怪的"
+     "confusable": "freestanding::［建］独立式的\noutnumber::在数量上超过\noutlandish::稀奇古怪的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-discovery",
@@ -1472,8 +1528,8 @@
      "cn": [
       "发现"
      ],
-     "example_en": "The discovery of liquid water on Mars is exciting to us.",
-     "example_cn": "在火星上发现液态水是一件激动人心的事。",
+     "example_en": "The discovery of liquid water on Mars is exciting to us.\nThe discovery was a big surprise.\nThis is a new discovery.",
+     "example_cn": "在火星上发现液态水是一件激动人心的事。\n这个发现是个大惊喜。\n这是一项新发现。",
      "syllable": "dis-cov-ery",
      "image": "media/BS-9A/images/discovery.webp",
      "audio_uk": "",
@@ -1485,7 +1541,8 @@
      "source": "baicizhan",
      "form": "discoveries::复数",
      "collocation": "the discovery that::…这一发现；发现…这一事实",
-     "confusable": "recovery::痊愈\ndiscord::不和\ndisconcert::使仓皇失措"
+     "confusable": "recovery::痊愈\ndiscord::不和\ndisconcert::使仓皇失措",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fortune",
@@ -1498,8 +1555,8 @@
       "运气",
       "命运"
      ],
-     "example_en": "He made a big fortune at a very young age.",
-     "example_cn": "他从小就发了财。",
+     "example_en": "He made a big fortune at a very young age.\nHe spent a fortune on the car.\nGood fortune came to us.",
+     "example_cn": "他从小就发了财。\n他在这辆车上花了一大笔钱。\n好运降临到我们身上。",
      "syllable": "for-tune",
      "image": "media/BS-9A/images/fortune.webp",
      "audio_uk": "",
@@ -1511,7 +1568,8 @@
      "source": "baicizhan",
      "form": "fortuning::现在分词\nfortuned::过去分词\nfortuned::过去式\nfortunes::第三人称单数",
      "collocation": "tell one's fortune::给某人算命\nseek one's fortune::外出寻找发财机会；外出闯荡\na hostage to fortune::可能招惹麻烦或担忧的东西",
-     "confusable": "forte::长处\ntorture::折磨\nfurniture::家具"
+     "confusable": "forte::长处\ntorture::折磨\nfurniture::家具",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-monthly",
@@ -1524,8 +1582,8 @@
       "每月的，每月一次的",
       "月刊"
      ],
-     "example_en": "I have to pay my house rent monthly.",
-     "example_cn": "我必须每月付房租。",
+     "example_en": "I have to pay my house rent monthly.\nWe have a monthly test.\nThe magazine comes monthly.",
+     "example_cn": "我必须每月付房租。\n我们每月有一次测试。\n这本杂志每月出版。",
      "syllable": "month-ly",
      "image": "media/BS-9A/images/monthly.webp",
      "audio_uk": "",
@@ -1537,7 +1595,8 @@
      "source": "baicizhan",
      "form": "monthlies::复数",
      "collocation": "monthly payment::每月付款额\non a monthly basis::按月；每月一次",
-     "confusable": "mainly::主要地\nmostly::大多\nmontage::蒙太奇"
+     "confusable": "mainly::主要地\nmostly::大多\nmontage::蒙太奇",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-dig",
@@ -1550,8 +1609,8 @@
       "挖苦",
       "戳"
      ],
-     "example_en": "The dog is digging a hole.",
-     "example_cn": "这只狗正在挖洞。",
+     "example_en": "The dog is digging a hole.\nThey dig a hole in the garden.\nDogs like to dig.",
+     "example_cn": "这只狗正在挖洞。\n他们在花园里挖了个洞。\n狗喜欢刨土。",
      "syllable": "dig",
      "image": "media/BS-9A/images/dig.webp",
      "audio_uk": "",
@@ -1564,7 +1623,8 @@
      "source": "baicizhan",
      "form": "digging::现在分词\ndug::过去分词\ndug::过去式\ndigs::第三人称单数",
      "collocation": "dig at sb./sth.::挖苦；嘲讽\ndig for sth.::挖掘；搜寻\ndig a hole in the garden::在花园里挖个洞",
-     "confusable": "die::死亡\ndim::（使）变暗淡\ndin::喧闹声"
+     "confusable": "die::死亡\ndim::（使）变暗淡\ndin::喧闹声",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-compete",
@@ -1577,8 +1637,8 @@
       "竞争",
       "对抗"
      ],
-     "example_en": "We compete against each other to see who's the fastest rider.",
-     "example_cn": "我们相互竞争，想看看谁才是最快的骑手。",
+     "example_en": "We compete against each other to see who's the fastest rider.\nTen teams will compete.\nShe competes in swimming.",
+     "example_cn": "我们相互竞争，想看看谁才是最快的骑手。\n十个队将参加比赛。\n她参加游泳比赛。",
      "syllable": "com-pete",
      "image": "media/BS-9A/images/compete.webp",
      "audio_uk": "",
@@ -1590,7 +1650,8 @@
      "source": "baicizhan",
      "form": "competing::现在分词\ncompeted::过去分词\ncompeted::过去式\ncompetes::第三人称单数",
      "collocation": "compete against sb./sth.::与…竞争；与…比赛\ncompete with sb./sth.::与某人或某事物竞争",
-     "confusable": "complete::完成\ncompute::计算\ncompel::强迫"
+     "confusable": "complete::完成\ncompute::计算\ncompel::强迫",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-peer",
@@ -1603,8 +1664,8 @@
       "同等地位的人",
       "贵族"
      ],
-     "example_en": "He looks much younger than his peers.",
-     "example_cn": "他看起来比同龄人小得多。",
+     "example_en": "He looks much younger than his peers.\nHe talks with his peers.\nPeer help is important.",
+     "example_cn": "他看起来比同龄人小得多。\n他和同龄人聊天。\n同伴的帮助很重要。",
      "syllable": "peer",
      "image": "media/BS-9A/images/peer.webp",
      "audio_uk": "",
@@ -1617,7 +1678,8 @@
      "source": "baicizhan",
      "form": "peering::现在分词\npeered::过去分词\npeered::过去式\npeers::第三人称单数",
      "collocation": "peer into sth.::仔细看；端详；向…里看\npeer through sth.::透过……仔细看\nseek advice from peers::征求同伴意见",
-     "confusable": "deer::鹿\nbeer::啤酒\njeer::嘲笑"
+     "confusable": "deer::鹿\nbeer::啤酒\njeer::嘲笑",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-announce",
@@ -1630,8 +1692,8 @@
       "预示",
       "通报…的到来"
      ],
-     "example_en": "Her album was announced as the winner.",
-     "example_cn": "她的专辑被宣布为获奖作品。",
+     "example_en": "Her album was announced as the winner.\nThey announced the winner.\nThe school announced a holiday.",
+     "example_cn": "她的专辑被宣布为获奖作品。\n他们宣布了获胜者。\n学校宣布放假。",
      "syllable": "an-nounce",
      "image": "media/BS-9A/images/announce.webp",
      "audio_uk": "",
@@ -1643,7 +1705,8 @@
      "source": "baicizhan",
      "form": "announcing::现在分词\nannounced::过去分词\nannounced::过去式\nannounces::第三人称单数",
      "collocation": "announce sth. to sb.::向某人宣布某事",
-     "confusable": "renounce::宣布放弃\ndenounce::谴责\nannoyance::烦恼"
+     "confusable": "renounce::宣布放弃\ndenounce::谴责\nannoyance::烦恼",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-orchestra",
@@ -1654,8 +1717,8 @@
      "cn": [
       "管弦乐队"
      ],
-     "example_en": "The orchestra is playing in a big theater.",
-     "example_cn": "这支管弦乐队正在大剧院里演奏。",
+     "example_en": "The orchestra is playing in a big theater.\nShe plays in the orchestra.\nThe orchestra sounds beautiful.",
+     "example_cn": "这支管弦乐队正在大剧院里演奏。\n她在管弦乐队演奏。\n管弦乐队的声音很美。",
      "syllable": "or-ches-tra",
      "image": "media/BS-9A/images/orchestra.webp",
      "audio_uk": "",
@@ -1667,7 +1730,8 @@
      "source": "baicizhan",
      "form": "orchestras::复数",
      "collocation": "play in an orchestra::在管弦乐队中演奏\nphilharmonic orchestra::爱乐乐团；爱乐管弦乐团\nchamber orchestra::室内管弦乐队",
-     "confusable": "forestry::林学\norchard::果园\nancestral::祖先的"
+     "confusable": "forestry::林学\norchard::果园\nancestral::祖先的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-lively",
@@ -1680,8 +1744,8 @@
       "充满活力的",
       "热闹的"
      ],
-     "example_en": "These lively children are jumping for joy.",
-     "example_cn": "这些充满活力的孩子快乐地蹦蹦跳跳。",
+     "example_en": "These lively children are jumping for joy.\nThe market is lively.\nShe is a lively girl.",
+     "example_cn": "这些充满活力的孩子快乐地蹦蹦跳跳。\n市场很热闹。\n她是个活泼的女孩。",
      "syllable": "live-ly",
      "image": "media/BS-9A/images/lively.webp",
      "audio_uk": "",
@@ -1693,7 +1757,8 @@
      "source": "baicizhan",
      "form": "livelier::比较级\nliveliest::最高级",
      "collocation": "look lively::打起精神来；动作快些",
-     "confusable": "lonely::孤单的\nlikely::有可能的\nlately::最近"
+     "confusable": "lonely::孤单的\nlikely::有可能的\nlately::最近",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-script",
@@ -1706,8 +1771,8 @@
       "文字系统",
       "手迹，书写体"
      ],
-     "example_en": "The actor is reading a line of the movie script.",
-     "example_cn": "这名演员正在读电影剧本里的一句台词。",
+     "example_en": "The actor is reading a line of the movie script.\nHe wrote the script for the play.\nRead the script carefully.",
+     "example_cn": "这名演员正在读电影剧本里的一句台词。\n他为这部戏写了剧本。\n仔细读剧本。",
      "syllable": "script",
      "image": "media/BS-9A/images/script.webp",
      "audio_uk": "",
@@ -1720,7 +1785,8 @@
      "source": "baicizhan",
      "form": "scripting::现在分词\nscripted::过去分词\nscripted::过去式\nscripts::第三人称单数",
      "collocation": "stick to the script::按剧本来；照既定套路来\ngo off script::脱稿；不按既定台词说",
-     "confusable": "scrimp::不足的\nscrape::刮擦\nstripe::条纹"
+     "confusable": "scrimp::不足的\nscrape::刮擦\nstripe::条纹",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-painter",
@@ -1733,8 +1799,8 @@
       "油漆匠",
       "系船索"
      ],
-     "example_en": "The painter is painting a picture.",
-     "example_cn": "画家正在画画。",
+     "example_en": "The painter is painting a picture.\nThe painter is famous.\nMy father is a painter.",
+     "example_cn": "画家正在画画。\n这位画家很有名。\n我爸爸是画家。",
      "syllable": "painter",
      "image": "media/BS-9A/images/painter.webp",
      "audio_uk": "",
@@ -1747,7 +1813,8 @@
      "source": "baicizhan",
      "form": "painters::复数",
      "collocation": "portrait painter::肖像画家\nlandscape painter::风景画家\na painter of modern life::现代生活的画家",
-     "confusable": "printer::打印机\npointer::一种短毛猎犬\nsplinter::微小的东西"
+     "confusable": "printer::打印机\npointer::一种短毛猎犬\nsplinter::微小的东西",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fond",
@@ -1760,8 +1827,8 @@
       "爱好的",
       "深情的"
      ],
-     "example_en": "He was fond of his girlfriend, always smiling at the sight of her.",
-     "example_cn": "他很喜欢自己的女朋友，一看见她就笑。",
+     "example_en": "He was fond of his girlfriend, always smiling at the sight of her.\nI am fond of music.\nShe is fond of cats.",
+     "example_cn": "他很喜欢自己的女朋友，一看见她就笑。\n我喜欢音乐。\n她喜欢猫。",
      "image": "media/BS-9A/images/fond.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -1772,7 +1839,8 @@
      "source": "baicizhan",
      "form": "fonder::比较级\nfondest::最高级",
      "collocation": "be fond of sb.::喜欢某人；喜爱某人\nbe fond of doing sth.::喜欢做某事；长期喜爱做某事\nfond hope::不切实际的希望；痴想",
-     "confusable": "frond::叶子\nform::（使）出现；形成；构\nfind::找到"
+     "confusable": "frond::叶子\nform::（使）出现；形成；构\nfind::找到",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-count",
@@ -1785,8 +1853,8 @@
       "计算",
       "认为"
      ],
-     "example_en": "She is counting how many people have come into the shop.",
-     "example_cn": "她正在计数有多少人进入了商店。",
+     "example_en": "She is counting how many people have come into the shop.\nCount from one to ten.\nCount the books, please.",
+     "example_cn": "她正在计数有多少人进入了商店。\n从一数到十。\n请数一下书。",
      "syllable": "count",
      "image": "media/BS-9A/images/count.webp",
      "audio_uk": "",
@@ -1798,7 +1866,8 @@
      "source": "baicizhan",
      "form": "counting::现在分词\ncounted::过去分词\ncounted::过去式\ncounts::第三人称单数",
      "collocation": "count down::倒数；倒计时\ncount up::把…加起来；合计\nmake every count matter::让每个计数都有意义",
-     "confusable": "county::（英）郡\nmount::峰\ncourt::球场"
+     "confusable": "county::（英）郡\nmount::峰\ncourt::球场",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-detail",
@@ -1811,8 +1880,8 @@
       "详情",
       "特遣队"
      ],
-     "example_en": "When the leaf is seen up close, you can see a lot of fine details.",
-     "example_cn": "近距离看树叶时，你可以看到很多细节。",
+     "example_en": "When the leaf is seen up close, you can see a lot of fine details.\nTell me the details, please.\nHe remembers every detail.",
+     "example_cn": "近距离看树叶时，你可以看到很多细节。\n请告诉我细节。\n他记得每个细节。",
      "syllable": "de-tail",
      "image": "media/BS-9A/images/detail.webp",
      "audio_uk": "",
@@ -1825,7 +1894,8 @@
      "source": "baicizhan",
      "form": "detailing::现在分词\ndetailed::过去分词\ndetailed::过去式\ndetails::第三人称单数",
      "collocation": "go into detail::详细叙述；逐一说明\npay attention to details::注重细节\ngo into further detail::深入探讨细节",
-     "confusable": "retail::零售的\ndetective::侦探\ndetain::拘留"
+     "confusable": "retail::零售的\ndetective::侦探\ndetain::拘留",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-appear",
@@ -1838,8 +1908,8 @@
       "出版",
       "到场"
      ],
-     "example_en": "She appeared on stage as a surprise guest at the concert.",
-     "example_cn": "她作为演唱会嘉宾突然出现在舞台上。",
+     "example_en": "She appeared on stage as a surprise guest at the concert.\nThe sun appears in the east.\nHe appeared at the door.",
+     "example_cn": "她作为演唱会嘉宾突然出现在舞台上。\n太阳从东方升起。\n他出现在门口。",
      "syllable": "ap-pear",
      "image": "media/BS-9A/images/appear.webp",
      "audio_uk": "",
@@ -1851,7 +1921,8 @@
      "source": "baicizhan",
      "form": "appearing::现在分词\nappeared::过去分词\nappeared::过去式\nappears::第三人称单数",
      "collocation": "it appears::看来…；似乎…\nappear as if::看起来好像……；仿佛……",
-     "confusable": "appeal::吸引力\nappease::抚慰\nspear::标枪"
+     "confusable": "appeal::吸引力\nappease::抚慰\nspear::标枪",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-contact",
@@ -1864,8 +1935,8 @@
       "接触",
       "联系，联络"
      ],
-     "example_en": "They are contacting each other by a video call.",
-     "example_cn": "他们正通过视频电话来联系对方。",
+     "example_en": "They are contacting each other by a video call.\nPlease contact me later.\nI contact him every week.",
+     "example_cn": "他们正通过视频电话来联系对方。\n请稍后联系我。\n我每周联系他。",
      "syllable": "con-tact",
      "image": "media/BS-9A/images/contact.webp",
      "audio_uk": "",
@@ -1877,7 +1948,8 @@
      "source": "baicizhan",
      "form": "contacting::现在分词\ncontacted::过去分词\ncontacted::过去式\ncontacts::第三人称单数",
      "collocation": "point of contact::联系人\ncontact with sb./sth.::与某人/某物接触",
-     "confusable": "contain::包含\ncontent::目录\ncontrast::差异"
+     "confusable": "contain::包含\ncontent::目录\ncontrast::差异",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-statement",
@@ -1890,8 +1962,8 @@
       "结算单，报表",
       "语句"
      ],
-     "example_en": "The company made a statement confirming that the couple would be fired.",
-     "example_cn": "这家公司发表声明，确定这对情侣将被辞退。",
+     "example_en": "The company made a statement confirming that the couple would be fired.\nThe school made a statement.\nHis statement is clear.",
+     "example_cn": "这家公司发表声明，确定这对情侣将被辞退。\n学校发表了一份声明。\n他的陈述很清楚。",
      "syllable": "state-ment",
      "image": "media/BS-9A/images/statement.webp",
      "audio_uk": "",
@@ -1904,7 +1976,8 @@
      "source": "baicizhan",
      "form": "statements::复数",
      "collocation": "statement on::关于……的声明\na statement of fact::事实陈述",
-     "confusable": "abatement::减少\nsettlement::定居点\nstatesman::政治家"
+     "confusable": "abatement::减少\nsettlement::定居点\nstatesman::政治家",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-responsibility",
@@ -1916,8 +1989,8 @@
       "义务，职责",
       "负责"
      ],
-     "example_en": "We have a responsibility to take care of our parents.",
-     "example_cn": "我们有责任照顾父母。",
+     "example_en": "We have a responsibility to take care of our parents.\nIt is my responsibility.\nShe takes responsibility for the class.",
+     "example_cn": "我们有责任照顾父母。\n这是我的责任。\n她负责这个班。",
      "syllable": "re-spon-si-bi-li-ty",
      "image": "media/BS-9A/images/responsibility.webp",
      "audio_uk": "",
@@ -1930,7 +2003,8 @@
      "source": "baicizhan",
      "form": "responsibilities::复数",
      "collocation": "responsibility for sth.::对某事的责任；对某事负责",
-     "confusable": "respectability::体面\nsensibility::情感\nimpossibility::不可能"
+     "confusable": "respectability::体面\nsensibility::情感\nimpossibility::不可能",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-stamp",
@@ -1943,8 +2017,8 @@
       "印，章",
       "图章"
      ],
-     "example_en": "My grandpa is interested in collecting all kinds of stamps.",
-     "example_cn": "我爷爷喜欢收藏各种邮票。",
+     "example_en": "My grandpa is interested in collecting all kinds of stamps.\nI collect stamps.\nPut a stamp on the letter.",
+     "example_cn": "我爷爷喜欢收藏各种邮票。\n我集邮。\n在信上贴张邮票。",
      "syllable": "stamp",
      "image": "media/BS-9A/images/stamp.webp",
      "audio_uk": "",
@@ -1956,7 +2030,8 @@
      "source": "baicizhan",
      "form": "stamping::现在分词\nstamped::过去分词\nstamped::过去式\nstamps::第三人称单数",
      "collocation": "stamp on sth.::踩在…上；重踩…；践踏…\nstamp out sth.::扑灭；彻底消除\nstamp sth. on sb./sth.::把…清楚地印在…上",
-     "confusable": "swamp::沼泽\nstump::树桩\nsteep::陡峭的"
+     "confusable": "swamp::沼泽\nstump::树桩\nsteep::陡峭的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-separate",
@@ -1969,8 +2044,8 @@
       "分离",
       "分割"
      ],
-     "example_en": "They stood in separate places, facing away from each other.",
-     "example_cn": "他们站在分开的地方，背对着彼此。",
+     "example_en": "They stood in separate places, facing away from each other.\nSeparate the paper from the rubbish.\nThey live in separate rooms.",
+     "example_cn": "他们站在分开的地方，背对着彼此。\n把纸从垃圾中分开。\n他们住在各自的房间。",
      "syllable": "se-pa-rate",
      "image": "media/BS-9A/images/separate.webp",
      "audio_uk": "",
@@ -1983,7 +2058,8 @@
      "source": "baicizhan",
      "form": "separating::现在分词\nseparated::过去分词\nseparated::过去式\nseparates::第三人称单数",
      "collocation": "separate from sb./sth.::与某人/某物分开；脱离\nseparate A from B::把A与B分开；将A和B区分开\nseparate A and B::把A和B分开；将A与B区分开",
-     "confusable": "desperate::绝望的\nkarate::【日】空手道\nsecret::秘密"
+     "confusable": "desperate::绝望的\nkarate::【日】空手道\nsecret::秘密",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-budget",
@@ -1996,8 +2072,8 @@
       "把…编入预算",
       "做预算安排"
      ],
-     "example_en": "The total amount on the shopping list is over my budget.",
-     "example_cn": "购物清单的总额超出了我的预算。",
+     "example_en": "The total amount on the shopping list is over my budget.\nWe have a small budget.\nMake a budget, please.",
+     "example_cn": "购物清单的总额超出了我的预算。\n我们的预算很少。\n请做个预算。",
      "syllable": "bud-get",
      "image": "media/BS-9A/images/budget.webp",
      "audio_uk": "",
@@ -2009,7 +2085,8 @@
      "source": "baicizhan",
      "form": "budgeting::现在分词\nbudgeted::过去分词\nbudgeted::过去式\nbudgets::第三人称单数",
      "collocation": "be over budget::超支；超出预算\nbe within budget::在预算内；未超支\nbe under budget::低于预算；节省开支",
-     "confusable": "fidget::坐立不安\ngadget::小装置\nbudge::移动一点"
+     "confusable": "fidget::坐立不安\ngadget::小装置\nbudge::移动一点",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-current",
@@ -2022,8 +2099,8 @@
       "流行的",
       "电流，水流，气流"
      ],
-     "example_en": "I can get all the current news instantly on my cellphone.",
-     "example_cn": "我可以在手机上迅速获取所有的时事新闻。",
+     "example_en": "I can get all the current news instantly on my cellphone.\nThe current news is good.\nThe current is strong.",
+     "example_cn": "我可以在手机上迅速获取所有的时事新闻。\n现在的消息不错。\n水流很急。",
      "syllable": "cur-rent",
      "image": "media/BS-9A/images/current.webp",
      "audio_uk": "",
@@ -2035,7 +2112,8 @@
      "source": "baicizhan",
      "form": "currents::复数",
      "collocation": "against the current::逆流而行；逆势而行\ncurrent affairs::时事；当前形势",
-     "confusable": "correct::正确的\ncurry::咖喱食品\ncurrency::货币"
+     "confusable": "correct::正确的\ncurry::咖喱食品\ncurrency::货币",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-master",
@@ -2048,8 +2126,8 @@
       "主人",
       "大师"
      ],
-     "example_en": "Practicing every morning makes him a master.",
-     "example_cn": "每天早晨的苦练成就了他的大师地位。",
+     "example_en": "Practicing every morning makes him a master.\nHe is a master of music.\nThe dog knows its master.",
+     "example_cn": "每天早晨的苦练成就了他的大师地位。\n他是音乐大师。\n狗认得它的主人。",
      "syllable": "mas-ter",
      "image": "media/BS-9A/images/master.webp",
      "audio_uk": "",
@@ -2062,7 +2140,8 @@
      "source": "baicizhan",
      "form": "mastering::现在分词\nmastered::过去分词\nmastered::过去式\nmasters::第三人称单数",
      "collocation": "master at doing sth.::擅长做某事的人\nserve two masters::侍奉二主\nmaster of the house::家中的主人",
-     "confusable": "muster::集合\nmatter::要紧\nminister::部长"
+     "confusable": "muster::集合\nmatter::要紧\nminister::部长",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-memory",
@@ -2075,8 +2154,8 @@
       "存储",
       "记忆力，记性"
      ],
-     "example_en": "This photo brings back a lot of good memories.",
-     "example_cn": "这张照片勾起了很多美好的回忆。",
+     "example_en": "This photo brings back a lot of good memories.\nI have a good memory.\nThis photo brings back memories.",
+     "example_cn": "这张照片勾起了很多美好的回忆。\n我记性很好。\n这张照片唤起了回忆。",
      "syllable": "me-mo-ry",
      "image": "media/BS-9A/images/memory.webp",
      "audio_uk": "",
@@ -2089,7 +2168,8 @@
      "source": "baicizhan",
      "form": "memories::复数",
      "collocation": "jog sb.'s memory::唤起某人的记忆；提醒某人想起\nin memory of sb.::作为对某人的纪念\nfade from sb.'s memory::从某人的记忆中消逝",
-     "confusable": "merry::愉快的\nmelody::旋律\nmember::成员"
+     "confusable": "merry::愉快的\nmelody::旋律\nmember::成员",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-scene",
@@ -2102,8 +2182,8 @@
       "景象",
       "现场"
      ],
-     "example_en": "They are shooting a scene in a romance film.",
-     "example_cn": "他们正在拍摄一个爱情电影的场景。",
+     "example_en": "They are shooting a scene in a romance film.\nThe scene is beautiful.\nThe police came to the scene.",
+     "example_cn": "他们正在拍摄一个爱情电影的场景。\n这个场景很美。\n警察来到了现场。",
      "syllable": "scene",
      "image": "media/BS-9A/images/scene.webp",
      "audio_uk": "",
@@ -2116,7 +2196,8 @@
      "source": "baicizhan",
      "form": "scenes::复数",
      "collocation": "make a scene::当众大吵大闹；当场闹事\nscene of a car accident::车祸现场",
-     "confusable": "scent::气味\nscheme::方案\nascent::上升"
+     "confusable": "scent::气味\nscheme::方案\nascent::上升",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-empty",
@@ -2129,8 +2210,8 @@
       "饿的",
       "空虚的，空闲的"
      ],
-     "example_en": "There are many seats in the meeting room, but they are all empty.",
-     "example_cn": "会议室有很多座位，但是都是空的。",
+     "example_en": "There are many seats in the meeting room, but they are all empty.\nThe box is empty.\nThe street is empty at night.",
+     "example_cn": "会议室有很多座位，但是都是空的。\n盒子是空的。\n夜里街上空荡荡的。",
      "syllable": "emp-ty",
      "image": "media/BS-9A/images/empty.webp",
      "audio_uk": "",
@@ -2143,7 +2224,8 @@
      "source": "baicizhan",
      "form": "emptying::现在分词\nemptied::过去分词\nemptied::过去式\nempties::第三人称单数",
      "collocation": "empty sth. out::把……倒空；把……腾空\nempty out::变空；被清空\nempty of sth.::里面没有…；缺少…",
-     "confusable": "employ::雇用\nempathy::共鸣\nenmity::敌意"
+     "confusable": "employ::雇用\nempathy::共鸣\nenmity::敌意",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-perfectly",
@@ -2156,8 +2238,8 @@
       "完全地",
       "精确地"
      ],
-     "example_en": "The white shoes fit her perfectly.",
-     "example_cn": "那双白鞋和她完美搭配。",
+     "example_en": "The white shoes fit her perfectly.\nHe speaks English perfectly.\nThe room is perfectly clean.",
+     "example_cn": "那双白鞋和她完美搭配。\n他英语说得很好。\n房间完全干净。",
      "syllable": "per-fect-ly",
      "image": "media/BS-9A/images/perfectly.webp",
      "audio_uk": "",
@@ -2168,7 +2250,8 @@
      ],
      "source": "baicizhan",
      "collocation": "perfectly aware of sth.::非常清楚；完全意识到某事\nperfectly clear::十分清楚的；非常明确的",
-     "confusable": "correctly::正确地\ndirectly::径直地\nperfunctory::草率的"
+     "confusable": "correctly::正确地\ndirectly::径直地\nperfunctory::草率的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-beauty",
@@ -2181,8 +2264,8 @@
       "美人",
       "美丽的东西"
      ],
-     "example_en": "We are attracted by the beauty of nature.",
-     "example_cn": "自然界的美吸引着我们。",
+     "example_en": "We are attracted by the beauty of nature.\nThe beauty of the lake surprised us.\nShe loves the beauty of nature.",
+     "example_cn": "自然界的美吸引着我们。\n湖的美让我们惊讶。\n她热爱自然之美。",
      "syllable": "beau-ty",
      "image": "media/BS-9A/images/beauty.webp",
      "audio_uk": "",
@@ -2195,7 +2278,8 @@
      "source": "baicizhan",
      "form": "beauties::复数",
      "collocation": "the beauty of sth.::……的美；……的妙处\nbeauty contest::选美比赛\nbeauty sleep::美容觉；充足睡眠以保持容貌",
-     "confusable": "deputy::代表\nbeastly::令人厌恶的\nbeat::打败"
+     "confusable": "deputy::代表\nbeastly::令人厌恶的\nbeat::打败",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-recommend",
@@ -2208,8 +2292,8 @@
       "使受欢迎",
       "托付"
      ],
-     "example_en": "The snack was highly recommended by the actress.",
-     "example_cn": "这名女演员极力推荐这款零食。",
+     "example_en": "The snack was highly recommended by the actress.\nI recommend this book.\nCan you recommend a restaurant?",
+     "example_cn": "这名女演员极力推荐这款零食。\n我推荐这本书。\n你能推荐一家餐馆吗？",
      "syllable": "re-com-mend",
      "image": "media/BS-9A/images/recommend.webp",
      "audio_uk": "",
@@ -2221,7 +2305,8 @@
      "source": "baicizhan",
      "form": "recommending::现在分词\nrecommended::过去分词\nrecommended::过去式\nrecommends::第三人称单数",
      "collocation": "recommend against sth.::建议不要做某事；不赞成某事\nrecommend a good book::推荐一本好书",
-     "confusable": "remember::记得\nrecompense::赔偿\nreconvene::重新集合"
+     "confusable": "remember::记得\nrecompense::赔偿\nreconvene::重新集合",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-connection",
@@ -2234,8 +2319,8 @@
       "连接，接通",
       "亲戚"
      ],
-     "example_en": "Sherlock tried to make a connection between all the clues on the board.",
-     "example_cn": "夏洛克试图把板子上的各个线索联系起来。",
+     "example_en": "Sherlock tried to make a connection between all the clues on the board.\nThere is a connection between them.\nThe wifi connection is weak.",
+     "example_cn": "夏洛克试图把板子上的各个线索联系起来。\n他们之间有联系。\n无线连接很弱。",
      "syllable": "con-nec-tion",
      "image": "media/BS-9A/images/connection.webp",
      "audio_uk": "",
@@ -2246,7 +2331,8 @@
      ],
      "source": "baicizhan",
      "form": "connections::复数",
-     "confusable": "confection::糖果\ncollection::收藏\ncorrection::改正"
+     "confusable": "confection::糖果\ncollection::收藏\ncorrection::改正",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-achievement",
@@ -2258,8 +2344,8 @@
       "成就",
       "实现"
      ],
-     "example_en": "Walking on the moon was a remarkable achievement.",
-     "example_cn": "在月球上行走是一项了不起的成就。",
+     "example_en": "Walking on the moon was a remarkable achievement.\nWinning the game was a great achievement.\nShe is proud of her achievements.",
+     "example_cn": "在月球上行走是一项了不起的成就。\n赢得比赛是很大的成就。\n她为自己的成就自豪。",
      "syllable": "achieve-ment",
      "image": "media/BS-9A/images/achievement.webp",
      "audio_uk": "",
@@ -2271,7 +2357,8 @@
      "source": "baicizhan",
      "form": "achievements::复数",
      "collocation": "major achievement::主要成就\nachievement motivation::成就动机\npersonal achievement::个人成就",
-     "confusable": "advancement::前进\narrangement::布置\nadvertisement::广告"
+     "confusable": "advancement::前进\narrangement::布置\nadvertisement::广告",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-shadow",
@@ -2284,8 +2371,8 @@
       "少许",
       "较差状况"
      ],
-     "example_en": "I could see the boy's shadow on the ground as he played soccer.",
-     "example_cn": "这个男孩踢球的时候，我能看到他在地上的影子。",
+     "example_en": "I could see the boy's shadow on the ground as he played soccer.\nYour shadow follows you.\nThe tree makes a cool shadow.",
+     "example_cn": "这个男孩踢球的时候，我能看到他在地上的影子。\n影子跟着你。\n树投下凉爽的阴影。",
      "syllable": "Shad-ow",
      "image": "media/BS-9A/images/shadow.webp",
      "audio_uk": "",
@@ -2298,7 +2385,8 @@
      "source": "baicizhan",
      "form": "shadowing::现在分词\nshadowed::过去分词\nshadowed::过去式\nshadows::第三人称单数",
      "collocation": "in the shadow of sth.::在…近旁；在…的影响下",
-     "confusable": "shallow::浅的\nmeadow::草地\nswallow::吞下"
+     "confusable": "shallow::浅的\nmeadow::草地\nswallow::吞下",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-silly",
@@ -2311,8 +2399,8 @@
       "（通常指小孩子）淘气鬼",
       "傻瓜"
      ],
-     "example_en": "Silly to wear a down coat on a hot summer day.",
-     "example_cn": "大热天穿羽绒服，太傻了。",
+     "example_en": "Silly to wear a down coat on a hot summer day.\nDo not ask silly questions.\nIt was a silly mistake.",
+     "example_cn": "大热天穿羽绒服，太傻了。\n不要问傻问题。\n这是个愚蠢的错误。",
      "syllable": "sil-ly",
      "image": "media/BS-9A/images/silly.webp",
      "audio_uk": "",
@@ -2325,7 +2413,8 @@
      "source": "baicizhan",
      "form": "sillies::复数\nsillier::比较级\nsilliest::最高级",
      "collocation": "it is silly to do sth.::做某事很傻；做某事不明智\nbored silly::极其无聊；无聊透顶",
-     "confusable": "hilly::丘陵的\nsilver::银\nsully::玷污"
+     "confusable": "hilly::丘陵的\nsilver::银\nsully::玷污",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-actor",
@@ -2337,8 +2426,8 @@
       "演员，男演员",
       "参与者"
      ],
-     "example_en": "The actor is rehearsing his lines.",
-     "example_cn": "这位演员正在排练他的台词。",
+     "example_en": "The actor is rehearsing his lines.\nHe is a famous actor.\nThe actor plays a teacher.",
+     "example_cn": "这位演员正在排练他的台词。\n他是著名演员。\n这位演员演一位老师。",
      "syllable": "ac-tor",
      "image": "media/BS-9A/images/actor.webp",
      "audio_uk": "",
@@ -2351,7 +2440,8 @@
      "source": "baicizhan",
      "form": "actors::复数",
      "collocation": "leading actor::男主角；领衔男演员\nsupporting actor::配角\nvoice actor::配音演员",
-     "confusable": "factor::因素\nreactor::［原］反应堆\ntractor::拖拉机"
+     "confusable": "factor::因素\nreactor::［原］反应堆\ntractor::拖拉机",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-producer",
@@ -2364,8 +2454,8 @@
       "电影制片人",
       "电视制作人，制作公司"
      ],
-     "example_en": "She is the main vegetable producer in this region.",
-     "example_cn": "她是这个地区主要的蔬菜生产商。",
+     "example_en": "She is the main vegetable producer in this region.\nThe producer made the film.\nHe is a fruit producer.",
+     "example_cn": "她是这个地区主要的蔬菜生产商。\n制片人制作了这部电影。\n他是水果生产商。",
      "syllable": "pro-duc-er",
      "image": "media/BS-9A/images/producer.webp",
      "audio_uk": "",
@@ -2378,7 +2468,8 @@
      "source": "baicizhan",
      "form": "producers::复数",
      "collocation": "executive producer::执行制片人；监制\nmovie producer::电影制片人\nsb.'s role as a producer::某人作为制片人的角色",
-     "confusable": "reproduce::繁殖\nproduct::产品\nprovider::养家糊口的人"
+     "confusable": "reproduce::繁殖\nproduct::产品\nprovider::养家糊口的人",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-wireless",
@@ -2391,8 +2482,8 @@
       "（英）收音机",
       "无线电"
      ],
-     "example_en": "He prefers the wireless earphones in his left hand.",
-     "example_cn": "他更喜欢拿在左手上的无线耳机。",
+     "example_en": "He prefers the wireless earphones in his left hand.\nWe have wireless internet.\nWireless phones are common.",
+     "example_cn": "他更喜欢拿在左手上的无线耳机。\n我们有无线网络。\n无线电话很常见。",
      "syllable": "wire-less",
      "image": "media/BS-9A/images/wireless.webp",
      "audio_uk": "",
@@ -2404,7 +2495,8 @@
      "source": "baicizhan",
      "form": "wirelessing::现在分词\nwirelessed::过去分词\nwirelessed::过去式\nwirelesses::第三人称单数",
      "collocation": "wireless network::无线网络\nwireless broadband::无线宽带\nwireless access::无线接入；无线访问",
-     "confusable": "careless::粗心的\nhopeless::绝望的\nlifeless::无生命的"
+     "confusable": "careless::粗心的\nhopeless::绝望的\nlifeless::无生命的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-evidence",
@@ -2417,8 +2509,8 @@
       "证明",
       "证物"
      ],
-     "example_en": "He is collecting evidence at the crime scene.",
-     "example_cn": "他正在犯罪现场收集证据。",
+     "example_en": "He is collecting evidence at the crime scene.\nThere is no evidence.\nThe police found new evidence.",
+     "example_cn": "他正在犯罪现场收集证据。\n没有证据。\n警察找到了新证据。",
      "syllable": "e-vi-dence",
      "image": "media/BS-9A/images/evidence.webp",
      "audio_uk": "",
@@ -2430,7 +2522,8 @@
      "source": "baicizhan",
      "form": "evidencing::现在分词\nevidenced::过去分词\nevidenced::过去式\nevidences::第三人称单数",
      "collocation": "on the evidence of sth.::根据……；从……来看\nas evidence of sth.::作为…的证据\nbe in evidence::显而易见；明显可见",
-     "confusable": "eviction::逐出\netiquette::礼节\neminence::卓越"
+     "confusable": "eviction::逐出\netiquette::礼节\neminence::卓越",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-material",
@@ -2443,8 +2536,8 @@
       "布料",
       "素材，资料"
      ],
-     "example_en": "She has prepared the cooking material for lunch.",
-     "example_cn": "她已经准备好了午餐的烹饪原料。",
+     "example_en": "She has prepared the cooking material for lunch.\nThe bag is made of soft material.\nI need more materials.",
+     "example_cn": "她已经准备好了午餐的烹饪原料。\n这个包是用柔软的材料做的。\n我需要更多材料。",
      "syllable": "ma-te-ri-al",
      "image": "media/BS-9A/images/material.webp",
      "audio_uk": "",
@@ -2457,7 +2550,8 @@
      "source": "baicizhan",
      "form": "materials::复数",
      "collocation": "reading material::阅读材料\nmaterial to sth.::对某事重要；与某事相关\nmaterial for sth.::适合做某事的素材；某事的材料",
-     "confusable": "aerial::空中的\nmaturity::成熟\nmaternal::母亲的"
+     "confusable": "aerial::空中的\nmaturity::成熟\nmaternal::母亲的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-normal",
@@ -2470,8 +2564,8 @@
       "常态",
       "典型的"
      ],
-     "example_en": "Don't worry, your temperature is normal.",
-     "example_cn": "别担心，你的体温正常。",
+     "example_en": "Don't worry, your temperature is normal.\nIt is normal to be nervous.\nThe weather is normal today.",
+     "example_cn": "别担心，你的体温正常。\n紧张是正常的。\n今天天气正常。",
      "syllable": "nor-mal",
      "image": "media/BS-9A/images/normal.webp",
      "audio_uk": "",
@@ -2483,7 +2577,8 @@
      "source": "baicizhan",
      "form": "normals::复数",
      "collocation": "above normal::高于/低于正常水平\nthe new normal::新常态\nback to normal::恢复正常；回到正常状态",
-     "confusable": "nominal::名义上的\ninformal::非正式的\nneutral::中立的"
+     "confusable": "nominal::名义上的\ninformal::非正式的\nneutral::中立的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-reporter",
@@ -2496,8 +2591,8 @@
       "报告人",
       "（法庭）书记官，判决汇编者"
      ],
-     "example_en": "The reporter brought us the latest news.",
-     "example_cn": "这位记者为我们带来了最新的消息。",
+     "example_en": "The reporter brought us the latest news.\nThe reporter asked questions.\nShe wants to be a reporter.",
+     "example_cn": "这位记者为我们带来了最新的消息。\n记者提了问题。\n她想当记者。",
      "syllable": "re-porter",
      "image": "media/BS-9A/images/reporter.webp",
      "audio_uk": "",
@@ -2509,7 +2604,8 @@
      "source": "baicizhan",
      "form": "reporters::复数",
      "collocation": "TV reporter::电视记者",
-     "confusable": "reformer::改革家\nrepartee::机敏的应答\nrecorder::录音机"
+     "confusable": "reformer::改革家\nrepartee::机敏的应答\nrecorder::录音机",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-terribly",
@@ -2522,8 +2618,8 @@
       "糟糕地",
       "很厉害地"
      ],
-     "example_en": "He was terribly sorry for what he had done.",
-     "example_cn": "他对他做过的事感到非常抱歉。",
+     "example_en": "He was terribly sorry for what he had done.\nI am terribly sorry.\nIt is terribly hot today.",
+     "example_cn": "他对他做过的事感到非常抱歉。\n我非常抱歉。\n今天热得厉害。",
      "syllable": "ter-ri-bly",
      "image": "media/BS-9A/images/terribly.webp",
      "audio_uk": "",
@@ -2534,7 +2630,8 @@
      ],
      "source": "baicizhan",
      "collocation": "terribly sorry::非常抱歉\nterribly wrong::大错特错\na terribly long wait::无比漫长的等待",
-     "confusable": "territory::地区\nmerrily::高兴地\nterrify::使恐惧"
+     "confusable": "territory::地区\nmerrily::高兴地\nterrify::使恐惧",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-exit",
@@ -2547,8 +2644,8 @@
       "离开",
       "离开，出去"
      ],
-     "example_en": "You can find the exit by following the green light.",
-     "example_cn": "跟着绿灯走，你就能找到出口。",
+     "example_en": "You can find the exit by following the green light.\nWhere is the exit?\nThe exit is on the left.",
+     "example_cn": "跟着绿灯走，你就能找到出口。\n出口在哪里？\n出口在左边。",
      "syllable": "ex-it",
      "image": "media/BS-9A/images/exit.webp",
      "audio_uk": "",
@@ -2560,7 +2657,8 @@
      "source": "baicizhan",
      "form": "exiting::现在分词\nexited::过去分词\nexited::过去式\nexits::第三人称单数",
      "collocation": "exit from sth.::退出；离开某种情况或活动\na rush for the exits::冲向出口；一窝蜂涌向出口\nmake a quick exit::迅速离开；匆匆退场",
-     "confusable": "edit::编辑\nextent::程度\nexist::存在"
+     "confusable": "edit::编辑\nextent::程度\nexist::存在",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-expense",
@@ -2573,8 +2671,8 @@
       "开销，开支",
       "代价"
      ],
-     "example_en": "Buying a car can be a great expense.",
-     "example_cn": "买车是笔大花销。",
+     "example_en": "Buying a car can be a great expense.\nThe trip is a big expense.\nHe keeps his expenses low.",
+     "example_cn": "买车是笔大花销。\n这次旅行花费很大。\n他把开销控制得很低。",
      "syllable": "ex-pense",
      "image": "media/BS-9A/images/expense.webp",
      "audio_uk": "",
@@ -2585,7 +2683,8 @@
      ],
      "source": "baicizhan",
      "form": "expenses::复数",
-     "confusable": "expanse::广阔的区域\nextent::范围\nevidence::证据"
+     "confusable": "expanse::广阔的区域\nextent::范围\nevidence::证据",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-permission",
@@ -2598,8 +2697,8 @@
       "许可证",
       "批准，许可"
      ],
-     "example_en": "My mother gave me her permission to go to the party.",
-     "example_cn": "我母亲允许我去参加聚会。",
+     "example_en": "My mother gave me her permission to go to the party.\nI got permission to go.\nAsk for permission first.",
+     "example_cn": "我母亲允许我去参加聚会。\n我得到了准许去。\n先请求许可。",
      "syllable": "per-mis-sion",
      "image": "media/BS-9A/images/permission.webp",
      "audio_uk": "",
@@ -2611,7 +2710,8 @@
      "source": "baicizhan",
      "form": "permissions::复数",
      "collocation": "with sb.'s permission::经某人许可；在某人同意下\nby permission of sb.::经某人许可；承蒙某人允许\nask for sb.'s permission::征求某人的许可",
-     "confusable": "percussion::敲打乐器\nprogression::前进\nprocession::队伍"
+     "confusable": "percussion::敲打乐器\nprogression::前进\nprocession::队伍",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-up-to-date",
@@ -2624,8 +2724,8 @@
       "跟上时代的",
       "最新式地"
      ],
-     "example_en": "A smart phone is the most up-to-date way to get important information.",
-     "example_cn": "智能手机是获取重要信息的最新方式。",
+     "example_en": "A smart phone is the most up-to-date way to get important information.\nThe map is up-to-date.\nShe wears up-to-date clothes.",
+     "example_cn": "智能手机是获取重要信息的最新方式。\n这张地图是最新的。\n她穿时髦的衣服。",
      "image": "media/BS-9A/images/up_to_date.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -2635,7 +2735,8 @@
      ],
      "source": "baicizhan",
      "collocation": "up-to-date information::最新信息",
-     "confusable": "upshot::最后结果\nupkeep::维持\nupset::使烦恼"
+     "confusable": "upshot::最后结果\nupkeep::维持\nupset::使烦恼",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-discussion",
@@ -2647,8 +2748,8 @@
       "讨论，谈论",
       "论述"
      ],
-     "example_en": "The teacher and kids are in a discussion about the Earth.",
-     "example_cn": "老师和孩子们在进行一场关于地球的讨论。",
+     "example_en": "The teacher and kids are in a discussion about the Earth.\nWe had a long discussion.\nThe discussion was useful.",
+     "example_cn": "老师和孩子们在进行一场关于地球的讨论。\n我们进行了长时间的讨论。\n这次讨论很有用。",
      "syllable": "dis-cus-sion",
      "image": "media/BS-9A/images/discussion.webp",
      "audio_uk": "",
@@ -2660,7 +2761,8 @@
      "source": "baicizhan",
      "form": "discussions::复数",
      "collocation": "under discussion::正在讨论中；在商讨中\nhold a panel discussion::举行小组讨论",
-     "confusable": "disburse::支付\ndisguise::伪装物\ndisabuse::使省悟"
+     "confusable": "disburse::支付\ndisguise::伪装物\ndisabuse::使省悟",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-pull",
@@ -2673,8 +2775,8 @@
       "移开",
       "划动"
      ],
-     "example_en": "She pulls the woman toward her.",
-     "example_cn": "她把那名女子拉向自己。",
+     "example_en": "She pulls the woman toward her.\nPull the door, please.\nHe pulled the rope hard.",
+     "example_cn": "她把那名女子拉向自己。\n请拉门。\n他用力拉绳子。",
      "syllable": "pull",
      "image": "media/BS-9A/images/pull.webp",
      "audio_uk": "",
@@ -2686,7 +2788,8 @@
      "source": "baicizhan",
      "form": "pulling::现在分词\npulled::过去分词\npulled::过去式\npulls::第三人称单数",
      "collocation": "pull down::拆毁；推翻；拉下；使下跌\npull over::靠边停车\npull through::恢复健康；渡过难关",
-     "confusable": "dull::枯燥的\nhull::（果实等）外壳，船体\npush::推"
+     "confusable": "dull::枯燥的\nhull::（果实等）外壳，船体\npush::推",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-attract",
@@ -2699,8 +2802,8 @@
       "引起",
       "引起（反应）"
      ],
-     "example_en": "This vibrant flower attracts a butterfly.",
-     "example_cn": "这朵鲜艳的花吸引了一只蝴蝶。",
+     "example_en": "This vibrant flower attracts a butterfly.\nThe flowers attract bees.\nThe show attracts many people.",
+     "example_cn": "这朵鲜艳的花吸引了一只蝴蝶。\n花吸引蜜蜂。\n演出吸引很多人。",
      "syllable": "at-tract",
      "image": "media/BS-9A/images/attract.webp",
      "audio_uk": "",
@@ -2713,7 +2816,8 @@
      "source": "baicizhan",
      "form": "attracting::现在分词\nattracted::过去分词\nattracted::过去式\nattracts::第三人称单数",
      "collocation": "attract sb.'s attention::吸引某人的注意\nattract a large audience::吸引大量观众",
-     "confusable": "abstract::抽象的\nextract::提取\nretract::缩回"
+     "confusable": "abstract::抽象的\nextract::提取\nretract::缩回",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-hole",
@@ -2726,8 +2830,8 @@
       "坑洼，壶穴",
       "短缺，财政窘境"
      ],
-     "example_en": "The hole in the tree trunk is the home of the small animal.",
-     "example_cn": "树干上的洞是这只小动物的家。",
+     "example_en": "The hole in the tree trunk is the home of the small animal.\nThere is a hole in my sock.\nThe dog dug a hole.",
+     "example_cn": "树干上的洞是这只小动物的家。\n我的袜子上有个洞。\n狗刨了一个洞。",
      "syllable": "hole",
      "image": "media/BS-9A/images/hole.webp",
      "audio_uk": "",
@@ -2740,7 +2844,8 @@
      "source": "baicizhan",
      "form": "holing::现在分词\nholed::过去分词\nholed::过去式\nholes::第三人称单数",
      "collocation": "dig oneself into a hole::使自己陷入困境；越陷越深\nin the hole::负债；亏空\npick holes in sth.::挑刺儿；找茬；挑毛病",
-     "confusable": "holy::神圣的\nhold::拿住\nsole::独有的"
+     "confusable": "holy::神圣的\nhold::拿住\nsole::独有的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-pocket",
@@ -2753,8 +2858,8 @@
       "钱财，财力，资金",
       "小口袋"
      ],
-     "example_en": "I put my phone into my pocket.",
-     "example_cn": "我把手机放进我的口袋里了。",
+     "example_en": "I put my phone into my pocket.\nMy keys are in my pocket.\nHe has little pocket money.",
+     "example_cn": "我把手机放进我的口袋里了。\n我的钥匙在口袋里。\n他零用钱很少。",
      "syllable": "pock-et",
      "image": "media/BS-9A/images/pocket.webp",
      "audio_uk": "",
@@ -2767,7 +2872,8 @@
      "source": "baicizhan",
      "form": "pocketing::现在分词\npocketed::过去分词\npocketed::过去式\npockets::第三人称单数",
      "collocation": "be in sb.'s pocket::受某人控制；被某人左右\npick sb.'s pocket::扒窃；掏包\nin of pocket::赚到钱／亏钱",
-     "confusable": "socket::插座\npicket::警戒哨\npacket::把..……打包"
+     "confusable": "socket::插座\npicket::警戒哨\npacket::把..……打包",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-beer",
@@ -2779,8 +2885,8 @@
       "啤酒",
       "一份啤酒"
      ],
-     "example_en": "Drinking too much beer can make a person fat.",
-     "example_cn": "喝太多啤酒能让一个人变胖。",
+     "example_en": "Drinking too much beer can make a person fat.\nMy father drinks beer sometimes.\nBeer is not for children.",
+     "example_cn": "喝太多啤酒能让一个人变胖。\n我爸爸有时喝啤酒。\n啤酒不是给孩子的。",
      "syllable": "beer",
      "image": "media/BS-9A/images/beer.webp",
      "audio_uk": "",
@@ -2792,7 +2898,8 @@
      "source": "baicizhan",
      "form": "beers::复数",
      "collocation": "beer belly::啤酒肚\na pint of cold beer::一品脱冰啤酒",
-     "confusable": "deer::鹿\nbeef::牛肉\npeer::同龄人"
+     "confusable": "deer::鹿\nbeef::牛肉\npeer::同龄人",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-climate",
@@ -2805,8 +2912,8 @@
       "氛围",
       "气候区"
      ],
-     "example_en": "Climates differ from place to place, and from season to season.",
-     "example_cn": "气候随着地域和季节的不同而变化。",
+     "example_en": "Climates differ from place to place, and from season to season.\nThe climate here is warm.\nClimate change is a big problem.",
+     "example_cn": "气候随着地域和季节的不同而变化。\n这里的气候很温暖。\n气候变化是个大问题。",
      "syllable": "cli-mate",
      "image": "media/BS-9A/images/climate.webp",
      "audio_uk": "",
@@ -2819,7 +2926,8 @@
      "source": "baicizhan",
      "form": "climates::复数",
      "collocation": "climate of fear::恐惧氛围\nclimate of suspicion::猜疑氛围\nclimate of trust::信任氛围",
-     "confusable": "primate::首领\nanimate::使有生气\nclimax::高潮"
+     "confusable": "primate::首领\nanimate::使有生气\nclimax::高潮",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-shocked",
@@ -2830,8 +2938,8 @@
      "cn": [
       "震惊的，震撼的"
      ],
-     "example_en": "He is shocked after seeing his idol's scandals on the mobile phone.",
-     "example_cn": "在手机上看到偶像的丑闻后，他很震惊。",
+     "example_en": "He is shocked after seeing his idol's scandals on the mobile phone.\nI was shocked by the news.\nShe looked shocked.",
+     "example_cn": "在手机上看到偶像的丑闻后，他很震惊。\n我被这个消息震惊了。\n她看起来很震惊。",
      "image": "media/BS-9A/images/shocked.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -2841,7 +2949,8 @@
      ],
      "source": "baicizhan",
      "collocation": "be shocked at sth.::对某事感到震惊\nbe shocked that::对……感到震惊",
-     "confusable": "showy::华丽的\npocket::口袋\nsocket::插座"
+     "confusable": "showy::华丽的\npocket::口袋\nsocket::插座",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fork",
@@ -2854,8 +2963,8 @@
       "叉",
       "岔口，车叉，杈"
      ],
-     "example_en": "He is breaking the soil with a garden fork.",
-     "example_cn": "他正在用园艺耙子松土。",
+     "example_en": "He is breaking the soil with a garden fork.\nUse a fork and knife.\nThe road forks here.",
+     "example_cn": "他正在用园艺耙子松土。\n用刀叉。\n这条路在这里分岔。",
      "syllable": "fork",
      "image": "media/BS-9A/images/fork.webp",
      "audio_uk": "",
@@ -2867,7 +2976,8 @@
      "source": "baicizhan",
      "form": "forking::现在分词\nforked::过去分词\nforked::过去式\nforks::第三人称单数",
      "collocation": "fork off::分岔；岔开成两条分支\ngrip the fork tightly::紧紧抓住叉子",
-     "confusable": "ford::涉水\nform::形体\nfort::堡垒"
+     "confusable": "ford::涉水\nform::形体\nfort::堡垒",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-actively",
@@ -2878,8 +2988,8 @@
      "cn": [
       "积极地"
      ],
-     "example_en": "Going to the gym regularly is part of my goal to live more actively.",
-     "example_cn": "为了生活得更积极，我会经常去体育馆锻炼。",
+     "example_en": "Going to the gym regularly is part of my goal to live more actively.\nHe takes part actively.\nShe actively helps others.",
+     "example_cn": "为了生活得更积极，我会经常去体育馆锻炼。\n他积极参与。\n她积极帮助他人。",
      "syllable": "ac-tive-ly",
      "image": "media/BS-9A/images/actively.webp",
      "audio_uk": "",
@@ -2890,7 +3000,8 @@
      ],
      "source": "baicizhan",
      "collocation": "actively participate in::积极参加；主动参与",
-     "confusable": "actuate::开动\nactually::实际上\naccurately::精确地"
+     "confusable": "actuate::开动\nactually::实际上\naccurately::精确地",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-overall",
@@ -2903,8 +3014,8 @@
       "总体的，综合的",
       "全面的，总体的"
      ],
-     "example_en": "Overall, it is a nice hall (大厅).",
-     "example_cn": "总的来说，这是一个不错的大厅。",
+     "example_en": "Overall, it is a nice hall (大厅).\nOverall, the trip was good.\nThe overall cost is low.",
+     "example_cn": "总的来说，这是一个不错的大厅。\n总的来说，这次旅行不错。\n总的花费很低。",
      "syllable": "over-all",
      "image": "media/BS-9A/images/overall.webp",
      "audio_uk": "",
@@ -2916,7 +3027,8 @@
      "source": "baicizhan",
      "form": "overalls::复数",
      "collocation": "overall performance::整体表现\noverall score::总得分\noverall improvement::总体改进",
-     "confusable": "overdue::过期的\noverhaul::大修\novervalue::对……估价过高"
+     "confusable": "overdue::过期的\noverhaul::大修\novervalue::对……估价过高",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-attack",
@@ -2929,8 +3041,8 @@
       "损害，腐蚀，蛀",
       "抨击"
      ],
-     "example_en": "The cat is about to attack the big dog.",
-     "example_cn": "这只猫正要向大狗狗发起攻击。",
+     "example_en": "The cat is about to attack the big dog.\nThe dog may attack.\nThe storm attacked the town.",
+     "example_cn": "这只猫正要向大狗狗发起攻击。\n这只狗可能攻击人。\n风暴袭击了这座镇。",
      "syllable": "at-tack",
      "image": "media/BS-9A/images/attack.webp",
      "audio_uk": "",
@@ -2942,7 +3054,8 @@
      "source": "baicizhan",
      "form": "attacking::现在分词\nattacked::过去分词\nattacked::过去式\nattacks::第三人称单数",
      "collocation": "survive a heart attack::心脏病突发",
-     "confusable": "attain::达到\nattract::吸引\nattach::认为...有重要性"
+     "confusable": "attain::达到\nattract::吸引\nattach::认为...有重要性",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-doubt",
@@ -2955,8 +3068,8 @@
       "疑惑",
       "不确定，不相信"
      ],
-     "example_en": "I really doubt whether aliens exist.",
-     "example_cn": "我很怀疑外星人是否真的存在。",
+     "example_en": "I really doubt whether aliens exist.\nI doubt his words.\nThere is no doubt about it.",
+     "example_cn": "我很怀疑外星人是否真的存在。\n我怀疑他的话。\n这毫无疑问。",
      "syllable": "doubt",
      "image": "media/BS-9A/images/doubt.webp",
      "audio_uk": "",
@@ -2968,7 +3081,8 @@
      "source": "baicizhan",
      "form": "doubting::现在分词\ndoubted::过去分词\ndoubted::过去式\ndoubts::第三人称单数",
      "collocation": "beyond doubt::无疑；确实\nif in doubt::如果没把握；如果拿不准\nput sth. into doubt::使某事变得不确定",
-     "confusable": "double::使……翻倍\ndough::生面团\ndouse::把…浸入水中"
+     "confusable": "double::使……翻倍\ndough::生面团\ndouse::把…浸入水中",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-beyond",
@@ -2981,8 +3095,8 @@
       "除…之外",
       "晚于，迟于"
      ],
-     "example_en": "What she said goes beyond my understanding.",
-     "example_cn": "她说的话超出了我的理解范围。",
+     "example_en": "What she said goes beyond my understanding.\nThe lake is beyond the hills.\nIt is beyond my understanding.",
+     "example_cn": "她说的话超出了我的理解范围。\n湖在山的那一边。\n这超出了我的理解。",
      "syllable": "be-yond",
      "image": "media/BS-9A/images/beyond.webp",
      "audio_uk": "",
@@ -2994,7 +3108,8 @@
      ],
      "source": "baicizhan",
      "collocation": "beyond one's expectation::超出某人的预期\nbeyond doubt::毫无疑问",
-     "confusable": "behind::在……后面\nbehold::看\nblond::金色的"
+     "confusable": "behind::在……后面\nbehold::看\nblond::金色的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-allow",
@@ -3007,8 +3122,8 @@
       "分配，留出",
       "承认"
      ],
-     "example_en": "The green light allows you to go.",
-     "example_cn": "绿灯（表示）允许你通行。",
+     "example_en": "The green light allows you to go.\nMy parents allow me to play.\nNo running is allowed here.",
+     "example_cn": "绿灯（表示）允许你通行。\n父母允许我玩。\n这里不允许奔跑。",
      "syllable": "al-low",
      "image": "media/BS-9A/images/allow.webp",
      "audio_uk": "",
@@ -3020,7 +3135,8 @@
      "source": "baicizhan",
      "form": "allowing::现在分词\nallowed::过去分词\nallowed::过去式\nallows::第三人称单数",
      "collocation": "be allowed to do sth.::被允许做某事\nallow sb. to do sth.::允许某人做某事\nallow doing sth.::允许做某事",
-     "confusable": "alley::小巷\nalign::排队\nhallow::把…视为神圣"
+     "confusable": "alley::小巷\nalign::排队\nhallow::把…视为神圣",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-apologise",
@@ -3031,8 +3147,8 @@
      "cn": [
       "道歉，认错"
      ],
-     "example_en": "I should apologise to my friend for what I did.",
-     "example_cn": "我应该为我的所作所为向我朋友道歉。",
+     "example_en": "I should apologise to my friend for what I did.\nI apologise for being late.\nHe apologised to me.",
+     "example_cn": "我应该为我的所作所为向我朋友道歉。\n我为迟到道歉。\n他向我道了歉。",
      "syllable": "apo-lo-gise",
      "image": "media/BS-9A/images/apologise.webp",
      "audio_uk": "",
@@ -3043,7 +3159,8 @@
      ],
      "source": "baicizhan",
      "collocation": "apologise for doing sth.::因做某事而道歉",
-     "confusable": "appease::抚慰\nappall::使惊骇\nanalyse::分析"
+     "confusable": "appease::抚慰\nappall::使惊骇\nanalyse::分析",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-organisation",
@@ -3055,8 +3172,8 @@
       "团体，机构",
       "组织体制"
      ],
-     "example_en": "Our organisation has contacts all around the world.",
-     "example_cn": "我们的机构在全球都有联系。",
+     "example_en": "Our organisation has contacts all around the world.\nThe organisation helps poor kids.\nShe works for a big organisation.",
+     "example_cn": "我们的机构在全球都有联系。\n这个组织帮助贫困孩子。\n她在一家大机构工作。",
      "image": "media/BS-9A/images/organisation.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -3066,7 +3183,8 @@
      ],
      "source": "baicizhan",
      "collocation": "the organisation of sth.::某事的组织；某事的安排\nwithin an organisation::在某个组织内部；在组织内\na voluntary organisation::志愿组织；公益组织",
-     "confusable": "urbanization::都市化\nnormalisation::正常化\nrealisation::认识"
+     "confusable": "urbanization::都市化\nnormalisation::正常化\nrealisation::认识",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-extremely",
@@ -3077,8 +3195,8 @@
      "cn": [
       "极其，非常"
      ],
-     "example_en": "Compared with the Earth, the Sun is extremely large.",
-     "example_cn": "和地球相比，太阳非常大。",
+     "example_en": "Compared with the Earth, the Sun is extremely large.\nIt is extremely cold.\nShe is extremely kind.",
+     "example_cn": "和地球相比，太阳非常大。\n天气极其寒冷。\n她非常善良。",
      "syllable": "ex-treme-ly",
      "image": "media/BS-9A/images/extremely.webp",
      "audio_uk": "",
@@ -3089,7 +3207,8 @@
      ],
      "source": "baicizhan",
      "collocation": "extremely busy::忙得不可开交\nextremely cold::极寒\nextremely hot::酷热",
-     "confusable": "expressly::特别地\nexplicitly::清晰地\nexclusively::专门地"
+     "confusable": "expressly::特别地\nexplicitly::清晰地\nexclusively::专门地",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-so-called",
@@ -3102,8 +3221,8 @@
       "所谓的",
       "号称…的"
      ],
-     "example_en": "The so-called \"cool boy\" is looking at himself in the mirror.",
-     "example_cn": "这个所谓的“酷男孩”正在照镜子。",
+     "example_en": "The so-called \"cool boy\" is looking at himself in the mirror.\nThis so-called game is boring.\nThe so-called expert said nothing.",
+     "example_cn": "这个所谓的“酷男孩”正在照镜子。\n这个所谓的游戏很无聊。\n这位所谓的专家什么也没说。",
      "image": "media/BS-9A/images/so_called.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -3113,7 +3232,8 @@
      ],
      "source": "baicizhan",
      "collocation": "so-called expert::所谓的专家\nso-called evidence::所谓的证据\nso-called truth::所谓的真相",
-     "confusable": "skilled::熟练的\nscaled::（房屋）栉比鳞次的；\nsocially::在社交方面"
+     "confusable": "skilled::熟练的\nscaled::（房屋）栉比鳞次的；\nsocially::在社交方面",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-give in",
@@ -3125,8 +3245,8 @@
       "投降",
       "屈服"
      ],
-     "example_en": "We give in—take what you want, just don't shoot us!",
-     "example_cn": "我们投降，你想要什么都拿走，只要别杀我们！",
+     "example_en": "We give in—take what you want, just don't shoot us!\nDo not give in to him.\nShe gave in and smiled.",
+     "example_cn": "我们投降，你想要什么都拿走，只要别杀我们！\n不要向他让步。\n她让步了，笑了笑。",
      "image": "media/BS-9A/images/give_in.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -3135,7 +3255,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "give out::用完\ngive off::发出\nlive on::以…为主食"
+     "confusable": "give out::用完\ngive off::发出\nlive on::以…为主食",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-honestly",
@@ -3148,8 +3269,8 @@
       "正当地",
       "真诚地"
      ],
-     "example_en": "Honestly, I am always telling the truth.",
-     "example_cn": "老实说，我一直讲的是实话。",
+     "example_en": "Honestly, I am always telling the truth.\nHonestly, I do not know.\nAnswer honestly, please.",
+     "example_cn": "老实说，我一直讲的是实话。\n老实说，我不知道。\n请诚实地回答。",
      "syllable": "hon-est-ly",
      "image": "media/BS-9A/images/honestly.webp",
      "audio_uk": "",
@@ -3160,7 +3281,8 @@
      ],
      "source": "baicizhan",
      "collocation": "quite honestly::老实说；坦白说\nhonestly believe::真诚地相信；确实相信",
-     "confusable": "oneself::亲自\nghostly::影子似的\nhomestay::寄宿家庭"
+     "confusable": "oneself::亲自\nghostly::影子似的\nhomestay::寄宿家庭",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-productivity",
@@ -3173,8 +3295,8 @@
       "多产",
       "生产效率"
      ],
-     "example_en": "A worker's productivity depends on how he balances time, costs and quality.",
-     "example_cn": "一个工人的生产力取决于他如何平衡时间、成本和产品质量。",
+     "example_en": "A worker's productivity depends on how he balances time, costs and quality.\nMusic can raise productivity.\nOur productivity is low.",
+     "example_cn": "一个工人的生产力取决于他如何平衡时间、成本和产品质量。\n音乐能提高效率。\n我们的效率很低。",
      "syllable": "pro-duc-ti-vi-ty",
      "image": "media/BS-9A/images/productivity.webp",
      "audio_uk": "",
@@ -3186,7 +3308,8 @@
      "source": "baicizhan",
      "form": "productivities::复数",
      "collocation": "increase productivity::提高生产力\nlabor productivity::劳动生产率\nboost productivity::提高生产率",
-     "confusable": "conductivity::传导性\nactivity::活动\nproclivity::倾向"
+     "confusable": "conductivity::传导性\nactivity::活动\nproclivity::倾向",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-ugly",
@@ -3199,8 +3322,8 @@
       "险恶的",
       "危险的"
      ],
-     "example_en": "The ugly duckling has just been hatched.",
-     "example_cn": "丑小鸭刚刚破壳而出。",
+     "example_en": "The ugly duckling has just been hatched.\nThe hat is ugly.\nDo not say ugly words.",
+     "example_cn": "丑小鸭刚刚破壳而出。\n这顶帽子很难看。\n不要说难听的话。",
      "syllable": "ug-ly",
      "image": "media/BS-9A/images/ugly.webp",
      "audio_uk": "",
@@ -3212,7 +3335,8 @@
      "source": "baicizhan",
      "form": "uglies::复数\nuglier::比较级\nugliest::最高级",
      "collocation": "turn ugly::情况恶化；变得棘手\nsb.'s ugly side shows up::某人的丑恶一面显露出来",
-     "confusable": "urge::力劝\nugh::啊\nJuly::七月"
+     "confusable": "urge::力劝\nugh::啊\nJuly::七月",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-round",
@@ -3225,8 +3349,8 @@
       "（使）成圆形",
       "绕行"
      ],
-     "example_en": "The wheel, basketball and coin are all round.",
-     "example_cn": "车轮、篮球和硬币都是圆的。",
+     "example_en": "The wheel, basketball and coin are all round.\nThe next round starts soon.\nThe moon is round tonight.",
+     "example_cn": "车轮、篮球和硬币都是圆的。\n下一轮很快开始。\n今晚月亮是圆的。",
      "syllable": "round",
      "image": "media/BS-9A/images/round.webp",
      "audio_uk": "",
@@ -3238,7 +3362,8 @@
      "source": "baicizhan",
      "form": "rounding::现在分词\nrounded::过去分词\nrounded::过去式\nrounds::第三人称单数",
      "collocation": "round about::大约；在附近\nround here::在附近；在这一带\ndo the rounds::迅速传开；迅速流传；巡回",
-     "confusable": "sound::声音\nground::地面\nfound::成立"
+     "confusable": "sound::声音\nground::地面\nfound::成立",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-bank",
@@ -3251,8 +3376,8 @@
       "岸",
       "库"
      ],
-     "example_en": "Is the bank a safe place to keep my money?",
-     "example_cn": "银行是保管钱的安全之所吗？",
+     "example_en": "Is the bank a safe place to keep my money?\nThe bank opens at nine.\nWe sat on the river bank.",
+     "example_cn": "银行是保管钱的安全之所吗？\n银行九点开门。\n我们坐在河岸上。",
      "syllable": "bank",
      "image": "media/BS-9A/images/bank.webp",
      "audio_uk": "",
@@ -3264,7 +3389,8 @@
      "source": "baicizhan",
      "form": "banking::现在分词\nbanked::过去分词\nbanked::过去式\nbanks::第三人称单数",
      "collocation": "bank on sb./sth.::依靠；指望\nnot break the bank::不会花太多钱；负担得起\ndeposit money in a bank::存钱到银行",
-     "confusable": "blank::空白\nrank::把……分等级\nband::乐队"
+     "confusable": "blank::空白\nrank::把……分等级\nband::乐队",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-below",
@@ -3277,8 +3403,8 @@
       "在下面，在底下",
       "在零下"
      ],
-     "example_en": "Look at all the little people below.",
-     "example_cn": "看下面这些人好小。",
+     "example_en": "Look at all the little people below.\nThe cat is below the table.\nThe temperature is below zero.",
+     "example_cn": "看下面这些人好小。\n猫在桌子下面。\n温度在零度以下。",
      "syllable": "be-low",
      "image": "media/BS-9A/images/below.webp",
      "audio_uk": "",
@@ -3290,7 +3416,8 @@
      ],
      "source": "baicizhan",
      "collocation": "below zero::零下；低于零度\nbelow the poverty line::在贫困线以下\nbelow the freezing point::在冰点以下",
-     "confusable": "bellow::咆哮\nblow::吹\nbelong::属于"
+     "confusable": "bellow::咆哮\nblow::吹\nbelong::属于",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-rise",
@@ -3303,8 +3430,8 @@
       "起床",
       "上升，增加"
      ],
-     "example_en": "The bright sun rises on the horizon.",
-     "example_cn": "明亮的太阳从地平线上升起。",
+     "example_en": "The bright sun rises on the horizon.\nThe sun rises early in summer.\nPrices rise every year.",
+     "example_cn": "明亮的太阳从地平线上升起。\n夏天太阳升得早。\n物价每年上涨。",
      "syllable": "rise",
      "image": "media/BS-9A/images/rise.webp",
      "audio_uk": "",
@@ -3317,7 +3444,8 @@
      "source": "baicizhan",
      "form": "rising::现在分词\nrisen::过去分词\nrose::过去式\nrises::第三人称单数",
      "collocation": "rise to one's feet::站起身来\nrise to the challenge::迎接挑战\nrise above the obstacles::克服困难",
-     "confusable": "risk::风险\nraise::举起\nrinse::（用清水）刷"
+     "confusable": "risk::风险\nraise::举起\nrinse::（用清水）刷",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-speaker",
@@ -3330,8 +3458,8 @@
       "扬声器，音箱",
       "说某种语言的人"
      ],
-     "example_en": "She's a talented speaker and enjoys talking to a large audience.",
-     "example_cn": "她是一位才华横溢的演讲者，喜欢对众多听众讲话。",
+     "example_en": "She's a talented speaker and enjoys talking to a large audience.\nThe speaker is very clear.\nTurn up the speaker, please.",
+     "example_cn": "她是一位才华横溢的演讲者，喜欢对众多听众讲话。\n演讲者讲得很清楚。\n请把扬声器调大。",
      "syllable": "speak-er",
      "image": "media/BS-9A/images/speaker.webp",
      "audio_uk": "",
@@ -3344,7 +3472,8 @@
      "source": "baicizhan",
      "form": "speakers::复数",
      "collocation": "speaker of the house::众议院议长\nin the speaker's chair::在议长席上\npublic speaker::公共演讲者",
-     "confusable": "sneaker::运动鞋\nspecter::鬼魂\nbeaker::大口杯"
+     "confusable": "sneaker::运动鞋\nspecter::鬼魂\nbeaker::大口杯",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-favourite",
@@ -3356,8 +3485,8 @@
       "最喜欢的",
       "最喜爱的事物，最喜爱的人"
      ],
-     "example_en": "My favourite pet is my dog, Lucy.",
-     "example_cn": "我最喜欢的宠物是我的狗狗，露西。",
+     "example_en": "My favourite pet is my dog, Lucy.\nBlue is my favourite colour.\nThis book is my favourite.",
+     "example_cn": "我最喜欢的宠物是我的狗狗，露西。\n蓝色是我最喜欢的颜色。\n这本书是我最喜欢的。",
      "image": "media/BS-9A/images/favourite.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -3368,7 +3497,8 @@
      ],
      "source": "baicizhan",
      "form": "favourites::复数",
-     "confusable": "favourable::有利的\nflavour::味道\nfavoritism::偏爱"
+     "confusable": "favourable::有利的\nflavour::味道\nfavoritism::偏爱",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-print",
@@ -3381,8 +3511,8 @@
       "印刷品",
       "出版"
      ],
-     "example_en": "We print many books every year.",
-     "example_cn": "我们每年印刷很多本书。",
+     "example_en": "We print many books every year.\nPrint this page, please.\nThe print is too small.",
+     "example_cn": "我们每年印刷很多本书。\n请打印这一页。\n字印得太小了。",
      "syllable": "print",
      "image": "media/BS-9A/images/print.webp",
      "audio_uk": "",
@@ -3395,7 +3525,8 @@
      "source": "baicizhan",
      "form": "printing::现在分词\nprinted::过去分词\nprinted::过去式\nprints::第三人称单数",
      "collocation": "out of print::绝版；不再印行\nprint sth. out::把某物打印出来\nget into print::被出版；被发表",
-     "confusable": "sprint::疾跑\npoint::指向\npaint::给……刷油漆"
+     "confusable": "sprint::疾跑\npoint::指向\npaint::给……刷油漆",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-addition",
@@ -3408,8 +3539,8 @@
       "加法",
       "新增人员，添加物"
      ],
-     "example_en": "I just think a new addition is what this family needs.",
-     "example_cn": "我只是觉得这个家需要添加点新的东西。",
+     "example_en": "I just think a new addition is what this family needs.\nIn addition, we need water.\nHe learns addition in maths.",
+     "example_cn": "我只是觉得这个家需要添加点新的东西。\n另外，我们需要水。\n他在数学课上学加法。",
      "syllable": "ad-di-tion",
      "image": "media/BS-9A/images/addition.webp",
      "audio_uk": "",
@@ -3422,7 +3553,8 @@
      "source": "baicizhan",
      "form": "additions::复数",
      "collocation": "in addition to sth.::除…以外（还）\nmake an addition to::对…进行增补\naddition of new members::新成员的加入",
-     "confusable": "addiction::上瘾\naudition::听力\nedition::版次"
+     "confusable": "addiction::上瘾\naudition::听力\nedition::版次",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-judge",
@@ -3435,8 +3567,8 @@
       "判决，审判",
       "评价"
      ],
-     "example_en": "He has to judge whether it's true or false.",
-     "example_cn": "他得判断这是对还是错。",
+     "example_en": "He has to judge whether it's true or false.\nThe judge listened carefully.\nDo not judge people by looks.",
+     "example_cn": "他得判断这是对还是错。\n法官仔细听着。\n不要以貌取人。",
      "syllable": "Judge",
      "image": "media/BS-9A/images/judge.webp",
      "audio_uk": "",
@@ -3448,7 +3580,8 @@
      "source": "baicizhan",
      "form": "judging::现在分词\njudged::过去分词\njudged::过去式\njudges::第三人称单数",
      "collocation": "before a judge::在法官面前；出庭受审",
-     "confusable": "budge::移动一点\nnudge::用肘轻触某人以引起注\njuice::汁"
+     "confusable": "budge::移动一点\nnudge::用肘轻触某人以引起注\njuice::汁",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-customer",
@@ -3460,8 +3593,8 @@
       "顾客",
       "家伙"
      ],
-     "example_en": "Would the customer buy this pair of blue jeans?",
-     "example_cn": "这个顾客会买这条蓝色的牛仔裤吗？",
+     "example_en": "Would the customer buy this pair of blue jeans?\nThe customer likes the shoes.\nThe shop has many customers.",
+     "example_cn": "这个顾客会买这条蓝色的牛仔裤吗？\n这位顾客喜欢这双鞋。\n这家店有很多顾客。",
      "syllable": "cus-tomer",
      "image": "media/BS-9A/images/customer.webp",
      "audio_uk": "",
@@ -3474,7 +3607,8 @@
      "source": "baicizhan",
      "form": "customers::复数",
      "collocation": "customer feedback::顾客反馈；客户意见\ncustomer base::顾客群；客户群\ncustomer complaint::顾客投诉；客户抱怨",
-     "confusable": "customs::海关\ncustomize::定制\ncustomary::合乎习俗的"
+     "confusable": "customs::海关\ncustomize::定制\ncustomary::合乎习俗的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-shut",
@@ -3487,8 +3621,8 @@
       "停止，中止",
       "防止进入"
      ],
-     "example_en": "Shut the door, please.",
-     "example_cn": "请把门关上。",
+     "example_en": "Shut the door, please.\nPlease shut the door.\nThe shop shuts at six.",
+     "example_cn": "请把门关上。\n请关门。\n这家店六点关门。",
      "syllable": "shut",
      "image": "media/BS-9A/images/shut.webp",
      "audio_uk": "",
@@ -3501,7 +3635,8 @@
      "source": "baicizhan",
      "form": "shutting::现在分词\nshut::过去分词\nshut::过去式\nshuts::第三人称单数",
      "collocation": "keep one's mouth shut::守口如瓶；闭嘴\nshut off::切断；关掉；使停止\nshut the door on sth.::使……不可能；拒绝继续考虑",
-     "confusable": "shunt::【电】分流器\nshout::呼喊\nshun::（有意地）避开，躲开"
+     "confusable": "shunt::【电】分流器\nshout::呼喊\nshun::（有意地）避开，躲开",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-kid",
@@ -3514,8 +3649,8 @@
       "年轻人",
       "小山羊"
      ],
-     "example_en": "Those kids are happily playing in the playground.",
-     "example_cn": "小孩子们正在操场上快乐地玩耍。",
+     "example_en": "Those kids are happily playing in the playground.\nThe kid is only five.\nKids love ice cream.",
+     "example_cn": "小孩子们正在操场上快乐地玩耍。\n这个小孩才五岁。\n孩子们喜欢冰淇淋。",
      "image": "media/BS-9A/images/kid.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -3527,7 +3662,8 @@
      "source": "baicizhan",
      "form": "kidding::现在分词\nkidded::过去分词\nkidded::过去式\nkids::第三人称单数",
      "collocation": "kid oneself that::自欺欺人地相信…\nas a kid::小时候；作为孩子时\nthe new kid on the block::新来者；新手",
-     "confusable": "skid::打滑\nkind::种类\nkit::成套工具"
+     "confusable": "skid::打滑\nkind::种类\nkit::成套工具",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-joy",
@@ -3540,8 +3676,8 @@
       "令人高兴的人（或事）",
       "满足"
      ],
-     "example_en": "The father and his son played with joy.",
-     "example_cn": "这对父子在一起愉快地玩耍。",
+     "example_en": "The father and his son played with joy.\nHer face was full of joy.\nThe news brought us joy.",
+     "example_cn": "这对父子在一起愉快地玩耍。\n她满脸喜悦。\n这个消息给我们带来快乐。",
      "syllable": "joy",
      "image": "media/BS-9A/images/joy.webp",
      "audio_uk": "",
@@ -3554,7 +3690,8 @@
      "source": "baicizhan",
      "form": "joying::现在分词\njoyed::过去分词\njoyed::过去式\njoys::第三人称单数",
      "collocation": "jump for joy::高兴得跳起来\njoyful occasion::喜庆的场合\nfull of joy::充满喜悦",
-     "confusable": "soy::大豆\njob::工作\njot::最少量"
+     "confusable": "soy::大豆\njob::工作\njot::最少量",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-camera",
@@ -3565,8 +3702,8 @@
      "cn": [
       "照相机，摄影机，摄像机"
      ],
-     "example_en": "She is able to take high quality photos with that camera.",
-     "example_cn": "她能用那台照相机拍出高质量的照片。",
+     "example_en": "She is able to take high quality photos with that camera.\nHe took a photo with his camera.\nThe camera is very small.",
+     "example_cn": "她能用那台照相机拍出高质量的照片。\n他用相机拍了张照片。\n这台相机很小。",
      "syllable": "cam-era",
      "image": "media/BS-9A/images/camera.webp",
      "audio_uk": "",
@@ -3579,7 +3716,8 @@
      "source": "baicizhan",
      "form": "cameras::复数",
      "collocation": "off camera::镜头外；未被摄像机拍到\nin camera::秘密地；不公开地\ndigital camera::数码相机",
-     "confusable": "camel::骆驼\ncameo::浮雕玉石\ncavern::洞穴"
+     "confusable": "camel::骆驼\ncameo::浮雕玉石\ncavern::洞穴",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-camp",
@@ -3592,8 +3730,8 @@
       "露营，宿营",
       "暂住"
      ],
-     "example_en": "Our camp is located by the lake.",
-     "example_cn": "我们的营地在湖边。",
+     "example_en": "Our camp is located by the lake.\nWe camp by the lake.\nThe camp is quiet at night.",
+     "example_cn": "我们的营地在湖边。\n我们在湖边露营。\n营地夜里很安静。",
      "syllable": "camp",
      "image": "media/BS-9A/images/camp.webp",
      "audio_uk": "",
@@ -3606,7 +3744,8 @@
      "source": "baicizhan",
      "form": "camping::现在分词\ncamped::过去分词\ncamped::过去式\ncamps::第三人称单数",
      "collocation": "camp out::露营过夜；临时借宿\nset up a summer camp::建立一个夏令营",
-     "confusable": "cramp::痉挛\nlamp::灯\ndamp::潮湿的"
+     "confusable": "cramp::痉挛\nlamp::灯\ndamp::潮湿的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-radio",
@@ -3619,8 +3758,8 @@
       "用无线电联系",
       "用无线电发送"
      ],
-     "example_en": "The woman is listening to the radio with a cup of coffee in her hand.",
-     "example_cn": "这位女士手端着咖啡，正在听收音机。",
+     "example_en": "The woman is listening to the radio with a cup of coffee in her hand.\nGrandpa listens to the radio.\nTurn on the radio, please.",
+     "example_cn": "这位女士手端着咖啡，正在听收音机。\n爷爷听收音机。\n请打开收音机。",
      "syllable": "ra-dio",
      "image": "media/BS-9A/images/radio.webp",
      "audio_uk": "",
@@ -3632,7 +3771,8 @@
      "source": "baicizhan",
      "form": "radioing::现在分词\nradioed::过去分词\nradioed::过去式\nradios::第三人称单数",
      "collocation": "by radio::通过无线电；用无线电通信\nlisten to the radio::听收音机；听广播\nchange the radio station::换收音机频道",
-     "confusable": "ratio::比率\nradium::镭\nradial::光线的"
+     "confusable": "ratio::比率\nradium::镭\nradial::光线的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-lose",
@@ -3645,8 +3785,8 @@
       "失去，损失",
       "输掉"
      ],
-     "example_en": "He is losing weight by running.",
-     "example_cn": "他正通过跑步来减肥。",
+     "example_en": "He is losing weight by running.\nDo not lose your key.\nOur team lost the game.",
+     "example_cn": "他正通过跑步来减肥。\n别把钥匙弄丢了。\n我们队输了比赛。",
      "syllable": "lose",
      "image": "media/BS-9A/images/lose.webp",
      "audio_uk": "",
@@ -3659,7 +3799,8 @@
      "source": "baicizhan",
      "form": "losing::现在分词\nlost::过去分词\nlost::过去式\nloses::第三人称单数",
      "collocation": "lose sth./sb.::遗失；丢失\nlose sth. to sb./sth.::失去；被夺走\nlose to sb.::输给；败给",
-     "confusable": "love::爱\nclose::关闭的\ndose::（药的）剂量，用量"
+     "confusable": "love::爱\nclose::关闭的\ndose::（药的）剂量，用量",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-spell",
@@ -3672,8 +3813,8 @@
       "拼写",
       "招致"
      ],
-     "example_en": "Sometimes we can play word games to learn how to spell.",
-     "example_cn": "有时候我们能通过玩拼字游戏来学会拼写。",
+     "example_en": "Sometimes we can play word games to learn how to spell.\nCan you spell your name?\nThe witch put a spell on him.",
+     "example_cn": "有时候我们能通过玩拼字游戏来学会拼写。\n你能拼写你的名字吗？\n女巫对他施了咒语。",
      "syllable": "spell",
      "image": "media/BS-9A/images/spell.webp",
      "audio_uk": "",
@@ -3686,7 +3827,8 @@
      "source": "baicizhan",
      "form": "spelling::现在分词\nspelled::过去分词\nspelled::过去式\nspells::第三人称单数",
      "collocation": "spell sth. out::逐字拼出；清楚解释；详细说明\nspell sth. with sth.::用…拼写…\nunder a spell::着了魔；被迷住；受控制",
-     "confusable": "smell::嗅\nspill::溢出\nswell::膨胀"
+     "confusable": "smell::嗅\nspill::溢出\nswell::膨胀",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-violinist",
@@ -3697,8 +3839,8 @@
      "cn": [
       "小提琴演奏者，小提琴家"
      ],
-     "example_en": "The young violinist impressed us with his great talent.",
-     "example_cn": "这位年轻的小提琴家以其极高的天赋给我们留下了深刻的印象。",
+     "example_en": "The young violinist impressed us with his great talent.\nThe violinist played beautifully.\nShe wants to be a violinist.",
+     "example_cn": "这位年轻的小提琴家以其极高的天赋给我们留下了深刻的印象。\n小提琴手演奏得很美。\n她想成为小提琴家。",
      "syllable": "vi-o-lin-ist",
      "image": "media/BS-9A/images/violinist.webp",
      "audio_uk": "",
@@ -3710,7 +3852,8 @@
      "source": "baicizhan",
      "form": "violinists::复数",
      "collocation": "classical violinist::古典小提琴家\nfamous violinist::著名小提琴家\nyoung violinist::年轻小提琴手",
-     "confusable": "biologist::生物学家\nviolence::暴力\ncolonist::殖民地居民"
+     "confusable": "biologist::生物学家\nviolence::暴力\ncolonist::殖民地居民",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-penny",
@@ -3723,8 +3866,8 @@
       "美分",
       "小笔钱"
      ],
-     "example_en": "Lots of pennies are put together.",
-     "example_cn": "很多便士被放在一起。",
+     "example_en": "Lots of pennies are put together.\nIt costs one penny.\nHe saved every penny.",
+     "example_cn": "很多便士被放在一起。\n这个只要一便士。\n他一分钱都省着用。",
      "syllable": "Pen-ny",
      "image": "media/BS-9A/images/penny.webp",
      "audio_uk": "",
@@ -3735,7 +3878,8 @@
      ],
      "source": "baicizhan",
      "collocation": "every penny::每一分钱；所有的钱\nnot a penny::分文没有；一分钱也没有",
-     "confusable": "peony::牡丹\npenury::贫穷\npenalty::惩罚"
+     "confusable": "peony::牡丹\npenury::贫穷\npenalty::惩罚",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-boring",
@@ -3747,8 +3891,8 @@
       "无聊的，乏味的",
       "单调的"
      ],
-     "example_en": "It is so boring to listen to the same story again and again!",
-     "example_cn": "不停地听着同样的故事，真是无聊啊！",
+     "example_en": "It is so boring to listen to the same story again and again!\nThe film is boring.\nThe class was long and boring.",
+     "example_cn": "不停地听着同样的故事，真是无聊啊！\n这部电影很无聊。\n这节课又长又无聊。",
      "syllable": "bor-ing",
      "image": "media/BS-9A/images/boring.webp",
      "audio_uk": "",
@@ -3759,7 +3903,8 @@
      ],
      "source": "baicizhan",
      "collocation": "boring job::无聊的工作；令人厌烦的工作\nboring book::无聊的书；令人厌烦的书\nboring evening::无聊的夜晚；令人厌烦的夜晚",
-     "confusable": "boxing::拳击\nbring::带来\nbearing::方向"
+     "confusable": "boxing::拳击\nbring::带来\nbearing::方向",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-news",
@@ -3772,8 +3917,8 @@
       "新闻广播",
       "新闻节目"
      ],
-     "example_en": "I try to keep up with the latest news about developments in our industry.",
-     "example_cn": "我会努力跟上行业发展的最新动态。",
+     "example_en": "I try to keep up with the latest news about developments in our industry.\nGood news travels fast.\nI have some news for you.",
+     "example_cn": "我会努力跟上行业发展的最新动态。\n好消息传得快。\n我有些消息要告诉你。",
      "syllable": "news",
      "image": "media/BS-9A/images/news.webp",
      "audio_uk": "",
@@ -3784,7 +3929,8 @@
      ],
      "source": "baicizhan",
      "collocation": "be bad news for sb./sth.::对…不利；会带来麻烦\nbreak the exciting news::透露激动人心的消息",
-     "confusable": "stew::炖\ndew::水珠\nhew::砍伐"
+     "confusable": "stew::炖\ndew::水珠\nhew::砍伐",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-death",
@@ -3797,8 +3943,8 @@
       "死神",
       "毁灭"
      ],
-     "example_en": "Mr. Egg is crying over the death of his friend.",
-     "example_cn": "蛋先生为他朋友的死而哭泣。",
+     "example_en": "Mr. Egg is crying over the death of his friend.\nThe old tree's death made us sad.\nHe was sad about the cat's death.",
+     "example_cn": "蛋先生为他朋友的死而哭泣。\n老树死去让我们难过。\n这只猫的死让他很伤心。",
      "syllable": "death",
      "image": "media/BS-9A/images/death.webp",
      "audio_uk": "",
@@ -3811,7 +3957,8 @@
      "source": "baicizhan",
      "form": "deaths::复数",
      "collocation": "at death's door::命在旦夕；生命垂危\ndeath by natural causes::自然死亡",
-     "confusable": "dearth::缺乏\ndepth::深度\nbreath::呼吸"
+     "confusable": "dearth::缺乏\ndepth::深度\nbreath::呼吸",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-price",
@@ -3824,8 +3971,8 @@
       "代价",
       "投注赔率"
      ],
-     "example_en": "I like to go shopping during sales when the prices are low.",
-     "example_cn": "我喜欢在打折的时候去买东西，那个时候价格很便宜。",
+     "example_en": "I like to go shopping during sales when the prices are low.\nThe price is too high.\nWhat is the price of this bag?",
+     "example_cn": "我喜欢在打折的时候去买东西，那个时候价格很便宜。\n价格太高了。\n这个包多少钱？",
      "syllable": "Price",
      "image": "media/BS-9A/images/price.webp",
      "audio_uk": "",
@@ -3838,7 +3985,8 @@
      "source": "baicizhan",
      "form": "pricing::现在分词\npriced::过去分词\npriced::过去式\nprices::第三人称单数",
      "collocation": "at any price::不惜任何代价；无论如何\nat a price::以高价；要付出代价\npay the full price::支付全额价格",
-     "confusable": "prince::王子\nprick::扎\npride::自豪"
+     "confusable": "prince::王子\nprick::扎\npride::自豪",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-natural",
@@ -3851,8 +3999,8 @@
       "正常的",
       "天赋的"
      ],
-     "example_en": "There are more green trees in the natural environment than in the urban environment.",
-     "example_cn": "自然环境中的绿树比城市环境中的多。",
+     "example_en": "There are more green trees in the natural environment than in the urban environment.\nThis is natural honey.\nIt is natural to feel tired.",
+     "example_cn": "自然环境中的绿树比城市环境中的多。\n这是天然蜂蜜。\n感到累是很自然的。",
      "syllable": "nat-ur-al",
      "image": "media/BS-9A/images/natural.webp",
      "audio_uk": "",
@@ -3865,7 +4013,8 @@
      "source": "baicizhan",
      "form": "naturals::复数",
      "collocation": "it is natural that::…是自然的；…是意料之中的",
-     "confusable": "neural::神经系统的\nnautical::航海的\nlateral::侧面的"
+     "confusable": "neural::神经系统的\nnautical::航海的\nlateral::侧面的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-copy",
@@ -3878,8 +4027,8 @@
       "抄写",
       "抄袭"
      ],
-     "example_en": "The book sold 20,000 copies within two weeks.",
-     "example_cn": "这本书在两周内销售2万册。",
+     "example_en": "The book sold 20,000 copies within two weeks.\nCopy the words, please.\nDo not copy others' homework.",
+     "example_cn": "这本书在两周内销售2万册。\n请抄写这些单词。\n不要抄别人的作业。",
      "syllable": "copy",
      "image": "media/BS-9A/images/copy.webp",
      "audio_uk": "",
@@ -3892,7 +4041,8 @@
      "source": "baicizhan",
      "form": "copying::现在分词\ncopied::过去分词\ncopied::过去式\ncopies::第三人称单数",
      "collocation": "copy from sb.::在考试中抄袭\ncopy off sb.::作弊",
-     "confusable": "cope::处理\ncop::【口语】警察\ncosy::温暖而舒适的"
+     "confusable": "cope::处理\ncop::【口语】警察\ncosy::温暖而舒适的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fisherman",
@@ -3903,8 +4053,8 @@
      "cn": [
       "渔民，垂钓者"
      ],
-     "example_en": "The fisherman hoped that his net would be full of fish.",
-     "example_cn": "渔夫希望他的渔网满是鱼。",
+     "example_en": "The fisherman hoped that his net would be full of fish.\nThe fisherman caught a big fish.\nFishermen go to sea early.",
+     "example_cn": "渔夫希望他的渔网满是鱼。\n渔夫钓到一条大鱼。\n渔民很早就出海。",
      "syllable": "fish-er-man",
      "image": "media/BS-9A/images/fisherman.webp",
      "audio_uk": "",
@@ -3916,7 +4066,8 @@
      "source": "baicizhan",
      "form": "fishermen::复数",
      "collocation": "fisherman's hat::渔夫帽\nfisherman's wharf::渔人码头\nfisherman's boat::渔船",
-     "confusable": "furniture::家具\nfissure::裂缝\nsuperman::超人"
+     "confusable": "furniture::家具\nfissure::裂缝\nsuperman::超人",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-position",
@@ -3929,8 +4080,8 @@
       "安置",
       "姿势"
      ],
-     "example_en": "He changes the position of the sofa according to seasons.",
-     "example_cn": "他会根据季节的变化来更换沙发的位置。",
+     "example_en": "He changes the position of the sofa according to seasons.\nPut the box in this position.\nHe sat in a good position.",
+     "example_cn": "他会根据季节的变化来更换沙发的位置。\n把箱子放在这个位置。\n他坐在一个好位置上。",
      "syllable": "po-si-tion",
      "image": "media/BS-9A/images/position.webp",
      "audio_uk": "",
@@ -3943,7 +4094,8 @@
      "source": "baicizhan",
      "form": "positioning::现在分词\npositioned::过去分词\npositioned::过去式\npositions::第三人称单数",
      "collocation": "position on sth.::对某事的观点；态度；立场\nin position::就位；在正确位置；在原位",
-     "confusable": "penetration::渗透\npetition::请愿书\npositive::积极的"
+     "confusable": "penetration::渗透\npetition::请愿书\npositive::积极的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-power",
@@ -3956,8 +4108,8 @@
       "提供动力",
       "使迅猛移动"
      ],
-     "example_en": "He has great power to lift such a heavy barbell.",
-     "example_cn": "他力气很大，能举起如此重的杠铃。",
+     "example_en": "He has great power to lift such a heavy barbell.\nThe car needs more power.\nWater power makes electricity.",
+     "example_cn": "他力气很大，能举起如此重的杠铃。\n这辆车需要更多动力。\n水力发电。",
      "syllable": "pow-er",
      "image": "media/BS-9A/images/power.webp",
      "audio_uk": "",
@@ -3970,7 +4122,8 @@
      "source": "baicizhan",
      "form": "powering::现在分词\npowered::过去分词\npowered::过去式\npowers::第三人称单数",
      "collocation": "power on::开机；通电启动\npower over sb./sth.::对某人/某物的控制力；支配力\nthe powers that be::当权者；权力机构",
-     "confusable": "tower::塔\nlower::降低\npowder::粉末"
+     "confusable": "tower::塔\nlower::降低\npowder::粉末",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-flag",
@@ -3983,8 +4136,8 @@
       "标示",
       "疲乏"
      ],
-     "example_en": "There are many flags flying in the air.",
-     "example_cn": "许多旗帜在空中飘扬。",
+     "example_en": "There are many flags flying in the air.\nThe flag is red.\nWe put up a flag on the wall.",
+     "example_cn": "许多旗帜在空中飘扬。\n旗子是红色的。\n我们在墙上挂了一面旗。",
      "syllable": "flag",
      "image": "media/BS-9A/images/flag.webp",
      "audio_uk": "",
@@ -3997,7 +4150,8 @@
      "source": "baicizhan",
      "form": "flagging::现在分词\nflagged::过去分词\nflagged::过去式\nflags::第三人称单数",
      "collocation": "raise the national flag::升起国旗",
-     "confusable": "flat::平坦的\nflax::亚麻\nflap::拍打"
+     "confusable": "flat::平坦的\nflax::亚麻\nflap::拍打",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-borrow",
@@ -4010,8 +4164,8 @@
       "借位",
       "借用"
      ],
-     "example_en": "He borrowed money from his friend and promised to pay it back next week.",
-     "example_cn": "他向朋友借了钱并承诺下周还。",
+     "example_en": "He borrowed money from his friend and promised to pay it back next week.\nMay I borrow your pen?\nHe borrowed a book from me.",
+     "example_cn": "他向朋友借了钱并承诺下周还。\n我可以借你的笔吗？\n他向我借了一本书。",
      "syllable": "bor-row",
      "image": "media/BS-9A/images/borrow.webp",
      "audio_uk": "",
@@ -4022,7 +4176,8 @@
      ],
      "source": "baicizhan",
      "form": "borrowing::现在分词\nborrowed::过去分词\nborrowed::过去式\nborrows::第三人称单数",
-     "confusable": "sorrow::伤心事\nburrow::藏身处\nbarrow::搬运架"
+     "confusable": "sorrow::伤心事\nburrow::藏身处\nbarrow::搬运架",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-necessary",
@@ -4035,8 +4190,8 @@
       "必需品（仅限复数形式）",
       "钱"
      ],
-     "example_en": "A boat is necessary to get across the river.",
-     "example_cn": "要过河就得有船。",
+     "example_en": "A boat is necessary to get across the river.\nWater is necessary for life.\nIt is necessary to sleep well.",
+     "example_cn": "要过河就得有船。\n水对生命是必需的。\n睡好觉是必要的。",
      "syllable": "nec-es-sary",
      "image": "media/BS-9A/images/necessary.webp",
      "audio_uk": "",
@@ -4049,7 +4204,8 @@
      "source": "baicizhan",
      "form": "necessaries::复数",
      "collocation": "a necessary evil::无法避免的坏事；不得已的事",
-     "confusable": "nebulous::朦胧的\nemissary::代理\ncommissary::（政府的）代表，委员"
+     "confusable": "nebulous::朦胧的\nemissary::代理\ncommissary::（政府的）代表，委员",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-skateboard",
@@ -4061,8 +4217,8 @@
       "滑板",
       "滑滑板"
      ],
-     "example_en": "Riding a skateboard is a cool way to travel.",
-     "example_cn": "滑滑板出行是很酷的方式。",
+     "example_en": "Riding a skateboard is a cool way to travel.\nHe rides a skateboard to school.\nThe skateboard is new.",
+     "example_cn": "滑滑板出行是很酷的方式。\n他踩滑板去上学。\n这块滑板是新的。",
      "image": "media/BS-9A/images/skateboard.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4073,7 +4229,8 @@
      "source": "baicizhan",
      "form": "skateboarding::现在分词\nskateboards::第三人称单数\nskateboards::复数",
      "collocation": "go skateboarding::去玩滑板",
-     "confusable": "scapegoat::替罪羊\nscoreboard::计分板\nsailboat::帆船"
+     "confusable": "scapegoat::替罪羊\nscoreboard::计分板\nsailboat::帆船",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-soft drink",
@@ -4084,8 +4241,8 @@
      "cn": [
       "（不含酒精的）软饮料"
      ],
-     "example_en": "Coca-cola is a soft drink.",
-     "example_cn": "可口可乐是一种不含酒精的软性饮料.",
+     "example_en": "Coca-cola is a soft drink.\nDo you want a soft drink?\nSoft drinks are sweet.",
+     "example_cn": "可口可乐是一种不含酒精的软性饮料.\n你要一杯饮料吗？\n软饮料很甜。",
      "image": "media/BS-9A/images/soft_drink.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4094,7 +4251,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "soft music::轻音乐\nsoft pillow::柔软的枕头\nstrong drink::烈性饮料"
+     "confusable": "soft music::轻音乐\nsoft pillow::柔软的枕头\nstrong drink::烈性饮料",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-west",
@@ -4107,8 +4265,8 @@
       "在遥远的西方",
       "西"
      ],
-     "example_en": "On the compass, \"W\" stands for west.",
-     "example_cn": "在指南针上，“W”代表西方。",
+     "example_en": "On the compass, \"W\" stands for west.\nThe sun sets in the west.\nMy home is in the west of the city.",
+     "example_cn": "在指南针上，“W”代表西方。\n太阳从西边落下。\n我家在城市的西部。",
      "syllable": "west",
      "image": "media/BS-9A/images/west.webp",
      "audio_uk": "",
@@ -4119,7 +4277,8 @@
      ],
      "source": "baicizhan",
      "collocation": "west of::在......以西\ngo west::向西走\nwest side::西边",
-     "confusable": "wrest::扭\nbest::最好的\nwet::湿的"
+     "confusable": "wrest::扭\nbest::最好的\nwet::湿的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-illness",
@@ -4132,8 +4291,8 @@
       "患病",
       "患病期"
      ],
-     "example_en": "He has an illness, but he still has to work.",
-     "example_cn": "他生病了，但仍然要工作。",
+     "example_en": "He has an illness, but he still has to work.\nHe was away because of illness.\nIllness kept her at home.",
+     "example_cn": "他生病了，但仍然要工作。\n他因病缺席。\n疾病让她待在家里。",
      "syllable": "ill-ness",
      "image": "media/BS-9A/images/illness.webp",
      "audio_uk": "",
@@ -4145,7 +4304,8 @@
      "source": "baicizhan",
      "form": "illnesses::复数",
      "collocation": "terminal illness::绝症；晚期疾病\nchronic illness::慢性病\nacute illness::急性疾病",
-     "confusable": "stillness::沉静\nidleness::闲散\nlioness::母狮子"
+     "confusable": "stillness::沉静\nidleness::闲散\nlioness::母狮子",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-lend",
@@ -4158,8 +4318,8 @@
       "贷款",
       "增添"
      ],
-     "example_en": "She lends her classmate a pen.",
-     "example_cn": "她借给她同学一支钢笔。",
+     "example_en": "She lends her classmate a pen.\nCan you lend me a book?\nShe lent me her bike.",
+     "example_cn": "她借给她同学一支钢笔。\n你能借我一本书吗？\n她把自行车借给了我。",
      "syllable": "lend",
      "image": "media/BS-9A/images/lend.webp",
      "audio_uk": "",
@@ -4172,7 +4332,8 @@
      "source": "baicizhan",
      "form": "lending::现在分词\nlent::过去分词\nlent::过去式\nlends::第三人称单数",
      "collocation": "lend sth. out::把某物借出；外借\nlend a helping hand::帮助；伸出援助之手\nlend an ear to sb./sth.::耐心倾听某人或某事",
-     "confusable": "blend::混合\nlens::镜头\ntend::照顾"
+     "confusable": "blend::混合\nlens::镜头\ntend::照顾",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-thought",
@@ -4185,8 +4346,8 @@
       "思想",
       "观点，意见"
      ],
-     "example_en": "He has many thoughts about his future.",
-     "example_cn": "他对自己的未来有很多想法。",
+     "example_en": "He has many thoughts about his future.\nThat is a good thought.\nHe was lost in thought.",
+     "example_cn": "他对自己的未来有很多想法。\n这是个好想法。\n他陷入了沉思。",
      "syllable": "thought",
      "image": "media/BS-9A/images/thought.webp",
      "audio_uk": "",
@@ -4199,7 +4360,8 @@
      "source": "baicizhan",
      "form": "thoughts::复数",
      "collocation": "food for thought::引人深思的想法\non second thoughts::转念一想；又一想\nwithout a second thought::不假思索地；立即",
-     "confusable": "drought::干旱\nnought::零\nthough::虽然"
+     "confusable": "drought::干旱\nnought::零\nthough::虽然",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-society",
@@ -4212,8 +4374,8 @@
       "社团",
       "社会制度"
      ],
-     "example_en": "In a modern society many people can live peacefully.",
-     "example_cn": "在现代社会中，许多人都可以和平地生活。",
+     "example_en": "In a modern society many people can live peacefully.\nWe live in a modern society.\nSchool is a small society.",
+     "example_cn": "在现代社会中，许多人都可以和平地生活。\n我们生活在现代社会。\n学校是个小社会。",
      "syllable": "so-ci-ety",
      "image": "media/BS-9A/images/society.webp",
      "audio_uk": "",
@@ -4226,7 +4388,8 @@
      "source": "baicizhan",
      "form": "societies::复数",
      "collocation": "in society::在社会上\nsociety norms::社会规范\nsociety values::社会价值观",
-     "confusable": "sobriety::清醒\nsoviet::苏维埃\nsocket::插座"
+     "confusable": "sobriety::清醒\nsoviet::苏维埃\nsocket::插座",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-hit",
@@ -4239,8 +4402,8 @@
       "命中，击中",
       "碰撞，撞击"
      ],
-     "example_en": "The car hit the pole.",
-     "example_cn": "这辆车撞到了电线杆。",
+     "example_en": "The car hit the pole.\nHe hit the ball hard.\nThe truck hit the wall.",
+     "example_cn": "这辆车撞到了电线杆。\n他用力击球。\n卡车撞到了墙。",
      "syllable": "hit",
      "image": "media/BS-9A/images/hit.webp",
      "audio_uk": "",
@@ -4252,7 +4415,8 @@
      "source": "baicizhan",
      "form": "hitting::现在分词\nhit::过去分词\nhit::过去式\nhits::第三人称单数",
      "collocation": "hit the road::出发；上路\nhit the nail on the head::说到点子上；正中要害\nhit the spot::恰到好处；正合需要",
-     "confusable": "hot::热的\nhint::作暗示\nhilt::刀把"
+     "confusable": "hot::热的\nhint::作暗示\nhilt::刀把",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-acting",
@@ -4265,8 +4429,8 @@
       "演技",
       "艺能担当"
      ],
-     "example_en": "The three kids showed a story in their acting.",
-     "example_cn": "这三个孩子用表演讲述了一个故事。",
+     "example_en": "The three kids showed a story in their acting.\nShe loves acting.\nHis acting is very natural.",
+     "example_cn": "这三个孩子用表演讲述了一个故事。\n她喜欢表演。\n他的演技很自然。",
      "syllable": "act-ing",
      "image": "media/BS-9A/images/acting.webp",
      "audio_uk": "",
@@ -4277,7 +4441,8 @@
      ],
      "source": "baicizhan",
      "collocation": "acting as sb./sth.::充当；担任；起…作用\nacting on one's own::独自行动；靠自己做\nsb.'s passion for acting::某人的表演热情",
-     "confusable": "adding::增加\nrating::评价\nparting::分手"
+     "confusable": "adding::增加\nrating::评价\nparting::分手",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-dare",
@@ -4290,8 +4455,8 @@
       "激将",
       "挑战，挑逗"
      ],
-     "example_en": "He dares to walk along the tightrope!",
-     "example_cn": "他竟然敢走钢丝！",
+     "example_en": "He dares to walk along the tightrope!\nI dare not go alone.\nDo you dare to try?",
+     "example_cn": "他竟然敢走钢丝！\n我不敢一个人去。\n你敢试试吗？",
      "syllable": "dare",
      "image": "media/BS-9A/images/dare.webp",
      "audio_uk": "",
@@ -4303,7 +4468,8 @@
      "source": "baicizhan",
      "form": "daring::现在分词\ndared::过去分词\ndared::过去式\ndares::第三人称单数",
      "collocation": "dare to do sth.::敢于做某事；胆敢做某事\ndare sb. to do sth.::激某人做某事；挑战某人做某事\ndare not do sth.::不敢做某事",
-     "confusable": "care::照顾\nbare::赤裸的\ndark::黑暗的"
+     "confusable": "care::照顾\nbare::赤裸的\ndark::黑暗的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-east",
@@ -4316,8 +4482,8 @@
       "在遥远的东方",
       "东，东方"
      ],
-     "example_en": "The sun rises in the east.",
-     "example_cn": "太阳从东边升起。",
+     "example_en": "The sun rises in the east.\nThe sun rises in the east.\nThe school is in the east of town.",
+     "example_cn": "太阳从东边升起。\n太阳从东方升起。\n学校在镇的东部。",
      "syllable": "east",
      "image": "media/BS-9A/images/east.webp",
      "audio_uk": "",
@@ -4328,7 +4494,8 @@
      ],
      "source": "baicizhan",
      "collocation": "in the east::在东部；在东方\ntravel to the east coast::去东海岸旅行",
-     "confusable": "least::最小\nbeast::野兽\nearn::挣得"
+     "confusable": "least::最小\nbeast::野兽\nearn::挣得",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-neither",
@@ -4341,8 +4508,8 @@
       "也不",
       "两个都不"
      ],
-     "example_en": "He likes neither rice nor noodles.",
-     "example_cn": "他既不喜欢米饭也不喜欢面条。",
+     "example_en": "He likes neither rice nor noodles.\nNeither answer is right.\nNeither of us was late.",
+     "example_cn": "他既不喜欢米饭也不喜欢面条。\n两个答案都不对。\n我们俩都没迟到。",
      "syllable": "nei-ther",
      "image": "media/BS-9A/images/neither.webp",
      "audio_uk": "",
@@ -4354,7 +4521,8 @@
      ],
      "source": "baicizhan",
      "collocation": "neither fish nor fowl::非驴非马；不伦不类\nneither nor::既不…也不…\nneither of sb./sth.::两者都不；二者都不是",
-     "confusable": "feather::羽毛\nslither::（蛇）滑动，滑行\nwither::（使）枯萎，（使）凋"
+     "confusable": "feather::羽毛\nslither::（蛇）滑动，滑行\nwither::（使）枯萎，（使）凋",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-work",
@@ -4367,8 +4535,8 @@
       "工作，劳动，干活",
       "运转，运行"
      ],
-     "example_en": "I love my job, so I work very hard.",
-     "example_cn": "我爱我的工作，所以我工作很努力。",
+     "example_en": "I love my job, so I work very hard.\nI have read all his works.\nHard work brings success.",
+     "example_cn": "我爱我的工作，所以我工作很努力。\n我读过他所有的作品。\n努力带来成功。",
      "syllable": "work",
      "image": "media/BS-9A/images/work.webp",
      "audio_uk": "",
@@ -4380,7 +4548,8 @@
      "source": "baicizhan",
      "form": "working::现在分词\nworked::过去分词\nworked::过去式\nworks::第三人称单数",
      "collocation": "work on sth.::致力于；处理；对…起作用\nwork for sb./sth.::受雇于；为…工作\nwork with sb./sth.::与…共事；与…合作；使用",
-     "confusable": "word::字\nworn::用旧的\nworm::虫"
+     "confusable": "word::字\nworn::用旧的\nworm::虫",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-final",
@@ -4393,8 +4562,8 @@
       "最后的",
       "最终的"
      ],
-     "example_en": "The competition is in its final stage.",
-     "example_cn": "比赛进入了最后阶段。",
+     "example_en": "The competition is in its final stage.\nThis is the final test.\nWe won the final game.",
+     "example_cn": "比赛进入了最后阶段。\n这是最后一次考试。\n我们赢了决赛。",
      "syllable": "fi-nal",
      "image": "media/BS-9A/images/final.webp",
      "audio_uk": "",
@@ -4407,7 +4576,8 @@
      "source": "baicizhan",
      "form": "finals::复数",
      "collocation": "the final straw::使人终于无法忍受的最后一件事\nfinal exam::期末考试",
-     "confusable": "spinal::脊柱的\nfinancial::金融的\nfinely::细小地"
+     "confusable": "spinal::脊柱的\nfinancial::金融的\nfinely::细小地",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-deal",
@@ -4420,8 +4590,8 @@
       "处理，应对",
       "发"
      ],
-     "example_en": "The police came to deal with the car crash.",
-     "example_cn": "警察来处理撞车事故了。",
+     "example_en": "The police came to deal with the car crash.\nIt is a good deal.\nWe made a deal yesterday.",
+     "example_cn": "警察来处理撞车事故了。\n这是笔好交易。\n我们昨天达成了协议。",
      "syllable": "deal",
      "image": "media/BS-9A/images/deal.webp",
      "audio_uk": "",
@@ -4434,7 +4604,8 @@
      "source": "baicizhan",
      "form": "dealing::现在分词\ndealt::过去分词\ndealt::过去式\ndeals::第三人称单数",
      "collocation": "deal with::处理；应对\na good deal of sth.::大量\na great deal of sth.::很多",
-     "confusable": "dead::死的\nideal::理想的\ndear::亲爱的"
+     "confusable": "dead::死的\nideal::理想的\ndear::亲爱的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-trust",
@@ -4447,8 +4618,8 @@
       "盼望，希望",
       "委托"
      ],
-     "example_en": "When you climb, you have to totally trust your climbing partner.",
-     "example_cn": "当你攀岩时，你必须完全信任你的攀岩搭档。",
+     "example_en": "When you climb, you have to totally trust your climbing partner.\nI trust my friends.\nYou can trust him.",
+     "example_cn": "当你攀岩时，你必须完全信任你的攀岩搭档。\n我信任我的朋友。\n你可以相信他。",
      "syllable": "trust",
      "image": "media/BS-9A/images/trust.webp",
      "audio_uk": "",
@@ -4460,7 +4631,8 @@
      "source": "baicizhan",
      "form": "trusting::现在分词\ntrusted::过去分词\ntrusted::过去式\ntrusts::第三人称单数",
      "collocation": "on trust::凭信任地；不加考察地\nplace one's trust in sb.::信任某人",
-     "confusable": "thrust::猛冲\nthirst::渴\ntruss::捆"
+     "confusable": "thrust::猛冲\nthirst::渴\ntruss::捆",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-truth",
@@ -4473,8 +4645,8 @@
       "真实性",
       "真理"
      ],
-     "example_en": "The truth is that the \"Batman\" is actually just the cat's shadow.",
-     "example_cn": "真相是这个“蝙蝠侠”只是这只猫的影子。",
+     "example_en": "The truth is that the \"Batman\" is actually just the cat's shadow.\nTell me the truth, please.\nThe truth is hard to say.",
+     "example_cn": "真相是这个“蝙蝠侠”只是这只猫的影子。\n请告诉我实情。\n真话很难说出口。",
      "syllable": "truth",
      "image": "media/BS-9A/images/truth.webp",
      "audio_uk": "",
@@ -4487,7 +4659,8 @@
      "source": "baicizhan",
      "form": "truths::复数",
      "collocation": "the moment of truth::关键时刻；最终见分晓的时刻\ntruth be told::说实话；坦白说\nin truth::事实上；实际上",
-     "confusable": "trust::信任\nsouth::南方\nmouth::嘴"
+     "confusable": "trust::信任\nsouth::南方\nmouth::嘴",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-rock",
@@ -4500,8 +4673,8 @@
       "摇晃",
       "震动"
      ],
-     "example_en": "There were many large rocks on the seashore.",
-     "example_cn": "海边有许多大块的岩石。",
+     "example_en": "There were many large rocks on the seashore.\nThe rock is heavy.\nThe boat rocks on the water.",
+     "example_cn": "海边有许多大块的岩石。\n这块石头很重。\n船在水上摇晃。",
      "syllable": "rock",
      "image": "media/BS-9A/images/rock.webp",
      "audio_uk": "",
@@ -4513,7 +4686,8 @@
      "source": "baicizhan",
      "form": "rocking::现在分词\nrocked::过去分词\nrocked::过去式\nrocks::第三人称单数",
      "collocation": "rock and roll::摇滚乐\nrock the boat::惹麻烦；破坏现状",
-     "confusable": "rack::挂架\nlock::锁上\nmock::嘲笑"
+     "confusable": "rack::挂架\nlock::锁上\nmock::嘲笑",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-prison",
@@ -4526,8 +4700,8 @@
       "监禁",
       "收监"
      ],
-     "example_en": "This prison has been abandoned for many years.",
-     "example_cn": "这座监狱已被废弃多年了。",
+     "example_en": "This prison has been abandoned for many years.\nThe thief was sent to prison.\nThe prison is old.",
+     "example_cn": "这座监狱已被废弃多年了。\n小偷被送进了监狱。\n这座监狱很旧。",
      "syllable": "prison",
      "image": "media/BS-9A/images/prison.webp",
      "audio_uk": "",
@@ -4540,7 +4714,8 @@
      "source": "baicizhan",
      "form": "prisoning::现在分词\nprisoned::过去分词\nprisoned::过去式\nprisons::第三人称单数",
      "collocation": "out of prison::出狱；不在监狱里\nbe in prison::在坐牢；在服刑\ngo to prison::入狱；被判入狱",
-     "confusable": "poison::毒死\nunison::一致\npolish::磨光"
+     "confusable": "poison::毒死\nunison::一致\npolish::磨光",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-seat",
@@ -4553,8 +4728,8 @@
       "所在地",
       "席位，职位"
      ],
-     "example_en": "There are many seats in this cinema.",
-     "example_cn": "这家电影院有很多座位。",
+     "example_en": "There are many seats in this cinema.\nTake your seat, please.\nThis seat is by the window.",
+     "example_cn": "这家电影院有很多座位。\n请坐。\n这个座位靠窗。",
      "syllable": "seat",
      "image": "media/BS-9A/images/seat.webp",
      "audio_uk": "",
@@ -4567,7 +4742,8 @@
      "source": "baicizhan",
      "form": "seating::现在分词\nseated::过去分词\nseated::过去式\nseats::第三人称单数",
      "collocation": "be in the driving seat::处于主导地位；掌控局面\nseat oneself::就座；坐下\ntake a back seat::退居二线",
-     "confusable": "sweat::汗水\nheat::高温\nseal::封"
+     "confusable": "sweat::汗水\nheat::高温\nseal::封",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-boss",
@@ -4580,8 +4756,8 @@
       "指挥",
       "发号施令"
      ],
-     "example_en": "Tom always likes bossing people about.",
-     "example_cn": "汤姆总是喜欢对人发号施令。",
+     "example_en": "Tom always likes bossing people about.\nMy boss is strict.\nThe boss called a meeting.",
+     "example_cn": "汤姆总是喜欢对人发号施令。\n我老板很严格。\n老板召集了会议。",
      "syllable": "boss",
      "image": "media/BS-9A/images/boss.webp",
      "audio_uk": "",
@@ -4593,7 +4769,8 @@
      "source": "baicizhan",
      "form": "bossing::现在分词\nbossed::过去分词\nbossed::过去式\nbosses::第三人称单数",
      "collocation": "show sb. who's boss::让某人知道谁说了算\nthe boss of the company::公司老板\nanswer to the boss::向老板汇报",
-     "confusable": "loss::失败\nmoss::苔藓\nbass::低音电吉他"
+     "confusable": "loss::失败\nmoss::苔藓\nbass::低音电吉他",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-joke",
@@ -4606,8 +4783,8 @@
       "讲笑话，开玩笑",
       "说着玩"
      ],
-     "example_en": "It's an old joke, but every time I hear it, I can't stop laughing!",
-     "example_cn": "这是个老笑话了，但每次听到它，我还是笑得停不下来。",
+     "example_en": "It's an old joke, but every time I hear it, I can't stop laughing!\nHe told a funny joke.\nDo not joke about that.",
+     "example_cn": "这是个老笑话了，但每次听到它，我还是笑得停不下来。\n他讲了个好笑的笑话。\n别拿那事开玩笑。",
      "syllable": "joke",
      "image": "media/BS-9A/images/joke.webp",
      "audio_uk": "",
@@ -4619,7 +4796,8 @@
      "source": "baicizhan",
      "form": "joking::现在分词\njoked::过去分词\njoked::过去式\njokes::第三人称单数",
      "collocation": "make a joke of sth.::把某事当笑话；拿某事开玩笑\ntake a joke::经得起玩笑；开得起玩笑\nbe no joke::不是轻而易举的事；绝非儿戏",
-     "confusable": "poke::戳\nsmoke::烟\njockey::赛马的骑师"
+     "confusable": "poke::戳\nsmoke::烟\njockey::赛马的骑师",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-pronunciation",
@@ -4631,8 +4809,8 @@
       "发音",
       "发音方法"
      ],
-     "example_en": "These different mouth shapes can help us practice our pronunciation.",
-     "example_cn": "这些不同的嘴型能够帮助我们练习发音。",
+     "example_en": "These different mouth shapes can help us practice our pronunciation.\nHer pronunciation is good.\nPractise your pronunciation daily.",
+     "example_cn": "这些不同的嘴型能够帮助我们练习发音。\n她的发音很好。\n每天练习发音。",
      "syllable": "pro-nun-ci-a-tion",
      "image": "media/BS-9A/images/pronunciation.webp",
      "audio_uk": "",
@@ -4645,7 +4823,8 @@
      "source": "baicizhan",
      "form": "pronunciations::复数",
      "collocation": "correct pronunciation::正确发音\npronunciation guide::发音指南；读音指南",
-     "confusable": "renunciation::放弃\nprovocation::挑衅\nproduction::生产"
+     "confusable": "renunciation::放弃\nprovocation::挑衅\nproduction::生产",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-miss",
@@ -4658,8 +4837,8 @@
       "错过",
       "未击中，未投中"
      ],
-     "example_en": "All my shots missed the target.",
-     "example_cn": "我每发射击都错过了目标。",
+     "example_en": "All my shots missed the target.\nI miss my grandma.\nI missed the bus this morning.",
+     "example_cn": "我每发射击都错过了目标。\n我想念我奶奶。\n今天早上我错过了公交。",
      "syllable": "miss",
      "image": "media/BS-9A/images/miss.webp",
      "audio_uk": "",
@@ -4671,7 +4850,8 @@
      "source": "baicizhan",
      "form": "missing::现在分词\nmissed::过去分词\nmissed::过去式\nmisses::第三人称单数",
      "collocation": "give sb./sth. a miss::不做；不吃；回避\nmiss the mark::未达目的；没猜中；没做到位\nmiss one's guess::猜错；弄错；判断失误",
-     "confusable": "amiss::有毛病的\nmist::薄雾\nmoss::苔藓"
+     "confusable": "amiss::有毛病的\nmist::薄雾\nmoss::苔藓",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-as long as",
@@ -4683,8 +4863,8 @@
       "只要",
       "只要，既然"
      ],
-     "example_en": "This dying flower can be saved, as long as you give it enough water.",
-     "example_cn": "只要你给它足够的水，这朵枯萎的花就能被救活。",
+     "example_en": "This dying flower can be saved, as long as you give it enough water.\nAs long as you try, you can do it.\nStay as long as you like.",
+     "example_cn": "只要你给它足够的水，这朵枯萎的花就能被救活。\n只要你试，就能做到。\n你想待多久就待多久。",
      "image": "media/BS-9A/images/as_long_as.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4693,7 +4873,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "as well as::也\nas soon as::一……就……\nas good as::几乎等于"
+     "confusable": "as well as::也\nas soon as::一……就……\nas good as::几乎等于",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-ought to",
@@ -4705,8 +4886,8 @@
       "应该",
       "应当"
      ],
-     "example_en": "When you study, you ought to sit up straight.",
-     "example_cn": "学习时，你应该身体坐直。",
+     "example_en": "When you study, you ought to sit up straight.\nYou ought to rest.\nWe ought to help her.",
+     "example_cn": "学习时，你应该身体坐直。\n你应该休息。\n我们应该帮她。",
      "image": "media/BS-9A/images/ought_to.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4715,7 +4896,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "expect to::期待\nobject to::反对\nfight for ::为……而战"
+     "confusable": "expect to::期待\nobject to::反对\nfight for ::为……而战",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-unlucky",
@@ -4727,8 +4909,8 @@
       "不幸的",
       "不吉利的，不祥的"
      ],
-     "example_en": "He's so unlucky; it's like there's a dark cloud always following him.",
-     "example_cn": "他太不幸了，就好像乌云一直跟着他。",
+     "example_en": "He's so unlucky; it's like there's a dark cloud always following him.\nHe is unlucky today.\nThirteen is an unlucky number for some.",
+     "example_cn": "他太不幸了，就好像乌云一直跟着他。\n他今天很不走运。\n对一些人来说十三是个不吉利的数字。",
      "syllable": "un-lucky",
      "image": "media/BS-9A/images/unlucky.webp",
      "audio_uk": "",
@@ -4740,7 +4922,8 @@
      "source": "baicizhan",
      "form": "unluckier::比较级\nunluckiest::最高级",
      "collocation": "unlucky to do sth.::做某事很不走运",
-     "confusable": "uncanny::神秘的\nunlike::不像\nunlock::开启"
+     "confusable": "uncanny::神秘的\nunlike::不像\nunlock::开启",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-chair",
@@ -4753,8 +4936,8 @@
       "担任主席",
       "把…以坐姿高高抬起"
      ],
-     "example_en": "Sitting in the dentist's chair always fills me with fear.",
-     "example_cn": "坐在牙医的椅子上总是让我充满了恐惧。",
+     "example_en": "Sitting in the dentist's chair always fills me with fear.\nSit on the chair, please.\nThe chair is broken.",
+     "example_cn": "坐在牙医的椅子上总是让我充满了恐惧。\n请坐在椅子上。\n这把椅子坏了。",
      "syllable": "chair",
      "image": "media/BS-9A/images/chair.webp",
      "audio_uk": "",
@@ -4767,7 +4950,8 @@
      "source": "baicizhan",
      "form": "chairing::现在分词\nchaired::过去分词\nchaired::过去式\nchairs::第三人称单数",
      "collocation": "chair of sth.::（主持会议或委员会的）主席\nin the chair::担任主席；主持会议\nsit on the wooden chair::坐在木制椅子上",
-     "confusable": "chain::一系列\nchoir::（教会的）歌唱队，唱\nchar::炭"
+     "confusable": "chain::一系列\nchoir::（教会的）歌唱队，唱\nchar::炭",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-indeed",
@@ -4780,8 +4964,8 @@
       "确实",
       "是呀"
      ],
-     "example_en": "My coworkers told me that I did a good job indeed.",
-     "example_cn": "我的同事告诉我真的干得不错！",
+     "example_en": "My coworkers told me that I did a good job indeed.\nIt is indeed very cold.\nHe is indeed a good boy.",
+     "example_cn": "我的同事告诉我真的干得不错！\n确实非常冷。\n他确实是个好孩子。",
      "syllable": "in-deed",
      "image": "media/BS-9A/images/indeed.webp",
      "audio_uk": "",
@@ -4793,7 +4977,8 @@
      ],
      "source": "baicizhan",
      "collocation": "indeed not::确实不是\nvery much indeed::确实非常",
-     "confusable": "intend::打算\nindent::缩进\nindex::索引"
+     "confusable": "intend::打算\nindent::缩进\nindex::索引",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-after all",
@@ -4804,8 +4989,8 @@
      "cn": [
       "毕竟，终究"
      ],
-     "example_en": "He is just a little dog after all, so stop blaming him.",
-     "example_cn": "别再骂它了，毕竟它只是个小狗啊。",
+     "example_en": "He is just a little dog after all, so stop blaming him.\nAfter all, we are friends.\nDo not be sad; after all, it is only a game.",
+     "example_cn": "别再骂它了，毕竟它只是个小狗啊。\n毕竟我们是朋友。\n别难过，毕竟这只是游戏。",
      "image": "media/BS-9A/images/after_all.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4815,7 +5000,8 @@
       "ZK"
      ],
      "source": "baicizhan",
-     "confusable": "above all::尤其是\nall out::全力以赴\nall over::到处"
+     "confusable": "above all::尤其是\nall out::全力以赴\nall over::到处",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-anyway",
@@ -4828,8 +5014,8 @@
       "无论如何",
       "总之"
      ],
-     "example_en": "It doesn't matter; they all go to the same place anyway.",
-     "example_cn": "没关系，所有路无论如何都通向一个地方。",
+     "example_en": "It doesn't matter; they all go to the same place anyway.\nAnyway, thanks for your help.\nIt is going to rain, but I will go anyway.",
+     "example_cn": "没关系，所有路无论如何都通向一个地方。\n不管怎样，谢谢你的帮助。\n要下雨了，但我无论如何都要去。",
      "syllable": "any-way",
      "image": "media/BS-9A/images/anyway.webp",
      "audio_uk": "",
@@ -4840,7 +5026,8 @@
      ],
      "source": "baicizhan",
      "collocation": "get back to work anyway::无论如何都回去工作\nfinish it up anyway::无论如何都要完成它",
-     "confusable": "anywhere::无论何处\nrunaway::逃跑的\nanyhow::随便地"
+     "confusable": "anywhere::无论何处\nrunaway::逃跑的\nanyhow::随便地",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-moving",
@@ -4853,8 +5040,8 @@
       "运动的",
       "促动的"
      ],
-     "example_en": "We just bought a new home, and we are moving in.",
-     "example_cn": "我们刚刚买了新房子，正要搬进去。",
+     "example_en": "We just bought a new home, and we are moving in.\nThe film is very moving.\nIt was a moving story.",
+     "example_cn": "我们刚刚买了新房子，正要搬进去。\n这部电影很感人。\n这是个感人的故事。",
      "syllable": "mov-ing",
      "image": "media/BS-9A/images/moving.webp",
      "audio_uk": "",
@@ -4865,7 +5052,8 @@
      ],
      "source": "baicizhan",
      "collocation": "moving story::感人的故事\nmoving house::搬家\nwatch a moving movie::看一部感人的电影",
-     "confusable": "morning::早晨\nliving::生活方式\nsaving::（复数）储蓄金，存款"
+     "confusable": "morning::早晨\nliving::生活方式\nsaving::（复数）储蓄金，存款",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-educational",
@@ -4878,8 +5066,8 @@
       "有教育意义的",
       "起教育作用的"
      ],
-     "example_en": "Learning is an educational process.",
-     "example_cn": "学习是种教育过程。",
+     "example_en": "Learning is an educational process.\nThe game is educational.\nWe watched an educational show.",
+     "example_cn": "学习是种教育过程。\n这个游戏有教育意义。\n我们看了一个教育节目。",
      "syllable": "e-du-ca-tion-al",
      "image": "media/BS-9A/images/educational.webp",
      "audio_uk": "",
@@ -4890,7 +5078,8 @@
      ],
      "source": "baicizhan",
      "collocation": "educational system::教育体系；教育制度",
-     "confusable": "vocational::职业的\nsensational::轰动性的\noperational::操作的"
+     "confusable": "vocational::职业的\nsensational::轰动性的\noperational::操作的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-fairy tale",
@@ -4903,8 +5092,8 @@
       "神话故事",
       "童话"
      ],
-     "example_en": "There are many famous fairy tales such as Snow White, Sleeping Beauty, and Cinderella.",
-     "example_cn": "《白雪公主》《睡美人》和《灰姑娘》都是著名的童话故事。",
+     "example_en": "There are many famous fairy tales such as Snow White, Sleeping Beauty, and Cinderella.\nMy mother tells me a fairy tale.\nThis is a famous fairy tale.",
+     "example_cn": "《白雪公主》《睡美人》和《灰姑娘》都是著名的童话故事。\n妈妈给我讲童话。\n这是个有名的童话。",
      "image": "media/BS-9A/images/fairy_tale.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4913,7 +5102,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "fair trade::公平贸易\nfairy land::仙境\nfair trial::公正审判"
+     "confusable": "fair trade::公平贸易\nfairy land::仙境\nfair trial::公正审判",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-take turns",
@@ -4924,8 +5114,8 @@
      "cn": [
       "轮流；依次"
      ],
-     "example_en": "Each player takes turns moving their pieces in chess.",
-     "example_cn": "下棋时每个棋手轮流挪动棋子。",
+     "example_en": "Each player takes turns moving their pieces in chess.\nWe take turns to read.\nPlease take turns in line.",
+     "example_cn": "下棋时每个棋手轮流挪动棋子。\n我们轮流朗读。\n排队时请依次来。",
      "image": "media/BS-9A/images/take_turns.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4934,7 +5124,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "take risks::冒险\ntake care::保重\ntake out::取出"
+     "confusable": "take risks::冒险\ntake care::保重\ntake out::取出",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-austria",
@@ -4945,8 +5136,8 @@
      "cn": [
       "奥地利"
      ],
-     "example_en": "Mozart is definitely the most famous composer born in Austria.",
-     "example_cn": "莫扎特绝对是奥地利最有名的作曲家。",
+     "example_en": "Mozart is definitely the most famous composer born in Austria.\nAustria is in Europe.\nShe comes from Austria.",
+     "example_cn": "莫扎特绝对是奥地利最有名的作曲家。\n奥地利在欧洲。\n她来自奥地利。",
      "image": "media/BS-9A/images/austria.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4956,7 +5147,8 @@
      ],
      "source": "baicizhan",
      "collocation": "visit Austria::访问奥地利\nAustria and Hungary::奥地利和匈牙利",
-     "confusable": "austerity::节俭\naustere::简朴的\nAfrica::非洲"
+     "confusable": "austerity::节俭\naustere::简朴的\nAfrica::非洲",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-to one's surprise",
@@ -4967,8 +5159,8 @@
      "cn": [
       "令某人吃惊的是"
      ],
-     "example_en": "To my surprise, he didn't forget about our anniversary after all.",
-     "example_cn": "令我吃惊的是，他完全没有忘记我们的周年日。",
+     "example_en": "To my surprise, he didn't forget about our anniversary after all.\nTo my surprise, he came.\nTo our surprise, it snowed.",
+     "example_cn": "令我吃惊的是，他完全没有忘记我们的周年日。\n令我吃惊的是，他来了。\n让我们吃惊的是，下雪了。",
      "image": "media/BS-9A/images/to_one's_surprise.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -4977,7 +5169,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "at one's leisure::有空时\non one's guard::警惕\non one's mind::在某人心里"
+     "confusable": "at one's leisure::有空时\non one's guard::警惕\non one's mind::在某人心里",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-mostly",
@@ -4989,8 +5182,8 @@
       "主要地",
       "通常"
      ],
-     "example_en": "The cake is mostly made of cream.",
-     "example_cn": "这个蛋糕大部分是奶油做的。",
+     "example_en": "The cake is mostly made of cream.\nThe class is mostly girls.\nHe is mostly at home.",
+     "example_cn": "这个蛋糕大部分是奶油做的。\n这个班大多是女生。\n他大多在家。",
      "syllable": "most-ly",
      "image": "media/BS-9A/images/mostly.webp",
      "audio_uk": "",
@@ -5002,7 +5195,8 @@
      ],
      "source": "baicizhan",
      "collocation": "mostly cloudy::满云密布",
-     "confusable": "monthly::每月的\nfirstly::首先\ncostly::昂贵的"
+     "confusable": "monthly::每月的\nfirstly::首先\ncostly::昂贵的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-make fun of",
@@ -5013,8 +5207,8 @@
      "cn": [
       "嘲笑，取笑，拿......开玩笑；嘲弄"
      ],
-     "example_en": "I don't know why my colleague always makes fun of me!",
-     "example_cn": "我真是不明白为什么我的同事总是取笑我！",
+     "example_en": "I don't know why my colleague always makes fun of me!\nDo not make fun of others.\nThey made fun of his hat.",
+     "example_cn": "我真是不明白为什么我的同事总是取笑我！\n不要取笑别人。\n他们取笑他的帽子。",
      "image": "media/BS-9A/images/make_fun_of.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5023,7 +5217,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "make up of::由……组成\nmake sense of::了解...的意义\nmake up for::补偿"
+     "confusable": "make up of::由……组成\nmake sense of::了解...的意义\nmake up for::补偿",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-in addition",
@@ -5035,8 +5230,8 @@
       "除此之外，另外",
       "此外，另外"
      ],
-     "example_en": "He was a great boyfriend. In addition, he knew first aid.",
-     "example_cn": "他是一个优秀的男朋友。除此之外，他还知道急救知识。",
+     "example_en": "He was a great boyfriend. In addition, he knew first aid.\nIn addition, we need a map.\nHe sings in addition to dancing.",
+     "example_cn": "他是一个优秀的男朋友。除此之外，他还知道急救知识。\n另外，我们需要一张地图。\n他除了跳舞还会唱歌。",
      "image": "media/BS-9A/images/in_addition.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5045,7 +5240,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "in common::相同的\nin advance::提前\non average::平均"
+     "confusable": "in common::相同的\nin advance::提前\non average::平均",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-keep in touch",
@@ -5056,8 +5252,8 @@
      "cn": [
       "与…保持联系"
      ],
-     "example_en": "We keep in touch through mobile phones.",
-     "example_cn": "我们通过手机互相联系。",
+     "example_en": "We keep in touch through mobile phones.\nLet's keep in touch.\nWe keep in touch by phone.",
+     "example_cn": "我们通过手机互相联系。\n我们保持联系吧。\n我们用电话保持联系。",
      "image": "media/BS-9A/images/keep_in_touch.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5066,7 +5262,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "keep in storage::贮存\nkeep in check::阻止\nkeep watch::留心"
+     "confusable": "keep in storage::贮存\nkeep in check::阻止\nkeep watch::留心",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-from then on",
@@ -5077,8 +5274,8 @@
      "cn": [
       "从那时起"
      ],
-     "example_en": "It was his 18th birthday, from then on the British boy could drink beer.",
-     "example_cn": "那是他18岁的生日，从那时起这个英国男孩就可以喝酒了。",
+     "example_en": "It was his 18th birthday, from then on the British boy could drink beer.\nFrom then on, he was careful.\nFrom then on they were friends.",
+     "example_cn": "那是他18岁的生日，从那时起这个英国男孩就可以喝酒了。\n从那时起，他就很小心了。\n从那时起他们成了朋友。",
      "image": "media/BS-9A/images/from_then_on.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5087,7 +5284,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "from now on::从今以后\nnow and then::时而\nfrom the outset::从一开始"
+     "confusable": "from now on::从今以后\nnow and then::时而\nfrom the outset::从一开始",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-shut down",
@@ -5100,8 +5298,8 @@
       "关闭，（使）停工",
       "关机"
      ],
-     "example_en": "Due to the severe pollution, the government had to shut down the factory.",
-     "example_cn": "由于严重的污染，政府不得不关闭了这家工厂。",
+     "example_en": "Due to the severe pollution, the government had to shut down the factory.\nThe shop shut down last year.\nShut down the computer, please.",
+     "example_cn": "由于严重的污染，政府不得不关闭了这家工厂。\n这家店去年关门了。\n请关闭电脑。",
      "image": "media/BS-9A/images/shut_down.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5110,7 +5308,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "put down::放下\ncut down::砍倒\ncast down::沮丧"
+     "confusable": "put down::放下\ncut down::砍倒\ncast down::沮丧",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-riches",
@@ -5121,8 +5320,8 @@
      "cn": [
       "财富，丰富的资源"
      ],
-     "example_en": "An Olympic gold medal can lead to untold riches for an athlete.",
-     "example_cn": "一枚奥运金牌能给运动员带来无尽的财富。",
+     "example_en": "An Olympic gold medal can lead to untold riches for an athlete.\nHe gave up his riches.\nThe country has great riches.",
+     "example_cn": "一枚奥运金牌能给运动员带来无尽的财富。\n他放弃了财富。\n这个国家财富丰厚。",
      "image": "media/BS-9A/images/riches.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5132,7 +5331,8 @@
      ],
      "source": "baicizhan",
      "collocation": "great riches::巨大财富\nuntold riches::难以计数的财富\nfrom rags to riches::从贫穷到富有",
-     "confusable": "niches::壁龛\npitches::音高\nwitches::女巫"
+     "confusable": "niches::壁龛\npitches::音高\nwitches::女巫",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-smiling",
@@ -5144,8 +5344,8 @@
       "微笑的",
       "动词smile的现在分词形式"
      ],
-     "example_en": "Her smiling face is so cute.",
-     "example_cn": "她的笑脸很可爱。",
+     "example_en": "Her smiling face is so cute.\nThe smiling girl waved at me.\nHe kept smiling all day.",
+     "example_cn": "她的笑脸很可爱。\n那个微笑的女孩向我挥手。\n他一整天都笑着。",
      "image": "media/BS-9A/images/smiling.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5155,7 +5355,8 @@
      ],
      "source": "baicizhan",
      "collocation": "a smiling face::微笑的脸\nkeep sb.'s face smiling::保持某人的笑容\nwith a smiling face::带着笑脸",
-     "confusable": "smothering::令人窒息的\nsmelting::（冶）熔炼\nsmouldering::（情绪）郁积的"
+     "confusable": "smothering::令人窒息的\nsmelting::（冶）熔炼\nsmouldering::（情绪）郁积的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-unbeaten",
@@ -5166,8 +5367,8 @@
      "cn": [
       "未被打破的或击败的"
      ],
-     "example_en": "He's unbeaten in 20 fights.",
-     "example_cn": "他20战全胜。",
+     "example_en": "He's unbeaten in 20 fights.\nOur team is unbeaten.\nHe has an unbeaten record.",
+     "example_cn": "他20战全胜。\n我们队还没输过。\n他的纪录没被打破。",
      "image": "media/BS-9A/images/unbeaten.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5176,7 +5377,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "unbroken::未破的\nbeast::野兽\nunbending::不屈的"
+     "confusable": "unbroken::未破的\nbeast::野兽\nunbending::不屈的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-calmness",
@@ -5189,8 +5391,8 @@
       "平静",
       "宁静"
      ],
-     "example_en": "Maintaining calmness is crucial during an argument.",
-     "example_cn": "在争论中保持冷静至关重要。",
+     "example_en": "Maintaining calmness is crucial during an argument.\nHer calmness helped us.\nHe spoke with calmness.",
+     "example_cn": "在争论中保持冷静至关重要。\n她的镇静帮了我们。\n他平静地说话。",
      "image": "media/BS-9A/images/calmness.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5200,7 +5402,8 @@
      ],
      "source": "baicizhan",
      "collocation": "a sense of calmness::平静感\ninner calmness::内心平静",
-     "confusable": "darkness::黑暗\nkindness::善良\nsadness::悲伤"
+     "confusable": "darkness::黑暗\nkindness::善良\nsadness::悲伤",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-politely",
@@ -5211,8 +5414,8 @@
      "cn": [
       "礼貌地"
      ],
-     "example_en": "He always acts very politely.",
-     "example_cn": "他总是表现得很有礼貌。",
+     "example_en": "He always acts very politely.\nHe politely said no.\nAsk politely, please.",
+     "example_cn": "他总是表现得很有礼貌。\n他礼貌地拒绝了。\n请礼貌地问。",
      "image": "media/BS-9A/images/politely.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5223,7 +5426,8 @@
      ],
      "source": "baicizhan",
      "collocation": "ask politely::礼貌地询问\nspeak politely::礼貌地说话",
-     "confusable": "policy::政策\nplenty::大量\nquietly::安静地"
+     "confusable": "policy::政策\nplenty::大量\nquietly::安静地",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-broadcasting",
@@ -5236,8 +5440,8 @@
       "广播事业",
       "动词broadcast的现在分词形式"
      ],
-     "example_en": "He turned on the radio every morning to listen to the news broadcasting.",
-     "example_cn": "他每天早上都要打开收音机听新闻播报。",
+     "example_en": "He turned on the radio every morning to listen to the news broadcasting.\nThe broadcasting starts at eight.\nHe works in broadcasting.",
+     "example_cn": "他每天早上都要打开收音机听新闻播报。\n广播八点开始。\n他在广播行业工作。",
      "image": "media/BS-9A/images/broadcasting.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5247,7 +5451,8 @@
      ],
      "source": "baicizhan",
      "collocation": "public broadcasting::公共广播\nbroadcasting rights::转播权",
-     "confusable": "broaden::扩展\nbrowbeat::威逼\nbroker::以中间人等身份安排"
+     "confusable": "broaden::扩展\nbrowbeat::威逼\nbroker::以中间人等身份安排",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-posthouse",
@@ -5259,8 +5464,8 @@
       "驿站",
       "译舍"
      ],
-     "example_en": "The traveler walked into the posthouse​ to rest.",
-     "example_cn": "那位旅人走进驿站去休息。",
+     "example_en": "The traveler walked into the posthouse​ to rest.\nThe old posthouse is by the road.\nRiders rested at the posthouse.",
+     "example_cn": "那位旅人走进驿站去休息。\n老驿站就在路边。\n骑马的人在驿站休息。",
      "image": "media/BS-9A/images/posthouse.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5269,7 +5474,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "postcard::明信片\npostpone::推迟\nposture::姿势"
+     "confusable": "postcard::明信片\npostpone::推迟\nposture::姿势",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-impressed",
@@ -5281,8 +5487,8 @@
       "（对…）赞叹，钦佩，有深刻的好印象",
       "使留下印象（impress的过去式和过去分词）"
      ],
-     "example_en": "I was impressed by Lily's beautiful drawing.",
-     "example_cn": "莉莉漂亮的画让我有深刻的好印象。",
+     "example_en": "I was impressed by Lily's beautiful drawing.\nI am impressed by her work.\nThe teacher was impressed.",
+     "example_cn": "莉莉漂亮的画让我有深刻的好印象。\n我对她的作品印象深刻。\n老师很钦佩。",
      "image": "media/BS-9A/images/impressed.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5292,7 +5498,8 @@
       "ZK"
      ],
      "source": "baicizhan",
-     "confusable": "depressed::沮丧的\nimprecision::不准确\nimpeccable::无瑕疵的"
+     "confusable": "depressed::沮丧的\nimprecision::不准确\nimpeccable::无瑕疵的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-recyclable",
@@ -5303,8 +5510,8 @@
      "cn": [
       "可循环再用的，可回收利用的"
      ],
-     "example_en": "These things are recyclable, which means they can be used again after they've been already used.",
-     "example_cn": "这些是可回收利用资源，这意味着它们在被使用过后还能被重新利用。",
+     "example_en": "These things are recyclable, which means they can be used again after they've been already used.\nThis box is recyclable.\nPut recyclable things here.",
+     "example_cn": "这些是可回收利用资源，这意味着它们在被使用过后还能被重新利用。\n这个盒子可回收。\n把可回收的东西放这里。",
      "image": "media/BS-9A/images/recyclable.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5314,7 +5521,8 @@
      ],
      "source": "baicizhan",
      "collocation": "recyclable waste::可回收废物；可回收垃圾",
-     "confusable": "resistable::可抵抗的\nreversible::两面穿的\nreducible::可降低的"
+     "confusable": "resistable::可抵抗的\nreversible::两面穿的\nreducible::可降低的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-recycled",
@@ -5327,8 +5535,8 @@
       "再次应用",
       "回收利用"
      ],
-     "example_en": "Hector’s bicycle had recycled whistles.",
-     "example_cn": "赫克托耳的自行车有回收利用的汽笛。",
+     "example_en": "Hector’s bicycle had recycled whistles.\nHe wears recycled paper shoes.\nRecycled bottles become new things.",
+     "example_cn": "赫克托耳的自行车有回收利用的汽笛。\n他穿用回收纸做的鞋。\n回收的瓶子变成了新东西。",
      "image": "media/BS-9A/images/recycled.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5338,7 +5546,8 @@
      ],
      "source": "baicizhan",
      "collocation": "recycled paper::再生纸；回收纸",
-     "confusable": "rejected::被拒绝的\nrecorded::录制的\nrespond::答复"
+     "confusable": "rejected::被拒绝的\nrecorded::录制的\nrespond::答复",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-smartphone",
@@ -5349,8 +5558,8 @@
      "cn": [
       "智能手机"
      ],
-     "example_en": "Now, almost everyone has a smartphone.",
-     "example_cn": "现在，几乎人人都有智能手机。",
+     "example_en": "Now, almost everyone has a smartphone.\nShe uses a smartphone.\nMy smartphone is new.",
+     "example_cn": "现在，几乎人人都有智能手机。\n她用智能手机。\n我的智能手机是新的。",
      "image": "media/BS-9A/images/smartphone.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5360,7 +5569,8 @@
      ],
      "source": "baicizhan",
      "collocation": "use a smartphone::使用智能手机\nsmartphone app::智能手机应用\nsmartphone screen::智能手机屏幕",
-     "confusable": "saxophone::萨克斯管\nsmartweed::蓼\nsmartness::现代风格"
+     "confusable": "saxophone::萨克斯管\nsmartweed::蓼\nsmartness::现代风格",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-drive away",
@@ -5372,8 +5582,8 @@
       "赶走",
       "(把车)开走"
      ],
-     "example_en": "The green-head duck is driving away the white duck.",
-     "example_cn": "这只绿头鸭正在驱赶那只白色的鸭子。",
+     "example_en": "The green-head duck is driving away the white duck.\nThe dog drove the cat away.\nHe drove away in his car.",
+     "example_cn": "这只绿头鸭正在驱赶那只白色的鸭子。\n狗把猫赶走了。\n他开车走了。",
      "image": "media/BS-9A/images/drive_away.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5382,7 +5592,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "give away::赠送\nrun away::逃避\ntake away::拿走"
+     "confusable": "give away::赠送\nrun away::逃避\ntake away::拿走",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-get back at",
@@ -5393,8 +5604,8 @@
      "cn": [
       "报复"
      ],
-     "example_en": "She is getting back at him for destroying her sand castle.",
-     "example_cn": "她对他实行了报复，因为她的沙雕城堡被弄坏了。",
+     "example_en": "She is getting back at him for destroying her sand castle.\nHe wants to get back at them.\nDo not try to get back at your friend.",
+     "example_cn": "她对他实行了报复，因为她的沙雕城堡被弄坏了。\n他想报复他们。\n不要想着报复你的朋友。",
      "image": "media/BS-9A/images/get_back_at.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5403,7 +5614,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "look back at::回顾\nget sick of::厌烦\ncut back on::减少"
+     "confusable": "look back at::回顾\nget sick of::厌烦\ncut back on::减少",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-pocket money",
@@ -5414,8 +5626,8 @@
      "cn": [
       "零用钱"
      ],
-     "example_en": "We got some pocket money from our mom. Let's buy some snacks!",
-     "example_cn": "我们从妈妈那里得到了一些零花钱。走去买点零食！",
+     "example_en": "We got some pocket money from our mom. Let's buy some snacks!\nI save my pocket money.\nHe spends pocket money on books.",
+     "example_cn": "我们从妈妈那里得到了一些零花钱。走去买点零食！\n我把零用钱存起来。\n他把零用钱花在书上。",
      "image": "media/BS-9A/images/pocket_money.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5424,7 +5636,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "pocket watch::怀表\nfunny money::假钞\neasy money::轻松获得的钱"
+     "confusable": "pocket watch::怀表\nfunny money::假钞\neasy money::轻松获得的钱",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-save up",
@@ -5437,8 +5650,8 @@
       "储蓄",
       "贮存"
      ],
-     "example_en": "I am saving up to buy a new bicycle.",
-     "example_cn": "我正在攒钱买一辆新自行车。",
+     "example_en": "I am saving up to buy a new bicycle.\nI save up for a new bike.\nShe saved up for months.",
+     "example_cn": "我正在攒钱买一辆新自行车。\n我攒钱买新自行车。\n她攒了好几个月的钱。",
      "image": "media/BS-9A/images/save_up.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5447,7 +5660,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "save on::节省某项开支\nsave for::为……储蓄\nuse up::耗尽"
+     "confusable": "save on::节省某项开支\nsave for::为……储蓄\nuse up::耗尽",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-step-by-step",
@@ -5460,8 +5674,8 @@
       "逐步的",
       "循序渐进的"
      ],
-     "example_en": "Learning English needs a step-by-step plan.",
-     "example_cn": "学习英语需要一个按部就班的计划",
+     "example_en": "Learning English needs a step-by-step plan.\nLearn it step by step.\nThis step-by-step book is useful.",
+     "example_cn": "学习英语需要一个按部就班的计划\n一步一步地学。\n这本循序渐进的书很有用。",
      "image": "media/BS-9A/images/step_by_step.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5470,7 +5684,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "footstep::脚步\nstop::停止\nstoop::俯身"
+     "confusable": "footstep::脚步\nstop::停止\nstoop::俯身",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-non-official",
@@ -5481,8 +5696,8 @@
      "cn": [
       "非正式的"
      ],
-     "example_en": "Whenever we read news stories from a non-official website, we need to ask ourselves whether they are true or not.",
-     "example_cn": "每当我们从非官方网站读到新闻故事时，我们都需要问问自己这些新闻是不是真的。",
+     "example_en": "Whenever we read news stories from a non-official website, we need to ask ourselves whether they are true or not.\nThis is a non-official group.\nWe had a non-official talk.",
+     "example_cn": "每当我们从非官方网站读到新闻故事时，我们都需要问问自己这些新闻是不是真的。\n这是一个非官方团体。\n我们进行了一次非正式谈话。",
      "image": "media/BS-9A/images/non_official.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5491,7 +5706,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "official::官方认可的\nnon-stop::直达的\noffice::办公室"
+     "confusable": "official::官方认可的\nnon-stop::直达的\noffice::办公室",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-breaking news",
@@ -5503,8 +5719,8 @@
       "突发新闻",
       "突发新闻，爆炸消息"
      ],
-     "example_en": "The breaking news surprises all the family members.",
-     "example_cn": "这条突发新闻让全家人都感到惊讶。",
+     "example_en": "The breaking news surprises all the family members.\nBreaking news: the road is closed.\nWe watched breaking news on TV.",
+     "example_cn": "这条突发新闻让全家人都感到惊讶。\n突发新闻：道路封闭。\n我们在电视上看突发新闻。",
      "image": "media/BS-9A/images/breaking_news.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5513,7 +5729,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "braking distance::刹车距离\nbreathing space::喘息时间\nbaking soda::小苏打"
+     "confusable": "braking distance::刹车距离\nbreathing space::喘息时间\nbaking soda::小苏打",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-how come",
@@ -5526,8 +5743,8 @@
       "何以会...",
       "为什么"
      ],
-     "example_en": "\"How come I don't get anything?\"",
-     "example_cn": "“我怎么什么都没有？”",
+     "example_en": "\"How come I don't get anything?\"\nHow come you are so late?\nHow come he is not here?",
+     "example_cn": "“我怎么什么都没有？”\n你怎么这么晚？\n他怎么没来？",
      "image": "media/BS-9A/images/how_come.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5536,7 +5753,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "how much::多少\nhow long::多久\nhow far::多远"
+     "confusable": "how much::多少\nhow long::多久\nhow far::多远",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-ill-treat",
@@ -5547,8 +5765,8 @@
      "cn": [
       "虐待"
      ],
-     "example_en": "We should never ill-treat animals.",
-     "example_cn": "我们绝不应该虐待动物。",
+     "example_en": "We should never ill-treat animals.\nWe must not ill-treat animals.\nHe ill-treated the dog.",
+     "example_cn": "我们绝不应该虐待动物。\n我们不得虐待动物。\n他虐待了这只狗。",
      "image": "media/BS-9A/images/ill_treat.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5557,7 +5775,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "illness::疾病\nillegal::非法的\nill-tempered::坏脾气的"
+     "confusable": "illness::疾病\nillegal::非法的\nill-tempered::坏脾气的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-cross-check",
@@ -5569,8 +5788,8 @@
       "再确认",
       "反复核对"
      ],
-     "example_en": "She cross-checks the data carefully.",
-     "example_cn": "她仔细交叉检查数据。",
+     "example_en": "She cross-checks the data carefully.\nCross-check your answers.\nHe cross-checked the numbers.",
+     "example_cn": "她仔细交叉检查数据。\n再核对一下你的答案。\n他反复核对了数字。",
      "image": "media/BS-9A/images/cross_check.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5580,7 +5799,8 @@
      ],
      "source": "baicizhan",
      "collocation": "cross-check the facts::交叉核对事实",
-     "confusable": "cross-sector::跨部门的\ncross-stitch::十字绣\ncross-country::越野的"
+     "confusable": "cross-sector::跨部门的\ncross-stitch::十字绣\ncross-country::越野的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-pop music",
@@ -5591,8 +5811,8 @@
      "cn": [
       "流行音乐"
      ],
-     "example_en": "We love to sing, especially pop music.",
-     "example_cn": "我们特别爱唱歌，特别是流行歌。",
+     "example_en": "We love to sing, especially pop music.\nShe likes pop music.\nPop music is loud.",
+     "example_cn": "我们特别爱唱歌，特别是流行歌。\n她喜欢流行音乐。\n流行音乐很响。",
      "image": "media/BS-9A/images/pop_music.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5601,7 +5821,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "pop art::流行艺术\npop librettos::通俗唱词\npop off::突然死去"
+     "confusable": "pop art::流行艺术\npop librettos::通俗唱词\npop off::突然死去",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-gulf stream",
@@ -5612,8 +5833,8 @@
      "cn": [
       "墨西哥湾流"
      ],
-     "example_en": "The Gulf Stream brings warm water from the Gulf of Mexico to the North Atlantic Ocean.",
-     "example_cn": "墨西哥湾流将温暖的海水从墨西哥湾带到北大西洋。",
+     "example_en": "The Gulf Stream brings warm water from the Gulf of Mexico to the North Atlantic Ocean.\nThe Gulf Stream keeps Europe warm.\nThe Gulf Stream is warm water.",
+     "example_cn": "墨西哥湾流将温暖的海水从墨西哥湾带到北大西洋。\n墨西哥湾流让欧洲温暖。\n墨西哥湾流是暖水。",
      "image": "media/BS-9A/images/gulf_stream.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5622,7 +5843,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "golf::高尔夫球运动\ngulf::海湾\ngoal::目标"
+     "confusable": "golf::高尔夫球运动\ngulf::海湾\ngoal::目标",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-old-fashioned",
@@ -5635,8 +5857,8 @@
       "陈旧",
       "老派的，守旧的"
      ],
-     "example_en": "Old-fashioned mobile phones have been replaced by smartphones.",
-     "example_cn": "老式手机已经被智能手机所取代。",
+     "example_en": "Old-fashioned mobile phones have been replaced by smartphones.\nThe phone is old-fashioned.\nMy grandpa says old-fashioned words.",
+     "example_cn": "老式手机已经被智能手机所取代。\n这部电话很老式。\n我爷爷说些过时的话。",
      "image": "media/BS-9A/images/old_fashioned.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5646,7 +5868,8 @@
      ],
      "source": "baicizhan",
      "collocation": "old-fashioned clothes::衣服过时\nold-fashioned ideas::观念守旧\nold-fashioned furniture::古典家具",
-     "confusable": "open-minded::思想开明的\ncold-hearted::无情的\ngold-plated::镀金的"
+     "confusable": "open-minded::思想开明的\ncold-hearted::无情的\ngold-plated::镀金的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-beijing opera",
@@ -5658,8 +5881,8 @@
       "京剧",
       "京戏"
      ],
-     "example_en": "Beijing opera is a kind of interesting Chinese art.",
-     "example_cn": "京剧是一种有趣的中国艺术。",
+     "example_en": "Beijing opera is a kind of interesting Chinese art.\nMy grandma loves Beijing opera.\nWe watched Beijing opera last week.",
+     "example_cn": "京剧是一种有趣的中国艺术。\n我奶奶喜欢京剧。\n上周我们看了京剧。",
      "image": "media/BS-9A/images/beijing_opera.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5668,7 +5891,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "folk dance::民间舞\nChinese opera::中国戏曲\npop music::流行音乐"
+     "confusable": "folk dance::民间舞\nChinese opera::中国戏曲\npop music::流行音乐",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-milan",
@@ -5679,8 +5903,8 @@
      "cn": [
       "米兰（意大利北部城市）"
      ],
-     "example_en": "He is visiting Milan.",
-     "example_cn": "他正在游览米兰。",
+     "example_en": "He is visiting Milan.\nMilan is in Italy.\nHe plays football in Milan.",
+     "example_cn": "他正在游览米兰。\n米兰在意大利。\n他在米兰踢球。",
      "image": "media/BS-9A/images/milan.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5689,7 +5913,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "mill::磨坊\nmain::主要的\nmile::英里"
+     "confusable": "mill::磨坊\nmain::主要的\nmile::英里",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-micro film",
@@ -5700,8 +5925,8 @@
      "cn": [
       "微电影"
      ],
-     "example_en": "Our class made a micro film about environmental protection.",
-     "example_cn": "我们班制作了一部关于环境保护的微电影。",
+     "example_en": "Our class made a micro film about environmental protection.\nWe made a micro film for class.\nThe micro film is only five minutes.",
+     "example_cn": "我们班制作了一部关于环境保护的微电影。\n我们为班级拍了一部微电影。\n这部微电影只有五分钟。",
      "image": "media/BS-9A/images/micro_film.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5710,7 +5935,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "microphone::话筒\nmicrowave::微波炉\nfilm::电影"
+     "confusable": "microphone::话筒\nmicrowave::微波炉\nfilm::电影",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-e-card",
@@ -5721,8 +5947,8 @@
      "cn": [
       "电子贺卡"
      ],
-     "example_en": "I got an e-card.",
-     "example_cn": "我收到一张电子贺卡。",
+     "example_en": "I got an e-card.\nI sent Mom an e-card.\nShe makes e-cards for friends.",
+     "example_cn": "我收到一张电子贺卡。\n我给妈妈发了一张电子贺卡。\n她给朋友做电子贺卡。",
      "image": "media/BS-9A/images/e_card.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5732,7 +5958,8 @@
      ],
      "source": "baicizhan",
      "collocation": "send an e-card::发送电子贺卡\nreceive an e-card::收到电子贺卡\ne-card website::电子贺卡网站",
-     "confusable": "email::电子信函\ne-book::电子图书\neconomy::经济"
+     "confusable": "email::电子信函\ne-book::电子图书\neconomy::经济",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-rock music",
@@ -5743,8 +5970,8 @@
      "cn": [
       "摇滚乐"
      ],
-     "example_en": "The band is playing rock music.",
-     "example_cn": "这个乐队正在演奏摇滚乐。",
+     "example_en": "The band is playing rock music.\nHe plays rock music.\nRock music is full of power.",
+     "example_cn": "这个乐队正在演奏摇滚乐。\n他放摇滚乐。\n摇滚乐充满力量。",
      "image": "media/BS-9A/images/rock_music.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5753,7 +5980,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "rock climbing::攀岩\npop music::流行乐\nrockier::摇摆的"
+     "confusable": "rock climbing::攀岩\npop music::流行乐\nrockier::摇摆的",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-news stand",
@@ -5764,8 +5992,8 @@
      "cn": [
       "书报亭"
      ],
-     "example_en": "The newspapers were then sent to news stands or people's homes.",
-     "example_cn": "那时候报纸被送到书报亭或人们家中。",
+     "example_en": "The newspapers were then sent to news stands or people's homes.\nI buy a paper at the news stand.\nThe news stand is near the school.",
+     "example_cn": "那时候报纸被送到书报亭或人们家中。\n我在书报亭买报纸。\n书报亭在学校附近。",
      "image": "media/BS-9A/images/news_stand.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5774,7 +6002,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "understand::理解\nstand::讲台\nnewspaper::报纸"
+     "confusable": "understand::理解\nstand::讲台\nnewspaper::报纸",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-tight headband spell",
@@ -5785,8 +6014,8 @@
      "cn": [
       "紧箍咒"
      ],
-     "example_en": "I remember you told Master to put the Tight Headband Spell on me.",
-     "example_cn": "我记得你曾让师父给我念紧箍咒。",
+     "example_en": "I remember you told Master to put the Tight Headband Spell on me.\nThe monk said the Tight Headband Spell.\nThe Tight Headband Spell is from a story.",
+     "example_cn": "我记得你曾让师父给我念紧箍咒。\n和尚念紧箍咒。\n紧箍咒来自一个故事。",
      "image": "media/BS-9A/images/tight_headband_spell.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5795,7 +6024,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "headache::头痛\nspill::使溢出\nhead on::迎面地"
+     "confusable": "headache::头痛\nspill::使溢出\nhead on::迎面地",
+     "example_source": "baicizhan+manual"
     },
     {
      "id": "BS-9A-u1-school supply",
@@ -5806,8 +6036,8 @@
      "cn": [
       "学习用品"
      ],
-     "example_en": "Mum bought me many school supplies.",
-     "example_cn": "妈妈给我买了很多学习用品。",
+     "example_en": "Mum bought me many school supplies.\nWe buy school supplies in August.\nPens and books are school supplies.",
+     "example_cn": "妈妈给我买了很多学习用品。\n我们八月买学习用品。\n笔和书都是学习用品。",
      "image": "media/BS-9A/images/school_supply.webp",
      "audio_uk": "",
      "audio_us": "",
@@ -5816,7 +6046,8 @@
       "L3"
      ],
      "source": "baicizhan",
-     "confusable": "schoolbag::书包\nschoolboy::男学生\nschooling::学校教育"
+     "confusable": "schoolbag::书包\nschoolboy::男学生\nschooling::学校教育",
+     "example_source": "baicizhan+manual"
     }
    ]
   }
