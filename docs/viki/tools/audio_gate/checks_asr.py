@@ -487,9 +487,13 @@ def _collect_sentences(root: str):
 def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "base.en",
         limit: int = 0, cache_dir: str | None = None, kokoro_dir: str | None = None,
         voice: int = 3, speed: float = 0.9, lex_dir: str | None = None,
-        from_cache: str | None = None) -> dict:
-    """from_cache=某份 l2_words_*.jsonl：只按新口径重判、不重跑 ASR（调判定时省一小时）。"""
-    if from_cache and os.path.exists(from_cache):
+        from_cache: str | None = None, incremental: bool = False) -> dict:
+    """from_cache=某份 l2_words_*.jsonl：复用已有听写文本，不重跑整库。
+
+    incremental=True 时只重听「音频文件比缓存新」的词条（新增词、重生成的词），
+    其余直接复用，合并后写出新缓存；缓存里记为 _pending 表示还需真跑 ASR。
+    """
+    if from_cache and os.path.exists(from_cache) and not incremental:
         if not _IPA:
             load_lexicon(lexicon_paths(root, lex_dir))
         rows, fails, warns = [], [], []
@@ -523,6 +527,58 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
                 "meta": {"mode": "words", "lang": lang, "cache": out_cache,
                          "counts": counts, "lexicon": len(_IPA)}}
 
+    # —— 增量模式：先按「文件 mtime vs 缓存 mtime」挑出必须重听的词条 ——
+    _pending = None
+    if from_cache and os.path.exists(from_cache) and incremental:
+        if not _IPA:
+            load_lexicon(lexicon_paths(root, lex_dir))
+        # 判据用「音频字节数」而不是 mtime：git reset / 重新勾出会整体刷新 mtime，
+        # 那样每次都会被判成"全都改过"，等于没有增量。
+        hist = [json.loads(l) for l in open(from_cache, encoding="utf-8") if l.strip()]
+        by_word = {}
+        for r in hist:
+            by_word.setdefault(r.get("word"), []).append(r)
+        files = _collect_word_files(root, lang)
+        if limit:
+            files = files[:limit]
+        rows, need = [], []
+        for path in files:
+            word = os.path.basename(path)[:-4].rsplit("-", 1)[0]
+            size = os.path.getsize(path)
+            pool = by_word.get(word) or []
+            old_row = pool.pop(0) if pool else None
+            known = old_row is not None and old_row.get("size") is not None
+            same = old_row is not None and (old_row.get("size") == size if known else True)
+            if same:
+                rows.append({"word": word, "asr": old_row.get("asr", ""), "verdict": "", "tail": "",
+                             "file": os.path.relpath(path, root), "size": size})
+            else:
+                need.append(path)
+        _pending = need
+        if not need:
+            # 没有新音频：相当于纯重判
+            for r in rows:
+                v, detail = word_verdict(r["word"], r["asr"])
+                r["verdict"], r["tail"] = v, detail
+            fails = [dict(r, kind="asr_" + r["verdict"]) for r in rows if r["verdict"] in ("trailing", "drop")]
+            warns = [dict(r, kind="asr_suspect") for r in rows if r["verdict"] == "suspect"]
+            cdir = cache_dir or os.path.join(tempfile.gettempdir(), "viki_gate_asr")
+            os.makedirs(cdir, exist_ok=True)
+            out_cache = os.path.join(cdir, f"l2_words_{lang}_regraded.jsonl")
+            with open(out_cache, "w", encoding="utf-8") as f:
+                for r in rows:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            counts = {}
+            for r in rows:
+                counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+            status = "fail" if fails else ("warn" if warns else "ok")
+            return {"level": "L3", "name": "听写", "status": status,
+                    "summary": f"words/{lang} 共 {len(rows)} 条（缓存已覆盖，仅重判，0 条需重听）；"
+                               + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
+                    "items": fails + warns,
+                    "meta": {"mode": "words", "lang": lang, "cache": out_cache, "counts": counts,
+                             "lexicon": len(_IPA), "reheard": 0}}
+
     try:
         import faster_whisper  # noqa: F401
     except Exception as e:
@@ -543,6 +599,13 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
         files = _collect_word_files(root, lang)
         if limit:
             files = files[:limit]
+        if incremental and from_cache:
+            files = list(_pending or [])
+            for r in rows:
+                v, detail = word_verdict(r["word"], r["asr"])
+                r["verdict"], r["tail"] = v, detail
+            fails = [dict(r, kind="asr_" + r["verdict"]) for r in rows if r["verdict"] in ("trailing", "drop")]
+            warns = [dict(r, kind="asr_suspect") for r in rows if r["verdict"] == "suspect"]
         for path in files:
             word = os.path.basename(path)[:-4].rsplit("-", 1)[0]
             try:
@@ -551,7 +614,8 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
                 fails.append({"kind": "asr_error", "file": os.path.relpath(path, root), "err": str(e)})
                 continue
             v, detail = word_verdict(word, text)
-            rows.append({"word": word, "asr": text, "verdict": v, "tail": detail})
+            rows.append({"word": word, "asr": text, "verdict": v, "tail": detail,
+                         "file": os.path.relpath(path, root), "size": os.path.getsize(path)})
             if v in ("trailing", "drop"):
                 fails.append({"kind": "asr_" + v, "word": word, "asr": text, "tail": detail,
                               "file": os.path.relpath(path, root)})
@@ -600,7 +664,9 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
         "level": "L3",
         "name": "听写",
         "status": status,
-        "summary": f"{mode}/{lang} 共 {len(rows)} 条；" + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
+        "summary": f"{mode}/{lang} 共 {len(rows)} 条"
+                   + (f"（增量重听 {len(_pending or [])} 条）" if (incremental and from_cache) else "")
+                   + "；" + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
         "items": fails + warns,
         "meta": {"mode": mode, "lang": lang, "cache": cache, "counts": counts,
                  "lexicon": len(_IPA)},

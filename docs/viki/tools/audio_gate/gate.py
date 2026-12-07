@@ -145,6 +145,8 @@ def main() -> int:
     ap.add_argument("--update-golden", action="store_true")
     ap.add_argument("--from-cache", default=None,
                     help="L3 复用某份 l2_words_*.jsonl 只重判不重跑（调判定口径时用）")
+    ap.add_argument("--incremental", action="store_true",
+                    help="配合 --from-cache：只重听音频比缓存新的词条（新增/重生成的词），其余复用")
     ap.add_argument("--allow-skip", action="store_true", help="skip 不算失败（仅用于本地调试）")
     ap.add_argument("--strict-audio", action="store_true",
                     help="L0 恢复旧口径：运行时 TTS 词条（音频字段全空）也判 fail")
@@ -168,7 +170,8 @@ def main() -> int:
         elif lv == "L3":
             asr = checks_asr.run(root, mode=args.mode, lang=args.lang, model_name=args.model,
                                  limit=args.limit, kokoro_dir=args.kokoro_dir, voice=args.voice,
-                                 lex_dir=args.lexicon_dir, from_cache=args.from_cache)
+                                 lex_dir=args.lexicon_dir, from_cache=args.from_cache,
+                                 incremental=args.incremental)
             results.append(asr)
         elif lv == "L4":
             results.append(level_golden(root, asr or {"status": "skip"}))

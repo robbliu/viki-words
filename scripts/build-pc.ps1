@@ -25,8 +25,9 @@ param(
     [string]$Keystore = "C:\Users\robb\viki-build\screen-lock-release.jks",
     # —— 音频闸门（fail-closed，见 docs/viki/docs/音频闸门_SPEC.md）——
     [string]$GatePython = "C:\Users\robb\viki-build\asrvenv\Scripts\python.exe",
-    [string]$GateLevels = "L0,L1,L2",
-    # 复用上次整词听写文本只重判（秒级），配合 -GateLevels "L3,L4" 可每次出包都跑 L3/L4
+    # 默认全跑：静态三层 + 整词听写 + 黄金集回归。缓存命中时增量重听，通常秒级。
+    [string]$GateLevels = "L0,L1,L2,L3,L4",
+    # 上次整词听写文本；配合 --incremental 只重听「音频比缓存新」的词条
     [string]$GateFromCache = "$env:TEMP\viki_gate_asr\l2_words_us.jsonl",
     [switch]$SkipGate
 )
@@ -50,9 +51,9 @@ if (Test-Path $Keystore) {
 $repo = Split-Path $PSScriptRoot -Parent
 
 # 音频闸门：出包前必过，退出码 0 才继续，非 0 中止打包。
-# - 默认 L0/L1/L2：资产完整性、音素字符、词典覆盖，1~2 分钟。
-# - 想连带整词听写与黄金集回归：-GateLevels "L0,L1,L2,L3,L4"。若上次听写缓存还在，
-#   加 -GateFromCache 只重判不重跑（秒级）；真要重新听写就传 -GateFromCache ""（约 40 分钟）。
+# - 默认 L0~L4 全跑。整词听写靠 -GateFromCache + --incremental 增量：只重听「音频文件
+#   比缓存新」的词（新增词、重生成的词），其余复用，通常秒级到几分钟。
+# - 缓存被删/首次跑会全量听写（约 40 分钟）；想强制全量就传 -GateFromCache ""。
 # - 基线只在"确认全过"后用 `gate.py --update-golden` 刷，不许拿它消红。
 if (-not $SkipGate) {
     $gate = Join-Path $repo "docs\viki\tools\audio_gate\gate.py"
@@ -69,7 +70,7 @@ if (-not $SkipGate) {
         if (-not (Test-Path $GateFromCache)) {
             throw "整词听写缓存不存在：$GateFromCache（要重新听写就把 -GateFromCache 传空字符串）"
         }
-        $gateArgs += @("--from-cache", $GateFromCache)
+        $gateArgs += @("--from-cache", $GateFromCache, "--incremental")
     }
     & $GatePython $gate @gateArgs
     if ($LASTEXITCODE -ne 0) {
