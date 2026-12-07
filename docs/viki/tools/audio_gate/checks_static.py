@@ -17,12 +17,13 @@ import os
 import shutil
 import subprocess
 import glob
+import re
 
 WORD_SOFT_MAX_SEC = 2.2
 WORD_HARD_MAX_SEC = 2.8
 PHRASE_SOFT_MAX_SEC = 3.5
 PHRASE_HARD_MAX_SEC = 4.5
-PHRASE_MIN_SEC = 1.1  # 多词短语低于此值基本等于少念了一个词（2026-12-08：be interested in 曾 0.98s 丢 in）
+PHRASE_SEC_PER_WORD = 0.34  # 三词以上短语每词最短 0.34s（2026-12-08：be interested in 曾 0.98s 丢 in = 0.33s/词）
 EXPECT_SAMPLE_RATE = 24000
 
 
@@ -179,10 +180,15 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
                 fails.append({"kind": "audio_too_long", "path": rel, "duration": round(dur, 3)})
             elif dur > soft:
                 warns.append({"kind": "audio_long_soft", "path": rel, "duration": round(dur, 3)})
-            if is_phrase and dur < PHRASE_MIN_SEC:
-                warns.append({"kind": "audio_too_short", "book": code, "word": w.get("word"),
-                              "path": rel, "duration": round(dur, 3),
-                              "detail": "多词短语短于 %.1fs，可能少了尾词" % PHRASE_MIN_SEC})
+            if is_phrase:
+                # 三词及以上短语按「每词最短 0.34s」折算下限；两词短语念快了本就 0.7~1.0s，不参与，
+                # 否则 get up / go home 这类正常音频全被刷成 warn。
+                nwords = len([t for t in re.split(r"[^A-Za-z']+", w.get("word") or "") if t])
+                if nwords >= 3 and dur < PHRASE_SEC_PER_WORD * nwords:
+                    warns.append({"kind": "audio_too_short", "book": code, "word": w.get("word"),
+                                  "path": rel, "duration": round(dur, 3), "words": nwords,
+                                  "detail": "%d 词短语仅 %.2fs（每词平均 < %.2fs），可能少了尾词"
+                                            % (nwords, dur, PHRASE_SEC_PER_WORD)})
 
             # 双套音频必须同字节：App 播 assets/audio/<lang>/<slug>.mp3，apkg 用 media/…/<slug>-<lang>.mp3。
             # 历史上两者各生成各的，导致闸门只审 media，而用户听到的是 assets（2026-12-08 in 缺失即此因）。
