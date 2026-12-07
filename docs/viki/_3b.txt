@@ -1,0 +1,145 @@
+BJ-3B 3年级下
+1	where	adv.	Where is my book?	CN=哪里/在哪里	F=False/True/True
+1	in	prep.	The pen is in the box.	CN=在……内/在……中	F=False/True/True
+1	box	n.	The box is big.	CN=盒子/箱子	F=True/True/True
+1	cap	n.	I have a red cap.	CN=帽子	F=True/True/True
+1	on	prep.	The book is on the desk.	CN=在……上	F=False/True/True
+1	next to	prep.	The cat is next to the box.	CN=在……旁边	F=False/False/False
+1	schoolbag	n.	My schoolbag is blue.	CN=书包	F=True/True/True
+1	ruler	n.	The ruler is in my bag.	CN=尺子	F=True/True/True
+1	my	pron.	This is my pencil.	CN=我的	F=False/True/True
+1	under	prep.	The ball is under the bed.	CN=在……之下	F=False/True/True
+1	English	adj.	I like English.	CN=英文的/英语	F=False/True/True
+1	desk	n.	The desk is clean.	CN=书桌	F=True/True/True
+1	the	art.	The cat is on the chair.	CN=指已提到或正在提到的人或物	F=False/True/True
+1	in order	adv.	My books are in order.	CN=整齐/秩序井然	F=False/False/False
+1	clothes	n.	These clothes are new.	CN=衣服/衣物	F=False/True/True
+1	these	det.	These are my socks.	CN=这些	F=False/True/True
+1	trousers	n.	My trousers are black.	CN=裤子/长裤	F=False/True/True
+1	behind	prep.	The cat is behind the door.	CN=在……之后	F=False/True/True
+1	sock	n.	I lost one sock.	CN=短袜	F=True/True/True
+1	shorts	n.	He wears blue shorts.	CN=短裤	F=False/True/True
+1	pen	n.	This pen is new.	CN=钢笔	F=True/True/True
+1	doll	n.	She likes the doll.	CN=洋娃娃/玩偶	F=True/True/True
+1	Chinese	adj.	We have a Chinese class.	CN=中国的/中文	F=False/True/True
+1	tidy	adj.	My room is tidy.	CN=整洁的	F=True/True/True
+1	weather	n.	The weather is nice today.	CN=天气	F=False/True/True
+1	rainy	adj.	It is rainy today.	CN=下雨的/多雨的	F=True/True/True
+1	windy	adj.	It is windy outside.	CN=有风的	F=True/True/True
+1	rain	n.	The rain is heavy.	CN=雨/下雨	F=True/True/True
+1	raincoat	n.	I wear a raincoat in the rain.	CN=雨衣	F=True/True/True
+1	spring	n.	Spring is warm.	CN=春天/春季	F=True/True/True
+1	winter	n.	Winter is cold.	CN=冬天/冬季	F=True/True/True
+1	season	n.	My favourite season is spring.	CN=季节	F=True/True/True
+1	mountain	n.	The mountain is high.	CN=山/山脉	F=True/True/True
+1	ice-skating	n.	I like ice-skating.	CN=滑冰	F=True/True/True
+1	Monday	n.	We have art on Monday.	CN=星期一	F=False/True/True
+1	Beijing opera	n.	We see Beijing opera.	CN=京剧	F=False/False/False
+1	dinner	n.	We have dinner at six.	CN=晚餐/正餐	F=True/True/True
+1	drink	v.	I drink water every day.	CN=喝	F=True/True/True
+2	snowy	adj.	It is snowy in winter.	CN=下雪的	F=True/True/True
+2	cold	adj.	Winter is cold.	CN=冷的	F=True/True/True
+2	snow	n.	I like the snow.	CN=雪/下雪	F=False/True/True
+2	sunny	adj.	It is sunny today.	CN=晴朗的	F=True/True/True
+2	hot	adj.	Summer is hot.	CN=热的	F=True/True/True
+2	swim	v.	We swim in summer.	CN=游泳	F=True/True/True
+2	sea	n.	The sea is blue.	CN=海/海洋	F=True/True/True
+2	OK	adj.	OK, let's go!	CN=好的/行	F=False/True/True
+2	kite	n.	My kite is red.	CN=风筝	F=True/True/True
+2	umbrella	n.	Take your umbrella.	CN=雨伞	F=True/True/True
+2	wear	v.	I wear a warm coat.	CN=穿/戴	F=True/True/True
+2	coat	n.	Her coat is pink.	CN=上衣/外套	F=True/True/True
+2	cloudy	adj.	It is cloudy today.	CN=多云的	F=True/True/True
+2	hot dog	n.	I like hot dogs.	CN=热狗	F=False/False/False
+3	summer	n.	We swim in summer.	CN=夏天/夏季	F=True/True/True
+3	autumn	n.	Autumn is cool.	CN=秋天/秋季	F=True/True/True
+3	year	n.	A year has four seasons.	CN=年	F=True/True/True
+3	warm	adj.	The sun is warm.	CN=温暖的	F=True/True/True
+3	cool	adj.	The wind is cool.	CN=凉爽的/冷静的	F=True/True/True
+3	sweater	n.	I wear a sweater in autumn.	CN=毛衣/线衣	F=True/True/True
+3	skirt	n.	Her skirt is red.	CN=裙子	F=True/True/True
+3	shirt	n.	My shirt is white.	CN=衬衫/衬衣	F=True/True/True
+3	golden	adj.	The leaves are golden.	CN=金色的/黄金般的	F=False/True/True
+3	leaf	n.	One leaf is on the ground.	CN=树叶	F=True/True/True
+3	row	v.	Let's row a boat.	CN=划（船）	F=True/True/True
+3	boat	n.	The boat is on the river.	CN=小船	F=True/True/True
+3	walk	v.	We walk in the park.	CN=散步/步行	F=True/True/True
+3	ice	n.	The ice is cold.	CN=冰	F=False/True/True
+3	for	prep.	This book is for you.	CN=为/为了	F=False/True/True
+3	climb	v.	We climb the hill.	CN=爬/攀登	F=True/True/True
+3	tree	n.	The tree is tall.	CN=树	F=True/True/True
+3	river	n.	The river is long.	CN=河/江	F=True/True/True
+3	fish	n.	I see a fish in the river.	CN=鱼	F=True/True/True
+3	sleep	v.	The baby is sleeping.	CN=睡/睡觉	F=True/True/True
+3	lot	n.	I have a lot of books.	CN=许多	F=True/True/True
+3	forty	num.	There are forty trees.	CN=四十	F=False/True/True
+3	forty-five	num.	It's forty-five past ten.	CN=四十五	F=False/True/True
+3	juice	n.	I like orange juice.	CN=果汁	F=False/True/True
+3	rice	n.	I eat rice at lunch.	CN=大米/米饭	F=False/True/True
+4	get up	v.	I get up at six.	CN=起床	F=False/False/False
+4	park	n.	We play in the park.	CN=公园	F=True/True/True
+4	time	n.	What time is it?	CN=时间	F=True/True/True
+4	up	adv.	Look up at the sky.	CN=向上/起来	F=False/True/True
+4	kid	n.	The kid is happy.	CN=小孩	F=True/True/True
+4	classroom	n.	Our classroom is big.	CN=教室	F=True/True/True
+4	twenty	num.	There are twenty books.	CN=二十	F=False/True/True
+4	thirty	num.	My mum is thirty.	CN=三十	F=False/True/True
+4	at	prep.	We meet at school.	CN=在/于	F=False/True/True
+4	art	n.	I like art.	CN=艺术/美术	F=False/True/True
+4	draw	v.	I can draw a boat.	CN=画/绘画	F=True/True/True
+4	hurry	v.	Hurry up! It's late.	CN=匆忙/急忙	F=True/True/True
+4	half	n.	It's half past seven.	CN=半/一半	F=True/True/True
+4	past	adj.	It's ten past nine.	CN=过去的/过去	F=False/True/True
+4	go	v.	Let's go to the park.	CN=走/去	F=True/True/True
+4	birthday	n.	Today is my birthday.	CN=生日	F=True/True/True
+4	party	n.	We have a party.	CN=聚会/派对	F=True/True/True
+4	happy	adj.	I am happy today.	CN=高兴的	F=True/True/True
+4	hand	n.	The clock has two hands.	CN=指针/手	F=True/True/True
+4	short	adj.	My hair is short.	CN=短的	F=True/True/True
+4	wake	v.	I wake up at six.	CN=醒来/唤醒	F=True/True/True
+4	lunch	n.	I have lunch at twelve.	CN=午餐	F=True/True/True
+4	home	n.	I go home at five.	CN=家/住宅	F=True/True/True
+4	Saturday	n.	We go to the museum on Saturday.	CN=星期六	F=False/True/True
+4	water	n.	Drink more water.	CN=水	F=False/True/True
+4	meat	n.	The tiger eats meat.	CN=肉	F=False/True/True
+5	spacewoman	n.	The spacewoman is in space.	CN=女宇航员	F=True/True/True
+5	day	n.	I read every day.	CN=一天/一日	F=True/True/True
+5	Tuesday	n.	We swim on Tuesday.	CN=星期二	F=False/True/True
+5	library	n.	I read in the library.	CN=图书馆	F=True/True/True
+5	space	n.	The spacewoman is in space.	CN=太空/空间	F=True/True/True
+5	sport	n.	Football is my favourite sport.	CN=体育运动	F=True/True/True
+5	when	adv.	When do you get up?	CN=什么时候/当……时候	F=False/True/True
+5	Wednesday	n.	We have music on Wednesday.	CN=星期三	F=False/True/True
+5	film	n.	We see a film on Saturday.	CN=电影	F=True/True/True
+5	museum	n.	The museum is big.	CN=博物馆	F=True/True/True
+5	Thursday	n.	I go to the library on Thursday.	CN=星期四	F=False/True/True
+5	Friday	n.	We have a party on Friday.	CN=星期五	F=False/True/True
+5	about	adv.	This book is about animals.	CN=关于/大约	F=False/True/True
+5	to	prep.	I go to school at seven.	CN=往/向	F=False/True/True
+5	often	adv.	I often read books.	CN=常常/时常	F=False/True/True
+5	always	adv.	I always get up early.	CN=总是/一直	F=False/True/True
+5	Sunday	n.	We have lunch at home on Sunday.	CN=星期日	F=False/True/True
+5	football	n.	I play football after school.	CN=足球	F=True/True/True
+5	opera	n.	My grandma likes opera.	CN=歌剧	F=True/True/True
+5	week	n.	There are seven days in a week.	CN=星期/周	F=True/True/True
+5	study	v.	I study English every day.	CN=学习	F=True/True/True
+5	also	adv.	I also like music.	CN=也	F=False/True/True
+5	not	adv.	I do not like coffee.	CN=不	F=False/True/True
+5	pool	n.	We swim in the pool.	CN=游泳池/水塘	F=True/True/True
+6	breakfast	n.	I have breakfast at seven.	CN=早餐	F=True/True/True
+6	bread	n.	I eat bread for breakfast.	CN=面包	F=False/True/True
+6	milk	n.	I drink milk every day.	CN=牛奶	F=False/True/True
+6	egg	n.	I have one egg.	CN=鸡蛋	F=True/True/True
+6	fruit	n.	Fruit is good for us.	CN=水果	F=False/True/True
+6	very	adv.	The cake is very sweet.	CN=非常/很……	F=False/True/True
+6	hungry	adj.	I am hungry now.	CN=饥饿的	F=True/True/True
+6	thirsty	adj.	I am thirsty. I want water.	CN=口渴的	F=True/True/True
+6	piece	n.	I eat a piece of bread.	CN=片/块	F=True/True/True
+6	picnic	n.	We have a picnic in the park.	CN=野餐	F=True/True/True
+6	food	n.	The food is nice.	CN=食物	F=False/True/True
+6	favourite	adj.	My favourite food is noodles.	CN=最喜爱的	F=False/True/True
+6	chicken	n.	We have chicken for dinner.	CN=鸡肉	F=False/True/True
+6	lovely	adj.	What a lovely cat!	CN=可爱的/令人愉快的	F=True/True/True
+6	noodles	n.	These noodles are hot.	CN=面条	F=False/True/True
+6	healthy	adj.	Fruit is healthy food.	CN=健康的	F=True/True/True
+6	candy	n.	Do not eat too much candy.	CN=糖果	F=True/True/True

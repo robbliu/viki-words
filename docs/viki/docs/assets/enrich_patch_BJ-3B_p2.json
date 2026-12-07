@@ -1,0 +1,227 @@
+{
+  "BJ-3B": {
+    "summer": {
+      "add_example_en": "Summer is hot.\nWe swim in summer.",
+      "add_example_cn": "夏天很热。\n夏天我们游泳。"
+    },
+    "autumn": {
+      "add_example_en": "Autumn is cool.\nLeaves turn yellow in autumn.",
+      "add_example_cn": "秋天很凉爽。\n秋天树叶变黄。"
+    },
+    "year": {
+      "add_example_en": "A year has twelve months.\nI am eight years old.",
+      "add_example_cn": "一年有十二个月。\n我八岁。"
+    },
+    "warm": {
+      "add_example_en": "The room is warm.\nSpring days are warm.",
+      "add_example_cn": "房间很暖和。\n春天的日子很暖和。",
+      "confusable": "cool::凉爽（warm 是暖，cool 是凉）"
+    },
+    "cool": {
+      "add_example_en": "The wind is cool.\nAutumn days are cool.",
+      "add_example_cn": "风很凉爽。\n秋天的日子很凉爽。"
+    },
+    "sweater": {
+      "add_example_en": "This sweater is warm.\nMum wears a red sweater.",
+      "add_example_cn": "这件毛衣很暖和。\n妈妈穿着一件红毛衣。"
+    },
+    "skirt": {
+      "add_example_en": "Her skirt is long.\nI like this pink skirt.",
+      "add_example_cn": "她的裙子很长。\n我喜欢这条粉裙子。",
+      "confusable": "dress::连衣裙（skirt 是半身裙）"
+    },
+    "shirt": {
+      "add_example_en": "My shirt is blue.\nHe wears a white shirt.",
+      "add_example_cn": "我的衬衫是蓝色的。\n他穿一件白衬衫。"
+    },
+    "golden": {
+      "add_example_en": "The leaves are golden.\nThe sun is golden in the evening.",
+      "add_example_cn": "树叶是金黄色的。\n傍晚的太阳是金黄色的。"
+    },
+    "leaf": {
+      "add_example_en": "One leaf is on the ground.\nThe leaves are green.",
+      "add_example_cn": "一片树叶落在地上。\n树叶是绿色的。"
+    },
+    "row": {
+      "add_example_en": "Let's row a boat.\nHe can row very well.",
+      "add_example_cn": "我们划船吧。\n他划船划得很好。"
+    },
+    "boat": {
+      "add_example_en": "The boat is on the river.\nWe go there by boat.",
+      "add_example_cn": "小船在河上。\n我们坐船去那里。",
+      "confusable": "ship::大船（boat 是小船）"
+    },
+    "walk": {
+      "add_example_en": "We walk to school.\nLet's walk in the park.",
+      "add_example_cn": "我们走路上学。\n我们去公园散步。"
+    },
+    "ice": {
+      "add_example_en": "The ice is thick.\nI like ice in my juice.",
+      "add_example_cn": "冰很厚。\n我喜欢在果汁里加冰。",
+      "confusable": "icy::结冰的、很滑的（形容词）"
+    },
+    "for": {
+      "add_example_en": "This book is for you.\nMum makes a cake for me.",
+      "add_example_cn": "这本书是给你的。\n妈妈给我做了一个蛋糕。"
+    },
+    "climb": {
+      "add_example_en": "We climb the hill on Sunday.\nThe monkey can climb trees.",
+      "add_example_cn": "我们星期天爬山。\n猴子会爬树。"
+    },
+    "tree": {
+      "add_example_en": "The tree is tall.\nBirds sing in the tree.",
+      "add_example_cn": "这棵树很高。\n鸟儿在树上唱歌。"
+    },
+    "river": {
+      "add_example_en": "The river is long.\nWe swim in the river.",
+      "add_example_cn": "这条河很长。\n我们在河里游泳。",
+      "confusable": "lake::湖（river 是流动的）"
+    },
+    "fish": {
+      "add_example_en": "I see a fish in the river.\nWe have fish for dinner.",
+      "add_example_cn": "我看见河里有一条鱼。\n我们晚饭吃鱼。"
+    },
+    "sleep": {
+      "add_example_en": "The baby sleeps at nine.\nI sleep eight hours.",
+      "add_example_cn": "宝宝九点睡觉。\n我睡八个小时。",
+      "confusable": "go to bed::上床（sleep 是睡着）"
+    },
+    "lot": {
+      "add_example_en": "I have a lot of books.\nThanks a lot!",
+      "add_example_cn": "我有很多书。\n多谢！",
+      "confusable": "many::许多（a lot of 后面可数、不可数都能接）"
+    },
+    "forty": {
+      "add_example_en": "There are forty students.\nMy dad is forty.",
+      "add_example_cn": "有四十个学生。\n我爸爸四十岁。"
+    },
+    "forty-five": {
+      "add_example_en": "My mum is forty-five.\nThere are forty-five books here.",
+      "add_example_cn": "我妈妈四十五岁。\n这里有四十五本书。"
+    },
+    "juice": {
+      "add_example_en": "I like apple juice.\nHave some orange juice.",
+      "add_example_cn": "我喜欢苹果汁。\n喝点橙汁吧。"
+    },
+    "rice": {
+      "add_example_en": "I eat rice every day.\nWe have rice and eggs.",
+      "add_example_cn": "我每天吃米饭。\n我们吃米饭和鸡蛋。"
+    },
+    "get up": {
+      "collocation": "get up early::早起\nget up at six::六点起床",
+      "confusable": "wake up::醒来（醒了不一定下床）",
+      "add_example_en": "I get up at six.\nGet up, or you will be late.",
+      "add_example_cn": "我六点起床。\n起床，不然要迟到了。"
+    },
+    "park": {
+      "add_example_en": "The park is big.\nWe play football in the park.",
+      "add_example_cn": "公园很大。\n我们在公园踢足球。"
+    },
+    "time": {
+      "add_example_en": "What time is it?\nIt's time for lunch.",
+      "add_example_cn": "几点了？\n该吃午饭了。"
+    },
+    "up": {
+      "add_example_en": "Stand up, please.\nLook up at the sky.",
+      "add_example_cn": "请站起来。\n抬头看天空。"
+    },
+    "kid": {
+      "add_example_en": "The kid is drawing.\nTwo kids are playing.",
+      "add_example_cn": "这个小孩在画画。\n两个小孩在玩。",
+      "confusable": "child::儿童（kid 更口语）"
+    },
+    "classroom": {
+      "add_example_en": "Our classroom is clean.\nThe classroom is on the second floor.",
+      "add_example_cn": "我们的教室很干净。\n教室在二楼。"
+    },
+    "twenty": {
+      "add_example_en": "I have twenty books.\nThere are twenty students.",
+      "add_example_cn": "我有二十本书。\n有二十个学生。"
+    },
+    "thirty": {
+      "add_example_en": "My mum is thirty.\nThirty and one is thirty-one.",
+      "add_example_cn": "我妈妈三十岁。\n三十加一等于三十一。"
+    },
+    "at": {
+      "add_example_en": "We meet at the gate.\nSchool starts at eight.",
+      "add_example_cn": "我们在门口见。\n八点开始上课。"
+    },
+    "art": {
+      "add_example_en": "I like art.\nWe have art on Tuesday.",
+      "add_example_cn": "我喜欢美术。\n我们星期二有美术课。",
+      "confusable": "music::音乐（art 是美术）"
+    },
+    "draw": {
+      "add_example_en": "I draw a cat.\nShe draws very well.",
+      "add_example_cn": "我画一只猫。\n她画得很好。",
+      "confusable": "write::写（draw 是画）"
+    },
+    "hurry": {
+      "add_example_en": "Hurry up!\nDon't hurry, we have time.",
+      "add_example_cn": "快一点！\n别急，我们还有时间。"
+    },
+    "half": {
+      "add_example_en": "It's half past seven.\nI eat half of the apple.",
+      "add_example_cn": "七点半了。\n我吃了半个苹果。",
+      "confusable": "quarter::四分之一（half 是一半）"
+    },
+    "past": {
+      "add_example_en": "It's ten past nine.\nIt's half past six.",
+      "add_example_cn": "九点十分。\n六点半。",
+      "confusable": "to::差……（9:50 说 ten to ten）"
+    },
+    "go": {
+      "add_example_en": "Let's go home.\nI go to school at seven.",
+      "add_example_cn": "我们回家吧。\n我七点去上学。",
+      "confusable": "come::来（go 是去）"
+    },
+    "birthday": {
+      "add_example_en": "Today is my birthday.\nHappy birthday to you!",
+      "add_example_cn": "今天是我的生日。\n祝你生日快乐！"
+    },
+    "party": {
+      "add_example_en": "We have a birthday party.\nCome to my party, please.",
+      "add_example_cn": "我们办一个生日派对。\n请来参加我的派对。"
+    },
+    "happy": {
+      "add_example_en": "I am happy today.\nThe children are happy.",
+      "add_example_cn": "我今天很高兴。\n孩子们很高兴。",
+      "confusable": "sad::伤心的（happy 的反面）"
+    },
+    "hand": {
+      "add_example_en": "Wash your hands.\nThe clock has two hands.",
+      "add_example_cn": "洗洗你的手。\n钟有两个指针。",
+      "confusable": "arm::胳膊（hand 是手，arm 是胳膊）"
+    },
+    "short": {
+      "add_example_en": "The rope is short.\nMy hair is short.",
+      "add_example_cn": "这条绳子很短。\n我的头发很短。",
+      "confusable": "long::长的（short 的反面）"
+    },
+    "wake": {
+      "add_example_en": "I wake up at six.\nPlease wake me at seven.",
+      "add_example_cn": "我六点醒来。\n请七点叫醒我。",
+      "confusable": "get up::起床（wake 只是醒来）"
+    },
+    "lunch": {
+      "add_example_en": "Lunch is at twelve.\nWhat do you have for lunch?",
+      "add_example_cn": "午饭十二点吃。\n你午饭吃什么？"
+    },
+    "home": {
+      "add_example_en": "I go home at five.\nMy home is near the school.",
+      "add_example_cn": "我五点回家。\n我家在学校附近。"
+    },
+    "Saturday": {
+      "add_example_en": "We go to the park on Saturday.\nSaturday is my favourite day.",
+      "add_example_cn": "我们星期六去公园。\n星期六是我最喜欢的一天。"
+    },
+    "water": {
+      "add_example_en": "Drink more water.\nThe water is cold.",
+      "add_example_cn": "多喝水。\n水很凉。"
+    },
+    "meat": {
+      "add_example_en": "The tiger eats meat.\nI don't eat much meat.",
+      "add_example_cn": "老虎吃肉。\n我不太吃肉。"
+    }
+  }
+}

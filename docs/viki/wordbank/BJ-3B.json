@@ -24,8 +24,8 @@
             "哪里",
             "在哪里"
           ],
-          "example_en": "Where is my book?",
-          "example_cn": "我的书在哪里？",
+          "example_en": "Where is my book?\nWhere is my pen?\nWhere are you from?",
+          "example_cn": "我的书在哪里？\n我的钢笔在哪儿？\n你从哪里来？",
           "syllable": "where",
           "unit": 1,
           "ipa_source": "youdao",
@@ -55,8 +55,8 @@
             "在……内",
             "在……中"
           ],
-          "example_en": "The pen is in the box.",
-          "example_cn": "笔在盒子里。",
+          "example_en": "The pen is in the box.\nThe book is in my bag.\nShe is in the classroom.",
+          "example_cn": "笔在盒子里。\n书在我的书包里。\n她在教室里。",
           "syllable": "in",
           "unit": 1,
           "ipa_source": "youdao",
@@ -74,7 +74,7 @@
           "audio_us": "media/BJ-3B/audio/in-us.mp3",
           "image": "media/BJ-3B/images/in.jpg",
           "collocation": "in the box::在盒子里\nin English::用英语",
-          "confusable": "on::在上面（in 在里面）"
+          "confusable": "on::在……上面（in 是在里面）"
         },
         {
           "id": "BJ-3B-u1-box",
@@ -86,8 +86,8 @@
             "盒子",
             "箱子"
           ],
-          "example_en": "The box is big.",
-          "example_cn": "这个盒子很大。",
+          "example_en": "The box is big.\nThe box is on the floor.\nPut the toys in the box.",
+          "example_cn": "这个盒子很大。\n盒子在地板上。\n把玩具放进盒子里。",
           "syllable": "box",
           "unit": 1,
           "ipa_source": "youdao",
@@ -117,8 +117,8 @@
           "cn": [
             "帽子"
           ],
-          "example_en": "I have a red cap.",
-          "example_cn": "我有一顶红帽子。",
+          "example_en": "I have a red cap.\nMy cap is blue.\nPut on your cap.",
+          "example_cn": "我有一顶红帽子。\n我的帽子是蓝色的。\n戴上你的帽子。",
           "syllable": "cap",
           "unit": 1,
           "ipa_source": "youdao",
@@ -137,7 +137,7 @@
           "image": "media/BJ-3B/images/cap.jpg",
           "form": "caps::复数",
           "collocation": "a red cap::一顶红帽子\nput on your cap::戴上帽子",
-          "confusable": "cup::杯子（读音像）"
+          "confusable": "hat::帽子（cap 多指带帽檐的那一种）"
         },
         {
           "id": "BJ-3B-u1-on",
@@ -148,8 +148,8 @@
           "cn": [
             "在……上"
           ],
-          "example_en": "The book is on the desk.",
-          "example_cn": "书在书桌上。",
+          "example_en": "The book is on the desk.\nThe pen is on the desk.\nMy bag is on the chair.",
+          "example_cn": "书在书桌上。\n钢笔在书桌上。\n我的书包在椅子上。",
           "syllable": "on",
           "unit": 1,
           "ipa_source": "youdao",
@@ -167,7 +167,7 @@
           "audio_us": "media/BJ-3B/audio/on-us.mp3",
           "image": "media/BJ-3B/images/on.jpg",
           "collocation": "on the desk::在桌上\non Monday::在星期一",
-          "confusable": "in::在里面（on 在上面）"
+          "confusable": "in::在……里面（on 是在上面）"
         },
         {
           "id": "BJ-3B-u1-next to",
@@ -178,8 +178,8 @@
           "cn": [
             "在……旁边"
           ],
-          "example_en": "The cat is next to the box.",
-          "example_cn": "猫在盒子旁边。",
+          "example_en": "The cat is next to the box.\nThe cat is next to the box.\nPlease sit next to me.",
+          "example_cn": "猫在盒子旁边。\n猫在盒子旁边。\n请坐在我旁边。",
           "syllable": "next to",
           "unit": 1,
           "ipa_source": "cmu",
@@ -195,7 +195,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/next_to-uk.mp3",
           "audio_us": "media/BJ-3B/audio/next_to-us.mp3",
-          "image": "media/BJ-3B/images/next_to.jpg"
+          "image": "media/BJ-3B/images/next_to.jpg",
+          "collocation": "next to me::在我旁边\nsit next to the window::坐在窗边",
+          "confusable": "near::附近（near 不一定紧挨着）"
         },
         {
           "id": "BJ-3B-u1-schoolbag",
@@ -206,8 +208,8 @@
           "cn": [
             "书包"
           ],
-          "example_en": "My schoolbag is blue.",
-          "example_cn": "我的书包是蓝色的。",
+          "example_en": "My schoolbag is blue.\nMy schoolbag is heavy.\nPut your books in the schoolbag.",
+          "example_cn": "我的书包是蓝色的。\n我的书包很重。\n把书放进书包里。",
           "syllable": "school-bag",
           "unit": 1,
           "ipa_source": "youdao",
@@ -237,8 +239,8 @@
           "cn": [
             "尺子"
           ],
-          "example_en": "The ruler is in my bag.",
-          "example_cn": "尺子在我的包里。",
+          "example_en": "The ruler is in my bag.\nThis ruler is long.\nCan I use your ruler?",
+          "example_cn": "尺子在我的包里。\n这把尺子很长。\n我可以用你的尺子吗？",
           "syllable": "ru-ler",
           "unit": 1,
           "ipa_source": "youdao",
@@ -268,8 +270,8 @@
           "cn": [
             "我的"
           ],
-          "example_en": "This is my pencil.",
-          "example_cn": "这是我的铅笔。",
+          "example_en": "This is my pencil.\nThis is my bag.\nMy mum is a teacher.",
+          "example_cn": "这是我的铅笔。\n这是我的书包。\n我妈妈是老师。",
           "syllable": "my",
           "unit": 1,
           "ipa_source": "youdao",
@@ -298,8 +300,8 @@
           "cn": [
             "在……之下"
           ],
-          "example_en": "The ball is under the bed.",
-          "example_cn": "球在床下面。",
+          "example_en": "The ball is under the bed.\nThe cat is under the chair.\nThe ball is under the bed.",
+          "example_cn": "球在床下面。\n猫在椅子下面。\n球在床底下。",
           "syllable": "un-der",
           "unit": 1,
           "ipa_source": "youdao",
@@ -317,7 +319,7 @@
           "audio_us": "media/BJ-3B/audio/under-us.mp3",
           "image": "media/BJ-3B/images/under.jpg",
           "collocation": "under the desk::在桌子下面\nunder the bed::在床下",
-          "confusable": "uncle::叔叔（开头像）"
+          "confusable": "on::在上面（under 是在下面）"
         },
         {
           "id": "BJ-3B-u1-english",
@@ -329,8 +331,8 @@
             "英文的",
             "英语"
           ],
-          "example_en": "I like English.",
-          "example_cn": "我喜欢英语。",
+          "example_en": "I like English.\nWe have an English class.\nI can speak English.",
+          "example_cn": "我喜欢英语。\n我们有一节英语课。\n我会说英语。",
           "syllable": "Eng-lish",
           "unit": 1,
           "ipa_source": "youdao",
@@ -348,7 +350,7 @@
           "audio_us": "media/BJ-3B/audio/english-us.mp3",
           "image": "media/BJ-3B/images/english.jpg",
           "collocation": "in English::用英语\nan English book::一本英语书",
-          "confusable": "England::英国（English 是英语）"
+          "confusable": "Chinese::中文（English 是英语）"
         },
         {
           "id": "BJ-3B-u1-desk",
@@ -359,8 +361,8 @@
           "cn": [
             "书桌"
           ],
-          "example_en": "The desk is clean.",
-          "example_cn": "书桌很干净。",
+          "example_en": "The desk is clean.\nMy desk is tidy.\nThe book is on the desk.",
+          "example_cn": "书桌很干净。\n我的书桌很整洁。\n书在书桌上。",
           "syllable": "desk",
           "unit": 1,
           "ipa_source": "youdao",
@@ -379,7 +381,7 @@
           "image": "media/BJ-3B/images/desk.jpg",
           "form": "desks::复数",
           "collocation": "on the desk::在书桌上\na clean desk::干净的书桌",
-          "confusable": "disk::圆盘（读音像）"
+          "confusable": "chair::椅子（desk 是写字读书的桌子）"
         },
         {
           "id": "BJ-3B-u1-the",
@@ -390,8 +392,8 @@
           "cn": [
             "指已提到或正在提到的人或物"
           ],
-          "example_en": "The cat is on the chair.",
-          "example_cn": "那只猫在椅子上。",
+          "example_en": "The cat is on the chair.\nThe cat is black.\nClose the door, please.",
+          "example_cn": "那只猫在椅子上。\n这只猫是黑色的。\n请把门关上。",
           "syllable": "the",
           "unit": 1,
           "ipa_source": "youdao",
@@ -421,8 +423,8 @@
             "整齐",
             "秩序井然"
           ],
-          "example_en": "My books are in order.",
-          "example_cn": "我的书很整齐。",
+          "example_en": "My books are in order.\nMy books are in order.\nPlease put your things in order.",
+          "example_cn": "我的书很整齐。\n我的书摆得很整齐。\n请把你的东西摆整齐。",
           "syllable": "in or-der",
           "unit": 1,
           "ipa_source": "manual",
@@ -438,7 +440,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/in_order-uk.mp3",
           "audio_us": "media/BJ-3B/audio/in_order-us.mp3",
-          "image": "media/BJ-3B/images/in_order.jpg"
+          "image": "media/BJ-3B/images/in_order.jpg",
+          "collocation": "keep my books in order::把书摆整齐\nput the toys in order::把玩具摆整齐",
+          "confusable": "tidy::整洁的（in order 是说摆放有次序）"
         },
         {
           "id": "BJ-3B-u1-clothes",
@@ -450,8 +454,8 @@
             "衣服",
             "衣物"
           ],
-          "example_en": "These clothes are new.",
-          "example_cn": "这些衣服是新的。",
+          "example_en": "These clothes are new.\nMy clothes are new.\nWash your clothes on Sunday.",
+          "example_cn": "这些衣服是新的。\n我的衣服是新的。\n星期天洗你的衣服。",
           "syllable": "clothes",
           "unit": 1,
           "ipa_source": "youdao",
@@ -469,7 +473,7 @@
           "audio_us": "media/BJ-3B/audio/clothes-us.mp3",
           "image": "media/BJ-3B/images/clothes.jpg",
           "collocation": "new clothes::新衣服\nwash clothes::洗衣服",
-          "confusable": "cloth::布（clothes 是衣服）"
+          "confusable": "cloth::布料（clothes 是衣服，永远用复数）"
         },
         {
           "id": "BJ-3B-u1-these",
@@ -480,8 +484,8 @@
           "cn": [
             "这些"
           ],
-          "example_en": "These are my socks.",
-          "example_cn": "这些是我的袜子。",
+          "example_en": "These are my socks.\nThese are my books.\nWhat are these?",
+          "example_cn": "这些是我的袜子。\n这些是我的书。\n这些是什么？",
           "syllable": "these",
           "unit": 1,
           "ipa_source": "youdao",
@@ -499,7 +503,7 @@
           "audio_us": "media/BJ-3B/audio/these-us.mp3",
           "image": "media/BJ-3B/images/these.jpg",
           "collocation": "these books::这些书\nthese are my pens::这些是我的笔",
-          "confusable": "this::这个（these 是这些）"
+          "confusable": "those::那些（说离得远的东西）"
         },
         {
           "id": "BJ-3B-u1-trousers",
@@ -511,8 +515,8 @@
             "裤子",
             "长裤"
           ],
-          "example_en": "My trousers are black.",
-          "example_cn": "我的裤子是黑色的。",
+          "example_en": "My trousers are black.\nThese trousers are long.\nI like the blue trousers.",
+          "example_cn": "我的裤子是黑色的。\n这条裤子很长。\n我喜欢那条蓝裤子。",
           "syllable": "trou-sers",
           "unit": 1,
           "ipa_source": "youdao",
@@ -530,7 +534,7 @@
           "audio_us": "media/BJ-3B/audio/trousers-us.mp3",
           "image": "media/BJ-3B/images/trousers.jpg",
           "collocation": "a pair of trousers::一条裤子\nblue trousers::蓝色裤子",
-          "confusable": "trouser::裤子的一条腿"
+          "confusable": "shorts::短裤（trousers 是长裤）"
         },
         {
           "id": "BJ-3B-u1-behind",
@@ -541,8 +545,8 @@
           "cn": [
             "在……之后"
           ],
-          "example_en": "The cat is behind the door.",
-          "example_cn": "猫在门后面。",
+          "example_en": "The cat is behind the door.\nThe cat is behind the door.\nThe bike is behind the tree.",
+          "example_cn": "猫在门后面。\n猫在门后面。\n自行车在树后面。",
           "syllable": "be-hind",
           "unit": 1,
           "ipa_source": "youdao",
@@ -560,7 +564,7 @@
           "audio_us": "media/BJ-3B/audio/behind-us.mp3",
           "image": "media/BJ-3B/images/behind.jpg",
           "collocation": "behind the door::在门后\nbehind me::在我后面",
-          "confusable": "before::之前（behind 是在后）"
+          "confusable": "in front of::在前面（behind 是在后面）"
         },
         {
           "id": "BJ-3B-u1-sock",
@@ -571,8 +575,8 @@
           "cn": [
             "短袜"
           ],
-          "example_en": "I lost one sock.",
-          "example_cn": "我丢了一只袜子。",
+          "example_en": "I lost one sock.\nOne sock is on the bed.\nMy socks are white.",
+          "example_cn": "我丢了一只袜子。\n一只短袜在床上。\n我的短袜是白色的。",
           "syllable": "sock",
           "unit": 1,
           "ipa_source": "youdao",
@@ -591,7 +595,7 @@
           "image": "media/BJ-3B/images/sock.jpg",
           "form": "socks::复数",
           "collocation": "a white sock::一只白袜子\ntwo socks::两只袜子",
-          "confusable": "socks::袜子成双，单只是 sock"
+          "confusable": "stocking::长袜（sock 是短袜）"
         },
         {
           "id": "BJ-3B-u1-shorts",
@@ -602,8 +606,8 @@
           "cn": [
             "短裤"
           ],
-          "example_en": "He wears blue shorts.",
-          "example_cn": "他穿蓝色短裤。",
+          "example_en": "He wears blue shorts.\nHe wears blue shorts.\nMy shorts are new.",
+          "example_cn": "他穿蓝色短裤。\n他穿蓝短裤。\n我的短裤是新的。",
           "syllable": "shorts",
           "unit": 1,
           "ipa_source": "youdao",
@@ -621,7 +625,7 @@
           "audio_us": "media/BJ-3B/audio/shorts-us.mp3",
           "image": "media/BJ-3B/images/shorts.jpg",
           "collocation": "a pair of shorts::一条短裤\nblue shorts::蓝色短裤",
-          "confusable": "short::短的（shorts 是短裤）"
+          "confusable": "trousers::长裤（shorts 是短裤）"
         },
         {
           "id": "BJ-3B-u1-pen",
@@ -632,8 +636,8 @@
           "cn": [
             "钢笔"
           ],
-          "example_en": "This pen is new.",
-          "example_cn": "这支钢笔是新的。",
+          "example_en": "This pen is new.\nThis pen writes well.\nI have two pens.",
+          "example_cn": "这支钢笔是新的。\n这支钢笔很好写。\n我有两支钢笔。",
           "syllable": "pen",
           "unit": 1,
           "ipa_source": "youdao",
@@ -652,7 +656,7 @@
           "image": "media/BJ-3B/images/pen.jpg",
           "form": "pens::复数",
           "collocation": "a blue pen::一支蓝色的笔\npen and pencil::钢笔和铅笔",
-          "confusable": "pan::平底锅（读音像）"
+          "confusable": "pencil::铅笔（pen 是钢笔、圆珠笔）"
         },
         {
           "id": "BJ-3B-u1-doll",
@@ -664,8 +668,8 @@
             "洋娃娃",
             "玩偶"
           ],
-          "example_en": "She likes the doll.",
-          "example_cn": "她喜欢这个洋娃娃。",
+          "example_en": "She likes the doll.\nThe doll is on the bed.\nShe plays with her doll.",
+          "example_cn": "她喜欢这个洋娃娃。\n洋娃娃在床上。\n她玩她的洋娃娃。",
           "syllable": "doll",
           "unit": 1,
           "ipa_source": "youdao",
@@ -697,8 +701,8 @@
             "中文",
             "中国人"
           ],
-          "example_en": "We have a Chinese class.",
-          "example_cn": "我们有一节语文课。",
+          "example_en": "We have a Chinese class.\nWe have a Chinese class.\nI like Chinese.",
+          "example_cn": "我们有一节语文课。\n我们有一节语文课。\n我喜欢语文。",
           "syllable": "Chi-nese",
           "unit": 1,
           "ipa_source": "youdao",
@@ -716,7 +720,7 @@
           "audio_us": "media/BJ-3B/audio/chinese-us.mp3",
           "image": "media/BJ-3B/images/chinese.jpg",
           "collocation": "in Chinese::用中文\na Chinese book::一本语文书",
-          "confusable": "China::中国（Chinese 是中文学）"
+          "confusable": "English::英语（Chinese 是语文、中文）"
         },
         {
           "id": "BJ-3B-u1-tidy",
@@ -727,8 +731,8 @@
           "cn": [
             "整洁的"
           ],
-          "example_en": "My room is tidy.",
-          "example_cn": "我的房间很整洁。",
+          "example_en": "My room is tidy.\nHer desk is tidy.\nPlease keep your room tidy.",
+          "example_cn": "我的房间很整洁。\n她的书桌很整洁。\n请保持房间整洁。",
           "syllable": "tidy",
           "unit": 1,
           "ipa_source": "youdao",
@@ -747,7 +751,7 @@
           "image": "media/BJ-3B/images/tidy.jpg",
           "form": "tidier::比较级\ntidiest::最高级",
           "collocation": "a tidy room::整洁的房间\nkeep it tidy::保持整洁",
-          "confusable": "tide::潮水（读音像）"
+          "confusable": "clean::干净（tidy 是说摆得整齐）"
         },
         {
           "id": "BJ-3B-u1-weather",
@@ -758,8 +762,8 @@
           "cn": [
             "天气"
           ],
-          "example_en": "The weather is nice today.",
-          "example_cn": "今天天气很好。",
+          "example_en": "The weather is nice today.\nWhat's the weather like today?\nThe weather is cold.",
+          "example_cn": "今天天气很好。\n今天天气怎么样？\n天气很冷。",
           "syllable": "weath-er",
           "unit": 1,
           "ipa_source": "youdao",
@@ -777,7 +781,7 @@
           "audio_us": "media/BJ-3B/audio/weather-us.mp3",
           "image": "media/BJ-3B/images/weather.jpg",
           "collocation": "fine weather::好天气\nwhat's the weather like::天气怎么样",
-          "confusable": "whether::是否（读音像）"
+          "confusable": "whether::是否（和 weather 只差一个字母）"
         },
         {
           "id": "BJ-3B-u1-rainy",
@@ -789,8 +793,8 @@
             "下雨的",
             "多雨的"
           ],
-          "example_en": "It is rainy today.",
-          "example_cn": "今天下雨。",
+          "example_en": "It is rainy today.\nIt is rainy in June.\nI read at home on rainy days.",
+          "example_cn": "今天下雨。\n六月多雨。\n下雨天我在家看书。",
           "syllable": "rain-y",
           "unit": 1,
           "ipa_source": "youdao",
@@ -820,8 +824,8 @@
           "cn": [
             "有风的"
           ],
-          "example_en": "It is windy outside.",
-          "example_cn": "外面刮风。",
+          "example_en": "It is windy outside.\nIt is windy today.\nWe fly kites on windy days.",
+          "example_cn": "外面刮风。\n今天有风。\n有风的日子我们放风筝。",
           "syllable": "wind-y",
           "unit": 1,
           "ipa_source": "youdao",
@@ -852,8 +856,8 @@
             "雨",
             "下雨"
           ],
-          "example_en": "The rain is heavy.",
-          "example_cn": "雨很大。",
+          "example_en": "The rain is heavy.\nI like the rain.\nThe rain is heavy.",
+          "example_cn": "雨很大。\n我喜欢下雨。\n雨下得很大。",
           "syllable": "rain",
           "unit": 1,
           "ipa_source": "youdao",
@@ -872,7 +876,7 @@
           "image": "media/BJ-3B/images/rain.jpg",
           "form": "rains::复数",
           "collocation": "heavy rain::大雨\nin the rain::在雨里",
-          "confusable": "rainy::下雨的（rain 是雨）"
+          "confusable": "rainy::下雨的（形容词，修饰天气）"
         },
         {
           "id": "BJ-3B-u1-raincoat",
@@ -883,8 +887,8 @@
           "cn": [
             "雨衣"
           ],
-          "example_en": "I wear a raincoat in the rain.",
-          "example_cn": "下雨时我穿雨衣。",
+          "example_en": "I wear a raincoat in the rain.\nMy raincoat is yellow.\nWear a raincoat on a rainy day.",
+          "example_cn": "下雨时我穿雨衣。\n我的雨衣是黄色的。\n下雨天要穿雨衣。",
           "syllable": "rain-coat",
           "unit": 1,
           "ipa_source": "youdao",
@@ -915,8 +919,8 @@
             "春天",
             "春季"
           ],
-          "example_en": "Spring is warm.",
-          "example_cn": "春天很暖和。",
+          "example_en": "Spring is warm.\nSpring is green.\nWe fly kites in spring.",
+          "example_cn": "春天很暖和。\n春天是绿色的。\n春天我们放风筝。",
           "syllable": "spring",
           "unit": 1,
           "ipa_source": "youdao",
@@ -935,7 +939,7 @@
           "image": "media/BJ-3B/images/spring.jpg",
           "form": "springs::复数",
           "collocation": "in spring::在春天\nspring flowers::春天的花",
-          "confusable": "winter::冬天（一暖一冷）"
+          "confusable": "summer::夏天（spring 是春天）"
         },
         {
           "id": "BJ-3B-u1-winter",
@@ -947,8 +951,8 @@
             "冬天",
             "冬季"
           ],
-          "example_en": "Winter is cold.",
-          "example_cn": "冬天很冷。",
+          "example_en": "Winter is cold.\nWinter is white.\nIt snows in winter.",
+          "example_cn": "冬天很冷。\n冬天是白色的。\n冬天下雪。",
           "syllable": "win-ter",
           "unit": 1,
           "ipa_source": "youdao",
@@ -967,7 +971,7 @@
           "image": "media/BJ-3B/images/winter.jpg",
           "form": "winters::复数",
           "collocation": "in winter::在冬天\ncold winter::寒冷的冬天",
-          "confusable": "summer::夏天（winter 最冷）"
+          "confusable": "summer::夏天（winter 是冬天）"
         },
         {
           "id": "BJ-3B-u1-season",
@@ -978,8 +982,8 @@
           "cn": [
             "季节"
           ],
-          "example_en": "My favourite season is spring.",
-          "example_cn": "我最喜欢的季节是春天。",
+          "example_en": "My favourite season is spring.\nThere are four seasons in a year.\nWhich season do you like?",
+          "example_cn": "我最喜欢的季节是春天。\n一年有四个季节。\n你喜欢哪个季节？",
           "syllable": "sea-son",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1010,8 +1014,8 @@
             "山",
             "山脉"
           ],
-          "example_en": "The mountain is high.",
-          "example_cn": "这座山很高。",
+          "example_en": "The mountain is high.\nWe climb the mountain.\nThe mountain is very high.",
+          "example_cn": "这座山很高。\n我们去爬山。\n这座山很高。",
           "syllable": "moun-tain",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1030,7 +1034,7 @@
           "image": "media/BJ-3B/images/mountain.jpg",
           "form": "mountains::复数",
           "collocation": "a high mountain::一座高山\nclimb a mountain::爬山",
-          "confusable": "fountain::喷泉（读音像）"
+          "confusable": "hill::小山（mountain 更高更大）"
         },
         {
           "id": "BJ-3B-u1-ice-skating",
@@ -1041,8 +1045,8 @@
           "cn": [
             "滑冰"
           ],
-          "example_en": "I like ice-skating.",
-          "example_cn": "我喜欢滑冰。",
+          "example_en": "I like ice-skating.\nI like ice-skating in winter.\nShe goes ice-skating on Sunday.",
+          "example_cn": "我喜欢滑冰。\n我喜欢冬天滑冰。\n她星期天去滑冰。",
           "syllable": "ice-skat-ing",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1072,8 +1076,8 @@
           "cn": [
             "星期一"
           ],
-          "example_en": "We have art on Monday.",
-          "example_cn": "我们星期一有美术课。",
+          "example_en": "We have art on Monday.\nWe have music on Monday.\nMonday is a busy day.",
+          "example_cn": "我们星期一有美术课。\n我们星期一有音乐课。\n星期一很忙。",
           "syllable": "Mon-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1102,8 +1106,8 @@
           "cn": [
             "京剧"
           ],
-          "example_en": "We see Beijing opera.",
-          "example_cn": "我们看京剧。",
+          "example_en": "We see Beijing opera.\nMy grandpa likes Beijing opera.\nWe watch Beijing opera on Sunday.",
+          "example_cn": "我们看京剧。\n我爷爷喜欢京剧。\n我们星期天看京剧。",
           "syllable": "Bei-jing op-er-a",
           "unit": 1,
           "ipa_source": "manual",
@@ -1119,7 +1123,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/beijing_opera-uk.mp3",
           "audio_us": "media/BJ-3B/audio/beijing_opera-us.mp3",
-          "image": "media/BJ-3B/images/beijing_opera.jpg"
+          "image": "media/BJ-3B/images/beijing_opera.jpg",
+          "collocation": "watch Beijing opera::看京剧\nBeijing opera fans::京剧迷",
+          "confusable": "opera::歌剧（西方的歌剧；京剧要说 Beijing opera）"
         },
         {
           "id": "BJ-3B-u1-dinner",
@@ -1131,8 +1137,8 @@
             "晚餐",
             "正餐"
           ],
-          "example_en": "We have dinner at six.",
-          "example_cn": "我们六点吃晚饭。",
+          "example_en": "We have dinner at six.\nDinner is at six.\nWhat do you have for dinner?",
+          "example_cn": "我们六点吃晚饭。\n晚饭六点吃。\n你晚饭吃什么？",
           "syllable": "din-ner",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1162,8 +1168,8 @@
           "cn": [
             "喝"
           ],
-          "example_en": "I drink water every day.",
-          "example_cn": "我每天喝水。",
+          "example_en": "I drink water every day.\nI drink milk in the morning.\nDrink some water, please.",
+          "example_cn": "我每天喝水。\n我早上喝牛奶。\n请喝点水。",
           "syllable": "drink",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1182,7 +1188,7 @@
           "image": "media/BJ-3B/images/drink.jpg",
           "form": "drinks::三单\ndrank::过去式\ndrinking::现在分词",
           "collocation": "drink milk::喝牛奶\na cold drink::一杯冷饮",
-          "confusable": "drank::喝了（drink 的过去式）"
+          "confusable": "eat::吃（喝用 drink，吃用 eat）"
         }
       ]
     },
@@ -1199,8 +1205,8 @@
           "cn": [
             "下雪的"
           ],
-          "example_en": "It is snowy in winter.",
-          "example_cn": "冬天会下雪。",
+          "example_en": "It is snowy in winter.\nIt is snowy today.\nWe make a snowman on snowy days.",
+          "example_cn": "冬天会下雪。\n今天下雪。\n下雪天我们堆雪人。",
           "syllable": "snow-y",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1230,8 +1236,8 @@
           "cn": [
             "冷的"
           ],
-          "example_en": "Winter is cold.",
-          "example_cn": "冬天很冷。",
+          "example_en": "Winter is cold.\nThe water is cold.\nIt is cold in winter.",
+          "example_cn": "冬天很冷。\n水很凉。\n冬天很冷。",
           "syllable": "cold",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1250,7 +1256,7 @@
           "image": "media/BJ-3B/images/cold.jpg",
           "form": "colder::比较级\ncoldest::最高级",
           "collocation": "cold water::凉水\nI'm cold::我冷",
-          "confusable": "hot::热（一对反义）"
+          "confusable": "hot::热的（cold 的反面）"
         },
         {
           "id": "BJ-3B-u2-snow",
@@ -1262,8 +1268,8 @@
             "雪",
             "下雪"
           ],
-          "example_en": "I like the snow.",
-          "example_cn": "我喜欢雪。",
+          "example_en": "I like the snow.\nThe snow is white.\nChildren play in the snow.",
+          "example_cn": "我喜欢雪。\n雪是白色的。\n孩子们在雪地里玩。",
           "syllable": "snow",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1281,7 +1287,7 @@
           "audio_us": "media/BJ-3B/audio/snow-us.mp3",
           "image": "media/BJ-3B/images/snow.jpg",
           "collocation": "white snow::白雪\nIt snows in winter::冬天下雪",
-          "confusable": "snowy::下雪的（snow 是雪）"
+          "confusable": "snowman::雪人（snow 是雪本身）"
         },
         {
           "id": "BJ-3B-u2-sunny",
@@ -1292,8 +1298,8 @@
           "cn": [
             "晴朗的"
           ],
-          "example_en": "It is sunny today.",
-          "example_cn": "今天是晴天。",
+          "example_en": "It is sunny today.\nIt is sunny today.\nWe go out on sunny days.",
+          "example_cn": "今天是晴天。\n今天晴天。\n晴天我们出去玩。",
           "syllable": "sun-ny",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1323,8 +1329,8 @@
           "cn": [
             "热的"
           ],
-          "example_en": "Summer is hot.",
-          "example_cn": "夏天很热。",
+          "example_en": "Summer is hot.\nThe soup is hot.\nIt is hot in summer.",
+          "example_cn": "夏天很热。\n汤很烫。\n夏天很热。",
           "syllable": "hot",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1343,7 +1349,7 @@
           "image": "media/BJ-3B/images/hot.jpg",
           "form": "hotter::比较级\nhottest::最高级",
           "collocation": "hot water::热水\nIt's hot today::今天很热",
-          "confusable": "cold::冷（一对反义）"
+          "confusable": "cold::冷的（hot 的反面）"
         },
         {
           "id": "BJ-3B-u2-swim",
@@ -1354,8 +1360,8 @@
           "cn": [
             "游泳"
           ],
-          "example_en": "We swim in summer.",
-          "example_cn": "我们在夏天游泳。",
+          "example_en": "We swim in summer.\nI can swim.\nWe swim in the sea.",
+          "example_cn": "我们在夏天游泳。\n我会游泳。\n我们在海里游泳。",
           "syllable": "swim",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1386,8 +1392,8 @@
             "海",
             "海洋"
           ],
-          "example_en": "The sea is blue.",
-          "example_cn": "海是蓝色的。",
+          "example_en": "The sea is blue.\nThe sea is big and blue.\nLet's go to the sea.",
+          "example_cn": "海是蓝色的。\n大海又大又蓝。\n我们去海边吧。",
           "syllable": "sea",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1406,7 +1412,7 @@
           "image": "media/BJ-3B/images/sea.jpg",
           "form": "seas::复数",
           "collocation": "in the sea::在海里\nthe blue sea::蓝色的大海",
-          "confusable": "see::看见（读音一样）"
+          "confusable": "pool::游泳池（sea 是大海）"
         },
         {
           "id": "BJ-3B-u2-ok",
@@ -1419,8 +1425,8 @@
             "行",
             "很好"
           ],
-          "example_en": "OK, let's go!",
-          "example_cn": "好的，我们走吧！",
+          "example_en": "OK, let's go!\nOK, let's go.\nIs it OK to open the window?",
+          "example_cn": "好的，我们走吧！\n好，我们走吧。\n开窗可以吗？",
           "syllable": "OK",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1438,7 +1444,7 @@
           "audio_us": "media/BJ-3B/audio/ok-us.mp3",
           "image": "media/BJ-3B/images/ok.jpg",
           "collocation": "OK, let's go::好，走吧\nAre you OK::你还好吗",
-          "confusable": "okay::写法不同，意思一样"
+          "confusable": "all right::行、可以（意思接近，说法更客气）"
         },
         {
           "id": "BJ-3B-u2-kite",
@@ -1449,8 +1455,8 @@
           "cn": [
             "风筝"
           ],
-          "example_en": "My kite is red.",
-          "example_cn": "我的风筝是红色的。",
+          "example_en": "My kite is red.\nMy kite is in the sky.\nLet's fly a kite.",
+          "example_cn": "我的风筝是红色的。\n我的风筝在天上。\n我们放风筝吧。",
           "syllable": "kite",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1480,8 +1486,8 @@
           "cn": [
             "雨伞"
           ],
-          "example_en": "Take your umbrella.",
-          "example_cn": "带上你的雨伞。",
+          "example_en": "Take your umbrella.\nTake your umbrella with you.\nMy umbrella is red.",
+          "example_cn": "带上你的雨伞。\n随身带上你的雨伞。\n我的伞是红色的。",
           "syllable": "um-brel-la",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1513,8 +1519,8 @@
             "戴",
             "佩戴"
           ],
-          "example_en": "I wear a warm coat.",
-          "example_cn": "我穿上一件暖外套。",
+          "example_en": "I wear a warm coat.\nI wear a coat in winter.\nShe wears a red skirt.",
+          "example_cn": "我穿上一件暖外套。\n我冬天穿外套。\n她穿着一条红裙子。",
           "syllable": "wear",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1533,7 +1539,7 @@
           "image": "media/BJ-3B/images/wear.jpg",
           "form": "wears::三单\nwore::过去式\nwearing::现在分词",
           "collocation": "wear a coat::穿外套\nwear a hat::戴帽子",
-          "confusable": "where::在哪里（读音像）"
+          "confusable": "put on::穿上（说动作；wear 是穿着的样子）"
         },
         {
           "id": "BJ-3B-u2-coat",
@@ -1545,8 +1551,8 @@
             "上衣",
             "外套"
           ],
-          "example_en": "Her coat is pink.",
-          "example_cn": "她的外套是粉色的。",
+          "example_en": "Her coat is pink.\nHer coat is warm.\nPut on your coat.",
+          "example_cn": "她的外套是粉色的。\n她的外套很暖和。\n穿上你的外套。",
           "syllable": "coat",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1565,7 +1571,7 @@
           "image": "media/BJ-3B/images/coat.jpg",
           "form": "coats::复数",
           "collocation": "a warm coat::一件暖和的外套\nput on your coat::穿上外套",
-          "confusable": "cost::花费（coat 是外套）"
+          "confusable": "jacket::夹克（coat 更长更厚）"
         },
         {
           "id": "BJ-3B-u2-cloudy",
@@ -1576,8 +1582,8 @@
           "cn": [
             "多云的"
           ],
-          "example_en": "It is cloudy today.",
-          "example_cn": "今天多云。",
+          "example_en": "It is cloudy today.\nIt is cloudy today.\nThe sky is cloudy.",
+          "example_cn": "今天多云。\n今天多云。\n天上有云。",
           "syllable": "cloud-y",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1607,8 +1613,8 @@
           "cn": [
             "热狗"
           ],
-          "example_en": "I like hot dogs.",
-          "example_cn": "我喜欢热狗。",
+          "example_en": "I like hot dogs.\nI like hot dogs.\nDad buys two hot dogs.",
+          "example_cn": "我喜欢热狗。\n我喜欢热狗。\n爸爸买了两个热狗。",
           "syllable": "hot dog",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1624,7 +1630,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/hot_dog-uk.mp3",
           "audio_us": "media/BJ-3B/audio/hot_dog-us.mp3",
-          "image": "media/BJ-3B/images/hot_dog.jpg"
+          "image": "media/BJ-3B/images/hot_dog.jpg",
+          "collocation": "eat a hot dog::吃一个热狗\ntwo hot dogs, please::请来两个热狗",
+          "confusable": "dog::狗（hot dog 是一种吃的）"
         }
       ]
     },
@@ -1642,8 +1650,8 @@
             "夏天",
             "夏季"
           ],
-          "example_en": "We swim in summer.",
-          "example_cn": "夏天我们游泳。",
+          "example_en": "We swim in summer.\nSummer is hot.\nWe swim in summer.",
+          "example_cn": "夏天我们游泳。\n夏天很热。\n夏天我们游泳。",
           "syllable": "sum-mer",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1674,8 +1682,8 @@
             "秋天",
             "秋季"
           ],
-          "example_en": "Autumn is cool.",
-          "example_cn": "秋天很凉爽。",
+          "example_en": "Autumn is cool.\nAutumn is cool.\nLeaves turn yellow in autumn.",
+          "example_cn": "秋天很凉爽。\n秋天很凉爽。\n秋天树叶变黄。",
           "syllable": "au-tumn",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1705,8 +1713,8 @@
           "cn": [
             "年"
           ],
-          "example_en": "A year has four seasons.",
-          "example_cn": "一年有四个季节。",
+          "example_en": "A year has four seasons.\nA year has twelve months.\nI am eight years old.",
+          "example_cn": "一年有四个季节。\n一年有十二个月。\n我八岁。",
           "syllable": "year",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1736,8 +1744,8 @@
           "cn": [
             "温暖的"
           ],
-          "example_en": "The sun is warm.",
-          "example_cn": "阳光很温暖。",
+          "example_en": "The sun is warm.\nThe room is warm.\nSpring days are warm.",
+          "example_cn": "阳光很温暖。\n房间很暖和。\n春天的日子很暖和。",
           "syllable": "warm",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1756,7 +1764,7 @@
           "image": "media/BJ-3B/images/warm.jpg",
           "form": "warmer::比较级\nwarmest::最高级",
           "collocation": "a warm coat::一件暖和的外套\nIt's warm::天暖和",
-          "confusable": "cold::冷（warm 是暖和）"
+          "confusable": "cool::凉爽（warm 是暖，cool 是凉）"
         },
         {
           "id": "BJ-3B-u3-cool",
@@ -1768,8 +1776,8 @@
             "凉爽的",
             "冷静的"
           ],
-          "example_en": "The wind is cool.",
-          "example_cn": "风很凉爽。",
+          "example_en": "The wind is cool.\nThe wind is cool.\nAutumn days are cool.",
+          "example_cn": "风很凉爽。\n风很凉爽。\n秋天的日子很凉爽。",
           "syllable": "cool",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1800,8 +1808,8 @@
             "毛衣",
             "线衣"
           ],
-          "example_en": "I wear a sweater in autumn.",
-          "example_cn": "秋天我穿毛衣。",
+          "example_en": "I wear a sweater in autumn.\nThis sweater is warm.\nMum wears a red sweater.",
+          "example_cn": "秋天我穿毛衣。\n这件毛衣很暖和。\n妈妈穿着一件红毛衣。",
           "syllable": "sweat-er",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1831,8 +1839,8 @@
           "cn": [
             "裙子"
           ],
-          "example_en": "Her skirt is red.",
-          "example_cn": "她的裙子是红色的。",
+          "example_en": "Her skirt is red.\nHer skirt is long.\nI like this pink skirt.",
+          "example_cn": "她的裙子是红色的。\n她的裙子很长。\n我喜欢这条粉裙子。",
           "syllable": "skirt",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1851,7 +1859,7 @@
           "image": "media/BJ-3B/images/skirt.jpg",
           "form": "skirts::复数",
           "collocation": "a short skirt::一条短裙\na pink skirt::一条粉裙子",
-          "confusable": "shirt::衬衫（skirt 是裙子）"
+          "confusable": "dress::连衣裙（skirt 是半身裙）"
         },
         {
           "id": "BJ-3B-u3-shirt",
@@ -1863,8 +1871,8 @@
             "衬衫",
             "衬衣"
           ],
-          "example_en": "My shirt is white.",
-          "example_cn": "我的衬衫是白色的。",
+          "example_en": "My shirt is white.\nMy shirt is blue.\nHe wears a white shirt.",
+          "example_cn": "我的衬衫是白色的。\n我的衬衫是蓝色的。\n他穿一件白衬衫。",
           "syllable": "shirt",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1895,8 +1903,8 @@
             "金色的",
             "黄金般的"
           ],
-          "example_en": "The leaves are golden.",
-          "example_cn": "树叶是金黄色的。",
+          "example_en": "The leaves are golden.\nThe leaves are golden.\nThe sun is golden in the evening.",
+          "example_cn": "树叶是金黄色的。\n树叶是金黄色的。\n傍晚的太阳是金黄色的。",
           "syllable": "gold-en",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1925,8 +1933,8 @@
           "cn": [
             "树叶"
           ],
-          "example_en": "One leaf is on the ground.",
-          "example_cn": "一片树叶落在地上。",
+          "example_en": "One leaf is on the ground.\nOne leaf is on the ground.\nThe leaves are green.",
+          "example_cn": "一片树叶落在地上。\n一片树叶落在地上。\n树叶是绿色的。",
           "syllable": "leaf",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1956,8 +1964,8 @@
           "cn": [
             "划（船）"
           ],
-          "example_en": "Let's row a boat.",
-          "example_cn": "我们来划船吧。",
+          "example_en": "Let's row a boat.\nLet's row a boat.\nHe can row very well.",
+          "example_cn": "我们来划船吧。\n我们划船吧。\n他划船划得很好。",
           "syllable": "row",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1987,8 +1995,8 @@
           "cn": [
             "小船"
           ],
-          "example_en": "The boat is on the river.",
-          "example_cn": "小船在河上。",
+          "example_en": "The boat is on the river.\nThe boat is on the river.\nWe go there by boat.",
+          "example_cn": "小船在河上。\n小船在河上。\n我们坐船去那里。",
           "syllable": "boat",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2007,7 +2015,7 @@
           "image": "media/BJ-3B/images/boat.jpg",
           "form": "boats::复数",
           "collocation": "a small boat::一条小船\nrow a boat::划船",
-          "confusable": "coat::外套（读音像）"
+          "confusable": "ship::大船（boat 是小船）"
         },
         {
           "id": "BJ-3B-u3-walk",
@@ -2019,8 +2027,8 @@
             "散步",
             "步行"
           ],
-          "example_en": "We walk in the park.",
-          "example_cn": "我们在公园里散步。",
+          "example_en": "We walk in the park.\nWe walk to school.\nLet's walk in the park.",
+          "example_cn": "我们在公园里散步。\n我们走路上学。\n我们去公园散步。",
           "syllable": "walk",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2050,8 +2058,8 @@
           "cn": [
             "冰"
           ],
-          "example_en": "The ice is cold.",
-          "example_cn": "冰是冷的。",
+          "example_en": "The ice is cold.\nThe ice is thick.\nI like ice in my juice.",
+          "example_cn": "冰是冷的。\n冰很厚。\n我喜欢在果汁里加冰。",
           "syllable": "ice",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2069,7 +2077,7 @@
           "audio_us": "media/BJ-3B/audio/ice-us.mp3",
           "image": "media/BJ-3B/images/ice.jpg",
           "collocation": "cold ice::冰冷的冰\nice cream::冰淇淋",
-          "confusable": "nice::好的（读音像）"
+          "confusable": "icy::结冰的、很滑的（形容词）"
         },
         {
           "id": "BJ-3B-u3-for",
@@ -2084,8 +2092,8 @@
             "对于",
             "因为"
           ],
-          "example_en": "This book is for you.",
-          "example_cn": "这本书是给你的。",
+          "example_en": "This book is for you.\nThis book is for you.\nMum makes a cake for me.",
+          "example_cn": "这本书是给你的。\n这本书是给你的。\n妈妈给我做了一个蛋糕。",
           "syllable": "for",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2115,8 +2123,8 @@
             "爬",
             "攀登"
           ],
-          "example_en": "We climb the hill.",
-          "example_cn": "我们爬小山。",
+          "example_en": "We climb the hill.\nWe climb the hill on Sunday.\nThe monkey can climb trees.",
+          "example_cn": "我们爬小山。\n我们星期天爬山。\n猴子会爬树。",
           "syllable": "climb",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2146,8 +2154,8 @@
           "cn": [
             "树"
           ],
-          "example_en": "The tree is tall.",
-          "example_cn": "这棵树很高。",
+          "example_en": "The tree is tall.\nThe tree is tall.\nBirds sing in the tree.",
+          "example_cn": "这棵树很高。\n这棵树很高。\n鸟儿在树上唱歌。",
           "syllable": "tree",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2178,8 +2186,8 @@
             "河",
             "江"
           ],
-          "example_en": "The river is long.",
-          "example_cn": "这条河很长。",
+          "example_en": "The river is long.\nThe river is long.\nWe swim in the river.",
+          "example_cn": "这条河很长。\n这条河很长。\n我们在河里游泳。",
           "syllable": "riv-er",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2198,7 +2206,7 @@
           "image": "media/BJ-3B/images/river.jpg",
           "form": "rivers::复数",
           "collocation": "a long river::一条长河\nin the river::在河里",
-          "confusable": "driver::司机（river 是河）"
+          "confusable": "lake::湖（river 是流动的）"
         },
         {
           "id": "BJ-3B-u3-fish",
@@ -2209,8 +2217,8 @@
           "cn": [
             "鱼"
           ],
-          "example_en": "I see a fish in the river.",
-          "example_cn": "我在河里看到一条鱼。",
+          "example_en": "I see a fish in the river.\nI see a fish in the river.\nWe have fish for dinner.",
+          "example_cn": "我在河里看到一条鱼。\n我看见河里有一条鱼。\n我们晚饭吃鱼。",
           "syllable": "fish",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2241,8 +2249,8 @@
             "睡",
             "睡觉"
           ],
-          "example_en": "The baby is sleeping.",
-          "example_cn": "宝宝在睡觉。",
+          "example_en": "The baby is sleeping.\nThe baby sleeps at nine.\nI sleep eight hours.",
+          "example_cn": "宝宝在睡觉。\n宝宝九点睡觉。\n我睡八个小时。",
           "syllable": "sleep",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2261,7 +2269,7 @@
           "image": "media/BJ-3B/images/sleep.jpg",
           "form": "sleeps::三单\nslept::过去式\nsleeping::现在分词",
           "collocation": "go to sleep::睡觉\nsleep well::睡得好",
-          "confusable": "sweep::扫（读音像）"
+          "confusable": "go to bed::上床（sleep 是睡着）"
         },
         {
           "id": "BJ-3B-u3-lot",
@@ -2272,8 +2280,8 @@
           "cn": [
             "许多"
           ],
-          "example_en": "I have a lot of books.",
-          "example_cn": "我有很多书。",
+          "example_en": "I have a lot of books.\nI have a lot of books.\nThanks a lot!",
+          "example_cn": "我有很多书。\n我有很多书。\n多谢！",
           "syllable": "lot",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2292,7 +2300,7 @@
           "image": "media/BJ-3B/images/lot.jpg",
           "form": "lots::复数",
           "collocation": "a lot of books::许多书\nthanks a lot::多谢",
-          "confusable": "lots::a lot of 里的 lot 不变"
+          "confusable": "many::许多（a lot of 后面可数、不可数都能接）"
         },
         {
           "id": "BJ-3B-u3-forty",
@@ -2303,8 +2311,8 @@
           "cn": [
             "四十"
           ],
-          "example_en": "There are forty trees.",
-          "example_cn": "有四十棵树。",
+          "example_en": "There are forty trees.\nThere are forty students.\nMy dad is forty.",
+          "example_cn": "有四十棵树。\n有四十个学生。\n我爸爸四十岁。",
           "syllable": "for-ty",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2333,8 +2341,8 @@
           "cn": [
             "四十五"
           ],
-          "example_en": "It's forty-five past ten.",
-          "example_cn": "现在是十点四十五分。",
+          "example_en": "It's forty-five past ten.\nMy mum is forty-five.\nThere are forty-five books here.",
+          "example_cn": "现在是十点四十五分。\n我妈妈四十五岁。\n这里有四十五本书。",
           "syllable": "for-ty-five",
           "unit": 3,
           "ipa_source": "manual",
@@ -2363,8 +2371,8 @@
           "cn": [
             "果汁"
           ],
-          "example_en": "I like orange juice.",
-          "example_cn": "我喜欢橙汁。",
+          "example_en": "I like orange juice.\nI like apple juice.\nHave some orange juice.",
+          "example_cn": "我喜欢橙汁。\n我喜欢苹果汁。\n喝点橙汁吧。",
           "syllable": "juice",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2394,8 +2402,8 @@
             "大米",
             "米饭"
           ],
-          "example_en": "I eat rice at lunch.",
-          "example_cn": "我午饭吃米饭。",
+          "example_en": "I eat rice at lunch.\nI eat rice every day.\nWe have rice and eggs.",
+          "example_cn": "我午饭吃米饭。\n我每天吃米饭。\n我们吃米饭和鸡蛋。",
           "syllable": "rice",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2430,8 +2438,8 @@
           "cn": [
             "起床"
           ],
-          "example_en": "I get up at six.",
-          "example_cn": "我六点起床。",
+          "example_en": "I get up at six.\nI get up at six.\nGet up, or you will be late.",
+          "example_cn": "我六点起床。\n我六点起床。\n起床，不然要迟到了。",
           "syllable": "get up",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2447,7 +2455,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-3B/audio/get_up-uk.mp3",
           "audio_us": "media/BJ-3B/audio/get_up-us.mp3",
-          "image": "media/BJ-3B/images/get_up.jpg"
+          "image": "media/BJ-3B/images/get_up.jpg",
+          "collocation": "get up early::早起\nget up at six::六点起床",
+          "confusable": "wake up::醒来（醒了不一定下床）"
         },
         {
           "id": "BJ-3B-u4-park",
@@ -2458,8 +2468,8 @@
           "cn": [
             "公园"
           ],
-          "example_en": "We play in the park.",
-          "example_cn": "我们在公园玩。",
+          "example_en": "We play in the park.\nThe park is big.\nWe play football in the park.",
+          "example_cn": "我们在公园玩。\n公园很大。\n我们在公园踢足球。",
           "syllable": "park",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2489,8 +2499,8 @@
           "cn": [
             "时间"
           ],
-          "example_en": "What time is it?",
-          "example_cn": "现在几点了？",
+          "example_en": "What time is it?\nWhat time is it?\nIt's time for lunch.",
+          "example_cn": "现在几点了？\n几点了？\n该吃午饭了。",
           "syllable": "time",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2522,8 +2532,8 @@
             "起来",
             "在……之上"
           ],
-          "example_en": "Look up at the sky.",
-          "example_cn": "抬头看天空。",
+          "example_en": "Look up at the sky.\nStand up, please.\nLook up at the sky.",
+          "example_cn": "抬头看天空。\n请站起来。\n抬头看天空。",
           "syllable": "up",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2552,8 +2562,8 @@
           "cn": [
             "小孩"
           ],
-          "example_en": "The kid is happy.",
-          "example_cn": "这个小孩很开心。",
+          "example_en": "The kid is happy.\nThe kid is drawing.\nTwo kids are playing.",
+          "example_cn": "这个小孩很开心。\n这个小孩在画画。\n两个小孩在玩。",
           "syllable": "kid",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2572,7 +2582,7 @@
           "image": "media/BJ-3B/images/kid.jpg",
           "form": "kids::复数",
           "collocation": "a happy kid::一个快乐的孩子\nthree kids::三个孩子",
-          "confusable": "kit::工具箱（读音像）"
+          "confusable": "child::儿童（kid 更口语）"
         },
         {
           "id": "BJ-3B-u4-classroom",
@@ -2583,8 +2593,8 @@
           "cn": [
             "教室"
           ],
-          "example_en": "Our classroom is big.",
-          "example_cn": "我们的教室很大。",
+          "example_en": "Our classroom is big.\nOur classroom is clean.\nThe classroom is on the second floor.",
+          "example_cn": "我们的教室很大。\n我们的教室很干净。\n教室在二楼。",
           "syllable": "class-room",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2614,8 +2624,8 @@
           "cn": [
             "二十"
           ],
-          "example_en": "There are twenty books.",
-          "example_cn": "有二十本书。",
+          "example_en": "There are twenty books.\nI have twenty books.\nThere are twenty students.",
+          "example_cn": "有二十本书。\n我有二十本书。\n有二十个学生。",
           "syllable": "twen-ty",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2644,8 +2654,8 @@
           "cn": [
             "三十"
           ],
-          "example_en": "My mum is thirty.",
-          "example_cn": "我妈妈三十岁。",
+          "example_en": "My mum is thirty.\nMy mum is thirty.\nThirty and one is thirty-one.",
+          "example_cn": "我妈妈三十岁。\n我妈妈三十岁。\n三十加一等于三十一。",
           "syllable": "thir-ty",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2676,8 +2686,8 @@
             "于",
             "向"
           ],
-          "example_en": "We meet at school.",
-          "example_cn": "我们在学校见面。",
+          "example_en": "We meet at school.\nWe meet at the gate.\nSchool starts at eight.",
+          "example_cn": "我们在学校见面。\n我们在门口见。\n八点开始上课。",
           "syllable": "at",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2707,8 +2717,8 @@
             "艺术",
             "美术"
           ],
-          "example_en": "I like art.",
-          "example_cn": "我喜欢美术。",
+          "example_en": "I like art.\nI like art.\nWe have art on Tuesday.",
+          "example_cn": "我喜欢美术。\n我喜欢美术。\n我们星期二有美术课。",
           "syllable": "art",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2726,7 +2736,7 @@
           "audio_us": "media/BJ-3B/audio/art-us.mp3",
           "image": "media/BJ-3B/images/art.jpg",
           "collocation": "an art class::一节美术课\nart and music::美术和音乐",
-          "confusable": "ant::蚂蚁（读音像）"
+          "confusable": "music::音乐（art 是美术）"
         },
         {
           "id": "BJ-3B-u4-draw",
@@ -2738,8 +2748,8 @@
             "画",
             "绘画"
           ],
-          "example_en": "I can draw a boat.",
-          "example_cn": "我会画小船。",
+          "example_en": "I can draw a boat.\nI draw a cat.\nShe draws very well.",
+          "example_cn": "我会画小船。\n我画一只猫。\n她画得很好。",
           "syllable": "draw",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2758,7 +2768,7 @@
           "image": "media/BJ-3B/images/draw.jpg",
           "form": "draws::三单\ndrew::过去式\ndrawing::现在分词",
           "collocation": "draw a picture::画一幅画\ndraw a cat::画一只猫",
-          "confusable": "drink::喝（draw 是画）"
+          "confusable": "write::写（draw 是画）"
         },
         {
           "id": "BJ-3B-u4-hurry",
@@ -2770,8 +2780,8 @@
             "匆忙",
             "急忙"
           ],
-          "example_en": "Hurry up! It's late.",
-          "example_cn": "快点！晚了。",
+          "example_en": "Hurry up! It's late.\nHurry up!\nDon't hurry, we have time.",
+          "example_cn": "快点！晚了。\n快一点！\n别急，我们还有时间。",
           "syllable": "hur-ry",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2802,8 +2812,8 @@
             "半",
             "一半"
           ],
-          "example_en": "It's half past seven.",
-          "example_cn": "现在七点半。",
+          "example_en": "It's half past seven.\nIt's half past seven.\nI eat half of the apple.",
+          "example_cn": "现在七点半。\n七点半了。\n我吃了半个苹果。",
           "syllable": "half",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2822,7 +2832,7 @@
           "image": "media/BJ-3B/images/half.jpg",
           "form": "halves::复数",
           "collocation": "half an hour::半小时\nhalf past six::六点半",
-          "confusable": "halves::half 的复数，两个半"
+          "confusable": "quarter::四分之一（half 是一半）"
         },
         {
           "id": "BJ-3B-u4-past",
@@ -2834,8 +2844,8 @@
             "过去的",
             "过去"
           ],
-          "example_en": "It's ten past nine.",
-          "example_cn": "现在九点十分。",
+          "example_en": "It's ten past nine.\nIt's ten past nine.\nIt's half past six.",
+          "example_cn": "现在九点十分。\n九点十分。\n六点半。",
           "syllable": "past",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2853,7 +2863,7 @@
           "audio_us": "media/BJ-3B/audio/past-us.mp3",
           "image": "media/BJ-3B/images/past.jpg",
           "collocation": "half past six::六点半\nwalk past::走过去",
-          "confusable": "pass::通过（读音像）"
+          "confusable": "to::差……（9:50 说 ten to ten）"
         },
         {
           "id": "BJ-3B-u4-go",
@@ -2866,8 +2876,8 @@
             "去",
             "运行"
           ],
-          "example_en": "Let's go to the park.",
-          "example_cn": "我们去公园吧。",
+          "example_en": "Let's go to the park.\nLet's go home.\nI go to school at seven.",
+          "example_cn": "我们去公园吧。\n我们回家吧。\n我七点去上学。",
           "syllable": "go",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2886,7 +2896,7 @@
           "image": "media/BJ-3B/images/go.jpg",
           "form": "goes::三单\nwent::过去式\ngoing::现在分词",
           "collocation": "go to school::去上学\ngo home::回家",
-          "confusable": "do::做（go 是去）"
+          "confusable": "come::来（go 是去）"
         },
         {
           "id": "BJ-3B-u4-birthday",
@@ -2897,8 +2907,8 @@
           "cn": [
             "生日"
           ],
-          "example_en": "Today is my birthday.",
-          "example_cn": "今天是我的生日。",
+          "example_en": "Today is my birthday.\nToday is my birthday.\nHappy birthday to you!",
+          "example_cn": "今天是我的生日。\n今天是我的生日。\n祝你生日快乐！",
           "syllable": "birth-day",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2929,8 +2939,8 @@
             "聚会",
             "派对"
           ],
-          "example_en": "We have a party.",
-          "example_cn": "我们开一个聚会。",
+          "example_en": "We have a party.\nWe have a birthday party.\nCome to my party, please.",
+          "example_cn": "我们开一个聚会。\n我们办一个生日派对。\n请来参加我的派对。",
           "syllable": "par-ty",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2960,8 +2970,8 @@
           "cn": [
             "高兴的"
           ],
-          "example_en": "I am happy today.",
-          "example_cn": "我今天很开心。",
+          "example_en": "I am happy today.\nI am happy today.\nThe children are happy.",
+          "example_cn": "我今天很开心。\n我今天很高兴。\n孩子们很高兴。",
           "syllable": "hap-py",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2980,7 +2990,7 @@
           "image": "media/BJ-3B/images/happy.jpg",
           "form": "happier::比较级\nhappiest::最高级",
           "collocation": "a happy day::快乐的一天\nhappy birthday::生日快乐",
-          "confusable": "sad::伤心（一对反义）"
+          "confusable": "sad::伤心的（happy 的反面）"
         },
         {
           "id": "BJ-3B-u4-hand",
@@ -2992,8 +3002,8 @@
             "指针",
             "手"
           ],
-          "example_en": "The clock has two hands.",
-          "example_cn": "钟有两个指针。",
+          "example_en": "The clock has two hands.\nWash your hands.\nThe clock has two hands.",
+          "example_cn": "钟有两个指针。\n洗洗你的手。\n钟有两个指针。",
           "syllable": "hand",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3012,7 +3022,7 @@
           "image": "media/BJ-3B/images/hand.jpg",
           "form": "hands::复数",
           "collocation": "wash my hands::洗手\nhand in hand::手拉手",
-          "confusable": "head::头（hand 是手）"
+          "confusable": "arm::胳膊（hand 是手，arm 是胳膊）"
         },
         {
           "id": "BJ-3B-u4-short",
@@ -3023,8 +3033,8 @@
           "cn": [
             "短的"
           ],
-          "example_en": "My hair is short.",
-          "example_cn": "我的头发很短。",
+          "example_en": "My hair is short.\nThe rope is short.\nMy hair is short.",
+          "example_cn": "我的头发很短。\n这条绳子很短。\n我的头发很短。",
           "syllable": "short",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3043,7 +3053,7 @@
           "image": "media/BJ-3B/images/short.jpg",
           "form": "shorter::比较级\nshortest::最高级",
           "collocation": "a short boy::一个矮个子男孩\nshort hair::短发",
-          "confusable": "long::长的（一对反义）"
+          "confusable": "long::长的（short 的反面）"
         },
         {
           "id": "BJ-3B-u4-wake",
@@ -3055,8 +3065,8 @@
             "醒来",
             "唤醒"
           ],
-          "example_en": "I wake up at six.",
-          "example_cn": "我六点醒来。",
+          "example_en": "I wake up at six.\nI wake up at six.\nPlease wake me at seven.",
+          "example_cn": "我六点醒来。\n我六点醒来。\n请七点叫醒我。",
           "syllable": "wake",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3075,7 +3085,7 @@
           "image": "media/BJ-3B/images/wake.jpg",
           "form": "wakes::三单\nwoke::过去式\nwaking::现在分词",
           "collocation": "wake up::醒来\nwake me up::叫醒我",
-          "confusable": "weak::虚弱的（读音像）"
+          "confusable": "get up::起床（wake 只是醒来）"
         },
         {
           "id": "BJ-3B-u4-lunch",
@@ -3086,8 +3096,8 @@
           "cn": [
             "午餐"
           ],
-          "example_en": "I have lunch at twelve.",
-          "example_cn": "我十二点吃午饭。",
+          "example_en": "I have lunch at twelve.\nLunch is at twelve.\nWhat do you have for lunch?",
+          "example_cn": "我十二点吃午饭。\n午饭十二点吃。\n你午饭吃什么？",
           "syllable": "lunch",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3118,8 +3128,8 @@
             "家",
             "住宅"
           ],
-          "example_en": "I go home at five.",
-          "example_cn": "我五点回家。",
+          "example_en": "I go home at five.\nI go home at five.\nMy home is near the school.",
+          "example_cn": "我五点回家。\n我五点回家。\n我家在学校附近。",
           "syllable": "home",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3149,8 +3159,8 @@
           "cn": [
             "星期六"
           ],
-          "example_en": "We go to the museum on Saturday.",
-          "example_cn": "我们星期六去博物馆。",
+          "example_en": "We go to the museum on Saturday.\nWe go to the park on Saturday.\nSaturday is my favourite day.",
+          "example_cn": "我们星期六去博物馆。\n我们星期六去公园。\n星期六是我最喜欢的一天。",
           "syllable": "Sat-ur-day",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3179,8 +3189,8 @@
           "cn": [
             "水"
           ],
-          "example_en": "Drink more water.",
-          "example_cn": "多喝点水。",
+          "example_en": "Drink more water.\nDrink more water.\nThe water is cold.",
+          "example_cn": "多喝点水。\n多喝水。\n水很凉。",
           "syllable": "wa-ter",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3209,8 +3219,8 @@
           "cn": [
             "肉"
           ],
-          "example_en": "The tiger eats meat.",
-          "example_cn": "老虎吃肉。",
+          "example_en": "The tiger eats meat.\nThe tiger eats meat.\nI don't eat much meat.",
+          "example_cn": "老虎吃肉。\n老虎吃肉。\n我不太吃肉。",
           "syllable": "meat",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3245,8 +3255,8 @@
           "cn": [
             "女宇航员"
           ],
-          "example_en": "The spacewoman is in space.",
-          "example_cn": "女宇航员在太空中。",
+          "example_en": "The spacewoman is in space.\nThe spacewoman is in space.\nI want to be a spacewoman.",
+          "example_cn": "女宇航员在太空中。\n女宇航员在太空里。\n我想当女宇航员。",
           "syllable": "space-wom-an",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3265,7 +3275,7 @@
           "image": "media/BJ-3B/images/spacewoman.jpg",
           "form": "spacewomen::复数",
           "collocation": "a Chinese spacewoman::一位中国女航天员\nthe spacewoman waves::女航天员挥手",
-          "confusable": "spaceman::男航天员"
+          "confusable": "spaceman::男宇航员（spacewoman 是女的）"
         },
         {
           "id": "BJ-3B-u5-day",
@@ -3277,8 +3287,8 @@
             "一天",
             "一日"
           ],
-          "example_en": "I read every day.",
-          "example_cn": "我每天阅读。",
+          "example_en": "I read every day.\nI read every day.\nIt's a sunny day.",
+          "example_cn": "我每天阅读。\n我每天读书。\n今天是个晴天。",
           "syllable": "day",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3308,8 +3318,8 @@
           "cn": [
             "星期二"
           ],
-          "example_en": "We swim on Tuesday.",
-          "example_cn": "我们星期二游泳。",
+          "example_en": "We swim on Tuesday.\nWe swim on Tuesday.\nI have music on Tuesday.",
+          "example_cn": "我们星期二游泳。\n我们星期二游泳。\n我星期二有音乐课。",
           "syllable": "Tues-day",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3338,8 +3348,8 @@
           "cn": [
             "图书馆"
           ],
-          "example_en": "I read in the library.",
-          "example_cn": "我在图书馆看书。",
+          "example_en": "I read in the library.\nWe read in the library.\nThe library is big.",
+          "example_cn": "我在图书馆看书。\n我们在图书馆看书。\n这个图书馆很大。",
           "syllable": "li-brary",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3370,8 +3380,8 @@
             "太空",
             "空间"
           ],
-          "example_en": "The spacewoman is in space.",
-          "example_cn": "女宇航员在太空里。",
+          "example_en": "The spacewoman is in space.\nThe spacewoman is in space.\nI want to go to space.",
+          "example_cn": "女宇航员在太空里。\n女宇航员在太空里。\n我想去太空。",
           "syllable": "space",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3401,8 +3411,8 @@
           "cn": [
             "体育运动"
           ],
-          "example_en": "Football is my favourite sport.",
-          "example_cn": "足球是我最喜欢的运动。",
+          "example_en": "Football is my favourite sport.\nFootball is my favourite sport.\nI like ball sports.",
+          "example_cn": "足球是我最喜欢的运动。\n足球是我最喜欢的运动。\n我喜欢球类运动。",
           "syllable": "sport",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3433,8 +3443,8 @@
             "什么时候",
             "当……时候"
           ],
-          "example_en": "When do you get up?",
-          "example_cn": "你什么时候起床？",
+          "example_en": "When do you get up?\nWhen do you get up?\nWhen is your birthday?",
+          "example_cn": "你什么时候起床？\n你什么时候起床？\n你的生日是什么时候？",
           "syllable": "when",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3463,8 +3473,8 @@
           "cn": [
             "星期三"
           ],
-          "example_en": "We have music on Wednesday.",
-          "example_cn": "我们星期三有音乐课。",
+          "example_en": "We have music on Wednesday.\nWe have art on Wednesday.\nWednesday comes after Tuesday.",
+          "example_cn": "我们星期三有音乐课。\n我们星期三有美术课。\n星期三在星期二后面。",
           "syllable": "Wednes-day",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3493,8 +3503,8 @@
           "cn": [
             "电影"
           ],
-          "example_en": "We see a film on Saturday.",
-          "example_cn": "我们星期六看电影。",
+          "example_en": "We see a film on Saturday.\nWe see a film on Sunday.\nThe film is about animals.",
+          "example_cn": "我们星期六看电影。\n我们星期天看电影。\n这部电影讲的是动物。",
           "syllable": "film",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3513,7 +3523,7 @@
           "image": "media/BJ-3B/images/film.jpg",
           "form": "films::复数",
           "collocation": "see a film::看电影\na funny film::一部有趣的电影",
-          "confusable": "fill::装满（读音像）"
+          "confusable": "movie::电影（意思一样，美式多说 movie）"
         },
         {
           "id": "BJ-3B-u5-museum",
@@ -3524,8 +3534,8 @@
           "cn": [
             "博物馆"
           ],
-          "example_en": "The museum is big.",
-          "example_cn": "博物馆很大。",
+          "example_en": "The museum is big.\nThe museum is big.\nWe visit the museum on Saturday.",
+          "example_cn": "博物馆很大。\n博物馆很大。\n我们星期六去参观博物馆。",
           "syllable": "mu-se-um",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3555,8 +3565,8 @@
           "cn": [
             "星期四"
           ],
-          "example_en": "I go to the library on Thursday.",
-          "example_cn": "我星期四去图书馆。",
+          "example_en": "I go to the library on Thursday.\nI read in the library on Thursday.\nThursday is a busy day.",
+          "example_cn": "我星期四去图书馆。\n我星期四在图书馆看书。\n星期四很忙。",
           "syllable": "Thurs-day",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3585,8 +3595,8 @@
           "cn": [
             "星期五"
           ],
-          "example_en": "We have a party on Friday.",
-          "example_cn": "我们星期五开聚会。",
+          "example_en": "We have a party on Friday.\nWe have a party on Friday.\nFriday is the last school day.",
+          "example_cn": "我们星期五开聚会。\n我们星期五开派对。\n星期五是最后一天上学。",
           "syllable": "Fri-day",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3616,8 +3626,8 @@
             "关于",
             "大约"
           ],
-          "example_en": "This book is about animals.",
-          "example_cn": "这本书是关于动物的。",
+          "example_en": "This book is about animals.\nThis book is about animals.\nIt's about six o'clock.",
+          "example_cn": "这本书是关于动物的。\n这本书讲的是动物。\n现在大约六点。",
           "syllable": "a-bout",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3635,7 +3645,7 @@
           "audio_us": "media/BJ-3B/audio/about-us.mp3",
           "image": "media/BJ-3B/images/about.jpg",
           "collocation": "about you::关于你\na book about pandas::一本关于熊猫的书",
-          "confusable": "above::在上面（about 是有关）"
+          "confusable": "around::大约（说时间、数字时意思接近）"
         },
         {
           "id": "BJ-3B-u5-to",
@@ -3647,8 +3657,8 @@
             "往",
             "向"
           ],
-          "example_en": "I go to school at seven.",
-          "example_cn": "我七点去学校。",
+          "example_en": "I go to school at seven.\nI go to school at seven.\nGive the book to me, please.",
+          "example_cn": "我七点去学校。\n我七点去上学。\n请把书给我。",
           "syllable": "to",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3678,8 +3688,8 @@
             "常常",
             "时常"
           ],
-          "example_en": "I often read books.",
-          "example_cn": "我常常读书。",
+          "example_en": "I often read books.\nI often read after dinner.\nShe often goes to the park.",
+          "example_cn": "我常常读书。\n我常常晚饭后读书。\n她常去公园。",
           "syllable": "of-ten",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3697,7 +3707,7 @@
           "audio_us": "media/BJ-3B/audio/often-us.mp3",
           "image": "media/BJ-3B/images/often.jpg",
           "collocation": "often play::常常玩\nhow often::多久一次",
-          "confusable": "off::关掉（读音像）"
+          "confusable": "always::总是（often 是常常，不是每次）"
         },
         {
           "id": "BJ-3B-u5-always",
@@ -3709,8 +3719,8 @@
             "总是",
             "一直"
           ],
-          "example_en": "I always get up early.",
-          "example_cn": "我总是早起。",
+          "example_en": "I always get up early.\nI always get up at six.\nHe is always late.",
+          "example_cn": "我总是早起。\n我总是六点起床。\n他总是迟到。",
           "syllable": "al-ways",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3728,7 +3738,7 @@
           "audio_us": "media/BJ-3B/audio/always-us.mp3",
           "image": "media/BJ-3B/images/always.jpg",
           "collocation": "always happy::总是开心\nI always get up at six::我总是六点起床",
-          "confusable": "all::全部（always 是总是）"
+          "confusable": "never::从不（always 的反面）"
         },
         {
           "id": "BJ-3B-u5-sunday",
@@ -3739,8 +3749,8 @@
           "cn": [
             "星期日"
           ],
-          "example_en": "We have lunch at home on Sunday.",
-          "example_cn": "我们星期天在家吃午饭。",
+          "example_en": "We have lunch at home on Sunday.\nWe have lunch at home on Sunday.\nSunday is a rest day.",
+          "example_cn": "我们星期天在家吃午饭。\n我们星期天在家吃午饭。\n星期天是休息日。",
           "syllable": "Sun-day",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3769,8 +3779,8 @@
           "cn": [
             "足球"
           ],
-          "example_en": "I play football after school.",
-          "example_cn": "我放学后踢足球。",
+          "example_en": "I play football after school.\nI play football after school.\nHe is good at football.",
+          "example_cn": "我放学后踢足球。\n我放学后踢足球。\n他足球踢得很好。",
           "syllable": "foot-ball",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3800,8 +3810,8 @@
           "cn": [
             "歌剧"
           ],
-          "example_en": "My grandma likes opera.",
-          "example_cn": "我奶奶喜欢歌剧。",
+          "example_en": "My grandma likes opera.\nMy grandma likes opera.\nWe watch opera on TV.",
+          "example_cn": "我奶奶喜欢歌剧。\n我奶奶喜欢歌剧。\n我们在电视上看歌剧。",
           "syllable": "op-er-a",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3820,7 +3830,7 @@
           "image": "media/BJ-3B/images/opera.jpg",
           "form": "operas::复数",
           "collocation": "Beijing opera::京剧\nan opera singer::一位戏曲演员",
-          "confusable": "open::打开（读音像）"
+          "confusable": "Beijing opera::京剧（opera 泛指歌剧）"
         },
         {
           "id": "BJ-3B-u5-week",
@@ -3832,8 +3842,8 @@
             "星期",
             "周"
           ],
-          "example_en": "There are seven days in a week.",
-          "example_cn": "一周有七天。",
+          "example_en": "There are seven days in a week.\nThere are seven days in a week.\nHave a nice week!",
+          "example_cn": "一周有七天。\n一周有七天。\n祝你这一周愉快！",
           "syllable": "week",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3852,7 +3862,7 @@
           "image": "media/BJ-3B/images/week.jpg",
           "form": "weeks::复数",
           "collocation": "this week::这一周\na week has seven days::一周有七天",
-          "confusable": "weak::虚弱的（读音一样）"
+          "confusable": "weekend::周末（week 是整周）"
         },
         {
           "id": "BJ-3B-u5-study",
@@ -3863,8 +3873,8 @@
           "cn": [
             "学习"
           ],
-          "example_en": "I study English every day.",
-          "example_cn": "我每天学英语。",
+          "example_en": "I study English every day.\nI study English every day.\nWe study in the library.",
+          "example_cn": "我每天学英语。\n我每天学英语。\n我们在图书馆学习。",
           "syllable": "stud-y",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3883,7 +3893,7 @@
           "image": "media/BJ-3B/images/study.jpg",
           "form": "studies::三单\nstudied::过去式\nstudying::现在分词",
           "collocation": "study English::学英语\nstudy hard::努力学习",
-          "confusable": "student::学生（study 是学习）"
+          "confusable": "learn::学会（study 是学的过程，learn 是学会了）"
         },
         {
           "id": "BJ-3B-u5-also",
@@ -3894,8 +3904,8 @@
           "cn": [
             "也"
           ],
-          "example_en": "I also like music.",
-          "example_cn": "我也喜欢音乐。",
+          "example_en": "I also like music.\nI also like music.\nShe is also a student.",
+          "example_cn": "我也喜欢音乐。\n我也喜欢音乐。\n她也是学生。",
           "syllable": "al-so",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3913,7 +3923,7 @@
           "audio_us": "media/BJ-3B/audio/also-us.mp3",
           "image": "media/BJ-3B/images/also.jpg",
           "collocation": "me also::我也是\nalso a student::也是个学生",
-          "confusable": "too::也（also 多在句子里）"
+          "confusable": "too::也（too 常放在句子末尾）"
         },
         {
           "id": "BJ-3B-u5-not",
@@ -3924,8 +3934,8 @@
           "cn": [
             "不"
           ],
-          "example_en": "I do not like coffee.",
-          "example_cn": "我不喜欢咖啡。",
+          "example_en": "I do not like coffee.\nI do not like coffee.\nIt is not cold today.",
+          "example_cn": "我不喜欢咖啡。\n我不喜欢咖啡。\n今天不冷。",
           "syllable": "not",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3943,7 +3953,7 @@
           "audio_us": "media/BJ-3B/audio/not-us.mp3",
           "image": "media/BJ-3B/images/not.jpg",
           "collocation": "not good::不好\nI'm not tired::我不累",
-          "confusable": "no::不（not 要跟着动词）"
+          "confusable": "no::不（no 常单独用来回答）"
         },
         {
           "id": "BJ-3B-u5-pool",
@@ -3955,8 +3965,8 @@
             "游泳池",
             "水塘"
           ],
-          "example_en": "We swim in the pool.",
-          "example_cn": "我们在游泳池游泳。",
+          "example_en": "We swim in the pool.\nWe swim in the pool.\nThe pool is near my home.",
+          "example_cn": "我们在游泳池游泳。\n我们在游泳池游泳。\n游泳池离我家很近。",
           "syllable": "pool",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3992,8 +4002,8 @@
           "cn": [
             "早餐"
           ],
-          "example_en": "I have breakfast at seven.",
-          "example_cn": "我七点吃早饭。",
+          "example_en": "I have breakfast at seven.\nI have breakfast at seven.\nWhat do you have for breakfast?",
+          "example_cn": "我七点吃早饭。\n我七点吃早饭。\n你早饭吃什么？",
           "syllable": "break-fast",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4023,8 +4033,8 @@
           "cn": [
             "面包"
           ],
-          "example_en": "I eat bread for breakfast.",
-          "example_cn": "我早饭吃面包。",
+          "example_en": "I eat bread for breakfast.\nI eat bread for breakfast.\nThis bread is soft.",
+          "example_cn": "我早饭吃面包。\n我早饭吃面包。\n这个面包很软。",
           "syllable": "bread",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4053,8 +4063,8 @@
           "cn": [
             "牛奶"
           ],
-          "example_en": "I drink milk every day.",
-          "example_cn": "我每天喝牛奶。",
+          "example_en": "I drink milk every day.\nI drink milk every morning.\nThe milk is hot.",
+          "example_cn": "我每天喝牛奶。\n我每天早上喝牛奶。\n牛奶是热的。",
           "syllable": "milk",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4083,8 +4093,8 @@
           "cn": [
             "鸡蛋"
           ],
-          "example_en": "I have one egg.",
-          "example_cn": "我有一个鸡蛋。",
+          "example_en": "I have one egg.\nI have an egg for breakfast.\nThe hen has three eggs.",
+          "example_cn": "我有一个鸡蛋。\n我早饭吃一个鸡蛋。\n母鸡有三个蛋。",
           "syllable": "egg",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4114,8 +4124,8 @@
           "cn": [
             "水果"
           ],
-          "example_en": "Fruit is good for us.",
-          "example_cn": "水果对我们很好。",
+          "example_en": "Fruit is good for us.\nFruit is good for us.\nI eat fruit after dinner.",
+          "example_cn": "水果对我们很好。\n水果对我们有好处。\n我晚饭后吃水果。",
           "syllable": "fruit",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4145,8 +4155,8 @@
             "非常",
             "很……"
           ],
-          "example_en": "The cake is very sweet.",
-          "example_cn": "这个蛋糕很甜。",
+          "example_en": "The cake is very sweet.\nThe cake is very sweet.\nShe is very kind.",
+          "example_cn": "这个蛋糕很甜。\n这个蛋糕很甜。\n她很善良。",
           "syllable": "very",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4164,7 +4174,7 @@
           "audio_us": "media/BJ-3B/audio/very-us.mp3",
           "image": "media/BJ-3B/images/very.jpg",
           "collocation": "very good::很好\nvery hungry::很饿",
-          "confusable": "every::每个（very 是很）"
+          "confusable": "too::太（too 常表示过头了）"
         },
         {
           "id": "BJ-3B-u6-hungry",
@@ -4175,8 +4185,8 @@
           "cn": [
             "饥饿的"
           ],
-          "example_en": "I am hungry now.",
-          "example_cn": "我现在饿了。",
+          "example_en": "I am hungry now.\nI am hungry now.\nAre you hungry?",
+          "example_cn": "我现在饿了。\n我现在饿了。\n你饿吗？",
           "syllable": "hun-gry",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4195,7 +4205,7 @@
           "image": "media/BJ-3B/images/hungry.jpg",
           "form": "hungrier::比较级\nhungriest::最高级",
           "collocation": "I'm hungry::我饿了\na hungry boy::一个饥饿的男孩",
-          "confusable": "anger::生气（读音像）"
+          "confusable": "thirsty::渴的（hungry 是饿）"
         },
         {
           "id": "BJ-3B-u6-thirsty",
@@ -4206,8 +4216,8 @@
           "cn": [
             "口渴的"
           ],
-          "example_en": "I am thirsty. I want water.",
-          "example_cn": "我渴了，我想喝水。",
+          "example_en": "I am thirsty. I want water.\nI am thirsty.\nThe boys are thirsty after the game.",
+          "example_cn": "我渴了，我想喝水。\n我渴了。\n比赛后男孩们很渴。",
           "syllable": "thirs-ty",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4226,7 +4236,7 @@
           "image": "media/BJ-3B/images/thirsty.jpg",
           "form": "thirstier::比较级\nthirstiest::最高级",
           "collocation": "I'm thirsty::我渴了\na thirsty dog::一只渴了的狗",
-          "confusable": "thirty::三十（读音像）"
+          "confusable": "hungry::饿的（thirsty 是渴）"
         },
         {
           "id": "BJ-3B-u6-piece",
@@ -4239,8 +4249,8 @@
             "块",
             "部分"
           ],
-          "example_en": "I eat a piece of bread.",
-          "example_cn": "我吃一片面包。",
+          "example_en": "I eat a piece of bread.\nI eat a piece of bread.\nGive me two pieces of paper.",
+          "example_cn": "我吃一片面包。\n我吃一片面包。\n给我两张纸。",
           "syllable": "piece",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4259,7 +4269,7 @@
           "image": "media/BJ-3B/images/piece.jpg",
           "form": "pieces::复数",
           "collocation": "a piece of cake::一块蛋糕\ntwo pieces::两块",
-          "confusable": "peace::和平（读音一样）"
+          "confusable": "slice::薄片（切片切出来的那一片）"
         },
         {
           "id": "BJ-3B-u6-picnic",
@@ -4270,8 +4280,8 @@
           "cn": [
             "野餐"
           ],
-          "example_en": "We have a picnic in the park.",
-          "example_cn": "我们在公园野餐。",
+          "example_en": "We have a picnic in the park.\nWe have a picnic in the park.\nLet's go on a picnic.",
+          "example_cn": "我们在公园野餐。\n我们在公园野餐。\n我们去野餐吧。",
           "syllable": "pic-nic",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4301,8 +4311,8 @@
           "cn": [
             "食物"
           ],
-          "example_en": "The food is nice.",
-          "example_cn": "这些食物很好吃。",
+          "example_en": "The food is nice.\nThe food is nice.\nChinese food is good.",
+          "example_cn": "这些食物很好吃。\n这些食物很好吃。\n中国菜很好吃。",
           "syllable": "food",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4331,8 +4341,8 @@
           "cn": [
             "最喜爱的"
           ],
-          "example_en": "My favourite food is noodles.",
-          "example_cn": "我最喜欢的食物是面条。",
+          "example_en": "My favourite food is noodles.\nMy favourite food is noodles.\nBlue is my favourite colour.",
+          "example_cn": "我最喜欢的食物是面条。\n我最喜欢的食物是面条。\n蓝色是我最喜欢的颜色。",
           "syllable": "fav-our-ite",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4350,7 +4360,7 @@
           "audio_us": "media/BJ-3B/audio/favourite-us.mp3",
           "image": "media/BJ-3B/images/favourite.jpg",
           "collocation": "my favourite food::我最爱的食物\nfavourite colour::最喜欢的颜色",
-          "confusable": "favor::帮忙（favourite 是最爱）"
+          "confusable": "favorite::最喜爱的（美式写法，意思一样）"
         },
         {
           "id": "BJ-3B-u6-chicken",
@@ -4361,8 +4371,8 @@
           "cn": [
             "鸡肉"
           ],
-          "example_en": "We have chicken for dinner.",
-          "example_cn": "我们晚餐吃鸡肉。",
+          "example_en": "We have chicken for dinner.\nWe have chicken for dinner.\nI like chicken soup.",
+          "example_cn": "我们晚餐吃鸡肉。\n我们晚饭吃鸡肉。\n我喜欢鸡汤。",
           "syllable": "chick-en",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4380,7 +4390,7 @@
           "audio_us": "media/BJ-3B/audio/chicken-us.mp3",
           "image": "media/BJ-3B/images/chicken.jpg",
           "collocation": "fried chicken::炸鸡\nchicken and rice::鸡肉和米饭",
-          "confusable": "kitchen::厨房（读音像）"
+          "confusable": "hen::母鸡（chicken 指鸡肉，或小鸡）"
         },
         {
           "id": "BJ-3B-u6-lovely",
@@ -4392,8 +4402,8 @@
             "可爱的",
             "令人愉快的"
           ],
-          "example_en": "What a lovely cat!",
-          "example_cn": "多可爱的一只猫啊！",
+          "example_en": "What a lovely cat!\nWhat a lovely cat!\nThe weather is lovely today.",
+          "example_cn": "多可爱的一只猫啊！\n多可爱的一只猫！\n今天天气真好。",
           "syllable": "love-ly",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4412,7 +4422,7 @@
           "image": "media/BJ-3B/images/lovely.jpg",
           "form": "lovelier::比较级\nloveliest::最高级",
           "collocation": "a lovely doll::一个可爱的娃娃\nlovely weather::好天气",
-          "confusable": "love::爱（lovely 是可爱的）"
+          "confusable": "cute::可爱的（lovely 也说天气、风景好）"
         },
         {
           "id": "BJ-3B-u6-noodles",
@@ -4423,8 +4433,8 @@
           "cn": [
             "面条"
           ],
-          "example_en": "These noodles are hot.",
-          "example_cn": "这碗面条很烫。",
+          "example_en": "These noodles are hot.\nThese noodles are hot.\nI have noodles for lunch.",
+          "example_cn": "这碗面条很烫。\n这面条很烫。\n我午饭吃面条。",
           "syllable": "noo-dles",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4453,8 +4463,8 @@
           "cn": [
             "健康的"
           ],
-          "example_en": "Fruit is healthy food.",
-          "example_cn": "水果是健康的食物。",
+          "example_en": "Fruit is healthy food.\nFruit is healthy food.\nWe should keep healthy.",
+          "example_cn": "水果是健康的食物。\n水果是健康的食物。\n我们应该保持健康。",
           "syllable": "health-y",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4473,7 +4483,7 @@
           "image": "media/BJ-3B/images/healthy.jpg",
           "form": "healthier::比较级\nhealthiest::最高级",
           "collocation": "healthy food::健康的食物\nkeep healthy::保持健康",
-          "confusable": "health::健康（healthy 是健康的）"
+          "confusable": "health::健康（名词，healthy 是形容词）"
         },
         {
           "id": "BJ-3B-u6-candy",
@@ -4484,8 +4494,8 @@
           "cn": [
             "糖果"
           ],
-          "example_en": "Do not eat too much candy.",
-          "example_cn": "不要吃太多糖果。",
+          "example_en": "Do not eat too much candy.\nDo not eat too much candy.\nThe kids like candy.",
+          "example_cn": "不要吃太多糖果。\n别吃太多糖。\n孩子们喜欢糖果。",
           "syllable": "can-dy",
           "unit": 6,
           "ipa_source": "youdao",

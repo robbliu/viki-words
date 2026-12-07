@@ -1,0 +1,248 @@
+{
+  "BJ-3B": {
+    "where": {
+      "add_example_en": "Where is my pen?\nWhere are you from?",
+      "add_example_cn": "我的钢笔在哪儿？\n你从哪里来？"
+    },
+    "in": {
+      "add_example_en": "The book is in my bag.\nShe is in the classroom.",
+      "add_example_cn": "书在我的书包里。\n她在教室里。",
+      "confusable": "on::在……上面（in 是在里面）"
+    },
+    "box": {
+      "add_example_en": "The box is on the floor.\nPut the toys in the box.",
+      "add_example_cn": "盒子在地板上。\n把玩具放进盒子里。"
+    },
+    "cap": {
+      "add_example_en": "My cap is blue.\nPut on your cap.",
+      "add_example_cn": "我的帽子是蓝色的。\n戴上你的帽子。",
+      "confusable": "hat::帽子（cap 多指带帽檐的那一种）"
+    },
+    "on": {
+      "add_example_en": "The pen is on the desk.\nMy bag is on the chair.",
+      "add_example_cn": "钢笔在书桌上。\n我的书包在椅子上。",
+      "confusable": "in::在……里面（on 是在上面）"
+    },
+    "next to": {
+      "collocation": "next to me::在我旁边\nsit next to the window::坐在窗边",
+      "confusable": "near::附近（near 不一定紧挨着）",
+      "add_example_en": "The cat is next to the box.\nPlease sit next to me.",
+      "add_example_cn": "猫在盒子旁边。\n请坐在我旁边。"
+    },
+    "schoolbag": {
+      "add_example_en": "My schoolbag is heavy.\nPut your books in the schoolbag.",
+      "add_example_cn": "我的书包很重。\n把书放进书包里。"
+    },
+    "ruler": {
+      "add_example_en": "This ruler is long.\nCan I use your ruler?",
+      "add_example_cn": "这把尺子很长。\n我可以用你的尺子吗？"
+    },
+    "my": {
+      "add_example_en": "This is my bag.\nMy mum is a teacher.",
+      "add_example_cn": "这是我的书包。\n我妈妈是老师。"
+    },
+    "under": {
+      "add_example_en": "The cat is under the chair.\nThe ball is under the bed.",
+      "add_example_cn": "猫在椅子下面。\n球在床底下。",
+      "confusable": "on::在上面（under 是在下面）"
+    },
+    "English": {
+      "add_example_en": "We have an English class.\nI can speak English.",
+      "add_example_cn": "我们有一节英语课。\n我会说英语。",
+      "confusable": "Chinese::中文（English 是英语）"
+    },
+    "desk": {
+      "add_example_en": "My desk is tidy.\nThe book is on the desk.",
+      "add_example_cn": "我的书桌很整洁。\n书在书桌上。",
+      "confusable": "chair::椅子（desk 是写字读书的桌子）"
+    },
+    "the": {
+      "add_example_en": "The cat is black.\nClose the door, please.",
+      "add_example_cn": "这只猫是黑色的。\n请把门关上。"
+    },
+    "in order": {
+      "collocation": "keep my books in order::把书摆整齐\nput the toys in order::把玩具摆整齐",
+      "confusable": "tidy::整洁的（in order 是说摆放有次序）",
+      "add_example_en": "My books are in order.\nPlease put your things in order.",
+      "add_example_cn": "我的书摆得很整齐。\n请把你的东西摆整齐。"
+    },
+    "clothes": {
+      "add_example_en": "My clothes are new.\nWash your clothes on Sunday.",
+      "add_example_cn": "我的衣服是新的。\n星期天洗你的衣服。",
+      "confusable": "cloth::布料（clothes 是衣服，永远用复数）"
+    },
+    "these": {
+      "add_example_en": "These are my books.\nWhat are these?",
+      "add_example_cn": "这些是我的书。\n这些是什么？",
+      "confusable": "those::那些（说离得远的东西）"
+    },
+    "trousers": {
+      "add_example_en": "These trousers are long.\nI like the blue trousers.",
+      "add_example_cn": "这条裤子很长。\n我喜欢那条蓝裤子。",
+      "confusable": "shorts::短裤（trousers 是长裤）"
+    },
+    "behind": {
+      "add_example_en": "The cat is behind the door.\nThe bike is behind the tree.",
+      "add_example_cn": "猫在门后面。\n自行车在树后面。",
+      "confusable": "in front of::在前面（behind 是在后面）"
+    },
+    "sock": {
+      "add_example_en": "One sock is on the bed.\nMy socks are white.",
+      "add_example_cn": "一只短袜在床上。\n我的短袜是白色的。",
+      "confusable": "stocking::长袜（sock 是短袜）"
+    },
+    "shorts": {
+      "add_example_en": "He wears blue shorts.\nMy shorts are new.",
+      "add_example_cn": "他穿蓝短裤。\n我的短裤是新的。",
+      "confusable": "trousers::长裤（shorts 是短裤）"
+    },
+    "pen": {
+      "add_example_en": "This pen writes well.\nI have two pens.",
+      "add_example_cn": "这支钢笔很好写。\n我有两支钢笔。",
+      "confusable": "pencil::铅笔（pen 是钢笔、圆珠笔）"
+    },
+    "doll": {
+      "add_example_en": "The doll is on the bed.\nShe plays with her doll.",
+      "add_example_cn": "洋娃娃在床上。\n她玩她的洋娃娃。"
+    },
+    "Chinese": {
+      "add_example_en": "We have a Chinese class.\nI like Chinese.",
+      "add_example_cn": "我们有一节语文课。\n我喜欢语文。",
+      "confusable": "English::英语（Chinese 是语文、中文）"
+    },
+    "tidy": {
+      "add_example_en": "Her desk is tidy.\nPlease keep your room tidy.",
+      "add_example_cn": "她的书桌很整洁。\n请保持房间整洁。",
+      "confusable": "clean::干净（tidy 是说摆得整齐）"
+    },
+    "weather": {
+      "add_example_en": "What's the weather like today?\nThe weather is cold.",
+      "add_example_cn": "今天天气怎么样？\n天气很冷。",
+      "confusable": "whether::是否（和 weather 只差一个字母）"
+    },
+    "rainy": {
+      "add_example_en": "It is rainy in June.\nI read at home on rainy days.",
+      "add_example_cn": "六月多雨。\n下雨天我在家看书。"
+    },
+    "windy": {
+      "add_example_en": "It is windy today.\nWe fly kites on windy days.",
+      "add_example_cn": "今天有风。\n有风的日子我们放风筝。"
+    },
+    "rain": {
+      "add_example_en": "I like the rain.\nThe rain is heavy.",
+      "add_example_cn": "我喜欢下雨。\n雨下得很大。",
+      "confusable": "rainy::下雨的（形容词，修饰天气）"
+    },
+    "raincoat": {
+      "add_example_en": "My raincoat is yellow.\nWear a raincoat on a rainy day.",
+      "add_example_cn": "我的雨衣是黄色的。\n下雨天要穿雨衣。"
+    },
+    "spring": {
+      "add_example_en": "Spring is green.\nWe fly kites in spring.",
+      "add_example_cn": "春天是绿色的。\n春天我们放风筝。",
+      "confusable": "summer::夏天（spring 是春天）"
+    },
+    "winter": {
+      "add_example_en": "Winter is white.\nIt snows in winter.",
+      "add_example_cn": "冬天是白色的。\n冬天下雪。",
+      "confusable": "summer::夏天（winter 是冬天）"
+    },
+    "season": {
+      "add_example_en": "There are four seasons in a year.\nWhich season do you like?",
+      "add_example_cn": "一年有四个季节。\n你喜欢哪个季节？"
+    },
+    "mountain": {
+      "add_example_en": "We climb the mountain.\nThe mountain is very high.",
+      "add_example_cn": "我们去爬山。\n这座山很高。",
+      "confusable": "hill::小山（mountain 更高更大）"
+    },
+    "ice-skating": {
+      "add_example_en": "I like ice-skating in winter.\nShe goes ice-skating on Sunday.",
+      "add_example_cn": "我喜欢冬天滑冰。\n她星期天去滑冰。"
+    },
+    "Monday": {
+      "add_example_en": "We have music on Monday.\nMonday is a busy day.",
+      "add_example_cn": "我们星期一有音乐课。\n星期一很忙。"
+    },
+    "Beijing opera": {
+      "collocation": "watch Beijing opera::看京剧\nBeijing opera fans::京剧迷",
+      "confusable": "opera::歌剧（西方的歌剧；京剧要说 Beijing opera）",
+      "add_example_en": "My grandpa likes Beijing opera.\nWe watch Beijing opera on Sunday.",
+      "add_example_cn": "我爷爷喜欢京剧。\n我们星期天看京剧。"
+    },
+    "dinner": {
+      "add_example_en": "Dinner is at six.\nWhat do you have for dinner?",
+      "add_example_cn": "晚饭六点吃。\n你晚饭吃什么？"
+    },
+    "drink": {
+      "add_example_en": "I drink milk in the morning.\nDrink some water, please.",
+      "add_example_cn": "我早上喝牛奶。\n请喝点水。",
+      "confusable": "eat::吃（喝用 drink，吃用 eat）"
+    },
+    "snowy": {
+      "add_example_en": "It is snowy today.\nWe make a snowman on snowy days.",
+      "add_example_cn": "今天下雪。\n下雪天我们堆雪人。"
+    },
+    "cold": {
+      "add_example_en": "The water is cold.\nIt is cold in winter.",
+      "add_example_cn": "水很凉。\n冬天很冷。",
+      "confusable": "hot::热的（cold 的反面）"
+    },
+    "snow": {
+      "add_example_en": "The snow is white.\nChildren play in the snow.",
+      "add_example_cn": "雪是白色的。\n孩子们在雪地里玩。",
+      "confusable": "snowman::雪人（snow 是雪本身）"
+    },
+    "sunny": {
+      "add_example_en": "It is sunny today.\nWe go out on sunny days.",
+      "add_example_cn": "今天晴天。\n晴天我们出去玩。"
+    },
+    "hot": {
+      "add_example_en": "The soup is hot.\nIt is hot in summer.",
+      "add_example_cn": "汤很烫。\n夏天很热。",
+      "confusable": "cold::冷的（hot 的反面）"
+    },
+    "swim": {
+      "add_example_en": "I can swim.\nWe swim in the sea.",
+      "add_example_cn": "我会游泳。\n我们在海里游泳。"
+    },
+    "sea": {
+      "add_example_en": "The sea is big and blue.\nLet's go to the sea.",
+      "add_example_cn": "大海又大又蓝。\n我们去海边吧。",
+      "confusable": "pool::游泳池（sea 是大海）"
+    },
+    "OK": {
+      "add_example_en": "OK, let's go.\nIs it OK to open the window?",
+      "add_example_cn": "好，我们走吧。\n开窗可以吗？",
+      "confusable": "all right::行、可以（意思接近，说法更客气）"
+    },
+    "kite": {
+      "add_example_en": "My kite is in the sky.\nLet's fly a kite.",
+      "add_example_cn": "我的风筝在天上。\n我们放风筝吧。"
+    },
+    "umbrella": {
+      "add_example_en": "Take your umbrella with you.\nMy umbrella is red.",
+      "add_example_cn": "随身带上你的雨伞。\n我的伞是红色的。"
+    },
+    "wear": {
+      "add_example_en": "I wear a coat in winter.\nShe wears a red skirt.",
+      "add_example_cn": "我冬天穿外套。\n她穿着一条红裙子。",
+      "confusable": "put on::穿上（说动作；wear 是穿着的样子）"
+    },
+    "coat": {
+      "add_example_en": "Her coat is warm.\nPut on your coat.",
+      "add_example_cn": "她的外套很暖和。\n穿上你的外套。",
+      "confusable": "jacket::夹克（coat 更长更厚）"
+    },
+    "cloudy": {
+      "add_example_en": "It is cloudy today.\nThe sky is cloudy.",
+      "add_example_cn": "今天多云。\n天上有云。"
+    },
+    "hot dog": {
+      "collocation": "eat a hot dog::吃一个热狗\ntwo hot dogs, please::请来两个热狗",
+      "confusable": "dog::狗（hot dog 是一种吃的）",
+      "add_example_en": "I like hot dogs.\nDad buys two hot dogs.",
+      "add_example_cn": "我喜欢热狗。\n爸爸买了两个热狗。"
+    }
+  }
+}

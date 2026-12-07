@@ -1,0 +1,187 @@
+{
+  "BJ-3B": {
+    "spacewoman": {
+      "add_example_en": "The spacewoman is in space.\nI want to be a spacewoman.",
+      "add_example_cn": "女宇航员在太空里。\n我想当女宇航员。",
+      "confusable": "spaceman::男宇航员（spacewoman 是女的）"
+    },
+    "day": {
+      "add_example_en": "I read every day.\nIt's a sunny day.",
+      "add_example_cn": "我每天读书。\n今天是个晴天。"
+    },
+    "Tuesday": {
+      "add_example_en": "We swim on Tuesday.\nI have music on Tuesday.",
+      "add_example_cn": "我们星期二游泳。\n我星期二有音乐课。"
+    },
+    "library": {
+      "add_example_en": "We read in the library.\nThe library is big.",
+      "add_example_cn": "我们在图书馆看书。\n这个图书馆很大。"
+    },
+    "space": {
+      "add_example_en": "The spacewoman is in space.\nI want to go to space.",
+      "add_example_cn": "女宇航员在太空里。\n我想去太空。"
+    },
+    "sport": {
+      "add_example_en": "Football is my favourite sport.\nI like ball sports.",
+      "add_example_cn": "足球是我最喜欢的运动。\n我喜欢球类运动。"
+    },
+    "when": {
+      "add_example_en": "When do you get up?\nWhen is your birthday?",
+      "add_example_cn": "你什么时候起床？\n你的生日是什么时候？"
+    },
+    "Wednesday": {
+      "add_example_en": "We have art on Wednesday.\nWednesday comes after Tuesday.",
+      "add_example_cn": "我们星期三有美术课。\n星期三在星期二后面。"
+    },
+    "film": {
+      "add_example_en": "We see a film on Sunday.\nThe film is about animals.",
+      "add_example_cn": "我们星期天看电影。\n这部电影讲的是动物。",
+      "confusable": "movie::电影（意思一样，美式多说 movie）"
+    },
+    "museum": {
+      "add_example_en": "The museum is big.\nWe visit the museum on Saturday.",
+      "add_example_cn": "博物馆很大。\n我们星期六去参观博物馆。"
+    },
+    "Thursday": {
+      "add_example_en": "I read in the library on Thursday.\nThursday is a busy day.",
+      "add_example_cn": "我星期四在图书馆看书。\n星期四很忙。"
+    },
+    "Friday": {
+      "add_example_en": "We have a party on Friday.\nFriday is the last school day.",
+      "add_example_cn": "我们星期五开派对。\n星期五是最后一天上学。"
+    },
+    "about": {
+      "add_example_en": "This book is about animals.\nIt's about six o'clock.",
+      "add_example_cn": "这本书讲的是动物。\n现在大约六点。",
+      "confusable": "around::大约（说时间、数字时意思接近）"
+    },
+    "to": {
+      "add_example_en": "I go to school at seven.\nGive the book to me, please.",
+      "add_example_cn": "我七点去上学。\n请把书给我。"
+    },
+    "often": {
+      "add_example_en": "I often read after dinner.\nShe often goes to the park.",
+      "add_example_cn": "我常常晚饭后读书。\n她常去公园。",
+      "confusable": "always::总是（often 是常常，不是每次）"
+    },
+    "always": {
+      "add_example_en": "I always get up at six.\nHe is always late.",
+      "add_example_cn": "我总是六点起床。\n他总是迟到。",
+      "confusable": "never::从不（always 的反面）"
+    },
+    "Sunday": {
+      "add_example_en": "We have lunch at home on Sunday.\nSunday is a rest day.",
+      "add_example_cn": "我们星期天在家吃午饭。\n星期天是休息日。"
+    },
+    "football": {
+      "add_example_en": "I play football after school.\nHe is good at football.",
+      "add_example_cn": "我放学后踢足球。\n他足球踢得很好。",
+      "confusable": "basketball::篮球（football 是足球）"
+    },
+    "opera": {
+      "add_example_en": "My grandma likes opera.\nWe watch opera on TV.",
+      "add_example_cn": "我奶奶喜欢歌剧。\n我们在电视上看歌剧。",
+      "confusable": "Beijing opera::京剧（opera 泛指歌剧）"
+    },
+    "week": {
+      "add_example_en": "There are seven days in a week.\nHave a nice week!",
+      "add_example_cn": "一周有七天。\n祝你这一周愉快！",
+      "confusable": "weekend::周末（week 是整周）"
+    },
+    "study": {
+      "add_example_en": "I study English every day.\nWe study in the library.",
+      "add_example_cn": "我每天学英语。\n我们在图书馆学习。",
+      "confusable": "learn::学会（study 是学的过程，learn 是学会了）"
+    },
+    "also": {
+      "add_example_en": "I also like music.\nShe is also a student.",
+      "add_example_cn": "我也喜欢音乐。\n她也是学生。",
+      "confusable": "too::也（too 常放在句子末尾）"
+    },
+    "not": {
+      "add_example_en": "I do not like coffee.\nIt is not cold today.",
+      "add_example_cn": "我不喜欢咖啡。\n今天不冷。",
+      "confusable": "no::不（no 常单独用来回答）"
+    },
+    "pool": {
+      "add_example_en": "We swim in the pool.\nThe pool is near my home.",
+      "add_example_cn": "我们在游泳池游泳。\n游泳池离我家很近。"
+    },
+    "breakfast": {
+      "add_example_en": "I have breakfast at seven.\nWhat do you have for breakfast?",
+      "add_example_cn": "我七点吃早饭。\n你早饭吃什么？"
+    },
+    "bread": {
+      "add_example_en": "I eat bread for breakfast.\nThis bread is soft.",
+      "add_example_cn": "我早饭吃面包。\n这个面包很软。"
+    },
+    "milk": {
+      "add_example_en": "I drink milk every morning.\nThe milk is hot.",
+      "add_example_cn": "我每天早上喝牛奶。\n牛奶是热的。"
+    },
+    "egg": {
+      "add_example_en": "I have an egg for breakfast.\nThe hen has three eggs.",
+      "add_example_cn": "我早饭吃一个鸡蛋。\n母鸡有三个蛋。"
+    },
+    "fruit": {
+      "add_example_en": "Fruit is good for us.\nI eat fruit after dinner.",
+      "add_example_cn": "水果对我们有好处。\n我晚饭后吃水果。"
+    },
+    "very": {
+      "add_example_en": "The cake is very sweet.\nShe is very kind.",
+      "add_example_cn": "这个蛋糕很甜。\n她很善良。",
+      "confusable": "too::太（too 常表示过头了）"
+    },
+    "hungry": {
+      "add_example_en": "I am hungry now.\nAre you hungry?",
+      "add_example_cn": "我现在饿了。\n你饿吗？",
+      "confusable": "thirsty::渴的（hungry 是饿）"
+    },
+    "thirsty": {
+      "add_example_en": "I am thirsty.\nThe boys are thirsty after the game.",
+      "add_example_cn": "我渴了。\n比赛后男孩们很渴。",
+      "confusable": "hungry::饿的（thirsty 是渴）"
+    },
+    "piece": {
+      "add_example_en": "I eat a piece of bread.\nGive me two pieces of paper.",
+      "add_example_cn": "我吃一片面包。\n给我两张纸。",
+      "confusable": "slice::薄片（切片切出来的那一片）"
+    },
+    "picnic": {
+      "add_example_en": "We have a picnic in the park.\nLet's go on a picnic.",
+      "add_example_cn": "我们在公园野餐。\n我们去野餐吧。"
+    },
+    "food": {
+      "add_example_en": "The food is nice.\nChinese food is good.",
+      "add_example_cn": "这些食物很好吃。\n中国菜很好吃。"
+    },
+    "favourite": {
+      "add_example_en": "My favourite food is noodles.\nBlue is my favourite colour.",
+      "add_example_cn": "我最喜欢的食物是面条。\n蓝色是我最喜欢的颜色。",
+      "confusable": "favorite::最喜爱的（美式写法，意思一样）"
+    },
+    "chicken": {
+      "add_example_en": "We have chicken for dinner.\nI like chicken soup.",
+      "add_example_cn": "我们晚饭吃鸡肉。\n我喜欢鸡汤。",
+      "confusable": "hen::母鸡（chicken 指鸡肉，或小鸡）"
+    },
+    "lovely": {
+      "add_example_en": "What a lovely cat!\nThe weather is lovely today.",
+      "add_example_cn": "多可爱的一只猫！\n今天天气真好。",
+      "confusable": "cute::可爱的（lovely 也说天气、风景好）"
+    },
+    "noodles": {
+      "add_example_en": "These noodles are hot.\nI have noodles for lunch.",
+      "add_example_cn": "这面条很烫。\n我午饭吃面条。"
+    },
+    "healthy": {
+      "add_example_en": "Fruit is healthy food.\nWe should keep healthy.",
+      "add_example_cn": "水果是健康的食物。\n我们应该保持健康。",
+      "confusable": "health::健康（名词，healthy 是形容词）"
+    },
+    "candy": {
+      "add_example_en": "Do not eat too much candy.\nThe kids like candy.",
+      "add_example_cn": "别吃太多糖。\n孩子们喜欢糖果。"
+    }
+  }
+}
