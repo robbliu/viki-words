@@ -1,0 +1,300 @@
+{
+  "BJ-5A": {
+    "south": {
+      "add_example_en": "Birds fly to the south.\nGuangzhou is in the south.",
+      "add_example_cn": "鸟儿飞向南方。\n广州在南方。",
+      "confusable": "north::北方（south 的反面）"
+    },
+    "ball": {
+      "add_example_en": "The ball is under the chair.\nPass me the ball, please.",
+      "add_example_cn": "球在椅子下面。\n请把球传给我。"
+    },
+    "email": {
+      "add_example_en": "I send an email to my teacher.\nThis email is from my friend.",
+      "add_example_cn": "我给老师发邮件。\n这封邮件是我朋友发的。",
+      "confusable": "letter::信（email 是电子邮件）"
+    },
+    "solar term": {
+      "collocation": "the twenty-four solar terms::二十四节气\na new solar term::一个新的节气",
+      "confusable": "season::季节（节气比季节分得更细）",
+      "add_example_en": "Each solar term has a name.\nThere are twenty-four solar terms.",
+      "add_example_cn": "每个节气都有自己的名字。\n一共有二十四个节气。"
+    },
+    "crop": {
+      "add_example_en": "Farmers grow crops here.\nThe crops are green.",
+      "add_example_cn": "农民在这里种庄稼。\n庄稼是绿的。"
+    },
+    "north": {
+      "add_example_en": "It is cold in the north.\nBeijing is in the north.",
+      "add_example_cn": "北方很冷。\n北京在北方。",
+      "confusable": "south::南方（north 的反面）"
+    },
+    "grow": {
+      "add_example_en": "The crops grow well.\nWe grow flowers in the garden.",
+      "add_example_cn": "庄稼长得很好。\n我们在花园里种花。",
+      "confusable": "plant::种植（grow 也指植物自己长）"
+    },
+    "harvest": {
+      "add_example_en": "Autumn is the harvest season.\nWe have a good harvest.",
+      "add_example_cn": "秋天是收获的季节。\n我们收成很好。"
+    },
+    "keep": {
+      "add_example_en": "Keep the room clean.\nKeep quiet, please.",
+      "add_example_cn": "保持房间干净。\n请保持安静。",
+      "confusable": "keep on::继续（keep 是保持，keep on 是接着做）"
+    },
+    "store up": {
+      "collocation": "store up food for winter::储存过冬的粮食\nstore up water::储存水",
+      "confusable": "save::存（save 多指存钱，store up 是囤东西）",
+      "add_example_en": "We store up food for winter.\nThe animals store up food in autumn.",
+      "add_example_cn": "我们储存过冬的食物。\n动物在秋天储存食物。"
+    },
+    "camp": {
+      "add_example_en": "We camp by the river.\nThe camp is near the lake.",
+      "add_example_cn": "我们在河边露营。\n营地靠近湖边。"
+    },
+    "trip": {
+      "add_example_en": "We have a trip this weekend.\nThe trip is fun.",
+      "add_example_cn": "我们这周末有一次出游。\n这次旅行很好玩。",
+      "confusable": "journey::旅程（trip 多指短途）"
+    },
+    "pick": {
+      "add_example_en": "We pick apples in autumn.\nPick up your toys, please.",
+      "add_example_cn": "我们秋天摘苹果。\n请把你的玩具捡起来。",
+      "confusable": "pick up::捡起来（pick 是摘、挑）"
+    },
+    "vegetable": {
+      "add_example_en": "I eat vegetables every day.\nThese vegetables are fresh.",
+      "add_example_cn": "我每天吃蔬菜。\n这些蔬菜很新鲜。"
+    },
+    "set": {
+      "add_example_en": "Set the table, please.\nThe sun sets in the west.",
+      "add_example_cn": "请摆好餐具。\n太阳从西边落下。",
+      "confusable": "set up::搭起、建起（set 是摆放）"
+    },
+    "ourselves": {
+      "add_example_en": "We clean the room ourselves.\nWe made the cake ourselves.",
+      "add_example_cn": "我们自己打扫房间。\n我们自己做了蛋糕。",
+      "confusable": "myself::我自己（ourselves 说的是 we）"
+    },
+    "myself": {
+      "add_example_en": "I can do it myself.\nI made this card myself.",
+      "add_example_cn": "我自己能做。\n这张卡片是我自己做的。"
+    },
+    "never": {
+      "add_example_en": "I never go to bed late.\nHe never eats candy.",
+      "add_example_cn": "我从不晚睡。\n他从不吃糖。",
+      "confusable": "always::总是（never 的反面）"
+    },
+    "before": {
+      "add_example_en": "Wash your hands before dinner.\nRead the question before you answer.",
+      "add_example_cn": "饭前洗手。\n答题之前先读题。",
+      "confusable": "after::在……之后（before 的反面）"
+    },
+    "rubbish": {
+      "add_example_en": "Put the rubbish in the bin.\nThe rubbish is wet.",
+      "add_example_cn": "把垃圾放进垃圾桶。\n垃圾是湿的。",
+      "confusable": "garbage::垃圾（美式说法，意思一样）"
+    },
+    "all": {
+      "add_example_en": "All the students are here.\nI read all the books.",
+      "add_example_cn": "所有学生都在。\n这些书我都读了。",
+      "confusable": "both::两个都（all 说三个以上全都在内）"
+    },
+    "poster": {
+      "add_example_en": "We make a poster.\nThe poster is on the wall.",
+      "add_example_cn": "我们做一张海报。\n海报在墙上。"
+    },
+    "ask": {
+      "add_example_en": "Ask your teacher for help.\nMay I ask a question?",
+      "add_example_cn": "请你老师帮忙。\n我可以问个问题吗？",
+      "confusable": "ask for::要（ask for help 是求助）"
+    },
+    "service": {
+      "add_example_en": "The service here is good.\nThe service is very fast.",
+      "add_example_cn": "这里的服务很好。\n服务很快。"
+    },
+    "sort": {
+      "add_example_en": "Let's sort the rubbish.\nSort the books by size.",
+      "add_example_cn": "我们来给垃圾分类吧。\n按大小把书分类。",
+      "confusable": "sort out::整理出来（sort 是分类）"
+    },
+    "wall": {
+      "add_example_en": "There is a map on the wall.\nThe wall is white.",
+      "add_example_cn": "墙上有一张地图。\n墙是白色的。",
+      "confusable": "the Great Wall::长城（wall 是普通的墙）"
+    },
+    "helpful": {
+      "add_example_en": "This book is helpful.\nShe is very helpful.",
+      "add_example_cn": "这本书很有帮助。\n她很乐于助人。",
+      "confusable": "helpless::无助的（helpful 是「有帮助的」）"
+    },
+    "recyclable": {
+      "add_example_en": "Paper is recyclable.\nWe put recyclable things in this bin.",
+      "add_example_cn": "纸是可回收的。\n我们把可回收的东西放进这个桶。"
+    },
+    "harmful": {
+      "add_example_en": "Smoking is harmful.\nToo much candy is harmful.",
+      "add_example_cn": "吸烟有害。\n吃太多糖有害。",
+      "confusable": "harmless::无害的（harmful 的反面）"
+    },
+    "waste": {
+      "add_example_en": "We must not waste water.\nPut the waste in the bin.",
+      "add_example_cn": "我们不能浪费水。\n把废弃物扔进垃圾桶。",
+      "confusable": "wasteful::浪费的（形容词）"
+    },
+    "bag": {
+      "add_example_en": "Take your bag with you.\nMy bag is heavy.",
+      "add_example_cn": "带上你的包。\n我的包很重。"
+    },
+    "bin": {
+      "add_example_en": "Throw it into the bin.\nThe bin is full.",
+      "add_example_cn": "把它扔进垃圾桶。\n垃圾桶满了。",
+      "confusable": "basket::篮子（bin 是垃圾桶）"
+    },
+    "North America": {
+      "collocation": "in North America::在北美洲\nCanada is in North America::加拿大在北美洲",
+      "confusable": "America::美国（North America 是北美洲，包括加拿大）",
+      "add_example_en": "Canada is in North America.\nNorth America is a big continent.",
+      "add_example_cn": "加拿大在北美洲。\n北美洲是一个大洲。"
+    },
+    "really": {
+      "add_example_en": "The film is really good.\nDo you really like it?",
+      "add_example_cn": "这部电影真的很好。\n你真的喜欢它吗？"
+    },
+    "will": {
+      "add_example_en": "We will visit Beijing tomorrow.\nIt will rain this afternoon.",
+      "add_example_cn": "我们明天要去北京。\n今天下午要下雨。"
+    },
+    "amazing": {
+      "add_example_en": "The view is amazing.\nThe show is amazing.",
+      "add_example_cn": "这景色美得惊人。\n这个表演太棒了。",
+      "confusable": "amazed::感到惊讶的（形容人的感受）"
+    },
+    "hometown": {
+      "add_example_en": "This is my hometown.\nMy hometown is small.",
+      "add_example_cn": "这是我的家乡。\n我的家乡很小。"
+    },
+    "stay": {
+      "add_example_en": "We stay at a hotel.\nStay here, please.",
+      "add_example_cn": "我们住在旅馆里。\n请留在这里。",
+      "confusable": "live::住（stay 是暂住）"
+    },
+    "a few": {
+      "collocation": "a few days::几天\na few books::几本书",
+      "confusable": "a little::一点（a few 后面接可数的东西）",
+      "add_example_en": "We stay a few days.\nI have a few books.",
+      "add_example_cn": "我们待几天。\n我有几本书。"
+    },
+    "by": {
+      "add_example_en": "We go by train.\nI go to school by bike.",
+      "add_example_cn": "我们坐火车去。\n我骑自行车上学。",
+      "confusable": "on foot::走路（by 后面接交通工具，走路用 on foot）"
+    },
+    "choice": {
+      "add_example_en": "That is a good choice.\nI have two choices.",
+      "add_example_cn": "那是个好选择。\n我有两个选择。"
+    },
+    "train": {
+      "add_example_en": "The train is fast.\nWe take the train to Beijing.",
+      "add_example_cn": "火车很快。\n我们坐火车去北京。"
+    },
+    "car": {
+      "add_example_en": "We go there by car.\nMy dad has a new car.",
+      "add_example_cn": "我们开车去那里。\n我爸爸有一辆新车。"
+    },
+    "sure": {
+      "add_example_en": "I am sure he will come.\nAre you sure?",
+      "add_example_cn": "我确定他会来。\n你确定吗？",
+      "confusable": "certain::确定的（意思一样）"
+    },
+    "only": {
+      "add_example_en": "It takes only two hours.\nI have only one pen.",
+      "add_example_cn": "只要两个小时。\n我只有一支笔。"
+    },
+    "hour": {
+      "add_example_en": "I read for an hour.\nTwo hours is a long time.",
+      "add_example_cn": "我读了一个小时。\n两个小时很长。"
+    },
+    "convenient": {
+      "add_example_en": "The high-speed train is convenient.\nIt is convenient to live here.",
+      "add_example_cn": "高铁很方便。\n住在这里很方便。",
+      "confusable": "inconvenient::不方便的（convenient 的反面）"
+    },
+    "more than": {
+      "collocation": "more than ten::超过十个\nmore than an hour::一个多小时",
+      "confusable": "less than::少于（more than 是更多）",
+      "add_example_en": "More than ten students come.\nIt takes more than an hour.",
+      "add_example_cn": "来十多个学生。\n要花一个多小时。"
+    },
+    "plan": {
+      "add_example_en": "We make a plan for the trip.\nThis is a good plan.",
+      "add_example_cn": "我们为旅行做计划。\n这是个好计划。"
+    },
+    "p.m.": {
+      "add_example_en": "School ends at 4 p.m.\nThe film starts at 7 p.m.",
+      "add_example_cn": "学校下午四点放学。\n电影晚上七点开始。",
+      "confusable": "a.m.::上午（a.m. 上午，p.m. 下午）"
+    },
+    "history": {
+      "add_example_en": "I like history.\nWe have a history lesson.",
+      "add_example_cn": "我喜欢历史。\n我们有一节历史课。"
+    },
+    "leave": {
+      "add_example_en": "The train leaves at nine.\nWe leave home at seven.",
+      "add_example_cn": "火车九点开。\n我们七点离开家。",
+      "confusable": "leave for::动身去（leave 是离开某地）"
+    },
+    "a.m.": {
+      "add_example_en": "I get up at 6 a.m.\nThe shop opens at 8 a.m.",
+      "add_example_cn": "我上午六点起床。\n商店上午八点开门。"
+    },
+    "say": {
+      "add_example_en": "Say hello to your teacher.\nWhat did you say?",
+      "add_example_cn": "跟老师问好。\n你刚才说什么了？",
+      "confusable": "tell::告诉（say 说一句话，tell 后面要接人）"
+    },
+    "ride": {
+      "add_example_en": "I ride a bike to school.\nCan you ride a horse?",
+      "add_example_cn": "我骑自行车上学。\n你会骑马吗？"
+    },
+    "bike": {
+      "add_example_en": "My bike is new.\nHe rides a bike to the park.",
+      "add_example_cn": "我的自行车是新的。\n他骑自行车去公园。",
+      "confusable": "bicycle::自行车（意思一样，说法更正式）"
+    },
+    "east": {
+      "add_example_en": "The sun rises in the east.\nShanghai is in the east.",
+      "add_example_cn": "太阳从东方升起。\n上海在东方。",
+      "confusable": "west::西方（east 的反面）"
+    },
+    "west": {
+      "add_example_en": "The sun sets in the west.\nThe wind comes from the west.",
+      "add_example_cn": "太阳从西方落下。\n风从西边来。",
+      "confusable": "east::东方（west 的反面）"
+    },
+    "view": {
+      "add_example_en": "The view from the hill is nice.\nWhat a beautiful view!",
+      "add_example_cn": "从小山上看风景很好。\n多美的景色啊！"
+    },
+    "clear": {
+      "add_example_en": "The water is clear.\nThe sky is clear today.",
+      "add_example_cn": "水很清澈。\n今天天空晴朗。",
+      "confusable": "cloudy::多云的（clear 在天气上是反面）"
+    },
+    "slow": {
+      "add_example_en": "The old bus is slow.\nHe is a slow reader.",
+      "add_example_cn": "这辆旧公交车很慢。\n他读书慢。",
+      "confusable": "fast::快的（slow 的反面）"
+    },
+    "map": {
+      "add_example_en": "Look at the map.\nThe map is on the wall.",
+      "add_example_cn": "看地图。\n地图在墙上。"
+    },
+    "rugby": {
+      "add_example_en": "Rugby is a fast game.\nThey play rugby at school.",
+      "add_example_cn": "橄榄球是很快的运动。\n他们在学校打橄榄球。",
+      "confusable": "football::足球（rugby 是抱着球跑的橄榄球）"
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "BJ-5A": {
+    "China": {
+      "add_example_en": "I live in China.\nChina is a big country.",
+      "add_example_cn": "我住在中国。\n中国是个大国。"
+    },
+    "Asia": {
+      "add_example_en": "China is in Asia.\nAsia is the biggest continent.",
+      "add_example_cn": "中国在亚洲。\n亚洲是最大的洲。"
+    },
+    "rooster": {
+      "add_example_en": "The rooster is on the farm.\nThe rooster wakes us up.",
+      "add_example_cn": "公鸡在农场里。\n公鸡把我们叫醒了。",
+      "confusable": "chicken::鸡（rooster 是公鸡）"
+    },
+    "UK": {
+      "add_example_en": "London is in the UK.\nThe UK is in Europe.",
+      "add_example_cn": "伦敦在英国。\n英国在欧洲。"
+    },
+    "capital": {
+      "add_example_en": "Beijing is the capital of China.\nParis is the capital of France.",
+      "add_example_cn": "北京是中国的首都。\n巴黎是法国的首都。"
+    },
+    "city": {
+      "add_example_en": "Shanghai is a big city.\nI live in a small city.",
+      "add_example_cn": "上海是个大城市。\n我住在一个小城市。"
+    },
+    "France": {
+      "add_example_en": "Paris is in France.\nFrance is in Europe.",
+      "add_example_cn": "巴黎在法国。\n法国在欧洲。"
+    },
+    "Paris": {
+      "add_example_en": "Paris is a beautiful city.\nShe lives in Paris.",
+      "add_example_cn": "巴黎是个美丽的城市。\n她住在巴黎。"
+    },
+    "French": {
+      "add_example_en": "I can speak a little French.\nFrench is easy for her.",
+      "add_example_cn": "我会说一点法语。\n法语对她来说不难。",
+      "confusable": "France::法国（French 是法语、法国的）"
+    },
+    "Canadian": {
+      "add_example_en": "My teacher is Canadian.\nHe is a Canadian.",
+      "add_example_cn": "我的老师是加拿大人。\n他是加拿大人。",
+      "confusable": "Canada::加拿大（Canadian 是加拿大人）"
+    },
+    "London": {
+      "add_example_en": "London is a big city.\nWe visit London in July.",
+      "add_example_cn": "伦敦是个大城市。\n我们七月去伦敦。"
+    },
+    "River Thames": {
+      "collocation": "the River Thames::泰晤士河\nboats on the River Thames::泰晤士河上的船",
+      "confusable": "river::河（River Thames 是泰晤士河的名字）",
+      "add_example_en": "The River Thames is in London.\nWe walk by the River Thames.",
+      "add_example_cn": "泰晤士河在伦敦。\n我们在泰晤士河边散步。"
+    },
+    "other": {
+      "add_example_en": "I like the other book.\nWhere are the other students?",
+      "add_example_cn": "我喜欢另一本书。\n其他学生在哪里？",
+      "confusable": "another::另一个（another 是「再一个」）"
+    },
+    "Big Ben": {
+      "collocation": "visit Big Ben::参观大本钟\nBig Ben is a big clock::大本钟是一座大钟",
+      "confusable": "clock::钟（Big Ben 是伦敦的一座塔钟）",
+      "add_example_en": "Big Ben is a big clock.\nBig Ben is in London.",
+      "add_example_cn": "大本钟是一座大钟。\n大本钟在伦敦。"
+    },
+    "clock": {
+      "add_example_en": "The clock is on the wall.\nThe clock is slow.",
+      "add_example_cn": "钟在墙上。\n这个钟慢了。",
+      "confusable": "watch::手表（戴在手上的）"
+    },
+    "heavy": {
+      "add_example_en": "The box is heavy.\nIt is heavy rain.",
+      "add_example_cn": "这个盒子很重。\n雨下得很大。",
+      "confusable": "light::轻的（heavy 的反面）"
+    },
+    "tower": {
+      "add_example_en": "The tower is tall.\nWe climb the tower.",
+      "add_example_cn": "塔很高。\n我们爬上塔。"
+    },
+    "wheel": {
+      "add_example_en": "The wheel turns.\nA bike has two wheels.",
+      "add_example_cn": "轮子在转。\n自行车有两个轮子。"
+    },
+    "sky wheel": {
+      "collocation": "ride the sky wheel::坐摩天轮\nthe sky wheel in the park::公园里的摩天轮",
+      "confusable": "wheel::轮子（sky wheel 是摩天轮）",
+      "add_example_en": "We ride the sky wheel.\nThe sky wheel is very high.",
+      "add_example_cn": "我们坐摩天轮。\n摩天轮很高。"
+    },
+    "bank": {
+      "add_example_en": "We walk on the bank.\nThe bank is near the river.",
+      "add_example_cn": "我们在岸上走。\n岸边靠近河。",
+      "confusable": "bank::银行（同一个词还有「银行」的意思）"
+    },
+    "top": {
+      "add_example_en": "We are at the top of the hill.\nThe book is on the top shelf.",
+      "add_example_cn": "我们在山顶上。\n书在最上面一格。",
+      "confusable": "bottom::底部（top 的反面）"
+    },
+    "report": {
+      "add_example_en": "I write a report about London.\nThe report is about animals.",
+      "add_example_cn": "我写一篇关于伦敦的报告。\n这篇报告讲的是动物。"
+    },
+    "New Delhi": {
+      "collocation": "in New Delhi::在新德里\nNew Delhi is in India::新德里在印度",
+      "confusable": "Delhi::德里（新德里是首都，德里是旧城）",
+      "add_example_en": "New Delhi is in India.\nNew Delhi is a big city.",
+      "add_example_cn": "新德里在印度。\n新德里是个大城市。"
+    },
+    "Taj Mahal": {
+      "collocation": "visit the Taj Mahal::参观泰姬陵\nthe Taj Mahal is white::泰姬陵是白色的",
+      "confusable": "palace::宫殿（泰姬陵是一座陵墓）",
+      "add_example_en": "The Taj Mahal is famous.\nWe visit the Taj Mahal.",
+      "add_example_cn": "泰姬陵很有名。\n我们去参观泰姬陵。"
+    },
+    "wonder": {
+      "add_example_en": "The Great Wall is a wonder.\nIt is a wonder of the world.",
+      "add_example_cn": "长城是一大奇观。\n它是世界奇迹。",
+      "confusable": "wonderful::极好的（形容词）"
+    },
+    "Italy": {
+      "add_example_en": "Rome is in Italy.\nItaly is famous for pizza.",
+      "add_example_cn": "罗马在意大利。\n意大利以披萨出名。"
+    },
+    "Rome": {
+      "add_example_en": "Rome is an ancient city.\nWe visit Rome in summer.",
+      "add_example_cn": "罗马是座古城。\n我们夏天去罗马。"
+    },
+    "Venice": {
+      "add_example_en": "Venice has many boats.\nVenice is in Italy.",
+      "add_example_cn": "威尼斯有很多船。\n威尼斯在意大利。"
+    },
+    "taxi": {
+      "add_example_en": "We take a taxi to the museum.\nThe taxi is here.",
+      "add_example_cn": "我们坐出租车去博物馆。\n出租车来了。",
+      "confusable": "cab::出租车（意思一样，美式多说 cab）"
+    },
+    "UN": {
+      "add_example_en": "The UN works for the world.\nThe UN is in New York.",
+      "add_example_cn": "联合国为全世界工作。\n联合国在纽约。"
+    },
+    "New York": {
+      "collocation": "in New York::在纽约\nNew York is a big city::纽约是个大城市",
+      "confusable": "the USA::美国（New York 是美国的一座城市）",
+      "add_example_en": "New York is a big city.\nMy uncle lives in New York.",
+      "add_example_cn": "纽约是个大城市。\n我叔叔住在纽约。"
+    },
+    "work": {
+      "add_example_en": "My dad works in a hospital.\nI work hard at school.",
+      "add_example_cn": "我爸爸在医院工作。\n我在学校很努力。",
+      "confusable": "job::工作（work 是干活，job 是职位）"
+    },
+    "popular": {
+      "add_example_en": "Football is popular.\nThis song is popular with kids.",
+      "add_example_cn": "足球很受欢迎。\n这首歌很受孩子们欢迎。"
+    },
+    "another": {
+      "add_example_en": "I want another cup of tea.\nShow me another book.",
+      "add_example_cn": "我想再要一杯茶。\n给我看另一本书。",
+      "confusable": "other::别的（another 是「再来一个」）"
+    },
+    "badminton": {
+      "add_example_en": "I play badminton with my dad.\nBadminton is fun.",
+      "add_example_cn": "我和爸爸打羽毛球。\n羽毛球很好玩。"
+    },
+    "hit": {
+      "add_example_en": "Hit the ball hard.\nHe hits the ball with a bat.",
+      "add_example_cn": "用力击球。\n他用球拍击球。"
+    },
+    "miss": {
+      "add_example_en": "Don't miss the train.\nI miss my grandma.",
+      "add_example_cn": "别错过火车。\n我想念我奶奶。",
+      "confusable": "miss::想念（同一个词还有「错过」的意思）"
+    },
+    "British": {
+      "add_example_en": "My friend is British.\nHe is a British boy.",
+      "add_example_cn": "我的朋友是英国人。\n他是个英国男孩。",
+      "confusable": "English::英国的、英语（British 是说「英国人的」）"
+    },
+    "much": {
+      "add_example_en": "I have much homework today.\nHow much is it?",
+      "add_example_cn": "我今天有很多作业。\n这个多少钱？"
+    },
+    "tennis": {
+      "add_example_en": "We play tennis on Sunday.\nTennis is my favourite sport.",
+      "add_example_cn": "我们星期天打网球。\n网球是我最喜欢的运动。"
+    },
+    "lesson": {
+      "add_example_en": "We have a music lesson.\nThe lesson starts at eight.",
+      "add_example_cn": "我们有一节音乐课。\n八点开始上课。",
+      "confusable": "class::课（lesson 多指一节课，class 也指整个班）"
+    },
+    "team": {
+      "add_example_en": "Our team is strong.\nHe is on the football team.",
+      "add_example_cn": "我们队很强。\n他在足球队里。"
+    },
+    "news": {
+      "add_example_en": "I watch the news with Dad.\nThat is good news.",
+      "add_example_cn": "我和爸爸看新闻。\n那是好消息。",
+      "confusable": "newspaper::报纸（news 是新闻）"
+    },
+    "skiing": {
+      "add_example_en": "We go skiing in winter.\nSkiing is exciting.",
+      "add_example_cn": "我们冬天去滑雪。\n滑雪很刺激。"
+    },
+    "ice hockey": {
+      "collocation": "play ice hockey::打冰球\nice hockey in Canada::加拿大的冰球",
+      "confusable": "hockey::曲棍球（ice hockey 是冰球）",
+      "add_example_en": "Ice hockey is popular in Canada.\nThey play ice hockey on the ice.",
+      "add_example_cn": "冰球在加拿大很受欢迎。\n他们在冰上打冰球。"
+    },
+    "age": {
+      "add_example_en": "What is your age?\nWe are the same age.",
+      "add_example_cn": "你多大了？\n我们同岁。"
+    },
+    "medal": {
+      "add_example_en": "She wins a gold medal.\nThe medal is on the wall.",
+      "add_example_cn": "她得了一枚金牌。\n奖牌挂在墙上。"
+    },
+    "Olympics": {
+      "add_example_en": "The Olympics are exciting.\nWe watch the Olympics on TV.",
+      "add_example_cn": "奥运会很令人激动。\n我们在电视上看奥运会。"
+    },
+    "exciting": {
+      "add_example_en": "The game is exciting.\nIt is an exciting day.",
+      "add_example_cn": "这场比赛很激动人心。\n这是激动人心的一天。",
+      "confusable": "excited::感到激动的（形容人的感受）"
+    },
+    "single": {
+      "add_example_en": "She plays single.\nHe plays single well.",
+      "add_example_cn": "她打单打。\n他单打打得很好。",
+      "confusable": "doubles::双打（single 是单打、单人的）"
+    },
+    "double": {
+      "add_example_en": "They play double.\nI want a double room.",
+      "add_example_cn": "他们打双打。\n我要一间双人房。",
+      "confusable": "single::单的（double 的反面）"
+    }
+  }
+}

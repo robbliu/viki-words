@@ -1,5 +1,5 @@
 import json
-d=json.load(open("wordbank/BJ-4B.json",encoding="utf-8"))
+d=json.load(open("wordbank/BJ-5A.json",encoding="utf-8"))
 print(d["book"]["title"])
 for u in d["units"]:
     for w in u["words"]:
