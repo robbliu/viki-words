@@ -509,7 +509,6 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
             elif v == "suspect":
                 warns.append(dict(item, kind="asr_suspect"))
         # 把重判结果落到新缓存，供 L4 与基线复用（否则 L4 读到的还是旧判定）
-        import tempfile
         cdir = cache_dir or os.path.join(tempfile.gettempdir(), "viki_gate_asr")
         os.makedirs(cdir, exist_ok=True)
         out_cache = os.path.join(cdir, f"l2_words_{lang}_regraded.jsonl")
