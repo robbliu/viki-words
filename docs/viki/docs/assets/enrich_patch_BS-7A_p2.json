@@ -1,0 +1,310 @@
+{
+  "BS-7A": {
+    "life": {
+      "add_example_en": "School life is busy but happy.\nCity life is fast.",
+      "add_example_cn": "学校生活忙碌但快乐。\n城市生活节奏很快。",
+      "confusable": "live::居住（life 是生活、生命）"
+    },
+    "history": {
+      "add_example_en": "I like history very much.\nWe learn Chinese history this year.",
+      "add_example_cn": "我很喜欢历史。\n我们今年学中国历史。"
+    },
+    "geography": {
+      "add_example_en": "Geography is my favourite subject.\nWe look at a map in geography class.",
+      "add_example_cn": "地理是我最喜欢的科目。\n地理课上我们看地图。"
+    },
+    "information": {
+      "add_example_en": "The Internet gives us a lot of information.\nI need more information about the trip.",
+      "add_example_cn": "互联网给我们很多信息。\n我需要更多关于这次旅行的信息。",
+      "confusable": "inform::通知（information 是不可数名词）"
+    },
+    "communication": {
+      "add_example_en": "Good communication makes friends close.\nWe learn communication skills.",
+      "add_example_cn": "良好的交流让朋友更亲近。\n我们学沟通技巧。"
+    },
+    "technology": {
+      "add_example_en": "Technology changes our life.\nNew technology helps us learn.",
+      "add_example_cn": "科技改变我们的生活。\n新科技帮我们学习。"
+    },
+    "ICT": {
+      "pos": "n.",
+      "add_example_en": "We have an ICT class on Friday.\nICT helps us use computers.",
+      "add_example_cn": "我们星期五有一节信息技术课。\n信息技术课教我们用电脑。"
+    },
+    "chemistry": {
+      "add_example_en": "We do experiments in chemistry class.\nChemistry is interesting.",
+      "add_example_cn": "我们在化学课上做实验。\n化学很有意思。"
+    },
+    "biology": {
+      "add_example_en": "Biology helps us know plants and animals.\nI like biology best.",
+      "add_example_cn": "生物帮助我们了解动植物。\n我最喜欢生物。"
+    },
+    "physics": {
+      "add_example_en": "Physics is a little hard for me.\nWe do a test in physics class.",
+      "add_example_cn": "物理对我来说有点难。\n物理课上我们做小测。"
+    },
+    "paint": {
+      "pos": "v.",
+      "add_example_en": "She likes to paint pictures of flowers.\nHe paints the wall white.",
+      "add_example_cn": "她喜欢画花的图画。\n他把墙刷成白色。",
+      "confusable": "draw::画（paint 多用颜料画或刷漆）"
+    },
+    "gymnastics": {
+      "add_example_en": "We do gymnastics in PE class.\nGymnastics is good for the body.",
+      "add_example_cn": "我们在体育课上做体操。\n体操对身体有好处。"
+    },
+    "more": {
+      "pos": "adv.",
+      "add_example_en": "I want to read more books.\nShe needs more time.",
+      "add_example_cn": "我想读更多的书。\n她需要更多时间。",
+      "confusable": "much::很多（more 是 much 的比较级）"
+    },
+    "quite": {
+      "add_example_en": "The film is quite interesting.\nIt is quite cold today.",
+      "add_example_cn": "这部电影相当有趣。\n今天相当冷。"
+    },
+    "after-school": {
+      "add_example_en": "I join an after-school club.\nAfter-school activities start at four.",
+      "add_example_cn": "我参加了一个课外社团。\n课外活动四点开始。"
+    },
+    "break": {
+      "pos": "n.",
+      "add_example_en": "We have a ten-minute break.\nLet's take a short break.",
+      "add_example_cn": "我们有十分钟的休息。\n我们歇一会儿吧。"
+    },
+    "practice": {
+      "pos": "n.",
+      "add_example_en": "Practice makes perfect.\nShe does piano practice every day.",
+      "add_example_cn": "熟能生巧。\n她每天练钢琴。",
+      "confusable": "practise::练习（practice 是名词，practise 是英式动词）"
+    },
+    "club": {
+      "add_example_en": "There are many clubs in our school.\nI join the music club.",
+      "add_example_cn": "我们学校有很多社团。\n我加入了音乐社团。"
+    },
+    "start": {
+      "add_example_en": "Our class starts at eight.\nThe film starts in ten minutes.",
+      "add_example_cn": "我们的课八点开始。\n电影十分钟后开始。",
+      "confusable": "begin::开始（意思接近）"
+    },
+    "a.m.": {
+      "pos": "adv.",
+      "add_example_en": "We have four classes in the a.m.\nThe shop opens at 8 a.m.",
+      "add_example_cn": "我们上午有四节课。\n商店上午八点开门。",
+      "confusable": "p.m.::下午（a.m. 指上午）"
+    },
+    "end": {
+      "pos": "n.",
+      "add_example_en": "This class ends at eleven.\nThe story has a happy end.",
+      "add_example_cn": "这节课十一点结束。\n这个故事有个圆满的结局。",
+      "confusable": "start::开始（end 的反面）"
+    },
+    "p.m.": {
+      "pos": "adv.",
+      "add_example_en": "We do sports at 3 p.m.\nThe meeting is at 2 p.m.",
+      "add_example_cn": "我们下午三点做运动。\n会议在下午两点开。",
+      "confusable": "a.m.::上午（p.m. 指下午）"
+    },
+    "exciting": {
+      "add_example_en": "The football game is exciting.\nIt is an exciting day.",
+      "add_example_cn": "这场足球赛很激动人心。\n这是激动人心的一天。",
+      "confusable": "excited::感到激动的（形容人的心情）"
+    },
+    "country": {
+      "add_example_en": "China is a big country.\nWhich country are you from?",
+      "add_example_cn": "中国是一个大国。\n你来自哪个国家？"
+    },
+    "noon": {
+      "add_example_en": "We have lunch at noon.\nThe sun is high at noon.",
+      "add_example_cn": "我们中午吃午饭。\n中午太阳很高。",
+      "confusable": "midnight::午夜（noon 是正午）"
+    },
+    "until": {
+      "pos": "prep.",
+      "add_example_en": "We study until five.\nWait until I come back.",
+      "add_example_cn": "我们学习到五点。\n等到我回来。",
+      "confusable": "till::直到（意思一样，until 更正式）"
+    },
+    "finish": {
+      "add_example_en": "I finish my homework before dinner.\nThe game finishes at six.",
+      "add_example_cn": "我在晚饭前做完作业。\n比赛六点结束。"
+    },
+    "preparation": {
+      "add_example_en": "Good preparation helps us learn better.\nWe do preparation for the test.",
+      "add_example_cn": "充分的准备帮我们学得更好。\n我们为考试做准备。",
+      "confusable": "prepare::准备（preparation 是名词）"
+    },
+    "prepare": {
+      "add_example_en": "We prepare for the test together.\nMum prepares dinner for us.",
+      "add_example_cn": "我们一起为考试做准备。\n妈妈给我们准备晚饭。"
+    },
+    "notebook": {
+      "add_example_en": "Write new words in your notebook.\nMy notebook is blue.",
+      "add_example_cn": "把生词写在笔记本上。\n我的笔记本是蓝色的。"
+    },
+    "textbook": {
+      "add_example_en": "Open your textbook, please.\nThe textbook has many pictures.",
+      "add_example_cn": "请打开课本。\n课本里有很多图。",
+      "confusable": "notebook::笔记本（textbook 是课本）"
+    },
+    "tape": {
+      "add_example_en": "The teacher plays the tape.\nI listen to the tape at home.",
+      "add_example_cn": "老师放录音带。\n我在家听录音带。"
+    },
+    "bottle": {
+      "add_example_en": "There is a bottle of water on the table.\nMy bottle is green.",
+      "add_example_cn": "桌上有一瓶水。\n我的瓶子是绿色的。"
+    },
+    "snack": {
+      "add_example_en": "I have a snack after school.\nThe snacks are in my bag.",
+      "add_example_cn": "放学后我吃点零食。\n零食在我包里。"
+    },
+    "case": {
+      "add_example_en": "My glasses are in the case.\nThis is a pencil case.",
+      "add_example_cn": "我的眼镜在眼镜盒里。\n这是个铅笔盒。"
+    },
+    "pencil case": {
+      "collocation": "in the pencil case::在铅笔盒里\na new pencil case::一个新铅笔盒",
+      "confusable": "case::盒子（pencil case 专指铅笔盒）",
+      "add_example_en": "There are two pens in my pencil case.\nMy pencil case is red.",
+      "add_example_cn": "我的铅笔盒里有两支笔。\n我的铅笔盒是红色的。"
+    },
+    "everything": {
+      "add_example_en": "Everything is ready for the trip.\nEverything here is new to me.",
+      "add_example_cn": "旅行的一切都准备好了。\n这里的一切对我来说都是新的。",
+      "confusable": "every thing::每样东西（everything 是一个词，意思是全部）"
+    },
+    "ready": {
+      "add_example_en": "Are you ready for class?\nDinner is ready.",
+      "add_example_cn": "你准备好上课了吗？\n晚饭做好了。"
+    },
+    "check": {
+      "pos": "v.",
+      "add_example_en": "Check your answers again.\nPlease check the time.",
+      "add_example_cn": "再检查一遍你的答案。\n请看一下时间。"
+    },
+    "dining": {
+      "add_example_en": "The dining room is clean.\nWe have lunch in the dining hall.",
+      "add_example_cn": "餐厅很干净。\n我们在食堂吃午饭。"
+    },
+    "hall": {
+      "add_example_en": "The meeting is in the school hall.\nThe hall is big.",
+      "add_example_cn": "会议在学校礼堂举行。\n礼堂很大。"
+    },
+    "dining hall": {
+      "collocation": "in the dining hall::在食堂\nhave lunch in the dining hall::在食堂吃午饭",
+      "confusable": "hall::礼堂（dining hall 是食堂）",
+      "add_example_en": "We have lunch in the dining hall.\nThe dining hall is near the lab.",
+      "add_example_cn": "我们在食堂吃午饭。\n食堂离实验室很近。"
+    },
+    "lab": {
+      "add_example_en": "Don't run in the lab.\nWe do experiments in the lab.",
+      "add_example_cn": "不要在实验室里跑。\n我们在实验室做实验。"
+    },
+    "field": {
+      "add_example_en": "The kids play on the field.\nThe field is green.",
+      "add_example_cn": "孩子们在操场上玩。\n操场是绿色的。"
+    },
+    "playing field": {
+      "collocation": "on the playing field::在操场上\nplay football on the playing field::在操场上踢球",
+      "confusable": "field::田野（playing field 指运动场）",
+      "add_example_en": "Our playing field is very big.\nWe run on the playing field.",
+      "add_example_cn": "我们的操场很大。\n我们在操场上跑步。"
+    },
+    "gym": {
+      "add_example_en": "We have PE in the gym.\nThe gym is on the first floor.",
+      "add_example_cn": "我们在体育馆上体育课。\n体育馆在一楼。"
+    },
+    "head teacher": {
+      "collocation": "our head teacher::我们的班主任\nhead teacher of Grade 7::七年级的班主任",
+      "confusable": "teacher::老师（head teacher 是班主任、校长）",
+      "add_example_en": "Our head teacher is kind.\nThe head teacher talks to us.",
+      "add_example_cn": "我们的班主任很和蔼。\n班主任和我们谈话。"
+    },
+    "experiment": {
+      "add_example_en": "We do an experiment in the lab.\nThe experiment is fun.",
+      "add_example_cn": "我们在实验室做一个实验。\n这个实验很有趣。"
+    },
+    "skill": {
+      "add_example_en": "Reading is an important skill.\nHe has good swimming skills.",
+      "add_example_cn": "阅读是一项重要的技能。\n他的游泳技术很好。"
+    },
+    "special": {
+      "add_example_en": "Today is a special day for me.\nThis is a special gift.",
+      "add_example_cn": "今天对我来说是个特别的日子。\n这是一份特别的礼物。",
+      "confusable": "especial::特别的（现在少用，一般写 special）"
+    },
+    "Monday": {
+      "add_example_en": "We have an English test on Monday.\nMonday is a busy day.",
+      "add_example_cn": "我们星期一有英语测验。\n星期一很忙。"
+    },
+    "Tuesday": {
+      "add_example_en": "There is a music class on Tuesday.\nWe play chess on Tuesday.",
+      "add_example_cn": "星期二有一节音乐课。\n我们星期二下棋。"
+    },
+    "Friday": {
+      "add_example_en": "We have no class on Friday afternoon.\nI look forward to Friday.",
+      "add_example_cn": "我们星期五下午没课。\n我盼着星期五。"
+    },
+    "outside": {
+      "pos": "adv.",
+      "add_example_en": "The kids play outside.\nIt is raining outside.",
+      "add_example_cn": "孩子们在外面玩。\n外面在下雨。",
+      "confusable": "inside::里面（outside 的反面）"
+    },
+    "during": {
+      "add_example_en": "Don't talk during the class.\nWe visit Grandma during the holiday.",
+      "add_example_cn": "上课期间不要讲话。\n假期里我们去看奶奶。"
+    },
+    "enjoy": {
+      "add_example_en": "I enjoy reading English stories.\nWe enjoy the music.",
+      "add_example_cn": "我喜欢读英语故事。\n我们享受这音乐。",
+      "confusable": "like::喜欢（enjoy 更强调享受其中）"
+    },
+    "blog": {
+      "add_example_en": "She writes a blog about school life.\nI read his blog every day.",
+      "add_example_cn": "她写博客记录学校生活。\n我每天都读他的博客。"
+    },
+    "post": {
+      "pos": "n.",
+      "add_example_en": "He puts a photo in his blog post.\nThere is a new post on the blog.",
+      "add_example_cn": "他在博客上发表了一张照片。\n博客上有一篇新文章。"
+    },
+    "how many": {
+      "collocation": "how many classes::多少节课\nhow many books::多少本书",
+      "confusable": "how much::多少（how many 后面接可数名词复数）",
+      "add_example_en": "How many classes do you have today?\nHow many books are there?",
+      "add_example_cn": "你今天有几节课？\n这里有多少本书？"
+    },
+    "every day": {
+      "collocation": "read English every day::每天读英语\npractice every day::每天练",
+      "confusable": "everyday::日常的（every day 是每天，everyday 是形容词）",
+      "add_example_en": "I read English every day.\nHe runs every day.",
+      "add_example_cn": "我每天读英语。\n他每天都跑步。"
+    },
+    "tennis": {
+      "add_example_en": "They play tennis after school.\nTennis is fun.",
+      "add_example_cn": "他们放学后打网球。\n网球很好玩。"
+    },
+    "excuse": {
+      "pos": "v.",
+      "add_example_en": "Please excuse me for being late.\nHe has a good excuse.",
+      "add_example_cn": "请原谅我迟到了。\n他有个好理由。"
+    },
+    "Excuse me.": {
+      "collocation": "Excuse me, where is ...?::打扰一下，……在哪里？",
+      "confusable": "Sorry.::对不起（Excuse me 用在打扰别人前）",
+      "add_example_en": "Excuse me, where is the library?\nExcuse me, may I come in?",
+      "add_example_cn": "打扰一下，图书馆在哪里？\n打扰一下，我可以进来吗？"
+    },
+    "carry": {
+      "add_example_en": "Let me help you carry the box.\nShe carries a big bag.",
+      "add_example_cn": "我来帮你搬这个箱子。\n她拎着一个大包。"
+    },
+    "weekday": {
+      "add_example_en": "I get up early on weekdays.\nWe have class on weekdays.",
+      "add_example_cn": "工作日我起得很早。\n工作日我们上课。",
+      "confusable": "weekend::周末（weekday 是工作日）"
+    }
+  }
+}

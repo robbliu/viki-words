@@ -1,0 +1,327 @@
+{
+  "BS-7A": {
+    "grandparent": {
+      "add_example_en": "My grandparents live in the country.\nI visit my grandparents every weekend.",
+      "add_example_cn": "我的祖父母住在乡下。\n我每个周末都去看望祖父母。",
+      "confusable": "grandchild::孙子孙女（grandparent 是祖父母）"
+    },
+    "husband": {
+      "add_example_en": "Her husband is a doctor.\nMy husband cooks well.",
+      "add_example_cn": "她的丈夫是医生。\n我丈夫做饭很好。",
+      "confusable": "wife::妻子（husband 的反面）"
+    },
+    "wife": {
+      "add_example_en": "His wife is a teacher.\nMy wife works in a bank.",
+      "add_example_cn": "他的妻子是老师。\n我妻子在银行工作。",
+      "confusable": "husband::丈夫（wife 的反面）"
+    },
+    "daughter": {
+      "add_example_en": "My aunt has a daughter.\nTheir daughter is five.",
+      "add_example_cn": "我姑姑有个女儿。\n他们的女儿五岁。",
+      "confusable": "son::儿子（daughter 是女儿）"
+    },
+    "son": {
+      "add_example_en": "Their son is only six.\nMy son likes football.",
+      "add_example_cn": "他们的儿子才六岁。\n我儿子喜欢足球。",
+      "confusable": "daughter::女儿（son 是儿子）"
+    },
+    "same": {
+      "add_example_en": "We are in the same class.\nThey wear the same shirt.",
+      "add_example_cn": "我们在同一个班。\n他们穿着同样的衬衫。",
+      "confusable": "different::不同的（same 的反面）"
+    },
+    "policeman": {
+      "add_example_en": "The policeman helps people every day.\nA policeman stands at the corner.",
+      "add_example_cn": "警察每天都帮助人们。\n一名警察站在街角。"
+    },
+    "only": {
+      "add_example_en": "I have only one brother.\nShe is only five years old.",
+      "add_example_cn": "我只有一个哥哥。\n她才五岁。"
+    },
+    "together": {
+      "add_example_en": "We have dinner together.\nThey sing together.",
+      "add_example_cn": "我们一起吃晚饭。\n他们一起唱歌。",
+      "confusable": "alone::独自（together 的反面）"
+    },
+    "member": {
+      "add_example_en": "He is a member of the music club.\nOur family has four members.",
+      "add_example_cn": "他是音乐俱乐部的成员。\n我们家有四口人。"
+    },
+    "sweet": {
+      "add_example_en": "The cake is very sweet.\nI like sweet food.",
+      "add_example_cn": "这块蛋糕很甜。\n我喜欢甜食。",
+      "confusable": "salty::咸的（sweet 的反面）"
+    },
+    "active": {
+      "add_example_en": "My sister is active in class.\nHe is an active boy.",
+      "add_example_cn": "我妹妹在课上很活跃。\n他是个爱动的男孩。",
+      "confusable": "quiet::安静的（active 的反面）"
+    },
+    "caring": {
+      "add_example_en": "She is a caring mother.\nOur teacher is caring.",
+      "add_example_cn": "她是位体贴的母亲。\n我们的老师很关心人。"
+    },
+    "polite": {
+      "add_example_en": "It is polite to say thank you.\nHe is polite to everyone.",
+      "add_example_cn": "说谢谢是有礼貌的。\n他对每个人都很礼貌。",
+      "confusable": "rude::没礼貌的（polite 的反面）"
+    },
+    "noisy": {
+      "add_example_en": "The classroom is noisy today.\nThe street is noisy at night.",
+      "add_example_cn": "今天教室里很吵。\n这条街晚上很吵。",
+      "confusable": "noise::噪音（noisy 是形容词）"
+    },
+    "violin": {
+      "add_example_en": "She plays the violin well.\nMy violin is new.",
+      "add_example_cn": "她小提琴拉得很好。\n我的小提琴是新的。"
+    },
+    "hers": {
+      "add_example_en": "This bag is mine and that is hers.\nHers is the red one.",
+      "add_example_cn": "这个包是我的，那个是她的。\n她的是红色的那个。",
+      "confusable": "her::她的（hers 是名词性物主代词，后面不加名词）"
+    },
+    "pilot": {
+      "add_example_en": "My uncle is a pilot.\nThe pilot flies to Shanghai.",
+      "add_example_cn": "我叔叔是飞行员。\n这位飞行员飞往上海。"
+    },
+    "lots of": {
+      "collocation": "lots of books::许多书\nlots of fun::很多乐趣",
+      "confusable": "a lot of::许多（意思一样，lots of 更口语）",
+      "add_example_en": "There are lots of books in the library.\nWe have lots of fun at the party.",
+      "add_example_cn": "图书馆里有很多书。\n我们在聚会上玩得很开心。"
+    },
+    "biscuit": {
+      "add_example_en": "I want two biscuits.\nThe biscuits are in the box.",
+      "add_example_cn": "我想要两块饼干。\n饼干在盒子里。",
+      "confusable": "cake::蛋糕（biscuit 是酥脆的饼干）"
+    },
+    "burn": {
+      "add_example_en": "Don't burn the bread.\nThe fire burns brightly.",
+      "add_example_cn": "别把面包烤焦。\n火烧得很旺。"
+    },
+    "chess": {
+      "add_example_en": "My dad likes to play chess.\nChess is a quiet game.",
+      "add_example_cn": "我爸爸喜欢下棋。\n棋是一种安静的游戏。"
+    },
+    "play chess": {
+      "collocation": "play chess after school::放学后下棋\nplay chess with Dad::和爸爸下棋",
+      "confusable": "play cards::打牌（play chess 是下棋）",
+      "add_example_en": "Let's play chess after school.\nI play chess with my grandpa.",
+      "add_example_cn": "放学后我们下棋吧。\n我和爷爷下棋。"
+    },
+    "really": {
+      "add_example_en": "I really like this song.\nIs it really true?",
+      "add_example_cn": "我真的很喜欢这首歌。\n这是真的吗？"
+    },
+    "mine": {
+      "add_example_en": "The blue bag is mine.\nThat book is mine, not yours.",
+      "add_example_cn": "那个蓝包是我的。\n那本书是我的，不是你的。",
+      "confusable": "my::我的（mine 后面不加名词）"
+    },
+    "yours": {
+      "add_example_en": "Is this pen yours?\nMy bag is old, but yours is new.",
+      "add_example_cn": "这支笔是你的吗？\n我的包旧了，你的是新的。"
+    },
+    "ours": {
+      "add_example_en": "This classroom is ours.\nTheir room is bigger than ours.",
+      "add_example_cn": "这间教室是我们的。\n他们的房间比我们的大。"
+    },
+    "theirs": {
+      "add_example_en": "Those seats are theirs.\nOur house is small, theirs is big.",
+      "add_example_cn": "那些座位是他们的。\n我们房子小，他们的大。"
+    },
+    "character": {
+      "add_example_en": "She has a kind character.\nHe is a man of good character.",
+      "add_example_cn": "她性格善良。\n他是个品格好的人。"
+    },
+    "trait": {
+      "add_example_en": "Being kind is a good trait.\nHe has many good traits.",
+      "add_example_cn": "友善是一种好品质。\n他有很多好品质。",
+      "confusable": "character::性格（trait 指某一条特点）"
+    },
+    "hobby": {
+      "add_example_en": "My hobby is drawing.\nReading is his hobby.",
+      "add_example_cn": "我的爱好是画画。\n读书是他的爱好。"
+    },
+    "activity": {
+      "add_example_en": "We have many activities after class.\nThe club activity is on Friday.",
+      "add_example_cn": "我们课后有很多活动。\n社团活动在星期五。",
+      "confusable": "active::活跃的（activity 是活动）"
+    },
+    "handsome": {
+      "add_example_en": "My brother is tall and handsome.\nHe looks handsome in the photo.",
+      "add_example_cn": "我哥哥又高又英俊。\n照片里他很好看。",
+      "confusable": "beautiful::美丽的（handsome 多用来形容男性）"
+    },
+    "pretty": {
+      "add_example_en": "What a pretty garden!\nShe has a pretty dress.",
+      "add_example_cn": "多么漂亮的花园！\n她有一条漂亮的裙子。"
+    },
+    "smart": {
+      "add_example_en": "Tom is a smart boy.\nShe is smart and hard-working.",
+      "add_example_cn": "汤姆是个聪明的男孩。\n她又聪明又用功。",
+      "confusable": "clever::聪明（意思接近）"
+    },
+    "patient": {
+      "pos": "adj.",
+      "add_example_en": "Our teacher is patient with us.\nBe patient and wait a minute.",
+      "add_example_cn": "老师对我们很有耐心。\n耐心点，等一会儿。"
+    },
+    "model": {
+      "add_example_en": "She wants to be a model.\nHe makes a model plane.",
+      "add_example_cn": "她想当模特。\n他做了一架模型飞机。"
+    },
+    "play basketball": {
+      "collocation": "play basketball after school::放学后打篮球\nplay basketball with friends::和朋友打篮球",
+      "confusable": "play the piano::弹钢琴（球类前面不加 the）",
+      "add_example_en": "Let's play basketball this afternoon.\nWe play basketball on the playground.",
+      "add_example_cn": "我们今天下午打篮球吧。\n我们在操场上打篮球。"
+    },
+    "housework": {
+      "add_example_en": "I help my mum with the housework.\nHousework takes time.",
+      "add_example_cn": "我帮妈妈做家务。\n做家务要花时间。",
+      "confusable": "homework::作业（housework 是家务活）"
+    },
+    "twin": {
+      "pos": "n.",
+      "add_example_en": "The twins look the same.\nMy twin brother is taller.",
+      "add_example_cn": "这对双胞胎看起来一样。\n我的双胞胎哥哥更高。"
+    },
+    "different": {
+      "add_example_en": "We have different hobbies.\nThese two books are different.",
+      "add_example_cn": "我们有不同的爱好。\n这两本书不一样。",
+      "confusable": "same::相同的（different 的反面）"
+    },
+    "both": {
+      "pos": "pron.",
+      "add_example_en": "Both of my parents are teachers.\nBoth boys like football.",
+      "add_example_cn": "我父母两人都是老师。\n两个男孩都喜欢足球。",
+      "confusable": "all::全部（both 只指两个）"
+    },
+    "weekend": {
+      "add_example_en": "I visit my grandparents at the weekend.\nThe weekend is short.",
+      "add_example_cn": "周末我去看望祖父母。\n周末很短。",
+      "confusable": "weekday::工作日（weekend 是周末）"
+    },
+    "water": {
+      "pos": "n.",
+      "add_example_en": "Please give me a glass of water.\nI water the flowers every morning.",
+      "add_example_cn": "请给我一杯水。\n我每天早上给花浇水。"
+    },
+    "cleaning": {
+      "add_example_en": "The cleaning takes half an hour.\nI do the cleaning on Sunday.",
+      "add_example_cn": "打扫需要半个小时。\n我星期天做打扫。"
+    },
+    "do the cleaning": {
+      "collocation": "do the cleaning every Sunday::每个星期天打扫\ndo the cleaning with Mum::和妈妈一起打扫",
+      "confusable": "do the washing::洗衣服（do the cleaning 是打扫）",
+      "add_example_en": "I do the cleaning every Sunday.\nWe do the cleaning together.",
+      "add_example_cn": "我每个星期天打扫卫生。\n我们一起打扫。"
+    },
+    "tidy": {
+      "pos": "adj.",
+      "add_example_en": "Her room is always tidy.\nPlease tidy your desk.",
+      "add_example_cn": "她的房间总是很整洁。\n请把你的书桌收拾一下。",
+      "confusable": "messy::乱的（tidy 的反面）"
+    },
+    "Sunday": {
+      "add_example_en": "We go to the park on Sunday.\nSunday is my favourite day.",
+      "add_example_cn": "我们星期天去公园。\n星期天是我最喜欢的一天。"
+    },
+    "spend": {
+      "add_example_en": "I spend an hour on my homework.\nWe spend the day at the beach.",
+      "add_example_cn": "我花一小时做作业。\n我们在海滩过了一天。",
+      "confusable": "cost::花费（spend 的主语是人，cost 的主语是物）"
+    },
+    "fun": {
+      "pos": "n.",
+      "add_example_en": "We have fun at the party.\nSwimming is great fun.",
+      "add_example_cn": "我们在聚会上玩得开心。\n游泳很有趣。"
+    },
+    "usually": {
+      "add_example_en": "I usually get up at six.\nShe usually walks to school.",
+      "add_example_cn": "我通常六点起床。\n她通常走路上学。",
+      "confusable": "sometimes::有时（usually 频率更高）"
+    },
+    "yard": {
+      "add_example_en": "There are flowers in the yard.\nThe children play in the yard.",
+      "add_example_cn": "院子里有些花。\n孩子们在院子里玩。",
+      "confusable": "garden::花园（yard 是屋前屋后的空地）"
+    },
+    "dumpling": {
+      "add_example_en": "My mum makes dumplings on Sunday.\nWe eat dumplings at the Spring Festival.",
+      "add_example_cn": "我妈妈星期天包饺子。\n春节我们吃饺子。"
+    },
+    "delicious": {
+      "add_example_en": "The noodles are delicious.\nWhat delicious soup!",
+      "add_example_cn": "这碗面条很美味。\n多好喝的汤啊！",
+      "confusable": "delight::高兴（delicious 是好吃的）"
+    },
+    "chat": {
+      "pos": "v.",
+      "add_example_en": "We chat after class.\nThey chat on the phone.",
+      "add_example_cn": "我们课后聊天。\n他们在电话里聊天。",
+      "confusable": "talk::说话（chat 更随意、更轻松）"
+    },
+    "introduce": {
+      "add_example_en": "Let me introduce my friend to you.\nCan you introduce yourself?",
+      "add_example_cn": "让我把我的朋友介绍给你。\n你能介绍一下自己吗？"
+    },
+    "number": {
+      "add_example_en": "What is your phone number?\nWrite the number on the paper.",
+      "add_example_cn": "你的电话号码是多少？\n把号码写在纸上。"
+    },
+    "teach": {
+      "add_example_en": "Ms Li teaches us English.\nMy dad teaches me to swim.",
+      "add_example_cn": "李老师教我们英语。\n我爸爸教我游泳。",
+      "confusable": "learn::学（teach 的反面）"
+    },
+    "engineer": {
+      "add_example_en": "My dad is an engineer.\nThe engineer works on the bridge.",
+      "add_example_cn": "我爸爸是工程师。\n这位工程师负责这座桥。"
+    },
+    "be good at": {
+      "collocation": "be good at singing::擅长唱歌\nbe good at maths::擅长数学",
+      "confusable": "be good for::对……有好处（be good at 是擅长）",
+      "add_example_en": "She is good at singing.\nHe is good at maths.",
+      "add_example_cn": "她擅长唱歌。\n他擅长数学。"
+    },
+    "funny": {
+      "add_example_en": "He tells funny stories.\nThe film is very funny.",
+      "add_example_cn": "他讲有趣的故事。\n这部电影很逗。",
+      "confusable": "fun::有趣（fun 是乐趣，funny 是好笑的）"
+    },
+    "forward": {
+      "add_example_en": "Please walk forward two steps.\nHe looks forward to the trip.",
+      "add_example_cn": "请向前走两步。\n他期待着这次旅行。",
+      "confusable": "backward::向后（forward 的反面）"
+    },
+    "look forward to": {
+      "collocation": "look forward to your letter::期待你的来信\nlook forward to the holiday::盼着假期",
+      "confusable": "look for::寻找（look forward to 是盼望，to 是介词）",
+      "add_example_en": "I look forward to your letter.\nWe look forward to the holiday.",
+      "add_example_cn": "我期待你的来信。\n我们盼着假期。"
+    },
+    "classmate": {
+      "add_example_en": "My classmate is friendly.\nI have many classmates.",
+      "add_example_cn": "我的同班同学很友好。\n我有很多同班同学。"
+    },
+    "pleased": {
+      "add_example_en": "I am pleased to see you.\nShe is pleased with her work.",
+      "add_example_cn": "见到你我很高兴。\n她对她的工作很满意。",
+      "confusable": "pleasant::令人愉快的（pleased 是人的感觉）"
+    },
+    "have a good time": {
+      "collocation": "have a good time at the zoo::在动物园玩得开心\nhave a good time with friends::和朋友玩得痛快",
+      "confusable": "have time::有时间（have a good time 是玩得高兴）",
+      "add_example_en": "We have a good time at the zoo.\nHave a good time at the party!",
+      "add_example_cn": "我们在动物园玩得很开心。\n在聚会上玩痛快些！"
+    },
+    "over there": {
+      "collocation": "over there by the door::门那边\nlook over there::看那边",
+      "confusable": "here::这里（over there 指那边）",
+      "add_example_en": "My bag is over there.\nThe bus stop is over there.",
+      "add_example_cn": "我的包在那边。\n公交站在那边。"
+    }
+  }
+}

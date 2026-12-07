@@ -1,0 +1,200 @@
+{
+  "BS-7A": {
+    "winner": {
+      "add_example_en": "The winner gets a gold medal.\nShe is the winner of the race.",
+      "add_example_cn": "获胜者得到一枚金牌。\n她是这场比赛的获胜者。"
+    },
+    "talent": {
+      "add_example_en": "She has a talent for singing.\nHe shows his talent in the show.",
+      "add_example_cn": "她有唱歌的天赋。\n他在表演中展示了才华。"
+    },
+    "himself": {
+      "add_example_en": "He makes the model plane himself.\nHe hurt himself in the game.",
+      "add_example_cn": "他自己做了这架模型飞机。\n他在比赛中伤到了自己。",
+      "confusable": "him::他（himself 强调「他自己」）"
+    },
+    "just": {
+      "add_example_en": "I just want to help.\nHe just came back.",
+      "add_example_cn": "我只是想帮忙。\n他刚回来。"
+    },
+    "effort": {
+      "add_example_en": "Success comes from hard effort.\nHe makes an effort to learn English.",
+      "add_example_cn": "成功来自艰苦的努力。\n他努力学英语。"
+    },
+    "application": {
+      "add_example_en": "Please fill in the application form.\nI send my application by email.",
+      "add_example_cn": "请填写申请表。\n我用邮件提交申请。"
+    },
+    "festival": {
+      "add_example_en": "The Spring Festival is coming.\nWe have a music festival at school.",
+      "add_example_cn": "春节就要到了。\n我们学校有一个音乐节。"
+    },
+    "volunteer": {
+      "pos": "n.",
+      "add_example_en": "She is a volunteer in the library.\nThey volunteer to clean the park.",
+      "add_example_cn": "她在图书馆当志愿者。\n他们自愿去打扫公园。"
+    },
+    "grade": {
+      "add_example_en": "I am in Grade Seven.\nHe gets a good grade in maths.",
+      "add_example_cn": "我在七年级。\n他数学成绩很好。"
+    },
+    "personality": {
+      "add_example_en": "She has a warm personality.\nHis personality is quiet.",
+      "add_example_cn": "她性格热情。\n他的性格很文静。"
+    },
+    "creative": {
+      "add_example_en": "He is a creative student.\nWe do creative work in art class.",
+      "add_example_cn": "他是个有创造力的学生。\n我们在美术课上做有创意的作品。"
+    },
+    "teamwork": {
+      "add_example_en": "Teamwork makes us stronger.\nGood teamwork helps us win.",
+      "add_example_cn": "团队合作让我们更强大。\n良好的合作帮我们赢。",
+      "confusable": "team::队（teamwork 是合作这件事）"
+    },
+    "apply": {
+      "add_example_en": "You can apply to join the club online.\nI apply for the job.",
+      "add_example_cn": "你可以在网上申请加入这个社团。\n我申请这份工作。"
+    },
+    "as": {
+      "pos": "prep.",
+      "add_example_en": "She works as a teacher.\nHe is famous as a singer.",
+      "add_example_cn": "她当老师。\n他作为歌手很有名。"
+    },
+    "consider": {
+      "add_example_en": "We are considering joining the team.\nPlease consider my idea.",
+      "add_example_cn": "我们正在考虑加入这个队。\n请考虑一下我的想法。"
+    },
+    "instrument": {
+      "add_example_en": "Can you play any instrument?\nThe violin is my favourite instrument.",
+      "add_example_cn": "你会演奏什么乐器吗？\n小提琴是我最喜欢的乐器。"
+    },
+    "afraid": {
+      "add_example_en": "Don't be afraid of making mistakes.\nI am afraid of snakes.",
+      "add_example_cn": "不要害怕犯错。\n我怕蛇。"
+    },
+    "Guinness Book of World Records": {
+      "collocation": "in Guinness Book of World Records::在《吉尼斯世界纪录大全》里\nbreak a Guinness Book of World Records record::打破吉尼斯纪录",
+      "confusable": "record::记录（这本书收录世界各项纪录）",
+      "add_example_en": "His name is in Guinness Book of World Records.\nMany kids read Guinness Book of World Records.",
+      "add_example_cn": "他的名字被收入《吉尼斯世界纪录大全》。\n很多孩子读《吉尼斯世界纪录大全》。"
+    },
+    "the Olympic Games": {
+      "collocation": "hold the Olympic Games::举办奥运会\nat the Olympic Games::在奥运会上",
+      "confusable": "Olympic::奥运会的（the Olympic Games 是奥运会）",
+      "add_example_en": "The Olympic Games take place every four years.\nWe watch the Olympic Games on TV.",
+      "add_example_cn": "奥运会每四年举办一次。\n我们在电视上看奥运会。"
+    },
+    "Traditional Chinese Medicine": {
+      "collocation": "use Traditional Chinese Medicine::用中医\ngood at Traditional Chinese Medicine::擅长中医",
+      "confusable": "medicine::药（这里指中医这门医术）",
+      "add_example_en": "Traditional Chinese Medicine is popular.\nMy grandpa likes Traditional Chinese Medicine.",
+      "add_example_cn": "中医很受欢迎。\n我爷爷喜欢中医。"
+    },
+    "Africa": {
+      "collocation": "in Africa::在非洲\nanimals in Africa::非洲的动物",
+      "add_example_en": "The Nile is in Africa.\nKenya is in Africa.",
+      "add_example_cn": "尼罗河在非洲。\n肯尼亚在非洲。"
+    },
+    "Argentina": {
+      "collocation": "in Argentina::在阿根廷\nArgentina team::阿根廷队",
+      "add_example_en": "Argentina wins the World Cup in 2022.\nBuenos Aires is in Argentina.",
+      "add_example_cn": "阿根廷队在 2022 年赢得世界杯。\n布宜诺斯艾利斯在阿根廷。"
+    },
+    "Australia": {
+      "collocation": "in Australia::在澳大利亚\nkoalas in Australia::澳大利亚的考拉",
+      "add_example_en": "Kangaroos live in Australia.\nAustralia is a big country.",
+      "add_example_cn": "袋鼠生活在澳大利亚。\n澳大利亚是个大国。"
+    },
+    "Brazil": {
+      "collocation": "in Brazil::在巴西\nBrazil football team::巴西足球队",
+      "add_example_en": "Brazil is famous for football.\nThe Amazon is in Brazil.",
+      "add_example_cn": "巴西以足球闻名。\n亚马孙在巴西。"
+    },
+    "British": {
+      "add_example_en": "She is a British writer.\nHe speaks with a British accent.",
+      "add_example_cn": "她是一位英国作家。\n他说话带英国口音。",
+      "confusable": "English::英格兰的、英语（British 指整个英国的）"
+    },
+    "Canada": {
+      "collocation": "in Canada::在加拿大\nfrom Canada::来自加拿大",
+      "add_example_en": "My e-pal lives in Canada.\nCanada is in North America.",
+      "add_example_cn": "我的网友住在加拿大。\n加拿大在北美洲。"
+    },
+    "China": {
+      "collocation": "in China::在中国\nthe capital of China::中国的首都",
+      "add_example_en": "China has a long history.\nBeijing is the capital of China.",
+      "add_example_cn": "中国历史悠久。\n北京是中国的首都。"
+    },
+    "England": {
+      "collocation": "in England::在英格兰\nLondon is in England::伦敦在英格兰",
+      "add_example_en": "London is the capital of England.\nEngland is part of the UK.",
+      "add_example_cn": "伦敦是英格兰的首府。\n英格兰是英国的一部分。"
+    },
+    "Florida": {
+      "collocation": "in Florida::在佛罗里达\nFlorida is in the USA::佛罗里达在美国",
+      "add_example_en": "Florida is warm in winter.\nFlorida is in the south of the USA.",
+      "add_example_cn": "佛罗里达冬天很暖和。\n佛罗里达在美国南部。"
+    },
+    "France": {
+      "collocation": "in France::在法国\nParis is in France::巴黎在法国",
+      "add_example_en": "Paris is the capital of France.\nFrance is famous for wine.",
+      "add_example_cn": "巴黎是法国的首都。\n法国以葡萄酒出名。"
+    },
+    "Glasgow": {
+      "collocation": "in Glasgow::在格拉斯哥\nGlasgow is in Scotland::格拉斯哥在苏格兰",
+      "add_example_en": "Glasgow is a city in Scotland.\nGlasgow is not far from Edinburgh.",
+      "add_example_cn": "格拉斯哥是苏格兰的一座城市。\n格拉斯哥离爱丁堡不远。"
+    },
+    "Italian": {
+      "pos": "adj.",
+      "add_example_en": "I like Italian food.\nShe is Italian.",
+      "add_example_cn": "我喜欢意大利菜。\n她是意大利人。",
+      "confusable": "Italy::意大利（Italian 是意大利的、意大利人）"
+    },
+    "Italy": {
+      "collocation": "in Italy::在意大利\nRome is in Italy::罗马在意大利",
+      "add_example_en": "Rome is the capital of Italy.\nItaly is famous for pizza.",
+      "add_example_cn": "罗马是意大利的首都。\n意大利以披萨闻名。"
+    },
+    "Kenya": {
+      "collocation": "in Kenya::在肯尼亚\nKenya is in Africa::肯尼亚在非洲",
+      "add_example_en": "Kenya is in Africa.\nMany animals live in Kenya.",
+      "add_example_cn": "肯尼亚在非洲。\n很多动物生活在肯尼亚。"
+    },
+    "London": {
+      "collocation": "in London::在伦敦\nthe capital of the UK is London::英国的首都是伦敦",
+      "add_example_en": "London is a big city in the UK.\nBig Ben is in London.",
+      "add_example_cn": "伦敦是英国的一座大城市。\n大本钟在伦敦。"
+    },
+    "Malawi": {
+      "collocation": "in Malawi::在马拉维\nMalawi is in Africa::马拉维在非洲",
+      "add_example_en": "Malawi is a country in Africa.\nLake Malawi is very big.",
+      "add_example_cn": "马拉维是非洲的一个国家。\n马拉维湖很大。"
+    },
+    "Ohio": {
+      "collocation": "in Ohio::在俄亥俄\nOhio is in the USA::俄亥俄在美国",
+      "add_example_en": "Ohio is a state in the USA.\nMy e-pal lives in Ohio.",
+      "add_example_cn": "俄亥俄是美国的一个州。\n我的网友住在俄亥俄。"
+    },
+    "Poland": {
+      "collocation": "in Poland::在波兰\nPoland is in Europe::波兰在欧洲",
+      "add_example_en": "Poland is in Europe.\nWarsaw is the capital of Poland.",
+      "add_example_cn": "波兰在欧洲。\n华沙是波兰的首都。"
+    },
+    "Scotland": {
+      "collocation": "in Scotland::在苏格兰\nScotland is part of the UK::苏格兰是英国的一部分",
+      "add_example_en": "Scotland is part of the UK.\nIt is cold in Scotland in winter.",
+      "add_example_cn": "苏格兰是英国的一部分。\n苏格兰冬天很冷。"
+    },
+    "UK": {
+      "collocation": "in the UK::在英国\nthe capital of the UK::英国的首都",
+      "add_example_en": "The UK has four parts.\nLondon is in the UK.",
+      "add_example_cn": "英国由四部分组成。\n伦敦在英国。"
+    },
+    "USA": {
+      "collocation": "in the USA::在美国\nthe USA is in North America::美国在北美洲",
+      "add_example_en": "The USA is in North America.\nNew York is in the USA.",
+      "add_example_cn": "美国在北美洲。\n纽约在美国。"
+    }
+  }
+}

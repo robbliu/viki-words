@@ -26,8 +26,8 @@
             "祖父；祖母",
             "外祖父；外祖母"
           ],
-          "example_en": "My grandparents live in the countryside.",
-          "example_cn": "我的祖父母住在乡下。",
+          "example_en": "My grandparents live in the countryside.\nMy grandparents live in the country.\nI visit my grandparents every weekend.",
+          "example_cn": "我的祖父母住在乡下。\n我的祖父母住在乡下。\n我每个周末都去看望祖父母。",
           "syllable": "grand-par-ent",
           "image": "",
           "audio_uk": "media/BS-7A/audio/grandparent-uk.mp3",
@@ -40,7 +40,7 @@
           "ipa_us_source": "youdao",
           "form": "grandparents::复数",
           "collocation": "my grandparents::我的祖父母\nvisit my grandparents::看望祖父母",
-          "confusable": "grandparents::常用复数，指一对祖父母"
+          "confusable": "grandchild::孙子孙女（grandparent 是祖父母）"
         },
         {
           "id": "BS-7A-u1-husband",
@@ -51,8 +51,8 @@
           "cn": [
             "丈夫"
           ],
-          "example_en": "Her husband is a doctor.",
-          "example_cn": "她的丈夫是一名医生。",
+          "example_en": "Her husband is a doctor.\nHer husband is a doctor.\nMy husband cooks well.",
+          "example_cn": "她的丈夫是一名医生。\n她的丈夫是医生。\n我丈夫做饭很好。",
           "syllable": "hus-band",
           "image": "",
           "audio_uk": "media/BS-7A/audio/husband-uk.mp3",
@@ -65,7 +65,7 @@
           "ipa_us_source": "youdao",
           "form": "husbands::复数",
           "collocation": "my husband::我的丈夫\nhusband and wife::丈夫和妻子",
-          "confusable": "wife::妻子（husband 是丈夫）"
+          "confusable": "wife::妻子（husband 的反面）"
         },
         {
           "id": "BS-7A-u1-wife",
@@ -76,8 +76,8 @@
           "cn": [
             "妻子"
           ],
-          "example_en": "His wife is a teacher.",
-          "example_cn": "他的妻子是一名老师。",
+          "example_en": "His wife is a teacher.\nHis wife is a teacher.\nMy wife works in a bank.",
+          "example_cn": "他的妻子是一名老师。\n他的妻子是老师。\n我妻子在银行工作。",
           "syllable": "wife",
           "image": "",
           "audio_uk": "media/BS-7A/audio/wife-uk.mp3",
@@ -90,7 +90,7 @@
           "ipa_us_source": "youdao",
           "form": "wives::复数",
           "collocation": "my wife::我的妻子\nhusband and wife::夫妻",
-          "confusable": "wives::wife 的复数是 wives"
+          "confusable": "husband::丈夫（wife 的反面）"
         },
         {
           "id": "BS-7A-u1-daughter",
@@ -101,8 +101,8 @@
           "cn": [
             "女儿"
           ],
-          "example_en": "My aunt has a daughter.",
-          "example_cn": "我姑姑有一个女儿。",
+          "example_en": "My aunt has a daughter.\nMy aunt has a daughter.\nTheir daughter is five.",
+          "example_cn": "我姑姑有一个女儿。\n我姑姑有个女儿。\n他们的女儿五岁。",
           "syllable": "daugh-ter",
           "image": "",
           "audio_uk": "media/BS-7A/audio/daughter-uk.mp3",
@@ -126,8 +126,8 @@
           "cn": [
             "儿子"
           ],
-          "example_en": "Their son is only six.",
-          "example_cn": "他们的儿子才六岁。",
+          "example_en": "Their son is only six.\nTheir son is only six.\nMy son likes football.",
+          "example_cn": "他们的儿子才六岁。\n他们的儿子才六岁。\n我儿子喜欢足球。",
           "syllable": "son",
           "image": "",
           "audio_uk": "media/BS-7A/audio/son-uk.mp3",
@@ -140,7 +140,7 @@
           "ipa_us_source": "youdao",
           "form": "sons::复数",
           "collocation": "my son::我的儿子\na son of mine::我的一个儿子",
-          "confusable": "sun::太阳（读音一样）"
+          "confusable": "daughter::女儿（son 是儿子）"
         },
         {
           "id": "BS-7A-u1-same",
@@ -152,8 +152,8 @@
             "相同的",
             "同一个"
           ],
-          "example_en": "We are in the same class.",
-          "example_cn": "我们在同一个班。",
+          "example_en": "We are in the same class.\nWe are in the same class.\nThey wear the same shirt.",
+          "example_cn": "我们在同一个班。\n我们在同一个班。\n他们穿着同样的衬衫。",
           "syllable": "same",
           "image": "",
           "audio_uk": "media/BS-7A/audio/same-uk.mp3",
@@ -165,7 +165,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "the same as::和什么一样\nthe same day::同一天",
-          "confusable": "different::不同（一对反义）"
+          "confusable": "different::不同的（same 的反面）"
         },
         {
           "id": "BS-7A-u1-policeman",
@@ -176,8 +176,8 @@
           "cn": [
             "警察"
           ],
-          "example_en": "The policeman helps people every day.",
-          "example_cn": "警察每天都帮助人们。",
+          "example_en": "The policeman helps people every day.\nThe policeman helps people every day.\nA policeman stands at the corner.",
+          "example_cn": "警察每天都帮助人们。\n警察每天都帮助人们。\n一名警察站在街角。",
           "syllable": "po-lice-man",
           "image": "",
           "audio_uk": "media/BS-7A/audio/policeman-uk.mp3",
@@ -202,8 +202,8 @@
             "只；仅仅",
             "唯一"
           ],
-          "example_en": "I have only one brother.",
-          "example_cn": "我只有一个兄弟。",
+          "example_en": "I have only one brother.\nI have only one brother.\nShe is only five years old.",
+          "example_cn": "我只有一个兄弟。\n我只有一个哥哥。\n她才五岁。",
           "syllable": "only",
           "image": "",
           "audio_uk": "media/BS-7A/audio/only-uk.mp3",
@@ -227,8 +227,8 @@
             "一起",
             "共同"
           ],
-          "example_en": "We have dinner together.",
-          "example_cn": "我们一起吃晚饭。",
+          "example_en": "We have dinner together.\nWe have dinner together.\nThey sing together.",
+          "example_cn": "我们一起吃晚饭。\n我们一起吃晚饭。\n他们一起唱歌。",
           "syllable": "to-geth-er",
           "image": "",
           "audio_uk": "media/BS-7A/audio/together-uk.mp3",
@@ -240,7 +240,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "work together::一起工作\ntogether with me::和我一起",
-          "confusable": "altogether::总共（together 是一起）"
+          "confusable": "alone::独自（together 的反面）"
         },
         {
           "id": "BS-7A-u1-member",
@@ -252,8 +252,8 @@
             "成员",
             "会员"
           ],
-          "example_en": "He is a member of the music club.",
-          "example_cn": "他是音乐俱乐部的成员。",
+          "example_en": "He is a member of the music club.\nHe is a member of the music club.\nOur family has four members.",
+          "example_cn": "他是音乐俱乐部的成员。\n他是音乐俱乐部的成员。\n我们家有四口人。",
           "syllable": "mem-ber",
           "image": "",
           "audio_uk": "media/BS-7A/audio/member-uk.mp3",
@@ -278,8 +278,8 @@
             "甜的",
             "可爱的"
           ],
-          "example_en": "This cake is very sweet.",
-          "example_cn": "这块蛋糕很甜。",
+          "example_en": "This cake is very sweet.\nThe cake is very sweet.\nI like sweet food.",
+          "example_cn": "这块蛋糕很甜。\n这块蛋糕很甜。\n我喜欢甜食。",
           "syllable": "sweet",
           "image": "",
           "audio_uk": "media/BS-7A/audio/sweet-uk.mp3",
@@ -292,7 +292,7 @@
           "ipa_us_source": "youdao",
           "form": "sweeter::比较级\nsweetest::最高级",
           "collocation": "a sweet cake::一块甜蛋糕\nsweet music::好听的音乐",
-          "confusable": "sweets::复数指糖果"
+          "confusable": "salty::咸的（sweet 的反面）"
         },
         {
           "id": "BS-7A-u1-active",
@@ -304,8 +304,8 @@
             "活跃的",
             "积极的"
           ],
-          "example_en": "My sister is active in class.",
-          "example_cn": "我妹妹在课堂上很活跃。",
+          "example_en": "My sister is active in class.\nMy sister is active in class.\nHe is an active boy.",
+          "example_cn": "我妹妹在课堂上很活跃。\n我妹妹在课上很活跃。\n他是个爱动的男孩。",
           "syllable": "act-ive",
           "image": "",
           "audio_uk": "media/BS-7A/audio/active-uk.mp3",
@@ -318,7 +318,7 @@
           "ipa_us_source": "youdao",
           "form": "more active::比较级\nmost active::最高级",
           "collocation": "an active boy::一个活跃的男孩\nbe active in class::课上很积极",
-          "confusable": "activity::活动（active 是积极的）"
+          "confusable": "quiet::安静的（active 的反面）"
         },
         {
           "id": "BS-7A-u1-caring",
@@ -330,8 +330,8 @@
             "体贴的",
             "关心他人的"
           ],
-          "example_en": "She is a caring mother.",
-          "example_cn": "她是一位体贴的母亲。",
+          "example_en": "She is a caring mother.\nShe is a caring mother.\nOur teacher is caring.",
+          "example_cn": "她是一位体贴的母亲。\n她是位体贴的母亲。\n我们的老师很关心人。",
           "syllable": "car-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/caring-uk.mp3",
@@ -355,8 +355,8 @@
           "cn": [
             "有礼貌的"
           ],
-          "example_en": "It is polite to say thank you.",
-          "example_cn": "说谢谢是有礼貌的。",
+          "example_en": "It is polite to say thank you.\nIt is polite to say thank you.\nHe is polite to everyone.",
+          "example_cn": "说谢谢是有礼貌的。\n说谢谢是有礼貌的。\n他对每个人都很礼貌。",
           "syllable": "po-lite",
           "image": "",
           "audio_uk": "media/BS-7A/audio/polite-uk.mp3",
@@ -369,7 +369,7 @@
           "ipa_us_source": "youdao",
           "form": "more polite::比较级\nmost polite::最高级",
           "collocation": "a polite student::一个有礼貌的学生\nbe polite to others::对人有礼貌",
-          "confusable": "police::警察（读音像）"
+          "confusable": "rude::没礼貌的（polite 的反面）"
         },
         {
           "id": "BS-7A-u1-noisy",
@@ -380,8 +380,8 @@
           "cn": [
             "吵闹的"
           ],
-          "example_en": "The classroom is noisy today.",
-          "example_cn": "今天的教室很吵。",
+          "example_en": "The classroom is noisy today.\nThe classroom is noisy today.\nThe street is noisy at night.",
+          "example_cn": "今天的教室很吵。\n今天教室里很吵。\n这条街晚上很吵。",
           "syllable": "noi-sy",
           "image": "",
           "audio_uk": "media/BS-7A/audio/noisy-uk.mp3",
@@ -394,7 +394,7 @@
           "ipa_us_source": "youdao",
           "form": "noisier::比较级\nnoisiest::最高级",
           "collocation": "a noisy classroom::一间吵闹的教室\nnoisy children::吵闹的孩子们",
-          "confusable": "noise::噪音（noisy 是吵闹的）"
+          "confusable": "noise::噪音（noisy 是形容词）"
         },
         {
           "id": "BS-7A-u1-violin",
@@ -405,8 +405,8 @@
           "cn": [
             "小提琴"
           ],
-          "example_en": "She plays the violin very well.",
-          "example_cn": "她小提琴拉得很好。",
+          "example_en": "She plays the violin very well.\nShe plays the violin well.\nMy violin is new.",
+          "example_cn": "她小提琴拉得很好。\n她小提琴拉得很好。\n我的小提琴是新的。",
           "syllable": "vi-ol-in",
           "image": "",
           "audio_uk": "media/BS-7A/audio/violin-uk.mp3",
@@ -430,8 +430,8 @@
           "cn": [
             "她的（东西）"
           ],
-          "example_en": "This schoolbag is mine, and that one is hers.",
-          "example_cn": "这个书包是我的，那个是她的。",
+          "example_en": "This schoolbag is mine, and that one is hers.\nThis bag is mine and that is hers.\nHers is the red one.",
+          "example_cn": "这个书包是我的，那个是她的。\n这个包是我的，那个是她的。\n她的是红色的那个。",
           "syllable": "hers",
           "image": "",
           "audio_uk": "media/BS-7A/audio/hers-uk.mp3",
@@ -443,7 +443,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "the book is hers::这本书是她的\na friend of hers::她的一位朋友",
-          "confusable": "her::她的（hers 后面不接名词）"
+          "confusable": "her::她的（hers 是名词性物主代词，后面不加名词）"
         },
         {
           "id": "BS-7A-u1-pilot",
@@ -454,8 +454,8 @@
           "cn": [
             "飞行员"
           ],
-          "example_en": "My uncle is a pilot.",
-          "example_cn": "我叔叔是一名飞行员。",
+          "example_en": "My uncle is a pilot.\nMy uncle is a pilot.\nThe pilot flies to Shanghai.",
+          "example_cn": "我叔叔是一名飞行员。\n我叔叔是飞行员。\n这位飞行员飞往上海。",
           "syllable": "pi-lot",
           "image": "",
           "audio_uk": "media/BS-7A/audio/pilot-uk.mp3",
@@ -480,8 +480,8 @@
             "许多",
             "大量"
           ],
-          "example_en": "There are lots of books in the library.",
-          "example_cn": "图书馆里有许多书。",
+          "example_en": "There are lots of books in the library.\nThere are lots of books in the library.\nWe have lots of fun at the party.",
+          "example_cn": "图书馆里有许多书。\n图书馆里有很多书。\n我们在聚会上玩得很开心。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/lots_of-uk.mp3",
@@ -490,7 +490,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "lots of books::许多书\nlots of fun::很多乐趣",
+          "confusable": "a lot of::许多（意思一样，lots of 更口语）"
         },
         {
           "id": "BS-7A-u1-biscuit",
@@ -501,8 +503,8 @@
           "cn": [
             "饼干"
           ],
-          "example_en": "I would like two biscuits.",
-          "example_cn": "我想要两块饼干。",
+          "example_en": "I would like two biscuits.\nI want two biscuits.\nThe biscuits are in the box.",
+          "example_cn": "我想要两块饼干。\n我想要两块饼干。\n饼干在盒子里。",
           "syllable": "bis-cuit",
           "image": "",
           "audio_uk": "media/BS-7A/audio/biscuit-uk.mp3",
@@ -515,7 +517,7 @@
           "ipa_us_source": "youdao",
           "form": "biscuits::复数",
           "collocation": "a sweet biscuit::一块甜饼干\ntwo biscuits::两块饼干",
-          "confusable": "biscuit::是饼干，cake 是蛋糕"
+          "confusable": "cake::蛋糕（biscuit 是酥脆的饼干）"
         },
         {
           "id": "BS-7A-u1-burn",
@@ -527,8 +529,8 @@
             "燃烧",
             "烧焦"
           ],
-          "example_en": "Be careful not to burn the bread.",
-          "example_cn": "小心别把面包烤焦。",
+          "example_en": "Be careful not to burn the bread.\nDon't burn the bread.\nThe fire burns brightly.",
+          "example_cn": "小心别把面包烤焦。\n别把面包烤焦。\n火烧得很旺。",
           "syllable": "burn",
           "image": "",
           "audio_uk": "media/BS-7A/audio/burn-uk.mp3",
@@ -552,8 +554,8 @@
           "cn": [
             "国际象棋"
           ],
-          "example_en": "My father likes playing chess.",
-          "example_cn": "我爸爸喜欢下国际象棋。",
+          "example_en": "My father likes playing chess.\nMy dad likes to play chess.\nChess is a quiet game.",
+          "example_cn": "我爸爸喜欢下国际象棋。\n我爸爸喜欢下棋。\n棋是一种安静的游戏。",
           "syllable": "chess",
           "image": "",
           "audio_uk": "media/BS-7A/audio/chess-uk.mp3",
@@ -577,8 +579,8 @@
           "cn": [
             "下国际象棋"
           ],
-          "example_en": "Let's play chess after school.",
-          "example_cn": "放学后我们下棋吧。",
+          "example_en": "Let's play chess after school.\nLet's play chess after school.\nI play chess with my grandpa.",
+          "example_cn": "放学后我们下棋吧。\n放学后我们下棋吧。\n我和爷爷下棋。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/play_chess-uk.mp3",
@@ -587,7 +589,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "play chess after school::放学后下棋\nplay chess with Dad::和爸爸下棋",
+          "confusable": "play cards::打牌（play chess 是下棋）"
         },
         {
           "id": "BS-7A-u1-really",
@@ -599,8 +603,8 @@
             "真正地",
             "确实"
           ],
-          "example_en": "I really like this song.",
-          "example_cn": "我真的很喜欢这首歌。",
+          "example_en": "I really like this song.\nI really like this song.\nIs it really true?",
+          "example_cn": "我真的很喜欢这首歌。\n我真的很喜欢这首歌。\n这是真的吗？",
           "syllable": "re-al-ly",
           "image": "",
           "audio_uk": "media/BS-7A/audio/really-uk.mp3",
@@ -623,8 +627,8 @@
           "cn": [
             "我的（东西）"
           ],
-          "example_en": "That blue bag is mine.",
-          "example_cn": "那个蓝色的包是我的。",
+          "example_en": "That blue bag is mine.\nThe blue bag is mine.\nThat book is mine, not yours.",
+          "example_cn": "那个蓝色的包是我的。\n那个蓝包是我的。\n那本书是我的，不是你的。",
           "syllable": "mine",
           "image": "",
           "audio_uk": "media/BS-7A/audio/mine-uk.mp3",
@@ -636,7 +640,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "the pen is mine::这支笔是我的\na friend of mine::我的一位朋友",
-          "confusable": "my::我的（mine 后面不接名词）"
+          "confusable": "my::我的（mine 后面不加名词）"
         },
         {
           "id": "BS-7A-u1-yours",
@@ -647,8 +651,8 @@
           "cn": [
             "你的（东西）"
           ],
-          "example_en": "Is this pen yours?",
-          "example_cn": "这支笔是你的吗？",
+          "example_en": "Is this pen yours?\nIs this pen yours?\nMy bag is old, but yours is new.",
+          "example_cn": "这支笔是你的吗？\n这支笔是你的吗？\n我的包旧了，你的是新的。",
           "syllable": "yours",
           "image": "",
           "audio_uk": "media/BS-7A/audio/yours-uk.mp3",
@@ -671,8 +675,8 @@
           "cn": [
             "我们的（东西）"
           ],
-          "example_en": "This classroom is ours.",
-          "example_cn": "这个教室是我们的。",
+          "example_en": "This classroom is ours.\nThis classroom is ours.\nTheir room is bigger than ours.",
+          "example_cn": "这个教室是我们的。\n这间教室是我们的。\n他们的房间比我们的大。",
           "syllable": "ours",
           "image": "",
           "audio_uk": "media/BS-7A/audio/ours-uk.mp3",
@@ -695,8 +699,8 @@
           "cn": [
             "他们的（东西）"
           ],
-          "example_en": "Those seats are theirs.",
-          "example_cn": "那些座位是他们的。",
+          "example_en": "Those seats are theirs.\nThose seats are theirs.\nOur house is small, theirs is big.",
+          "example_cn": "那些座位是他们的。\n那些座位是他们的。\n我们房子小，他们的大。",
           "syllable": "theirs",
           "image": "",
           "audio_uk": "media/BS-7A/audio/theirs-uk.mp3",
@@ -721,8 +725,8 @@
             "特点",
             "人物"
           ],
-          "example_en": "She has a kind character.",
-          "example_cn": "她性格善良。",
+          "example_en": "She has a kind character.\nShe has a kind character.\nHe is a man of good character.",
+          "example_cn": "她性格善良。\n她性格善良。\n他是个品格好的人。",
           "syllable": "char-ac-ter",
           "image": "",
           "audio_uk": "media/BS-7A/audio/character-uk.mp3",
@@ -747,8 +751,8 @@
             "特征",
             "特点"
           ],
-          "example_en": "Being friendly is a good trait.",
-          "example_cn": "友善是一种好品质。",
+          "example_en": "Being friendly is a good trait.\nBeing kind is a good trait.\nHe has many good traits.",
+          "example_cn": "友善是一种好品质。\n友善是一种好品质。\n他有很多好品质。",
           "syllable": "trait",
           "image": "",
           "audio_uk": "media/BS-7A/audio/trait-uk.mp3",
@@ -761,7 +765,7 @@
           "ipa_us_source": "youdao",
           "form": "traits::复数",
           "collocation": "a good trait::一个好特点\nfamily traits::家族特征",
-          "confusable": "train::火车（读音接近）"
+          "confusable": "character::性格（trait 指某一条特点）"
         },
         {
           "id": "BS-7A-u1-hobby",
@@ -772,8 +776,8 @@
           "cn": [
             "业余爱好"
           ],
-          "example_en": "My hobby is drawing.",
-          "example_cn": "我的爱好是画画。",
+          "example_en": "My hobby is drawing.\nMy hobby is drawing.\nReading is his hobby.",
+          "example_cn": "我的爱好是画画。\n我的爱好是画画。\n读书是他的爱好。",
           "syllable": "hob-by",
           "image": "",
           "audio_uk": "media/BS-7A/audio/hobby-uk.mp3",
@@ -797,8 +801,8 @@
           "cn": [
             "活动"
           ],
-          "example_en": "We have many activities after class.",
-          "example_cn": "我们课后有很多活动。",
+          "example_en": "We have many activities after class.\nWe have many activities after class.\nThe club activity is on Friday.",
+          "example_cn": "我们课后有很多活动。\n我们课后有很多活动。\n社团活动在星期五。",
           "syllable": "activ-ity",
           "image": "",
           "audio_uk": "media/BS-7A/audio/activity-uk.mp3",
@@ -811,7 +815,7 @@
           "ipa_us_source": "youdao",
           "form": "activities::复数",
           "collocation": "an outdoor activity::一项户外活动\nafter-school activities::课外活动",
-          "confusable": "activities::activity 的复数"
+          "confusable": "active::活跃的（activity 是活动）"
         },
         {
           "id": "BS-7A-u1-handsome",
@@ -822,8 +826,8 @@
           "cn": [
             "英俊的"
           ],
-          "example_en": "My brother is tall and handsome.",
-          "example_cn": "我哥哥又高又英俊。",
+          "example_en": "My brother is tall and handsome.\nMy brother is tall and handsome.\nHe looks handsome in the photo.",
+          "example_cn": "我哥哥又高又英俊。\n我哥哥又高又英俊。\n照片里他很好看。",
           "syllable": "hand-some",
           "image": "",
           "audio_uk": "media/BS-7A/audio/handsome-uk.mp3",
@@ -836,7 +840,7 @@
           "ipa_us_source": "youdao",
           "form": "more handsome::比较级\nmost handsome::最高级",
           "collocation": "a handsome boy::一个英俊的男孩\na handsome man::一位英俊的男士",
-          "confusable": "beautiful::漂亮（handsome 多形容男性）"
+          "confusable": "beautiful::美丽的（handsome 多用来形容男性）"
         },
         {
           "id": "BS-7A-u1-pretty",
@@ -848,8 +852,8 @@
             "漂亮的",
             "可爱的"
           ],
-          "example_en": "What a pretty garden!",
-          "example_cn": "多么漂亮的花园啊！",
+          "example_en": "What a pretty garden!\nWhat a pretty garden!\nShe has a pretty dress.",
+          "example_cn": "多么漂亮的花园啊！\n多么漂亮的花园！\n她有一条漂亮的裙子。",
           "syllable": "pret-ty",
           "image": "",
           "audio_uk": "media/BS-7A/audio/pretty-uk.mp3",
@@ -874,8 +878,8 @@
             "聪明的",
             "整洁的"
           ],
-          "example_en": "Tom is a smart boy.",
-          "example_cn": "汤姆是个聪明的男孩。",
+          "example_en": "Tom is a smart boy.\nTom is a smart boy.\nShe is smart and hard-working.",
+          "example_cn": "汤姆是个聪明的男孩。\n汤姆是个聪明的男孩。\n她又聪明又用功。",
           "syllable": "smart",
           "image": "",
           "audio_uk": "media/BS-7A/audio/smart-uk.mp3",
@@ -888,20 +892,20 @@
           "ipa_us_source": "youdao",
           "form": "smarter::比较级\nsmartest::最高级",
           "collocation": "a smart boy::一个聪明的男孩\na smart phone::一部智能手机",
-          "confusable": "small::小（读音像）"
+          "confusable": "clever::聪明（意思接近）"
         },
         {
           "id": "BS-7A-u1-patient",
           "word": "patient",
           "ipa": "/ˈpeɪʃənt/",
           "ipa_us": "/ˈpeɪʃ(ə)nt/",
-          "pos": "adj./n.",
+          "pos": "adj.",
           "cn": [
             "有耐心的",
             "病人"
           ],
-          "example_en": "Our teacher is patient with us.",
-          "example_cn": "我们的老师对我们很有耐心。",
+          "example_en": "Our teacher is patient with us.\nOur teacher is patient with us.\nBe patient and wait a minute.",
+          "example_cn": "我们的老师对我们很有耐心。\n老师对我们很有耐心。\n耐心点，等一会儿。",
           "syllable": "pa-tient",
           "image": "",
           "audio_uk": "media/BS-7A/audio/patient-uk.mp3",
@@ -926,8 +930,8 @@
             "模特",
             "模型"
           ],
-          "example_en": "She wants to be a model.",
-          "example_cn": "她想成为一名模特。",
+          "example_en": "She wants to be a model.\nShe wants to be a model.\nHe makes a model plane.",
+          "example_cn": "她想成为一名模特。\n她想当模特。\n他做了一架模型飞机。",
           "syllable": "mod-el",
           "image": "",
           "audio_uk": "media/BS-7A/audio/model-uk.mp3",
@@ -951,8 +955,8 @@
           "cn": [
             "打篮球"
           ],
-          "example_en": "Let's play basketball this afternoon.",
-          "example_cn": "我们今天下午打篮球吧。",
+          "example_en": "Let's play basketball this afternoon.\nLet's play basketball this afternoon.\nWe play basketball on the playground.",
+          "example_cn": "我们今天下午打篮球吧。\n我们今天下午打篮球吧。\n我们在操场上打篮球。",
           "syllable": "",
           "image": "media/BS-7A/images/play_basketball.jpg",
           "audio_uk": "media/BS-7A/audio/play_basketball-uk.mp3",
@@ -961,7 +965,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "play basketball after school::放学后打篮球\nplay basketball with friends::和朋友打篮球",
+          "confusable": "play the piano::弹钢琴（球类前面不加 the）"
         },
         {
           "id": "BS-7A-u1-housework",
@@ -972,8 +978,8 @@
           "cn": [
             "家务劳动"
           ],
-          "example_en": "I help my mother with the housework.",
-          "example_cn": "我帮妈妈做家务。",
+          "example_en": "I help my mother with the housework.\nI help my mum with the housework.\nHousework takes time.",
+          "example_cn": "我帮妈妈做家务。\n我帮妈妈做家务。\n做家务要花时间。",
           "syllable": "house-work",
           "image": "",
           "audio_uk": "media/BS-7A/audio/housework-uk.mp3",
@@ -986,20 +992,20 @@
           "ipa_us_source": "youdao",
           "form": "houseworks::复数",
           "collocation": "do the housework::做家务\nshare the housework::分担家务",
-          "confusable": "homework::作业（housework 是家务）"
+          "confusable": "homework::作业（housework 是家务活）"
         },
         {
           "id": "BS-7A-u1-twin",
           "word": "twin",
           "ipa": "/twɪn/",
           "ipa_us": "/twɪn/",
-          "pos": "n./adj.",
+          "pos": "n.",
           "cn": [
             "双胞胎之一",
             "孪生的"
           ],
-          "example_en": "The twins look the same.",
-          "example_cn": "这对双胞胎看起来一样。",
+          "example_en": "The twins look the same.\nThe twins look the same.\nMy twin brother is taller.",
+          "example_cn": "这对双胞胎看起来一样。\n这对双胞胎看起来一样。\n我的双胞胎哥哥更高。",
           "syllable": "twin",
           "image": "",
           "audio_uk": "media/BS-7A/audio/twin-uk.mp3",
@@ -1023,8 +1029,8 @@
           "cn": [
             "不同的"
           ],
-          "example_en": "We have different hobbies.",
-          "example_cn": "我们有不同的爱好。",
+          "example_en": "We have different hobbies.\nWe have different hobbies.\nThese two books are different.",
+          "example_cn": "我们有不同的爱好。\n我们有不同的爱好。\n这两本书不一样。",
           "syllable": "dif-fer-ent",
           "image": "",
           "audio_uk": "media/BS-7A/audio/different-uk.mp3",
@@ -1037,20 +1043,20 @@
           "ipa_us_source": "youdao",
           "form": "more different::比较级\nmost different::最高级",
           "collocation": "different from mine::和我的不一样\ndifferent colours::不同的颜色",
-          "confusable": "difficult::难的（different 是不同）"
+          "confusable": "same::相同的（different 的反面）"
         },
         {
           "id": "BS-7A-u1-both",
           "word": "both",
           "ipa": "/bəʊθ/",
           "ipa_us": "/boʊθ/",
-          "pos": "pron./adj.",
+          "pos": "pron.",
           "cn": [
             "两者都",
             "两个都"
           ],
-          "example_en": "Both of my parents are teachers.",
-          "example_cn": "我父母两人都是老师。",
+          "example_en": "Both of my parents are teachers.\nBoth of my parents are teachers.\nBoth boys like football.",
+          "example_cn": "我父母两人都是老师。\n我父母两人都是老师。\n两个男孩都喜欢足球。",
           "syllable": "both",
           "image": "",
           "audio_uk": "media/BS-7A/audio/both-uk.mp3",
@@ -1062,7 +1068,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "both of us::我们两个都\nboth my parents::我父母两人都",
-          "confusable": "both::后面跟复数，动词用 are"
+          "confusable": "all::全部（both 只指两个）"
         },
         {
           "id": "BS-7A-u1-weekend",
@@ -1073,8 +1079,8 @@
           "cn": [
             "周末"
           ],
-          "example_en": "I visit my grandparents at the weekend.",
-          "example_cn": "周末我去看望祖父母。",
+          "example_en": "I visit my grandparents at the weekend.\nI visit my grandparents at the weekend.\nThe weekend is short.",
+          "example_cn": "周末我去看望祖父母。\n周末我去看望祖父母。\n周末很短。",
           "syllable": "week-end",
           "image": "media/BS-7A/images/weekend.jpg",
           "audio_uk": "media/BS-7A/audio/weekend-uk.mp3",
@@ -1087,20 +1093,20 @@
           "ipa_us_source": "youdao",
           "form": "weekends::复数",
           "collocation": "on the weekend::在周末\na happy weekend::一个快乐的周末",
-          "confusable": "weekdays::工作日（weekend 是周末）"
+          "confusable": "weekday::工作日（weekend 是周末）"
         },
         {
           "id": "BS-7A-u1-water",
           "word": "water",
           "ipa": "/ˈwɔːtə(r)/",
           "ipa_us": "/ˈwɔːtər/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "水",
             "浇水"
           ],
-          "example_en": "Please give me a glass of water.",
-          "example_cn": "请给我一杯水。",
+          "example_en": "Please give me a glass of water.\nPlease give me a glass of water.\nI water the flowers every morning.",
+          "example_cn": "请给我一杯水。\n请给我一杯水。\n我每天早上给花浇水。",
           "syllable": "wa-ter",
           "image": "media/BS-7A/images/water.jpg",
           "audio_uk": "media/BS-7A/audio/water-uk.mp3",
@@ -1125,8 +1131,8 @@
             "打扫",
             "清洁"
           ],
-          "example_en": "The cleaning takes half an hour.",
-          "example_cn": "打扫需要半个小时。",
+          "example_en": "The cleaning takes half an hour.\nThe cleaning takes half an hour.\nI do the cleaning on Sunday.",
+          "example_cn": "打扫需要半个小时。\n打扫需要半个小时。\n我星期天做打扫。",
           "syllable": "clean-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/cleaning-uk.mp3",
@@ -1150,8 +1156,8 @@
           "cn": [
             "打扫卫生"
           ],
-          "example_en": "I do the cleaning on Sundays.",
-          "example_cn": "我每个星期天打扫卫生。",
+          "example_en": "I do the cleaning on Sundays.\nI do the cleaning every Sunday.\nWe do the cleaning together.",
+          "example_cn": "我每个星期天打扫卫生。\n我每个星期天打扫卫生。\n我们一起打扫。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/do_the_cleaning-uk.mp3",
@@ -1160,20 +1166,22 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "do the cleaning every Sunday::每个星期天打扫\ndo the cleaning with Mum::和妈妈一起打扫",
+          "confusable": "do the washing::洗衣服（do the cleaning 是打扫）"
         },
         {
           "id": "BS-7A-u1-tidy",
           "word": "tidy",
           "ipa": "/ˈtaɪdi/",
           "ipa_us": "/ˈtaɪdi/",
-          "pos": "adj./v.",
+          "pos": "adj.",
           "cn": [
             "整洁的",
             "整理"
           ],
-          "example_en": "Her room is always tidy.",
-          "example_cn": "她的房间总是很整洁。",
+          "example_en": "Her room is always tidy.\nHer room is always tidy.\nPlease tidy your desk.",
+          "example_cn": "她的房间总是很整洁。\n她的房间总是很整洁。\n请把你的书桌收拾一下。",
           "syllable": "tidy",
           "image": "media/BS-7A/images/tidy.jpg",
           "audio_uk": "media/BS-7A/audio/tidy-uk.mp3",
@@ -1186,7 +1194,7 @@
           "ipa_us_source": "youdao",
           "form": "tidies::三单\ntidied::过去式\ntidying::现在分词\ntidier::比较级\ntidiest::最高级",
           "collocation": "a tidy room::一间整洁的房间\ntidy your desk::整理你的书桌",
-          "confusable": "tidy::既是形容词也是动词"
+          "confusable": "messy::乱的（tidy 的反面）"
         },
         {
           "id": "BS-7A-u1-sunday",
@@ -1197,8 +1205,8 @@
           "cn": [
             "星期日"
           ],
-          "example_en": "We go to the park on Sunday.",
-          "example_cn": "我们星期天去公园。",
+          "example_en": "We go to the park on Sunday.\nWe go to the park on Sunday.\nSunday is my favourite day.",
+          "example_cn": "我们星期天去公园。\n我们星期天去公园。\n星期天是我最喜欢的一天。",
           "syllable": "Sun-day",
           "image": "media/BS-7A/images/sunday.jpg",
           "audio_uk": "media/BS-7A/audio/sunday-uk.mp3",
@@ -1222,8 +1230,8 @@
             "花费（时间、钱）",
             "度过"
           ],
-          "example_en": "I spend an hour on my homework.",
-          "example_cn": "我花一个小时做作业。",
+          "example_en": "I spend an hour on my homework.\nI spend an hour on my homework.\nWe spend the day at the beach.",
+          "example_cn": "我花一个小时做作业。\n我花一小时做作业。\n我们在海滩过了一天。",
           "syllable": "spend",
           "image": "",
           "audio_uk": "media/BS-7A/audio/spend-uk.mp3",
@@ -1236,20 +1244,20 @@
           "ipa_us_source": "youdao",
           "form": "spends::三单\nspent::过去式\nspending::现在分词",
           "collocation": "spend two hours::花两个小时\nspend time with family::和家人共度时光",
-          "confusable": "spent::spend 的过去式"
+          "confusable": "cost::花费（spend 的主语是人，cost 的主语是物）"
         },
         {
           "id": "BS-7A-u1-fun",
           "word": "fun",
           "ipa": "/fʌn/",
           "ipa_us": "/fʌn/",
-          "pos": "n./adj.",
+          "pos": "n.",
           "cn": [
             "乐趣",
             "有趣的"
           ],
-          "example_en": "We had a lot of fun at the party.",
-          "example_cn": "我们在聚会上玩得很开心。",
+          "example_en": "We had a lot of fun at the party.\nWe have fun at the party.\nSwimming is great fun.",
+          "example_cn": "我们在聚会上玩得很开心。\n我们在聚会上玩得开心。\n游泳很有趣。",
           "syllable": "fun",
           "image": "",
           "audio_uk": "media/BS-7A/audio/fun-uk.mp3",
@@ -1272,8 +1280,8 @@
           "cn": [
             "通常"
           ],
-          "example_en": "I usually get up at six.",
-          "example_cn": "我通常六点起床。",
+          "example_en": "I usually get up at six.\nI usually get up at six.\nShe usually walks to school.",
+          "example_cn": "我通常六点起床。\n我通常六点起床。\n她通常走路上学。",
           "syllable": "usu-ally",
           "image": "",
           "audio_uk": "media/BS-7A/audio/usually-uk.mp3",
@@ -1285,7 +1293,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "usually get up at six::通常六点起床\nusually on foot::通常走路",
-          "confusable": "usual::平常的（usually 是通常）"
+          "confusable": "sometimes::有时（usually 频率更高）"
         },
         {
           "id": "BS-7A-u1-yard",
@@ -1296,8 +1304,8 @@
           "cn": [
             "院子"
           ],
-          "example_en": "There are some flowers in the yard.",
-          "example_cn": "院子里有一些花。",
+          "example_en": "There are some flowers in the yard.\nThere are flowers in the yard.\nThe children play in the yard.",
+          "example_cn": "院子里有一些花。\n院子里有些花。\n孩子们在院子里玩。",
           "syllable": "yard",
           "image": "",
           "audio_uk": "media/BS-7A/audio/yard-uk.mp3",
@@ -1310,7 +1318,7 @@
           "ipa_us_source": "youdao",
           "form": "yards::复数",
           "collocation": "in the yard::在院子里\na small yard::一个小院子",
-          "confusable": "yard::是院子，garden 是花园"
+          "confusable": "garden::花园（yard 是屋前屋后的空地）"
         },
         {
           "id": "BS-7A-u1-dumpling",
@@ -1321,8 +1329,8 @@
           "cn": [
             "饺子"
           ],
-          "example_en": "My mother makes dumplings on Sunday.",
-          "example_cn": "我妈妈星期天包饺子。",
+          "example_en": "My mother makes dumplings on Sunday.\nMy mum makes dumplings on Sunday.\nWe eat dumplings at the Spring Festival.",
+          "example_cn": "我妈妈星期天包饺子。\n我妈妈星期天包饺子。\n春节我们吃饺子。",
           "syllable": "dump-ling",
           "image": "",
           "audio_uk": "media/BS-7A/audio/dumpling-uk.mp3",
@@ -1346,8 +1354,8 @@
           "cn": [
             "美味的"
           ],
-          "example_en": "The noodles are delicious.",
-          "example_cn": "这碗面条很美味。",
+          "example_en": "The noodles are delicious.\nThe noodles are delicious.\nWhat delicious soup!",
+          "example_cn": "这碗面条很美味。\n这碗面条很美味。\n多好喝的汤啊！",
           "syllable": "de-li-cious",
           "image": "",
           "audio_uk": "media/BS-7A/audio/delicious-uk.mp3",
@@ -1360,20 +1368,20 @@
           "ipa_us_source": "youdao",
           "form": "more delicious::比较级\nmost delicious::最高级",
           "collocation": "delicious food::美味的食物\nit's delicious::很好吃",
-          "confusable": "delicious::只说食物好吃"
+          "confusable": "delight::高兴（delicious 是好吃的）"
         },
         {
           "id": "BS-7A-u1-chat",
           "word": "chat",
           "ipa": "/tʃæt/",
           "ipa_us": "/tʃæt/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "聊天",
             "闲聊"
           ],
-          "example_en": "We chat with each other after class.",
-          "example_cn": "我们课后互相聊天。",
+          "example_en": "We chat with each other after class.\nWe chat after class.\nThey chat on the phone.",
+          "example_cn": "我们课后互相聊天。\n我们课后聊天。\n他们在电话里聊天。",
           "syllable": "chat",
           "image": "",
           "audio_uk": "media/BS-7A/audio/chat-uk.mp3",
@@ -1386,7 +1394,7 @@
           "ipa_us_source": "youdao",
           "form": "chats::复数\nchats::三单\nchatted::过去式\nchatting::现在分词",
           "collocation": "chat with friends::和朋友聊天\nhave a chat::聊一会儿",
-          "confusable": "chat::的过去式 chatted，双写 t"
+          "confusable": "talk::说话（chat 更随意、更轻松）"
         },
         {
           "id": "BS-7A-u1-introduce",
@@ -1397,8 +1405,8 @@
           "cn": [
             "介绍"
           ],
-          "example_en": "Let me introduce my friend to you.",
-          "example_cn": "让我把我的朋友介绍给你。",
+          "example_en": "Let me introduce my friend to you.\nLet me introduce my friend to you.\nCan you introduce yourself?",
+          "example_cn": "让我把我的朋友介绍给你。\n让我把我的朋友介绍给你。\n你能介绍一下自己吗？",
           "syllable": "in-tro-duce",
           "image": "",
           "audio_uk": "media/BS-7A/audio/introduce-uk.mp3",
@@ -1423,8 +1431,8 @@
             "号码",
             "数量"
           ],
-          "example_en": "What is your phone number?",
-          "example_cn": "你的电话号码是多少？",
+          "example_en": "What is your phone number?\nWhat is your phone number?\nWrite the number on the paper.",
+          "example_cn": "你的电话号码是多少？\n你的电话号码是多少？\n把号码写在纸上。",
           "syllable": "num-ber",
           "image": "",
           "audio_uk": "media/BS-7A/audio/number-uk.mp3",
@@ -1449,8 +1457,8 @@
             "教",
             "讲授"
           ],
-          "example_en": "Mr Li teaches us English.",
-          "example_cn": "李老师教我们英语。",
+          "example_en": "Mr Li teaches us English.\nMs Li teaches us English.\nMy dad teaches me to swim.",
+          "example_cn": "李老师教我们英语。\n李老师教我们英语。\n我爸爸教我游泳。",
           "syllable": "teach",
           "image": "",
           "audio_uk": "media/BS-7A/audio/teach-uk.mp3",
@@ -1463,7 +1471,7 @@
           "ipa_us_source": "youdao",
           "form": "teaches::三单\ntaught::过去式\nteaching::现在分词",
           "collocation": "teach English::教英语\nteach me to swim::教我游泳",
-          "confusable": "taught::teach 的过去式"
+          "confusable": "learn::学（teach 的反面）"
         },
         {
           "id": "BS-7A-u1-engineer",
@@ -1474,8 +1482,8 @@
           "cn": [
             "工程师"
           ],
-          "example_en": "My father is an engineer.",
-          "example_cn": "我爸爸是一名工程师。",
+          "example_en": "My father is an engineer.\nMy dad is an engineer.\nThe engineer works on the bridge.",
+          "example_cn": "我爸爸是一名工程师。\n我爸爸是工程师。\n这位工程师负责这座桥。",
           "syllable": "en-gin-eer",
           "image": "",
           "audio_uk": "media/BS-7A/audio/engineer-uk.mp3",
@@ -1499,8 +1507,8 @@
           "cn": [
             "擅长"
           ],
-          "example_en": "She is good at singing.",
-          "example_cn": "她擅长唱歌。",
+          "example_en": "She is good at singing.\nShe is good at singing.\nHe is good at maths.",
+          "example_cn": "她擅长唱歌。\n她擅长唱歌。\n他擅长数学。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/be_good_at-uk.mp3",
@@ -1509,7 +1517,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "be good at singing::擅长唱歌\nbe good at maths::擅长数学",
+          "confusable": "be good for::对……有好处（be good at 是擅长）"
         },
         {
           "id": "BS-7A-u1-funny",
@@ -1521,8 +1531,8 @@
             "有趣的",
             "滑稽的"
           ],
-          "example_en": "He tells funny stories.",
-          "example_cn": "他讲有趣的故事。",
+          "example_en": "He tells funny stories.\nHe tells funny stories.\nThe film is very funny.",
+          "example_cn": "他讲有趣的故事。\n他讲有趣的故事。\n这部电影很逗。",
           "syllable": "fun-ny",
           "image": "",
           "audio_uk": "media/BS-7A/audio/funny-uk.mp3",
@@ -1535,7 +1545,7 @@
           "ipa_us_source": "youdao",
           "form": "funnier::比较级\nfunniest::最高级",
           "collocation": "a funny story::一个好笑的故事\na funny man::一个滑稽的人",
-          "confusable": "fun::有趣（funny 是滑稽）"
+          "confusable": "fun::有趣（fun 是乐趣，funny 是好笑的）"
         },
         {
           "id": "BS-7A-u1-forward",
@@ -1546,8 +1556,8 @@
           "cn": [
             "向前"
           ],
-          "example_en": "Please go forward two steps.",
-          "example_cn": "请向前走两步。",
+          "example_en": "Please go forward two steps.\nPlease walk forward two steps.\nHe looks forward to the trip.",
+          "example_cn": "请向前走两步。\n请向前走两步。\n他期待着这次旅行。",
           "syllable": "for-ward",
           "image": "",
           "audio_uk": "media/BS-7A/audio/forward-uk.mp3",
@@ -1559,7 +1569,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "look forward::向前看\nmove forward::向前走",
-          "confusable": "look forward to::期待，to 后面接动名词"
+          "confusable": "backward::向后（forward 的反面）"
         },
         {
           "id": "BS-7A-u1-look forward to",
@@ -1571,8 +1581,8 @@
             "期待",
             "盼望"
           ],
-          "example_en": "I look forward to your letter.",
-          "example_cn": "我期待你的来信。",
+          "example_en": "I look forward to your letter.\nI look forward to your letter.\nWe look forward to the holiday.",
+          "example_cn": "我期待你的来信。\n我期待你的来信。\n我们盼着假期。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/look_forward_to-uk.mp3",
@@ -1581,7 +1591,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "look forward to your letter::期待你的来信\nlook forward to the holiday::盼着假期",
+          "confusable": "look for::寻找（look forward to 是盼望，to 是介词）"
         },
         {
           "id": "BS-7A-u1-classmate",
@@ -1592,8 +1604,8 @@
           "cn": [
             "同班同学"
           ],
-          "example_en": "My classmate is very friendly.",
-          "example_cn": "我的同班同学很友好。",
+          "example_en": "My classmate is very friendly.\nMy classmate is friendly.\nI have many classmates.",
+          "example_cn": "我的同班同学很友好。\n我的同班同学很友好。\n我有很多同班同学。",
           "syllable": "class-mate",
           "image": "",
           "audio_uk": "media/BS-7A/audio/classmate-uk.mp3",
@@ -1618,8 +1630,8 @@
             "高兴的",
             "满意的"
           ],
-          "example_en": "I am pleased to see you.",
-          "example_cn": "见到你我很高兴。",
+          "example_en": "I am pleased to see you.\nI am pleased to see you.\nShe is pleased with her work.",
+          "example_cn": "见到你我很高兴。\n见到你我很高兴。\n她对她的工作很满意。",
           "syllable": "pleased",
           "image": "",
           "audio_uk": "media/BS-7A/audio/pleased-uk.mp3",
@@ -1632,7 +1644,7 @@
           "ipa_us_source": "youdao",
           "form": "more pleased::比较级\nmost pleased::最高级",
           "collocation": "pleased to meet you::很高兴见到你\nbe pleased with it::对它满意",
-          "confusable": "please::请（pleased 是高兴的）"
+          "confusable": "pleasant::令人愉快的（pleased 是人的感觉）"
         },
         {
           "id": "BS-7A-u1-have a good time",
@@ -1644,8 +1656,8 @@
             "玩得开心",
             "过得愉快"
           ],
-          "example_en": "We had a good time at the zoo.",
-          "example_cn": "我们在动物园玩得很开心。",
+          "example_en": "We had a good time at the zoo.\nWe have a good time at the zoo.\nHave a good time at the party!",
+          "example_cn": "我们在动物园玩得很开心。\n我们在动物园玩得很开心。\n在聚会上玩痛快些！",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/have_a_good_time-uk.mp3",
@@ -1654,7 +1666,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "have a good time at the zoo::在动物园玩得开心\nhave a good time with friends::和朋友玩得痛快",
+          "confusable": "have time::有时间（have a good time 是玩得高兴）"
         },
         {
           "id": "BS-7A-u1-over there",
@@ -1665,8 +1679,8 @@
           "cn": [
             "在那边"
           ],
-          "example_en": "My bag is over there.",
-          "example_cn": "我的包在那边。",
+          "example_en": "My bag is over there.\nMy bag is over there.\nThe bus stop is over there.",
+          "example_cn": "我的包在那边。\n我的包在那边。\n公交站在那边。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/over_there-uk.mp3",
@@ -1675,7 +1689,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "over there by the door::门那边\nlook over there::看那边",
+          "confusable": "here::这里（over there 指那边）"
         }
       ]
     },
@@ -1693,8 +1709,8 @@
             "生活",
             "生命"
           ],
-          "example_en": "School life is busy but happy.",
-          "example_cn": "学校生活忙碌但快乐。",
+          "example_en": "School life is busy but happy.\nSchool life is busy but happy.\nCity life is fast.",
+          "example_cn": "学校生活忙碌但快乐。\n学校生活忙碌但快乐。\n城市生活节奏很快。",
           "syllable": "life",
           "image": "",
           "audio_uk": "media/BS-7A/audio/life-uk.mp3",
@@ -1707,7 +1723,7 @@
           "ipa_us_source": "youdao",
           "form": "lives::复数",
           "collocation": "a happy life::快乐的生活\nin my life::在我的一生中",
-          "confusable": "live::住（life 是生活）"
+          "confusable": "live::居住（life 是生活、生命）"
         },
         {
           "id": "BS-7A-u2-history",
@@ -1718,8 +1734,8 @@
           "cn": [
             "历史"
           ],
-          "example_en": "I like history very much.",
-          "example_cn": "我很喜欢历史。",
+          "example_en": "I like history very much.\nI like history very much.\nWe learn Chinese history this year.",
+          "example_cn": "我很喜欢历史。\n我很喜欢历史。\n我们今年学中国历史。",
           "syllable": "his-tory",
           "image": "",
           "audio_uk": "media/BS-7A/audio/history-uk.mp3",
@@ -1743,8 +1759,8 @@
           "cn": [
             "地理"
           ],
-          "example_en": "Geography is my favourite subject.",
-          "example_cn": "地理是我最喜欢的科目。",
+          "example_en": "Geography is my favourite subject.\nGeography is my favourite subject.\nWe look at a map in geography class.",
+          "example_cn": "地理是我最喜欢的科目。\n地理是我最喜欢的科目。\n地理课上我们看地图。",
           "syllable": "ge-og-ra-phy",
           "image": "",
           "audio_uk": "media/BS-7A/audio/geography-uk.mp3",
@@ -1768,8 +1784,8 @@
             "信息",
             "资料"
           ],
-          "example_en": "The Internet gives us a lot of information.",
-          "example_cn": "互联网给我们提供了很多信息。",
+          "example_en": "The Internet gives us a lot of information.\nThe Internet gives us a lot of information.\nI need more information about the trip.",
+          "example_cn": "互联网给我们提供了很多信息。\n互联网给我们很多信息。\n我需要更多关于这次旅行的信息。",
           "syllable": "in-form-a-tion",
           "image": "",
           "audio_uk": "media/BS-7A/audio/information-uk.mp3",
@@ -1782,7 +1798,7 @@
           "ipa_us_source": "youdao",
           "form": "informations::复数",
           "collocation": "some information::一些信息\na piece of information::一条信息",
-          "confusable": "information::不可数，不加 s"
+          "confusable": "inform::通知（information 是不可数名词）"
         },
         {
           "id": "BS-7A-u2-communication",
@@ -1794,8 +1810,8 @@
             "交流",
             "通信"
           ],
-          "example_en": "Good communication makes friends closer.",
-          "example_cn": "良好的交流让朋友更亲近。",
+          "example_en": "Good communication makes friends closer.\nGood communication makes friends close.\nWe learn communication skills.",
+          "example_cn": "良好的交流让朋友更亲近。\n良好的交流让朋友更亲近。\n我们学沟通技巧。",
           "syllable": "com-mu-nic-a-tion",
           "image": "",
           "audio_uk": "media/BS-7A/audio/communication-uk.mp3",
@@ -1820,8 +1836,8 @@
             "技术",
             "科技"
           ],
-          "example_en": "Technology changes our life.",
-          "example_cn": "科技改变我们的生活。",
+          "example_en": "Technology changes our life.\nTechnology changes our life.\nNew technology helps us learn.",
+          "example_cn": "科技改变我们的生活。\n科技改变我们的生活。\n新科技帮我们学习。",
           "syllable": "tech-no-lo-gy",
           "image": "",
           "audio_uk": "media/BS-7A/audio/technology-uk.mp3",
@@ -1841,12 +1857,12 @@
           "word": "ICT",
           "ipa": "/ˌaɪ siː ˈtiː/",
           "ipa_us": "/ˌaɪ siː ˈtiː/",
-          "pos": "abbr.",
+          "pos": "n.",
           "cn": [
             "信息技术（信息与通信技术）"
           ],
-          "example_en": "We have an ICT lesson on Friday.",
-          "example_cn": "我们星期五有一节信息技术课。",
+          "example_en": "We have an ICT lesson on Friday.\nWe have an ICT class on Friday.\nICT helps us use computers.",
+          "example_cn": "我们星期五有一节信息技术课。\n我们星期五有一节信息技术课。\n信息技术课教我们用电脑。",
           "syllable": "ict",
           "image": "",
           "audio_uk": "media/BS-7A/audio/ict-uk.mp3",
@@ -1869,8 +1885,8 @@
           "cn": [
             "化学"
           ],
-          "example_en": "We do experiments in chemistry class.",
-          "example_cn": "我们在化学课上做实验。",
+          "example_en": "We do experiments in chemistry class.\nWe do experiments in chemistry class.\nChemistry is interesting.",
+          "example_cn": "我们在化学课上做实验。\n我们在化学课上做实验。\n化学很有意思。",
           "syllable": "chem-istry",
           "image": "",
           "audio_uk": "media/BS-7A/audio/chemistry-uk.mp3",
@@ -1893,8 +1909,8 @@
           "cn": [
             "生物（学）"
           ],
-          "example_en": "Biology helps us know plants and animals.",
-          "example_cn": "生物帮助我们了解动植物。",
+          "example_en": "Biology helps us know plants and animals.\nBiology helps us know plants and animals.\nI like biology best.",
+          "example_cn": "生物帮助我们了解动植物。\n生物帮助我们了解动植物。\n我最喜欢生物。",
           "syllable": "bi-ol-ogy",
           "image": "",
           "audio_uk": "media/BS-7A/audio/biology-uk.mp3",
@@ -1917,8 +1933,8 @@
           "cn": [
             "物理"
           ],
-          "example_en": "Physics is a little difficult for me.",
-          "example_cn": "物理对我来说有点难。",
+          "example_en": "Physics is a little difficult for me.\nPhysics is a little hard for me.\nWe do a test in physics class.",
+          "example_cn": "物理对我来说有点难。\n物理对我来说有点难。\n物理课上我们做小测。",
           "syllable": "phys-ics",
           "image": "",
           "audio_uk": "media/BS-7A/audio/physics-uk.mp3",
@@ -1937,14 +1953,14 @@
           "word": "paint",
           "ipa": "/peɪnt/",
           "ipa_us": "/peɪnt/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "画",
             "油漆",
             "颜料"
           ],
-          "example_en": "She likes to paint pictures of flowers.",
-          "example_cn": "她喜欢画花的图画。",
+          "example_en": "She likes to paint pictures of flowers.\nShe likes to paint pictures of flowers.\nHe paints the wall white.",
+          "example_cn": "她喜欢画花的图画。\n她喜欢画花的图画。\n他把墙刷成白色。",
           "syllable": "paint",
           "image": "",
           "audio_uk": "media/BS-7A/audio/paint-uk.mp3",
@@ -1957,7 +1973,7 @@
           "ipa_us_source": "youdao",
           "form": "paints::复数\npaints::三单\npainted::过去式\npainting::现在分词",
           "collocation": "paint a picture::画一幅画\npaint the wall::刷墙",
-          "confusable": "pain::疼痛（读音像）"
+          "confusable": "draw::画（paint 多用颜料画或刷漆）"
         },
         {
           "id": "BS-7A-u2-gymnastics",
@@ -1968,8 +1984,8 @@
           "cn": [
             "体操"
           ],
-          "example_en": "We do gymnastics in PE class.",
-          "example_cn": "我们在体育课上做体操。",
+          "example_en": "We do gymnastics in PE class.\nWe do gymnastics in PE class.\nGymnastics is good for the body.",
+          "example_cn": "我们在体育课上做体操。\n我们在体育课上做体操。\n体操对身体有好处。",
           "syllable": "gym-nastics",
           "image": "",
           "audio_uk": "media/BS-7A/audio/gymnastics-uk.mp3",
@@ -1988,13 +2004,13 @@
           "word": "more",
           "ipa": "/mɔː(r)/",
           "ipa_us": "/mɔːr/",
-          "pos": "adv./adj.",
+          "pos": "adv.",
           "cn": [
             "更多",
             "更多地"
           ],
-          "example_en": "I want to read more books.",
-          "example_cn": "我想读更多的书。",
+          "example_en": "I want to read more books.\nI want to read more books.\nShe needs more time.",
+          "example_cn": "我想读更多的书。\n我想读更多的书。\n她需要更多时间。",
           "syllable": "more",
           "image": "",
           "audio_uk": "media/BS-7A/audio/more-uk.mp3",
@@ -2006,7 +2022,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "more books::更多的书\none more::再来一个",
-          "confusable": "most::最多（more 是更多）"
+          "confusable": "much::很多（more 是 much 的比较级）"
         },
         {
           "id": "BS-7A-u2-quite",
@@ -2018,8 +2034,8 @@
             "相当",
             "十分"
           ],
-          "example_en": "The film is quite interesting.",
-          "example_cn": "这部电影相当有趣。",
+          "example_en": "The film is quite interesting.\nThe film is quite interesting.\nIt is quite cold today.",
+          "example_cn": "这部电影相当有趣。\n这部电影相当有趣。\n今天相当冷。",
           "syllable": "quite",
           "image": "",
           "audio_uk": "media/BS-7A/audio/quite-uk.mp3",
@@ -2043,8 +2059,8 @@
             "课外的",
             "放学后的"
           ],
-          "example_en": "I join an after-school club.",
-          "example_cn": "我参加了一个课外社团。",
+          "example_en": "I join an after-school club.\nI join an after-school club.\nAfter-school activities start at four.",
+          "example_cn": "我参加了一个课外社团。\n我参加了一个课外社团。\n课外活动四点开始。",
           "syllable": "af-ter--school",
           "image": "",
           "audio_uk": "media/BS-7A/audio/after_school-uk.mp3",
@@ -2063,13 +2079,13 @@
           "word": "break",
           "ipa": "/breɪk/",
           "ipa_us": "/breɪk/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "休息",
             "打破"
           ],
-          "example_en": "We have a ten-minute break.",
-          "example_cn": "我们有十分钟的休息时间。",
+          "example_en": "We have a ten-minute break.\nWe have a ten-minute break.\nLet's take a short break.",
+          "example_cn": "我们有十分钟的休息时间。\n我们有十分钟的休息。\n我们歇一会儿吧。",
           "syllable": "break",
           "image": "",
           "audio_uk": "media/BS-7A/audio/break-uk.mp3",
@@ -2089,12 +2105,12 @@
           "word": "practice",
           "ipa": "/ˈpræktɪs/",
           "ipa_us": "/ˈpræktɪs/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "练习"
           ],
-          "example_en": "Practice makes perfect.",
-          "example_cn": "熟能生巧。",
+          "example_en": "Practice makes perfect.\nPractice makes perfect.\nShe does piano practice every day.",
+          "example_cn": "熟能生巧。\n熟能生巧。\n她每天练钢琴。",
           "syllable": "prac-tice",
           "image": "",
           "audio_uk": "media/BS-7A/audio/practice-uk.mp3",
@@ -2107,7 +2123,7 @@
           "ipa_us_source": "youdao",
           "form": "practices::复数\npractices::三单\npracticed::过去式\npracticing::现在分词",
           "collocation": "practice makes perfect::熟能生巧\nneed more practice::需要多练习",
-          "confusable": "practise::英式动词写法，名词用 practice"
+          "confusable": "practise::练习（practice 是名词，practise 是英式动词）"
         },
         {
           "id": "BS-7A-u2-club",
@@ -2119,8 +2135,8 @@
             "俱乐部",
             "社团"
           ],
-          "example_en": "There are many clubs in our school.",
-          "example_cn": "我们学校有很多社团。",
+          "example_en": "There are many clubs in our school.\nThere are many clubs in our school.\nI join the music club.",
+          "example_cn": "我们学校有很多社团。\n我们学校有很多社团。\n我加入了音乐社团。",
           "syllable": "club",
           "image": "",
           "audio_uk": "media/BS-7A/audio/club-uk.mp3",
@@ -2144,8 +2160,8 @@
           "cn": [
             "开始"
           ],
-          "example_en": "Our lessons start at eight.",
-          "example_cn": "我们的课八点开始。",
+          "example_en": "Our lessons start at eight.\nOur class starts at eight.\nThe film starts in ten minutes.",
+          "example_cn": "我们的课八点开始。\n我们的课八点开始。\n电影十分钟后开始。",
           "syllable": "start",
           "image": "",
           "audio_uk": "media/BS-7A/audio/start-uk.mp3",
@@ -2158,7 +2174,7 @@
           "ipa_us_source": "youdao",
           "form": "starts::三单\nstarted::过去式\nstarting::现在分词",
           "collocation": "start at eight::八点开始\nstart to run::开始跑",
-          "confusable": "begin::开始（意思很接近）"
+          "confusable": "begin::开始（意思接近）"
         },
         {
           "id": "BS-7A-u2-a.m.",
@@ -2169,8 +2185,8 @@
           "cn": [
             "上午"
           ],
-          "example_en": "We have four classes in the a.m.",
-          "example_cn": "我们上午有四节课。",
+          "example_en": "We have four classes in the a.m.\nWe have four classes in the a.m.\nThe shop opens at 8 a.m.",
+          "example_cn": "我们上午有四节课。\n我们上午有四节课。\n商店上午八点开门。",
           "syllable": "a.m.",
           "image": "",
           "audio_uk": "media/BS-7A/audio/a_m-uk.mp3",
@@ -2182,20 +2198,20 @@
           "syllable_source": "machine",
           "ipa_us_source": "composed",
           "collocation": "at eight a.m.::上午八点\nan eight a.m. class::上午八点的课",
-          "confusable": "p.m.::下午（a.m. 是上午）"
+          "confusable": "p.m.::下午（a.m. 指上午）"
         },
         {
           "id": "BS-7A-u2-end",
           "word": "end",
           "ipa": "/end/",
           "ipa_us": "/end/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "结束",
             "末尾"
           ],
-          "example_en": "The class ends at eleven.",
-          "example_cn": "这节课十一点结束。",
+          "example_en": "The class ends at eleven.\nThis class ends at eleven.\nThe story has a happy end.",
+          "example_cn": "这节课十一点结束。\n这节课十一点结束。\n这个故事有个圆满的结局。",
           "syllable": "end",
           "image": "",
           "audio_uk": "media/BS-7A/audio/end-uk.mp3",
@@ -2208,7 +2224,7 @@
           "ipa_us_source": "youdao",
           "form": "ends::复数\nends::三单\nended::过去式\nending::现在分词",
           "collocation": "at the end of::在什么末尾\nthe class ends::下课了",
-          "confusable": "and::和（读音像）"
+          "confusable": "start::开始（end 的反面）"
         },
         {
           "id": "BS-7A-u2-p.m.",
@@ -2219,8 +2235,8 @@
           "cn": [
             "下午"
           ],
-          "example_en": "We play sports at three p.m.",
-          "example_cn": "我们下午三点做运动。",
+          "example_en": "We play sports at three p.m.\nWe do sports at 3 p.m.\nThe meeting is at 2 p.m.",
+          "example_cn": "我们下午三点做运动。\n我们下午三点做运动。\n会议在下午两点开。",
           "syllable": "p.m.",
           "image": "",
           "audio_uk": "media/BS-7A/audio/p_m-uk.mp3",
@@ -2232,7 +2248,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "composed",
           "collocation": "at three p.m.::下午三点\na three p.m. class::下午三点的课",
-          "confusable": "a.m.::上午（p.m. 是下午）"
+          "confusable": "a.m.::上午（p.m. 指下午）"
         },
         {
           "id": "BS-7A-u2-exciting",
@@ -2243,8 +2259,8 @@
           "cn": [
             "令人兴奋的"
           ],
-          "example_en": "The football match is exciting.",
-          "example_cn": "这场足球赛很激动人心。",
+          "example_en": "The football match is exciting.\nThe football game is exciting.\nIt is an exciting day.",
+          "example_cn": "这场足球赛很激动人心。\n这场足球赛很激动人心。\n这是激动人心的一天。",
           "syllable": "ex-cit-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/exciting-uk.mp3",
@@ -2257,7 +2273,7 @@
           "ipa_us_source": "youdao",
           "form": "more exciting::比较级\nmost exciting::最高级",
           "collocation": "an exciting game::一场激动人心的比赛\nvery exciting::很激动人心",
-          "confusable": "excited::感到激动的（说人）"
+          "confusable": "excited::感到激动的（形容人的心情）"
         },
         {
           "id": "BS-7A-u2-country",
@@ -2269,8 +2285,8 @@
             "国家",
             "乡村"
           ],
-          "example_en": "China is a big country.",
-          "example_cn": "中国是一个大国。",
+          "example_en": "China is a big country.\nChina is a big country.\nWhich country are you from?",
+          "example_cn": "中国是一个大国。\n中国是一个大国。\n你来自哪个国家？",
           "syllable": "coun-try",
           "image": "",
           "audio_uk": "media/BS-7A/audio/country-uk.mp3",
@@ -2295,8 +2311,8 @@
             "正午",
             "中午"
           ],
-          "example_en": "We have lunch at noon.",
-          "example_cn": "我们中午吃午饭。",
+          "example_en": "We have lunch at noon.\nWe have lunch at noon.\nThe sun is high at noon.",
+          "example_cn": "我们中午吃午饭。\n我们中午吃午饭。\n中午太阳很高。",
           "syllable": "noon",
           "image": "",
           "audio_uk": "media/BS-7A/audio/noon-uk.mp3",
@@ -2309,19 +2325,19 @@
           "ipa_us_source": "youdao",
           "form": "noons::复数",
           "collocation": "at noon::在正午\nbefore noon::中午之前",
-          "confusable": "noon::前面用 at，不用 in"
+          "confusable": "midnight::午夜（noon 是正午）"
         },
         {
           "id": "BS-7A-u2-until",
           "word": "until",
           "ipa": "/ənˈtɪl/",
           "ipa_us": "/ənˈtɪl/",
-          "pos": "prep./conj.",
+          "pos": "prep.",
           "cn": [
             "直到"
           ],
-          "example_en": "We study until five o'clock.",
-          "example_cn": "我们学习到五点。",
+          "example_en": "We study until five o'clock.\nWe study until five.\nWait until I come back.",
+          "example_cn": "我们学习到五点。\n我们学习到五点。\n等到我回来。",
           "syllable": "un-til",
           "image": "",
           "audio_uk": "media/BS-7A/audio/until-uk.mp3",
@@ -2333,7 +2349,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "wait until six::等到六点\nuntil then::到那时",
-          "confusable": "till::until 的简写，意思一样"
+          "confusable": "till::直到（意思一样，until 更正式）"
         },
         {
           "id": "BS-7A-u2-finish",
@@ -2345,8 +2361,8 @@
             "完成",
             "结束"
           ],
-          "example_en": "I finish my homework before dinner.",
-          "example_cn": "我在晚饭前完成作业。",
+          "example_en": "I finish my homework before dinner.\nI finish my homework before dinner.\nThe game finishes at six.",
+          "example_cn": "我在晚饭前完成作业。\n我在晚饭前做完作业。\n比赛六点结束。",
           "syllable": "fin-ish",
           "image": "",
           "audio_uk": "media/BS-7A/audio/finish-uk.mp3",
@@ -2371,8 +2387,8 @@
             "准备",
             "准备工作"
           ],
-          "example_en": "Good preparation helps us learn better.",
-          "example_cn": "充分的准备帮我们学得更好。",
+          "example_en": "Good preparation helps us learn better.\nGood preparation helps us learn better.\nWe do preparation for the test.",
+          "example_cn": "充分的准备帮我们学得更好。\n充分的准备帮我们学得更好。\n我们为考试做准备。",
           "syllable": "pre-par-a-tion",
           "image": "",
           "audio_uk": "media/BS-7A/audio/preparation-uk.mp3",
@@ -2396,8 +2412,8 @@
           "cn": [
             "准备"
           ],
-          "example_en": "We prepare for the exam together.",
-          "example_cn": "我们一起为考试做准备。",
+          "example_en": "We prepare for the exam together.\nWe prepare for the test together.\nMum prepares dinner for us.",
+          "example_cn": "我们一起为考试做准备。\n我们一起为考试做准备。\n妈妈给我们准备晚饭。",
           "syllable": "pre-pare",
           "image": "",
           "audio_uk": "media/BS-7A/audio/prepare-uk.mp3",
@@ -2421,8 +2437,8 @@
           "cn": [
             "笔记本"
           ],
-          "example_en": "Write the new words in your notebook.",
-          "example_cn": "把新单词写在笔记本上。",
+          "example_en": "Write the new words in your notebook.\nWrite new words in your notebook.\nMy notebook is blue.",
+          "example_cn": "把新单词写在笔记本上。\n把生词写在笔记本上。\n我的笔记本是蓝色的。",
           "syllable": "note-book",
           "image": "",
           "audio_uk": "media/BS-7A/audio/notebook-uk.mp3",
@@ -2447,8 +2463,8 @@
             "教科书",
             "课本"
           ],
-          "example_en": "Open your textbook, please.",
-          "example_cn": "请打开课本。",
+          "example_en": "Open your textbook, please.\nOpen your textbook, please.\nThe textbook has many pictures.",
+          "example_cn": "请打开课本。\n请打开课本。\n课本里有很多图。",
           "syllable": "text-book",
           "image": "",
           "audio_uk": "media/BS-7A/audio/textbook-uk.mp3",
@@ -2461,7 +2477,7 @@
           "ipa_us_source": "youdao",
           "form": "textbooks::复数",
           "collocation": "open your textbook::打开课本\na maths textbook::一本数学课本",
-          "confusable": "notebook::本子（textbook 是课本）"
+          "confusable": "notebook::笔记本（textbook 是课本）"
         },
         {
           "id": "BS-7A-u2-tape",
@@ -2473,8 +2489,8 @@
             "磁带",
             "胶带"
           ],
-          "example_en": "The teacher plays the tape.",
-          "example_cn": "老师放录音带。",
+          "example_en": "The teacher plays the tape.\nThe teacher plays the tape.\nI listen to the tape at home.",
+          "example_cn": "老师放录音带。\n老师放录音带。\n我在家听录音带。",
           "syllable": "tape",
           "image": "",
           "audio_uk": "media/BS-7A/audio/tape-uk.mp3",
@@ -2498,8 +2514,8 @@
           "cn": [
             "瓶子"
           ],
-          "example_en": "There is a bottle of water on the desk.",
-          "example_cn": "桌上有一瓶水。",
+          "example_en": "There is a bottle of water on the desk.\nThere is a bottle of water on the table.\nMy bottle is green.",
+          "example_cn": "桌上有一瓶水。\n桌上有一瓶水。\n我的瓶子是绿色的。",
           "syllable": "bot-tle",
           "image": "",
           "audio_uk": "media/BS-7A/audio/bottle-uk.mp3",
@@ -2524,8 +2540,8 @@
             "零食",
             "点心"
           ],
-          "example_en": "I have a snack after school.",
-          "example_cn": "放学后我吃点零食。",
+          "example_en": "I have a snack after school.\nI have a snack after school.\nThe snacks are in my bag.",
+          "example_cn": "放学后我吃点零食。\n放学后我吃点零食。\n零食在我包里。",
           "syllable": "snack",
           "image": "",
           "audio_uk": "media/BS-7A/audio/snack-uk.mp3",
@@ -2551,8 +2567,8 @@
             "盒子",
             "情况"
           ],
-          "example_en": "My glasses are in the case.",
-          "example_cn": "我的眼镜在眼镜盒里。",
+          "example_en": "My glasses are in the case.\nMy glasses are in the case.\nThis is a pencil case.",
+          "example_cn": "我的眼镜在眼镜盒里。\n我的眼镜在眼镜盒里。\n这是个铅笔盒。",
           "syllable": "case",
           "image": "",
           "audio_uk": "media/BS-7A/audio/case-uk.mp3",
@@ -2576,8 +2592,8 @@
           "cn": [
             "铅笔盒"
           ],
-          "example_en": "There are two pens in my pencil case.",
-          "example_cn": "我的铅笔盒里有两支笔。",
+          "example_en": "There are two pens in my pencil case.\nThere are two pens in my pencil case.\nMy pencil case is red.",
+          "example_cn": "我的铅笔盒里有两支笔。\n我的铅笔盒里有两支笔。\n我的铅笔盒是红色的。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/pencil_case-uk.mp3",
@@ -2586,7 +2602,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "in the pencil case::在铅笔盒里\na new pencil case::一个新铅笔盒",
+          "confusable": "case::盒子（pencil case 专指铅笔盒）"
         },
         {
           "id": "BS-7A-u2-everything",
@@ -2598,8 +2616,8 @@
             "每件事",
             "一切"
           ],
-          "example_en": "Everything is ready for the trip.",
-          "example_cn": "旅行的一切都准备好了。",
+          "example_en": "Everything is ready for the trip.\nEverything is ready for the trip.\nEverything here is new to me.",
+          "example_cn": "旅行的一切都准备好了。\n旅行的一切都准备好了。\n这里的一切对我来说都是新的。",
           "syllable": "ev-ery-thing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/everything-uk.mp3",
@@ -2611,7 +2629,7 @@
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
           "collocation": "everything is ready::一切都准备好了\ntell me everything::全都告诉我",
-          "confusable": "everyone::每个人（every 开头）"
+          "confusable": "every thing::每样东西（everything 是一个词，意思是全部）"
         },
         {
           "id": "BS-7A-u2-ready",
@@ -2622,8 +2640,8 @@
           "cn": [
             "准备好的"
           ],
-          "example_en": "Are you ready for the lesson?",
-          "example_cn": "你准备好上课了吗？",
+          "example_en": "Are you ready for the lesson?\nAre you ready for class?\nDinner is ready.",
+          "example_cn": "你准备好上课了吗？\n你准备好上课了吗？\n晚饭做好了。",
           "syllable": "read-y",
           "image": "",
           "audio_uk": "media/BS-7A/audio/ready-uk.mp3",
@@ -2643,13 +2661,13 @@
           "word": "check",
           "ipa": "/tʃek/",
           "ipa_us": "/tʃek/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "检查",
             "核对"
           ],
-          "example_en": "Check your answers again.",
-          "example_cn": "再检查一遍你的答案。",
+          "example_en": "Check your answers again.\nCheck your answers again.\nPlease check the time.",
+          "example_cn": "再检查一遍你的答案。\n再检查一遍你的答案。\n请看一下时间。",
           "syllable": "check",
           "image": "",
           "audio_uk": "media/BS-7A/audio/check-uk.mp3",
@@ -2674,8 +2692,8 @@
             "用餐",
             "吃饭"
           ],
-          "example_en": "The dining room is clean.",
-          "example_cn": "餐厅很干净。",
+          "example_en": "The dining room is clean.\nThe dining room is clean.\nWe have lunch in the dining hall.",
+          "example_cn": "餐厅很干净。\n餐厅很干净。\n我们在食堂吃午饭。",
           "syllable": "din-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/dining-uk.mp3",
@@ -2700,8 +2718,8 @@
             "大厅",
             "礼堂"
           ],
-          "example_en": "The meeting is in the school hall.",
-          "example_cn": "会议在学校礼堂举行。",
+          "example_en": "The meeting is in the school hall.\nThe meeting is in the school hall.\nThe hall is big.",
+          "example_cn": "会议在学校礼堂举行。\n会议在学校礼堂举行。\n礼堂很大。",
           "syllable": "hall",
           "image": "",
           "audio_uk": "media/BS-7A/audio/hall-uk.mp3",
@@ -2726,8 +2744,8 @@
             "餐厅",
             "食堂"
           ],
-          "example_en": "We have lunch in the dining hall.",
-          "example_cn": "我们在食堂吃午饭。",
+          "example_en": "We have lunch in the dining hall.\nWe have lunch in the dining hall.\nThe dining hall is near the lab.",
+          "example_cn": "我们在食堂吃午饭。\n我们在食堂吃午饭。\n食堂离实验室很近。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/dining_hall-uk.mp3",
@@ -2736,7 +2754,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "in the dining hall::在食堂\nhave lunch in the dining hall::在食堂吃午饭",
+          "confusable": "hall::礼堂（dining hall 是食堂）"
         },
         {
           "id": "BS-7A-u2-lab",
@@ -2747,8 +2767,8 @@
           "cn": [
             "实验室"
           ],
-          "example_en": "Don't run in the lab.",
-          "example_cn": "不要在实验室里跑。",
+          "example_en": "Don't run in the lab.\nDon't run in the lab.\nWe do experiments in the lab.",
+          "example_cn": "不要在实验室里跑。\n不要在实验室里跑。\n我们在实验室做实验。",
           "syllable": "lab",
           "image": "",
           "audio_uk": "media/BS-7A/audio/lab-uk.mp3",
@@ -2774,8 +2794,8 @@
             "田地",
             "领域"
           ],
-          "example_en": "The children are playing in the field.",
-          "example_cn": "孩子们在操场上玩。",
+          "example_en": "The children are playing in the field.\nThe kids play on the field.\nThe field is green.",
+          "example_cn": "孩子们在操场上玩。\n孩子们在操场上玩。\n操场是绿色的。",
           "syllable": "field",
           "image": "",
           "audio_uk": "media/BS-7A/audio/field-uk.mp3",
@@ -2800,8 +2820,8 @@
             "操场",
             "运动场"
           ],
-          "example_en": "Our playing field is very big.",
-          "example_cn": "我们的操场很大。",
+          "example_en": "Our playing field is very big.\nOur playing field is very big.\nWe run on the playing field.",
+          "example_cn": "我们的操场很大。\n我们的操场很大。\n我们在操场上跑步。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/playing_field-uk.mp3",
@@ -2810,7 +2830,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "on the playing field::在操场上\nplay football on the playing field::在操场上踢球",
+          "confusable": "field::田野（playing field 指运动场）"
         },
         {
           "id": "BS-7A-u2-gym",
@@ -2822,8 +2844,8 @@
             "体育馆",
             "健身房"
           ],
-          "example_en": "We have PE class in the gym.",
-          "example_cn": "我们在体育馆上体育课。",
+          "example_en": "We have PE class in the gym.\nWe have PE in the gym.\nThe gym is on the first floor.",
+          "example_cn": "我们在体育馆上体育课。\n我们在体育馆上体育课。\n体育馆在一楼。",
           "syllable": "gym",
           "image": "",
           "audio_uk": "media/BS-7A/audio/gym-uk.mp3",
@@ -2848,8 +2870,8 @@
             "校长",
             "班主任"
           ],
-          "example_en": "Our head teacher is very kind.",
-          "example_cn": "我们的校长（班主任）很和蔼。",
+          "example_en": "Our head teacher is very kind.\nOur head teacher is kind.\nThe head teacher talks to us.",
+          "example_cn": "我们的校长（班主任）很和蔼。\n我们的班主任很和蔼。\n班主任和我们谈话。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/head_teacher-uk.mp3",
@@ -2858,7 +2880,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "our head teacher::我们的班主任\nhead teacher of Grade 7::七年级的班主任",
+          "confusable": "teacher::老师（head teacher 是班主任、校长）"
         },
         {
           "id": "BS-7A-u2-experiment",
@@ -2869,8 +2893,8 @@
           "cn": [
             "实验"
           ],
-          "example_en": "We do an experiment in the lab.",
-          "example_cn": "我们在实验室做一个实验。",
+          "example_en": "We do an experiment in the lab.\nWe do an experiment in the lab.\nThe experiment is fun.",
+          "example_cn": "我们在实验室做一个实验。\n我们在实验室做一个实验。\n这个实验很有趣。",
           "syllable": "ex-per-i-ment",
           "image": "",
           "audio_uk": "media/BS-7A/audio/experiment-uk.mp3",
@@ -2895,8 +2919,8 @@
             "技能",
             "技巧"
           ],
-          "example_en": "Reading is an important skill.",
-          "example_cn": "阅读是一项重要的技能。",
+          "example_en": "Reading is an important skill.\nReading is an important skill.\nHe has good swimming skills.",
+          "example_cn": "阅读是一项重要的技能。\n阅读是一项重要的技能。\n他的游泳技术很好。",
           "syllable": "skill",
           "image": "",
           "audio_uk": "media/BS-7A/audio/skill-uk.mp3",
@@ -2921,8 +2945,8 @@
             "特别的",
             "特殊的"
           ],
-          "example_en": "Today is a special day for me.",
-          "example_cn": "今天对我来说是个特别的日子。",
+          "example_en": "Today is a special day for me.\nToday is a special day for me.\nThis is a special gift.",
+          "example_cn": "今天对我来说是个特别的日子。\n今天对我来说是个特别的日子。\n这是一份特别的礼物。",
           "syllable": "spe-cial",
           "image": "",
           "audio_uk": "media/BS-7A/audio/special-uk.mp3",
@@ -2935,7 +2959,7 @@
           "ipa_us_source": "youdao",
           "form": "more special::比较级\nmost special::最高级",
           "collocation": "a special day::特别的一天\nsomething special::特别的东西",
-          "confusable": "especially::尤其（special 是特别的）"
+          "confusable": "especial::特别的（现在少用，一般写 special）"
         },
         {
           "id": "BS-7A-u2-monday",
@@ -2946,8 +2970,8 @@
           "cn": [
             "星期一"
           ],
-          "example_en": "We have an English test on Monday.",
-          "example_cn": "我们星期一有英语测验。",
+          "example_en": "We have an English test on Monday.\nWe have an English test on Monday.\nMonday is a busy day.",
+          "example_cn": "我们星期一有英语测验。\n我们星期一有英语测验。\n星期一很忙。",
           "syllable": "Mon-day",
           "image": "media/BS-7A/images/monday.jpg",
           "audio_uk": "media/BS-7A/audio/monday-uk.mp3",
@@ -2970,8 +2994,8 @@
           "cn": [
             "星期二"
           ],
-          "example_en": "There is a music class on Tuesday.",
-          "example_cn": "星期二有一节音乐课。",
+          "example_en": "There is a music class on Tuesday.\nThere is a music class on Tuesday.\nWe play chess on Tuesday.",
+          "example_cn": "星期二有一节音乐课。\n星期二有一节音乐课。\n我们星期二下棋。",
           "syllable": "tues-day",
           "image": "media/BS-7A/images/tuesday.jpg",
           "audio_uk": "media/BS-7A/audio/tuesday-uk.mp3",
@@ -2994,8 +3018,8 @@
           "cn": [
             "星期五"
           ],
-          "example_en": "We are free on Friday afternoon.",
-          "example_cn": "我们星期五下午没课。",
+          "example_en": "We are free on Friday afternoon.\nWe have no class on Friday afternoon.\nI look forward to Friday.",
+          "example_cn": "我们星期五下午没课。\n我们星期五下午没课。\n我盼着星期五。",
           "syllable": "fri-day",
           "image": "media/BS-7A/images/friday.jpg",
           "audio_uk": "media/BS-7A/audio/friday-uk.mp3",
@@ -3014,13 +3038,13 @@
           "word": "outside",
           "ipa": "/ˌaʊtˈsaɪd/",
           "ipa_us": "/ˌaʊtˈsaɪd/",
-          "pos": "adv./n.",
+          "pos": "adv.",
           "cn": [
             "在外面",
             "外部"
           ],
-          "example_en": "The children are playing outside.",
-          "example_cn": "孩子们在外面玩。",
+          "example_en": "The children are playing outside.\nThe kids play outside.\nIt is raining outside.",
+          "example_cn": "孩子们在外面玩。\n孩子们在外面玩。\n外面在下雨。",
           "syllable": "out-side",
           "image": "",
           "audio_uk": "media/BS-7A/audio/outside-uk.mp3",
@@ -3033,7 +3057,7 @@
           "ipa_us_source": "youdao",
           "form": "outsides::复数",
           "collocation": "play outside::在外面玩\noutside the door::在门外",
-          "confusable": "inside::在里面（一对反义）"
+          "confusable": "inside::里面（outside 的反面）"
         },
         {
           "id": "BS-7A-u2-during",
@@ -3044,8 +3068,8 @@
           "cn": [
             "在……期间"
           ],
-          "example_en": "Don't talk during the class.",
-          "example_cn": "上课期间不要讲话。",
+          "example_en": "Don't talk during the class.\nDon't talk during the class.\nWe visit Grandma during the holiday.",
+          "example_cn": "上课期间不要讲话。\n上课期间不要讲话。\n假期里我们去看奶奶。",
           "syllable": "dur-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/during-uk.mp3",
@@ -3069,8 +3093,8 @@
             "享受",
             "喜欢"
           ],
-          "example_en": "I enjoy reading English stories.",
-          "example_cn": "我喜欢读英语故事。",
+          "example_en": "I enjoy reading English stories.\nI enjoy reading English stories.\nWe enjoy the music.",
+          "example_cn": "我喜欢读英语故事。\n我喜欢读英语故事。\n我们享受这音乐。",
           "syllable": "en-joy",
           "image": "",
           "audio_uk": "media/BS-7A/audio/enjoy-uk.mp3",
@@ -3083,7 +3107,7 @@
           "ipa_us_source": "youdao",
           "form": "enjoys::三单\nenjoyed::过去式\nenjoying::现在分词",
           "collocation": "enjoy the music::享受音乐\nenjoy yourself::玩得开心",
-          "confusable": "joy::快乐（enjoy 是享受）"
+          "confusable": "like::喜欢（enjoy 更强调享受其中）"
         },
         {
           "id": "BS-7A-u2-blog",
@@ -3094,8 +3118,8 @@
           "cn": [
             "博客"
           ],
-          "example_en": "She writes a blog about her school life.",
-          "example_cn": "她写博客记录学校生活。",
+          "example_en": "She writes a blog about her school life.\nShe writes a blog about school life.\nI read his blog every day.",
+          "example_cn": "她写博客记录学校生活。\n她写博客记录学校生活。\n我每天都读他的博客。",
           "syllable": "blog",
           "image": "",
           "audio_uk": "media/BS-7A/audio/blog-uk.mp3",
@@ -3115,13 +3139,13 @@
           "word": "post",
           "ipa": "/pəʊst/",
           "ipa_us": "/poʊst/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "帖子",
             "邮寄"
           ],
-          "example_en": "He posts a photo on his blog.",
-          "example_cn": "他在博客上发了一张照片。",
+          "example_en": "He posts a photo on his blog.\nHe puts a photo in his blog post.\nThere is a new post on the blog.",
+          "example_cn": "他在博客上发了一张照片。\n他在博客上发表了一张照片。\n博客上有一篇新文章。",
           "syllable": "post",
           "image": "",
           "audio_uk": "media/BS-7A/audio/post-uk.mp3",
@@ -3145,8 +3169,8 @@
           "cn": [
             "多少（可数）"
           ],
-          "example_en": "How many classes do you have today?",
-          "example_cn": "你今天有几节课？",
+          "example_en": "How many classes do you have today?\nHow many classes do you have today?\nHow many books are there?",
+          "example_cn": "你今天有几节课？\n你今天有几节课？\n这里有多少本书？",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/how_many-uk.mp3",
@@ -3155,7 +3179,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "how many classes::多少节课\nhow many books::多少本书",
+          "confusable": "how much::多少（how many 后面接可数名词复数）"
         },
         {
           "id": "BS-7A-u2-every day",
@@ -3166,8 +3192,8 @@
           "cn": [
             "每天"
           ],
-          "example_en": "I read English every day.",
-          "example_cn": "我每天读英语。",
+          "example_en": "I read English every day.\nI read English every day.\nHe runs every day.",
+          "example_cn": "我每天读英语。\n我每天读英语。\n他每天都跑步。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/every_day-uk.mp3",
@@ -3176,7 +3202,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "read English every day::每天读英语\npractice every day::每天练",
+          "confusable": "everyday::日常的（every day 是每天，everyday 是形容词）"
         },
         {
           "id": "BS-7A-u2-tennis",
@@ -3187,8 +3215,8 @@
           "cn": [
             "网球"
           ],
-          "example_en": "They play tennis after school.",
-          "example_cn": "他们放学后打网球。",
+          "example_en": "They play tennis after school.\nThey play tennis after school.\nTennis is fun.",
+          "example_cn": "他们放学后打网球。\n他们放学后打网球。\n网球很好玩。",
           "syllable": "ten-nis",
           "image": "",
           "audio_uk": "media/BS-7A/audio/tennis-uk.mp3",
@@ -3207,13 +3235,13 @@
           "word": "excuse",
           "ipa": "/ɪkˈskjuːz/",
           "ipa_us": "/ɪkˈskjuːs/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "原谅",
             "借口"
           ],
-          "example_en": "Please excuse me for being late.",
-          "example_cn": "请原谅我迟到了。",
+          "example_en": "Please excuse me for being late.\nPlease excuse me for being late.\nHe has a good excuse.",
+          "example_cn": "请原谅我迟到了。\n请原谅我迟到了。\n他有个好理由。",
           "syllable": "ex-cuse",
           "image": "",
           "audio_uk": "media/BS-7A/audio/excuse-uk.mp3",
@@ -3237,8 +3265,8 @@
           "cn": [
             "对不起，打扰一下"
           ],
-          "example_en": "Excuse me, where is the library?",
-          "example_cn": "打扰一下，图书馆在哪里？",
+          "example_en": "Excuse me, where is the library?\nExcuse me, where is the library?\nExcuse me, may I come in?",
+          "example_cn": "打扰一下，图书馆在哪里？\n打扰一下，图书馆在哪里？\n打扰一下，我可以进来吗？",
           "syllable": "",
           "image": "media/BS-7A/images/excuse_me.jpg",
           "audio_uk": "media/BS-7A/audio/excuse_me-uk.mp3",
@@ -3247,7 +3275,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "Excuse me, where is ...?::打扰一下，……在哪里？",
+          "confusable": "Sorry.::对不起（Excuse me 用在打扰别人前）"
         },
         {
           "id": "BS-7A-u2-carry",
@@ -3259,8 +3289,8 @@
             "携带",
             "搬运"
           ],
-          "example_en": "Let me carry the box for you.",
-          "example_cn": "让我帮你搬这个箱子。",
+          "example_en": "Let me carry the box for you.\nLet me help you carry the box.\nShe carries a big bag.",
+          "example_cn": "让我帮你搬这个箱子。\n我来帮你搬这个箱子。\n她拎着一个大包。",
           "syllable": "car-ry",
           "image": "",
           "audio_uk": "media/BS-7A/audio/carry-uk.mp3",
@@ -3284,8 +3314,8 @@
           "cn": [
             "工作日"
           ],
-          "example_en": "I get up early on weekdays.",
-          "example_cn": "工作日我起得很早。",
+          "example_en": "I get up early on weekdays.\nI get up early on weekdays.\nWe have class on weekdays.",
+          "example_cn": "工作日我起得很早。\n工作日我起得很早。\n工作日我们上课。",
           "syllable": "week-day",
           "image": "",
           "audio_uk": "media/BS-7A/audio/weekday-uk.mp3",
@@ -3298,7 +3328,7 @@
           "ipa_us_source": "youdao",
           "form": "weekdays::复数",
           "collocation": "on weekdays::在工作日\na busy weekday::忙碌的工作日",
-          "confusable": "weekend::周末（一对反义）"
+          "confusable": "weekend::周末（weekday 是工作日）"
         }
       ]
     },
@@ -3315,8 +3345,8 @@
           "cn": [
             "家具"
           ],
-          "example_en": "There is a lot of furniture in the room.",
-          "example_cn": "房间里有很多家具。",
+          "example_en": "There is a lot of furniture in the room.\nThere is a lot of furniture in the room.\nThe furniture is new.",
+          "example_cn": "房间里有很多家具。\n房间里有很多家具。\n这些家具是新的。",
           "syllable": "fur-niture",
           "image": "",
           "audio_uk": "media/BS-7A/audio/furniture-uk.mp3",
@@ -3329,7 +3359,7 @@
           "ipa_us_source": "youdao",
           "form": "furnitures::复数",
           "collocation": "new furniture::新家具\na piece of furniture::一件家具",
-          "confusable": "furniture::不可数名词，不加 s"
+          "confusable": "furniture::家具（不可数，不能说 a furniture）"
         },
         {
           "id": "BS-7A-u3-equipment",
@@ -3341,8 +3371,8 @@
             "设备",
             "器材"
           ],
-          "example_en": "The lab has new equipment.",
-          "example_cn": "实验室有新设备。",
+          "example_en": "The lab has new equipment.\nThe lab has new equipment.\nWe need sports equipment.",
+          "example_cn": "实验室有新设备。\n实验室有新设备。\n我们需要运动器材。",
           "syllable": "equip-ment",
           "image": "",
           "audio_uk": "media/BS-7A/audio/equipment-uk.mp3",
@@ -3355,7 +3385,7 @@
           "ipa_us_source": "youdao",
           "form": "equipments::复数",
           "collocation": "sports equipment::运动器材\na piece of equipment::一件设备",
-          "confusable": "equipment::不可数名词，不加 s"
+          "confusable": "equip::装备（equipment 是不可数名词）"
         },
         {
           "id": "BS-7A-u3-living room",
@@ -3366,8 +3396,8 @@
           "cn": [
             "客厅"
           ],
-          "example_en": "We watch TV in the living room.",
-          "example_cn": "我们在客厅看电视。",
+          "example_en": "We watch TV in the living room.\nWe watch TV in the living room.\nOur living room has a big sofa.",
+          "example_cn": "我们在客厅看电视。\n我们在客厅看电视。\n我们客厅有一张大沙发。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/living_room-uk.mp3",
@@ -3376,7 +3406,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "in the living room::在客厅\nwatch TV in the living room::在客厅看电视",
+          "confusable": "bedroom::卧室（living room 是客厅）"
         },
         {
           "id": "BS-7A-u3-bathroom",
@@ -3388,8 +3420,8 @@
             "浴室",
             "卫生间"
           ],
-          "example_en": "The bathroom is next to my bedroom.",
-          "example_cn": "浴室在我的卧室旁边。",
+          "example_en": "The bathroom is next to my bedroom.\nThe bathroom is next to my bedroom.\nI brush my teeth in the bathroom.",
+          "example_cn": "浴室在我的卧室旁边。\n浴室在我卧室旁边。\n我在浴室刷牙。",
           "syllable": "bath-room",
           "image": "",
           "audio_uk": "media/BS-7A/audio/bathroom-uk.mp3",
@@ -3413,8 +3445,8 @@
           "cn": [
             "卧室"
           ],
-          "example_en": "My bedroom is small but nice.",
-          "example_cn": "我的卧室不大但很好。",
+          "example_en": "My bedroom is small but nice.\nMy bedroom is small but nice.\nThere is a bed in the bedroom.",
+          "example_cn": "我的卧室不大但很好。\n我的卧室不大但很好。\n卧室里有一张床。",
           "syllable": "bed-room",
           "image": "",
           "audio_uk": "media/BS-7A/audio/bedroom-uk.mp3",
@@ -3439,8 +3471,8 @@
             "书柜",
             "书架"
           ],
-          "example_en": "The books are on the bookcase.",
-          "example_cn": "书在书柜上。",
+          "example_en": "The books are on the bookcase.\nThe books are on the bookcase.\nWe have a new bookcase.",
+          "example_cn": "书在书柜上。\n书在书柜上。\n我们有一个新书柜。",
           "syllable": "book-case",
           "image": "",
           "audio_uk": "media/BS-7A/audio/bookcase-uk.mp3",
@@ -3453,7 +3485,7 @@
           "ipa_us_source": "youdao",
           "form": "bookcases::复数",
           "collocation": "on the bookcase::在书柜上\na new bookcase::一个新书柜",
-          "confusable": "bookshelf::书架（bookcase 是书柜）"
+          "confusable": "bookshelf::书架（bookcase 是带门的书柜）"
         },
         {
           "id": "BS-7A-u3-machine",
@@ -3464,8 +3496,8 @@
           "cn": [
             "机器"
           ],
-          "example_en": "This machine can wash clothes.",
-          "example_cn": "这台机器能洗衣服。",
+          "example_en": "This machine can wash clothes.\nThis machine washes clothes.\nThe machine is easy to use.",
+          "example_cn": "这台机器能洗衣服。\n这台机器能洗衣服。\n这台机器很好用。",
           "syllable": "ma-chine",
           "image": "",
           "audio_uk": "media/BS-7A/audio/machine-uk.mp3",
@@ -3489,8 +3521,8 @@
           "cn": [
             "洗衣机"
           ],
-          "example_en": "Mum is using the washing machine.",
-          "example_cn": "妈妈在用洗衣机。",
+          "example_en": "Mum is using the washing machine.\nMum is using the washing machine.\nOur washing machine is old.",
+          "example_cn": "妈妈在用洗衣机。\n妈妈在用洗衣机。\n我们的洗衣机旧了。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/washing_machine-uk.mp3",
@@ -3499,7 +3531,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "use the washing machine::用洗衣机\nput clothes in the washing machine::把衣服放进洗衣机",
+          "confusable": "machine::机器（washing machine 专指洗衣机）"
         },
         {
           "id": "BS-7A-u3-fridge",
@@ -3510,8 +3544,8 @@
           "cn": [
             "冰箱"
           ],
-          "example_en": "There is milk in the fridge.",
-          "example_cn": "冰箱里有牛奶。",
+          "example_en": "There is milk in the fridge.\nThere is milk in the fridge.\nPut the eggs in the fridge.",
+          "example_cn": "冰箱里有牛奶。\n冰箱里有牛奶。\n把鸡蛋放进冰箱。",
           "syllable": "fridge",
           "image": "",
           "audio_uk": "media/BS-7A/audio/fridge-uk.mp3",
@@ -3536,8 +3570,8 @@
             "炊具",
             "炉灶"
           ],
-          "example_en": "The cooker is in the kitchen.",
-          "example_cn": "炉灶在厨房里。",
+          "example_en": "The cooker is in the kitchen.\nThe cooker is in the kitchen.\nDon't touch the cooker.",
+          "example_cn": "炉灶在厨房里。\n炉灶在厨房里。\n别碰炉灶。",
           "syllable": "cook-er",
           "image": "",
           "audio_uk": "media/BS-7A/audio/cooker-uk.mp3",
@@ -3550,7 +3584,7 @@
           "ipa_us_source": "youdao",
           "form": "cookers::复数",
           "collocation": "an electric cooker::一个电饭锅\na gas cooker::一个煤气灶",
-          "confusable": "cook::厨师（cooker 是炊具）"
+          "confusable": "cook::厨师、做饭（cooker 是炉灶）"
         },
         {
           "id": "BS-7A-u3-sofa",
@@ -3561,8 +3595,8 @@
           "cn": [
             "沙发"
           ],
-          "example_en": "The cat is sleeping on the sofa.",
-          "example_cn": "猫在沙发上睡觉。",
+          "example_en": "The cat is sleeping on the sofa.\nThe cat sleeps on the sofa.\nWe sit on the sofa and talk.",
+          "example_cn": "猫在沙发上睡觉。\n猫在沙发上睡觉。\n我们坐在沙发上聊天。",
           "syllable": "sofa",
           "image": "",
           "audio_uk": "media/BS-7A/audio/sofa-uk.mp3",
@@ -3582,13 +3616,13 @@
           "word": "flat",
           "ipa": "/flæt/",
           "ipa_us": "/flæt/",
-          "pos": "n./adj.",
+          "pos": "n.",
           "cn": [
             "公寓",
             "平的"
           ],
-          "example_en": "They live in a flat near the park.",
-          "example_cn": "他们住在公园附近的一套公寓里。",
+          "example_en": "They live in a flat near the park.\nThey live in a flat near the park.\nOur flat is on the fifth floor.",
+          "example_cn": "他们住在公园附近的一套公寓里。\n他们住在公园附近的一套公寓里。\n我们的公寓在五楼。",
           "syllable": "flat",
           "image": "",
           "audio_uk": "media/BS-7A/audio/flat-uk.mp3",
@@ -3601,20 +3635,20 @@
           "ipa_us_source": "youdao",
           "form": "flats::复数\nflatter::比较级\nflattest::最高级",
           "collocation": "a new flat::一套新公寓\nin a flat::在一套公寓里",
-          "confusable": "floor::地板（flat 是公寓）"
+          "confusable": "apartment::公寓（美式说法，flat 是英式）"
         },
         {
           "id": "BS-7A-u3-sound",
           "word": "sound",
           "ipa": "/saʊnd/",
           "ipa_us": "/saʊnd/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "声音",
             "听起来"
           ],
-          "example_en": "I hear the sound of the rain.",
-          "example_cn": "我听到雨声。",
+          "example_en": "I hear the sound of the rain.\nI hear the sound of rain.\nThe sound is too loud.",
+          "example_cn": "我听到雨声。\n我听到雨声。\n这声音太大了。",
           "syllable": "sound",
           "image": "",
           "audio_uk": "media/BS-7A/audio/sound-uk.mp3",
@@ -3639,8 +3673,8 @@
             "东西",
             "事情"
           ],
-          "example_en": "Put your things in the box.",
-          "example_cn": "把你的东西放进盒子里。",
+          "example_en": "Put your things in the box.\nPut your things in the box.\nThere are many things on the desk.",
+          "example_cn": "把你的东西放进盒子里。\n把你的东西放进盒子。\n桌上有很多东西。",
           "syllable": "thing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/thing-uk.mp3",
@@ -3665,8 +3699,8 @@
             "淋浴",
             "阵雨"
           ],
-          "example_en": "I take a shower every evening.",
-          "example_cn": "我每天晚上洗淋浴。",
+          "example_en": "I take a shower every evening.\nI take a shower every evening.\nThe shower is in the bathroom.",
+          "example_cn": "我每天晚上洗淋浴。\n我每天晚上洗淋浴。\n淋浴在浴室里。",
           "syllable": "show-er",
           "image": "",
           "audio_uk": "media/BS-7A/audio/shower-uk.mp3",
@@ -3690,8 +3724,8 @@
           "cn": [
             "舒适的"
           ],
-          "example_en": "This chair is very comfortable.",
-          "example_cn": "这把椅子很舒服。",
+          "example_en": "This chair is very comfortable.\nThis chair is comfortable.\nThe sofa is soft and comfortable.",
+          "example_cn": "这把椅子很舒服。\n这把椅子很舒服。\n沙发又软又舒服。",
           "syllable": "com-fort-a-ble",
           "image": "",
           "audio_uk": "media/BS-7A/audio/comfortable-uk.mp3",
@@ -3716,8 +3750,8 @@
             "奶油",
             "乳霜"
           ],
-          "example_en": "I like cakes with cream.",
-          "example_cn": "我喜欢带奶油的蛋糕。",
+          "example_en": "I like cakes with cream.\nI like cakes with cream.\nPut some cream on the fruit.",
+          "example_cn": "我喜欢带奶油的蛋糕。\n我喜欢带奶油的蛋糕。\n在水果上抹些奶油。",
           "syllable": "cream",
           "image": "",
           "audio_uk": "media/BS-7A/audio/cream-uk.mp3",
@@ -3741,8 +3775,8 @@
           "cn": [
             "各种各样的"
           ],
-          "example_en": "The shop sells all kinds of toys.",
-          "example_cn": "这家店卖各种各样的玩具。",
+          "example_en": "The shop sells all kinds of toys.\nThe shop sells all kinds of toys.\nWe eat all kinds of food here.",
+          "example_cn": "这家店卖各种各样的玩具。\n这家店卖各种各样的玩具。\n我们在这里吃各种食物。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/all_kinds_of-uk.mp3",
@@ -3751,20 +3785,22 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "all kinds of toys::各种各样的玩具\nall kinds of food::各种食物",
+          "confusable": "kind::种类（all kinds of 后面接复数名词）"
         },
         {
           "id": "BS-7A-u3-inside",
           "word": "inside",
           "ipa": "/ˌɪnˈsaɪd/",
           "ipa_us": "/ˌɪnˈsaɪd/",
-          "pos": "adv./prep.",
+          "pos": "adv.",
           "cn": [
             "在里面",
             "内部"
           ],
-          "example_en": "It is warm inside the house.",
-          "example_cn": "屋子里很暖和。",
+          "example_en": "It is warm inside the house.\nIt is warm inside the house.\nLet's go inside.",
+          "example_cn": "屋子里很暖和。\n屋子里很暖和。\n我们进去吧。",
           "syllable": "in-side",
           "image": "",
           "audio_uk": "media/BS-7A/audio/inside-uk.mp3",
@@ -3776,7 +3812,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "inside the house::在屋里\ngo inside::进去",
-          "confusable": "outside::在外面（一对反义）"
+          "confusable": "outside::外面（inside 的反面）"
         },
         {
           "id": "BS-7A-u3-dictionary",
@@ -3788,8 +3824,8 @@
             "词典",
             "字典"
           ],
-          "example_en": "Look up the word in your dictionary.",
-          "example_cn": "在词典里查这个词。",
+          "example_en": "Look up the word in your dictionary.\nLook up the word in the dictionary.\nMy dictionary is on the shelf.",
+          "example_cn": "在词典里查这个词。\n在词典里查这个词。\n我的词典在架子上。",
           "syllable": "dic-tion-ary",
           "image": "",
           "audio_uk": "media/BS-7A/audio/dictionary-uk.mp3",
@@ -3813,8 +3849,8 @@
           "cn": [
             "书架"
           ],
-          "example_en": "There is a bookshelf beside the window.",
-          "example_cn": "窗边有一个书架。",
+          "example_en": "There is a bookshelf beside the window.\nThere is a bookshelf by the window.\nThe bookshelf is full of books.",
+          "example_cn": "窗边有一个书架。\n窗边有一个书架。\n书架上摆满了书。",
           "syllable": "book-shelf",
           "image": "",
           "audio_uk": "media/BS-7A/audio/bookshelf-uk.mp3",
@@ -3838,8 +3874,8 @@
           "cn": [
             "在……旁边"
           ],
-          "example_en": "The shop is next to the bank.",
-          "example_cn": "这家店在银行旁边。",
+          "example_en": "The shop is next to the bank.\nThe shop is next to the bank.\nPlease sit next to me.",
+          "example_cn": "这家店在银行旁边。\n这家店在银行旁边。\n请坐在我旁边。",
           "syllable": "",
           "image": "media/BS-7A/images/next_to.jpg",
           "audio_uk": "media/BS-7A/audio/next_to-uk.mp3",
@@ -3848,20 +3884,22 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "next to the bank::在银行旁边\nsit next to me::坐在我旁边",
+          "confusable": "near::附近（next to 是紧挨着）"
         },
         {
           "id": "BS-7A-u3-need",
           "word": "need",
           "ipa": "/niːd/",
           "ipa_us": "/niːd/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "需要",
             "需求"
           ],
-          "example_en": "We need some water.",
-          "example_cn": "我们需要一些水。",
+          "example_en": "We need some water.\nWe need some water.\nYou need to rest.",
+          "example_cn": "我们需要一些水。\n我们需要一些水。\n你需要休息。",
           "syllable": "need",
           "image": "",
           "audio_uk": "media/BS-7A/audio/need-uk.mp3",
@@ -3881,13 +3919,13 @@
           "word": "either",
           "ipa": "/ˈaɪðə(r)/",
           "ipa_us": "/ˈiːðər/",
-          "pos": "adv./conj.",
+          "pos": "adv.",
           "cn": [
             "也（用于否定）",
             "两者之一"
           ],
-          "example_en": "I don't like coffee, and he doesn't either.",
-          "example_cn": "我不喜欢咖啡，他也不喜欢。",
+          "example_en": "I don't like coffee, and he doesn't either.\nI don't like coffee, and he doesn't either.\nEither you or I can go.",
+          "example_cn": "我不喜欢咖啡，他也不喜欢。\n我不喜欢咖啡，他也不喜欢。\n要么你去，要么我去。",
           "syllable": "ei-ther",
           "image": "",
           "audio_uk": "media/BS-7A/audio/either-uk.mp3",
@@ -3910,8 +3948,8 @@
           "cn": [
             "凌乱的"
           ],
-          "example_en": "His desk is very messy.",
-          "example_cn": "他的书桌很乱。",
+          "example_en": "His desk is very messy.\nHis desk is messy.\nThe room is messy after the party.",
+          "example_cn": "他的书桌很乱。\n他的书桌很乱。\n聚会后房间乱七八糟。",
           "syllable": "mess-y",
           "image": "",
           "audio_uk": "media/BS-7A/audio/messy-uk.mp3",
@@ -3924,20 +3962,20 @@
           "ipa_us_source": "youdao",
           "form": "messier::比较级\nmessiest::最高级",
           "collocation": "a messy room::一间乱糟糟的房间\nmessy hair::乱头发",
-          "confusable": "mess::乱（messy 是凌乱的）"
+          "confusable": "tidy::整洁的（messy 的反面）"
         },
         {
           "id": "BS-7A-u3-guess",
           "word": "guess",
           "ipa": "/ɡes/",
           "ipa_us": "/ɡes/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "猜",
             "猜测"
           ],
-          "example_en": "Can you guess what is in the box?",
-          "example_cn": "你能猜到盒子里是什么吗？",
+          "example_en": "Can you guess what is in the box?\nCan you guess what is in the box?\nGuess my age.",
+          "example_cn": "你能猜到盒子里是什么吗？\n你能猜到盒子里是什么吗？\n猜猜我的年龄。",
           "syllable": "guess",
           "image": "",
           "audio_uk": "media/BS-7A/audio/guess-uk.mp3",
@@ -3961,8 +3999,8 @@
           "cn": [
             "容易地"
           ],
-          "example_en": "She can find her way easily.",
-          "example_cn": "她能轻松找到路。",
+          "example_en": "She can find her way easily.\nShe finds the way easily.\nThe box opens easily.",
+          "example_cn": "她能轻松找到路。\n她很轻松就找到路了。\n这个盒子很容易打开。",
           "syllable": "eas-ily",
           "image": "",
           "audio_uk": "media/BS-7A/audio/easily-uk.mp3",
@@ -3974,7 +4012,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "do it easily::轻松做到\nfind it easily::很容易找到",
-          "confusable": "easy::容易的（easily 是容易地）"
+          "confusable": "easy::容易的（easily 是副词）"
         },
         {
           "id": "BS-7A-u3-building",
@@ -3986,8 +4024,8 @@
             "建筑物",
             "大楼"
           ],
-          "example_en": "There is a tall building near my home.",
-          "example_cn": "我家附近有一栋高楼。",
+          "example_en": "There is a tall building near my home.\nThere is a tall building near my home.\nThe school building is old.",
+          "example_cn": "我家附近有一栋高楼。\n我家附近有一栋高楼。\n教学楼很旧。",
           "syllable": "build-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/building-uk.mp3",
@@ -4012,8 +4050,8 @@
             "庄稼",
             "作物"
           ],
-          "example_en": "Farmers grow crops in the field.",
-          "example_cn": "农民在田里种庄稼。",
+          "example_en": "Farmers grow crops in the field.\nFarmers grow crops in the field.\nThe crops are green.",
+          "example_cn": "农民在田里种庄稼。\n农民在田里种庄稼。\n庄稼绿油油的。",
           "syllable": "crop",
           "image": "",
           "audio_uk": "media/BS-7A/audio/crop-uk.mp3",
@@ -4037,8 +4075,8 @@
           "cn": [
             "购物中心"
           ],
-          "example_en": "We go shopping in the mall.",
-          "example_cn": "我们去购物中心买东西。",
+          "example_en": "We go shopping in the mall.\nWe go to the mall to buy things.\nThe mall is very big.",
+          "example_cn": "我们去购物中心买东西。\n我们去购物中心买东西。\n这个购物中心很大。",
           "syllable": "mall",
           "image": "",
           "audio_uk": "media/BS-7A/audio/mall-uk.mp3",
@@ -4051,7 +4089,7 @@
           "ipa_us_source": "youdao",
           "form": "malls::复数",
           "collocation": "a shopping mall::一家购物中心\nin the mall::在购物中心里",
-          "confusable": "mall::比 shop 大很多"
+          "confusable": "shop::商店（mall 是大型购物中心）"
         },
         {
           "id": "BS-7A-u3-e-pal",
@@ -4063,8 +4101,8 @@
             "网友",
             "电子笔友"
           ],
-          "example_en": "I have an e-pal in Canada.",
-          "example_cn": "我在加拿大有一个网友。",
+          "example_en": "I have an e-pal in Canada.\nI have an e-pal in Canada.\nMy e-pal writes to me every week.",
+          "example_cn": "我在加拿大有一个网友。\n我在加拿大有一个网友。\n我的网友每周给我写信。",
           "syllable": "e-pal",
           "image": "",
           "audio_uk": "media/BS-7A/audio/e_pal-uk.mp3",
@@ -4077,7 +4115,7 @@
           "ipa_us_source": "youdao",
           "form": "e-pals::复数",
           "collocation": "my e-pal::我的网友\nwrite to my e-pal::给网友写信",
-          "confusable": "e-pal::e 表示电子，网友"
+          "confusable": "pen friend::笔友（意思接近，e-pal 是网友）"
         },
         {
           "id": "BS-7A-u3-central",
@@ -4089,8 +4127,8 @@
             "中心的",
             "中央的"
           ],
-          "example_en": "The school is in the central part of the city.",
-          "example_cn": "学校在城市的中心地带。",
+          "example_en": "The school is in the central part of the city.\nThe school is in the central part of the city.\nThis is a central street.",
+          "example_cn": "学校在城市的中心地带。\n学校在城市的中心地带。\n这是一条中心街道。",
           "syllable": "cent-ral",
           "image": "",
           "audio_uk": "media/BS-7A/audio/central-uk.mp3",
@@ -4115,8 +4153,8 @@
             "社区",
             "群体"
           ],
-          "example_en": "Everyone in the community is friendly.",
-          "example_cn": "社区里每个人都很友好。",
+          "example_en": "Everyone in the community is friendly.\nEveryone in the community is friendly.\nOur community has a small park.",
+          "example_cn": "社区里每个人都很友好。\n社区里每个人都很友好。\n我们社区有个小公园。",
           "syllable": "com-munity",
           "image": "",
           "audio_uk": "media/BS-7A/audio/community-uk.mp3",
@@ -4136,13 +4174,13 @@
           "word": "around",
           "ipa": "/əˈraʊnd/",
           "ipa_us": "/əˈraʊnd/",
-          "pos": "prep./adv.",
+          "pos": "prep.",
           "cn": [
             "在……周围",
             "大约"
           ],
-          "example_en": "There are trees around the lake.",
-          "example_cn": "湖边四周都是树。",
+          "example_en": "There are trees around the lake.\nThere are trees around the lake.\nWe walk around the park.",
+          "example_cn": "湖边四周都是树。\n湖边四周都是树。\n我们在公园里转了一圈。",
           "syllable": "a-round",
           "image": "",
           "audio_uk": "media/BS-7A/audio/around-uk.mp3",
@@ -4165,8 +4203,8 @@
           "cn": [
             "友好的"
           ],
-          "example_en": "Our neighbours are friendly.",
-          "example_cn": "我们的邻居很友好。",
+          "example_en": "Our neighbours are friendly.\nOur neighbours are friendly.\nThe shopkeeper is friendly to kids.",
+          "example_cn": "我们的邻居很友好。\n我们的邻居很友好。\n店主对孩子很和气。",
           "syllable": "friend-ly",
           "image": "",
           "audio_uk": "media/BS-7A/audio/friendly-uk.mp3",
@@ -4191,8 +4229,8 @@
             "街区",
             "社区"
           ],
-          "example_en": "The neighbourhood is quiet at night.",
-          "example_cn": "这个街区夜里很安静。",
+          "example_en": "The neighbourhood is quiet at night.\nThe neighbourhood is quiet at night.\nWe know everyone in the neighbourhood.",
+          "example_cn": "这个街区夜里很安静。\n这个街区夜里很安静。\n我们认识街区里的每个人。",
           "syllable": "neigh-bour-hood",
           "image": "",
           "audio_uk": "media/BS-7A/audio/neighbourhood-uk.mp3",
@@ -4205,7 +4243,7 @@
           "ipa_us_source": "youdao",
           "form": "neighbourhoods::复数",
           "collocation": "in my neighbourhood::在我住的小区\na quiet neighbourhood::一个安静街区",
-          "confusable": "neighbour::邻居（neighbourhood 是街区）"
+          "confusable": "neighbour::邻居（neighbourhood 是整个街区）"
         },
         {
           "id": "BS-7A-u3-luckily",
@@ -4216,8 +4254,8 @@
           "cn": [
             "幸运地"
           ],
-          "example_en": "Luckily, I caught the last bus.",
-          "example_cn": "幸运的是，我赶上了末班车。",
+          "example_en": "Luckily, I caught the last bus.\nLuckily, I catch the last bus.\nLuckily, it stops raining.",
+          "example_cn": "幸运的是，我赶上了末班车。\n幸运的是，我赶上了末班车。\n幸运的是，雨停了。",
           "syllable": "luck-ily",
           "image": "",
           "audio_uk": "media/BS-7A/audio/luckily-uk.mp3",
@@ -4240,8 +4278,8 @@
           "cn": [
             "描述"
           ],
-          "example_en": "Can you describe your new school?",
-          "example_cn": "你能描述一下你的新学校吗？",
+          "example_en": "Can you describe your new school?\nCan you describe your new school?\nHe describes the trip to us.",
+          "example_cn": "你能描述一下你的新学校吗？\n你能描述一下你的新学校吗？\n他给我们描述这次旅行。",
           "syllable": "de-scribe",
           "image": "",
           "audio_uk": "media/BS-7A/audio/describe-uk.mp3",
@@ -4261,13 +4299,13 @@
           "word": "dream",
           "ipa": "/driːm/",
           "ipa_us": "/driːm/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "梦",
             "梦想"
           ],
-          "example_en": "My dream is to be a writer.",
-          "example_cn": "我的梦想是成为一名作家。",
+          "example_en": "My dream is to be a writer.\nMy dream is to be a writer.\nHe dreams of flying.",
+          "example_cn": "我的梦想是成为一名作家。\n我的梦想是当作家。\n他梦想着飞起来。",
           "syllable": "dream",
           "image": "",
           "audio_uk": "media/BS-7A/audio/dream-uk.mp3",
@@ -4291,8 +4329,8 @@
           "cn": [
             "森林"
           ],
-          "example_en": "There is a big forest near the village.",
-          "example_cn": "村子附近有一片大森林。",
+          "example_en": "There is a big forest near the village.\nThere is a big forest near the village.\nWe walk in the forest.",
+          "example_cn": "村子附近有一片大森林。\n村子附近有一片大森林。\n我们在森林里散步。",
           "syllable": "for-est",
           "image": "",
           "audio_uk": "media/BS-7A/audio/forest-uk.mp3",
@@ -4305,7 +4343,7 @@
           "ipa_us_source": "youdao",
           "form": "forests::复数",
           "collocation": "in the forest::在森林里\na big forest::一片大森林",
-          "confusable": "tree::树（forest 是森林）"
+          "confusable": "wood::树林（forest 更大更密）"
         },
         {
           "id": "BS-7A-u3-fresh",
@@ -4316,8 +4354,8 @@
           "cn": [
             "新鲜的"
           ],
-          "example_en": "We can buy fresh vegetables here.",
-          "example_cn": "我们能在这里买到新鲜蔬菜。",
+          "example_en": "We can buy fresh vegetables here.\nWe can buy fresh vegetables here.\nThe air is fresh in the morning.",
+          "example_cn": "我们能在这里买到新鲜蔬菜。\n我们能在这里买到新鲜蔬菜。\n早晨空气很清新。",
           "syllable": "fresh",
           "image": "",
           "audio_uk": "media/BS-7A/audio/fresh-uk.mp3",
@@ -4330,7 +4368,7 @@
           "ipa_us_source": "youdao",
           "form": "fresher::比较级\nfreshest::最高级",
           "collocation": "fresh air::新鲜空气\nfresh food::新鲜的食物",
-          "confusable": "flesh::肉（少一个 r）"
+          "confusable": "stale::不新鲜的（fresh 的反面）"
         },
         {
           "id": "BS-7A-u3-view",
@@ -4342,8 +4380,8 @@
             "景色",
             "看法"
           ],
-          "example_en": "The view from the hill is beautiful.",
-          "example_cn": "从山上看到的景色很美。",
+          "example_en": "The view from the hill is beautiful.\nThe view from the hill is beautiful.\nThe room has a good view.",
+          "example_cn": "从山上看到的景色很美。\n从山上看到的景色很美。\n这个房间视野很好。",
           "syllable": "view",
           "image": "",
           "audio_uk": "media/BS-7A/audio/view-uk.mp3",
@@ -4363,13 +4401,13 @@
           "word": "magic",
           "ipa": "/ˈmædʒɪk/",
           "ipa_us": "/ˈmædʒɪk/",
-          "pos": "n./adj.",
+          "pos": "adj.",
           "cn": [
             "魔法",
             "神奇的"
           ],
-          "example_en": "The story is about a magic box.",
-          "example_cn": "这个故事讲的是一个魔法盒子。",
+          "example_en": "The story is about a magic box.\nThe story is about a magic box.\nThe show has magic tricks.",
+          "example_cn": "这个故事讲的是一个魔法盒子。\n这个故事讲的是一个魔法盒子。\n这场表演有魔术。",
           "syllable": "ma-gic",
           "image": "media/BS-7A/images/magic.jpg",
           "audio_uk": "media/BS-7A/audio/magic-uk.mp3",
@@ -4393,8 +4431,8 @@
           "cn": [
             "云"
           ],
-          "example_en": "There are some white clouds in the sky.",
-          "example_cn": "天上有一些白云。",
+          "example_en": "There are some white clouds in the sky.\nThere are some white clouds in the sky.\nA cloud covers the sun.",
+          "example_cn": "天上有一些白云。\n天上有一些白云。\n一片云遮住了太阳。",
           "syllable": "cloud",
           "image": "media/BS-7A/images/cloud.jpg",
           "audio_uk": "media/BS-7A/audio/cloud-uk.mp3",
@@ -4419,8 +4457,8 @@
             "极好的",
             "了不起的"
           ],
-          "example_en": "What a fantastic idea!",
-          "example_cn": "多么棒的主意啊！",
+          "example_en": "What a fantastic idea!\nWhat a fantastic idea!\nThe view is fantastic.",
+          "example_cn": "多么棒的主意啊！\n多么棒的主意啊！\n景色太棒了。",
           "syllable": "fant-ast-ic",
           "image": "",
           "audio_uk": "media/BS-7A/audio/fantastic-uk.mp3",
@@ -4433,7 +4471,7 @@
           "ipa_us_source": "youdao",
           "form": "more fantastic::比较级\nmost fantastic::最高级",
           "collocation": "a fantastic day::极好的一天\nit's fantastic::太棒了",
-          "confusable": "fantasy::幻想（fantastic 是极好的）"
+          "confusable": "great::很棒（fantastic 语气更强）"
         },
         {
           "id": "BS-7A-u3-office",
@@ -4444,8 +4482,8 @@
           "cn": [
             "办公室"
           ],
-          "example_en": "My mother works in an office.",
-          "example_cn": "我妈妈在办公室工作。",
+          "example_en": "My mother works in an office.\nMy mum works in an office.\nThe office is on the third floor.",
+          "example_cn": "我妈妈在办公室工作。\n我妈妈在办公室工作。\n办公室在三楼。",
           "syllable": "of-fice",
           "image": "",
           "audio_uk": "media/BS-7A/audio/office-uk.mp3",
@@ -4469,8 +4507,8 @@
           "cn": [
             "邮局"
           ],
-          "example_en": "The post office is on Green Street.",
-          "example_cn": "邮局在格林街上。",
+          "example_en": "The post office is on Green Street.\nThe post office is on Green Street.\nI buy stamps at the post office.",
+          "example_cn": "邮局在格林街上。\n邮局在格林街上。\n我在邮局买邮票。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/post_office-uk.mp3",
@@ -4479,7 +4517,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "go to the post office::去邮局\nnear the post office::在邮局附近",
+          "confusable": "police station::派出所（post office 是寄信寄包裹的地方）"
         },
         {
           "id": "BS-7A-u3-of course",
@@ -4490,8 +4530,8 @@
           "cn": [
             "当然"
           ],
-          "example_en": "Of course you can come with us.",
-          "example_cn": "你当然可以和我们一起来。",
+          "example_en": "Of course you can come with us.\nOf course you can come with us.\nOf course, I will help you.",
+          "example_cn": "你当然可以和我们一起来。\n你当然可以和我们一起来。\n我当然会帮你。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/of_course-uk.mp3",
@@ -4500,7 +4540,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "of course not::当然不\nof course you can::你当然可以",
+          "confusable": "certainly::当然（意思接近）"
         },
         {
           "id": "BS-7A-u3-onto",
@@ -4511,8 +4553,8 @@
           "cn": [
             "到……上面"
           ],
-          "example_en": "Put the cup onto the table.",
-          "example_cn": "把杯子放到桌子上。",
+          "example_en": "Put the cup onto the table.\nPut the cup onto the table.\nThe cat jumps onto the bed.",
+          "example_cn": "把杯子放到桌子上。\n把杯子放到桌子上。\n猫跳到床上。",
           "syllable": "onto",
           "image": "",
           "audio_uk": "media/BS-7A/audio/onto-uk.mp3",
@@ -4524,7 +4566,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "jump onto the bed::跳到床上\nget onto the bus::上车",
-          "confusable": "onto::是一个词，表示到上面"
+          "confusable": "on::在……上（onto 强调动作放上去）"
         },
         {
           "id": "BS-7A-u3-road",
@@ -4536,8 +4578,8 @@
             "路",
             "道路"
           ],
-          "example_en": "Be careful when you cross the road.",
-          "example_cn": "过马路时要小心。",
+          "example_en": "Be careful when you cross the road.\nBe careful when you cross the road.\nThe road is long.",
+          "example_cn": "过马路时要小心。\n过马路时要小心。\n这条路很长。",
           "syllable": "road",
           "image": "",
           "audio_uk": "media/BS-7A/audio/road-uk.mp3",
@@ -4557,13 +4599,13 @@
           "word": "opposite",
           "ipa": "/ˈɒpəzɪt/",
           "ipa_us": "/ˈɑːpəzɪt/",
-          "pos": "prep./adj.",
+          "pos": "prep.",
           "cn": [
             "在……对面",
             "相反的"
           ],
-          "example_en": "The bank is opposite the school.",
-          "example_cn": "银行在学校对面。",
+          "example_en": "The bank is opposite the school.\nThe bank is opposite the school.\nHe sits opposite me.",
+          "example_cn": "银行在学校对面。\n银行在学校对面。\n他坐在我对面。",
           "syllable": "op-pos-ite",
           "image": "",
           "audio_uk": "media/BS-7A/audio/opposite-uk.mp3",
@@ -4587,8 +4629,8 @@
           "cn": [
             "车站"
           ],
-          "example_en": "We meet at the bus station.",
-          "example_cn": "我们在公交车站见面。",
+          "example_en": "We meet at the bus station.\nWe meet at the bus station.\nThe station is near our home.",
+          "example_cn": "我们在公交车站见面。\n我们在公交车站见面。\n车站在我家附近。",
           "syllable": "sta-tion",
           "image": "media/BS-7A/images/station.jpg",
           "audio_uk": "media/BS-7A/audio/station-uk.mp3",
@@ -4613,8 +4655,8 @@
             "派出所",
             "警察局"
           ],
-          "example_en": "The police station is near the park.",
-          "example_cn": "派出所离公园很近。",
+          "example_en": "The police station is near the park.\nThe police station is near the park.\nHe goes to the police station for help.",
+          "example_cn": "派出所离公园很近。\n派出所离公园很近。\n他去派出所求助。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/police_station-uk.mp3",
@@ -4623,20 +4665,22 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "go to the police station::去派出所\nnear the police station::在派出所附近",
+          "confusable": "post office::邮局（police station 是派出所）"
         },
         {
           "id": "BS-7A-u3-along",
           "word": "along",
           "ipa": "/əˈlɒŋ/",
           "ipa_us": "/əˈlɔːŋ/",
-          "pos": "prep./adv.",
+          "pos": "prep.",
           "cn": [
             "沿着",
             "向前"
           ],
-          "example_en": "Walk along this street and turn left.",
-          "example_cn": "沿着这条街走，然后向左转。",
+          "example_en": "Walk along this street and turn left.\nWalk along this street and turn left.\nWe walk along the river.",
+          "example_cn": "沿着这条街走，然后向左转。\n沿着这条街走，然后向左转。\n我们沿着河边走。",
           "syllable": "a-long",
           "image": "",
           "audio_uk": "media/BS-7A/audio/along-uk.mp3",
@@ -4655,13 +4699,13 @@
           "word": "past",
           "ipa": "/pɑːst/",
           "ipa_us": "/pæst/",
-          "pos": "prep./n.",
+          "pos": "prep.",
           "cn": [
             "经过",
             "过去"
           ],
-          "example_en": "Go past the bank and you will see it.",
-          "example_cn": "路过银行你就会看到它。",
+          "example_en": "Go past the bank and you will see it.\nYou see it when you pass the bank.\nIn the past, people wrote letters.",
+          "example_cn": "路过银行你就会看到它。\n路过银行你就会看到它。\n过去人们写信。",
           "syllable": "past",
           "image": "media/BS-7A/images/past.jpg",
           "audio_uk": "media/BS-7A/audio/past-uk.mp3",
@@ -4685,8 +4729,8 @@
           "cn": [
             "书店"
           ],
-          "example_en": "There is a bookshop near my home.",
-          "example_cn": "我家附近有一家书店。",
+          "example_en": "There is a bookshop near my home.\nThere is a bookshop near my home.\nI buy books in the bookshop.",
+          "example_cn": "我家附近有一家书店。\n我家附近有一家书店。\n我在书店买书。",
           "syllable": "book-shop",
           "image": "",
           "audio_uk": "media/BS-7A/audio/bookshop-uk.mp3",
@@ -4699,7 +4743,7 @@
           "ipa_us_source": "youdao",
           "form": "bookshops::复数",
           "collocation": "in the bookshop::在书店\na small bookshop::一家小书店",
-          "confusable": "bookstore::书店的美式说法"
+          "confusable": "library::图书馆（bookshop 是卖书的店）"
         },
         {
           "id": "BS-7A-u3-block",
@@ -4711,8 +4755,8 @@
             "街区",
             "一块（楼）"
           ],
-          "example_en": "Our school is two blocks away.",
-          "example_cn": "我们学校在两个街区之外。",
+          "example_en": "Our school is two blocks away.\nOur school is two blocks away.\nWalk one block and turn right.",
+          "example_cn": "我们学校在两个街区之外。\n我们学校在两个街区之外。\n走一个街区然后右转。",
           "syllable": "block",
           "image": "",
           "audio_uk": "media/BS-7A/audio/block-uk.mp3",
@@ -4737,8 +4781,8 @@
             "一排",
             "一排房子"
           ],
-          "example_en": "They live in the third row of houses.",
-          "example_cn": "他们住在第三排房子里。",
+          "example_en": "They live in the third row of houses.\nThey live in the third row of houses.\nWe sit in the first row.",
+          "example_cn": "他们住在第三排房子里。\n他们住在第三排房子里。\n我们坐在第一排。",
           "syllable": "row",
           "image": "media/BS-7A/images/row.jpg",
           "audio_uk": "media/BS-7A/audio/row-uk.mp3",
@@ -4762,8 +4806,8 @@
           "cn": [
             "形状"
           ],
-          "example_en": "The cake is in the shape of a heart.",
-          "example_cn": "这个蛋糕是心形的。",
+          "example_en": "The cake is in the shape of a heart.\nThe cake is in the shape of a heart.\nWhat shape is it?",
+          "example_cn": "这个蛋糕是心形的。\n这个蛋糕是心形的。\n它是什么形状？",
           "syllable": "shape",
           "image": "",
           "audio_uk": "media/BS-7A/audio/shape-uk.mp3",
@@ -4793,8 +4837,8 @@
           "cn": [
             "练习"
           ],
-          "example_en": "She practises the piano every day.",
-          "example_cn": "她每天练钢琴。",
+          "example_en": "She practises the piano every day.\nShe practises the piano every day.\nWe practise speaking English.",
+          "example_cn": "她每天练钢琴。\n她每天练钢琴。\n我们练习说英语。",
           "syllable": "prac-tise",
           "image": "",
           "audio_uk": "media/BS-7A/audio/practise-uk.mp3",
@@ -4807,7 +4851,7 @@
           "ipa_us_source": "youdao",
           "form": "practises::三单\npractised::过去式\npractising::现在分词",
           "collocation": "practise the guitar::练吉他\npractise every day::每天练习",
-          "confusable": "practice::美式写法，英式名词也用它"
+          "confusable": "practice::练习（英式动词写 practise，名词写 practice）"
         },
         {
           "id": "BS-7A-u4-guitar",
@@ -4818,8 +4862,8 @@
           "cn": [
             "吉他"
           ],
-          "example_en": "He can play the guitar.",
-          "example_cn": "他会弹吉他。",
+          "example_en": "He can play the guitar.\nHe can play the guitar.\nMy guitar is in my room.",
+          "example_cn": "他会弹吉他。\n他会弹吉他。\n我的吉他在我房间里。",
           "syllable": "gui-tar",
           "image": "",
           "audio_uk": "media/BS-7A/audio/guitar-uk.mp3",
@@ -4843,8 +4887,8 @@
           "cn": [
             "感兴趣的"
           ],
-          "example_en": "I am interested in science.",
-          "example_cn": "我对科学感兴趣。",
+          "example_en": "I am interested in science.\nI am interested in science.\nShe looks interested in the story.",
+          "example_cn": "我对科学感兴趣。\n我对科学感兴趣。\n她看起来对这个故事很感兴趣。",
           "syllable": "in-ter-ested",
           "image": "",
           "audio_uk": "media/BS-7A/audio/interested-uk.mp3",
@@ -4857,7 +4901,7 @@
           "ipa_us_source": "youdao",
           "form": "more interested::比较级\nmost interested::最高级",
           "collocation": "be interested in music::对音乐感兴趣\nan interested look::感兴趣的神情",
-          "confusable": "interesting::有趣的（说事物）"
+          "confusable": "interesting::有趣的（interested 说人的感受）"
         },
         {
           "id": "BS-7A-u4-be interested in",
@@ -4868,8 +4912,8 @@
           "cn": [
             "对……感兴趣"
           ],
-          "example_en": "She is interested in learning Chinese.",
-          "example_cn": "她对学中文感兴趣。",
+          "example_en": "She is interested in learning Chinese.\nShe is interested in learning Chinese.\nHe is interested in music.",
+          "example_cn": "她对学中文感兴趣。\n她对学中文感兴趣。\n他对音乐感兴趣。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/be_interested_in-uk.mp3",
@@ -4878,7 +4922,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "be interested in Chinese::对中文感兴趣\nbe interested in music::对音乐感兴趣",
+          "confusable": "be good at::擅长（be interested in 是有兴趣）"
         },
         {
           "id": "BS-7A-u4-crazy",
@@ -4890,8 +4936,8 @@
             "狂热的",
             "疯狂的"
           ],
-          "example_en": "My brother is crazy about football.",
-          "example_cn": "我弟弟对足球非常狂热。",
+          "example_en": "My brother is crazy about football.\nMy brother is crazy about football.\nDon't be crazy like that.",
+          "example_cn": "我弟弟对足球非常狂热。\n我弟弟对足球非常狂热。\n别那样疯。",
           "syllable": "cra-zy",
           "image": "",
           "audio_uk": "media/BS-7A/audio/crazy-uk.mp3",
@@ -4915,8 +4961,8 @@
           "cn": [
             "对……着迷"
           ],
-          "example_en": "They are crazy about pop music.",
-          "example_cn": "他们对流行音乐着迷。",
+          "example_en": "They are crazy about pop music.\nThey are crazy about pop music.\nMy sister is crazy about dogs.",
+          "example_cn": "他们对流行音乐着迷。\n他们对流行音乐着迷。\n我妹妹特别喜欢狗。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/be_crazy_about-uk.mp3",
@@ -4925,7 +4971,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "be crazy about pop music::对流行音乐着迷\nbe crazy about football::为足球疯狂",
+          "confusable": "be interested in::感兴趣（be crazy about 程度更强）"
         },
         {
           "id": "BS-7A-u4-future",
@@ -4937,8 +4985,8 @@
             "未来",
             "将来"
           ],
-          "example_en": "I want to be a doctor in the future.",
-          "example_cn": "我将来想当医生。",
+          "example_en": "I want to be a doctor in the future.\nI want to be a doctor in the future.\nIn the future, I will travel a lot.",
+          "example_cn": "我将来想当医生。\n我将来想当医生。\n将来我要多去旅行。",
           "syllable": "fu-ture",
           "image": "",
           "audio_uk": "media/BS-7A/audio/future-uk.mp3",
@@ -4962,8 +5010,8 @@
           "cn": [
             "滑冰"
           ],
-          "example_en": "We ice-skate on the lake in winter.",
-          "example_cn": "冬天我们在湖上滑冰。",
+          "example_en": "We ice-skate on the lake in winter.\nWe ice-skate on the lake in winter.\nShe learns to ice-skate.",
+          "example_cn": "冬天我们在湖上滑冰。\n冬天我们在湖上滑冰。\n她学滑冰。",
           "syllable": "ice-skate",
           "image": "",
           "audio_uk": "media/BS-7A/audio/ice_skate-uk.mp3",
@@ -4983,13 +5031,13 @@
           "word": "ski",
           "ipa": "/skiː/",
           "ipa_us": "/skiː/",
-          "pos": "v./n.",
+          "pos": "v.",
           "cn": [
             "滑雪",
             "滑雪板"
           ],
-          "example_en": "They go to Harbin to ski.",
-          "example_cn": "他们去哈尔滨滑雪。",
+          "example_en": "They go to Harbin to ski.\nThey go to Harbin to ski.\nWe ski on the mountain.",
+          "example_cn": "他们去哈尔滨滑雪。\n他们去哈尔滨滑雪。\n我们在山上滑雪。",
           "syllable": "ski",
           "image": "",
           "audio_uk": "media/BS-7A/audio/ski-uk.mp3",
@@ -5002,7 +5050,7 @@
           "ipa_us_source": "youdao",
           "form": "skis::复数\nskis::三单\nskied::过去式\nskiing::现在分词",
           "collocation": "ski in the mountains::在山里滑雪\na pair of skis::一副滑雪板",
-          "confusable": "ski::既指滑雪也指滑雪板"
+          "confusable": "skate::滑冰（ski 是滑雪）"
         },
         {
           "id": "BS-7A-u4-swimmer",
@@ -5014,8 +5062,8 @@
             "游泳者",
             "游泳运动员"
           ],
-          "example_en": "She is a very good swimmer.",
-          "example_cn": "她是一位很好的游泳者。",
+          "example_en": "She is a very good swimmer.\nShe is a good swimmer.\nThe swimmer wins the race.",
+          "example_cn": "她是一位很好的游泳者。\n她游泳游得很好。\n这位游泳选手赢了比赛。",
           "syllable": "swim-mer",
           "image": "",
           "audio_uk": "media/BS-7A/audio/swimmer-uk.mp3",
@@ -5040,8 +5088,8 @@
             "作家",
             "作者"
           ],
-          "example_en": "Lu Xun is a famous writer.",
-          "example_cn": "鲁迅是一位著名的作家。",
+          "example_en": "Lu Xun is a famous writer.\nLu Xun is a famous writer.\nShe wants to be a writer.",
+          "example_cn": "鲁迅是一位著名的作家。\n鲁迅是位著名作家。\n她想当作家。",
           "syllable": "writ-er",
           "image": "",
           "audio_uk": "media/BS-7A/audio/writer-uk.mp3",
@@ -5066,8 +5114,8 @@
             "艺术家",
             "画家"
           ],
-          "example_en": "The artist draws beautiful pictures.",
-          "example_cn": "这位艺术家画漂亮的画。",
+          "example_en": "The artist draws beautiful pictures.\nThe artist paints beautiful pictures.\nHe is a young artist.",
+          "example_cn": "这位艺术家画漂亮的画。\n这位艺术家画漂亮的画。\n他是个年轻艺术家。",
           "syllable": "art-ist",
           "image": "",
           "audio_uk": "media/BS-7A/audio/artist-uk.mp3",
@@ -5091,8 +5139,8 @@
           "cn": [
             "科学家"
           ],
-          "example_en": "Yuan Longping was a great scientist.",
-          "example_cn": "袁隆平是一位伟大的科学家。",
+          "example_en": "Yuan Longping was a great scientist.\nYuan Longping is a great scientist.\nThe scientist works hard.",
+          "example_cn": "袁隆平是一位伟大的科学家。\n袁隆平是位伟大的科学家。\n这位科学家工作很努力。",
           "syllable": "sci-ent-ist",
           "image": "",
           "audio_uk": "media/BS-7A/audio/scientist-uk.mp3",
@@ -5116,8 +5164,8 @@
           "cn": [
             "音乐家"
           ],
-          "example_en": "He wants to be a musician.",
-          "example_cn": "他想成为一名音乐家。",
+          "example_en": "He wants to be a musician.\nHe wants to be a musician.\nThe musician plays the violin.",
+          "example_cn": "他想成为一名音乐家。\n他想当音乐家。\n这位音乐家拉小提琴。",
           "syllable": "mu-si-cian",
           "image": "",
           "audio_uk": "media/BS-7A/audio/musician-uk.mp3",
@@ -5141,8 +5189,8 @@
           "cn": [
             "歌手"
           ],
-          "example_en": "The singer has a beautiful voice.",
-          "example_cn": "这位歌手的嗓音很美。",
+          "example_en": "The singer has a beautiful voice.\nThe singer has a beautiful voice.\nShe is my favourite singer.",
+          "example_cn": "这位歌手的嗓音很美。\n这位歌手嗓音很美。\n她是我最喜欢的歌手。",
           "syllable": "sing-er",
           "image": "media/BS-7A/images/singer.jpg",
           "audio_uk": "media/BS-7A/audio/singer-uk.mp3",
@@ -5166,8 +5214,8 @@
           "cn": [
             "精力充沛的"
           ],
-          "example_en": "Children are usually energetic.",
-          "example_cn": "孩子们通常精力充沛。",
+          "example_en": "Children are usually energetic.\nKids are usually energetic.\nHe is energetic in the morning.",
+          "example_cn": "孩子们通常精力充沛。\n孩子们通常精力充沛。\n他早上精神很好。",
           "syllable": "en-er-get-ic",
           "image": "",
           "audio_uk": "media/BS-7A/audio/energetic-uk.mp3",
@@ -5180,7 +5228,7 @@
           "ipa_us_source": "youdao",
           "form": "more energetic::比较级\nmost energetic::最高级",
           "collocation": "an energetic boy::一个精力充沛的男孩\nfeel energetic::觉得有劲",
-          "confusable": "energy::能量（energetic 是精力充沛的）"
+          "confusable": "energy::精力（energetic 是形容词）"
         },
         {
           "id": "BS-7A-u4-hope",
@@ -5191,8 +5239,8 @@
           "cn": [
             "希望"
           ],
-          "example_en": "I hope you have a good trip.",
-          "example_cn": "希望你旅途愉快。",
+          "example_en": "I hope you have a good trip.\nI hope you have a good trip.\nWe hope to see you soon.",
+          "example_cn": "希望你旅途愉快。\n希望你旅途愉快。\n我们希望不久见到你。",
           "syllable": "hope",
           "image": "",
           "audio_uk": "media/BS-7A/audio/hope-uk.mp3",
@@ -5216,8 +5264,8 @@
           "cn": [
             "奥运会的"
           ],
-          "example_en": "She is an Olympic swimmer.",
-          "example_cn": "她是一名奥运会游泳运动员。",
+          "example_en": "She is an Olympic swimmer.\nShe is an Olympic swimmer.\nWe watch the Olympic Games.",
+          "example_cn": "她是一名奥运会游泳运动员。\n她是一名奥运会游泳运动员。\n我们看奥运会。",
           "syllable": "O-lym-pic",
           "image": "",
           "audio_uk": "media/BS-7A/audio/olympic-uk.mp3",
@@ -5241,8 +5289,8 @@
             "令人惊奇的",
             "了不起的"
           ],
-          "example_en": "The show was amazing.",
-          "example_cn": "这场演出令人惊叹。",
+          "example_en": "The show was amazing.\nThe show is amazing.\nWhat an amazing view!",
+          "example_cn": "这场演出令人惊叹。\n这场演出令人惊叹。\n多惊人的景色啊！",
           "syllable": "amaz-ing",
           "image": "",
           "audio_uk": "media/BS-7A/audio/amazing-uk.mp3",
@@ -5255,7 +5303,7 @@
           "ipa_us_source": "youdao",
           "form": "more amazing::比较级\nmost amazing::最高级",
           "collocation": "an amazing view::令人惊叹的景色\nit's amazing::太棒了",
-          "confusable": "amazed::感到惊讶的（说人）"
+          "confusable": "amazed::感到惊奇的（amazing 形容事物）"
         },
         {
           "id": "BS-7A-u4-voice",
@@ -5267,8 +5315,8 @@
             "嗓音",
             "声音"
           ],
-          "example_en": "Please speak in a low voice.",
-          "example_cn": "请小声说话。",
+          "example_en": "Please speak in a low voice.\nPlease speak in a low voice.\nShe has a sweet voice.",
+          "example_cn": "请小声说话。\n请小声说话。\n她的嗓音很甜。",
           "syllable": "voice",
           "image": "",
           "audio_uk": "media/BS-7A/audio/voice-uk.mp3",
@@ -5281,7 +5329,7 @@
           "ipa_us_source": "youdao",
           "form": "voices::复数",
           "collocation": "a sweet voice::甜美的嗓音\nin a low voice::低声地",
-          "confusable": "sound::声音（voice 是人声）"
+          "confusable": "sound::声音（voice 指人的嗓音）"
         },
         {
           "id": "BS-7A-u4-relaxed",
@@ -5292,8 +5340,8 @@
           "cn": [
             "放松的"
           ],
-          "example_en": "I feel relaxed after running.",
-          "example_cn": "跑步后我感到很放松。",
+          "example_en": "I feel relaxed after running.\nI feel relaxed after running.\nHe looks relaxed on the sofa.",
+          "example_cn": "跑步后我感到很放松。\n跑步后我感到很放松。\n他躺在沙发上看起来很放松。",
           "syllable": "re-laxed",
           "image": "",
           "audio_uk": "media/BS-7A/audio/relaxed-uk.mp3",
@@ -5306,7 +5354,7 @@
           "ipa_us_source": "youdao",
           "form": "more relaxed::比较级\nmost relaxed::最高级",
           "collocation": "feel relaxed::觉得放松\na relaxed smile::放松的微笑",
-          "confusable": "relax::放松（relaxed 是放松的）"
+          "confusable": "relaxing::令人放松的（relaxed 说人的感受）"
         },
         {
           "id": "BS-7A-u4-curious",
@@ -5317,8 +5365,8 @@
           "cn": [
             "好奇的"
           ],
-          "example_en": "Children are curious about the world.",
-          "example_cn": "孩子们对世界充满好奇。",
+          "example_en": "Children are curious about the world.\nKids are curious about the world.\nA curious cat looks at the box.",
+          "example_cn": "孩子们对世界充满好奇。\n孩子们对世界充满好奇。\n一只好奇的猫盯着箱子。",
           "syllable": "curi-ous",
           "image": "",
           "audio_uk": "media/BS-7A/audio/curious-uk.mp3",
@@ -5343,8 +5391,8 @@
             "尤其",
             "特别"
           ],
-          "example_en": "I like fruit, especially apples.",
-          "example_cn": "我喜欢水果，尤其是苹果。",
+          "example_en": "I like fruit, especially apples.\nI like fruit, especially apples.\nIt is hot here, especially at noon.",
+          "example_cn": "我喜欢水果，尤其是苹果。\n我喜欢水果，尤其是苹果。\n这里很热，尤其是中午。",
           "syllable": "es-pe-cially",
           "image": "",
           "audio_uk": "media/BS-7A/audio/especially-uk.mp3",
@@ -5356,7 +5404,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "especially in summer::尤其在夏天\nespecially you::尤其是你",
-          "confusable": "special::特别的（especially 是尤其）"
+          "confusable": "special::特别的（especially 是副词，表示「尤其」）"
         },
         {
           "id": "BS-7A-u4-nature",
@@ -5368,8 +5416,8 @@
             "自然",
             "本性"
           ],
-          "example_en": "We should protect nature.",
-          "example_cn": "我们应该保护自然。",
+          "example_en": "We should protect nature.\nWe should protect nature.\nNature is beautiful in spring.",
+          "example_cn": "我们应该保护自然。\n我们应该保护自然。\n春天的自然是美的。",
           "syllable": "na-ture",
           "image": "",
           "audio_uk": "media/BS-7A/audio/nature-uk.mp3",
@@ -5394,8 +5442,8 @@
             "加入",
             "参加"
           ],
-          "example_en": "Would you like to join us?",
-          "example_cn": "你愿意加入我们吗？",
+          "example_en": "Would you like to join us?\nWould you like to join us?\nHe joins the chess club.",
+          "example_cn": "你愿意加入我们吗？\n你愿意加入我们吗？\n他加入了棋类社团。",
           "syllable": "join",
           "image": "",
           "audio_uk": "media/BS-7A/audio/join-uk.mp3",
@@ -5420,8 +5468,8 @@
             "戏剧",
             "戏剧表演"
           ],
-          "example_en": "She is in the school drama club.",
-          "example_cn": "她在学校戏剧社。",
+          "example_en": "She is in the school drama club.\nShe is in the school drama club.\nWe watch a drama on TV.",
+          "example_cn": "她在学校戏剧社。\n她在学校戏剧社。\n我们在电视上看一出话剧。",
           "syllable": "dra-ma",
           "image": "",
           "audio_uk": "media/BS-7A/audio/drama-uk.mp3",
@@ -5445,8 +5493,8 @@
           "cn": [
             "龙"
           ],
-          "example_en": "People dance with a dragon at the festival.",
-          "example_cn": "节日里人们舞龙。",
+          "example_en": "People dance with a dragon at the festival.\nPeople dance the dragon at the festival.\nThe dragon is a long paper toy.",
+          "example_cn": "节日里人们舞龙。\n节日里人们舞龙。\n这条龙是长长的纸做的。",
           "syllable": "dra-gon",
           "image": "",
           "audio_uk": "media/BS-7A/audio/dragon-uk.mp3",
@@ -5466,13 +5514,13 @@
           "word": "matter",
           "ipa": "/ˈmætə(r)/",
           "ipa_us": "/ˈmætər/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "事情",
             "要紧"
           ],
-          "example_en": "It doesn't matter. Try again.",
-          "example_cn": "没关系，再试一次。",
+          "example_en": "It doesn't matter. Try again.\nIt doesn't matter. Try again.\nThis is a matter of time.",
+          "example_cn": "没关系，再试一次。\n没关系，再试一次。\n这只是时间问题。",
           "syllable": "mat-ter",
           "image": "",
           "audio_uk": "media/BS-7A/audio/matter-uk.mp3",
@@ -5497,8 +5545,8 @@
             "残疾",
             "缺陷"
           ],
-          "example_en": "He never gives up because of his disability.",
-          "example_cn": "他从不因为残疾而放弃。",
+          "example_en": "He never gives up because of his disability.\nHe never gives up because of his disability.\nWe should help people with disability.",
+          "example_cn": "他从不因为残疾而放弃。\n他从不因为残疾而放弃。\n我们应该帮助身有残疾的人。",
           "syllable": "dis-ab-il-ity",
           "image": "",
           "audio_uk": "media/BS-7A/audio/disability-uk.mp3",
@@ -5511,20 +5559,20 @@
           "ipa_us_source": "youdao",
           "form": "disabilities::复数",
           "collocation": "people with a disability::有残疾的人\na physical disability::身体残疾",
-          "confusable": "disabled::残疾的（disability 是残疾）"
+          "confusable": "disabled::有残疾的（disability 是名词）"
         },
         {
           "id": "BS-7A-u4-type",
           "word": "type",
           "ipa": "/taɪp/",
           "ipa_us": "/taɪp/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "类型",
             "打字"
           ],
-          "example_en": "What type of music do you like?",
-          "example_cn": "你喜欢哪种类型的音乐？",
+          "example_en": "What type of music do you like?\nWhat type of music do you like?\nHe types very fast.",
+          "example_cn": "你喜欢哪种类型的音乐？\n你喜欢哪种类型的音乐？\n他打字很快。",
           "syllable": "type",
           "image": "",
           "audio_uk": "media/BS-7A/audio/type-uk.mp3",
@@ -5548,8 +5596,8 @@
           "cn": [
             "语言"
           ],
-          "example_en": "English is a useful language.",
-          "example_cn": "英语是一门有用的语言。",
+          "example_en": "English is a useful language.\nEnglish is a useful language.\nShe can speak three languages.",
+          "example_cn": "英语是一门有用的语言。\n英语是一门有用的语言。\n她会说三种语言。",
           "syllable": "lan-guage",
           "image": "",
           "audio_uk": "media/BS-7A/audio/language-uk.mp3",
@@ -5574,8 +5622,8 @@
             "仍然",
             "还"
           ],
-          "example_en": "He is still working at ten o'clock.",
-          "example_cn": "他十点了还在工作。",
+          "example_en": "He is still working at ten o'clock.\nHe is still working at ten.\nShe still lives there.",
+          "example_cn": "他十点了还在工作。\n他十点了还在工作。\n她还住在那儿。",
           "syllable": "still",
           "image": "",
           "audio_uk": "media/BS-7A/audio/still-uk.mp3",
@@ -5599,8 +5647,8 @@
             "设法做到",
             "管理"
           ],
-          "example_en": "She manages to finish the work on time.",
-          "example_cn": "她设法按时完成了工作。",
+          "example_en": "She manages to finish the work on time.\nShe manages to finish the work on time.\nHe manages the shop.",
+          "example_cn": "她设法按时完成了工作。\n她设法按时完成了工作。\n他管理这家店。",
           "syllable": "man-age",
           "image": "",
           "audio_uk": "media/BS-7A/audio/manage-uk.mp3",
@@ -5620,13 +5668,13 @@
           "word": "own",
           "ipa": "/əʊn/",
           "ipa_us": "/oʊn/",
-          "pos": "adj./v.",
+          "pos": "adj.",
           "cn": [
             "自己的",
             "拥有"
           ],
-          "example_en": "I have my own room.",
-          "example_cn": "我有自己的房间。",
+          "example_en": "I have my own room.\nI have my own room.\nShe has her own bike.",
+          "example_cn": "我有自己的房间。\n我有自己的房间。\n她有自己的自行车。",
           "syllable": "own",
           "image": "",
           "audio_uk": "media/BS-7A/audio/own-uk.mp3",
@@ -5651,8 +5699,8 @@
             "独自",
             "靠自己"
           ],
-          "example_en": "He finished the work on his own.",
-          "example_cn": "他独自完成了这项工作。",
+          "example_en": "He finished the work on his own.\nHe finishes the work on his own.\nShe lives on her own.",
+          "example_cn": "他独自完成了这项工作。\n他独自完成了这项工作。\n她一个人住。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/on_one_s_own-uk.mp3",
@@ -5661,7 +5709,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "finish it on one's own::独自完成\nlive on one's own::独自生活",
+          "confusable": "by oneself::独自（意思接近）"
         },
         {
           "id": "BS-7A-u4-songwriter",
@@ -5672,8 +5722,8 @@
           "cn": [
             "词曲作者"
           ],
-          "example_en": "The songwriter wrote many famous songs.",
-          "example_cn": "这位词曲作者写了很多名曲。",
+          "example_en": "The songwriter wrote many famous songs.\nThe songwriter writes many famous songs.\nHe is a young songwriter.",
+          "example_cn": "这位词曲作者写了很多名曲。\n这位词曲作者写了很多名曲。\n他是个年轻的词曲作者。",
           "syllable": "song-writer",
           "image": "",
           "audio_uk": "media/BS-7A/audio/songwriter-uk.mp3",
@@ -5693,14 +5743,14 @@
           "word": "key",
           "ipa": "/kiː/",
           "ipa_us": "/kiː/",
-          "pos": "n./adj.",
+          "pos": "n.",
           "cn": [
             "钥匙",
             "关键",
             "关键的"
           ],
-          "example_en": "I can't find my key.",
-          "example_cn": "我找不到我的钥匙。",
+          "example_en": "I can't find my key.\nI can't find my keys.\nThis is the key to the door.",
+          "example_cn": "我找不到我的钥匙。\n我找不到我的钥匙。\n这是开门的钥匙。",
           "syllable": "key",
           "image": "",
           "audio_uk": "media/BS-7A/audio/key-uk.mp3",
@@ -5720,13 +5770,13 @@
           "word": "each",
           "ipa": "/iːtʃ/",
           "ipa_us": "/iːtʃ/",
-          "pos": "pron./adj.",
+          "pos": "pron.",
           "cn": [
             "每个",
             "各自"
           ],
-          "example_en": "Each student has a book.",
-          "example_cn": "每个学生都有一本书。",
+          "example_en": "Each student has a book.\nEach student has a book.\nEach of them gets a card.",
+          "example_cn": "每个学生都有一本书。\n每个学生都有一本书。\n他们每人得到一张卡片。",
           "syllable": "each",
           "image": "",
           "audio_uk": "media/BS-7A/audio/each-uk.mp3",
@@ -5745,13 +5795,13 @@
           "word": "other",
           "ipa": "/ˈʌðə(r)/",
           "ipa_us": "/ˈʌðər/",
-          "pos": "pron./adj.",
+          "pos": "pron.",
           "cn": [
             "其他的",
             "另一个"
           ],
-          "example_en": "Where are the other students?",
-          "example_cn": "其他学生在哪里？",
+          "example_en": "Where are the other students?\nWhere are the other students?\nGive me the other one, please.",
+          "example_cn": "其他学生在哪里？\n其他学生在哪里？\n请给我另一个。",
           "syllable": "oth-er",
           "image": "",
           "audio_uk": "media/BS-7A/audio/other-uk.mp3",
@@ -5775,8 +5825,8 @@
             "互相",
             "彼此"
           ],
-          "example_en": "We should help each other.",
-          "example_cn": "我们应该互相帮助。",
+          "example_en": "We should help each other.\nWe should help each other.\nThey learn from each other.",
+          "example_cn": "我们应该互相帮助。\n我们应该互相帮助。\n他们互相学习。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/each_other-uk.mp3",
@@ -5785,7 +5835,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "help each other::互相帮助\nlearn from each other::互相学习",
+          "confusable": "ourselves::我们自己（each other 是彼此）"
         },
         {
           "id": "BS-7A-u4-all over",
@@ -5797,8 +5849,8 @@
             "遍及",
             "到处"
           ],
-          "example_en": "People all over the world love music.",
-          "example_cn": "全世界的人都喜欢音乐。",
+          "example_en": "People all over the world love music.\nPeople all over the world like music.\nWe look for the cat all over the house.",
+          "example_cn": "全世界的人都喜欢音乐。\n全世界的人都喜欢音乐。\n我们满屋子找那只猫。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/all_over-uk.mp3",
@@ -5807,20 +5859,22 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "all over the world::全世界\nall over the city::全城",
+          "confusable": "over::在……之上（all over 是到处、遍及）"
         },
         {
           "id": "BS-7A-u4-record",
           "word": "record",
           "ipa": "/ˈrekɔːd; rɪˈkɔːd/",
           "ipa_us": "/ˈrekərd; rɪˈkɔːrd/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "记录",
             "录制"
           ],
-          "example_en": "He broke the world record.",
-          "example_cn": "他打破了世界纪录。",
+          "example_en": "He broke the world record.\nHe breaks the world record.\nShe holds the school record.",
+          "example_cn": "他打破了世界纪录。\n他打破了世界纪录。\n她保持着学校的纪录。",
           "syllable": "re-cord",
           "image": "",
           "audio_uk": "media/BS-7A/audio/record-uk.mp3",
@@ -5845,8 +5899,8 @@
             "获胜者",
             "优胜者"
           ],
-          "example_en": "The winner gets a gold medal.",
-          "example_cn": "获胜者得到一枚金牌。",
+          "example_en": "The winner gets a gold medal.\nThe winner gets a gold medal.\nShe is the winner of the race.",
+          "example_cn": "获胜者得到一枚金牌。\n获胜者得到一枚金牌。\n她是这场比赛的获胜者。",
           "syllable": "win-ner",
           "image": "",
           "audio_uk": "media/BS-7A/audio/winner-uk.mp3",
@@ -5871,8 +5925,8 @@
             "天赋",
             "才艺"
           ],
-          "example_en": "She has a talent for singing.",
-          "example_cn": "她有唱歌的天赋。",
+          "example_en": "She has a talent for singing.\nShe has a talent for singing.\nHe shows his talent in the show.",
+          "example_cn": "她有唱歌的天赋。\n她有唱歌的天赋。\n他在表演中展示了才华。",
           "syllable": "tal-ent",
           "image": "",
           "audio_uk": "media/BS-7A/audio/talent-uk.mp3",
@@ -5896,8 +5950,8 @@
           "cn": [
             "他自己"
           ],
-          "example_en": "He made the model plane himself.",
-          "example_cn": "他自己做了这架模型飞机。",
+          "example_en": "He made the model plane himself.\nHe makes the model plane himself.\nHe hurt himself in the game.",
+          "example_cn": "他自己做了这架模型飞机。\n他自己做了这架模型飞机。\n他在比赛中伤到了自己。",
           "syllable": "him-self",
           "image": "",
           "audio_uk": "media/BS-7A/audio/himself-uk.mp3",
@@ -5909,7 +5963,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "he did it himself::他自己做的\nby himself::独自",
-          "confusable": "his::他的（himself 是他自己）"
+          "confusable": "him::他（himself 强调「他自己」）"
         },
         {
           "id": "BS-7A-u4-just",
@@ -5921,8 +5975,8 @@
             "只是",
             "刚刚"
           ],
-          "example_en": "I just want to help.",
-          "example_cn": "我只是想帮忙。",
+          "example_en": "I just want to help.\nI just want to help.\nHe just came back.",
+          "example_cn": "我只是想帮忙。\n我只是想帮忙。\n他刚回来。",
           "syllable": "just",
           "image": "",
           "audio_uk": "media/BS-7A/audio/just-uk.mp3",
@@ -5946,8 +6000,8 @@
             "努力",
             "尝试"
           ],
-          "example_en": "Success comes from hard effort.",
-          "example_cn": "成功来自艰苦的努力。",
+          "example_en": "Success comes from hard effort.\nSuccess comes from hard effort.\nHe makes an effort to learn English.",
+          "example_cn": "成功来自艰苦的努力。\n成功来自艰苦的努力。\n他努力学英语。",
           "syllable": "ef-fort",
           "image": "",
           "audio_uk": "media/BS-7A/audio/effort-uk.mp3",
@@ -5972,8 +6026,8 @@
             "申请",
             "申请表"
           ],
-          "example_en": "Please fill in the application form.",
-          "example_cn": "请填写申请表。",
+          "example_en": "Please fill in the application form.\nPlease fill in the application form.\nI send my application by email.",
+          "example_cn": "请填写申请表。\n请填写申请表。\n我用邮件提交申请。",
           "syllable": "ap-plic-a-tion",
           "image": "",
           "audio_uk": "media/BS-7A/audio/application-uk.mp3",
@@ -5998,8 +6052,8 @@
             "节日",
             "音乐节"
           ],
-          "example_en": "The Spring Festival is coming.",
-          "example_cn": "春节就要到了。",
+          "example_en": "The Spring Festival is coming.\nThe Spring Festival is coming.\nWe have a music festival at school.",
+          "example_cn": "春节就要到了。\n春节就要到了。\n我们学校有一个音乐节。",
           "syllable": "fest-iv-al",
           "image": "",
           "audio_uk": "media/BS-7A/audio/festival-uk.mp3",
@@ -6019,13 +6073,13 @@
           "word": "volunteer",
           "ipa": "/ˌvɒlənˈtɪə(r)/",
           "ipa_us": "/ˌvɑːlənˈtɪr/",
-          "pos": "n./v.",
+          "pos": "n.",
           "cn": [
             "志愿者",
             "自愿做"
           ],
-          "example_en": "She works as a volunteer in the library.",
-          "example_cn": "她在图书馆当志愿者。",
+          "example_en": "She works as a volunteer in the library.\nShe is a volunteer in the library.\nThey volunteer to clean the park.",
+          "example_cn": "她在图书馆当志愿者。\n她在图书馆当志愿者。\n他们自愿去打扫公园。",
           "syllable": "vol-un-teer",
           "image": "",
           "audio_uk": "media/BS-7A/audio/volunteer-uk.mp3",
@@ -6050,8 +6104,8 @@
             "年级",
             "成绩"
           ],
-          "example_en": "I am in Grade Seven.",
-          "example_cn": "我在七年级。",
+          "example_en": "I am in Grade Seven.\nI am in Grade Seven.\nHe gets a good grade in maths.",
+          "example_cn": "我在七年级。\n我在七年级。\n他数学成绩很好。",
           "syllable": "grade",
           "image": "",
           "audio_uk": "media/BS-7A/audio/grade-uk.mp3",
@@ -6076,8 +6130,8 @@
             "个性",
             "性格"
           ],
-          "example_en": "She has a warm personality.",
-          "example_cn": "她性格热情。",
+          "example_en": "She has a warm personality.\nShe has a warm personality.\nHis personality is quiet.",
+          "example_cn": "她性格热情。\n她性格热情。\n他的性格很文静。",
           "syllable": "per-son-al-ity",
           "image": "",
           "audio_uk": "media/BS-7A/audio/personality-uk.mp3",
@@ -6101,8 +6155,8 @@
           "cn": [
             "有创造力的"
           ],
-          "example_en": "He is a creative student.",
-          "example_cn": "他是个有创造力的学生。",
+          "example_en": "He is a creative student.\nHe is a creative student.\nWe do creative work in art class.",
+          "example_cn": "他是个有创造力的学生。\n他是个有创造力的学生。\n我们在美术课上做有创意的作品。",
           "syllable": "cre-at-ive",
           "image": "",
           "audio_uk": "media/BS-7A/audio/creative-uk.mp3",
@@ -6126,8 +6180,8 @@
           "cn": [
             "团队合作"
           ],
-          "example_en": "Teamwork makes us stronger.",
-          "example_cn": "团队合作让我们更强大。",
+          "example_en": "Teamwork makes us stronger.\nTeamwork makes us stronger.\nGood teamwork helps us win.",
+          "example_cn": "团队合作让我们更强大。\n团队合作让我们更强大。\n良好的合作帮我们赢。",
           "syllable": "team-work",
           "image": "",
           "audio_uk": "media/BS-7A/audio/teamwork-uk.mp3",
@@ -6140,7 +6194,7 @@
           "ipa_us_source": "youdao",
           "form": "teamworks::复数",
           "collocation": "good teamwork::良好的团队合作\nteamwork matters::团队合作很重要",
-          "confusable": "team::团队（teamwork 是合作）"
+          "confusable": "team::队（teamwork 是合作这件事）"
         },
         {
           "id": "BS-7A-u4-apply",
@@ -6152,8 +6206,8 @@
             "申请",
             "应用"
           ],
-          "example_en": "You can apply for the club online.",
-          "example_cn": "你可以在网上申请加入这个社团。",
+          "example_en": "You can apply for the club online.\nYou can apply to join the club online.\nI apply for the job.",
+          "example_cn": "你可以在网上申请加入这个社团。\n你可以在网上申请加入这个社团。\n我申请这份工作。",
           "syllable": "ap-ply",
           "image": "",
           "audio_uk": "media/BS-7A/audio/apply-uk.mp3",
@@ -6173,13 +6227,13 @@
           "word": "as",
           "ipa": "/æz/",
           "ipa_us": "/æz; əz/",
-          "pos": "prep./conj.",
+          "pos": "prep.",
           "cn": [
             "作为",
             "像……一样"
           ],
-          "example_en": "She works as a teacher.",
-          "example_cn": "她当老师。",
+          "example_en": "She works as a teacher.\nShe works as a teacher.\nHe is famous as a singer.",
+          "example_cn": "她当老师。\n她当老师。\n他作为歌手很有名。",
           "syllable": "as",
           "image": "",
           "audio_uk": "media/BS-7A/audio/as-uk.mp3",
@@ -6203,8 +6257,8 @@
             "考虑",
             "认为"
           ],
-          "example_en": "We are considering joining the team.",
-          "example_cn": "我们正在考虑加入这个队。",
+          "example_en": "We are considering joining the team.\nWe are considering joining the team.\nPlease consider my idea.",
+          "example_cn": "我们正在考虑加入这个队。\n我们正在考虑加入这个队。\n请考虑一下我的想法。",
           "syllable": "con-sider",
           "image": "",
           "audio_uk": "media/BS-7A/audio/consider-uk.mp3",
@@ -6229,8 +6283,8 @@
             "乐器",
             "仪器"
           ],
-          "example_en": "Can you play any instrument?",
-          "example_cn": "你会演奏什么乐器吗？",
+          "example_en": "Can you play any instrument?\nCan you play any instrument?\nThe violin is my favourite instrument.",
+          "example_cn": "你会演奏什么乐器吗？\n你会演奏什么乐器吗？\n小提琴是我最喜欢的乐器。",
           "syllable": "in-stru-ment",
           "image": "",
           "audio_uk": "media/BS-7A/audio/instrument-uk.mp3",
@@ -6254,8 +6308,8 @@
           "cn": [
             "害怕的"
           ],
-          "example_en": "Don't be afraid of making mistakes.",
-          "example_cn": "不要害怕犯错。",
+          "example_en": "Don't be afraid of making mistakes.\nDon't be afraid of making mistakes.\nI am afraid of snakes.",
+          "example_cn": "不要害怕犯错。\n不要害怕犯错。\n我怕蛇。",
           "syllable": "a-fraid",
           "image": "",
           "audio_uk": "media/BS-7A/audio/afraid-uk.mp3",
@@ -6279,8 +6333,8 @@
           "cn": [
             "《吉尼斯世界纪录大全》"
           ],
-          "example_en": "His name is in the Guinness Book of World Records.",
-          "example_cn": "他的名字被收入《吉尼斯世界纪录大全》。",
+          "example_en": "His name is in the Guinness Book of World Records.\nHis name is in Guinness Book of World Records.\nMany kids read Guinness Book of World Records.",
+          "example_cn": "他的名字被收入《吉尼斯世界纪录大全》。\n他的名字被收入《吉尼斯世界纪录大全》。\n很多孩子读《吉尼斯世界纪录大全》。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/guinness_book_of_world_records-uk.mp3",
@@ -6289,7 +6343,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "in Guinness Book of World Records::在《吉尼斯世界纪录大全》里\nbreak a Guinness Book of World Records record::打破吉尼斯纪录",
+          "confusable": "record::记录（这本书收录世界各项纪录）"
         },
         {
           "id": "BS-7A-u4-the olympic games",
@@ -6300,8 +6356,8 @@
           "cn": [
             "奥运会"
           ],
-          "example_en": "The Olympic Games take place every four years.",
-          "example_cn": "奥运会每四年举办一次。",
+          "example_en": "The Olympic Games take place every four years.\nThe Olympic Games take place every four years.\nWe watch the Olympic Games on TV.",
+          "example_cn": "奥运会每四年举办一次。\n奥运会每四年举办一次。\n我们在电视上看奥运会。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/the_olympic_games-uk.mp3",
@@ -6310,7 +6366,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "hold the Olympic Games::举办奥运会\nat the Olympic Games::在奥运会上",
+          "confusable": "Olympic::奥运会的（the Olympic Games 是奥运会）"
         },
         {
           "id": "BS-7A-u4-traditional chinese medicine",
@@ -6322,8 +6380,8 @@
             "中医",
             "中医药"
           ],
-          "example_en": "Traditional Chinese Medicine is very popular.",
-          "example_cn": "中医很受欢迎。",
+          "example_en": "Traditional Chinese Medicine is very popular.\nTraditional Chinese Medicine is popular.\nMy grandpa likes Traditional Chinese Medicine.",
+          "example_cn": "中医很受欢迎。\n中医很受欢迎。\n我爷爷喜欢中医。",
           "syllable": "",
           "image": "",
           "audio_uk": "media/BS-7A/audio/traditional_chinese_medicine-uk.mp3",
@@ -6332,7 +6390,9 @@
             "BS-7A",
             "L3"
           ],
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "use Traditional Chinese Medicine::用中医\ngood at Traditional Chinese Medicine::擅长中医",
+          "confusable": "medicine::药（这里指中医这门医术）"
         },
         {
           "id": "BS-7A-u4-africa",
@@ -6343,8 +6403,8 @@
           "cn": [
             "非洲"
           ],
-          "example_en": "The Nile is in Africa.",
-          "example_cn": "尼罗河在非洲。",
+          "example_en": "The Nile is in Africa.\nThe Nile is in Africa.\nKenya is in Africa.",
+          "example_cn": "尼罗河在非洲。\n尼罗河在非洲。\n肯尼亚在非洲。",
           "syllable": "Af-ri-ca",
           "image": "",
           "audio_uk": "media/BS-7A/audio/africa-uk.mp3",
@@ -6355,7 +6415,7 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "collocation": "in Africa::在非洲\nfrom Africa::来自非洲",
+          "collocation": "in Africa::在非洲\nanimals in Africa::非洲的动物",
           "confusable": "Africa::是洲，不是国家"
         },
         {
@@ -6367,8 +6427,8 @@
           "cn": [
             "阿根廷"
           ],
-          "example_en": "Argentina won the World Cup in 2022.",
-          "example_cn": "阿根廷队在2022年赢得世界杯。",
+          "example_en": "Argentina won the World Cup in 2022.\nArgentina wins the World Cup in 2022.\nBuenos Aires is in Argentina.",
+          "example_cn": "阿根廷队在2022年赢得世界杯。\n阿根廷队在 2022 年赢得世界杯。\n布宜诺斯艾利斯在阿根廷。",
           "syllable": "ar-gen-tina",
           "image": "",
           "audio_uk": "media/BS-7A/audio/argentina-uk.mp3",
@@ -6379,7 +6439,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in Argentina::在阿根廷\nfrom Argentina::来自阿根廷",
+          "collocation": "in Argentina::在阿根廷\nArgentina team::阿根廷队",
           "confusable": "Argentina::是南美洲的国家"
         },
         {
@@ -6391,8 +6451,8 @@
           "cn": [
             "澳大利亚"
           ],
-          "example_en": "Kangaroos live in Australia.",
-          "example_cn": "袋鼠生活在澳大利亚。",
+          "example_en": "Kangaroos live in Australia.\nKangaroos live in Australia.\nAustralia is a big country.",
+          "example_cn": "袋鼠生活在澳大利亚。\n袋鼠生活在澳大利亚。\n澳大利亚是个大国。",
           "syllable": "aus-tralia",
           "image": "",
           "audio_uk": "media/BS-7A/audio/australia-uk.mp3",
@@ -6403,7 +6463,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in Australia::在澳大利亚\nfrom Australia::来自澳大利亚",
+          "collocation": "in Australia::在澳大利亚\nkoalas in Australia::澳大利亚的考拉",
           "confusable": "Australian::澳大利亚人"
         },
         {
@@ -6415,8 +6475,8 @@
           "cn": [
             "巴西"
           ],
-          "example_en": "Brazil is famous for football.",
-          "example_cn": "巴西以足球闻名。",
+          "example_en": "Brazil is famous for football.\nBrazil is famous for football.\nThe Amazon is in Brazil.",
+          "example_cn": "巴西以足球闻名。\n巴西以足球闻名。\n亚马孙在巴西。",
           "syllable": "Bra-zil",
           "image": "",
           "audio_uk": "media/BS-7A/audio/brazil-uk.mp3",
@@ -6427,7 +6487,7 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "collocation": "in Brazil::在巴西\nfrom Brazil::来自巴西",
+          "collocation": "in Brazil::在巴西\nBrazil football team::巴西足球队",
           "confusable": "Brazil::是南美洲的国家"
         },
         {
@@ -6440,8 +6500,8 @@
             "英国的",
             "英国人的"
           ],
-          "example_en": "She is a British writer.",
-          "example_cn": "她是一位英国作家。",
+          "example_en": "She is a British writer.\nShe is a British writer.\nHe speaks with a British accent.",
+          "example_cn": "她是一位英国作家。\n她是一位英国作家。\n他说话带英国口音。",
           "syllable": "brit-ish",
           "image": "",
           "audio_uk": "media/BS-7A/audio/british-uk.mp3",
@@ -6453,7 +6513,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "a British boy::一个英国男孩\nBritish food::英国食物",
-          "confusable": "Britain::不列颠（British 是英国的）"
+          "confusable": "English::英格兰的、英语（British 指整个英国的）"
         },
         {
           "id": "BS-7A-u4-canada",
@@ -6464,8 +6524,8 @@
           "cn": [
             "加拿大"
           ],
-          "example_en": "My e-pal lives in Canada.",
-          "example_cn": "我的网友住在加拿大。",
+          "example_en": "My e-pal lives in Canada.\nMy e-pal lives in Canada.\nCanada is in North America.",
+          "example_cn": "我的网友住在加拿大。\n我的网友住在加拿大。\n加拿大在北美洲。",
           "syllable": "Can-a-da",
           "image": "",
           "audio_uk": "media/BS-7A/audio/canada-uk.mp3",
@@ -6488,8 +6548,8 @@
           "cn": [
             "中国"
           ],
-          "example_en": "China has a long history.",
-          "example_cn": "中国历史悠久。",
+          "example_en": "China has a long history.\nChina has a long history.\nBeijing is the capital of China.",
+          "example_cn": "中国历史悠久。\n中国历史悠久。\n北京是中国的首都。",
           "syllable": "Chi-na",
           "image": "",
           "audio_uk": "media/BS-7A/audio/china-uk.mp3",
@@ -6500,7 +6560,7 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "collocation": "in China::在中国\na map of China::一张中国地图",
+          "collocation": "in China::在中国\nthe capital of China::中国的首都",
           "confusable": "Chinese::中国人、汉语"
         },
         {
@@ -6513,8 +6573,8 @@
             "英格兰",
             "英国"
           ],
-          "example_en": "London is the capital of England.",
-          "example_cn": "伦敦是英格兰的首府。",
+          "example_en": "London is the capital of England.\nLondon is the capital of England.\nEngland is part of the UK.",
+          "example_cn": "伦敦是英格兰的首府。\n伦敦是英格兰的首府。\n英格兰是英国的一部分。",
           "syllable": "eng-land",
           "image": "",
           "audio_uk": "media/BS-7A/audio/england-uk.mp3",
@@ -6525,7 +6585,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in England::在英格兰\nfrom England::来自英格兰",
+          "collocation": "in England::在英格兰\nLondon is in England::伦敦在英格兰",
           "confusable": "English::英语（England 是英格兰）"
         },
         {
@@ -6537,8 +6597,8 @@
           "cn": [
             "佛罗里达（美国州名）"
           ],
-          "example_en": "It is warm in Florida in winter.",
-          "example_cn": "佛罗里达冬天很暖和。",
+          "example_en": "It is warm in Florida in winter.\nFlorida is warm in winter.\nFlorida is in the south of the USA.",
+          "example_cn": "佛罗里达冬天很暖和。\n佛罗里达冬天很暖和。\n佛罗里达在美国南部。",
           "syllable": "flor-ida",
           "image": "",
           "audio_uk": "media/BS-7A/audio/florida-uk.mp3",
@@ -6549,7 +6609,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in Florida::在佛罗里达\nFlorida is warm::佛罗里达很暖和",
+          "collocation": "in Florida::在佛罗里达\nFlorida is in the USA::佛罗里达在美国",
           "confusable": "Florida::是美国的州，不是国家"
         },
         {
@@ -6561,8 +6621,8 @@
           "cn": [
             "法国"
           ],
-          "example_en": "Paris is the capital of France.",
-          "example_cn": "巴黎是法国的首都。",
+          "example_en": "Paris is the capital of France.\nParis is the capital of France.\nFrance is famous for wine.",
+          "example_cn": "巴黎是法国的首都。\n巴黎是法国的首都。\n法国以葡萄酒出名。",
           "syllable": "france",
           "image": "",
           "audio_uk": "media/BS-7A/audio/france-uk.mp3",
@@ -6573,7 +6633,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in France::在法国\nfrom France::来自法国",
+          "collocation": "in France::在法国\nParis is in France::巴黎在法国",
           "confusable": "French::法语（France 是法国）"
         },
         {
@@ -6585,8 +6645,8 @@
           "cn": [
             "格拉斯哥（英国城市）"
           ],
-          "example_en": "Glasgow is a city in Scotland.",
-          "example_cn": "格拉斯哥是苏格兰的一座城市。",
+          "example_en": "Glasgow is a city in Scotland.\nGlasgow is a city in Scotland.\nGlasgow is not far from Edinburgh.",
+          "example_cn": "格拉斯哥是苏格兰的一座城市。\n格拉斯哥是苏格兰的一座城市。\n格拉斯哥离爱丁堡不远。",
           "syllable": "glas-gow",
           "image": "",
           "audio_uk": "media/BS-7A/audio/glasgow-uk.mp3",
@@ -6605,13 +6665,13 @@
           "word": "Italian",
           "ipa": "/ɪˈtæliən/",
           "ipa_us": "/ɪˈtæliən/",
-          "pos": "adj./n.",
+          "pos": "adj.",
           "cn": [
             "意大利的",
             "意大利人"
           ],
-          "example_en": "I love Italian food.",
-          "example_cn": "我喜欢意大利菜。",
+          "example_en": "I love Italian food.\nI like Italian food.\nShe is Italian.",
+          "example_cn": "我喜欢意大利菜。\n我喜欢意大利菜。\n她是意大利人。",
           "syllable": "itali-an",
           "image": "",
           "audio_uk": "media/BS-7A/audio/italian-uk.mp3",
@@ -6623,7 +6683,7 @@
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
           "collocation": "an Italian song::一首意大利歌\nItalian food::意大利食物",
-          "confusable": "Italy::意大利（Italian 是意大利的）"
+          "confusable": "Italy::意大利（Italian 是意大利的、意大利人）"
         },
         {
           "id": "BS-7A-u4-italy",
@@ -6634,8 +6694,8 @@
           "cn": [
             "意大利"
           ],
-          "example_en": "Rome is the capital of Italy.",
-          "example_cn": "罗马是意大利的首都。",
+          "example_en": "Rome is the capital of Italy.\nRome is the capital of Italy.\nItaly is famous for pizza.",
+          "example_cn": "罗马是意大利的首都。\n罗马是意大利的首都。\n意大利以披萨闻名。",
           "syllable": "I-tal-y",
           "image": "",
           "audio_uk": "media/BS-7A/audio/italy-uk.mp3",
@@ -6646,7 +6706,7 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "collocation": "in Italy::在意大利\nfrom Italy::来自意大利",
+          "collocation": "in Italy::在意大利\nRome is in Italy::罗马在意大利",
           "confusable": "Italian::意大利人（Italy 是国家）"
         },
         {
@@ -6658,8 +6718,8 @@
           "cn": [
             "肯尼亚"
           ],
-          "example_en": "Kenya is in Africa.",
-          "example_cn": "肯尼亚在非洲。",
+          "example_en": "Kenya is in Africa.\nKenya is in Africa.\nMany animals live in Kenya.",
+          "example_cn": "肯尼亚在非洲。\n肯尼亚在非洲。\n很多动物生活在肯尼亚。",
           "syllable": "Ken-ya",
           "image": "",
           "audio_uk": "media/BS-7A/audio/kenya-uk.mp3",
@@ -6670,7 +6730,7 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "collocation": "in Kenya::在肯尼亚\nfrom Kenya::来自肯尼亚",
+          "collocation": "in Kenya::在肯尼亚\nKenya is in Africa::肯尼亚在非洲",
           "confusable": "Kenya::是非洲的国家"
         },
         {
@@ -6682,8 +6742,8 @@
           "cn": [
             "伦敦"
           ],
-          "example_en": "London is a big city in the UK.",
-          "example_cn": "伦敦是英国的一座大城市。",
+          "example_en": "London is a big city in the UK.\nLondon is a big city in the UK.\nBig Ben is in London.",
+          "example_cn": "伦敦是英国的一座大城市。\n伦敦是英国的一座大城市。\n大本钟在伦敦。",
           "syllable": "lon-don",
           "image": "",
           "audio_uk": "media/BS-7A/audio/london-uk.mp3",
@@ -6694,7 +6754,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in London::在伦敦\nLondon is big::伦敦很大",
+          "collocation": "in London::在伦敦\nthe capital of the UK is London::英国的首都是伦敦",
           "confusable": "London::是英国首都"
         },
         {
@@ -6706,8 +6766,8 @@
           "cn": [
             "马拉维"
           ],
-          "example_en": "Malawi is a country in Africa.",
-          "example_cn": "马拉维是非洲的一个国家。",
+          "example_en": "Malawi is a country in Africa.\nMalawi is a country in Africa.\nLake Malawi is very big.",
+          "example_cn": "马拉维是非洲的一个国家。\n马拉维是非洲的一个国家。\n马拉维湖很大。",
           "syllable": "Ma-la-wi",
           "image": "",
           "audio_uk": "media/BS-7A/audio/malawi-uk.mp3",
@@ -6718,7 +6778,7 @@
           ],
           "syllable_source": "manual",
           "ipa_us_source": "youdao",
-          "collocation": "in Malawi::在马拉维\nfrom Malawi::来自马拉维",
+          "collocation": "in Malawi::在马拉维\nMalawi is in Africa::马拉维在非洲",
           "confusable": "Malawi::是非洲的国家"
         },
         {
@@ -6730,8 +6790,8 @@
           "cn": [
             "俄亥俄（美国州名）"
           ],
-          "example_en": "Ohio is a state in the USA.",
-          "example_cn": "俄亥俄是美国的一个州。",
+          "example_en": "Ohio is a state in the USA.\nOhio is a state in the USA.\nMy e-pal lives in Ohio.",
+          "example_cn": "俄亥俄是美国的一个州。\n俄亥俄是美国的一个州。\n我的网友住在俄亥俄。",
           "syllable": "ohio",
           "image": "",
           "audio_uk": "media/BS-7A/audio/ohio-uk.mp3",
@@ -6754,8 +6814,8 @@
           "cn": [
             "波兰"
           ],
-          "example_en": "Poland is in Europe.",
-          "example_cn": "波兰在欧洲。",
+          "example_en": "Poland is in Europe.\nPoland is in Europe.\nWarsaw is the capital of Poland.",
+          "example_cn": "波兰在欧洲。\n波兰在欧洲。\n华沙是波兰的首都。",
           "syllable": "po-land",
           "image": "",
           "audio_uk": "media/BS-7A/audio/poland-uk.mp3",
@@ -6766,7 +6826,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in Poland::在波兰\nfrom Poland::来自波兰",
+          "collocation": "in Poland::在波兰\nPoland is in Europe::波兰在欧洲",
           "confusable": "Polish::波兰语（Poland 是波兰）"
         },
         {
@@ -6778,8 +6838,8 @@
           "cn": [
             "苏格兰"
           ],
-          "example_en": "Scotland is part of the UK.",
-          "example_cn": "苏格兰是英国的一部分。",
+          "example_en": "Scotland is part of the UK.\nScotland is part of the UK.\nIt is cold in Scotland in winter.",
+          "example_cn": "苏格兰是英国的一部分。\n苏格兰是英国的一部分。\n苏格兰冬天很冷。",
           "syllable": "scot-land",
           "image": "",
           "audio_uk": "media/BS-7A/audio/scotland-uk.mp3",
@@ -6790,7 +6850,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "in Scotland::在苏格兰\nfrom Scotland::来自苏格兰",
+          "collocation": "in Scotland::在苏格兰\nScotland is part of the UK::苏格兰是英国的一部分",
           "confusable": "Scottish::苏格兰的"
         },
         {
@@ -6802,8 +6862,8 @@
           "cn": [
             "英国"
           ],
-          "example_en": "The UK has four parts.",
-          "example_cn": "英国由四部分组成。",
+          "example_en": "The UK has four parts.\nThe UK has four parts.\nLondon is in the UK.",
+          "example_cn": "英国由四部分组成。\n英国由四部分组成。\n伦敦在英国。",
           "syllable": "UK",
           "image": "",
           "audio_uk": "media/BS-7A/audio/uk-uk.mp3",
@@ -6814,7 +6874,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "the UK::英国\nin the UK::在英国",
+          "collocation": "in the UK::在英国\nthe capital of the UK::英国的首都",
           "confusable": "UK::前面要加 the"
         },
         {
@@ -6826,8 +6886,8 @@
           "cn": [
             "美国"
           ],
-          "example_en": "The USA is in North America.",
-          "example_cn": "美国在北美洲。",
+          "example_en": "The USA is in North America.\nThe USA is in North America.\nNew York is in the USA.",
+          "example_cn": "美国在北美洲。\n美国在北美洲。\n纽约在美国。",
           "syllable": "usa",
           "image": "",
           "audio_uk": "media/BS-7A/audio/usa-uk.mp3",
@@ -6838,7 +6898,7 @@
           ],
           "syllable_source": "machine",
           "ipa_us_source": "youdao",
-          "collocation": "the USA::美国\nin the USA::在美国",
+          "collocation": "in the USA::在美国\nthe USA is in North America::美国在北美洲",
           "confusable": "USA::前面要加 the"
         }
       ]

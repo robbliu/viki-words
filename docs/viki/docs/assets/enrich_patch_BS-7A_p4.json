@@ -1,0 +1,199 @@
+{
+  "BS-7A": {
+    "practise": {
+      "add_example_en": "She practises the piano every day.\nWe practise speaking English.",
+      "add_example_cn": "她每天练钢琴。\n我们练习说英语。",
+      "confusable": "practice::练习（英式动词写 practise，名词写 practice）"
+    },
+    "guitar": {
+      "add_example_en": "He can play the guitar.\nMy guitar is in my room.",
+      "add_example_cn": "他会弹吉他。\n我的吉他在我房间里。"
+    },
+    "interested": {
+      "add_example_en": "I am interested in science.\nShe looks interested in the story.",
+      "add_example_cn": "我对科学感兴趣。\n她看起来对这个故事很感兴趣。",
+      "confusable": "interesting::有趣的（interested 说人的感受）"
+    },
+    "be interested in": {
+      "collocation": "be interested in Chinese::对中文感兴趣\nbe interested in music::对音乐感兴趣",
+      "confusable": "be good at::擅长（be interested in 是有兴趣）",
+      "add_example_en": "She is interested in learning Chinese.\nHe is interested in music.",
+      "add_example_cn": "她对学中文感兴趣。\n他对音乐感兴趣。"
+    },
+    "crazy": {
+      "add_example_en": "My brother is crazy about football.\nDon't be crazy like that.",
+      "add_example_cn": "我弟弟对足球非常狂热。\n别那样疯。"
+    },
+    "be crazy about": {
+      "collocation": "be crazy about pop music::对流行音乐着迷\nbe crazy about football::为足球疯狂",
+      "confusable": "be interested in::感兴趣（be crazy about 程度更强）",
+      "add_example_en": "They are crazy about pop music.\nMy sister is crazy about dogs.",
+      "add_example_cn": "他们对流行音乐着迷。\n我妹妹特别喜欢狗。"
+    },
+    "future": {
+      "add_example_en": "I want to be a doctor in the future.\nIn the future, I will travel a lot.",
+      "add_example_cn": "我将来想当医生。\n将来我要多去旅行。"
+    },
+    "ice-skate": {
+      "add_example_en": "We ice-skate on the lake in winter.\nShe learns to ice-skate.",
+      "add_example_cn": "冬天我们在湖上滑冰。\n她学滑冰。"
+    },
+    "ski": {
+      "pos": "v.",
+      "add_example_en": "They go to Harbin to ski.\nWe ski on the mountain.",
+      "add_example_cn": "他们去哈尔滨滑雪。\n我们在山上滑雪。",
+      "confusable": "skate::滑冰（ski 是滑雪）"
+    },
+    "swimmer": {
+      "add_example_en": "She is a good swimmer.\nThe swimmer wins the race.",
+      "add_example_cn": "她游泳游得很好。\n这位游泳选手赢了比赛。"
+    },
+    "writer": {
+      "add_example_en": "Lu Xun is a famous writer.\nShe wants to be a writer.",
+      "add_example_cn": "鲁迅是位著名作家。\n她想当作家。"
+    },
+    "artist": {
+      "add_example_en": "The artist paints beautiful pictures.\nHe is a young artist.",
+      "add_example_cn": "这位艺术家画漂亮的画。\n他是个年轻艺术家。"
+    },
+    "scientist": {
+      "add_example_en": "Yuan Longping is a great scientist.\nThe scientist works hard.",
+      "add_example_cn": "袁隆平是位伟大的科学家。\n这位科学家工作很努力。"
+    },
+    "musician": {
+      "add_example_en": "He wants to be a musician.\nThe musician plays the violin.",
+      "add_example_cn": "他想当音乐家。\n这位音乐家拉小提琴。"
+    },
+    "singer": {
+      "add_example_en": "The singer has a beautiful voice.\nShe is my favourite singer.",
+      "add_example_cn": "这位歌手嗓音很美。\n她是我最喜欢的歌手。"
+    },
+    "energetic": {
+      "add_example_en": "Kids are usually energetic.\nHe is energetic in the morning.",
+      "add_example_cn": "孩子们通常精力充沛。\n他早上精神很好。",
+      "confusable": "energy::精力（energetic 是形容词）"
+    },
+    "hope": {
+      "add_example_en": "I hope you have a good trip.\nWe hope to see you soon.",
+      "add_example_cn": "希望你旅途愉快。\n我们希望不久见到你。"
+    },
+    "Olympic": {
+      "add_example_en": "She is an Olympic swimmer.\nWe watch the Olympic Games.",
+      "add_example_cn": "她是一名奥运会游泳运动员。\n我们看奥运会。"
+    },
+    "amazing": {
+      "add_example_en": "The show is amazing.\nWhat an amazing view!",
+      "add_example_cn": "这场演出令人惊叹。\n多惊人的景色啊！",
+      "confusable": "amazed::感到惊奇的（amazing 形容事物）"
+    },
+    "voice": {
+      "add_example_en": "Please speak in a low voice.\nShe has a sweet voice.",
+      "add_example_cn": "请小声说话。\n她的嗓音很甜。",
+      "confusable": "sound::声音（voice 指人的嗓音）"
+    },
+    "relaxed": {
+      "add_example_en": "I feel relaxed after running.\nHe looks relaxed on the sofa.",
+      "add_example_cn": "跑步后我感到很放松。\n他躺在沙发上看起来很放松。",
+      "confusable": "relaxing::令人放松的（relaxed 说人的感受）"
+    },
+    "curious": {
+      "add_example_en": "Kids are curious about the world.\nA curious cat looks at the box.",
+      "add_example_cn": "孩子们对世界充满好奇。\n一只好奇的猫盯着箱子。"
+    },
+    "especially": {
+      "add_example_en": "I like fruit, especially apples.\nIt is hot here, especially at noon.",
+      "add_example_cn": "我喜欢水果，尤其是苹果。\n这里很热，尤其是中午。",
+      "confusable": "special::特别的（especially 是副词，表示「尤其」）"
+    },
+    "nature": {
+      "add_example_en": "We should protect nature.\nNature is beautiful in spring.",
+      "add_example_cn": "我们应该保护自然。\n春天的自然是美的。"
+    },
+    "join": {
+      "add_example_en": "Would you like to join us?\nHe joins the chess club.",
+      "add_example_cn": "你愿意加入我们吗？\n他加入了棋类社团。"
+    },
+    "drama": {
+      "add_example_en": "She is in the school drama club.\nWe watch a drama on TV.",
+      "add_example_cn": "她在学校戏剧社。\n我们在电视上看一出话剧。"
+    },
+    "dragon": {
+      "add_example_en": "People dance the dragon at the festival.\nThe dragon is a long paper toy.",
+      "add_example_cn": "节日里人们舞龙。\n这条龙是长长的纸做的。"
+    },
+    "matter": {
+      "pos": "n.",
+      "add_example_en": "It doesn't matter. Try again.\nThis is a matter of time.",
+      "add_example_cn": "没关系，再试一次。\n这只是时间问题。"
+    },
+    "disability": {
+      "add_example_en": "He never gives up because of his disability.\nWe should help people with disability.",
+      "add_example_cn": "他从不因为残疾而放弃。\n我们应该帮助身有残疾的人。",
+      "confusable": "disabled::有残疾的（disability 是名词）"
+    },
+    "type": {
+      "pos": "n.",
+      "add_example_en": "What type of music do you like?\nHe types very fast.",
+      "add_example_cn": "你喜欢哪种类型的音乐？\n他打字很快。"
+    },
+    "language": {
+      "add_example_en": "English is a useful language.\nShe can speak three languages.",
+      "add_example_cn": "英语是一门有用的语言。\n她会说三种语言。"
+    },
+    "still": {
+      "add_example_en": "He is still working at ten.\nShe still lives there.",
+      "add_example_cn": "他十点了还在工作。\n她还住在那儿。"
+    },
+    "manage": {
+      "add_example_en": "She manages to finish the work on time.\nHe manages the shop.",
+      "add_example_cn": "她设法按时完成了工作。\n他管理这家店。"
+    },
+    "own": {
+      "pos": "adj.",
+      "add_example_en": "I have my own room.\nShe has her own bike.",
+      "add_example_cn": "我有自己的房间。\n她有自己的自行车。"
+    },
+    "on one's own": {
+      "collocation": "finish it on one's own::独自完成\nlive on one's own::独自生活",
+      "confusable": "by oneself::独自（意思接近）",
+      "add_example_en": "He finishes the work on his own.\nShe lives on her own.",
+      "add_example_cn": "他独自完成了这项工作。\n她一个人住。"
+    },
+    "songwriter": {
+      "add_example_en": "The songwriter writes many famous songs.\nHe is a young songwriter.",
+      "add_example_cn": "这位词曲作者写了很多名曲。\n他是个年轻的词曲作者。"
+    },
+    "key": {
+      "pos": "n.",
+      "add_example_en": "I can't find my keys.\nThis is the key to the door.",
+      "add_example_cn": "我找不到我的钥匙。\n这是开门的钥匙。"
+    },
+    "each": {
+      "pos": "pron.",
+      "add_example_en": "Each student has a book.\nEach of them gets a card.",
+      "add_example_cn": "每个学生都有一本书。\n他们每人得到一张卡片。"
+    },
+    "other": {
+      "pos": "pron.",
+      "add_example_en": "Where are the other students?\nGive me the other one, please.",
+      "add_example_cn": "其他学生在哪里？\n请给我另一个。"
+    },
+    "each other": {
+      "collocation": "help each other::互相帮助\nlearn from each other::互相学习",
+      "confusable": "ourselves::我们自己（each other 是彼此）",
+      "add_example_en": "We should help each other.\nThey learn from each other.",
+      "add_example_cn": "我们应该互相帮助。\n他们互相学习。"
+    },
+    "all over": {
+      "collocation": "all over the world::全世界\nall over the city::全城",
+      "confusable": "over::在……之上（all over 是到处、遍及）",
+      "add_example_en": "People all over the world like music.\nWe look for the cat all over the house.",
+      "add_example_cn": "全世界的人都喜欢音乐。\n我们满屋子找那只猫。"
+    },
+    "record": {
+      "pos": "n.",
+      "add_example_en": "He breaks the world record.\nShe holds the school record.",
+      "add_example_cn": "他打破了世界纪录。\n她保持着学校的纪录。"
+    }
+  }
+}

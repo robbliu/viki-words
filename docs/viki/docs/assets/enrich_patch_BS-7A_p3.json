@@ -1,0 +1,282 @@
+{
+  "BS-7A": {
+    "furniture": {
+      "add_example_en": "There is a lot of furniture in the room.\nThe furniture is new.",
+      "add_example_cn": "房间里有很多家具。\n这些家具是新的。",
+      "confusable": "furniture::家具（不可数，不能说 a furniture）"
+    },
+    "equipment": {
+      "add_example_en": "The lab has new equipment.\nWe need sports equipment.",
+      "add_example_cn": "实验室有新设备。\n我们需要运动器材。",
+      "confusable": "equip::装备（equipment 是不可数名词）"
+    },
+    "living room": {
+      "collocation": "in the living room::在客厅\nwatch TV in the living room::在客厅看电视",
+      "confusable": "bedroom::卧室（living room 是客厅）",
+      "add_example_en": "We watch TV in the living room.\nOur living room has a big sofa.",
+      "add_example_cn": "我们在客厅看电视。\n我们客厅有一张大沙发。"
+    },
+    "bathroom": {
+      "add_example_en": "The bathroom is next to my bedroom.\nI brush my teeth in the bathroom.",
+      "add_example_cn": "浴室在我卧室旁边。\n我在浴室刷牙。"
+    },
+    "bedroom": {
+      "add_example_en": "My bedroom is small but nice.\nThere is a bed in the bedroom.",
+      "add_example_cn": "我的卧室不大但很好。\n卧室里有一张床。"
+    },
+    "bookcase": {
+      "add_example_en": "The books are on the bookcase.\nWe have a new bookcase.",
+      "add_example_cn": "书在书柜上。\n我们有一个新书柜。",
+      "confusable": "bookshelf::书架（bookcase 是带门的书柜）"
+    },
+    "machine": {
+      "add_example_en": "This machine washes clothes.\nThe machine is easy to use.",
+      "add_example_cn": "这台机器能洗衣服。\n这台机器很好用。"
+    },
+    "washing machine": {
+      "collocation": "use the washing machine::用洗衣机\nput clothes in the washing machine::把衣服放进洗衣机",
+      "confusable": "machine::机器（washing machine 专指洗衣机）",
+      "add_example_en": "Mum is using the washing machine.\nOur washing machine is old.",
+      "add_example_cn": "妈妈在用洗衣机。\n我们的洗衣机旧了。"
+    },
+    "fridge": {
+      "add_example_en": "There is milk in the fridge.\nPut the eggs in the fridge.",
+      "add_example_cn": "冰箱里有牛奶。\n把鸡蛋放进冰箱。"
+    },
+    "cooker": {
+      "add_example_en": "The cooker is in the kitchen.\nDon't touch the cooker.",
+      "add_example_cn": "炉灶在厨房里。\n别碰炉灶。",
+      "confusable": "cook::厨师、做饭（cooker 是炉灶）"
+    },
+    "sofa": {
+      "add_example_en": "The cat sleeps on the sofa.\nWe sit on the sofa and talk.",
+      "add_example_cn": "猫在沙发上睡觉。\n我们坐在沙发上聊天。"
+    },
+    "flat": {
+      "pos": "n.",
+      "add_example_en": "They live in a flat near the park.\nOur flat is on the fifth floor.",
+      "add_example_cn": "他们住在公园附近的一套公寓里。\n我们的公寓在五楼。",
+      "confusable": "apartment::公寓（美式说法，flat 是英式）"
+    },
+    "sound": {
+      "pos": "n.",
+      "add_example_en": "I hear the sound of rain.\nThe sound is too loud.",
+      "add_example_cn": "我听到雨声。\n这声音太大了。"
+    },
+    "thing": {
+      "add_example_en": "Put your things in the box.\nThere are many things on the desk.",
+      "add_example_cn": "把你的东西放进盒子。\n桌上有很多东西。"
+    },
+    "shower": {
+      "add_example_en": "I take a shower every evening.\nThe shower is in the bathroom.",
+      "add_example_cn": "我每天晚上洗淋浴。\n淋浴在浴室里。"
+    },
+    "comfortable": {
+      "add_example_en": "This chair is comfortable.\nThe sofa is soft and comfortable.",
+      "add_example_cn": "这把椅子很舒服。\n沙发又软又舒服。"
+    },
+    "cream": {
+      "add_example_en": "I like cakes with cream.\nPut some cream on the fruit.",
+      "add_example_cn": "我喜欢带奶油的蛋糕。\n在水果上抹些奶油。"
+    },
+    "all kinds of": {
+      "collocation": "all kinds of toys::各种各样的玩具\nall kinds of food::各种食物",
+      "confusable": "kind::种类（all kinds of 后面接复数名词）",
+      "add_example_en": "The shop sells all kinds of toys.\nWe eat all kinds of food here.",
+      "add_example_cn": "这家店卖各种各样的玩具。\n我们在这里吃各种食物。"
+    },
+    "inside": {
+      "pos": "adv.",
+      "add_example_en": "It is warm inside the house.\nLet's go inside.",
+      "add_example_cn": "屋子里很暖和。\n我们进去吧。",
+      "confusable": "outside::外面（inside 的反面）"
+    },
+    "dictionary": {
+      "add_example_en": "Look up the word in the dictionary.\nMy dictionary is on the shelf.",
+      "add_example_cn": "在词典里查这个词。\n我的词典在架子上。"
+    },
+    "bookshelf": {
+      "add_example_en": "There is a bookshelf by the window.\nThe bookshelf is full of books.",
+      "add_example_cn": "窗边有一个书架。\n书架上摆满了书。"
+    },
+    "next to": {
+      "collocation": "next to the bank::在银行旁边\nsit next to me::坐在我旁边",
+      "confusable": "near::附近（next to 是紧挨着）",
+      "add_example_en": "The shop is next to the bank.\nPlease sit next to me.",
+      "add_example_cn": "这家店在银行旁边。\n请坐在我旁边。"
+    },
+    "need": {
+      "pos": "v.",
+      "add_example_en": "We need some water.\nYou need to rest.",
+      "add_example_cn": "我们需要一些水。\n你需要休息。"
+    },
+    "either": {
+      "pos": "adv.",
+      "add_example_en": "I don't like coffee, and he doesn't either.\nEither you or I can go.",
+      "add_example_cn": "我不喜欢咖啡，他也不喜欢。\n要么你去，要么我去。"
+    },
+    "messy": {
+      "add_example_en": "His desk is messy.\nThe room is messy after the party.",
+      "add_example_cn": "他的书桌很乱。\n聚会后房间乱七八糟。",
+      "confusable": "tidy::整洁的（messy 的反面）"
+    },
+    "guess": {
+      "pos": "v.",
+      "add_example_en": "Can you guess what is in the box?\nGuess my age.",
+      "add_example_cn": "你能猜到盒子里是什么吗？\n猜猜我的年龄。"
+    },
+    "easily": {
+      "add_example_en": "She finds the way easily.\nThe box opens easily.",
+      "add_example_cn": "她很轻松就找到路了。\n这个盒子很容易打开。",
+      "confusable": "easy::容易的（easily 是副词）"
+    },
+    "building": {
+      "add_example_en": "There is a tall building near my home.\nThe school building is old.",
+      "add_example_cn": "我家附近有一栋高楼。\n教学楼很旧。"
+    },
+    "crop": {
+      "add_example_en": "Farmers grow crops in the field.\nThe crops are green.",
+      "add_example_cn": "农民在田里种庄稼。\n庄稼绿油油的。"
+    },
+    "mall": {
+      "add_example_en": "We go to the mall to buy things.\nThe mall is very big.",
+      "add_example_cn": "我们去购物中心买东西。\n这个购物中心很大。",
+      "confusable": "shop::商店（mall 是大型购物中心）"
+    },
+    "e-pal": {
+      "add_example_en": "I have an e-pal in Canada.\nMy e-pal writes to me every week.",
+      "add_example_cn": "我在加拿大有一个网友。\n我的网友每周给我写信。",
+      "confusable": "pen friend::笔友（意思接近，e-pal 是网友）"
+    },
+    "central": {
+      "add_example_en": "The school is in the central part of the city.\nThis is a central street.",
+      "add_example_cn": "学校在城市的中心地带。\n这是一条中心街道。"
+    },
+    "community": {
+      "add_example_en": "Everyone in the community is friendly.\nOur community has a small park.",
+      "add_example_cn": "社区里每个人都很友好。\n我们社区有个小公园。"
+    },
+    "around": {
+      "pos": "prep.",
+      "add_example_en": "There are trees around the lake.\nWe walk around the park.",
+      "add_example_cn": "湖边四周都是树。\n我们在公园里转了一圈。"
+    },
+    "friendly": {
+      "add_example_en": "Our neighbours are friendly.\nThe shopkeeper is friendly to kids.",
+      "add_example_cn": "我们的邻居很友好。\n店主对孩子很和气。"
+    },
+    "neighbourhood": {
+      "add_example_en": "The neighbourhood is quiet at night.\nWe know everyone in the neighbourhood.",
+      "add_example_cn": "这个街区夜里很安静。\n我们认识街区里的每个人。",
+      "confusable": "neighbour::邻居（neighbourhood 是整个街区）"
+    },
+    "luckily": {
+      "add_example_en": "Luckily, I catch the last bus.\nLuckily, it stops raining.",
+      "add_example_cn": "幸运的是，我赶上了末班车。\n幸运的是，雨停了。"
+    },
+    "describe": {
+      "add_example_en": "Can you describe your new school?\nHe describes the trip to us.",
+      "add_example_cn": "你能描述一下你的新学校吗？\n他给我们描述这次旅行。"
+    },
+    "dream": {
+      "pos": "n.",
+      "add_example_en": "My dream is to be a writer.\nHe dreams of flying.",
+      "add_example_cn": "我的梦想是当作家。\n他梦想着飞起来。"
+    },
+    "forest": {
+      "add_example_en": "There is a big forest near the village.\nWe walk in the forest.",
+      "add_example_cn": "村子附近有一片大森林。\n我们在森林里散步。",
+      "confusable": "wood::树林（forest 更大更密）"
+    },
+    "fresh": {
+      "add_example_en": "We can buy fresh vegetables here.\nThe air is fresh in the morning.",
+      "add_example_cn": "我们能在这里买到新鲜蔬菜。\n早晨空气很清新。",
+      "confusable": "stale::不新鲜的（fresh 的反面）"
+    },
+    "view": {
+      "add_example_en": "The view from the hill is beautiful.\nThe room has a good view.",
+      "add_example_cn": "从山上看到的景色很美。\n这个房间视野很好。"
+    },
+    "magic": {
+      "pos": "adj.",
+      "add_example_en": "The story is about a magic box.\nThe show has magic tricks.",
+      "add_example_cn": "这个故事讲的是一个魔法盒子。\n这场表演有魔术。"
+    },
+    "cloud": {
+      "add_example_en": "There are some white clouds in the sky.\nA cloud covers the sun.",
+      "add_example_cn": "天上有一些白云。\n一片云遮住了太阳。"
+    },
+    "fantastic": {
+      "add_example_en": "What a fantastic idea!\nThe view is fantastic.",
+      "add_example_cn": "多么棒的主意啊！\n景色太棒了。",
+      "confusable": "great::很棒（fantastic 语气更强）"
+    },
+    "office": {
+      "add_example_en": "My mum works in an office.\nThe office is on the third floor.",
+      "add_example_cn": "我妈妈在办公室工作。\n办公室在三楼。"
+    },
+    "post office": {
+      "collocation": "go to the post office::去邮局\nnear the post office::在邮局附近",
+      "confusable": "police station::派出所（post office 是寄信寄包裹的地方）",
+      "add_example_en": "The post office is on Green Street.\nI buy stamps at the post office.",
+      "add_example_cn": "邮局在格林街上。\n我在邮局买邮票。"
+    },
+    "of course": {
+      "collocation": "of course not::当然不\nof course you can::你当然可以",
+      "confusable": "certainly::当然（意思接近）",
+      "add_example_en": "Of course you can come with us.\nOf course, I will help you.",
+      "add_example_cn": "你当然可以和我们一起来。\n我当然会帮你。"
+    },
+    "onto": {
+      "add_example_en": "Put the cup onto the table.\nThe cat jumps onto the bed.",
+      "add_example_cn": "把杯子放到桌子上。\n猫跳到床上。",
+      "confusable": "on::在……上（onto 强调动作放上去）"
+    },
+    "road": {
+      "add_example_en": "Be careful when you cross the road.\nThe road is long.",
+      "add_example_cn": "过马路时要小心。\n这条路很长。"
+    },
+    "opposite": {
+      "pos": "prep.",
+      "add_example_en": "The bank is opposite the school.\nHe sits opposite me.",
+      "add_example_cn": "银行在学校对面。\n他坐在我对面。"
+    },
+    "station": {
+      "add_example_en": "We meet at the bus station.\nThe station is near our home.",
+      "add_example_cn": "我们在公交车站见面。\n车站在我家附近。"
+    },
+    "police station": {
+      "collocation": "go to the police station::去派出所\nnear the police station::在派出所附近",
+      "confusable": "post office::邮局（police station 是派出所）",
+      "add_example_en": "The police station is near the park.\nHe goes to the police station for help.",
+      "add_example_cn": "派出所离公园很近。\n他去派出所求助。"
+    },
+    "along": {
+      "pos": "prep.",
+      "add_example_en": "Walk along this street and turn left.\nWe walk along the river.",
+      "add_example_cn": "沿着这条街走，然后向左转。\n我们沿着河边走。"
+    },
+    "past": {
+      "pos": "prep.",
+      "add_example_en": "You see it when you pass the bank.\nIn the past, people wrote letters.",
+      "add_example_cn": "路过银行你就会看到它。\n过去人们写信。"
+    },
+    "bookshop": {
+      "add_example_en": "There is a bookshop near my home.\nI buy books in the bookshop.",
+      "add_example_cn": "我家附近有一家书店。\n我在书店买书。",
+      "confusable": "library::图书馆（bookshop 是卖书的店）"
+    },
+    "block": {
+      "add_example_en": "Our school is two blocks away.\nWalk one block and turn right.",
+      "add_example_cn": "我们学校在两个街区之外。\n走一个街区然后右转。"
+    },
+    "row": {
+      "add_example_en": "They live in the third row of houses.\nWe sit in the first row.",
+      "add_example_cn": "他们住在第三排房子里。\n我们坐在第一排。"
+    },
+    "shape": {
+      "add_example_en": "The cake is in the shape of a heart.\nWhat shape is it?",
+      "add_example_cn": "这个蛋糕是心形的。\n它是什么形状？"
+    }
+  }
+}
