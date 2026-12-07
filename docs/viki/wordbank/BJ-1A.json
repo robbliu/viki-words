@@ -23,8 +23,8 @@
           "cn": [
             "早上好！"
           ],
-          "example_en": "Good morning, Miss Wang!",
-          "example_cn": "早上好，王老师！",
+          "example_en": "Good morning, Miss Wang!\nGood morning, Mum!\nHe says good morning to his teacher.",
+          "example_cn": "早上好，王老师！\n早上好，妈妈！\n他向老师问早上好。",
           "syllable": "Good morn-ing",
           "unit": 1,
           "ipa_source": "youdao",
@@ -39,7 +39,9 @@
           ],
           "audio_uk": "media/BJ-1A/audio/good_morning-uk.mp3",
           "audio_us": "media/BJ-1A/audio/good_morning-us.mp3",
-          "image": "media/BJ-1A/images/good_morning.jpg"
+          "image": "media/BJ-1A/images/good_morning.jpg",
+          "collocation": "say good morning::说早上好\nGood morning, Mum!::妈妈早上好！",
+          "confusable": "Good afternoon::下午好（过了中午才说）\nGood night::晚安（睡前才说）"
         },
         {
           "id": "BJ-1A-u1-school",
@@ -50,8 +52,8 @@
           "cn": [
             "学校"
           ],
-          "example_en": "I go to school every day.",
-          "example_cn": "我每天去学校。",
+          "example_en": "I go to school every day.\nOur school is big and clean.\nShe walks to school with me.",
+          "example_cn": "我每天去学校。\n我们的学校又大又干净。\n她和我一起走路去学校。",
           "syllable": "school",
           "unit": 1,
           "ipa_source": "youdao",
@@ -67,7 +69,7 @@
           "audio_uk": "media/BJ-1A/audio/school-uk.mp3",
           "audio_us": "media/BJ-1A/audio/school-us.mp3",
           "image": "media/BJ-1A/images/school.jpg",
-          "form": "复数 schools",
+          "form": "schools::复数",
           "collocation": "go to school::去上学\nafter school::放学后\nat school::在学校",
           "confusable": "classroom::教室（具体那一间）\nclass::班（一起上课的一群人）"
         },
@@ -80,8 +82,8 @@
           "cn": [
             "男孩们"
           ],
-          "example_en": "The boys are playing.",
-          "example_cn": "男孩们在玩。",
+          "example_en": "The boys are playing.\nTwo boys are in the classroom.\nThe boys like football.",
+          "example_cn": "男孩们在玩。\n两个男孩在教室里。\n男孩们喜欢足球。",
           "syllable": "boys",
           "unit": 1,
           "ipa_source": "youdao",
@@ -109,8 +111,8 @@
           "cn": [
             "女孩们"
           ],
-          "example_en": "The girls are singing.",
-          "example_cn": "女孩们在唱歌。",
+          "example_en": "The girls are singing.\nThe girls are in the classroom.\nFour girls are dancing.",
+          "example_cn": "女孩们在唱歌。\n女孩们在教室里。\n四个女孩在跳舞。",
           "syllable": "girls",
           "unit": 1,
           "ipa_source": "cmu",
@@ -139,8 +141,8 @@
           "cn": [
             "嗨！我的名字是玲玲。"
           ],
-          "example_en": "Hi, my name is Lingling.",
-          "example_cn": "嗨，我叫玲玲。",
+          "example_en": "Hi, my name is Lingling.\nHi, my name is Tom.\nHi! My name is Lily.",
+          "example_cn": "嗨，我叫玲玲。\n嗨，我叫汤姆。\n嗨！我叫莉莉。",
           "syllable": "",
           "unit": 1,
           "ipa_source": "manual",
@@ -155,7 +157,9 @@
           ],
           "audio_uk": "media/BJ-1A/audio/hi_my_name_is_lingling-uk.mp3",
           "audio_us": "media/BJ-1A/audio/hi_my_name_is_lingling-us.mp3",
-          "image": "media/BJ-1A/images/hi_my_name_is_lingling.jpg"
+          "image": "media/BJ-1A/images/hi_my_name_is_lingling.jpg",
+          "collocation": "My name is ...::我叫……\nWhat is your name?::你叫什么名字？",
+          "confusable": "This is ...::这是……（介绍别人时用）"
         },
         {
           "id": "BJ-1A-u1-nice to meet you",
@@ -166,8 +170,8 @@
           "cn": [
             "很高兴认识你！"
           ],
-          "example_en": "Nice to meet you, Tom!",
-          "example_cn": "很高兴认识你，汤姆！",
+          "example_en": "Nice to meet you, Tom!\nNice to meet you, Miss Li.\nNice to meet you, too.",
+          "example_cn": "很高兴认识你，汤姆！\n很高兴认识您，李老师。\n我也很高兴认识你。",
           "syllable": "",
           "unit": 1,
           "ipa_source": "cmu",
@@ -183,7 +187,9 @@
           "audio_uk": "media/BJ-1A/audio/nice_to_meet_you-uk.mp3",
           "audio_us": "media/BJ-1A/audio/nice_to_meet_you-us.mp3",
           "image": "media/BJ-1A/images/nice_to_meet_you.jpg",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "Nice to meet you, too::也很高兴认识你\nGlad to see you::很高兴见到你",
+          "confusable": "Good to see you::又见面了（熟人之间）"
         },
         {
           "id": "BJ-1A-u1-classroom",
@@ -194,8 +200,8 @@
           "cn": [
             "教室"
           ],
-          "example_en": "Our classroom is big.",
-          "example_cn": "我们的教室很大。",
+          "example_en": "Our classroom is big.\nThe classroom is clean.\nWe read books in the classroom.",
+          "example_cn": "我们的教室很大。\n教室很干净。\n我们在教室里读书。",
           "syllable": "class-room",
           "unit": 1,
           "ipa_source": "youdao",
@@ -211,7 +217,7 @@
           "audio_uk": "media/BJ-1A/audio/classroom-uk.mp3",
           "audio_us": "media/BJ-1A/audio/classroom-us.mp3",
           "image": "media/BJ-1A/images/classroom.jpg",
-          "form": "复数 classrooms",
+          "form": "classrooms::复数",
           "collocation": "in the classroom::在教室里\nclean the classroom::打扫教室",
           "confusable": "school::学校（整所学校）\nclass::班（一起上课的人）"
         },
@@ -224,8 +230,8 @@
           "cn": [
             "尺子"
           ],
-          "example_en": "This is my ruler.",
-          "example_cn": "这是我的尺子。",
+          "example_en": "This is my ruler.\nMy ruler is long.\nCan I use your ruler?",
+          "example_cn": "这是我的尺子。\n我的尺子很长。\n我能用一下你的尺子吗？",
           "syllable": "ru-ler",
           "unit": 1,
           "ipa_source": "youdao",
@@ -241,7 +247,7 @@
           "audio_uk": "media/BJ-1A/audio/ruler-uk.mp3",
           "audio_us": "media/BJ-1A/audio/ruler-us.mp3",
           "image": "media/BJ-1A/images/ruler.jpg",
-          "form": "复数 rulers",
+          "form": "rulers::复数",
           "collocation": "a long ruler::一把长尺子\nmy ruler::我的尺子",
           "confusable": "rule::规则（只差最后一个字母 r）"
         },
@@ -254,8 +260,8 @@
           "cn": [
             "书"
           ],
-          "example_en": "I have a new book.",
-          "example_cn": "我有一本新书。",
+          "example_en": "I have a new book.\nThis book is about animals.\nI read a book with my sister.",
+          "example_cn": "我有一本新书。\n这本书讲的是动物。\n我和姐姐一起看书。",
           "syllable": "book",
           "unit": 1,
           "ipa_source": "youdao",
@@ -271,7 +277,7 @@
           "audio_uk": "media/BJ-1A/audio/book-uk.mp3",
           "audio_us": "media/BJ-1A/audio/book-us.mp3",
           "image": "media/BJ-1A/images/book.jpg",
-          "form": "复数 books",
+          "form": "books::复数",
           "collocation": "an English book::一本英语书\nread a book::看书\nopen your book::打开书",
           "confusable": "notebook::笔记本（用来写字的本子）"
         },
@@ -284,8 +290,8 @@
           "cn": [
             "文具盒"
           ],
-          "example_en": "My pencil box is pink.",
-          "example_cn": "我的文具盒是粉色的。",
+          "example_en": "My pencil box is pink.\nMy pencil box is in my schoolbag.\nThere are two pencils in my pencil box.",
+          "example_cn": "我的文具盒是粉色的。\n我的文具盒在书包里。\n我的文具盒里有两支铅笔。",
           "syllable": "pen-cil box",
           "unit": 1,
           "ipa_source": "manual",
@@ -300,7 +306,10 @@
           ],
           "audio_uk": "media/BJ-1A/audio/pencil_box-uk.mp3",
           "audio_us": "media/BJ-1A/audio/pencil_box-us.mp3",
-          "image": "media/BJ-1A/images/pencil_box.jpg"
+          "image": "media/BJ-1A/images/pencil_box.jpg",
+          "form": "pencil boxes::复数",
+          "collocation": "a new pencil box::一个新文具盒\nin my pencil box::在我的文具盒里",
+          "confusable": "pencil case::笔袋（软的袋子，pencil box 是硬盒子）"
         },
         {
           "id": "BJ-1A-u1-schoolbag",
@@ -311,8 +320,8 @@
           "cn": [
             "书包"
           ],
-          "example_en": "I like my schoolbag.",
-          "example_cn": "我喜欢我的书包。",
+          "example_en": "I like my schoolbag.\nMy schoolbag is blue.\nPut your books in your schoolbag.",
+          "example_cn": "我喜欢我的书包。\n我的书包是蓝色的。\n把书放进书包里。",
           "syllable": "school-bag",
           "unit": 1,
           "ipa_source": "youdao",
@@ -328,7 +337,7 @@
           "audio_uk": "media/BJ-1A/audio/schoolbag-uk.mp3",
           "audio_us": "media/BJ-1A/audio/schoolbag-us.mp3",
           "image": "media/BJ-1A/images/schoolbag.jpg",
-          "form": "复数 schoolbags",
+          "form": "schoolbags::复数",
           "collocation": "my schoolbag::我的书包\na new schoolbag::一个新书包",
           "confusable": "bag::包（什么包都能叫 bag）"
         },
@@ -341,8 +350,8 @@
           "cn": [
             "铅笔"
           ],
-          "example_en": "I have a red pencil.",
-          "example_cn": "我有一支红铅笔。",
+          "example_en": "I have a red pencil.\nThis pencil is short.\nI have two pencils.",
+          "example_cn": "我有一支红铅笔。\n这支铅笔很短。\n我有两支铅笔。",
           "syllable": "pen-cil",
           "unit": 1,
           "ipa_source": "youdao",
@@ -358,7 +367,7 @@
           "audio_uk": "media/BJ-1A/audio/pencil-uk.mp3",
           "audio_us": "media/BJ-1A/audio/pencil-us.mp3",
           "image": "media/BJ-1A/images/pencil.jpg",
-          "form": "复数 pencils",
+          "form": "pencils::复数",
           "collocation": "a red pencil::一支红铅笔\nsharpen the pencil::削铅笔",
           "confusable": "pen::钢笔（不能擦掉，pencil 能擦）"
         },
@@ -371,8 +380,8 @@
           "cn": [
             "橡皮擦"
           ],
-          "example_en": "Can I use your eraser?",
-          "example_cn": "我可以用你的橡皮吗？",
+          "example_en": "Can I use your eraser?\nMy eraser is small.\nWhere is my eraser?",
+          "example_cn": "我可以用你的橡皮吗？\n我的橡皮很小。\n我的橡皮在哪里？",
           "syllable": "e-ras-er",
           "unit": 1,
           "ipa_source": "youdao",
@@ -388,7 +397,7 @@
           "audio_uk": "media/BJ-1A/audio/eraser-uk.mp3",
           "audio_us": "media/BJ-1A/audio/eraser-us.mp3",
           "image": "media/BJ-1A/images/eraser.jpg",
-          "form": "复数 erasers",
+          "form": "erasers::复数",
           "collocation": "my eraser::我的橡皮\na white eraser::一块白橡皮",
           "confusable": "rubber::橡皮（英式说法，同一个东西）"
         },
@@ -401,8 +410,8 @@
           "cn": [
             "家庭"
           ],
-          "example_en": "This is my family.",
-          "example_cn": "这是我的家人。",
+          "example_en": "This is my family.\nMy family is big.\nI love my family.",
+          "example_cn": "这是我的家人。\n我的家庭很大。\n我爱我的家人。",
           "syllable": "fam-i-ly",
           "unit": 1,
           "ipa_source": "youdao",
@@ -418,7 +427,7 @@
           "audio_uk": "media/BJ-1A/audio/family-uk.mp3",
           "audio_us": "media/BJ-1A/audio/family-us.mp3",
           "image": "media/BJ-1A/images/family.jpg",
-          "form": "复数 families",
+          "form": "families::复数",
           "collocation": "my family::我的家（人）\nfamily photo::全家福",
           "confusable": "home::家（住的地方）\nhouse::房子（那栋建筑）"
         },
@@ -433,8 +442,8 @@
             "奶奶",
             "外婆"
           ],
-          "example_en": "My grandma is kind.",
-          "example_cn": "我的奶奶很和蔼。",
+          "example_en": "My grandma is kind.\nGrandma makes jiaozi for us.\nI play with my grandma.",
+          "example_cn": "我的奶奶很和蔼。\n奶奶给我们包饺子。\n我和奶奶一起玩。",
           "syllable": "grand-ma",
           "unit": 1,
           "ipa_source": "youdao",
@@ -450,7 +459,7 @@
           "audio_uk": "media/BJ-1A/audio/grandma-uk.mp3",
           "audio_us": "media/BJ-1A/audio/grandma-us.mp3",
           "image": "media/BJ-1A/images/grandma.jpg",
-          "form": "复数 grandmas",
+          "form": "grandmas::复数",
           "collocation": "my grandma::我的奶奶\nvisit grandma::看望奶奶",
           "confusable": "grandpa::爷爷（男的，grandma 是女的）"
         },
@@ -465,8 +474,8 @@
             "爷爷",
             "外公"
           ],
-          "example_en": "My grandpa likes tea.",
-          "example_cn": "我爷爷喜欢喝茶。",
+          "example_en": "My grandpa likes tea.\nGrandpa is at home.\nI read with my grandpa.",
+          "example_cn": "我爷爷喜欢喝茶。\n爷爷在家。\n我和爷爷一起读书。",
           "syllable": "grand-pa",
           "unit": 1,
           "ipa_source": "youdao",
@@ -482,7 +491,7 @@
           "audio_uk": "media/BJ-1A/audio/grandpa-uk.mp3",
           "audio_us": "media/BJ-1A/audio/grandpa-us.mp3",
           "image": "media/BJ-1A/images/grandpa.jpg",
-          "form": "复数 grandpas",
+          "form": "grandpas::复数",
           "collocation": "my grandpa::我的爷爷\nvisit grandpa::看望爷爷",
           "confusable": "grandma::奶奶（女的，grandpa 是男的）"
         },
@@ -496,8 +505,8 @@
             "母亲",
             "妈妈"
           ],
-          "example_en": "My mother is a teacher.",
-          "example_cn": "我妈妈是老师。",
+          "example_en": "My mother is a teacher.\nMy mother likes flowers.\nMy mother is at home.",
+          "example_cn": "我妈妈是老师。\n我妈妈喜欢花。\n我妈妈在家。",
           "syllable": "moth-er",
           "unit": 1,
           "ipa_source": "youdao",
@@ -513,7 +522,7 @@
           "audio_uk": "media/BJ-1A/audio/mother-uk.mp3",
           "audio_us": "media/BJ-1A/audio/mother-us.mp3",
           "image": "media/BJ-1A/images/mother.jpg",
-          "form": "复数 mothers",
+          "form": "mothers::复数",
           "collocation": "my mother::我的妈妈\nMother's Day::母亲节",
           "confusable": "mum::妈妈（口语，说给自己家人听）"
         },
@@ -527,8 +536,8 @@
             "父亲",
             "爸爸"
           ],
-          "example_en": "My father is tall.",
-          "example_cn": "我爸爸很高。",
+          "example_en": "My father is tall.\nMy father drives a car.\nFather and I play football.",
+          "example_cn": "我爸爸很高。\n我爸爸开汽车。\n爸爸和我一起踢足球。",
           "syllable": "fa-ther",
           "unit": 1,
           "ipa_source": "youdao",
@@ -544,7 +553,7 @@
           "audio_uk": "media/BJ-1A/audio/father-uk.mp3",
           "audio_us": "media/BJ-1A/audio/father-us.mp3",
           "image": "media/BJ-1A/images/father.jpg",
-          "form": "复数 fathers",
+          "form": "fathers::复数",
           "collocation": "my father::我的爸爸\nFather's Day::父亲节",
           "confusable": "dad::爸爸（口语，家里这么说）"
         },
@@ -557,8 +566,8 @@
           "cn": [
             "姐妹"
           ],
-          "example_en": "My sister is six.",
-          "example_cn": "我妹妹六岁。",
+          "example_en": "My sister is six.\nMy sister likes red.\nI play with my sister.",
+          "example_cn": "我妹妹六岁。\n我妹妹喜欢红色。\n我和妹妹一起玩。",
           "syllable": "sis-ter",
           "unit": 1,
           "ipa_source": "youdao",
@@ -574,7 +583,7 @@
           "audio_uk": "media/BJ-1A/audio/sister-uk.mp3",
           "audio_us": "media/BJ-1A/audio/sister-us.mp3",
           "image": "media/BJ-1A/images/sister.jpg",
-          "form": "复数 sisters",
+          "form": "sisters::复数",
           "collocation": "my sister::我的姐妹\nmy little sister::我的妹妹",
           "confusable": "brother::兄弟（男的，sister 是女的）"
         },
@@ -587,8 +596,8 @@
           "cn": [
             "兄弟"
           ],
-          "example_en": "My brother likes football.",
-          "example_cn": "我哥哥喜欢足球。",
+          "example_en": "My brother likes football.\nMy brother is tall.\nI like my brother.",
+          "example_cn": "我哥哥喜欢足球。\n我哥哥很高。\n我喜欢我哥哥。",
           "syllable": "broth-er",
           "unit": 1,
           "ipa_source": "youdao",
@@ -604,7 +613,7 @@
           "audio_uk": "media/BJ-1A/audio/brother-uk.mp3",
           "audio_us": "media/BJ-1A/audio/brother-us.mp3",
           "image": "media/BJ-1A/images/brother.jpg",
-          "form": "复数 brothers",
+          "form": "brothers::复数",
           "collocation": "my brother::我的兄弟\nmy big brother::我的哥哥",
           "confusable": "sister::姐妹（女的，brother 是男的）"
         },
@@ -617,8 +626,8 @@
           "cn": [
             "鱼"
           ],
-          "example_en": "The fish is in the water.",
-          "example_cn": "鱼在水里。",
+          "example_en": "The fish is in the water.\nThe fish is small.\nI like fish and rice.",
+          "example_cn": "鱼在水里。\n这条鱼很小。\n我喜欢吃鱼和米饭。",
           "syllable": "fish",
           "unit": 1,
           "ipa_source": "youdao",
@@ -634,7 +643,7 @@
           "audio_uk": "media/BJ-1A/audio/fish-uk.mp3",
           "audio_us": "media/BJ-1A/audio/fish-us.mp3",
           "image": "media/BJ-1A/images/fish.jpg",
-          "form": "复数 fish",
+          "form": "fish::复数",
           "collocation": "a big fish::一条大鱼\ntwo fish::两条鱼",
           "confusable": "fishes::不同种类的鱼（平时说两条鱼用 fish）"
         },
@@ -647,8 +656,8 @@
           "cn": [
             "饺子"
           ],
-          "example_en": "I like jiaozi very much.",
-          "example_cn": "我很喜欢吃饺子。",
+          "example_en": "I like jiaozi very much.\nWe make jiaozi at home.\nMy grandma makes jiaozi.",
+          "example_cn": "我很喜欢吃饺子。\n我们在家包饺子。\n我奶奶包饺子。",
           "syllable": "jiao-zi",
           "unit": 1,
           "ipa_source": "manual",
@@ -664,7 +673,7 @@
           "audio_uk": "media/BJ-1A/audio/jiaozi-uk.mp3",
           "audio_us": "media/BJ-1A/audio/jiaozi-us.mp3",
           "image": "media/BJ-1A/images/jiaozi.jpg",
-          "form": "复数 jiaozis",
+          "form": "jiaozis::复数",
           "collocation": "make jiaozi::包饺子\neat jiaozi::吃饺子",
           "confusable": "dumpling::饺子的英文说法"
         },
@@ -677,8 +686,8 @@
           "cn": [
             "春节快乐！"
           ],
-          "example_en": "Happy Chinese New Year!",
-          "example_cn": "春节快乐！",
+          "example_en": "Happy Chinese New Year!\nHappy Chinese New Year, Grandma!\nWe say Happy Chinese New Year to our family.",
+          "example_cn": "春节快乐！\n奶奶，春节快乐！\n我们对家人说春节快乐。",
           "syllable": "",
           "unit": 1,
           "ipa_source": "manual",
@@ -693,7 +702,9 @@
           ],
           "audio_uk": "media/BJ-1A/audio/happy_chinese_new_year-uk.mp3",
           "audio_us": "media/BJ-1A/audio/happy_chinese_new_year-us.mp3",
-          "image": "media/BJ-1A/images/happy_chinese_new_year.jpg"
+          "image": "media/BJ-1A/images/happy_chinese_new_year.jpg",
+          "collocation": "Happy New Year::新年快乐\nHappy Chinese New Year to you::祝你春节快乐",
+          "confusable": "Merry Christmas::圣诞快乐（说的是圣诞节）"
         },
         {
           "id": "BJ-1A-u1-ears",
@@ -704,8 +715,8 @@
           "cn": [
             "耳朵"
           ],
-          "example_en": "I have two ears.",
-          "example_cn": "我有两只耳朵。",
+          "example_en": "I have two ears.\nMy ears are small.\nTouch your ears.",
+          "example_cn": "我有两只耳朵。\n我的耳朵很小。\n摸摸你的耳朵。",
           "syllable": "ears",
           "unit": 1,
           "ipa_source": "youdao",
@@ -733,8 +744,8 @@
           "cn": [
             "脸"
           ],
-          "example_en": "Wash your face, please.",
-          "example_cn": "请洗洗脸。",
+          "example_en": "Wash your face, please.\nMy face is clean.\nShe has a happy face.",
+          "example_cn": "请洗洗脸。\n我的脸很干净。\n她有一张笑脸。",
           "syllable": "face",
           "unit": 1,
           "ipa_source": "youdao",
@@ -750,7 +761,7 @@
           "audio_uk": "media/BJ-1A/audio/face-uk.mp3",
           "audio_us": "media/BJ-1A/audio/face-us.mp3",
           "image": "media/BJ-1A/images/face.jpg",
-          "form": "复数 faces",
+          "form": "faces::复数",
           "collocation": "wash my face::洗脸\na round face::圆脸",
           "confusable": "head::头（脸是头前面那一块）"
         },
@@ -763,8 +774,8 @@
           "cn": [
             "眼睛"
           ],
-          "example_en": "My eyes are black.",
-          "example_cn": "我的眼睛是黑色的。",
+          "example_en": "My eyes are black.\nMy eyes are big.\nClose your eyes, please.",
+          "example_cn": "我的眼睛是黑色的。\n我的眼睛很大。\n请闭上眼睛。",
           "syllable": "eyes",
           "unit": 1,
           "ipa_source": "youdao",
@@ -792,8 +803,8 @@
           "cn": [
             "鼻子"
           ],
-          "example_en": "My nose is small.",
-          "example_cn": "我的鼻子很小。",
+          "example_en": "My nose is small.\nMy nose is small.\nTouch your nose.",
+          "example_cn": "我的鼻子很小。\n我的鼻子很小。\n摸摸你的鼻子。",
           "syllable": "nose",
           "unit": 1,
           "ipa_source": "youdao",
@@ -809,7 +820,7 @@
           "audio_uk": "media/BJ-1A/audio/nose-uk.mp3",
           "audio_us": "media/BJ-1A/audio/nose-us.mp3",
           "image": "media/BJ-1A/images/nose.jpg",
-          "form": "复数 noses",
+          "form": "noses::复数",
           "collocation": "a small nose::小鼻子\ntouch your nose::摸摸鼻子",
           "confusable": "mouth::嘴，用来吃和说"
         },
@@ -822,8 +833,8 @@
           "cn": [
             "嘴巴"
           ],
-          "example_en": "Open your mouth, please.",
-          "example_cn": "请张开嘴。",
+          "example_en": "Open your mouth, please.\nMy mouth is small.\nOpen your mouth, please.",
+          "example_cn": "请张开嘴。\n我的嘴巴很小。\n请张开嘴。",
           "syllable": "mouth",
           "unit": 1,
           "ipa_source": "youdao",
@@ -839,7 +850,7 @@
           "audio_uk": "media/BJ-1A/audio/mouth-uk.mp3",
           "audio_us": "media/BJ-1A/audio/mouth-us.mp3",
           "image": "media/BJ-1A/images/mouth.jpg",
-          "form": "复数 mouths",
+          "form": "mouths::复数",
           "collocation": "open your mouth::张开嘴\na big mouth::大嘴巴",
           "confusable": "nose::鼻子（mouth 用来吃和说）"
         }

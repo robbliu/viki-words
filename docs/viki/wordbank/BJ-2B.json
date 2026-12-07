@@ -41,7 +41,7 @@
           "audio_uk": "media/BJ-2B/audio/spring-uk.mp3",
           "audio_us": "media/BJ-2B/audio/spring-us.mp3",
           "image": "media/BJ-2B/images/spring.jpg",
-          "form": "复数 springs",
+          "form": "springs::复数",
           "collocation": "in spring::在春天\nspring flowers::春天的花",
           "confusable": "summer::夏天（spring 是春天）"
         },
@@ -72,7 +72,7 @@
           "audio_uk": "media/BJ-2B/audio/summer-uk.mp3",
           "audio_us": "media/BJ-2B/audio/summer-us.mp3",
           "image": "media/BJ-2B/images/summer.jpg",
-          "form": "复数 summers",
+          "form": "summers::复数",
           "collocation": "in summer::在夏天\nsummer holiday::暑假",
           "confusable": "winter::冬天（一热一冷）"
         },
@@ -103,7 +103,7 @@
           "audio_uk": "media/BJ-2B/audio/autumn-uk.mp3",
           "audio_us": "media/BJ-2B/audio/autumn-us.mp3",
           "image": "media/BJ-2B/images/autumn.jpg",
-          "form": "复数 autumns",
+          "form": "autumns::复数",
           "collocation": "in autumn::在秋天\nautumn leaves::秋天的树叶",
           "confusable": "fall::秋天（美语说法，同 autumn）"
         },
@@ -134,7 +134,7 @@
           "audio_uk": "media/BJ-2B/audio/winter-uk.mp3",
           "audio_us": "media/BJ-2B/audio/winter-us.mp3",
           "image": "media/BJ-2B/images/winter.jpg",
-          "form": "复数 winters",
+          "form": "winters::复数",
           "collocation": "in winter::在冬天\ncold winter::寒冷的冬天",
           "confusable": "spring::春天（winter 最冷）"
         },
@@ -287,7 +287,7 @@
           "audio_uk": "media/BJ-2B/audio/rainy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/rainy-us.mp3",
           "image": "media/BJ-2B/images/rainy.jpg",
-          "form": "比较级 rainier\n最高级 rainiest",
+          "form": "rainier::比较级\nrainiest::最高级",
           "collocation": "a rainy day::一个雨天\nIt's rainy today::今天下雨",
           "confusable": "rain::雨（rainy 是下雨的）"
         },
@@ -318,7 +318,7 @@
           "audio_uk": "media/BJ-2B/audio/sunny-uk.mp3",
           "audio_us": "media/BJ-2B/audio/sunny-us.mp3",
           "image": "media/BJ-2B/images/sunny.jpg",
-          "form": "比较级 sunnier\n最高级 sunniest",
+          "form": "sunnier::比较级\nsunniest::最高级",
           "collocation": "a sunny day::一个晴天\nIt's sunny::天晴了",
           "confusable": "sun::太阳（sunny 是晴朗的）"
         },
@@ -349,7 +349,7 @@
           "audio_uk": "media/BJ-2B/audio/windy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/windy-us.mp3",
           "image": "media/BJ-2B/images/windy.jpg",
-          "form": "比较级 windier\n最高级 windiest",
+          "form": "windier::比较级\nwindiest::最高级",
           "collocation": "a windy day::一个有风的日子\nIt's windy::刮风了",
           "confusable": "wind::风（windy 是有风的）"
         },
@@ -380,7 +380,7 @@
           "audio_uk": "media/BJ-2B/audio/cloudy-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cloudy-us.mp3",
           "image": "media/BJ-2B/images/cloudy.jpg",
-          "form": "比较级 cloudier\n最高级 cloudiest",
+          "form": "cloudier::比较级\ncloudiest::最高级",
           "collocation": "a cloudy day::一个阴天\nIt's cloudy::多云天",
           "confusable": "cloud::云（cloudy 是多云的）"
         },
@@ -411,7 +411,7 @@
           "audio_uk": "media/BJ-2B/audio/hot-uk.mp3",
           "audio_us": "media/BJ-2B/audio/hot-us.mp3",
           "image": "media/BJ-2B/images/hot.jpg",
-          "form": "比较级 hotter\n最高级 hottest",
+          "form": "hotter::比较级\nhottest::最高级",
           "collocation": "hot water::热水\nIt's hot today::今天很热",
           "confusable": "cold::冷（一热一冷）"
         },
@@ -442,7 +442,7 @@
           "audio_uk": "media/BJ-2B/audio/cold-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cold-us.mp3",
           "image": "media/BJ-2B/images/cold.jpg",
-          "form": "比较级 colder\n最高级 coldest",
+          "form": "colder::比较级\ncoldest::最高级",
           "collocation": "cold water::凉水\nI'm cold::我冷",
           "confusable": "cool::凉快（cold 要冷得多）"
         },
@@ -473,7 +473,7 @@
           "audio_uk": "media/BJ-2B/audio/warm-uk.mp3",
           "audio_us": "media/BJ-2B/audio/warm-us.mp3",
           "image": "media/BJ-2B/images/warm.jpg",
-          "form": "比较级 warmer\n最高级 warmest",
+          "form": "warmer::比较级\nwarmest::最高级",
           "collocation": "a warm coat::一件暖和的外套\nIt's warm::天暖和",
           "confusable": "hot::热（warm 只是温暖）"
         },
@@ -504,7 +504,7 @@
           "audio_uk": "media/BJ-2B/audio/cool-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cool-us.mp3",
           "image": "media/BJ-2B/images/cool.jpg",
-          "form": "比较级 cooler\n最高级 coolest",
+          "form": "cooler::比较级\ncoolest::最高级",
           "collocation": "a cool day::凉爽的一天\ncool water::凉水",
           "confusable": "cold::冷（cool 只是凉快）"
         },
@@ -565,7 +565,7 @@
           "audio_uk": "media/BJ-2B/audio/shirt-uk.mp3",
           "audio_us": "media/BJ-2B/audio/shirt-us.mp3",
           "image": "media/BJ-2B/images/shirt.jpg",
-          "form": "复数 shirts",
+          "form": "shirts::复数",
           "collocation": "a white shirt::一件白衬衫\nput on a shirt::穿上衬衫",
           "confusable": "T-shirt::T 恤（shirt 有领子）"
         },
@@ -596,7 +596,7 @@
           "audio_uk": "media/BJ-2B/audio/t_shirt-uk.mp3",
           "audio_us": "media/BJ-2B/audio/t_shirt-us.mp3",
           "image": "media/BJ-2B/images/t_shirt.jpg",
-          "form": "复数 t-shirts",
+          "form": "t-shirts::复数",
           "collocation": "a blue T-shirt::一件蓝 T 恤\nwear a T-shirt::穿 T 恤",
           "confusable": "shirt::衬衫（T 恤没有领子）"
         },
@@ -627,7 +627,7 @@
           "audio_uk": "media/BJ-2B/audio/hat-uk.mp3",
           "audio_us": "media/BJ-2B/audio/hat-us.mp3",
           "image": "media/BJ-2B/images/hat.jpg",
-          "form": "复数 hats",
+          "form": "hats::复数",
           "collocation": "a new hat::一顶新帽子\nput on a hat::戴上帽子",
           "confusable": "cat::猫（读音像）"
         },
@@ -658,7 +658,7 @@
           "audio_uk": "media/BJ-2B/audio/coat-uk.mp3",
           "audio_us": "media/BJ-2B/audio/coat-us.mp3",
           "image": "media/BJ-2B/images/coat.jpg",
-          "form": "复数 coats",
+          "form": "coats::复数",
           "collocation": "a warm coat::一件暖和的大衣\nput on your coat::穿上大衣",
           "confusable": "cost::花费（coat 是外套）"
         },
@@ -689,7 +689,7 @@
           "audio_uk": "media/BJ-2B/audio/sweater-uk.mp3",
           "audio_us": "media/BJ-2B/audio/sweater-us.mp3",
           "image": "media/BJ-2B/images/sweater.jpg",
-          "form": "复数 sweaters",
+          "form": "sweaters::复数",
           "collocation": "a red sweater::一件红毛衣\nwear a sweater::穿毛衣",
           "confusable": "sweat::汗水（sweater 是毛衣）"
         }
@@ -846,7 +846,7 @@
           "audio_uk": "media/BJ-2B/audio/may-uk.mp3",
           "audio_us": "media/BJ-2B/audio/may-us.mp3",
           "image": "media/BJ-2B/images/may.jpg",
-          "form": "复数 mays",
+          "form": "mays::复数",
           "collocation": "in May::在五月\nMay Day::五一节",
           "confusable": "may::可以（大写才是五月）"
         },
@@ -1121,7 +1121,7 @@
           "audio_uk": "media/BJ-2B/audio/cake-uk.mp3",
           "audio_us": "media/BJ-2B/audio/cake-us.mp3",
           "image": "media/BJ-2B/images/cake.jpg",
-          "form": "复数 cakes",
+          "form": "cakes::复数",
           "collocation": "a birthday cake::一个生日蛋糕\nmake a cake::做蛋糕",
           "confusable": "cook::做饭（cake 是蛋糕）"
         },
@@ -1180,7 +1180,7 @@
           "audio_uk": "media/BJ-2B/audio/card-uk.mp3",
           "audio_us": "media/BJ-2B/audio/card-us.mp3",
           "image": "media/BJ-2B/images/card.jpg",
-          "form": "复数 cards",
+          "form": "cards::复数",
           "collocation": "a birthday card::一张生日卡片\nmake a card::做一张卡片",
           "confusable": "car::小汽车（card 多一个 d）"
         },
@@ -1211,7 +1211,7 @@
           "audio_uk": "media/BJ-2B/audio/mum-uk.mp3",
           "audio_us": "media/BJ-2B/audio/mum-us.mp3",
           "image": "media/BJ-2B/images/mum.jpg",
-          "form": "复数 mums",
+          "form": "mums::复数",
           "collocation": "my mum::我妈妈\nMum and Dad::爸爸妈妈",
           "confusable": "dad::爸爸（mum 是妈妈）"
         }

@@ -23,8 +23,8 @@
           "cn": [
             "今天还好吗"
           ],
-          "example_en": "How are you today?",
-          "example_cn": "你今天好吗？",
+          "example_en": "How are you today?\nHow are you today, Miss Wang?\nI am fine today. Thank you.",
+          "example_cn": "你今天好吗？\n王老师，您今天还好吗？\n我今天很好。谢谢。",
           "syllable": "",
           "unit": 1,
           "ipa_source": "manual",
@@ -39,7 +39,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/how_are_you_today-uk.mp3",
           "audio_us": "media/BJ-1B/audio/how_are_you_today-us.mp3",
-          "image": "media/BJ-1B/images/how_are_you_today.jpg"
+          "image": "media/BJ-1B/images/how_are_you_today.jpg",
+          "collocation": "How are you?::你好吗（更短的说法）\nI am fine, thank you.::我很好，谢谢。",
+          "confusable": "How old are you?::你几岁了（问年龄，不是问候）"
         },
         {
           "id": "BJ-1B-u1-fine",
@@ -50,8 +52,8 @@
           "cn": [
             "很好"
           ],
-          "example_en": "I'm fine, thank you.",
-          "example_cn": "我很好，谢谢。",
+          "example_en": "I'm fine, thank you.\nI am fine now.\nShe is fine today.",
+          "example_cn": "我很好，谢谢。\n我现在很好。\n她今天很好。",
           "syllable": "fine",
           "unit": 1,
           "ipa_source": "youdao",
@@ -67,7 +69,7 @@
           "audio_uk": "media/BJ-1B/audio/fine-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fine-us.mp3",
           "image": "media/BJ-1B/images/fine.jpg",
-          "form": "比较级 finer\n最高级 finest",
+          "form": "finer::比较级\nfinest::最高级",
           "collocation": "I'm fine::我很好\nfine and well::很好很好",
           "confusable": "good::好（fine 多用来回答“你好吗”）"
         },
@@ -80,8 +82,8 @@
           "cn": [
             "一"
           ],
-          "example_en": "I can see one bird.",
-          "example_cn": "我能看见一只鸟。",
+          "example_en": "I can see one bird.\nI have one apple.\nThere is one cat under the desk.",
+          "example_cn": "我能看见一只鸟。\n我有一个苹果。\n桌子底下有一只猫。",
           "syllable": "one",
           "unit": 1,
           "ipa_source": "youdao",
@@ -109,8 +111,8 @@
           "cn": [
             "二"
           ],
-          "example_en": "I can see two cats.",
-          "example_cn": "我能看见两只猫。",
+          "example_en": "I can see two cats.\nI have two pens.\nTwo birds are in the tree.",
+          "example_cn": "我能看见两只猫。\n我有两支笔。\n树上有两只鸟。",
           "syllable": "two",
           "unit": 1,
           "ipa_source": "youdao",
@@ -138,8 +140,8 @@
           "cn": [
             "三"
           ],
-          "example_en": "I have three books.",
-          "example_cn": "我有三本书。",
+          "example_en": "I have three books.\nWe have three rulers.\nThere are three boys in the room.",
+          "example_cn": "我有三本书。\n我们有三把尺子。\n房间里有三个男孩。",
           "syllable": "three",
           "unit": 1,
           "ipa_source": "youdao",
@@ -167,8 +169,8 @@
           "cn": [
             "四"
           ],
-          "example_en": "There are four balls.",
-          "example_cn": "这里有四个球。",
+          "example_en": "There are four balls.\nFour girls are singing.\nI can see four flowers.",
+          "example_cn": "这里有四个球。\n四个女孩在唱歌。\n我能看见四朵花。",
           "syllable": "four",
           "unit": 1,
           "ipa_source": "youdao",
@@ -196,8 +198,8 @@
           "cn": [
             "五"
           ],
-          "example_en": "I have five fingers.",
-          "example_cn": "我有五根手指。",
+          "example_en": "I have five fingers.\nFive books are on the desk.\nShe has five pencils.",
+          "example_cn": "我有五根手指。\n桌子上有五本书。\n她有五支铅笔。",
           "syllable": "five",
           "unit": 1,
           "ipa_source": "youdao",
@@ -225,8 +227,8 @@
           "cn": [
             "六"
           ],
-          "example_en": "My sister is six.",
-          "example_cn": "我妹妹六岁。",
+          "example_en": "My sister is six.\nThere are six eggs in the box.\nSix boys are playing.",
+          "example_cn": "我妹妹六岁。\n盒子里有六个鸡蛋。\n六个男孩在玩。",
           "syllable": "six",
           "unit": 1,
           "ipa_source": "youdao",
@@ -254,8 +256,8 @@
           "cn": [
             "七"
           ],
-          "example_en": "We have seven apples.",
-          "example_cn": "我们有七个苹果。",
+          "example_en": "We have seven apples.\nI can count to seven.\nThere are seven flowers here.",
+          "example_cn": "我们有七个苹果。\n我会数到七。\n这里有七朵花。",
           "syllable": "sev-en",
           "unit": 1,
           "ipa_source": "youdao",
@@ -283,8 +285,8 @@
           "cn": [
             "八"
           ],
-          "example_en": "The cake has eight candles.",
-          "example_cn": "蛋糕上有八根蜡烛。",
+          "example_en": "The cake has eight candles.\nEight birds are in the sky.\nEight apples are in the bag.",
+          "example_cn": "蛋糕上有八根蜡烛。\n天上有八只鸟。\n袋子里有八个苹果。",
           "syllable": "eight",
           "unit": 1,
           "ipa_source": "youdao",
@@ -312,8 +314,8 @@
           "cn": [
             "九"
           ],
-          "example_en": "I go to bed at nine.",
-          "example_cn": "我九点睡觉。",
+          "example_en": "I go to bed at nine.\nMy sister is nine.\nI see nine birds.",
+          "example_cn": "我九点睡觉。\n我妹妹九岁。\n我看见九只鸟。",
           "syllable": "nine",
           "unit": 1,
           "ipa_source": "youdao",
@@ -341,8 +343,8 @@
           "cn": [
             "十"
           ],
-          "example_en": "Let's count to ten.",
-          "example_cn": "我们数到十吧。",
+          "example_en": "Let's count to ten.\nCount from one to ten.\nThere are ten students in the room.",
+          "example_cn": "我们数到十吧。\n从一数到十。\n房间里有十个学生。",
           "syllable": "ten",
           "unit": 1,
           "ipa_source": "youdao",
@@ -370,8 +372,8 @@
           "cn": [
             "熊猫"
           ],
-          "example_en": "The panda is black and white.",
-          "example_cn": "熊猫是黑白相间的。",
+          "example_en": "The panda is black and white.\nThe panda is eating.\nI like the panda.",
+          "example_cn": "熊猫是黑白相间的。\n熊猫正在吃东西。\n我喜欢熊猫。",
           "syllable": "pan-da",
           "unit": 1,
           "ipa_source": "youdao",
@@ -387,7 +389,7 @@
           "audio_uk": "media/BJ-1B/audio/panda-uk.mp3",
           "audio_us": "media/BJ-1B/audio/panda-us.mp3",
           "image": "media/BJ-1B/images/panda.jpg",
-          "form": "复数 pandas",
+          "form": "pandas::复数",
           "collocation": "a cute panda::一只可爱的熊猫\npandas like bamboo::熊猫喜欢竹子",
           "confusable": "bear::熊（panda 是黑白的那种熊）"
         },
@@ -400,8 +402,8 @@
           "cn": [
             "熊猫馆"
           ],
-          "example_en": "Let's go to the Panda House.",
-          "example_cn": "我们去熊猫馆吧。",
+          "example_en": "Let's go to the Panda House.\nWe go to the Panda House on Sunday.\nThe Panda House is big.",
+          "example_cn": "我们去熊猫馆吧。\n我们星期天去熊猫馆。\n熊猫馆很大。",
           "syllable": "Pan-da House",
           "unit": 1,
           "ipa_source": "manual",
@@ -416,7 +418,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/panda_house-uk.mp3",
           "audio_us": "media/BJ-1B/audio/panda_house-us.mp3",
-          "image": "media/BJ-1B/images/panda_house.jpg"
+          "image": "media/BJ-1B/images/panda_house.jpg",
+          "collocation": "go to the Panda House::去熊猫馆\nat the Panda House::在熊猫馆",
+          "confusable": "zoo::动物园（Panda House 只是园里的一处）"
         },
         {
           "id": "BJ-1B-u1-run",
@@ -428,8 +432,8 @@
             "跑",
             "奔跑"
           ],
-          "example_en": "I can run fast.",
-          "example_cn": "我跑得很快。",
+          "example_en": "I can run fast.\nThe boys run in the park.\nI run to my mum.",
+          "example_cn": "我跑得很快。\n男孩们在公园里跑。\n我跑向妈妈。",
           "syllable": "run",
           "unit": 1,
           "ipa_source": "youdao",
@@ -445,7 +449,7 @@
           "audio_uk": "media/BJ-1B/audio/run-uk.mp3",
           "audio_us": "media/BJ-1B/audio/run-us.mp3",
           "image": "media/BJ-1B/images/run.jpg",
-          "form": "三单 runs\n过去式 ran\n现在分词 running",
+          "form": "runs::三单\nran::过去式\nrunning::现在分词",
           "collocation": "run fast::跑得快\nrun to school::跑向学校",
           "confusable": "walk::走（run 比 walk 快）"
         },
@@ -458,8 +462,8 @@
           "cn": [
             "放风筝"
           ],
-          "example_en": "Let's fly a kite in the park.",
-          "example_cn": "我们去公园放风筝吧。",
+          "example_en": "Let's fly a kite in the park.\nI fly a kite with my dad.\nLet's fly a kite today.",
+          "example_cn": "我们去公园放风筝吧。\n我和爸爸一起放风筝。\n我们今天去放风筝吧。",
           "syllable": "fly a kite",
           "unit": 1,
           "ipa_source": "cmu",
@@ -474,7 +478,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/fly_a_kite-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fly_a_kite-us.mp3",
-          "image": "media/BJ-1B/images/fly_a_kite.jpg"
+          "image": "media/BJ-1B/images/fly_a_kite.jpg",
+          "collocation": "fly a kite in the park::在公园放风筝\ngo to fly a kite::去放风筝",
+          "confusable": "kite::风筝（fly a kite 是放风筝这个动作）"
         },
         {
           "id": "BJ-1B-u1-sing and dance",
@@ -485,8 +491,8 @@
           "cn": [
             "唱歌跳舞"
           ],
-          "example_en": "We sing and dance at the party.",
-          "example_cn": "我们在聚会上唱歌跳舞。",
+          "example_en": "We sing and dance at the party.\nWe sing and dance in the classroom.\nThe girls sing and dance.",
+          "example_cn": "我们在聚会上唱歌跳舞。\n我们在教室里唱歌跳舞。\n女孩们又唱又跳。",
           "syllable": "sing and dance",
           "unit": 1,
           "ipa_source": "cmu",
@@ -502,7 +508,9 @@
           "audio_uk": "media/BJ-1B/audio/sing_and_dance-uk.mp3",
           "audio_us": "media/BJ-1B/audio/sing_and_dance-us.mp3",
           "image": "media/BJ-1B/images/sing_and_dance.jpg",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "sing a song::唱一首歌\ndance with me::和我一起跳舞",
+          "confusable": "sing::只唱歌（sing and dance 是又唱又跳）"
         },
         {
           "id": "BJ-1B-u1-jump",
@@ -514,8 +522,8 @@
             "跳",
             "跃"
           ],
-          "example_en": "The rabbit can jump.",
-          "example_cn": "兔子会跳。",
+          "example_en": "The rabbit can jump.\nI can jump high.\nThe frog can jump.",
+          "example_cn": "兔子会跳。\n我能跳得很高。\n青蛙会跳。",
           "syllable": "jump",
           "unit": 1,
           "ipa_source": "youdao",
@@ -531,7 +539,7 @@
           "audio_uk": "media/BJ-1B/audio/jump-uk.mp3",
           "audio_us": "media/BJ-1B/audio/jump-us.mp3",
           "image": "media/BJ-1B/images/jump.jpg",
-          "form": "三单 jumps\n过去式 jumped\n现在分词 jumping",
+          "form": "jumps::三单\njumped::过去式\njumping::现在分词",
           "collocation": "jump high::跳得高\njump up and down::上下跳",
           "confusable": "hop::单脚跳（jump 两只脚一起）"
         },
@@ -544,8 +552,8 @@
           "cn": [
             "游泳"
           ],
-          "example_en": "I can swim in the river.",
-          "example_cn": "我会在河里游泳。",
+          "example_en": "I can swim in the river.\nThe fish can swim.\nWe swim in summer.",
+          "example_cn": "我会在河里游泳。\n鱼会游泳。\n我们在夏天游泳。",
           "syllable": "swim",
           "unit": 1,
           "ipa_source": "youdao",
@@ -561,7 +569,7 @@
           "audio_uk": "media/BJ-1B/audio/swim-uk.mp3",
           "audio_us": "media/BJ-1B/audio/swim-us.mp3",
           "image": "media/BJ-1B/images/swim.jpg",
-          "form": "三单 swims\n过去式 swam\n现在分词 swimming",
+          "form": "swims::三单\nswam::过去式\nswimming::现在分词",
           "collocation": "swim in the pool::在泳池里游泳\nlearn to swim::学游泳",
           "confusable": "swimming::游泳（名词，go swimming）"
         },
@@ -574,8 +582,8 @@
           "cn": [
             "我饿了"
           ],
-          "example_en": "I'm hungry. Let's eat!",
-          "example_cn": "我饿了，我们吃饭吧！",
+          "example_en": "I'm hungry. Let's eat!\nI'm hungry. I want some bread.\nMum, I'm hungry!",
+          "example_cn": "我饿了，我们吃饭吧！\n我饿了。我想吃点面包。\n妈妈，我饿了！",
           "syllable": "I'm hun-gry",
           "unit": 1,
           "ipa_source": "manual",
@@ -590,7 +598,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/i_m_hungry-uk.mp3",
           "audio_us": "media/BJ-1B/audio/i_m_hungry-us.mp3",
-          "image": "media/BJ-1B/images/i_m_hungry.jpg"
+          "image": "media/BJ-1B/images/i_m_hungry.jpg",
+          "collocation": "I'm hungry and thirsty.::我又饿又渴。\nI'm not hungry.::我不饿。",
+          "confusable": "I'm thirsty::我渴了（想喝水，不是想吃）"
         },
         {
           "id": "BJ-1B-u1-grapes",
@@ -601,8 +611,8 @@
           "cn": [
             "葡萄"
           ],
-          "example_en": "These grapes are sweet.",
-          "example_cn": "这些葡萄很甜。",
+          "example_en": "These grapes are sweet.\nI like grapes.\nThe grapes are on the table.",
+          "example_cn": "这些葡萄很甜。\n我喜欢葡萄。\n葡萄在桌子上。",
           "syllable": "grapes",
           "unit": 1,
           "ipa_source": "youdao",
@@ -630,8 +640,8 @@
           "cn": [
             "蛋糕"
           ],
-          "example_en": "Mum made a cake for me.",
-          "example_cn": "妈妈给我做了一个蛋糕。",
+          "example_en": "Mum made a cake for me.\nThe cake is for you.\nWe eat cake at the party.",
+          "example_cn": "妈妈给我做了一个蛋糕。\n这个蛋糕是给你的。\n我们在聚会上吃蛋糕。",
           "syllable": "cake",
           "unit": 1,
           "ipa_source": "youdao",
@@ -647,7 +657,7 @@
           "audio_uk": "media/BJ-1B/audio/cake-uk.mp3",
           "audio_us": "media/BJ-1B/audio/cake-us.mp3",
           "image": "media/BJ-1B/images/cake.jpg",
-          "form": "复数 cakes",
+          "form": "cakes::复数",
           "collocation": "a birthday cake::一个生日蛋糕\neat cake::吃蛋糕",
           "confusable": "biscuit::饼干（小小的、脆的）"
         },
@@ -661,8 +671,8 @@
             "鱼",
             "鱼肉"
           ],
-          "example_en": "The fish is in the water.",
-          "example_cn": "鱼在水里。",
+          "example_en": "The fish is in the water.\nI like fish.\nThe fish is on the plate.",
+          "example_cn": "鱼在水里。\n我喜欢吃鱼。\n鱼在盘子里。",
           "syllable": "fish",
           "unit": 1,
           "ipa_source": "youdao",
@@ -678,7 +688,7 @@
           "audio_uk": "media/BJ-1B/audio/fish-uk.mp3",
           "audio_us": "media/BJ-1B/audio/fish-us.mp3",
           "image": "media/BJ-1B/images/fish.jpg",
-          "form": "复数 fish",
+          "form": "fish::复数",
           "collocation": "fish and rice::鱼肉和米饭\nsome fish::一些鱼肉",
           "confusable": "a fish::一条鱼（做菜吃的 fish 不可数）"
         },
@@ -691,8 +701,8 @@
           "cn": [
             "米饭"
           ],
-          "example_en": "I like rice and eggs.",
-          "example_cn": "我喜欢米饭和鸡蛋。",
+          "example_en": "I like rice and eggs.\nI eat rice every day.\nRice is white.",
+          "example_cn": "我喜欢米饭和鸡蛋。\n我每天吃米饭。\n米饭是白色的。",
           "syllable": "rice",
           "unit": 1,
           "ipa_source": "youdao",
@@ -720,8 +730,8 @@
           "cn": [
             "面条"
           ],
-          "example_en": "These noodles are hot.",
-          "example_cn": "这碗面条很烫。",
+          "example_en": "These noodles are hot.\nI like noodles with eggs.\nMum makes noodles for me.",
+          "example_cn": "这碗面条很烫。\n我喜欢鸡蛋面。\n妈妈给我做面条。",
           "syllable": "noo-dles",
           "unit": 1,
           "ipa_source": "youdao",
@@ -749,8 +759,8 @@
           "cn": [
             "面包"
           ],
-          "example_en": "I eat bread in the morning.",
-          "example_cn": "我早上吃面包。",
+          "example_en": "I eat bread in the morning.\nI like bread and milk.\nThis bread is soft.",
+          "example_cn": "我早上吃面包。\n我喜欢面包和牛奶。\n这个面包很软。",
           "syllable": "bread",
           "unit": 1,
           "ipa_source": "youdao",
@@ -778,8 +788,8 @@
           "cn": [
             "鸡蛋"
           ],
-          "example_en": "I have two eggs.",
-          "example_cn": "我有两个鸡蛋。",
+          "example_en": "I have two eggs.\nThe eggs are in the box.\nI eat two eggs in the morning.",
+          "example_cn": "我有两个鸡蛋。\n鸡蛋在盒子里。\n我早上吃两个鸡蛋。",
           "syllable": "eggs",
           "unit": 1,
           "ipa_source": "youdao",
@@ -807,8 +817,8 @@
           "cn": [
             "梨"
           ],
-          "example_en": "The pears are yellow.",
-          "example_cn": "这些梨是黄色的。",
+          "example_en": "The pears are yellow.\nThe pears are on the tree.\nI like pears.",
+          "example_cn": "这些梨是黄色的。\n梨在树上。\n我喜欢梨。",
           "syllable": "pears",
           "unit": 1,
           "ipa_source": "youdao",
@@ -836,8 +846,8 @@
           "cn": [
             "苹果"
           ],
-          "example_en": "I like red apples.",
-          "example_cn": "我喜欢红苹果。",
+          "example_en": "I like red apples.\nThe apples are red.\nWe have many apples.",
+          "example_cn": "我喜欢红苹果。\n苹果是红色的。\n我们有很多苹果。",
           "syllable": "ap-ples",
           "unit": 1,
           "ipa_source": "youdao",
@@ -865,8 +875,8 @@
           "cn": [
             "西瓜"
           ],
-          "example_en": "This watermelon is big.",
-          "example_cn": "这个西瓜很大。",
+          "example_en": "This watermelon is big.\nWe eat watermelon in summer.\nThis watermelon is sweet.",
+          "example_cn": "这个西瓜很大。\n我们在夏天吃西瓜。\n这个西瓜很甜。",
           "syllable": "wa-ter-mel-on",
           "unit": 1,
           "ipa_source": "youdao",
@@ -882,7 +892,7 @@
           "audio_uk": "media/BJ-1B/audio/watermelon-uk.mp3",
           "audio_us": "media/BJ-1B/audio/watermelon-us.mp3",
           "image": "media/BJ-1B/images/watermelon.jpg",
-          "form": "复数 watermelons",
+          "form": "watermelons::复数",
           "collocation": "a big watermelon::一个大西瓜\neat watermelon::吃西瓜",
           "confusable": "melon::甜瓜（watermelon 是西瓜）"
         },
@@ -895,8 +905,8 @@
           "cn": [
             "香蕉"
           ],
-          "example_en": "The bananas are yellow.",
-          "example_cn": "香蕉是黄色的。",
+          "example_en": "The bananas are yellow.\nI like bananas.\nThe bananas are in the bag.",
+          "example_cn": "香蕉是黄色的。\n我喜欢香蕉。\n香蕉在袋子里。",
           "syllable": "ba-na-nas",
           "unit": 1,
           "ipa_source": "youdao",
@@ -924,8 +934,8 @@
           "cn": [
             "橙子"
           ],
-          "example_en": "These oranges are sweet.",
-          "example_cn": "这些橙子很甜。",
+          "example_en": "These oranges are sweet.\nThe oranges are on the table.\nI eat an orange after lunch.",
+          "example_cn": "这些橙子很甜。\n橙子在桌子上。\n我午饭后吃一个橙子。",
           "syllable": "or-an-ges",
           "unit": 1,
           "ipa_source": "youdao",
@@ -954,8 +964,8 @@
             "黄色",
             "黄色的"
           ],
-          "example_en": "The leaf is yellow.",
-          "example_cn": "树叶是黄色的。",
+          "example_en": "The leaf is yellow.\nThe sun is yellow.\nMy bag is yellow.",
+          "example_cn": "树叶是黄色的。\n太阳是黄色的。\n我的书包是黄色的。",
           "syllable": "yel-low",
           "unit": 1,
           "ipa_source": "youdao",
@@ -971,7 +981,7 @@
           "audio_uk": "media/BJ-1B/audio/yellow-uk.mp3",
           "audio_us": "media/BJ-1B/audio/yellow-us.mp3",
           "image": "media/BJ-1B/images/yellow.jpg",
-          "form": "比较级 yellower\n最高级 yellowest",
+          "form": "yellower::比较级\nyellowest::最高级",
           "collocation": "a yellow hat::一顶黄帽子\nyellow leaves::黄叶子",
           "confusable": "orange::橙色（黄色再偏红一点）"
         },
@@ -985,8 +995,8 @@
             "绿色",
             "绿色的"
           ],
-          "example_en": "The tree is green.",
-          "example_cn": "树是绿色的。",
+          "example_en": "The tree is green.\nThe grass is green.\nI like green.",
+          "example_cn": "树是绿色的。\n草是绿色的。\n我喜欢绿色。",
           "syllable": "green",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1002,7 +1012,7 @@
           "audio_uk": "media/BJ-1B/audio/green-uk.mp3",
           "audio_us": "media/BJ-1B/audio/green-us.mp3",
           "image": "media/BJ-1B/images/green.jpg",
-          "form": "比较级 greener\n最高级 greenest",
+          "form": "greener::比较级\ngreenest::最高级",
           "collocation": "green grass::绿草\na green tree::一棵绿树",
           "confusable": "blue::蓝色（绿色由黄和蓝调出来）"
         },
@@ -1016,8 +1026,8 @@
             "蓝色",
             "蓝色的"
           ],
-          "example_en": "The sky is blue.",
-          "example_cn": "天空是蓝色的。",
+          "example_en": "The sky is blue.\nMy pen is blue.\nHer bag is blue.",
+          "example_cn": "天空是蓝色的。\n我的笔是蓝色的。\n她的书包是蓝色的。",
           "syllable": "blue",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1033,7 +1043,7 @@
           "audio_uk": "media/BJ-1B/audio/blue-uk.mp3",
           "audio_us": "media/BJ-1B/audio/blue-us.mp3",
           "image": "media/BJ-1B/images/blue.jpg",
-          "form": "比较级 bluer\n最高级 bluest",
+          "form": "bluer::比较级\nbluest::最高级",
           "collocation": "a blue sky::蓝天\na blue bag::一个蓝书包",
           "confusable": "green::绿色（都和天空草地有关，别混）"
         },
@@ -1047,8 +1057,8 @@
             "橙色",
             "橙色的"
           ],
-          "example_en": "This orange is sweet.",
-          "example_cn": "这个橙子很甜。",
+          "example_en": "This orange is sweet.\nI have an orange.\nThe orange is sweet.",
+          "example_cn": "这个橙子很甜。\n我有一个橙子。\n这个橙子很甜。",
           "syllable": "or-ange",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1064,7 +1074,7 @@
           "audio_uk": "media/BJ-1B/audio/orange-uk.mp3",
           "audio_us": "media/BJ-1B/audio/orange-us.mp3",
           "image": "media/BJ-1B/images/orange.jpg",
-          "form": "复数 oranges",
+          "form": "oranges::复数",
           "collocation": "an orange bag::一个橙色书包\norange juice::橙汁",
           "confusable": "an orange::一个橙子（同形的水果）"
         },
@@ -1078,8 +1088,8 @@
             "红色",
             "红色的"
           ],
-          "example_en": "I have a red bag.",
-          "example_cn": "我有一个红色的包。",
+          "example_en": "I have a red bag.\nThe apple is red.\nI like red.",
+          "example_cn": "我有一个红色的包。\n这个苹果是红色的。\n我喜欢红色。",
           "syllable": "red",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1095,7 +1105,7 @@
           "audio_uk": "media/BJ-1B/audio/red-uk.mp3",
           "audio_us": "media/BJ-1B/audio/red-us.mp3",
           "image": "media/BJ-1B/images/red.jpg",
-          "form": "比较级 redder\n最高级 reddest",
+          "form": "redder::比较级\nreddest::最高级",
           "collocation": "a red apple::一个红苹果\nred flowers::红花",
           "confusable": "read::读（过去式同形，拼写差一个 a）"
         },
@@ -1108,8 +1118,8 @@
           "cn": [
             "五颜六色的花朵"
           ],
-          "example_en": "I see colourful flowers in the garden.",
-          "example_cn": "我在花园里看到五颜六色的花。",
+          "example_en": "I see colourful flowers in the garden.\nThe garden has colourful flowers.\nMum likes colourful flowers.",
+          "example_cn": "我在花园里看到五颜六色的花。\n花园里有五颜六色的花。\n妈妈喜欢五颜六色的花。",
           "syllable": "colour-ful flow-ers",
           "unit": 1,
           "ipa_source": "manual",
@@ -1124,7 +1134,9 @@
           ],
           "audio_uk": "media/BJ-1B/audio/colourful_flowers-uk.mp3",
           "audio_us": "media/BJ-1B/audio/colourful_flowers-us.mp3",
-          "image": "media/BJ-1B/images/colourful_flowers.jpg"
+          "image": "media/BJ-1B/images/colourful_flowers.jpg",
+          "collocation": "red and yellow flowers::红黄相间的花\nflowers in the garden::花园里的花",
+          "confusable": "colour::颜色（colourful 是五颜六色的）"
         }
       ]
     }

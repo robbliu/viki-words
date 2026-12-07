@@ -152,7 +152,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/happen-uk.mp3",
           "audio_us": "media/BJ-5B/audio/happen-us.mp3",
-          "form": "三单 happens\n过去式 happened\n现在分词 happening",
+          "form": "happens::三单\nhappened::过去式\nhappening::现在分词",
           "collocation": "what happened::发生了什么\nit happens::常有的事",
           "confusable": "happened::happen 的过去式"
         },
@@ -184,7 +184,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/wet-uk.mp3",
           "audio_us": "media/BJ-5B/audio/wet-us.mp3",
-          "form": "比较级 wetter\n最高级 wettest",
+          "form": "wetter::比较级\nwettest::最高级",
           "collocation": "wet clothes::湿衣服\nwet hair::湿头发",
           "confusable": "wait::等（读音像）"
         },
@@ -214,7 +214,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/forget-uk.mp3",
           "audio_us": "media/BJ-5B/audio/forget-us.mp3",
-          "form": "三单 forgets\n过去式 forgot\n现在分词 forgetting",
+          "form": "forgets::三单\nforgot::过去式\nforgetting::现在分词",
           "collocation": "forget your name::忘记你的名字\ndon't forget::别忘了",
           "confusable": "forgot::forget 的过去式"
         },
@@ -271,7 +271,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/bring-uk.mp3",
           "audio_us": "media/BJ-5B/audio/bring-us.mp3",
-          "form": "三单 brings\n过去式 brought\n现在分词 bringing",
+          "form": "brings::三单\nbrought::过去式\nbringing::现在分词",
           "collocation": "bring it here::把它带来\nbring me a book::给我带本书",
           "confusable": "brought::bring 的过去式"
         },
@@ -329,7 +329,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/list-uk.mp3",
           "audio_us": "media/BJ-5B/audio/list-us.mp3",
-          "form": "复数 lists",
+          "form": "lists::复数",
           "collocation": "a shopping list::一张购物清单\nmake a list::列一个清单",
           "confusable": "listen::听（少一个 en）"
         },
@@ -360,7 +360,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/check-uk.mp3",
           "audio_us": "media/BJ-5B/audio/check-us.mp3",
-          "form": "三单 checks\n过去式 checked\n现在分词 checking",
+          "form": "checks::三单\nchecked::过去式\nchecking::现在分词",
           "collocation": "check my answers::检查我的答案\ncheck it::查一下",
           "confusable": "checked::check 的过去式"
         },
@@ -389,7 +389,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/method-uk.mp3",
           "audio_us": "media/BJ-5B/audio/method-us.mp3",
-          "form": "复数 methods",
+          "form": "methods::复数",
           "collocation": "a good method::一个好方法\na study method::一种学习方法",
           "confusable": "medal::奖牌（读音像）"
         },
@@ -419,7 +419,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/word-uk.mp3",
           "audio_us": "media/BJ-5B/audio/word-us.mp3",
-          "form": "复数 words",
+          "form": "words::复数",
           "collocation": "a new word::一个新单词\nin other words::换句话说",
           "confusable": "world::世界（多一个 l）"
         },
@@ -479,7 +479,7 @@
           "audio_uk": "media/BJ-5B/audio/card-uk.mp3",
           "audio_us": "media/BJ-5B/audio/card-us.mp3",
           "image": "media/BJ-5B/images/card.jpg",
-          "form": "复数 cards",
+          "form": "cards::复数",
           "collocation": "a birthday card::一张生日卡\na card for Mum::给妈妈的一张卡",
           "confusable": "car::汽车（读音像）"
         },
@@ -536,7 +536,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/free-uk.mp3",
           "audio_us": "media/BJ-5B/audio/free-us.mp3",
-          "form": "比较级 freer\n最高级 freest",
+          "form": "freer::比较级\nfreest::最高级",
           "collocation": "free time::空闲时间\nbe free::有空",
           "confusable": "busy::忙（一对反义）"
         },
@@ -566,7 +566,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/song-uk.mp3",
           "audio_us": "media/BJ-5B/audio/song-us.mp3",
-          "form": "复数 songs",
+          "form": "songs::复数",
           "collocation": "an English song::一首英文歌\nsing a song::唱一首歌",
           "confusable": "sing::唱（song 是歌）"
         },
@@ -624,7 +624,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/solve-uk.mp3",
           "audio_us": "media/BJ-5B/audio/solve-us.mp3",
-          "form": "三单 solves\n过去式 solved\n现在分词 solving",
+          "form": "solves::三单\nsolved::过去式\nsolving::现在分词",
           "collocation": "solve a problem::解决一个问题\nsolve it::解决它",
           "confusable": "solution::解决办法（solve 是解决）"
         },
@@ -655,7 +655,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/break-uk.mp3",
           "audio_us": "media/BJ-5B/audio/break-us.mp3",
-          "form": "三单 breaks\n过去式 broke\n现在分词 breaking",
+          "form": "breaks::三单\nbroke::过去式\nbreaking::现在分词",
           "collocation": "break the window::打碎窗户\ntake a break::休息一下",
           "confusable": "broke::break 的过去式"
         },
@@ -685,7 +685,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/afraid-uk.mp3",
           "audio_us": "media/BJ-5B/audio/afraid-us.mp3",
-          "form": "比较级 more afraid\n最高级 most afraid",
+          "form": "more afraid::比较级\nmost afraid::最高级",
           "collocation": "be afraid of dogs::怕狗\ndon't be afraid::别怕",
           "confusable": "scared::害怕的（意思很近）"
         },
@@ -716,7 +716,7 @@
           "audio_uk": "media/BJ-5B/audio/close-uk.mp3",
           "audio_us": "media/BJ-5B/audio/close-us.mp3",
           "image": "media/BJ-5B/images/close.jpg",
-          "form": "三单 closes\n过去式 closed\n现在分词 closing",
+          "form": "closes::三单\nclosed::过去式\nclosing::现在分词",
           "collocation": "close the door::关门\nclose to me::离我很近",
           "confusable": "closed::关着的（close 是关）"
         },
@@ -745,7 +745,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/window-uk.mp3",
           "audio_us": "media/BJ-5B/audio/window-us.mp3",
-          "form": "复数 windows",
+          "form": "windows::复数",
           "collocation": "open the window::开窗\nby the window::在窗边",
           "confusable": "widow::寡妇（少一个 n）"
         },
@@ -830,7 +830,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/notice-uk.mp3",
           "audio_us": "media/BJ-5B/audio/notice-us.mp3",
-          "form": "复数 notices",
+          "form": "notices::复数",
           "collocation": "a notice on the wall::墙上的一张通知\nnotice him::注意到他",
           "confusable": "notices::复数，好几张通知"
         },
@@ -860,7 +860,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/picture-uk.mp3",
           "audio_us": "media/BJ-5B/audio/picture-us.mp3",
-          "form": "复数 pictures",
+          "form": "pictures::复数",
           "collocation": "draw a picture::画一幅画\nin the picture::在画里",
           "confusable": "pictures::复数，好几幅画"
         },
@@ -889,7 +889,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/phone-uk.mp3",
           "audio_us": "media/BJ-5B/audio/phone-us.mp3",
-          "form": "复数 phones",
+          "form": "phones::复数",
           "collocation": "call me on the phone::打电话给我\na new phone::一部新手机",
           "confusable": "photo::照片（读音接近）"
         }
@@ -926,7 +926,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/part-uk.mp3",
           "audio_us": "media/BJ-5B/audio/part-us.mp3",
-          "form": "复数 parts",
+          "form": "parts::复数",
           "collocation": "a big part::很大一部分\ntake part in::参加",
           "confusable": "party::聚会（part 是部分）"
         },
@@ -957,7 +957,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/grass-uk.mp3",
           "audio_us": "media/BJ-5B/audio/grass-us.mp3",
-          "form": "复数 grasses",
+          "form": "grasses::复数",
           "collocation": "green grass::绿草\non the grass::在草地上",
           "confusable": "glass::玻璃（读音像）"
         },
@@ -987,7 +987,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/root-uk.mp3",
           "audio_us": "media/BJ-5B/audio/root-us.mp3",
-          "form": "复数 roots",
+          "form": "roots::复数",
           "collocation": "the roots of a tree::树根\ntake root::扎根",
           "confusable": "route::路线（读音一样）"
         },
@@ -1017,7 +1017,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/stem-uk.mp3",
           "audio_us": "media/BJ-5B/audio/stem-us.mp3",
-          "form": "复数 stems",
+          "form": "stems::复数",
           "collocation": "a long stem::一根长茎\nthe stem of a plant::植物的茎",
           "confusable": "step::步骤（读音像）"
         },
@@ -1047,7 +1047,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/seed-uk.mp3",
           "audio_us": "media/BJ-5B/audio/seed-us.mp3",
-          "form": "复数 seeds",
+          "form": "seeds::复数",
           "collocation": "plant a seed::种一颗种子\na small seed::一颗小种子",
           "confusable": "need::需要（读音像）"
         },
@@ -1078,7 +1078,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/ground-uk.mp3",
           "audio_us": "media/BJ-5B/audio/ground-us.mp3",
-          "form": "复数 grounds",
+          "form": "grounds::复数",
           "collocation": "on the ground::在地上\nthe ground is wet::地面是湿的",
           "confusable": "round::圆的（读音像）"
         },
@@ -1134,7 +1134,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/soil-uk.mp3",
           "audio_us": "media/BJ-5B/audio/soil-us.mp3",
-          "form": "复数 soils",
+          "form": "soils::复数",
           "collocation": "wet soil::湿润的土壤\nin the soil::在土里",
           "confusable": "soul::灵魂（读音像）"
         },
@@ -1164,7 +1164,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/carry-uk.mp3",
           "audio_us": "media/BJ-5B/audio/carry-us.mp3",
-          "form": "三单 carries\n过去式 carried\n现在分词 carrying",
+          "form": "carries::三单\ncarried::过去式\ncarrying::现在分词",
           "collocation": "carry a bag::提一个包\ncarry water::运水",
           "confusable": "carried::carry 的过去式"
         },
@@ -1193,7 +1193,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/protect-uk.mp3",
           "audio_us": "media/BJ-5B/audio/protect-us.mp3",
-          "form": "三单 protects\n过去式 protected\n现在分词 protecting",
+          "form": "protects::三单\nprotected::过去式\nprotecting::现在分词",
           "collocation": "protect the trees::保护树木\nprotect me::保护我",
           "confusable": "project::项目（读音接近）"
         },
@@ -1223,7 +1223,7 @@
           "audio_uk": "media/BJ-5B/audio/foot-uk.mp3",
           "audio_us": "media/BJ-5B/audio/foot-us.mp3",
           "image": "media/BJ-5B/images/foot.jpg",
-          "form": "复数 feet",
+          "form": "feet::复数",
           "collocation": "my left foot::我的左脚\non foot::走路",
           "confusable": "feet::foot 的复数"
         },
@@ -1253,7 +1253,7 @@
           "audio_uk": "media/BJ-5B/audio/wind-uk.mp3",
           "audio_us": "media/BJ-5B/audio/wind-us.mp3",
           "image": "media/BJ-5B/images/wind.jpg",
-          "form": "复数 winds",
+          "form": "winds::复数",
           "collocation": "a cold wind::一阵冷风\nthe wind is strong::风很大",
           "confusable": "window::窗户（wind 是风）"
         },
@@ -1311,7 +1311,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/stick-uk.mp3",
           "audio_us": "media/BJ-5B/audio/stick-us.mp3",
-          "form": "三单 sticks\n过去式 stuck\n现在分词 sticking",
+          "form": "sticks::三单\nstuck::过去式\nsticking::现在分词",
           "collocation": "a thin stick::一根细棍\nstick it here::把它贴在这儿",
           "confusable": "stuck::stick 的过去式"
         },
@@ -1341,7 +1341,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/thick-uk.mp3",
           "audio_us": "media/BJ-5B/audio/thick-us.mp3",
-          "form": "比较级 thicker\n最高级 thickest",
+          "form": "thicker::比较级\nthickest::最高级",
           "collocation": "a thick book::一本厚书\nthick hair::浓密的头发",
           "confusable": "thin::薄（一对反义）"
         },
@@ -1371,7 +1371,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/growth-uk.mp3",
           "audio_us": "media/BJ-5B/audio/growth-us.mp3",
-          "form": "复数 growths",
+          "form": "growths::复数",
           "collocation": "the growth of a plant::植物的生长\nslow growth::缓慢生长",
           "confusable": "grow::生长（growth 是名词）"
         },
@@ -1402,7 +1402,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/bean-uk.mp3",
           "audio_us": "media/BJ-5B/audio/bean-us.mp3",
-          "form": "复数 beans",
+          "form": "beans::复数",
           "collocation": "a green bean::一根绿豆角\nbeans in the pod::豆荚里的豆",
           "confusable": "bin::垃圾桶（读音像）"
         },
@@ -1432,7 +1432,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/begin-uk.mp3",
           "audio_us": "media/BJ-5B/audio/begin-us.mp3",
-          "form": "三单 begins\n过去式 began\n现在分词 beginning",
+          "form": "begins::三单\nbegan::过去式\nbeginning::现在分词",
           "collocation": "begin to grow::开始生长\nbegin at six::六点开始",
           "confusable": "began::begin 的过去式"
         },
@@ -1462,7 +1462,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/sunlight-uk.mp3",
           "audio_us": "media/BJ-5B/audio/sunlight-us.mp3",
-          "form": "复数 sunlights",
+          "form": "sunlights::复数",
           "collocation": "bright sunlight::明亮的阳光\nin the sunlight::在阳光下",
           "confusable": "sun::太阳（sunlight 是阳光）"
         },
@@ -1518,7 +1518,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/pod-uk.mp3",
           "audio_us": "media/BJ-5B/audio/pod-us.mp3",
-          "form": "复数 pods",
+          "form": "pods::复数",
           "collocation": "a bean pod::一个豆荚\npeas in a pod::荚里的豌豆",
           "confusable": "pot::锅（读音像）"
         },
@@ -1580,7 +1580,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/job-uk.mp3",
           "audio_us": "media/BJ-5B/audio/job-us.mp3",
-          "form": "复数 jobs",
+          "form": "jobs::复数",
           "collocation": "a good job::一份好工作\ndo a good job::干得好",
           "confusable": "jog::慢跑（读音像）"
         },
@@ -1609,7 +1609,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/cabbage-uk.mp3",
           "audio_us": "media/BJ-5B/audio/cabbage-us.mp3",
-          "form": "复数 cabbages",
+          "form": "cabbages::复数",
           "collocation": "a big cabbage::一颗大白菜\ncabbage soup::白菜汤",
           "confusable": "cabinet::柜子（读音接近）"
         },
@@ -1665,7 +1665,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/give-uk.mp3",
           "audio_us": "media/BJ-5B/audio/give-us.mp3",
-          "form": "三单 gives\n过去式 gave\n现在分词 giving",
+          "form": "gives::三单\ngave::过去式\ngiving::现在分词",
           "collocation": "give me a book::给我一本书\ngive it back::还回来",
           "confusable": "gave::give 的过去式"
         },
@@ -1776,7 +1776,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/pear-uk.mp3",
           "audio_us": "media/BJ-5B/audio/pear-us.mp3",
-          "form": "复数 pears",
+          "form": "pears::复数",
           "collocation": "a sweet pear::一个甜梨\ntwo pears::两个梨",
           "confusable": "bear::熊（读音像）"
         },
@@ -1805,7 +1805,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/peach-uk.mp3",
           "audio_us": "media/BJ-5B/audio/peach-us.mp3",
-          "form": "复数 peaches",
+          "form": "peaches::复数",
           "collocation": "a big peach::一个大桃子\npeach trees::桃树",
           "confusable": "beach::海滩（读音像）"
         },
@@ -1835,7 +1835,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/wood-uk.mp3",
           "audio_us": "media/BJ-5B/audio/wood-us.mp3",
-          "form": "复数 woods",
+          "form": "woods::复数",
           "collocation": "a piece of wood::一块木头\nwood is heavy::木头很重",
           "confusable": "wooden::木头的（wood 是木头）"
         },
@@ -1894,7 +1894,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/table-uk.mp3",
           "audio_us": "media/BJ-5B/audio/table-us.mp3",
-          "form": "复数 tables",
+          "form": "tables::复数",
           "collocation": "on the table::在桌上\nset the table::摆桌子",
           "confusable": "vegetable::蔬菜（结尾像）"
         },
@@ -1924,7 +1924,7 @@
           "audio_uk": "media/BJ-5B/audio/chair-uk.mp3",
           "audio_us": "media/BJ-5B/audio/chair-us.mp3",
           "image": "media/BJ-5B/images/chair.jpg",
-          "form": "复数 chairs",
+          "form": "chairs::复数",
           "collocation": "sit on the chair::坐在椅子上\na wooden chair::一把木椅",
           "confusable": "hair::头发（读音像）"
         },
@@ -1955,7 +1955,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/house-uk.mp3",
           "audio_us": "media/BJ-5B/audio/house-us.mp3",
-          "form": "复数 houses",
+          "form": "houses::复数",
           "collocation": "a big house::一座大房子\nin the house::在屋里",
           "confusable": "horse::马（读音像）"
         },
@@ -2038,7 +2038,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/medicine-uk.mp3",
           "audio_us": "media/BJ-5B/audio/medicine-us.mp3",
-          "form": "复数 medicines",
+          "form": "medicines::复数",
           "collocation": "take medicine::吃药\nChinese medicine::中药",
           "confusable": "medical::医学的（medicine 是药）"
         },
@@ -2067,7 +2067,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/balance-uk.mp3",
           "audio_us": "media/BJ-5B/audio/balance-us.mp3",
-          "form": "复数 balances",
+          "form": "balances::复数",
           "collocation": "keep balance::保持平衡\na good balance::很好的平衡",
           "confusable": "balanced::平衡的（balance 是平衡）"
         },
@@ -2097,7 +2097,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/recycle-uk.mp3",
           "audio_us": "media/BJ-5B/audio/recycle-us.mp3",
-          "form": "三单 recycles\n过去式 recycled\n现在分词 recycling",
+          "form": "recycles::三单\nrecycled::过去式\nrecycling::现在分词",
           "collocation": "recycle paper::回收纸\nrecycle bins::回收箱",
           "confusable": "recyclable::可回收的（recycle 是回收）"
         },
@@ -2127,7 +2127,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/print-uk.mp3",
           "audio_us": "media/BJ-5B/audio/print-us.mp3",
-          "form": "三单 prints\n过去式 printed\n现在分词 printing",
+          "form": "prints::三单\nprinted::过去式\nprinting::现在分词",
           "collocation": "print a book::印一本书\nprint it out::把它打印出来",
           "confusable": "paint::画画（读音像）"
         },
@@ -2216,7 +2216,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/toy-uk.mp3",
           "audio_us": "media/BJ-5B/audio/toy-us.mp3",
-          "form": "复数 toys",
+          "form": "toys::复数",
           "collocation": "a toy car::一辆玩具车\na toy shop::一家玩具店",
           "confusable": "toys::复数，好几个玩具"
         },
@@ -2327,7 +2327,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/pair-uk.mp3",
           "audio_us": "media/BJ-5B/audio/pair-us.mp3",
-          "form": "复数 pairs",
+          "form": "pairs::复数",
           "collocation": "a pair of shoes::一双鞋\ntwo pairs::两双",
           "confusable": "pear::梨（读音一样）"
         },
@@ -2356,7 +2356,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/shoe-uk.mp3",
           "audio_us": "media/BJ-5B/audio/shoe-us.mp3",
-          "form": "复数 shoes",
+          "form": "shoes::复数",
           "collocation": "a new pair of shoes::一双新鞋\nput on my shoes::穿鞋",
           "confusable": "shoes::一双鞋要用复数"
         },
@@ -2386,7 +2386,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/size-uk.mp3",
           "audio_us": "media/BJ-5B/audio/size-us.mp3",
-          "form": "复数 sizes",
+          "form": "sizes::复数",
           "collocation": "what size::什么尺码\na big size::大号",
           "confusable": "sides::边（读音接近）"
         },
@@ -2416,7 +2416,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/comfortable-uk.mp3",
           "audio_us": "media/BJ-5B/audio/comfortable-us.mp3",
-          "form": "比较级 more comfortable\n最高级 most comfortable",
+          "form": "more comfortable::比较级\nmost comfortable::最高级",
           "collocation": "a comfortable chair::一把舒服的椅子\nfeel comfortable::觉得舒服",
           "confusable": "comfort::舒服（comfortable 是舒服的）"
         },
@@ -2501,7 +2501,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/sell-uk.mp3",
           "audio_us": "media/BJ-5B/audio/sell-us.mp3",
-          "form": "三单 sells\n过去式 sold\n现在分词 selling",
+          "form": "sells::三单\nsold::过去式\nselling::现在分词",
           "collocation": "sell toys::卖玩具\nsell well::卖得好",
           "confusable": "sold::sell 的过去式，表示卖过了"
         },
@@ -2562,7 +2562,7 @@
           "audio_uk": "media/BJ-5B/audio/white-uk.mp3",
           "audio_us": "media/BJ-5B/audio/white-us.mp3",
           "image": "media/BJ-5B/images/white.jpg",
-          "form": "比较级 whiter\n最高级 whitest",
+          "form": "whiter::比较级\nwhitest::最高级",
           "collocation": "a white shirt::一件白衬衫\nwhite hair::白头发",
           "confusable": "write::写（读音一样）"
         },
@@ -2593,7 +2593,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/shape-uk.mp3",
           "audio_us": "media/BJ-5B/audio/shape-us.mp3",
-          "form": "复数 shapes",
+          "form": "shapes::复数",
           "collocation": "a round shape::一个圆形状\nin the shape of::呈什么形状",
           "confusable": "shirt::衬衫（读音接近）"
         },
@@ -2651,7 +2651,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/choose-uk.mp3",
           "audio_us": "media/BJ-5B/audio/choose-us.mp3",
-          "form": "三单 chooses\n过去式 chose\n现在分词 choosing",
+          "form": "chooses::三单\nchose::过去式\nchoosing::现在分词",
           "collocation": "choose a toy::选一个玩具\nchoose one::选一个",
           "confusable": "chose::choose 的过去式"
         },
@@ -2710,7 +2710,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/decide-uk.mp3",
           "audio_us": "media/BJ-5B/audio/decide-us.mp3",
-          "form": "三单 decides\n过去式 decided\n现在分词 deciding",
+          "form": "decides::三单\ndecided::过去式\ndeciding::现在分词",
           "collocation": "decide to go::决定去\ndecide for me::替我决定",
           "confusable": "decision::决定（decide 是动词）"
         },
@@ -2739,7 +2739,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/address-uk.mp3",
           "audio_us": "media/BJ-5B/audio/address-us.mp3",
-          "form": "复数 addresses",
+          "form": "addresses::复数",
           "collocation": "my address::我的地址\nwrite the address::写地址",
           "confusable": "dress::连衣裙（读音像）"
         },
@@ -2770,7 +2770,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/pay-uk.mp3",
           "audio_us": "media/BJ-5B/audio/pay-us.mp3",
-          "form": "三单 pays\n过去式 paid\n现在分词 paying",
+          "form": "pays::三单\npaid::过去式\npaying::现在分词",
           "collocation": "pay for it::为它付钱\npay ten yuan::付十元",
           "confusable": "paid::pay 的过去式"
         }
@@ -2806,7 +2806,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/worker-uk.mp3",
           "audio_us": "media/BJ-5B/audio/worker-us.mp3",
-          "form": "复数 workers",
+          "form": "workers::复数",
           "collocation": "a hard worker::一个勤奋的工人\nfarm workers::农场工人",
           "confusable": "work::工作（worker 是人）"
         },
@@ -2836,7 +2836,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/pilot-uk.mp3",
           "audio_us": "media/BJ-5B/audio/pilot-us.mp3",
-          "form": "复数 pilots",
+          "form": "pilots::复数",
           "collocation": "a young pilot::一位年轻飞行员\na plane pilot::飞机驾驶员",
           "confusable": "pilot::是飞行员，不是司机"
         },
@@ -2866,7 +2866,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/astronaut-uk.mp3",
           "audio_us": "media/BJ-5B/audio/astronaut-us.mp3",
-          "form": "复数 astronauts",
+          "form": "astronauts::复数",
           "collocation": "a Chinese astronaut::一位中国航天员\nbecome an astronaut::成为航天员",
           "confusable": "astronaut::是航天员，不是飞行员"
         },
@@ -2921,7 +2921,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/rocket-uk.mp3",
           "audio_us": "media/BJ-5B/audio/rocket-us.mp3",
-          "form": "复数 rockets",
+          "form": "rockets::复数",
           "collocation": "a big rocket::一枚大火箭\nthe rocket goes up::火箭升空",
           "confusable": "racket::球拍（读音接近）"
         },
@@ -2950,7 +2950,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/launch-uk.mp3",
           "audio_us": "media/BJ-5B/audio/launch-us.mp3",
-          "form": "三单 launches\n过去式 launched\n现在分词 launching",
+          "form": "launches::三单\nlaunched::过去式\nlaunching::现在分词",
           "collocation": "launch a rocket::发射火箭\nlaunch a ship::让船下水",
           "confusable": "lunch::午饭（读音接近）"
         },
@@ -2979,7 +2979,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/spaceship-uk.mp3",
           "audio_us": "media/BJ-5B/audio/spaceship-us.mp3",
-          "form": "复数 spaceships",
+          "form": "spaceships::复数",
           "collocation": "a big spaceship::一艘大宇宙飞船\nfly a spaceship::驾驶飞船",
           "confusable": "space::太空（spaceship 是飞船）"
         },
@@ -3009,7 +3009,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/research-uk.mp3",
           "audio_us": "media/BJ-5B/audio/research-us.mp3",
-          "form": "复数 researches",
+          "form": "researches::复数",
           "collocation": "do research::做研究\nscientific research::科学研究",
           "confusable": "search::搜索（research 是研究）"
         },
@@ -3038,7 +3038,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/writer-uk.mp3",
           "audio_us": "media/BJ-5B/audio/writer-us.mp3",
-          "form": "复数 writers",
+          "form": "writers::复数",
           "collocation": "a famous writer::一位著名作家\na story writer::故事作家",
           "confusable": "write::写（writer 是作家）"
         },
@@ -3068,7 +3068,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/future-uk.mp3",
           "audio_us": "media/BJ-5B/audio/future-us.mp3",
-          "form": "复数 futures",
+          "form": "futures::复数",
           "collocation": "in the future::在将来\nmy future::我的未来",
           "confusable": "past::过去（一对反义）"
         },
@@ -3097,7 +3097,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/sick-uk.mp3",
           "audio_us": "media/BJ-5B/audio/sick-us.mp3",
-          "form": "比较级 sicker\n最高级 sickest",
+          "form": "sicker::比较级\nsickest::最高级",
           "collocation": "be sick::生病了\na sick boy::一个生病的孩子",
           "confusable": "sick::和 ill 意思很近"
         },
@@ -3235,7 +3235,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/exercise-uk.mp3",
           "audio_us": "media/BJ-5B/audio/exercise-us.mp3",
-          "form": "复数 exercises",
+          "form": "exercises::复数",
           "collocation": "do exercise::做运动\ntake exercise every day::每天锻炼",
           "confusable": "exercises::练习题，也指操"
         },
@@ -3266,7 +3266,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/minute-uk.mp3",
           "audio_us": "media/BJ-5B/audio/minute-us.mp3",
-          "form": "复数 minutes",
+          "form": "minutes::复数",
           "collocation": "wait a minute::等一分钟\nten minutes::十分钟",
           "confusable": "minutes::复数，好几分钟"
         },
@@ -3348,7 +3348,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/scientist-uk.mp3",
           "audio_us": "media/BJ-5B/audio/scientist-us.mp3",
-          "form": "复数 scientists",
+          "form": "scientists::复数",
           "collocation": "a great scientist::一位伟大的科学家\na young scientist::一位年轻科学家",
           "confusable": "science::科学（scientist 是科学家）"
         },
@@ -3403,7 +3403,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/honour-uk.mp3",
           "audio_us": "media/BJ-5B/audio/honour-us.mp3",
-          "form": "复数 honours",
+          "form": "honours::复数",
           "collocation": "a great honour::极大的荣誉\nin honour of::为了纪念",
           "confusable": "honest::诚实的（读音接近）"
         },
@@ -3488,7 +3488,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/farmer-uk.mp3",
           "audio_us": "media/BJ-5B/audio/farmer-us.mp3",
-          "form": "复数 farmers",
+          "form": "farmers::复数",
           "collocation": "a rice farmer::一位稻农\nfarmers work hard::农民很辛苦",
           "confusable": "farm::农场（farmer 是人）"
         },
@@ -3517,7 +3517,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/invent-uk.mp3",
           "audio_us": "media/BJ-5B/audio/invent-us.mp3",
-          "form": "三单 invents\n过去式 invented\n现在分词 inventing",
+          "form": "invents::三单\ninvented::过去式\ninventing::现在分词",
           "collocation": "invent a machine::发明一台机器\nwho invented it::谁发明的",
           "confusable": "invention::发明（invent 是动词）"
         },
@@ -3546,7 +3546,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/output-uk.mp3",
           "audio_us": "media/BJ-5B/audio/output-us.mp3",
-          "form": "复数 outputs",
+          "form": "outputs::复数",
           "collocation": "the output of rice::稻米产量\nhigh output::高产量",
           "confusable": "input::输入（一对反义）"
         },
@@ -3611,7 +3611,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/square-uk.mp3",
           "audio_us": "media/BJ-5B/audio/square-us.mp3",
-          "form": "复数 squares",
+          "form": "squares::复数",
           "collocation": "Tian'anmen Square::天安门广场\na big square::一个大广场",
           "confusable": "square::也指正方形"
         },
@@ -3695,7 +3695,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/colourful-uk.mp3",
           "audio_us": "media/BJ-5B/audio/colourful-us.mp3",
-          "form": "比较级 more colourful\n最高级 most colourful",
+          "form": "more colourful::比较级\nmost colourful::最高级",
           "collocation": "a colourful kite::一只彩色的风筝\ncolourful flowers::五颜六色的花",
           "confusable": "colour::颜色（colourful 是多彩的）"
         },
@@ -3753,7 +3753,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/airport-uk.mp3",
           "audio_us": "media/BJ-5B/audio/airport-us.mp3",
-          "form": "复数 airports",
+          "form": "airports::复数",
           "collocation": "at the airport::在机场\na big airport::一个大机场",
           "confusable": "air::空气（airport 是机场）"
         },
@@ -3783,7 +3783,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/modern-uk.mp3",
           "audio_us": "media/BJ-5B/audio/modern-us.mp3",
-          "form": "比较级 more modern\n最高级 most modern",
+          "form": "more modern::比较级\nmost modern::最高级",
           "collocation": "a modern city::一座现代城市\nmodern buildings::现代建筑",
           "confusable": "model::模型（读音像）"
         },
@@ -3813,7 +3813,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/computer-uk.mp3",
           "audio_us": "media/BJ-5B/audio/computer-us.mp3",
-          "form": "复数 computers",
+          "form": "computers::复数",
           "collocation": "a new computer::一台新电脑\non the computer::在电脑上",
           "confusable": "compute::计算（computer 是电脑）"
         },
@@ -3842,7 +3842,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/subway-uk.mp3",
           "audio_us": "media/BJ-5B/audio/subway-us.mp3",
-          "form": "复数 subways",
+          "form": "subways::复数",
           "collocation": "by subway::坐地铁\ntake the subway::乘地铁",
           "confusable": "underground::地铁的英式说法"
         },
@@ -3874,7 +3874,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/line-uk.mp3",
           "audio_us": "media/BJ-5B/audio/line-us.mp3",
-          "form": "复数 lines",
+          "form": "lines::复数",
           "collocation": "a long line::一条长队\nwait in line::排队",
           "confusable": "lion::狮子（读音像）"
         },
@@ -4068,7 +4068,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/end-uk.mp3",
           "audio_us": "media/BJ-5B/audio/end-us.mp3",
-          "form": "复数 ends",
+          "form": "ends::复数",
           "collocation": "at the end::在尽头\nthe end of the line::线路的终点",
           "confusable": "and::和（读音像）"
         },
@@ -4178,7 +4178,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/palace-uk.mp3",
           "audio_us": "media/BJ-5B/audio/palace-us.mp3",
-          "form": "复数 palaces",
+          "form": "palaces::复数",
           "collocation": "the Palace Museum::故宫\na big palace::一座大宫殿",
           "confusable": "place::地方（读音像）"
         },
@@ -4208,7 +4208,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/treasure-uk.mp3",
           "audio_us": "media/BJ-5B/audio/treasure-us.mp3",
-          "form": "复数 treasures",
+          "form": "treasures::复数",
           "collocation": "a great treasure::一件珍宝\na treasure house::一座宝库",
           "confusable": "treasurer::财务员"
         },
@@ -4239,7 +4239,7 @@
           "audio_uk": "media/BJ-5B/audio/bus-uk.mp3",
           "audio_us": "media/BJ-5B/audio/bus-us.mp3",
           "image": "media/BJ-5B/images/bus.jpg",
-          "form": "复数 buses",
+          "form": "buses::复数",
           "collocation": "by bus::坐公交\ntake a bus::乘公交",
           "confusable": "bush::灌木（读音像）"
         },
@@ -4269,7 +4269,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/gate-uk.mp3",
           "audio_us": "media/BJ-5B/audio/gate-us.mp3",
-          "form": "复数 gates",
+          "form": "gates::复数",
           "collocation": "at the gate::在大门口\na big gate::一座大门",
           "confusable": "get::得到（读音像）"
         },
@@ -4382,7 +4382,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/young-uk.mp3",
           "audio_us": "media/BJ-5B/audio/young-us.mp3",
-          "form": "比较级 younger\n最高级 youngest",
+          "form": "younger::比较级\nyoungest::最高级",
           "collocation": "a young boy::一个小男孩\nyoung trees::小树",
           "confusable": "youth::青春（young 是年轻的）"
         },
@@ -4439,7 +4439,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/well_known-uk.mp3",
           "audio_us": "media/BJ-5B/audio/well_known-us.mp3",
-          "form": "比较级 more well-known\n最高级 most well-known",
+          "form": "more well-known::比较级\nmost well-known::最高级",
           "collocation": "a well-known city::一座著名城市\nwell-known food::有名的食物",
           "confusable": "known::知道（well-known 是有名的）"
         },
@@ -4469,7 +4469,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/hold-uk.mp3",
           "audio_us": "media/BJ-5B/audio/hold-us.mp3",
-          "form": "三单 holds\n过去式 held\n现在分词 holding",
+          "form": "holds::三单\nheld::过去式\nholding::现在分词",
           "collocation": "hold a ceremony::举行仪式\nhold my hand::握着我的手",
           "confusable": "held::hold 的过去式"
         },
@@ -4499,7 +4499,7 @@
           ],
           "audio_uk": "media/BJ-5B/audio/ceremony-uk.mp3",
           "audio_us": "media/BJ-5B/audio/ceremony-us.mp3",
-          "form": "复数 ceremonies",
+          "form": "ceremonies::复数",
           "collocation": "a big ceremony::一场大型仪式\nat the ceremony::在仪式上",
           "confusable": "hold a ceremony::举行仪式"
         }

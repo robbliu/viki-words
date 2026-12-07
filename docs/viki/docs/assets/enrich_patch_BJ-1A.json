@@ -1,0 +1,127 @@
+{
+  "BJ-1A": {
+    "Good morning": {
+      "collocation": "say good morning::说早上好\nGood morning, Mum!::妈妈早上好！",
+      "confusable": "Good afternoon::下午好（过了中午才说）\nGood night::晚安（睡前才说）",
+      "add_example_en": "Good morning, Mum!\nHe says good morning to his teacher.",
+      "add_example_cn": "早上好，妈妈！\n他向老师问早上好。"
+    },
+    "Hi My name is Lingling.": {
+      "collocation": "My name is ...::我叫……\nWhat is your name?::你叫什么名字？",
+      "confusable": "This is ...::这是……（介绍别人时用）",
+      "add_example_en": "Hi, my name is Tom.\nHi! My name is Lily.",
+      "add_example_cn": "嗨，我叫汤姆。\n嗨！我叫莉莉。"
+    },
+    "Nice to meet you": {
+      "collocation": "Nice to meet you, too::也很高兴认识你\nGlad to see you::很高兴见到你",
+      "confusable": "Good to see you::又见面了（熟人之间）",
+      "add_example_en": "Nice to meet you, Miss Li.\nNice to meet you, too.",
+      "add_example_cn": "很高兴认识您，李老师。\n我也很高兴认识你。"
+    },
+    "pencil box": {
+      "form": "pencil boxes::复数",
+      "collocation": "a new pencil box::一个新文具盒\nin my pencil box::在我的文具盒里",
+      "confusable": "pencil case::笔袋（软的袋子，pencil box 是硬盒子）",
+      "add_example_en": "My pencil box is in my schoolbag.\nThere are two pencils in my pencil box.",
+      "add_example_cn": "我的文具盒在书包里。\n我的文具盒里有两支铅笔。"
+    },
+    "Happy Chinese New Year": {
+      "collocation": "Happy New Year::新年快乐\nHappy Chinese New Year to you::祝你春节快乐",
+      "confusable": "Merry Christmas::圣诞快乐（说的是圣诞节）",
+      "add_example_en": "Happy Chinese New Year, Grandma!\nWe say Happy Chinese New Year to our family.",
+      "add_example_cn": "奶奶，春节快乐！\n我们对家人说春节快乐。"
+    },
+    "school": {
+      "add_example_en": "Our school is big and clean.\nShe walks to school with me.",
+      "add_example_cn": "我们的学校又大又干净。\n她和我一起走路去学校。"
+    },
+    "boys": {
+      "add_example_en": "Two boys are in the classroom.\nThe boys like football.",
+      "add_example_cn": "两个男孩在教室里。\n男孩们喜欢足球。"
+    },
+    "girls": {
+      "add_example_en": "The girls are in the classroom.\nFour girls are dancing.",
+      "add_example_cn": "女孩们在教室里。\n四个女孩在跳舞。"
+    },
+    "classroom": {
+      "add_example_en": "The classroom is clean.\nWe read books in the classroom.",
+      "add_example_cn": "教室很干净。\n我们在教室里读书。"
+    },
+    "ruler": {
+      "add_example_en": "My ruler is long.\nCan I use your ruler?",
+      "add_example_cn": "我的尺子很长。\n我能用一下你的尺子吗？"
+    },
+    "book": {
+      "add_example_en": "This book is about animals.\nI read a book with my sister.",
+      "add_example_cn": "这本书讲的是动物。\n我和姐姐一起看书。"
+    },
+    "schoolbag": {
+      "add_example_en": "My schoolbag is blue.\nPut your books in your schoolbag.",
+      "add_example_cn": "我的书包是蓝色的。\n把书放进书包里。"
+    },
+    "pencil": {
+      "add_example_en": "This pencil is short.\nI have two pencils.",
+      "add_example_cn": "这支铅笔很短。\n我有两支铅笔。"
+    },
+    "eraser": {
+      "add_example_en": "My eraser is small.\nWhere is my eraser?",
+      "add_example_cn": "我的橡皮很小。\n我的橡皮在哪里？"
+    },
+    "family": {
+      "add_example_en": "My family is big.\nI love my family.",
+      "add_example_cn": "我的家庭很大。\n我爱我的家人。"
+    },
+    "grandma": {
+      "add_example_en": "Grandma makes jiaozi for us.\nI play with my grandma.",
+      "add_example_cn": "奶奶给我们包饺子。\n我和奶奶一起玩。"
+    },
+    "grandpa": {
+      "add_example_en": "Grandpa is at home.\nI read with my grandpa.",
+      "add_example_cn": "爷爷在家。\n我和爷爷一起读书。"
+    },
+    "mother": {
+      "add_example_en": "My mother likes flowers.\nMy mother is at home.",
+      "add_example_cn": "我妈妈喜欢花。\n我妈妈在家。"
+    },
+    "father": {
+      "add_example_en": "My father drives a car.\nFather and I play football.",
+      "add_example_cn": "我爸爸开汽车。\n爸爸和我一起踢足球。"
+    },
+    "sister": {
+      "add_example_en": "My sister likes red.\nI play with my sister.",
+      "add_example_cn": "我妹妹喜欢红色。\n我和妹妹一起玩。"
+    },
+    "brother": {
+      "add_example_en": "My brother is tall.\nI like my brother.",
+      "add_example_cn": "我哥哥很高。\n我喜欢我哥哥。"
+    },
+    "fish": {
+      "add_example_en": "The fish is small.\nI like fish and rice.",
+      "add_example_cn": "这条鱼很小。\n我喜欢吃鱼和米饭。"
+    },
+    "jiaozi": {
+      "add_example_en": "We make jiaozi at home.\nMy grandma makes jiaozi.",
+      "add_example_cn": "我们在家包饺子。\n我奶奶包饺子。"
+    },
+    "ears": {
+      "add_example_en": "My ears are small.\nTouch your ears.",
+      "add_example_cn": "我的耳朵很小。\n摸摸你的耳朵。"
+    },
+    "face": {
+      "add_example_en": "My face is clean.\nShe has a happy face.",
+      "add_example_cn": "我的脸很干净。\n她有一张笑脸。"
+    },
+    "eyes": {
+      "add_example_en": "My eyes are big.\nClose your eyes, please.",
+      "add_example_cn": "我的眼睛很大。\n请闭上眼睛。"
+    },
+    "nose": {
+      "add_example_en": "My nose is small.\nTouch your nose.",
+      "add_example_cn": "我的鼻子很小。\n摸摸你的鼻子。"
+    },
+    "mouth": {
+      "add_example_en": "My mouth is small.\nOpen your mouth, please.",
+      "add_example_cn": "我的嘴巴很小。\n请张开嘴。"
+    }
+  }
+}

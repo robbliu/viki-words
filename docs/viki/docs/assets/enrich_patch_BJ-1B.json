@@ -1,0 +1,168 @@
+{
+  "BJ-1B": {
+    "how are you today": {
+      "collocation": "How are you?::你好吗（更短的说法）\nI am fine, thank you.::我很好，谢谢。",
+      "confusable": "How old are you?::你几岁了（问年龄，不是问候）",
+      "add_example_en": "How are you today, Miss Wang?\nI am fine today. Thank you.",
+      "add_example_cn": "王老师，您今天还好吗？\n我今天很好。谢谢。"
+    },
+    "Panda House": {
+      "collocation": "go to the Panda House::去熊猫馆\nat the Panda House::在熊猫馆",
+      "confusable": "zoo::动物园（Panda House 只是园里的一处）",
+      "add_example_en": "We go to the Panda House on Sunday.\nThe Panda House is big.",
+      "add_example_cn": "我们星期天去熊猫馆。\n熊猫馆很大。"
+    },
+    "fly a kite": {
+      "collocation": "fly a kite in the park::在公园放风筝\ngo to fly a kite::去放风筝",
+      "confusable": "kite::风筝（fly a kite 是放风筝这个动作）",
+      "add_example_en": "I fly a kite with my dad.\nLet's fly a kite today.",
+      "add_example_cn": "我和爸爸一起放风筝。\n我们今天去放风筝吧。"
+    },
+    "sing and dance": {
+      "collocation": "sing a song::唱一首歌\ndance with me::和我一起跳舞",
+      "confusable": "sing::只唱歌（sing and dance 是又唱又跳）",
+      "add_example_en": "We sing and dance in the classroom.\nThe girls sing and dance.",
+      "add_example_cn": "我们在教室里唱歌跳舞。\n女孩们又唱又跳。"
+    },
+    "I'm hungry": {
+      "collocation": "I'm hungry and thirsty.::我又饿又渴。\nI'm not hungry.::我不饿。",
+      "confusable": "I'm thirsty::我渴了（想喝水，不是想吃）",
+      "add_example_en": "I'm hungry. I want some bread.\nMum, I'm hungry!",
+      "add_example_cn": "我饿了。我想吃点面包。\n妈妈，我饿了！"
+    },
+    "colourful flowers": {
+      "collocation": "red and yellow flowers::红黄相间的花\nflowers in the garden::花园里的花",
+      "confusable": "colour::颜色（colourful 是五颜六色的）",
+      "add_example_en": "The garden has colourful flowers.\nMum likes colourful flowers.",
+      "add_example_cn": "花园里有五颜六色的花。\n妈妈喜欢五颜六色的花。"
+    },
+    "fine": {
+      "add_example_en": "I am fine now.\nShe is fine today.",
+      "add_example_cn": "我现在很好。\n她今天很好。"
+    },
+    "one": {
+      "add_example_en": "I have one apple.\nThere is one cat under the desk.",
+      "add_example_cn": "我有一个苹果。\n桌子底下有一只猫。"
+    },
+    "two": {
+      "add_example_en": "I have two pens.\nTwo birds are in the tree.",
+      "add_example_cn": "我有两支笔。\n树上有两只鸟。"
+    },
+    "three": {
+      "add_example_en": "We have three rulers.\nThere are three boys in the room.",
+      "add_example_cn": "我们有三把尺子。\n房间里有三个男孩。"
+    },
+    "four": {
+      "add_example_en": "Four girls are singing.\nI can see four flowers.",
+      "add_example_cn": "四个女孩在唱歌。\n我能看见四朵花。"
+    },
+    "five": {
+      "add_example_en": "Five books are on the desk.\nShe has five pencils.",
+      "add_example_cn": "桌子上有五本书。\n她有五支铅笔。"
+    },
+    "six": {
+      "add_example_en": "There are six eggs in the box.\nSix boys are playing.",
+      "add_example_cn": "盒子里有六个鸡蛋。\n六个男孩在玩。"
+    },
+    "seven": {
+      "add_example_en": "I can count to seven.\nThere are seven flowers here.",
+      "add_example_cn": "我会数到七。\n这里有七朵花。"
+    },
+    "eight": {
+      "add_example_en": "Eight birds are in the sky.\nEight apples are in the bag.",
+      "add_example_cn": "天上有八只鸟。\n袋子里有八个苹果。"
+    },
+    "nine": {
+      "add_example_en": "My sister is nine.\nI see nine birds.",
+      "add_example_cn": "我妹妹九岁。\n我看见九只鸟。"
+    },
+    "ten": {
+      "add_example_en": "Count from one to ten.\nThere are ten students in the room.",
+      "add_example_cn": "从一数到十。\n房间里有十个学生。"
+    },
+    "panda": {
+      "add_example_en": "The panda is eating.\nI like the panda.",
+      "add_example_cn": "熊猫正在吃东西。\n我喜欢熊猫。"
+    },
+    "run": {
+      "add_example_en": "The boys run in the park.\nI run to my mum.",
+      "add_example_cn": "男孩们在公园里跑。\n我跑向妈妈。"
+    },
+    "jump": {
+      "add_example_en": "I can jump high.\nThe frog can jump.",
+      "add_example_cn": "我能跳得很高。\n青蛙会跳。"
+    },
+    "swim": {
+      "add_example_en": "The fish can swim.\nWe swim in summer.",
+      "add_example_cn": "鱼会游泳。\n我们在夏天游泳。"
+    },
+    "grapes": {
+      "add_example_en": "I like grapes.\nThe grapes are on the table.",
+      "add_example_cn": "我喜欢葡萄。\n葡萄在桌子上。"
+    },
+    "cake": {
+      "add_example_en": "The cake is for you.\nWe eat cake at the party.",
+      "add_example_cn": "这个蛋糕是给你的。\n我们在聚会上吃蛋糕。"
+    },
+    "fish": {
+      "add_example_en": "I like fish.\nThe fish is on the plate.",
+      "add_example_cn": "我喜欢吃鱼。\n鱼在盘子里。"
+    },
+    "rice": {
+      "add_example_en": "I eat rice every day.\nRice is white.",
+      "add_example_cn": "我每天吃米饭。\n米饭是白色的。"
+    },
+    "noodles": {
+      "add_example_en": "I like noodles with eggs.\nMum makes noodles for me.",
+      "add_example_cn": "我喜欢鸡蛋面。\n妈妈给我做面条。"
+    },
+    "bread": {
+      "add_example_en": "I like bread and milk.\nThis bread is soft.",
+      "add_example_cn": "我喜欢面包和牛奶。\n这个面包很软。"
+    },
+    "eggs": {
+      "add_example_en": "The eggs are in the box.\nI eat two eggs in the morning.",
+      "add_example_cn": "鸡蛋在盒子里。\n我早上吃两个鸡蛋。"
+    },
+    "pears": {
+      "add_example_en": "The pears are on the tree.\nI like pears.",
+      "add_example_cn": "梨在树上。\n我喜欢梨。"
+    },
+    "apples": {
+      "add_example_en": "The apples are red.\nWe have many apples.",
+      "add_example_cn": "苹果是红色的。\n我们有很多苹果。"
+    },
+    "watermelon": {
+      "add_example_en": "We eat watermelon in summer.\nThis watermelon is sweet.",
+      "add_example_cn": "我们在夏天吃西瓜。\n这个西瓜很甜。"
+    },
+    "bananas": {
+      "add_example_en": "I like bananas.\nThe bananas are in the bag.",
+      "add_example_cn": "我喜欢香蕉。\n香蕉在袋子里。"
+    },
+    "oranges": {
+      "add_example_en": "The oranges are on the table.\nI eat an orange after lunch.",
+      "add_example_cn": "橙子在桌子上。\n我午饭后吃一个橙子。"
+    },
+    "yellow": {
+      "add_example_en": "The sun is yellow.\nMy bag is yellow.",
+      "add_example_cn": "太阳是黄色的。\n我的书包是黄色的。"
+    },
+    "green": {
+      "add_example_en": "The grass is green.\nI like green.",
+      "add_example_cn": "草是绿色的。\n我喜欢绿色。"
+    },
+    "blue": {
+      "add_example_en": "My pen is blue.\nHer bag is blue.",
+      "add_example_cn": "我的笔是蓝色的。\n她的书包是蓝色的。"
+    },
+    "orange": {
+      "add_example_en": "I have an orange.\nThe orange is sweet.",
+      "add_example_cn": "我有一个橙子。\n这个橙子很甜。"
+    },
+    "red": {
+      "add_example_en": "The apple is red.\nI like red.",
+      "add_example_cn": "这个苹果是红色的。\n我喜欢红色。"
+    }
+  }
+}
