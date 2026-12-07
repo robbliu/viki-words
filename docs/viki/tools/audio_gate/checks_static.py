@@ -22,6 +22,7 @@ WORD_SOFT_MAX_SEC = 2.2
 WORD_HARD_MAX_SEC = 2.8
 PHRASE_SOFT_MAX_SEC = 3.5
 PHRASE_HARD_MAX_SEC = 4.5
+PHRASE_MIN_SEC = 1.1  # 多词短语低于此值基本等于少念了一个词（2026-12-08：be interested in 曾 0.98s 丢 in）
 EXPECT_SAMPLE_RATE = 24000
 
 
@@ -97,6 +98,26 @@ def _norm_spell(s: str) -> str:
     return (s or "").replace("-", "").replace(" ", "").lower()
 
 
+def _md5(path: str) -> str:
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for ch in iter(lambda: f.read(65536), b""):
+            h.update(ch)
+    return h.hexdigest()
+
+
+def asset_counterpart(root: str, rel: str, lang: str):
+    """media/<code>/audio/<slug>-<lang>.mp3 → assets/audio/<lang>/<slug>.mp3（App 实际播放的那份）。"""
+    base = os.path.basename(rel)[:-4]
+    suffix = "-" + lang
+    if not base.endswith(suffix):
+        return None
+    slug = base[: -len(suffix)]
+    ap = os.path.join(root, "AnkiDroid", "src", "main", "assets", "audio", lang, slug + ".mp3")
+    return ap if os.path.exists(ap) else None
+
+
 def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
     words, base = load_books(root)
     fails, warns, notes = [], [], []
@@ -158,6 +179,22 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
                 fails.append({"kind": "audio_too_long", "path": rel, "duration": round(dur, 3)})
             elif dur > soft:
                 warns.append({"kind": "audio_long_soft", "path": rel, "duration": round(dur, 3)})
+            if is_phrase and dur < PHRASE_MIN_SEC:
+                warns.append({"kind": "audio_too_short", "book": code, "word": w.get("word"),
+                              "path": rel, "duration": round(dur, 3),
+                              "detail": "多词短语短于 %.1fs，可能少了尾词" % PHRASE_MIN_SEC})
+
+            # 双套音频必须同字节：App 播 assets/audio/<lang>/<slug>.mp3，apkg 用 media/…/<slug>-<lang>.mp3。
+            # 历史上两者各生成各的，导致闸门只审 media，而用户听到的是 assets（2026-12-08 in 缺失即此因）。
+            ap = asset_counterpart(root, rel, fld.split("_")[-1])
+            if ap is not None:
+                amd5, mmd5 = _md5(ap), _md5(path)
+                if amd5 != mmd5:
+                    fails.append({"kind": "audio_pair_drift", "book": code, "word": w.get("word"),
+                                  "media": rel,
+                                  "asset": os.path.relpath(ap, root),
+                                  "media_size": os.path.getsize(path),
+                                  "asset_size": os.path.getsize(ap)})
 
     if runtime_tts:
         notes.append({"kind": "runtime_tts", "books": runtime_tts,

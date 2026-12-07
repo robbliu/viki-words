@@ -264,6 +264,9 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - **单靠 ASR 判「词尾增生」会误判成灾（2026-12-07 实测）**：`base.en` 对**孤立短词**有强语言先验，会把干净音频硬听成短语——`box`→"Boxy"、`cook`→"Cookie"、`frog`→"Frogate"、`thank`→"Thank you."，连切到只剩 0.26s 的 `θæŋ` 它照样输出 "Thank you."。所以 `trailing` 判 defect 前必须补一步**声学核对**：看词尾那一段（`bcz\uk15_fix.py` 的 `tail_ratio` + 逐 100ms 帧的自相关峰值 `ac` 与谱重心 `cen`），只有「rms 高 **且** ac>0.5 **且** cen 低」才算真多读了一个浊音；纯噪声尾（/s/ /ks/ 的摩擦，ac<0.3、cen>2500）是幻觉，不要改。最终定稿仍以人耳为准。
 - **音素串里的 `a` 与 `æ` 不是同一个音，短词上差别很大**：`phonemize` 输出的 `a` 在 Kokoro 里偏长偏拖，手写短词音素时改用 `æ` 能明显收干净——`hand` 用 `hˈand` 读 "Handing./Hand it."（0.60–0.90s），改 `hˈænd` 得 "Hand."（0.62s，尾能量比 0.01）；`thank` 用 `θˈaŋk` 0.79s、改 `θˈæŋk` 0.53s。另：音素串末尾加 `.`（`phdot` 模式）也能让短词收尾更干净，但加了点会拉长 0.2–0.3s，两位数的取舍要听。**注意 `æ` 只对短词/闭音节有效，长词音素串不要盲改**（`phonemize` 的 `a` 在 `-ate`/`-al` 里是正常的）。
 
+- **Kokoro 会静默跳过带重音符号的单词 token，整段短语少一个词也照常出文件（2026-12-08 实证）**：`be interested in` 的音素串是 `biː ˈɪntɹɛstᵻd ˈɪn`，其中 `ˈɪn` 这种「主重音 + 单词」的写法不在 Kokoro lexicon 的键里，合成日志只打一行 `OOV word skipped: 'ˈɪn'`，输出音频照常写出，结果只剩 "be interested"（0.98s，ASR 听成 "The Interested In"）。同一音素串的未裁版（media 2.47s）是完整的，说明**这个残次品是重合成阶段产生的，不是裁剪切掉的**（把 2.47s 版过一遍 `trim_audio_silence` 的滤波得到 1.32s，in 完好）。规矩：① 合成前用 lexicon 自查每个空格分隔 token，查不到直接报错；② 合成后校验「输入词数 ↔ 输出语音段数」；③ 不许把"文件生成成功"当"合成成功"。
+- **整词音频在仓库里有两套，必须同字节（2026-12-08 扫描）**：App 播 `AnkiDroid/src/main/assets/audio/<lang>/<slug>.mp3`，打 apkg 用 `docs/viki/wordbank/media/<code>/audio/<slug>-<lang>.mp3`。历史上两者各生成各的：media 是未裁静音的 Edge TTS 原始版（普遍比 assets 长 1.4–1.5s 静音），assets 是裁过静音的版本，中间还夹着 Kokoro 重合成。全库 2904 条引用里 2900 条时长差 ≥0.2s、只有 1 个词完全一致。**闸门一直只审 media，而用户听的是 assets**，`be interested in` 的 in 缺失就是这么漏掉的。改动任一侧后另一侧必须同源覆盖，L0 会逐条比 md5。
+
 ### 4.1 个案定稿（音频已听检通过，**勿回退**）
 
 | 词 | 分段 | 各段音素 | 定稿原因 |
@@ -272,6 +275,7 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 | photographer | `pho-tog-rapher` | `fə \| tɑːɡə \| ɹəfɚ` | 第二段 g 丢失（ASCII `g` 所致），改 IPA `ɡ` |
 | separate | `sep-arate` | `sep \| ɹət` | 第一段多出"一"的音，去掉多余弱元音 |
 | other | `o-ther` | `ʌ \| ðɚ` | 第一段原为长音，改短促 `ʌ` |
+| be interested in | 整句短语 | Edge TTS `en-US-AriaNeural` rate -20% + 逗号断句 `be, interested, in.` | 旧音（Kokoro 重合成）丢了尾词 in、0.98s；改为三词分段念，2.23s，人工试听确认 in 清楚（用户 2026-12-08 选定 B 版）。头一版 1.39s 完整但"短、轻"，未采用 |
 
 这四个词改动只落在 `audio_kk2\sylmap_fix.jsonl`（`note=four-word pick`），重跑 `kk_merge2.py` 时会覆盖生效；改音素前先对照本表，别把定稿又改回去。
 
@@ -286,3 +290,4 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - 2026-12-07（同日再补）：新增 2.2「出包与真机自检」——构建脚本参数、Kotlin 缓存清理、`JAVA_HOME` 坑、装机与自检顺序、设备取音频必须 `exec-out`、commit/push 约定。
 - 2026-12-07（同日三补）：已知坑补 2 条——云端克隆 checkout 失败会把整个索引标成 deleted（git add 单个文件就会提交两万多条删除）、云主机无 push 权限（文档必须在 PC 上提交，或云端用 format-patch 导出、PC 上 am --3way 落地）。
 - 2026-12-07（同日四补）：UK 15 词尾音重修完成——`bcz\uk15_fix.py` 重建 15 个整词 + 5 个音节并写回 assets，旧文件备份在 `bcz\uk15_out\backup`；关键发现：音素 `a→æ` 能收干净短词（`hand` 由 "Handing" 变 "Hand." 0.62s）、孤立短词 ASR 有强先验会误报（切到 0.26s 仍听成 "Thank you."）。已知坑补 2 条（ASR 判据需配合声学核对、`a` vs `æ`）。
+- 2026-12-08：**整词音频双套分裂专项**。人工试听 22 条 suspect，发现 `be interested in` 尾部 in 无发音；定位为 Kokoro 重合成时 `ˈɪn` 被判 OOV 静默跳过（0.98s），而闸门只审 media 未裁版，用户听的 assets 从未被审。修复：改用 Edge TTS 分段念（2.23s）并同步 assets + 两册 media 三处；全库扫描确认两套音频普遍不同源（2904 条引用 2900 条时长差 ≥0.2s）；SPEC 新增 L0「短语时长下限」与「双套音频同字节」两条判据，SOP 补两条已知坑。
