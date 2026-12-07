@@ -74,6 +74,7 @@ python3 gate.py --update-golden            # 全过之后才允许刷新 L4 基�
 2. **L3 的 `trailing`/`drop`/`replace` 一律当缺陷**，按《SOP》音色纪律逐个试音色并复核；全音色都不干净 → 回滚原音，写进 `4.1 个案定稿`。
 3. **豁免必须留痕**：`waivers.json` 登记 `{项, 层, 理由, 登记人, 到期日}`，报告单列「已豁免 N 项」。口头豁免无效。
 4. **L4 基线只在全过之后刷新**：`--update-golden` 是"承认现状"，不是"消除失败"。
+5. **官方 TTS 词典只读**（`lexicon-us-en.txt` / `lexicon-gb-en.txt`），补丁只写 `lexicon-extra.txt`——它是上游产物且走 Git LFS，改了既会随模型升级蒸发、也无法评审；extra 加载顺序在最前，先命中先生效。`bad_morphology`（`coulds`、`informations`）不许靠补词典过关，那是数据错。
 
 ## 6. 首次全量标定（2026-12-07，云端 L0/L1/L2）
 

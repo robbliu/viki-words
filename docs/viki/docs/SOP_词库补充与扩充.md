@@ -203,15 +203,22 @@
 
 App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（sherpa-onnx + Kokoro int8），走词典分词，**不是**第 7 步那套预生成 mp3。这条链路查不到的词会**直接跳过、不回落 espeak-ng**，表现就是句子读出来少一个词（`She wants to become a doctor.` 听成 `She to become a doctor.`），而且时长只短几十毫秒，人耳极易当成"读太快"。
 
-1. 抽新词库的英文文本：`notes.flds` 按 `\x1f` 和换行拆开 → 丢掉含中文的行 → 按 `[\s\-—–/]+` 切块 → 取 `[A-Za-z][A-Za-z']*` 去重（音节字段的 `be-come` 必须拆成 `be` / `come`，否则会把 `Af-ri-ca` 这种拼接串当词）。
+1. 抽新词库的英文文本（**口径固定为四个字段，缺一个就等于漏抽**）：
+   按 `\x1f` 和换行拆开 → 丢掉含中文的行 → 按 `[\s\-—–/]+` 切块 → 取 `[A-Za-z][A-Za-z']*` 去重（音节字段的 `be-come` 必须拆成 `be` / `come`，否则会把 `Af-ri-ca` 这种拼接串当词）。
+   - 必抽字段：`ExampleEn`、`Form`（词形）、`Collocation`（常搭配）、`Confusable`（易混）。
+   - 2026-12-07 教训：补丁词典 `lexicon-extra.txt` 第一次只按"当时的词库"抽，之后词形/常搭配/易混三批字段才补齐，导致 `basketballs`、`schoolbags`、`histories`、`shoulds` 等 47 个变形没进词典、朗读时被静默跳过。**词形字段每补一批，就必须重抽一次语料、重跑一次补丁。**
 2. 生成补丁词典（用装好 `misaki[en]` 的 venv）：
    `python tools/tts/make_lexicon_extra.py --model-dir <kokoro-int8-multi-lang-v1_0> --corpus-words <words.txt> --out AnkiDroid/src/main/assets/tts/kokoro/lexicon-extra.txt`
    - 脚本自动跳过 us / gb 两份官方词典已收录的词，只写两份都没有的；**键一律小写**（官方词典全是小写，查询前也会转小写，写大写等于没写）。
    - 有词因音素符号不在 `tokens.txt` 里被 skip 时脚本会打印，逐条人工看：改词条或明确接受"这个词不读"，**不许装没看见**。
-3. 出包后真机抽验：挑新增词里**最难读的 3 条**（缩写 `TV`/`CBD`、专有名词 `Baicizhan`、变形词 `wants`）点例句喇叭，然后
+   - 生成后核对条数只增不减（原始基线 1349 条），掉条数说明语料抽漏了。
+3. **官方词典只读（硬规则）**：`lexicon-us-en.txt` / `lexicon-gb-en.txt` 一律不许修改，所有补丁只写 `lexicon-extra.txt`。理由：①它们是 Kokoro 上游产物，换模型/升级词典会整份替换，改的行无声蒸发；②两份都走 Git LFS，改完 commit 只是指针对象，`git diff` 看不出来，无法评审与回溯；③extra 加载排在最前，**先命中即先生效**，写 extra 等同覆盖官方词条，还留痕、可重生成。
+   - 历史做法留档（可复用）：`wants / wanted / oranges` 是靠**同时挂 us+gb 两份**解决的（`lexicon-us-en.txt` 缺、`lexicon-gb-en.txt` 收了，见 `VikiKokoro.kt:82` 注释）；两份都没有的 `TV / Cities / Baicizhan / Af / Ame` 等 1350 个词，才用 misaki 算音素进 extra（提交 `904a2ce4`）。
+4. **假形态不许靠词典救**：`coulds / coulded / coulding / shoulds / shoulded / houseworks / informations` 这类是词形字段批量套规则造出来的、英语里不存在的形态。给它们补音素等于教孩子错词，**必须改词形数据**（情态动词、不可数名词不加 `-s/-ed/-ing`）。闸门 L2 把它们单列为 `bad_morphology`，就是为了和"缺词典"区分开。
+5. 出包后真机抽验：挑新增词里**最难读的 3 条**（缩写 `TV`/`CBD`、专有名词 `Baicizhan`、变形词 `wants`）点例句喇叭，然后
    `adb exec-out run-as com.robb.vikiwords.debug cat files/tts/last_sentence.wav > x.wav`（**必须 `exec-out`**，用 PowerShell `>` 重定向会把二进制写坏），再 ASR 听写；同时 `adb logcat -d | Select-String "OOV"` **必须为空**。
-4. App 侧加载顺序固定 `lexicon-extra.txt → lexicon-us-en.txt → lexicon-gb-en.txt`（美音在前、英音兜底）。老版本已解压的目录只增量补 `lexicon-extra.txt`，不整包重解压 165MB。
-5. **静态预检（不用等真机）**：`python3 docs/viki/tools/audio_gate/gate.py --levels L2` —— 把词库全部朗读文本逐词查三份词典，`oov` / `inflection_missing` / `bad_morphology` 为 0 才算这一步过了。这一步能算出"运行时一定会丢的词"，比真机抽查靠谱得多。
+6. App 侧加载顺序固定 `lexicon-extra.txt → lexicon-us-en.txt → lexicon-gb-en.txt`（美音在前、英音兜底）。老版本已解压的目录只增量补 `lexicon-extra.txt`，不整包重解压 165MB。
+7. **静态预检（不用等真机，改完必跑）**：`python3 docs/viki/tools/audio_gate/gate.py --levels L2` —— 把词库全部朗读文本逐词查三份词典，`oov` / `inflection_missing` / `bad_morphology` 全为 0 才算这一步过了。这一步能算出"运行时一定会丢的词"，比真机抽查靠谱得多；真机抽查只验证"补进去的词确实读得出来"。
 
 ## 3. 交付前校验清单
 
@@ -229,6 +236,8 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 
 ## 4. 已知坑（踩过一次就别再踩）
 
+- **官方 TTS 词典只读**：`lexicon-us-en.txt` / `lexicon-gb-en.txt` 不许改（上游产物 + Git LFS 看不出 diff），补丁一律进 `lexicon-extra.txt`（加载顺序最前，先命中先生效）。
+- **补丁词典语料会过期**：`lexicon-extra.txt` 是按"生成那一刻的词库"抽的。词形/常搭配/易混字段每补一批，必须重抽语料重跑 `make_lexicon_extra.py`，并用 `gate.py --levels L2` 验零。2026-12-07 就是因为漏了这一步，47 个变形在朗读里被静默吞掉。
 - **本机「删除」一律进回收站**：`os.remove`、`shutil.rmtree`、`Remove-Item` 实测都走回收站（不是删掉即消失）。所以合并音频**禁止 `rmtree` + `copytree` 整目录**——`us/uk/syl` 全量重拷一次就是 13,039 个文件进回收站，跑几轮就能堆出十几万文件、2 GB+。合并只走增量同步（`bcz\kk_sync.py`，`kk_merge2.py` 已改为只拷差异），删旧分片用 `os.remove` 且只删确定要删的那几个。
 - 词库里 `syl` 字段来自百词斩的**词典断行**音节（按构词），不是语音音节：`fort`/`cal`/`ph` 这类无元音段就是这样来的。用它切音频必须过 A/B/C 三条规则，否则必然出现「字母串读音」。
 - 段内残留次重音 `ˌ`（`ship=ʃˌɪp`、`ball=bˌɔːl`）会产生怪尾音；生成音节片段前一律把 `ˌ` 删掉（保留 `ˈ`）。这条已升级为硬规则 F，全库 176 词已执行，不要再按"个案"处理。
