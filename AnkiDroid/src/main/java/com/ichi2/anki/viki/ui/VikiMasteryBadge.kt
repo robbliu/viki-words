@@ -133,7 +133,7 @@ fun VikiMasteryRamp(
             Spacer(Modifier.height(6.dp))
             Text(
                 "会写 ${segments[3].second} / 学过 ${total - segments[0].second} 个词（只看拼写或听写跨天答对）",
-                style = MaterialTheme.vikiType.b3.copy(fontSize = 11.sp),
+                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
                 color = c.textQuaternary,
             )
         }

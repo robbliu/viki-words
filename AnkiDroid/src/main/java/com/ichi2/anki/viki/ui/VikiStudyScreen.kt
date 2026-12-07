@@ -475,7 +475,7 @@ fun VikiStudyScreen(
                                         batch.isEmpty() -> "今天没有要学的词了"
                                         else -> "这一组过完啦"
                                     },
-                                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
+                                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 30.sp),
                                     color = colors.textPrimary,
                                 )
                                 if (batch.isNotEmpty()) {
@@ -519,7 +519,7 @@ fun VikiStudyScreen(
                                             remaining > 0 -> "今天还剩 $remaining 个"
                                             else -> "今天的队列清空了"
                                         },
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp),
                                         color = colors.textTertiary,
                                     )
                                 }
@@ -767,7 +767,7 @@ private fun LearnPanelV15(
                                     Spacer(Modifier.height(8.dp))
                                     Text(
                                         ipaText,
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp),
                                         color = colors.textSecondary,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.fillMaxWidth(),
@@ -883,7 +883,7 @@ private fun LearnPanelV15(
                                                                     item.en,
                                                                     style =
                                                                         MaterialTheme.vikiType.caption.copy(
-                                                                            fontSize = 16.5.sp,
+                                                                            fontSize = 16.sp,
                                                                             fontWeight = FontWeight.Bold,
                                                                         ),
                                                                     color = if (inLibrary) colors.primaryDark else colors.textPrimary,
@@ -1194,7 +1194,7 @@ private fun LearnPanelLegacy(
                         word.ipaUs.takeIf { it.isNotBlank() }?.let { "美 $it" },
                     ).joinToString("  ")
                 if (ipaText.isNotBlank()) {
-                    Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
+                    Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp), color = colors.textSecondary)
                 }
                 // 音节：能拆才显示（Mon · day）；且包里必须有对应分片音频，缺音频就整行不显示
                 val chunkList = splitSyllableChunks(word.word, word.syllable)
@@ -1213,7 +1213,7 @@ private fun LearnPanelLegacy(
                         chunkList.forEachIndexed { idx, chunk ->
                             Text(
                                 chunk,
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp),
                                 color = colors.primaryDark,
                                 modifier =
                                     Modifier
@@ -1322,7 +1322,7 @@ private fun LearnPanelLegacy(
                                                 if (item.cn.isNotBlank()) {
                                                     Text(
                                                         item.cn,
-                                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                                                         color = colors.textSecondary,
                                                     )
                                                 }
@@ -1361,7 +1361,7 @@ private fun LearnPanelLegacy(
                                     Column(Modifier.weight(1f)) {
                                         Text(
                                             en,
-                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
+                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 19.sp),
                                             color = colors.textPrimary,
                                         )
                                         if (cn.isNotBlank()) {

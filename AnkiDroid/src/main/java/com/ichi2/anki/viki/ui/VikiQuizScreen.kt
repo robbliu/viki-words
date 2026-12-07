@@ -411,7 +411,7 @@ internal fun VikiLookBackCard(
                     .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(dims.space8),
         ) {
-            Text("刚才这题答错了，先看一遍再考一次", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp), color = colors.textTertiary)
+            Text("刚才这题答错了，先看一遍再考一次", style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp), color = colors.textTertiary)
             VikiWordHead(
                 word = word,
                 ipa = "",
@@ -1261,7 +1261,7 @@ private fun QuizChooser(
                         QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
                         else -> "词书还没导入，先去词书页看看"
                     },
-                    style = MaterialTheme.vikiType.b1.copy(fontSize = 14.sp),
+                    style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
                     color = colors.textSecondary,
                 )
             }
@@ -1326,12 +1326,13 @@ private fun QuizChooser(
             }
         }
 
-        val perMinute = 20 // 一道题粗估 20 秒（含听音、回炉）
+        // 「约 M 分钟」走 VikiGoal 的统一口径（单题 20 秒，见 VIKI_ETA_SEC_QUIZ_Q），不再在本页另写常量
+        val quizCount = VikiQuizLevel.quizCount(ctx)
         Text(
             if (selected.isEmpty()) {
                 "至少选一种题型"
             } else {
-                "${selected.size} 种题型混着出，约 ${((VikiQuizLevel.quizCount(ctx) * perMinute + 59) / 60).coerceAtLeast(1)} 分钟"
+                "已选 ${selected.size} 种 · $quizCount 道 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
             },
             style = MaterialTheme.vikiType.caption,
             color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
@@ -1368,7 +1369,7 @@ private fun ScopeChip(
     ) {
         Text(
             label,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
             color = if (selected) Color.White else colors.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1408,7 +1409,7 @@ private fun WordbookScopeChip(
         ) {
             Text(
                 label,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                 color = if (selected) Color.White else colors.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1793,7 +1794,7 @@ internal fun QuizRunner(
                                 if (revealed) {
                                     Text(
                                         question.exampleFull,
-                                        style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
+                                        style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 19.sp),
                                         color = colors.textSecondary,
                                         modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                         textAlign = TextAlign.Center,
@@ -1812,7 +1813,7 @@ internal fun QuizRunner(
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
                                 Text(
                                     question.cn,
-                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
                                     textAlign = TextAlign.Center,
@@ -1905,7 +1906,7 @@ internal fun QuizRunner(
                                         letter,
                                         style =
                                             MaterialTheme.vikiType.definition.copy(
-                                                fontSize = 26.sp,
+                                                fontSize = 24.sp,
                                                 fontWeight = FontWeight.Bold,
                                             ),
                                         color = colors.textPrimary,
@@ -2334,7 +2335,7 @@ private fun SpellBoxes(
                         } else {
                             Text(
                                 letter,
-                                style = MaterialTheme.vikiType.definition.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.vikiType.definition.copy(fontSize = 30.sp, fontWeight = FontWeight.Bold),
                                 color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
                             )
                         }

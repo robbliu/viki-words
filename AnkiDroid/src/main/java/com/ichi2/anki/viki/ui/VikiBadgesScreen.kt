@@ -213,7 +213,7 @@ private fun BadgeRow(
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("已点亮", style = MaterialTheme.vikiType.tag.copy(fontSize = 11.5.sp), color = c.primaryDark)
+                    Text("已点亮", style = MaterialTheme.vikiType.tag.copy(fontSize = 12.sp), color = c.primaryDark)
                 }
             } else {
                 Text(

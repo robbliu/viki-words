@@ -214,7 +214,7 @@ private fun HomeEntryTile(
                 }
                 Text(
                     title,
-                    style = MaterialTheme.vikiType.h5.copy(fontSize = 14.5.sp),
+                    style = MaterialTheme.vikiType.h5.copy(fontSize = 13.5.sp),
                     color = tone.fg(),
                     maxLines = 1,
                     modifier = Modifier.padding(start = 9.dp),
@@ -223,12 +223,12 @@ private fun HomeEntryTile(
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     "$count",
-                    style = MaterialTheme.vikiType.h2.copy(fontSize = 44.sp, letterSpacing = (-1.4).sp),
+                    style = MaterialTheme.vikiType.h2.copy(fontSize = 40.sp, letterSpacing = (-1.4).sp),
                     color = tone.fgDark(),
                 )
                 Text(
                     "个",
-                    style = MaterialTheme.vikiType.b1.copy(fontSize = 14.sp),
+                    style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
                     color = tone.fg(),
                     modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
                 )
@@ -307,7 +307,7 @@ private fun GoalCard(
                             Row(verticalAlignment = Alignment.Bottom) {
                                 Text(
                                     "${plan.done}",
-                                    style = MaterialTheme.vikiType.h3.copy(fontSize = 34.sp),
+                                    style = MaterialTheme.vikiType.h3.copy(fontSize = 30.sp),
                                     color = c.primary,
                                 )
                                 Text(
@@ -332,7 +332,7 @@ private fun GoalCard(
                             } else {
                                 "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
                             },
-                            style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
+                            style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                             color = c.textSecondary,
                         )
                         // ref-01 的小字行：已学时长（图标 16dp，附录 I 极小档）
@@ -441,7 +441,7 @@ private fun EntryTiles(
             Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
                 VikiArtIcon(R.drawable.viki_art_quiz, size = 44.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                    Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp), color = c.purpleDark)
+                    Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.purpleDark)
                     Text(
                         "${VikiQuizLevel.quizCount(ctx)} 道 · 不计时长",
                         style = MaterialTheme.vikiType.b3,

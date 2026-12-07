@@ -644,7 +644,7 @@ fun VikiSettingsScreen(
                 Spacer(Modifier.height(10.dp))
                 Text(
                     p.message,
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp, lineHeight = 22.sp),
+                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, lineHeight = 22.sp),
                     color = colors.textSecondary,
                 )
                 Spacer(Modifier.height(18.dp))
@@ -707,7 +707,7 @@ private fun SettingsGroup(
     Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         Text(
             title,
-            style = MaterialTheme.vikiType.b3.copy(fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.4.sp),
+            style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.4.sp),
             color = Color(0xFFA08573),
             modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
         )
@@ -738,11 +738,11 @@ private fun SettingRow(
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
                 if (summary.isNotEmpty()) {
                     Text(
                         summary,
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 11.8.sp),
+                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
                         color = c.textTertiary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -751,7 +751,7 @@ private fun SettingRow(
                 if (longValue) {
                     Text(
                         value.orEmpty(),
-                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
+                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                         color = c.textTertiary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -794,11 +794,11 @@ private fun SwitchSettingRow(
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
                 if (summary.isNotEmpty()) {
                     Text(
                         summary,
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 11.8.sp),
+                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
                         color = c.textTertiary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -908,7 +908,7 @@ private fun WideSettingRow(
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 row.title,
-                style = MaterialTheme.vikiType.b1.copy(fontSize = 15.5.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
                 color = c.textPrimary,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
@@ -916,7 +916,7 @@ private fun WideSettingRow(
             if (valueText != null) {
                 Text(
                     valueText,
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
                     color = if (row.clickable) c.primary else c.textPrimary,
                     maxLines = 1,
                     modifier = Modifier.padding(start = 8.dp),
@@ -997,7 +997,7 @@ private fun SyncIssueCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     "同步异常，数据已本地留存",
-                    style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp),
+                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
                     color = c.textPrimary,
                 )
                 Text(
@@ -1121,7 +1121,7 @@ private fun OptionDialog(
             Spacer(Modifier.height(5.dp))
             Text(
                 request.summary,
-                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.sp),
+                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp),
                 color = c.textSecondary,
             )
         }
@@ -1169,7 +1169,7 @@ private fun OptionDialog(
                         request.labels[index],
                         style =
                             MaterialTheme.vikiType.b1.copy(
-                                fontSize = 16.5.sp,
+                                fontSize = 16.sp,
                                 fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold,
                             ),
                         color = if (checked) c.primary else c.textPrimary,

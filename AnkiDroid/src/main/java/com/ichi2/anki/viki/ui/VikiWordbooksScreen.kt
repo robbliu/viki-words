@@ -293,7 +293,7 @@ private fun BookRow(
             )
             Text(
                 listOf(bookCountLabel(book.words.size), dayLabel(book.updatedAt)).filter { it.isNotBlank() }.joinToString(" · "),
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                 color = colors.textTertiary,
             )
         }
@@ -407,7 +407,7 @@ fun VikiWordbookDetailScreen(
         Spacer(Modifier.height(10.dp))
         Text(
             "粘贴导入：一行一个词，支持「单词 空格 中文」，导入后自动查音标与释义",
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
             color = colors.textTertiary,
             modifier = Modifier.padding(bottom = 12.dp),
         )
@@ -560,7 +560,7 @@ fun VikiWordbookDetailScreen(
                         )
                         Text(
                             r.failed.joinToString("\n"),
-                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
+                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 19.sp),
                             color = colors.textPrimary,
                             modifier = Modifier.padding(top = dims.space8),
                         )
@@ -598,7 +598,7 @@ private fun WordRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.h4.copy(fontSize = 21.sp),
+                    style = MaterialTheme.vikiType.h4.copy(fontSize = 20.sp),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -606,7 +606,7 @@ private fun WordRow(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         ipa,
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                         color = colors.textTertiary,
                         maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false),
@@ -616,7 +616,7 @@ private fun WordRow(
             Spacer(Modifier.height(3.dp))
             Text(
                 listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
+                style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                 color = colors.textSecondary,
             )
             if (bookTitle.isNotBlank()) {
@@ -684,7 +684,7 @@ private fun WbActionPill(
         ) {
             Text(
                 text,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.5.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
                 color =
                     when {
                         !enabled -> colors.textQuaternary
@@ -750,7 +750,7 @@ fun VikiWordbookPickDialog(
                             )
                             Text(
                                 if (inBook) "已收 · 点一下取消" else "${b.words.size} 词",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                                 color = if (inBook) colors.primary else colors.textTertiary,
                             )
                         }
@@ -938,7 +938,7 @@ private fun SheetPillButton(
                     .clickable(onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text, style = MaterialTheme.vikiType.button.copy(fontSize = 18.sp), color = textColor)
+            Text(text, style = MaterialTheme.vikiType.button.copy(fontSize = 19.sp), color = textColor)
         }
     }
 }

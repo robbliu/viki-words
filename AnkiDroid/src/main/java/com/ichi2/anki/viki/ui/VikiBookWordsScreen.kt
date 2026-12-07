@@ -262,14 +262,14 @@ fun VikiBookWordsScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
                                             word.word,
-                                            style = MaterialTheme.vikiType.h4.copy(fontSize = 21.sp),
+                                            style = MaterialTheme.vikiType.h4.copy(fontSize = 20.sp),
                                             color = colors.textPrimary,
                                         )
                                         val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
                                         if (rowIpa.isNotBlank()) {
                                             Text(
                                                 rowIpa,
-                                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                                                 color = colors.textTertiary,
                                                 maxLines = 1,
                                                 modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
@@ -279,7 +279,7 @@ fun VikiBookWordsScreen(
                                     Spacer(Modifier.height(3.dp))
                                     Text(
                                         listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString(" "),
-                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
+                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                                         color = colors.textSecondary,
                                         // 词库里有超长释义（through / decide），单行会硬切，按规范整词折行
                                         maxLines = 2,
@@ -449,7 +449,7 @@ internal fun WordDetailSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     word,
-                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp, fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f),
                 )
@@ -524,7 +524,7 @@ internal fun WordDetailSheet(
                         Row(verticalAlignment = Alignment.Top) {
                             Text(
                                 label,
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                                 color = colors.textTertiary,
                                 modifier = Modifier.width(56.dp).padding(top = 9.dp),
                             )
@@ -550,7 +550,7 @@ internal fun WordDetailSheet(
                                                 item.en,
                                                 style =
                                                     MaterialTheme.vikiType.caption.copy(
-                                                        fontSize = 16.5.sp,
+                                                        fontSize = 16.sp,
                                                         lineHeight = 21.sp,
                                                         fontWeight = FontWeight.Bold,
                                                     ),
@@ -615,13 +615,13 @@ internal fun WordDetailSheet(
                         append("收录于《$bookTitle》")
                         unit?.let { append(" · ${unitLabel(it, unitBase)}") }
                     },
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                     color = colors.textTertiary,
                 )
             }
             Text(
                 "只读预览，不改变学习进度",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                 color = colors.textTertiary,
             )
         }
@@ -682,7 +682,7 @@ internal fun WordbookPickerSheet(
             Spacer(Modifier.height(dims.space4))
             Text(
                 "可同时收进多本词本，点一下切换；只影响收藏，不影响学习进度",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.sp),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                 color = colors.textTertiary,
             )
             Spacer(Modifier.height(dims.space12))

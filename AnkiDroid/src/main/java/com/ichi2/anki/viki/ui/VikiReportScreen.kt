@@ -131,12 +131,12 @@ fun VikiReportScreen(
                                     Row(verticalAlignment = Alignment.Bottom) {
                                         Text(
                                             "${(accuracy * 100).toInt()}",
-                                            style = MaterialTheme.vikiType.h3.copy(fontSize = 34.sp),
+                                            style = MaterialTheme.vikiType.h3.copy(fontSize = 30.sp),
                                             color = c.primaryDark,
                                         )
                                         Text("%", style = MaterialTheme.vikiType.b2, color = c.primaryDark)
                                     }
-                                    Text("正确率", style = MaterialTheme.vikiType.b3.copy(fontSize = 11.sp), color = c.textQuaternary)
+                                    Text("正确率", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
                                 }
                             }
                             Column(Modifier.weight(1f).padding(start = 19.dp)) {
@@ -187,7 +187,7 @@ fun VikiReportScreen(
                                     color = c.coral.copy(alpha = 0.8f),
                                 )
                             }
-                            Text("去看看", style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp), color = c.coral)
+                            Text("去看看", style = MaterialTheme.vikiType.pill.copy(fontSize = 13.5.sp), color = c.coral)
                             Icon(VikiIcons.chevron, contentDescription = null, tint = c.coral, modifier = Modifier.size(20.dp))
                         }
                     }
@@ -217,7 +217,7 @@ fun VikiReportScreen(
                             Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                                 Text(
                                     "成就徽章 · 已点亮 ${unlockedBadges.size} / ${VIKI_BADGES.size}",
-                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 15.5.sp),
+                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
                                     color = c.textPrimary,
                                 )
                                 Text(
@@ -365,8 +365,8 @@ private fun ReportMetric(
     val c = MaterialTheme.vikiColors
     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.Bottom) {
         Text(label, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 21.sp), color = tint)
-        Text(unit, style = MaterialTheme.vikiType.b3.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textTertiary)
+        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 20.sp), color = tint)
+        Text(unit, style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold), color = c.textTertiary)
     }
 }
 
@@ -380,8 +380,8 @@ private fun BandCell(
 ) {
     val c = MaterialTheme.vikiColors
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 11.2.sp), color = c.textQuaternary, maxLines = 1)
-        Text(value, style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp), color = valueColor, maxLines = 1)
+        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary, maxLines = 1)
+        Text(value, style = MaterialTheme.vikiType.pill.copy(fontSize = 13.5.sp), color = valueColor, maxLines = 1)
     }
 }
 

@@ -1141,7 +1141,7 @@ fun VikiStatColumn(
 ) {
     val c = MaterialTheme.vikiColors
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 26.sp), color = tone.fgDark())
+        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp), color = tone.fgDark())
         Text(label, style = MaterialTheme.vikiType.b3, color = c.textSecondary)
     }
 }
@@ -1300,7 +1300,7 @@ fun VikiMiniField(
 ) {
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.2.sp), color = c.textQuaternary, modifier = Modifier.width(44.dp))
+        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary, modifier = Modifier.width(44.dp))
         Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = Color(0xFF7A5F4C))
     }
 }
@@ -1327,7 +1327,7 @@ fun VikiDialogPrimaryButton(
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 18.sp), color = Color.White)
+        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 19.sp), color = Color.White)
     }
 }
 
@@ -1350,7 +1350,7 @@ fun VikiDialogSecondaryButton(
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 18.sp), color = tint)
+        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 19.sp), color = tint)
     }
 }
 
@@ -2060,7 +2060,7 @@ internal fun VikiCountdownButton(
                         }
                         Text(
                             "$secs",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp, fontWeight = FontWeight.ExtraBold),
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
                             color = Color.White,
                         )
                     }

@@ -35,15 +35,23 @@ fun vikiGoalReview(ctx: Context): Int =
 const val VIKI_ETA_SEC_NEW = 45
 const val VIKI_ETA_SEC_REVIEW = 30
 
+/**
+ * 小测单题估时（选择题页签的「约 M 分钟」用）：20 秒。
+ * 比学习卡少，是因为小测不进「认识/不认识」两轮，答完就走；听音题重播会拉长，算进这 20 秒里。
+ */
+const val VIKI_ETA_SEC_QUIZ_Q = 20
+
 /** 按词类分别估时，向上取整到分钟；0 个词给 0 分钟 */
 fun etaMinutesFor(
     newWords: Int,
     revWords: Int,
-): Int {
-    val sec = newWords.coerceAtLeast(0) * VIKI_ETA_SEC_NEW + revWords.coerceAtLeast(0) * VIKI_ETA_SEC_REVIEW
-    if (sec <= 0) return 0
-    return (sec + 59) / 60
-}
+): Int = ceilMinutes(newWords.coerceAtLeast(0) * VIKI_ETA_SEC_NEW + revWords.coerceAtLeast(0) * VIKI_ETA_SEC_REVIEW)
+
+/** 小测 N 道题估时，向上取整到分钟；0 道给 0 分钟 */
+fun etaMinutesForQuiz(questions: Int): Int = ceilMinutes(questions.coerceAtLeast(0) * VIKI_ETA_SEC_QUIZ_Q)
+
+/** 秒 → 分钟，向上取整；0 秒给 0 */
+private fun ceilMinutes(sec: Int): Int = if (sec <= 0) 0 else (sec + 59) / 60
 
 /**
  * 今日目标进度快照。

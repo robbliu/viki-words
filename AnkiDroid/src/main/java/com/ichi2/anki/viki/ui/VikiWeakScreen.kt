@@ -281,7 +281,7 @@ private fun WeakStatCell(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             value,
-            style = MaterialTheme.vikiType.h1.copy(fontSize = 27.sp, fontWeight = FontWeight.ExtraBold),
+            style = MaterialTheme.vikiType.h1.copy(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold),
             color = colors.coralDark,
             maxLines = 1,
         )
@@ -320,7 +320,7 @@ private fun WeakRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.h4.copy(fontSize = 21.sp),
+                    style = MaterialTheme.vikiType.h4.copy(fontSize = 20.sp),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -328,7 +328,7 @@ private fun WeakRow(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         entry.ipa,
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
                         color = colors.textTertiary,
                         maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false),
@@ -338,7 +338,7 @@ private fun WeakRow(
             Spacer(Modifier.height(3.dp))
             Text(
                 listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                style = MaterialTheme.vikiType.b2.copy(fontSize = 14.5.sp),
+                style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                 color = colors.textSecondary,
             )
         }
@@ -354,7 +354,7 @@ private fun WeakRow(
         ) {
             Text(
                 "还差 ${(gradLimit - entry.progress).coerceAtLeast(1)} 次",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
                 color = colors.coral,
                 maxLines = 1,
             )

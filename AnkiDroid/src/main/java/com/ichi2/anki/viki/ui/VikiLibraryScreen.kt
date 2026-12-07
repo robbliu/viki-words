@@ -266,7 +266,7 @@ fun VikiLibraryScreen(
                                     )
                                     Text(
                                         "${booksInSeries.size} 册",
-                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
+                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                                         color = c.textTertiary,
                                     )
                                 }
@@ -466,7 +466,7 @@ private fun BookCard(
                         !book.imported -> "这个词书还没录词"
                         else -> "${book.total} 个词 · 已学 ${book.learned} 个"
                     },
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.sp),
+                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
                     color = c.textTertiary,
                 )
                 BookProgress(
@@ -497,7 +497,7 @@ private fun BookCard(
                         ) {
                             Text(
                                 "查词",
-                                style = MaterialTheme.vikiType.pill.copy(fontSize = 14.sp),
+                                style = MaterialTheme.vikiType.pill.copy(fontSize = 13.5.sp),
                                 color = if (inPlan) c.primaryDark else c.textQuaternary,
                             )
                             Icon(
@@ -683,7 +683,7 @@ private fun PlanSideCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         book.title,
-                        style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
                         color = c.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -730,7 +730,7 @@ private fun PlanSideCard(
                 .background(c.outline),
         )
         Row(Modifier.padding(top = 11.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("已学单词", style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
+            Text("已学单词", style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
             Text("$learnedTotal", style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp), color = c.textPrimary)
             Text(" 个", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
         }
@@ -746,8 +746,8 @@ private fun PlanLine(
 ) {
     val c = MaterialTheme.vikiColors
     Row(Modifier.fillMaxWidth().padding(top = top), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 14.sp, fontWeight = FontWeight.ExtraBold), color = valueColor)
+        Text(label, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
+        Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold), color = valueColor)
     }
 }
 
