@@ -33,6 +33,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 STOPWORDS = {"a", "an", "the", "to", "of", "and", "is", "are", "in", "on", "at", "it", "this", "that"}
@@ -654,6 +655,16 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
     with open(cache, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+    # 增量跑完后把结果回写到 from_cache 那份缓存：新行带 size，下次就能按"音频字节数"
+    # 判断某个词到底有没有被重新生成，否则永远停在"按词名复用"的粗判上。
+    if incremental and from_cache and os.path.abspath(from_cache) != os.path.abspath(cache):
+        try:
+            with open(from_cache, "w", encoding="utf-8") as f:
+                for r in rows:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        except Exception as e:
+            print(f"[asr] 缓存回写失败（不影响本次判定）：{type(e).__name__}: {e}", file=sys.stderr)
 
     counts = {}
     for r in rows:
