@@ -1,0 +1,295 @@
+{
+  "BJ-5B": {
+    "worker": {
+      "add_example_en": "The workers build the road.\nMy uncle is a factory worker.",
+      "add_example_cn": "工人们在修路。\n我叔叔是工厂工人。"
+    },
+    "pilot": {
+      "add_example_en": "The pilot flies a big plane.\nI want to be a pilot.",
+      "add_example_cn": "飞行员驾驶一架大飞机。\n我想当飞行员。"
+    },
+    "astronaut": {
+      "add_example_en": "The astronaut walks in space.\nYang Liwei is a famous astronaut.",
+      "add_example_cn": "宇航员在太空行走。\n杨利伟是位著名宇航员。"
+    },
+    "be interested in ...": {
+      "collocation": "be interested in space::对太空感兴趣\nbe interested in science::对科学感兴趣",
+      "confusable": "interesting::有趣的（形容事物，不形容人）",
+      "add_example_en": "He is interested in space.\nI am interested in science.",
+      "add_example_cn": "他对太空感兴趣。\n我对科学感兴趣。"
+    },
+    "rocket": {
+      "add_example_en": "The rocket goes up fast.\nA rocket can fly to space.",
+      "add_example_cn": "火箭升得很快。\n火箭能飞到太空。"
+    },
+    "launch": {
+      "add_example_en": "They launch a rocket.\nThe rocket is launched at night.",
+      "add_example_cn": "他们发射一枚火箭。\n这枚火箭在夜里发射。"
+    },
+    "spaceship": {
+      "add_example_en": "The spaceship goes to the moon.\nWe draw a spaceship.",
+      "add_example_cn": "宇宙飞船飞向月球。\n我们画了一艘宇宙飞船。",
+      "confusable": "rocket::火箭（spaceship 是载人的飞船）"
+    },
+    "research": {
+      "add_example_en": "His research is about plants.\nWe do research on space.",
+      "add_example_cn": "他的研究是关于植物的。\n我们做太空方面的研究。"
+    },
+    "writer": {
+      "add_example_en": "The writer tells good stories.\nShe wants to be a writer.",
+      "add_example_cn": "这位作家会讲好故事。\n她想当作家。",
+      "confusable": "write::写（writer 是写东西的人）"
+    },
+    "future": {
+      "add_example_en": "In the future, cars can fly.\nI will work hard for my future.",
+      "add_example_cn": "将来，汽车能飞。\n我要为我的将来努力。",
+      "confusable": "past::过去（future 是将来）"
+    },
+    "sick": {
+      "add_example_en": "He is sick and stays at home.\nMy grandma is sick in bed.",
+      "add_example_cn": "他病了待在家里。\n我奶奶病在床上。",
+      "confusable": "ill::生病的（意思一样，ill 多用于书面）"
+    },
+    "born": {
+      "add_example_en": "I was born in Beijing.\nShe was born in 2019.",
+      "add_example_cn": "我出生在北京。\n她生于 2019 年。"
+    },
+    "fall over": {
+      "collocation": "fall over a stone::被石头绊倒\nfall over on the ice::在冰上摔倒",
+      "confusable": "fall down::掉下来（fall over 是人绊倒）",
+      "add_example_en": "Be careful, or you will fall over.\nThe boy falls over on the ice.",
+      "add_example_cn": "小心，不然你会摔倒。\n男孩在冰上摔倒了。"
+    },
+    "from then on": {
+      "collocation": "from then on, he ...::从那时起，他……",
+      "confusable": "from now on::从现在起（from then on 是从过去那一刻起）",
+      "add_example_en": "From then on, he studied hard.\nFrom then on, she goes home early.",
+      "add_example_cn": "从那时起，他努力学习。\n从那时起，她很早就回家。"
+    },
+    "come true": {
+      "collocation": "a dream comes true::梦想成真\na wish comes true::愿望实现",
+      "confusable": "come out::出来（come true 是愿望实现）",
+      "add_example_en": "My dream can come true.\nHer wish comes true at last.",
+      "add_example_cn": "我的梦想能实现。\n她的愿望终于成真了。"
+    },
+    "exercise": {
+      "add_example_en": "I exercise in the park.\nExercise is good for you.",
+      "add_example_cn": "我在公园锻炼。\n锻炼对身体有好处。"
+    },
+    "minute": {
+      "add_example_en": "Wait a minute, please.\nThere are sixty minutes in an hour.",
+      "add_example_cn": "请等一下。\n一小时有六十分钟。"
+    },
+    "take ... lesson": {
+      "collocation": "take a piano lesson::上钢琴课\ntake music lessons::上音乐课",
+      "confusable": "have a lesson::上课（take lessons 强调去学、跟着学）",
+      "add_example_en": "I take a piano lesson on Sunday.\nShe takes maths lessons every week.",
+      "add_example_cn": "我星期天上钢琴课。\n她每周上数学课。"
+    },
+    "give up": {
+      "collocation": "give up doing it::放弃做这件事\nnever give up::永不放弃",
+      "confusable": "stop::停止（give up 是彻底放弃）",
+      "add_example_en": "Don't give up. You can do it.\nHe gives up football because of his leg.",
+      "add_example_cn": "别放弃，你能做到。\n他因为腿伤放弃了踢球。"
+    },
+    "scientist": {
+      "add_example_en": "Yuan Longping was a great scientist.\nThe scientist works in a lab.",
+      "add_example_cn": "袁隆平是位伟大的科学家。\n这位科学家在实验室工作。",
+      "confusable": "science::科学（scientist 是科学家）"
+    },
+    "the Medal of the Republic": {
+      "collocation": "receive the Medal of the Republic::获得共和国勋章",
+      "confusable": "medal::奖章（the Medal of the Republic 是最高国家勋章）",
+      "add_example_en": "He gets the Medal of the Republic.\nThe Medal of the Republic is very great honour.",
+      "add_example_cn": "他获得共和国勋章。\n共和国勋章是极大的荣誉。"
+    },
+    "honour": {
+      "add_example_en": "It is a great honour for me.\nWe should honour great people.",
+      "add_example_cn": "这对我来说是巨大的荣誉。\n我们应当尊敬伟大的人。",
+      "confusable": "reward::奖励（honour 是荣誉，不是钱）"
+    },
+    "hybrid rice": {
+      "collocation": "grow hybrid rice::种杂交水稻\nhybrid rice helps many people::杂交水稻帮了很多人",
+      "confusable": "rice::稻米（hybrid rice 是杂交培育的水稻）",
+      "add_example_en": "Hybrid rice helps many people.\nYuan Longping worked on hybrid rice.",
+      "add_example_cn": "杂交水稻帮助了很多人。\n袁隆平研究杂交水稻。"
+    },
+    "once": {
+      "add_example_en": "I read the book once.\nOnce I went there with Dad.",
+      "add_example_cn": "这本书我读了一遍。\n有一次我和爸爸去过那里。"
+    },
+    "farmer": {
+      "add_example_en": "The farmer works in the field.\nFarmers grow rice.",
+      "add_example_cn": "农民在田里干活。\n农民种水稻。",
+      "confusable": "farm::农场（farmer 是农民）"
+    },
+    "invent": {
+      "add_example_en": "Who invented the phone?\nHe invents a new game.",
+      "add_example_cn": "谁发明了电话？\n他发明了一个新游戏。",
+      "confusable": "discover::发现（invent 是造出新东西）"
+    },
+    "output": {
+      "add_example_en": "The output of rice is high.\nOutput grows every year.",
+      "add_example_cn": "水稻产量很高。\n产量每年都在增长。"
+    },
+    "each": {
+      "pos": "pron.",
+      "add_example_en": "Each of us has a book.\nEach child gets a toy.",
+      "add_example_cn": "我们每个人都有一本书。\n每个孩子都得到一个玩具。",
+      "confusable": "every::每个（each 强调一个一个，接单数）"
+    },
+    "square": {
+      "add_example_en": "The square is big and busy.\nWe take photos on the square.",
+      "add_example_cn": "广场又大又热闹。\n我们在广场上拍照。"
+    },
+    "the Summer Palace": {
+      "collocation": "visit the Summer Palace::游览颐和园\na lake in the Summer Palace::颐和园里的湖",
+      "confusable": "the Palace Museum::故宫博物院（别混两个北京景点）",
+      "add_example_en": "We visit the Summer Palace by bus.\nThe Summer Palace is very big.",
+      "add_example_cn": "我们坐车去游览颐和园。\n颐和园很大。"
+    },
+    "well-kept": {
+      "add_example_en": "The old house is well-kept.\nThe garden is clean and well-kept.",
+      "add_example_cn": "这座老房子保存得很好。\n花园干净整齐，维护得好。"
+    },
+    "colourful": {
+      "add_example_en": "The kite is colourful.\nWe fly a colourful balloon.",
+      "add_example_cn": "这只风筝五彩缤纷。\n我们放一只彩色的气球。"
+    },
+    "international": {
+      "add_example_en": "Beijing is an international city.\nThey hold an international game.",
+      "add_example_cn": "北京是座国际化城市。\n他们举办一场国际比赛。"
+    },
+    "airport": {
+      "add_example_en": "The airport is far from here.\nWe meet her at the airport.",
+      "add_example_cn": "机场离这儿很远。\n我们在机场接她。"
+    },
+    "modern": {
+      "add_example_en": "This building is very modern.\nModern life is fast.",
+      "add_example_cn": "这座楼非常现代。\n现代生活节奏很快。",
+      "confusable": "old::旧的（modern 的反面）"
+    },
+    "computer": {
+      "add_example_en": "My dad works on a computer.\nThe computer is new.",
+      "add_example_cn": "我爸爸用电脑工作。\n这台电脑是新的。"
+    },
+    "subway": {
+      "add_example_en": "The subway is fast.\nWe take the subway to school.",
+      "add_example_cn": "地铁很快。\n我们坐地铁去学校。",
+      "confusable": "underground::地铁（英国多说 underground）"
+    },
+    "line": {
+      "add_example_en": "Line One goes to the park.\nPlease stand in line.",
+      "add_example_cn": "一号线去公园。\n请排队站好。"
+    },
+    "its": {
+      "add_example_en": "The city has its own story.\nThe cat licks its paw.",
+      "add_example_cn": "这座城市有它自己的故事。\n猫舔它的爪子。",
+      "confusable": "it's::它是（its 是「它的」）"
+    },
+    "Beijing roast duck": {
+      "collocation": "try Beijing roast duck::尝北京烤鸭\nthe best Beijing roast duck::最好吃的北京烤鸭",
+      "confusable": "duck::鸭子（Beijing roast duck 是一道菜）",
+      "add_example_en": "Beijing roast duck is famous.\nWe eat Beijing roast duck tonight.",
+      "add_example_cn": "北京烤鸭很有名。\n我们今晚吃北京烤鸭。"
+    },
+    "hot pot": {
+      "collocation": "eat hot pot::吃火锅\na hot pot dinner::一顿火锅",
+      "confusable": "pot::锅（hot pot 是火锅这道吃法）",
+      "add_example_en": "We eat hot pot in winter.\nHot pot is my favourite food.",
+      "add_example_cn": "冬天我们吃火锅。\n火锅是我最喜欢的吃食。"
+    },
+    "Central Axis": {
+      "collocation": "walk along the Central Axis::沿着中轴线走\nthe Central Axis of Beijing::北京中轴线",
+      "confusable": "axis::轴（Central Axis 是北京的中轴线）",
+      "add_example_en": "The Central Axis is very long.\nWe walk along the Central Axis.",
+      "add_example_cn": "中轴线很长。\n我们沿着中轴线走。"
+    },
+    "Bell and Drum Towers": {
+      "collocation": "visit the Bell and Drum Towers::参观钟鼓楼",
+      "confusable": "tower::塔（Bell and Drum Towers 是钟楼和鼓楼）",
+      "add_example_en": "We visit the Bell and Drum Towers.\nThe Bell and Drum Towers are old.",
+      "add_example_cn": "我们参观钟鼓楼。\n钟鼓楼很古老。"
+    },
+    "northern": {
+      "add_example_en": "It is in the northern part of the city.\nNorthern China is cold in winter.",
+      "add_example_cn": "它在城市的北部。\n中国北方冬天很冷。",
+      "confusable": "southern::南部的（northern 的反面）"
+    },
+    "end": {
+      "add_example_en": "The street comes to an end.\nWe sit at the end of the line.",
+      "add_example_cn": "街道到了尽头。\n我们坐在队伍的末尾。"
+    },
+    "bird's-eye view": {
+      "collocation": "get a bird's-eye view::看到鸟瞰景色\nfrom a bird's-eye view::从鸟瞰角度看",
+      "confusable": "view::景色（bird's-eye view 是从高处往下看）",
+      "add_example_en": "We get a bird's-eye view of the city.\nFrom the tower we see a bird's-eye view.",
+      "add_example_cn": "我们看到城市的鸟瞰全貌。\n从塔上我们看到鸟瞰景色。"
+    },
+    "the Palace Museum": {
+      "collocation": "visit the Palace Museum::参观故宫博物院\nthe Palace Museum in Beijing::北京的故宫博物院",
+      "confusable": "the Summer Palace::颐和园（两个都在北京，别混）",
+      "add_example_en": "We visit the Palace Museum on Sunday.\nThe Palace Museum is very big.",
+      "add_example_cn": "我们星期天参观故宫博物院。\n故宫博物院很大。"
+    },
+    "wooden": {
+      "add_example_en": "The house is wooden.\nThere is a wooden box under the bed.",
+      "add_example_cn": "这座房子是木制的。\n床下有一个木盒子。"
+    },
+    "palace": {
+      "add_example_en": "The palace is old and beautiful.\nThe king lives in the palace.",
+      "add_example_cn": "这座宫殿又古老又美丽。\n国王住在宫殿里。"
+    },
+    "treasure": {
+      "add_example_en": "The museum has many treasures.\nHealth is a treasure.",
+      "add_example_cn": "博物馆里有很多珍宝。\n健康是一笔宝贵的财富。"
+    },
+    "bus": {
+      "add_example_en": "We take the bus to the zoo.\nThe bus is full.",
+      "add_example_cn": "我们坐公交车去动物园。\n公交车上满是人。"
+    },
+    "gate": {
+      "add_example_en": "Please close the gate.\nWe meet at the school gate.",
+      "add_example_cn": "请把大门关上。\n我们在校门口见。"
+    },
+    "Tian'anmen Square Complex": {
+      "collocation": "visit Tian'anmen Square Complex::参观天安门广场及建筑群",
+      "confusable": "square::广场（这里指广场加上周边建筑群）",
+      "add_example_en": "Tian'anmen Square Complex is famous.\nMany people visit Tian'anmen Square Complex.",
+      "add_example_cn": "天安门广场及建筑群很有名。\n很多人来参观天安门广场及建筑群。"
+    },
+    "southern": {
+      "add_example_en": "The park is in the southern part.\nSouthern China is warm.",
+      "add_example_cn": "公园在南部。\n中国南方很暖和。",
+      "confusable": "northern::北部的（southern 的反面）"
+    },
+    "own": {
+      "add_example_en": "I have my own room.\nShe writes her own song.",
+      "add_example_cn": "我有自己的房间。\n她自己写了一首歌。"
+    },
+    "young": {
+      "add_example_en": "He is young and strong.\nThe trees here are young.",
+      "add_example_cn": "他年轻又强壮。\n这里的树还小。",
+      "confusable": "old::年老的（young 的反面）"
+    },
+    "Bird's Nest": {
+      "collocation": "visit the Bird's Nest::参观鸟巢\na game in the Bird's Nest::鸟巢里的比赛",
+      "confusable": "nest::鸟窝（Bird's Nest 是国家体育场的名字）",
+      "add_example_en": "We visit the Bird's Nest.\nThe Bird's Nest is in Beijing.",
+      "add_example_cn": "我们参观鸟巢。\n鸟巢在北京。"
+    },
+    "well-known": {
+      "add_example_en": "Beijing is well-known in the world.\nHe is a well-known teacher.",
+      "add_example_cn": "北京在世界上很著名。\n他是位有名的老师。",
+      "confusable": "well-kept::保存得好（well-known 是有名的）"
+    },
+    "hold": {
+      "add_example_en": "They hold a big ceremony.\nHold the cup with two hands.",
+      "add_example_cn": "他们举行盛大的仪式。\n用两只手拿杯子。"
+    },
+    "ceremony": {
+      "add_example_en": "The ceremony begins at nine.\nWe watch the opening ceremony.",
+      "add_example_cn": "仪式九点开始。\n我们看开幕式。"
+    }
+  }
+}

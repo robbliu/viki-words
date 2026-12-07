@@ -1,0 +1,205 @@
+{
+  "BJ-5B": {
+    "job": {
+      "add_example_en": "What is your job?\nShe finds a new job in the city.",
+      "add_example_cn": "你的工作是什么？\n她在城里找到了新工作。"
+    },
+    "cabbage": {
+      "add_example_en": "The cabbage is fresh.\nMum cooks cabbage with pork.",
+      "add_example_cn": "这颗卷心菜很新鲜。\n妈妈用猪肉炒卷心菜。"
+    },
+    "come from": {
+      "collocation": "come from trees::来自树木\ncome from China::来自中国",
+      "confusable": "come to::来到（come from 讲来源）",
+      "add_example_en": "Paper comes from wood.\nMy pen friend comes from Canada.",
+      "add_example_cn": "纸来自木材。\n我的笔友来自加拿大。"
+    },
+    "give": {
+      "add_example_en": "Give me your hand.\nShe gives the boy a book.",
+      "add_example_cn": "把手给我。\n她给这个男孩一本书。"
+    },
+    "else": {
+      "add_example_en": "What else do you want?\nIs there anyone else here?",
+      "add_example_cn": "你还想要什么？\n这里还有别人吗？"
+    },
+    "Mother's Day": {
+      "collocation": "on Mother's Day::在母亲节\nMother's Day card::母亲节贺卡",
+      "confusable": "Teachers' Day::教师节（时间是九月十日）",
+      "add_example_en": "Mother's Day is in May.\nI say thank you to Mum on Mother's Day.",
+      "add_example_cn": "母亲节在五月。\n母亲节我对妈妈说谢谢。"
+    },
+    "Teachers' Day": {
+      "collocation": "on Teachers' Day::在教师节\nTeachers' Day card::教师节贺卡",
+      "confusable": "Mother's Day::母亲节（Teachers' Day 是给老师的）",
+      "add_example_en": "We sing for our teachers on Teachers' Day.\nTeachers' Day is on September 10th.",
+      "add_example_cn": "教师节我们给老师唱歌。\n教师节是九月十日。"
+    },
+    "pear": {
+      "add_example_en": "I eat a pear after lunch.\nThe pears are on the table.",
+      "add_example_cn": "午饭后我吃一个梨。\n梨在桌上。"
+    },
+    "peach": {
+      "add_example_en": "The peach is soft and sweet.\nThere are three peaches in the box.",
+      "add_example_cn": "这个桃子又软又甜。\n盒子里有三个桃子。"
+    },
+    "wood": {
+      "add_example_en": "The chair is made of wood.\nWe put some wood on the fire.",
+      "add_example_cn": "这把椅子是木头做的。\n我们往火里加了些柴。"
+    },
+    "paper": {
+      "add_example_en": "The book is made of paper.\nI need a piece of paper.",
+      "add_example_cn": "书是用纸做的。\n我需要一张纸。",
+      "confusable": "newspaper::报纸（paper 是纸）"
+    },
+    "table": {
+      "add_example_en": "Put the plate on the table.\nThere is a cake on the table.",
+      "add_example_cn": "把盘子放在桌上。\n桌上有一个蛋糕。",
+      "confusable": "desk::书桌（table 多指餐桌，desk 是写字用的）"
+    },
+    "chair": {
+      "add_example_en": "This chair is wooden.\nSit on the chair, please.",
+      "add_example_cn": "这把椅子是木头的。\n请坐到椅子上。"
+    },
+    "house": {
+      "add_example_en": "Our house is big.\nThere is a tree in front of the house.",
+      "add_example_cn": "我们家房子很大。\n房前有一棵树。",
+      "confusable": "home::家（house 是房子，home 是有家的感觉）"
+    },
+    "wash away": {
+      "collocation": "wash the soil away::把泥土冲走\nbe washed away by rain::被雨水冲走",
+      "confusable": "take away::带走（wash away 是冲走）",
+      "add_example_en": "Rain can wash the soil away.\nThe small stones are washed away by the river.",
+      "add_example_cn": "雨水能把泥土冲走。\n小石头被河水冲走了。"
+    },
+    "in short": {
+      "collocation": "in short, ...::简而言之",
+      "confusable": "in fact::事实上（in short 是概括地说）",
+      "add_example_en": "In short, trees are our friends.\nIn short, we must save water.",
+      "add_example_cn": "简而言之，树是我们的朋友。\n简而言之，我们必须节约用水。"
+    },
+    "medicine": {
+      "add_example_en": "Take the medicine twice a day.\nThe medicine tastes bitter.",
+      "add_example_cn": "这药一天吃两次。\n这药很苦。"
+    },
+    "balance": {
+      "add_example_en": "Keep a balance between work and rest.\nShe loses her balance and falls.",
+      "add_example_cn": "保持工作和休息的平衡。\n她失去平衡摔倒了。"
+    },
+    "recycle": {
+      "add_example_en": "We recycle old paper.\nPeople recycle bottles here.",
+      "add_example_cn": "我们回收旧纸。\n人们在这里回收瓶子。",
+      "confusable": "reuse::再利用（recycle 是回收再加工）"
+    },
+    "print": {
+      "add_example_en": "I print my homework.\nPlease print two copies.",
+      "add_example_cn": "我把作业打印出来。\n请打印两份。"
+    },
+    "step on": {
+      "collocation": "step on the grass::踩草地\nstep on my foot::踩到我的脚",
+      "confusable": "walk on::走在上面（step on 强调踩上去）",
+      "add_example_en": "Don't step on the flowers.\nSorry, I step on your foot.",
+      "add_example_cn": "不要踩花。\n对不起，我踩到你的脚了。"
+    },
+    "go shopping": {
+      "collocation": "go shopping with Mum::和妈妈去购物\ngo shopping for shoes::去买鞋",
+      "confusable": "go to the shop::去店里（go shopping 强调购物这件事）",
+      "add_example_en": "We go shopping on Sunday.\nMum goes shopping in the mall.",
+      "add_example_cn": "我们星期天去购物。\n妈妈去商场购物。"
+    },
+    "toy": {
+      "add_example_en": "The toy car is red.\nHe buys a toy for his son.",
+      "add_example_cn": "玩具车是红色的。\n他给儿子买了一个玩具。"
+    },
+    "quite a few": {
+      "collocation": "quite a few toys::相当多的玩具\nquite a few people::不少人",
+      "confusable": "a few::几个（quite a few 是「不少」）",
+      "add_example_en": "There are quite a few books on the desk.\nQuite a few kids like the game.",
+      "add_example_cn": "桌上有很多书。\n不少孩子喜欢这个游戏。"
+    },
+    "go well with ...": {
+      "collocation": "go well with your coat::和你的外套很搭\ngo well with the shoes::和鞋很配",
+      "confusable": "match::搭配（意思接近，go well with 更口语）",
+      "add_example_en": "The hat goes well with your coat.\nRed goes well with white.",
+      "add_example_cn": "这顶帽子和你的外套很搭。\n红色和白色很配。"
+    },
+    "try ... on": {
+      "collocation": "try the shirt on::试穿这件衬衫\ntry on a pair of shoes::试一双鞋",
+      "confusable": "put on::穿上（try on 是先试穿看合不合）",
+      "add_example_en": "May I try the shoes on?\nShe tries on a red dress.",
+      "add_example_cn": "我可以试试这双鞋吗？\n她试穿了一条红裙子。"
+    },
+    "pair": {
+      "add_example_en": "I buy a pair of socks.\nThis pair of shoes is too small.",
+      "add_example_cn": "我买了一双袜子。\n这双鞋太小了。",
+      "confusable": "two::两个（pair 是配成一对的一双）"
+    },
+    "shoe": {
+      "add_example_en": "My shoes are old.\nPut on your shoes, please.",
+      "add_example_cn": "我的鞋旧了。\n请穿上鞋。"
+    },
+    "size": {
+      "add_example_en": "What size are your shoes?\nThis shirt is my size.",
+      "add_example_cn": "你的鞋穿多大码？\n这件衬衫是我的尺码。"
+    },
+    "comfortable": {
+      "add_example_en": "These shoes are comfortable.\nThe bed is soft and comfortable.",
+      "add_example_cn": "这双鞋穿着很舒服。\n这张床又软又舒服。"
+    },
+    "off": {
+      "add_example_en": "Twenty yuan off today.\nPlease turn off the light.",
+      "add_example_cn": "今天打折二十元。\n请把灯关掉。",
+      "confusable": "on::开（off 是关、也是减价的意思）"
+    },
+    "flea market": {
+      "collocation": "at the flea market::在跳蚤市场\na toy at the flea market::跳蚤市场的玩具",
+      "confusable": "market::市场（flea market 是卖旧货的）",
+      "add_example_en": "We buy old books at the flea market.\nThe flea market is near the park.",
+      "add_example_cn": "我们在跳蚤市场买旧书。\n跳蚤市场在公园附近。"
+    },
+    "sell": {
+      "add_example_en": "They sell fruit in the shop.\nHe sells his old bike.",
+      "add_example_cn": "他们在店里卖水果。\n他把旧自行车卖了。",
+      "confusable": "buy::买（sell 的反面）"
+    },
+    "ago": {
+      "add_example_en": "I came here two days ago.\nShe left an hour ago.",
+      "add_example_cn": "我两天前来到这里。\n她一小时前走的。"
+    },
+    "white": {
+      "add_example_en": "The snow is white.\nMy shirt is white.",
+      "add_example_cn": "雪是白的。\n我的衬衫是白色的。",
+      "confusable": "black::黑色的（white 的反面）"
+    },
+    "shape": {
+      "add_example_en": "The cake is in the shape of a heart.\nWhat shape is the box?",
+      "add_example_cn": "蛋糕是心形的。\n这个盒子是什么形状？"
+    },
+    "online": {
+      "add_example_en": "I buy books online.\nYou can shop online at home.",
+      "add_example_cn": "我在网上买书。\n你可以在家上网购物。",
+      "confusable": "on the Internet::在网上（意思接近，online 更简洁）"
+    },
+    "choose": {
+      "add_example_en": "Please choose a colour.\nShe chooses a small toy.",
+      "add_example_cn": "请选一个颜色。\n她挑了一个小玩具。",
+      "confusable": "pick::挑选（意思接近，choose 更正式）"
+    },
+    "goods": {
+      "add_example_en": "The goods are in the box.\nThese goods come from China.",
+      "add_example_cn": "货物在盒子里。\n这些货物来自中国。",
+      "confusable": "good::好的（goods 是货物，别混）"
+    },
+    "decide": {
+      "add_example_en": "We decide to go by bus.\nShe decides to buy the red one.",
+      "add_example_cn": "我们决定坐公交车去。\n她决定买红色的那个。"
+    },
+    "address": {
+      "add_example_en": "What is your address?\nPlease write your address here.",
+      "add_example_cn": "你的地址是什么？\n请在这里写上你的地址。"
+    },
+    "pay": {
+      "add_example_en": "I pay ten yuan for the book.\nYou can pay by phone.",
+      "add_example_cn": "我花十元买这本书。\n你可以用手机付款。"
+    }
+  }
+}

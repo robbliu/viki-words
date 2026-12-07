@@ -1,0 +1,237 @@
+{
+  "BJ-5B": {
+    "mess": {
+      "add_example_en": "The room is in a mess.\nPlease clean up the mess.",
+      "add_example_cn": "房间里乱糟糟的。\n请把这堆乱东西收拾好。"
+    },
+    "yesterday": {
+      "add_example_en": "I saw him yesterday.\nYesterday was a sunny day.",
+      "add_example_cn": "我昨天见到他了。\n昨天是个晴天。"
+    },
+    "whose": {
+      "add_example_en": "Whose book is this?\nWhose turn is it?",
+      "add_example_cn": "这是谁的书？\n轮到谁了？"
+    },
+    "living room": {
+      "collocation": "in the living room::在客厅\nclean the living room::打扫客厅",
+      "confusable": "bedroom::卧室（living room 是待客的客厅）",
+      "add_example_en": "Mum is in the living room.\nOur living room is small but warm.",
+      "add_example_cn": "妈妈在客厅里。\n我们的客厅不大但很温馨。"
+    },
+    "happen": {
+      "add_example_en": "What happened to you?\nIt happened last night.",
+      "add_example_cn": "你出什么事了？\n这是昨晚发生的。"
+    },
+    "wet": {
+      "add_example_en": "My hair is wet.\nDon't walk on the wet floor.",
+      "add_example_cn": "我的头发是湿的。\n别在湿地板上走。"
+    },
+    "forget": {
+      "add_example_en": "Don't forget your keys.\nI forget his name.",
+      "add_example_cn": "别忘了你的钥匙。\n我忘了他的名字。"
+    },
+    "deal with": {
+      "collocation": "deal with a problem::处理问题\ndeal with the mess::收拾这堆乱东西",
+      "confusable": "do with::对付（deal with 多指处理麻烦事）",
+      "add_example_en": "Let me deal with it.\nWe must deal with this problem today.",
+      "add_example_cn": "让我来处理。\n我们今天必须处理这个问题。"
+    },
+    "bring": {
+      "add_example_en": "Bring your book to me.\nCan you bring some water?",
+      "add_example_cn": "把你的书拿给我。\n你能带点水来吗？"
+    },
+    "back": {
+      "add_example_en": "I will be back soon.\nPut the book back on the shelf.",
+      "add_example_cn": "我很快回来。\n把书放回架子上。"
+    },
+    "list": {
+      "add_example_en": "I make a shopping list.\nYour name is on the list.",
+      "add_example_cn": "我列一张购物清单。\n你的名字在清单上。"
+    },
+    "check": {
+      "add_example_en": "Check your homework again.\nLet me check the time.",
+      "add_example_cn": "再检查一遍你的作业。\n让我看看时间。"
+    },
+    "method": {
+      "add_example_en": "This method works well.\nHe has a new method for reading.",
+      "add_example_cn": "这个方法很管用。\n他有一个新的阅读方法。"
+    },
+    "word": {
+      "add_example_en": "I don't know this word.\nWrite the new words in your book.",
+      "add_example_cn": "我不认识这个单词。\n把生词写在本子上。"
+    },
+    "Ms": {
+      "add_example_en": "Ms Li teaches us English.\nMs Wang is our new teacher.",
+      "add_example_cn": "李女士教我们英语。\n王女士是我们的新老师。",
+      "confusable": "Mrs::夫人（Ms 不说明是否已婚）"
+    },
+    "card": {
+      "add_example_en": "I get a birthday card.\nPlease write a card to your teacher.",
+      "add_example_cn": "我收到一张生日卡片。\n请给老师写一张卡片。"
+    },
+    "go over": {
+      "collocation": "go over the words::复习单词\ngo over your answers::把答案过一遍",
+      "confusable": "look over::检查（go over 强调温习、过一遍）",
+      "add_example_en": "Let's go over the lesson again.\nI go over my notes every night.",
+      "add_example_cn": "我们把课文再温习一遍。\n我每天晚上过一遍笔记。"
+    },
+    "free": {
+      "add_example_en": "Are you free now?\nThe tickets are free.",
+      "add_example_cn": "你现在有空吗？\n这些票是免费的。"
+    },
+    "song": {
+      "add_example_en": "This song is my favourite.\nWe sing a song in class.",
+      "add_example_cn": "这首歌是我最喜欢的。\n我们在课上一首歌。"
+    },
+    "aloud": {
+      "add_example_en": "Read the text aloud.\nSay the word aloud, please.",
+      "add_example_cn": "大声读课文。\n请把这个词大声说出来。",
+      "confusable": "loudly::大声地（aloud 是读出声，不一定吵）"
+    },
+    "solve": {
+      "add_example_en": "Can you solve this problem?\nHe solves the maths question.",
+      "add_example_cn": "你能解决这个问题吗？\n他解出了这道数学题。"
+    },
+    "break": {
+      "add_example_en": "The cup breaks easily.\nBe careful not to break the window.",
+      "add_example_cn": "这个杯子很容易破。\n小心别打破窗户。"
+    },
+    "afraid": {
+      "add_example_en": "I am afraid of dogs.\nDon't be afraid of the dark.",
+      "add_example_cn": "我怕狗。\n别怕黑。"
+    },
+    "close": {
+      "add_example_en": "Close your book, please.\nThe shop closes at nine.",
+      "add_example_cn": "请合上书。\n商店九点关门。",
+      "confusable": "open::打开（close 的反面）"
+    },
+    "window": {
+      "add_example_en": "Open the window, please.\nThe window is broken.",
+      "add_example_cn": "请把窗户打开。\n窗户坏了。"
+    },
+    "away": {
+      "add_example_en": "He is away for a week.\nThe cat ran away.",
+      "add_example_cn": "他离开一个星期。\n猫跑走了。"
+    },
+    "put up": {
+      "collocation": "put up a notice::贴一张布告\nput up your hand::举手",
+      "confusable": "put on::穿上（put up 是贴上去、支起来）",
+      "add_example_en": "We put up a picture on the wall.\nPut up your hand if you know.",
+      "add_example_cn": "我们在墙上贴了一张图画。\n如果你会就举手。"
+    },
+    "notice": {
+      "add_example_en": "There is a notice on the door.\nRead the notice, please.",
+      "add_example_cn": "门上有一张布告。\n请读一下布告。"
+    },
+    "picture": {
+      "add_example_en": "I draw a picture of my cat.\nShe looks at the pictures in the book.",
+      "add_example_cn": "我画了一张我的猫。\n她看这本书里的图片。",
+      "confusable": "photo::照片（picture 还包括画的）"
+    },
+    "phone": {
+      "add_example_en": "My phone is in my bag.\nHe calls me on the phone.",
+      "add_example_cn": "我的电话在包里。\n他打电话给我。"
+    },
+    "part": {
+      "add_example_en": "This is the best part of the story.\nThe leg is part of the body.",
+      "add_example_cn": "这是故事最精彩的部分。\n腿是身体的一部分。"
+    },
+    "grass": {
+      "add_example_en": "The grass is green in spring.\nWe sit on the grass.",
+      "add_example_cn": "春天草是绿的。\n我们坐在草地上。"
+    },
+    "root": {
+      "add_example_en": "The roots take in water.\nThe tree has long roots.",
+      "add_example_cn": "根吸收水分。\n这棵树根很长。"
+    },
+    "stem": {
+      "add_example_en": "The stem is green.\nThe stem carries water to the leaves.",
+      "add_example_cn": "茎是绿色的。\n茎把水分运到叶子上。"
+    },
+    "seed": {
+      "add_example_en": "Seeds need water to grow.\nI put a seed in the soil.",
+      "add_example_cn": "种子需要水才能长大。\n我把一粒种子放进土里。"
+    },
+    "ground": {
+      "add_example_en": "The seed falls to the ground.\nThere is snow on the ground.",
+      "add_example_cn": "种子落到地上。\n地上有雪。",
+      "confusable": "ground::地面（不是 soil 土壤，ground 指脚下这一片）"
+    },
+    "take in": {
+      "collocation": "take in water::吸收水分\ntake in the sun::吸收阳光",
+      "confusable": "take away::带走（take in 是往里吸收）",
+      "add_example_en": "Roots take in water from the soil.\nPlants take in sunlight.",
+      "add_example_cn": "根从土里吸收水分。\n植物吸收阳光。"
+    },
+    "soil": {
+      "add_example_en": "The soil is soft and dark.\nPlants grow in the soil.",
+      "add_example_cn": "这土又软又黑。\n植物在土里长大。"
+    },
+    "carry": {
+      "add_example_en": "The stem carries water.\nHe carries a heavy bag.",
+      "add_example_cn": "茎运送水分。\n他拎着一个很重的包。"
+    },
+    "protect": {
+      "add_example_en": "We protect the trees.\nWear a hat to protect your head.",
+      "add_example_cn": "我们保护树木。\n戴顶帽子护住头。"
+    },
+    "foot": {
+      "add_example_en": "My foot is small.\nThe roots are under the foot of the plant.",
+      "add_example_cn": "我的脚很小。\n根在植株的脚下。",
+      "confusable": "feet::脚（foot 的复数）"
+    },
+    "wind": {
+      "add_example_en": "The wind blows the leaves.\nThere is no wind today.",
+      "add_example_cn": "风吹着树叶。\n今天没有风。"
+    },
+    "take ... away": {
+      "collocation": "take the seed away::把种子带走\ntake the leaves away::把叶子卷走",
+      "confusable": "take in::吸收（take away 是拿走）",
+      "add_example_en": "The wind can take the seeds away.\nDon't take my book away.",
+      "add_example_cn": "风能把种子带走。\n别把我的书拿走。"
+    },
+    "stick": {
+      "add_example_en": "Please stick to your plan.\nThe glue sticks the paper to the wall.",
+      "add_example_cn": "请按计划坚持做。\n胶水把纸贴到墙上。",
+      "confusable": "put up::贴（贴布告；stick 更像粘上去）"
+    },
+    "thick": {
+      "add_example_en": "The ice is thick.\nThe tree has a thick trunk.",
+      "add_example_cn": "冰很厚。\n这棵树树干很粗。",
+      "confusable": "thin::薄的（thick 的反面）"
+    },
+    "growth": {
+      "add_example_en": "Sunlight helps plant growth.\nWe watch the growth of the bean.",
+      "add_example_cn": "阳光帮助植物生长。\n我们观察豆子的生长。"
+    },
+    "bean": {
+      "add_example_en": "The bean is in the pod.\nI plant a bean in the soil.",
+      "add_example_cn": "豆子在豆荚里。\n我在土里种一颗豆子。"
+    },
+    "begin": {
+      "add_example_en": "The class begins at eight.\nLet's begin our lesson.",
+      "add_example_cn": "八点开始上课。\n我们开始上课吧。",
+      "confusable": "start::开始（意思一样；begin 更正式些）"
+    },
+    "sunlight": {
+      "add_example_en": "The plant needs sunlight.\nSunlight makes the room warm.",
+      "add_example_cn": "植物需要阳光。\n阳光让房间变暖。"
+    },
+    "little by little": {
+      "collocation": "grow little by little::一点点长大\nlearn little by little::一点一点地学",
+      "confusable": "step by step::一步步（little by little 强调慢慢累积）",
+      "add_example_en": "The bean grows little by little.\nI learn English little by little.",
+      "add_example_cn": "豆子一点点长大。\n我一点一点地学英语。"
+    },
+    "pod": {
+      "add_example_en": "The beans are in the pod.\nThe pod is long and green.",
+      "add_example_cn": "豆子长在豆荚里。\n豆荚又长又绿。"
+    },
+    "come out": {
+      "collocation": "the leaves come out::叶子长出来\nthe sun comes out::太阳出来了",
+      "confusable": "come in::进来（come out 是出来）",
+      "add_example_en": "The leaves come out in spring.\nThe moon comes out at night.",
+      "add_example_cn": "春天叶子长出来。\n月亮在夜里出来。"
+    }
+  }
+}
