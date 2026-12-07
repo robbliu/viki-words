@@ -72,7 +72,7 @@ fun VikiBadgesScreen(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(d.cardGap),
         ) {
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(8.dp))
             VikiPageHeader(
                 title = "成就徽章",
                 onBack = onBack,

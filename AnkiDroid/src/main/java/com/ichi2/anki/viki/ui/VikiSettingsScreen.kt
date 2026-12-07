@@ -551,12 +551,12 @@ fun VikiSettingsScreen(
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 28.dp),
                 ) {
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
                     Text(
                         "改完立刻生效，孩子的词不会丢",
                         style = MaterialTheme.vikiType.b2,
-                        color = colors.textTertiary,
+                        color = colors.textSecondary,
                     )
                     if (streak >= 3) {
                         Spacer(Modifier.height(14.dp))
@@ -601,12 +601,12 @@ fun VikiSettingsScreen(
                             .padding(horizontal = dims.screenEdge),
                     verticalArrangement = Arrangement.spacedBy(dims.cardGap),
                 ) {
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
                     Text(
                         "改完立刻生效，孩子的词不会丢",
                         style = MaterialTheme.vikiType.b2,
-                        color = colors.textTertiary,
+                        color = colors.textSecondary,
                     )
 
                     if (streak >= 3) {

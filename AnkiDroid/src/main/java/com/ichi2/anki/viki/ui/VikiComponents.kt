@@ -578,8 +578,12 @@ fun VikiSearchField(
 // ------------------------------------------------------------------ 页头 / 分组标题
 
 /**
- * 二级页统一页头（§7.2）：左上角固定「‹ 返回」+ 标题 22/800 + 一行副标题，整块高 96。
- * 所有二次页面都用它，页底不再放返回。
+ * 二级页统一页头（§7.2，2026-12-07 统一口径）：
+ * 第一行「44dp 返回圆钮 + 标题 22/800」，行高 ≥76dp（44 圆 + 上下各 16）；
+ * 副标另起一行：B2 13.5 + text-2 + 距标题 2dp，**不限行数**——原来塞在标题右侧、
+ * 只有 250dp 可用宽、还带 maxLines=1，长说明会被省略号吃掉，各页只好自己另起一行，
+ * 于是长出 15sp / text-3 / 24dp 各种野值。
+ * 页面在页头前统一留 8dp；页头与下方内容之间用 9dp（cardGap），由调用方保证。
  */
 @Composable
 fun VikiPageHeader(
@@ -591,43 +595,49 @@ fun VikiPageHeader(
 ) {
     val c = MaterialTheme.vikiColors
     val d = MaterialTheme.vikiDimens
-    Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = 76.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // v15：返回是 44dp 圆形图标按钮（白底细橙边），不再是「‹ 返回」文字
-        // 触控区按规范放大到 56dp，视觉圆仍 44dp（版式自检 L1）
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(56.dp).clickable(onClick = onBack),
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            // v15：返回是 44dp 圆形图标按钮（白底细橙边），不再是「‹ 返回」文字
+            // 触控区按规范放大到 56dp，视觉圆仍 44dp（版式自检 L1）
             Box(
                 contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(c.surface)
-                        .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape),
+                modifier = Modifier.size(56.dp).clickable(onClick = onBack),
             ) {
-                Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(22.dp))
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(c.surface)
+                            .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape),
+                ) {
+                    Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(22.dp))
+                }
             }
-        }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Spacer(Modifier.width(14.dp))
             Text(
                 title,
                 style = MaterialTheme.vikiType.h3.copy(fontSize = 22.sp),
                 color = c.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
-            if (!subtitle.isNullOrBlank()) {
-                Text(subtitle, style = MaterialTheme.vikiType.b2, color = c.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            trailing?.invoke(this)
+            Spacer(Modifier.width(d.space4))
         }
-        trailing?.invoke(this)
-        Spacer(Modifier.width(d.space4))
+        if (!subtitle.isNullOrBlank()) {
+            Text(
+                subtitle,
+                style = MaterialTheme.vikiType.b2,
+                color = c.textSecondary,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+        }
     }
 }
 

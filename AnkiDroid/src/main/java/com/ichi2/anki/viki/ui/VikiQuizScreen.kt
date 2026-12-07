@@ -1165,15 +1165,13 @@ private fun QuizChooser(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),
     ) {
-        Spacer(Modifier.height(dims.space24))
+        Spacer(Modifier.height(dims.space8))
         // 页头：返回固定在左上角（全 App 二级页统一）
-        VikiPageHeader(title = "小测", onBack = onBack)
-        // 设计稿的说明行原写「不计入学习时长，也不改复习安排」——后半句已不成立
-        // （settleByWord 会写调度），按实际行为改写
-        Text(
-            "只练习，不计入学习时长；答对答错会写进复习计划",
-            style = MaterialTheme.vikiType.caption,
-            color = colors.textTertiary,
+        // 2026-12-07 统一：副标并回页头（B2 13.5 + text-2），原来单独一行 caption/text-3、且顶部空 24dp
+        VikiPageHeader(
+            title = "小测",
+            onBack = onBack,
+            subtitle = "只练习，不计入学习时长；答对答错会写进复习计划",
         )
         // 范围四选一：v15 / ref-01 都是「一条白胶囊容器 + 内部四段」，只有选中那段铺橙色块，
         // 段与段之间不画描边。容器总高保持 56dp（触控口径），内段视觉块 48dp。

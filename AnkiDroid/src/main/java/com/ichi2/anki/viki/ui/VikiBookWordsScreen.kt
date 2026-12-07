@@ -143,18 +143,14 @@ fun VikiBookWordsScreen(
                 .navigationBarsPadding()
                 .padding(horizontal = dims.screenEdge),
     ) {
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(8.dp))
         VikiPageHeader(
             title = book.title,
             onBack = onBack,
+            // 2026-12-07 统一：副标统一走页头的 B2 13.5 + text-2（原来单独一行 15sp，档位表里没有 15）
+            subtitle = "${all.size} 个词 · 已学 ${book.learned} 个",
         )
-        // v15：副标题单独一行、页面左边距对齐、15sp（不再塞在标题旁）
-        Text(
-            "${all.size} 个词 · 已学 ${book.learned} 个",
-            style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp),
-            color = colors.textSecondary,
-            modifier = Modifier.padding(top = 2.dp, bottom = 12.dp),
-        )
+        Spacer(Modifier.height(dims.cardGap))
         VikiSearchField(
             value = query,
             onValueChange = { input ->
