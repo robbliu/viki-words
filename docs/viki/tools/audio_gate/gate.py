@@ -72,7 +72,8 @@ def level_golden(root: str, l2_result: dict) -> dict:
             fails.append({"kind": "golden_missing", "word": item.get("word")})
             continue
         cur[key] = {"verdict": row.get("verdict"), "asr": row.get("asr")}
-        if row.get("verdict") not in ("ok", "inflection"):
+        # suspect 是 L3 的 warn 级（弱模型对孤立短词的固有噪声），黄金集只拦 drop/trailing
+        if row.get("verdict") not in ("ok", "inflection", "suspect"):
             fails.append({"kind": "golden_verdict", "word": item.get("word"),
                           "verdict": row.get("verdict"), "asr": row.get("asr")})
         if baseline and key in baseline:
@@ -142,6 +143,8 @@ def main() -> int:
     ap.add_argument("--probe", type=int, default=0, help="L0 抽查音频条数，0=全量")
     ap.add_argument("--lexicon-dir", default=None, help="L2 词典目录，默认 AnkiDroid/src/main/assets/tts/kokoro")
     ap.add_argument("--update-golden", action="store_true")
+    ap.add_argument("--from-cache", default=None,
+                    help="L3 复用某份 l2_words_*.jsonl 只重判不重跑（调判定口径时用）")
     ap.add_argument("--allow-skip", action="store_true", help="skip 不算失败（仅用于本地调试）")
     ap.add_argument("--strict-audio", action="store_true",
                     help="L0 恢复旧口径：运行时 TTS 词条（音频字段全空）也判 fail")
@@ -164,7 +167,8 @@ def main() -> int:
             results.append(checks_lexicon.run(root, lex_dir=args.lexicon_dir))
         elif lv == "L3":
             asr = checks_asr.run(root, mode=args.mode, lang=args.lang, model_name=args.model,
-                                 limit=args.limit, kokoro_dir=args.kokoro_dir, voice=args.voice)
+                                 limit=args.limit, kokoro_dir=args.kokoro_dir, voice=args.voice,
+                                 lex_dir=args.lexicon_dir, from_cache=args.from_cache)
             results.append(asr)
         elif lv == "L4":
             results.append(level_golden(root, asr or {"status": "skip"}))

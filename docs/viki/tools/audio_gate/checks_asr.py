@@ -486,7 +486,35 @@ def _collect_sentences(root: str):
 
 def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "base.en",
         limit: int = 0, cache_dir: str | None = None, kokoro_dir: str | None = None,
-        voice: int = 3, speed: float = 0.9, lex_dir: str | None = None) -> dict:
+        voice: int = 3, speed: float = 0.9, lex_dir: str | None = None,
+        from_cache: str | None = None) -> dict:
+    """from_cache=某份 l2_words_*.jsonl：只按新口径重判、不重跑 ASR（调判定时省一小时）。"""
+    if from_cache and os.path.exists(from_cache):
+        if not _IPA:
+            load_lexicon(lexicon_paths(root, lex_dir))
+        rows, fails, warns = [], [], []
+        for line in open(from_cache, encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            v, detail = word_verdict(r["word"], r["asr"])
+            rows.append({"word": r["word"], "asr": r["asr"], "verdict": v, "tail": detail})
+            item = {"word": r["word"], "asr": r["asr"], "tail": detail}
+            if v in ("trailing", "drop"):
+                fails.append(dict(item, kind="asr_" + v))
+            elif v == "suspect":
+                warns.append(dict(item, kind="asr_suspect"))
+        counts = {}
+        for r in rows:
+            counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+        status = "fail" if fails else ("warn" if warns else "ok")
+        return {"level": "L3", "name": "听写", "status": status,
+                "summary": f"words/{lang} 共 {len(rows)} 条（复用缓存重判）；"
+                           + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
+                "items": fails + warns,
+                "meta": {"mode": "words", "lang": lang, "cache": from_cache,
+                         "counts": counts, "lexicon": len(_IPA)}}
+
     try:
         import faster_whisper  # noqa: F401
     except Exception as e:
