@@ -211,13 +211,15 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 3. 出包后真机抽验：挑新增词里**最难读的 3 条**（缩写 `TV`/`CBD`、专有名词 `Baicizhan`、变形词 `wants`）点例句喇叭，然后
    `adb exec-out run-as com.robb.vikiwords.debug cat files/tts/last_sentence.wav > x.wav`（**必须 `exec-out`**，用 PowerShell `>` 重定向会把二进制写坏），再 ASR 听写；同时 `adb logcat -d | Select-String "OOV"` **必须为空**。
 4. App 侧加载顺序固定 `lexicon-extra.txt → lexicon-us-en.txt → lexicon-gb-en.txt`（美音在前、英音兜底）。老版本已解压的目录只增量补 `lexicon-extra.txt`，不整包重解压 165MB。
+5. **静态预检（不用等真机）**：`python3 docs/viki/tools/audio_gate/gate.py --levels L2` —— 把词库全部朗读文本逐词查三份词典，`oov` / `inflection_missing` / `bad_morphology` 为 0 才算这一步过了。这一步能算出"运行时一定会丢的词"，比真机抽查靠谱得多。
 
 ## 3. 交付前校验清单
 
+0. **音频闸门（强制，fail-closed）**：`python3 docs/viki/tools/audio_gate/gate.py`（日常 `--probe 60` 抽查，出包前全量）。L0/L1/L2 退出码必须为 0；L3 听写与 L4 黄金集在 PC 上跑全量。判据、触发矩阵、豁免登记见 `音频闸门_SPEC.md`。**闸门不过不许出包，口头豁免无效。**
 1. `base_words.json` 的 `count` 与 `items` 实际数一致。
 2. 每个词 `ipa / syllable / image / audio` 四字段覆盖率打印出来，缺的列清单。
 3. 图片：`ls assets/base/images/*.webp | wc -l` 与「有多少词有 image 值」一致；抽查 10 张无文字、无边框。
-4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 ≤1.5s、音节 ≤1.4s。
+4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 ≤1.5s、音节 ≤1.4s（**与闸门 L0 的 2.2s 软阈值不一致，见 `音频闸门_SPEC.md` §6/§7**）。
 4.1 整词听写：`audit_asr.py` 跑完，`trailing` 为 0（新增词全量；全库每轮大改后全量），`other` 已人工过一遍。
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
 5.1 音节胶囊：抽查 3 个短语/缩写词（如 `go to school`、`UN`、`LED`）确认界面上**不出现**音节胶囊；再抽 2 个多音节词确认胶囊数与音频数一致；再抽 1 个合并成单段的词（如 `button`、`drive`）确认**不显示胶囊**且整词仍能读。

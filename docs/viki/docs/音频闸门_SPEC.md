@@ -1,0 +1,99 @@
+# 音频闸门 SPEC（fail-closed）
+
+> 状态：v1，2026-12-07。L0/L1/L2 已跑通并产出首份报告；L3/L4 脚本就绪但需 PC 环境（faster-whisper + sherpa-onnx）；L5 待实现。
+> 目标：把「听出来再修」换成「生成即校验」。任何音频资产、模型、词典、切分、例句的变更，**过不了闸门就不许进包**。
+
+## 1. 为什么要有闸门
+
+历史事故的共同点不是「模型不行」，而是**失败是静默的**：不抛异常、不写日志、界面照常出声，只有人耳在课上听出来才发现。
+
+| 事故 | 静默点 | 当时的发现方式 | 现在由哪层拦 |
+|---|---|---|---|
+| `club` → "clubby"（56 词） | 音色级、逐词偶发的模型缺陷，文本和切分都正常 | 孩子听出来 | **L3**（词尾增生） |
+| `photographer` 丢 `g` | ASCII `g` 不在音素 token 表，被直接吞掉 | 对比谱图才定位 | **L1**（音素字符白名单） |
+| 句子中间丢词（`She wants to become a doctor.` → `She to become a doctor.`） | 整句合成先查词典，**查不到直接跳过、不回落 espeak**，时长只短几十毫秒 | 人耳当成"读太快" | **L2**（词典覆盖，纯静态可算） |
+| apkg 跨册媒体同名，522 条图片全灭 | 打包端按路径塞媒体，重名被导入端丢弃 | 孩子打开发现没图 | 打包清单（另有闸门，不在本 SPEC） |
+
+人耳是最后一道防线，但不能是唯一一道。闸门的作用是把缺陷**前移到出包之前**，并让"漏检"变成有记录、要签字的事。
+
+## 2. 六层
+
+| 层 | 名称 | 判据 | 依赖 | 跑一次 |
+|---|---|---|---|---|
+| **L0** | 资产完整性 | 必填字段齐；`audio_us/audio_uk` 文件存在；24000 Hz 单声道；时长超限即失败；`syllable` 去连字符后与 `word` 一致 | ffprobe | 全量 ~5 分钟（`--probe N` 可抽查） |
+| **L1** | 音素字符 | 音素串字符必须在白名单内（禁 ASCII `g` / `'` / `:`）；音标展示字段同类问题记 warn；不得把展示音标直接喂合成 | 无 | 秒级 |
+| **L2** | 词典覆盖（丢词闸门） | 库里所有朗读文本逐词查 `lexicon-extra → us → gb`，查不到就是运行时必然丢词；分 `oov` / `inflection_missing` / `bad_morphology` | 三份词典（Git LFS，需 `git lfs pull`） | 10 秒 |
+| **L3** | 听写 | 整词 mp3 全量 ASR，`trailing`/`drop`/`replace` 即失败；整句现场合成再听写，丢词/多词/换词即失败 | faster-whisper + ffmpeg（句子级另需 sherpa-onnx + 模型） | 整词全量 ~1 小时（4 进程） |
+| **L4** | 黄金集回归 | `golden.json` 30 条逐条与 `golden_baseline.json` 比对，任何一条从 ok 变坏即失败 | 同 L3 | 分钟级 |
+| **L5** | 运行时变异检测（待实现） | 合成结果「时长 / 字符数」比偏离基线区间 → 判疑似丢词，自动重合成一次并记日志 | App 内 | 实时 |
+
+### L1 白名单口径
+
+- 允许：IPA 全字符集（`ɡ ʃ ʒ θ ð ŋ ɪ ʊ ə ɛ ɜ ʌ ɑ ɒ ɔ æ ɹ ɚ ʔ ɾ` 等）、`ˈ ˌ`、`ː`、`-`、空格、标点、拼写型音标字母。
+- 禁止：ASCII `g`（应为 `ɡ`）、ASCII `:`（应为 `ː`）、`'` / `’`（应为 `ˈ` 或删除）。
+- 理由：这些字符查不到 token 时**不报错、直接吞掉**，是「丢音」的唯一已知根因。
+- 注意：`_syllables_bj.json` 存的是**拼写分段**（`Good morn-ing`），ASCII 字母正常，不能当音素审——L1 只审 `*sylmap*.jsonl` / `*phoneme*.json` 这类真音素文件。
+
+### L2 三类命中
+
+| 类 | 例子 | 性质 |
+|---|---|---|
+| `oov` | `Lingling`、`Zhang`、`satellites` | 词根本身不在词典 → 朗读必丢 |
+| `inflection_missing` | `basketballs`、`schoolbags`、`histories` | 词根在、变形不在 → 朗读会丢（`lexicon-extra` 能补） |
+| `bad_morphology` | `coulds`、`coulded`、`shoulding`、`informations` | 词形字段批量套规则生成了英语里不存在的形态 → **内容本身错**，要改数据不是补词典 |
+
+## 3. 触发矩阵
+
+| 变更 | L0 | L1 | L2 | L3 词 | L3 句 | L4 |
+|---|---|---|---|---|---|---|
+| 新增/修改词条、例句 | ✅ | ✅ | ✅ | 新增词全量 | 相关句子全量 | ✅ |
+| 改词形/常搭配/易混字段 | ✅ | ✅ | ✅ | — | 涉及句子 | — |
+| 换音色 / 换模型版本 | ✅ | ✅ | ✅ | 全量 | 全量 | ✅ |
+| 换词典 / 改 `lexicon-extra` | ✅ | ✅ | ✅ | — | 全量 | ✅ |
+| 改音节切分逻辑 | ✅ | ✅ | — | 全量 | — | ✅ |
+| 普通 UI 改动 | — | — | — | — | — | — |
+
+**出包前最后一道**：`gate.py --levels all` 退出码 0（或存在已登记豁免）。`build-pc.ps1` 打包前调用同一入口，非 0 直接中止。
+
+## 4. 用法
+
+```bash
+cd docs/viki/tools/audio_gate
+python3 gate.py --probe 60                 # 日常：L0 抽查 + L1 + L2，不到 1 分钟
+python3 gate.py                            # L0 全量 + L1 + L2
+python3 gate.py --levels L3 --mode words --lang uk --limit 200
+python3 gate.py --levels all --kokoro-dir <kokoro资产目录>
+python3 gate.py --update-golden            # 全过之后才允许刷新 L4 基线
+```
+
+产物 `gate_out/gate_report.md` + `gate_result.json`。退出码：`0` 全过 / `1` 有层失败 / `2` 有层 skip（缺依赖，按 fail-closed 视为未通关）。
+
+## 5. 失败处理纪律
+
+1. **不许"先合并后修"**：失败时改数据或改规则二选一，不许绕过。
+2. **L3 的 `trailing`/`drop`/`replace` 一律当缺陷**，按《SOP》音色纪律逐个试音色并复核；全音色都不干净 → 回滚原音，写进 `4.1 个案定稿`。
+3. **豁免必须留痕**：`waivers.json` 登记 `{项, 层, 理由, 登记人, 到期日}`，报告单列「已豁免 N 项」。口头豁免无效。
+4. **L4 基线只在全过之后刷新**：`--update-golden` 是"承认现状"，不是"消除失败"。
+
+## 6. 首次全量标定（2026-12-07，云端 L0/L1/L2）
+
+**L0**：1452 词条（13 册）。阈值按实测重定标——整词 soft 2.2s / hard 2.8s，短语 soft 3.5s / hard 4.5s（SOP 原写「整词 ≤1.5s」与资产实际不符（speed 0.92 + trim），**待修规范**）。
+
+- 唯一硬失败：`Naadam` 的 `syllable = "Na-dam"`（去连字符 `Nadam` ≠ `Naadam`，少一个 a），待人工确认是分段错还是拼写错。
+
+**L1**：音标展示字段 15 处含禁用字符（`girls /gərlz/`、`go home /goʊ hoʊm/`、`Excuse me /ɪk'skjʊs mi/`、`kung fu /,kʌŋ'fu:/` 等）。只展示不进合成 → warn，但列待清理（谁拿它合成就会复现丢音）。
+
+**L2**：34272 个词、10174 行文本，命中 **77 个不可读词**：
+
+- `oov` 19（`Lingling`、`Zhang`、`satellites`…）
+- `inflection_missing` 47（`basketballs`、`schoolbags`、`histories`…，`lexicon-extra` 可补）
+- `bad_morphology` 11（`coulds/coulded/coulding`、`shoulds/shoulded`、`houseworks`、`informations`——词形字段批量套规则造的假形态，要改数据）
+
+高危例句 752 句（专名 478、撇号 200、连字符 65、全大写缩写 51、数字 21、其他 6），必须进 L3 全量 + 黄金集，不许抽样。
+
+## 7. 未完成
+
+- **L3 句子级**：脚本就绪，需 PC 上 sherpa-onnx + Kokoro 资产；首次跑要用黄金集校准 ASR 对连读句的容忍阈值。
+- **L4 基线**：`golden_baseline.json` 未建立，首次全过后 `--update-golden` 生成入库。
+- **L5**：App 侧变异检测未实现，需 PC 编译 + 真机标定正常区间。
+- **L0 阈值与 SOP 不一致**：SOP 写「整词 ≤1.5s」，实测多词 1.9–2.0s，两边要以一个为准。
