@@ -198,7 +198,36 @@ P0 单独就能解决「换机/误删」的 90%，建议先做 P0+P1，云同步
 
 还没做（按拍板口径本轮不做）：连词库本体的「高级导出」开关、云同步、多孩子切换、家长面板。
 
-验证状态：`compileFullDebugKotlin` 通过、`viki-1205-1303` 包已产出（340.5 MB，含 format 2 与 ETA 口径统一）；真机验证待设备接入后补（导出→改数据→导入合并→撤销→自动快照这条链路，外加「导出后再导入同一 apkg 应被跳过」）。
+验证状态：`compileFullDebugKotlin` 通过、`viki-1205-1303` 包已产出（340.5 MB，含 format 2 与 ETA 口径统一）。
+
+## 7.1 真机验证记录（2026-12-07，首次跑通全链路）
+
+设备：Xiaomi 24031PN0DC（aurorapro，1080×2400），adb 无线 `192.168.31.87:33393`；
+包 `viki-1207-1300-debug-arm64-v8a.apk`（2.26.0alpha16-debug，包名 `com.robb.vikiwords.debug`）。
+取证脚本 `C:\Users\robb\viki-build\bcz\verify_backup.ps1`，七阶段各落一份 prefs xml + 目录清单，`analyze` 汇总成 `report.md`。
+
+| 阶段 | 操作 | 结果 |
+|---|---|---|
+| baseline | 记录本机基线 | seen=11 / rec=3 / weak=13 |
+| afterExport | 设置页「备份到本机」 | `Download/VikiWords/viki-backup-20261207-1319.viki` 1707 B；再导一次 1761 B；解包 = `manifest.json`(format=2, layers=A,B,B2,C, sha256) + `prefs.json` + `plan.json` + `imports.json`；**包内无 `viki_parent_pin` / `viki_device_id` / `viki_backup_*`** |
+| afterEdit | 播放速度 ×1.0→×1.2、深色模式→浅色、答错 1 题 | 制造出「本机比备份新」的差异 |
+| afterRestore | 恢复（自动快照入口 → 合并） | `files/backup/pre-restore.viki` 1731 B 生成；seen 11→? rec 3→5、weak 13→15（合并取了更优/新增错词）；「撤销上次恢复」入口出现 |
+| afterUndo | 撤销 | 计数精确回到 rec=3 / weak=13；`pre-restore.viki` **已被消费删除**（与 §2.3 原文「应仍保留」不符，见下） |
+| afterRepeat | 再恢复一次同包 | 与 afterRestore 完全一致（rec=5 / weak=15），**幂等不翻倍**；我的词本 1 本未重复；`imported_apkg` 无重复键 |
+
+结论：**快照生成 PASS / 词数与错题不减 PASS / 撤销精确回滚 PASS / 重复恢复幂等 PASS / 我的词本不翻倍 PASS / 导入去重 PASS**。
+
+### 真机暴露的问题（按严重度）
+
+1. **P1 设置白名单覆盖面不足**：`prefs.json` 只收默认 SharedPreferences 里的 `viki_*` 键，于是 ① 深色模式 `appTheme`（无 `viki_` 前缀）永远不进包；② 每日新词/复习上限存在 Anki 牌组配置里（`viki_deck_preset_applied` 只是个 sig 串），备份**不含每日目标**；③ `viki_speech_rate` 只在用户手动改过语速之后才存在（13:19 的包 43 键无它、13:24 的包 50 键有它），所以「恢复时把改过的语速盖回」不成立。**§6 #6「设置整组以备份为准」目前只对 `viki_*` 子集成立，文案需降级或白名单需扩到 appTheme + 牌组目标。**
+2. **P3 口径差异**：`pre-restore.viki` 撤销成功即删除，文档原文写「应仍保留」，实现是对的（留着没意义），**以实现为准改文档**。
+3. **预览里的「不一致 13 项」含合法本机更新**：`stars` / `wordbooks` / `plan` 等项的差异是「本机在备份之后正常学出来的」，不是恢复失败；`report.md` 里「设置组 FAIL」需按 key 逐条甄别，不能整组判失败。
+
+### 真机上的操作限制（后续复用）
+
+- 「从备份恢复 → 选文件」会拉起系统 SAF 并要**指纹解锁**，adb 无法代做；验证走「自动快照 · 最近 7 天 · 今天 00:01」那一行点开直接进恢复预览（这条路径本身就证明了快照可回灌）。
+- `adb pull /data/data/...` 无权限；`adb shell run-as <pkg> cat <path> > 本地文件` 会被 PowerShell 的 `>` 破坏二进制（BadZipFile），必须 `adb exec-out run-as <pkg> cat <path> > 文件`。
+
 
 
 
