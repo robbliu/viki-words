@@ -250,6 +250,8 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 
 - **云端克隆不能直接 `git add` 后提交**：仓库 2.2 万+ 文件，在云主机/新机器上 `git clone` 的 checkout 阶段可能失败（报 `Clone succeeded, but checkout failed`），此时**整个索引都被标成 deleted**，接着 `git add <一个文件>` 再 commit，就会把两万多条「删除」一起提交（2026-12-07 实际发生过）。正确做法：提交前先看 `git diff --cached --stat`，只有你要的那 1 个文件才 commit；已经提交错了就 `git reset --soft HEAD~1` → `git read-tree HEAD` → 重新只 add 那一个文件。
 - **云主机只有仓库读权限**：`GITHUB_TOKEN` 是空的，`git push` 一律 `could not read Username` / `Invalid username or token`。所以云端只用来读代码和跑复现；**文档与代码的提交必须在 PC 上做**。万一只在云端改好了，用 `git format-patch -1 <commit> --stdout > x.patch` 导出，回 PC `git am --3way x.patch` 落地，别手抄内容。
+- **单靠 ASR 判「词尾增生」会误判成灾（2026-12-07 实测）**：`base.en` 对**孤立短词**有强语言先验，会把干净音频硬听成短语——`box`→"Boxy"、`cook`→"Cookie"、`frog`→"Frogate"、`thank`→"Thank you."，连切到只剩 0.26s 的 `θæŋ` 它照样输出 "Thank you."。所以 `trailing` 判 defect 前必须补一步**声学核对**：看词尾那一段（`bcz\uk15_fix.py` 的 `tail_ratio` + 逐 100ms 帧的自相关峰值 `ac` 与谱重心 `cen`），只有「rms 高 **且** ac>0.5 **且** cen 低」才算真多读了一个浊音；纯噪声尾（/s/ /ks/ 的摩擦，ac<0.3、cen>2500）是幻觉，不要改。最终定稿仍以人耳为准。
+- **音素串里的 `a` 与 `æ` 不是同一个音，短词上差别很大**：`phonemize` 输出的 `a` 在 Kokoro 里偏长偏拖，手写短词音素时改用 `æ` 能明显收干净——`hand` 用 `hˈand` 读 "Handing./Hand it."（0.60–0.90s），改 `hˈænd` 得 "Hand."（0.62s，尾能量比 0.01）；`thank` 用 `θˈaŋk` 0.79s、改 `θˈæŋk` 0.53s。另：音素串末尾加 `.`（`phdot` 模式）也能让短词收尾更干净，但加了点会拉长 0.2–0.3s，两位数的取舍要听。**注意 `æ` 只对短词/闭音节有效，长词音素串不要盲改**（`phonemize` 的 `a` 在 `-ate`/`-al` 里是正常的）。
 
 ### 4.1 个案定稿（音频已听检通过，**勿回退**）
 
@@ -272,3 +274,4 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
  - 2026-12-07（同日补）：新增 2.1「词条字段写入规范」——16 字段顺序、词性缩写白名单、例句 ≤3 条且中英行数必须相等、首条才配图、三字段 `英文::中文` 换行写法、「收录于」册名需真机核对；交付清单加第 7 条，已知坑补 4 条。
 - 2026-12-07（同日再补）：新增 2.2「出包与真机自检」——构建脚本参数、Kotlin 缓存清理、`JAVA_HOME` 坑、装机与自检顺序、设备取音频必须 `exec-out`、commit/push 约定。
 - 2026-12-07（同日三补）：已知坑补 2 条——云端克隆 checkout 失败会把整个索引标成 deleted（git add 单个文件就会提交两万多条删除）、云主机无 push 权限（文档必须在 PC 上提交，或云端用 format-patch 导出、PC 上 am --3way 落地）。
+- 2026-12-07（同日四补）：UK 15 词尾音重修完成——`bcz\uk15_fix.py` 重建 15 个整词 + 5 个音节并写回 assets，旧文件备份在 `bcz\uk15_out\backup`；关键发现：音素 `a→æ` 能收干净短词（`hand` 由 "Handing" 变 "Hand." 0.62s）、孤立短词 ASR 有强先验会误报（切到 0.26s 仍听成 "Thank you."）。已知坑补 2 条（ASR 判据需配合声学核对、`a` vs `æ`）。
