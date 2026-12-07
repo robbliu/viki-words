@@ -26,6 +26,8 @@ param(
     # —— 音频闸门（fail-closed，见 docs/viki/docs/音频闸门_SPEC.md）——
     [string]$GatePython = "C:\Users\robb\viki-build\asrvenv\Scripts\python.exe",
     [string]$GateLevels = "L0,L1,L2",
+    # 复用上次整词听写文本只重判（秒级），配合 -GateLevels "L3,L4" 可每次出包都跑 L3/L4
+    [string]$GateFromCache = "$env:TEMP\viki_gate_asr\l2_words_us.jsonl",
     [switch]$SkipGate
 )
 
@@ -47,9 +49,11 @@ if (Test-Path $Keystore) {
 
 $repo = Split-Path $PSScriptRoot -Parent
 
-# 音频闸门：出包前必过。默认跑静态三层（L0 资产 / L1 音素 / L2 词典覆盖，1~2 分钟）；
-# 整词听写要 1 小时上下，大改/换音色那轮用 -GateLevels "L0,L1,L2,L3,L4" 全跑，
-# 全过后再 `gate.py --update-golden` 刷基线。退出码 0 才继续，非 0 中止打包。
+# 音频闸门：出包前必过，退出码 0 才继续，非 0 中止打包。
+# - 默认 L0/L1/L2：资产完整性、音素字符、词典覆盖，1~2 分钟。
+# - 想连带整词听写与黄金集回归：-GateLevels "L0,L1,L2,L3,L4"。若上次听写缓存还在，
+#   加 -GateFromCache 只重判不重跑（秒级）；真要重新听写就传 -GateFromCache ""（约 40 分钟）。
+# - 基线只在"确认全过"后用 `gate.py --update-golden` 刷，不许拿它消红。
 if (-not $SkipGate) {
     $gate = Join-Path $repo "docs\viki\tools\audio_gate\gate.py"
     if (-not (Test-Path $gate)) {
@@ -60,7 +64,14 @@ if (-not $SkipGate) {
     }
     $gateOut = Join-Path $repo "docs\viki\tools\audio_gate\gate_out"
     Write-Host "[gate] 音频闸门 levels=$GateLevels ..." -ForegroundColor Cyan
-    & $GatePython $gate --root $repo --levels $GateLevels --out $gateOut
+    $gateArgs = @("--root", $repo, "--levels", $GateLevels, "--out", $gateOut)
+    if ($GateFromCache) {
+        if (-not (Test-Path $GateFromCache)) {
+            throw "整词听写缓存不存在：$GateFromCache（要重新听写就把 -GateFromCache 传空字符串）"
+        }
+        $gateArgs += @("--from-cache", $GateFromCache)
+    }
+    & $GatePython $gate @gateArgs
     if ($LASTEXITCODE -ne 0) {
         throw "音频闸门未通过（退出码 $LASTEXITCODE），中止打包。报告：$gateOut\gate_report.md"
     }
