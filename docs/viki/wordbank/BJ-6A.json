@@ -23,8 +23,8 @@
           "cn": [
             "东北部"
           ],
-          "example_en": "My hometown is in the northeast.",
-          "example_cn": "我的家乡在东北部。",
+          "example_en": "My hometown is in the northeast.\nHarbin is in the northeast of China.\nThe wind comes from the northeast.",
+          "example_cn": "我的家乡在东北部。\n哈尔滨在中国东北。\n风从东北方向吹来。",
           "syllable": "north-east",
           "unit": 1,
           "ipa_source": "youdao",
@@ -54,8 +54,8 @@
             "海滩",
             "沙滩"
           ],
-          "example_en": "We play on the beach.",
-          "example_cn": "我们在海滩上玩。",
+          "example_en": "We play on the beach.\nThe beach is near the sea.\nWe play ball on the beach.",
+          "example_cn": "我们在海滩上玩。\n海滩离海很近。\n我们在海滩上打球。",
           "syllable": "beach",
           "unit": 1,
           "ipa_source": "youdao",
@@ -85,8 +85,8 @@
             "极好的",
             "精彩的"
           ],
-          "example_en": "We have a wonderful day.",
-          "example_cn": "我们度过了极好的一天。",
+          "example_en": "We have a wonderful day.\nWhat a wonderful day!\nThe show is wonderful.",
+          "example_cn": "我们度过了极好的一天。\n多么美好的一天！\n这场演出棒极了。",
           "syllable": "won-der-ful",
           "unit": 1,
           "ipa_source": "youdao",
@@ -115,8 +115,8 @@
           "cn": [
             "有意义的"
           ],
-          "example_en": "It is a meaningful trip.",
-          "example_cn": "这是一次有意义的旅行。",
+          "example_en": "It is a meaningful trip.\nIt is a meaningful book.\nWe have a meaningful talk.",
+          "example_cn": "这是一次有意义的旅行。\n这是一本有意义的书。\n我们进行了一次有意义的谈话。",
           "syllable": "mean-ing-ful",
           "unit": 1,
           "ipa_source": "youdao",
@@ -145,8 +145,8 @@
           "cn": [
             "中国国家图书馆"
           ],
-          "example_en": "We visit the National Library of China.",
-          "example_cn": "我们参观中国国家图书馆。",
+          "example_en": "We visit the National Library of China.\nThe National Library of China is in Beijing.\nWe read books in the National Library of China.",
+          "example_cn": "我们参观中国国家图书馆。\n中国国家图书馆在北京。\n我们在中国国家图书馆看书。",
           "syllable": "",
           "unit": 1,
           "ipa_source": "manual",
@@ -161,7 +161,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/national_library_of_china-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/national_library_of_china-us.mp3"
+          "audio_us": "media/BJ-6A/audio/national_library_of_china-us.mp3",
+          "collocation": "visit the National Library of China::参观中国国家图书馆\nread in the National Library of China::在中国国家图书馆看书",
+          "confusable": "library::图书馆（这是中国国家图书馆的专名）"
         },
         {
           "id": "BJ-6A-u1-on foot",
@@ -173,8 +175,8 @@
             "走路",
             "步行"
           ],
-          "example_en": "We go there on foot.",
-          "example_cn": "我们走路去那里。",
+          "example_en": "We go there on foot.\nWe go to the park on foot.\nMy school is near, so I go on foot.",
+          "example_cn": "我们走路去那里。\n我们走路去公园。\n学校离得近，所以我走路上学。",
           "syllable": "on foot",
           "unit": 1,
           "ipa_source": "cmu",
@@ -190,7 +192,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/on_foot-uk.mp3",
           "audio_us": "media/BJ-6A/audio/on_foot-us.mp3",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "go to school on foot::步行上学\ngo there on foot::走路去那里",
+          "confusable": "by bus::坐公交车（on foot 是走路）"
         },
         {
           "id": "BJ-6A-u1-china science and technology museum",
@@ -201,8 +205,8 @@
           "cn": [
             "中国科学技术馆"
           ],
-          "example_en": "We visit the China Science and Technology Museum.",
-          "example_cn": "我们参观中国科学技术馆。",
+          "example_en": "We visit the China Science and Technology Museum.\nChina Science and Technology Museum is fun.\nWe see robots in China Science and Technology Museum.",
+          "example_cn": "我们参观中国科学技术馆。\n中国科学技术馆很好玩。\n我们在这里看到机器人。",
           "syllable": "",
           "unit": 1,
           "ipa_source": "manual",
@@ -217,7 +221,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/china_science_and_technology_museum-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/china_science_and_technology_museum-us.mp3"
+          "audio_us": "media/BJ-6A/audio/china_science_and_technology_museum-us.mp3",
+          "collocation": "visit China Science and Technology Museum::参观中国科学技术馆\na show in China Science and Technology Museum::中国科学技术馆里的展览",
+          "confusable": "museum::博物馆（这是科技馆的专名，不是博物馆）"
         },
         {
           "id": "BJ-6A-u1-far from",
@@ -228,8 +234,8 @@
           "cn": [
             "离⋯⋯远"
           ],
-          "example_en": "The museum is far from my home.",
-          "example_cn": "博物馆离我家很远。",
+          "example_en": "The museum is far from my home.\nThe zoo is far from my home.\nThe school is far from here.",
+          "example_cn": "博物馆离我家很远。\n动物园离我家很远。\n学校离这里很远。",
           "syllable": "far from",
           "unit": 1,
           "ipa_source": "cmu",
@@ -245,7 +251,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/far_from-uk.mp3",
           "audio_us": "media/BJ-6A/audio/far_from-us.mp3",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "far from home::离家很远\nfar from the city::离城区很远",
+          "confusable": "near::近（far from 的反面）"
         },
         {
           "id": "BJ-6A-u1-baby",
@@ -257,8 +265,8 @@
             "动物幼崽",
             "婴儿"
           ],
-          "example_en": "The baby panda is small.",
-          "example_cn": "这只熊猫幼崽很小。",
+          "example_en": "The baby panda is small.\nThe baby is sleeping.\nShe has a baby brother.",
+          "example_cn": "这只熊猫幼崽很小。\n宝宝在睡觉。\n她有个小弟弟。",
           "syllable": "ba-by",
           "unit": 1,
           "ipa_source": "youdao",
@@ -277,7 +285,7 @@
           "image": "media/BJ-6A/images/baby.jpg",
           "form": "babies::复数",
           "collocation": "a little baby::一个小宝宝\nbaby pandas::熊猫宝宝",
-          "confusable": "babies::baby 的复数是 babies"
+          "confusable": "child::孩子（baby 指很小的婴儿）"
         },
         {
           "id": "BJ-6A-u1-chick",
@@ -288,8 +296,8 @@
           "cn": [
             "小鸡"
           ],
-          "example_en": "The chick is yellow.",
-          "example_cn": "小鸡是黄色的。",
+          "example_en": "The chick is yellow.\nThe chick follows its mother.\nThe chick is very small.",
+          "example_cn": "小鸡是黄色的。\n小鸡跟着妈妈。\n这只小鸡非常小。",
           "syllable": "chick",
           "unit": 1,
           "ipa_source": "youdao",
@@ -307,7 +315,7 @@
           "audio_us": "media/BJ-6A/audio/chick-us.mp3",
           "form": "chicks::复数",
           "collocation": "a little chick::一只小鸡\nchicks and hens::小鸡和母鸡",
-          "confusable": "chicken::鸡、鸡肉（chick 是小鸡）"
+          "confusable": "chicken::鸡（chick 是小鸡）"
         },
         {
           "id": "BJ-6A-u1-sometimes",
@@ -318,8 +326,8 @@
           "cn": [
             "有时"
           ],
-          "example_en": "Sometimes I read in the park.",
-          "example_cn": "有时我在公园读书。",
+          "example_en": "Sometimes I read in the park.\nSometimes I walk to school.\nHe sometimes plays chess.",
+          "example_cn": "有时我在公园读书。\n有时我走路上学。\n他有时下棋。",
           "syllable": "some-times",
           "unit": 1,
           "ipa_source": "youdao",
@@ -336,7 +344,7 @@
           "audio_uk": "media/BJ-6A/audio/sometimes-uk.mp3",
           "audio_us": "media/BJ-6A/audio/sometimes-us.mp3",
           "collocation": "sometimes I walk::我有时走路\nsometimes it rains::有时下雨",
-          "confusable": "some times::好几次（sometimes 是有时）"
+          "confusable": "always::总是（sometimes 是偶尔）"
         },
         {
           "id": "BJ-6A-u1-go fishing",
@@ -347,8 +355,8 @@
           "cn": [
             "去钓鱼"
           ],
-          "example_en": "My grandpa likes to go fishing.",
-          "example_cn": "我爷爷喜欢去钓鱼。",
+          "example_en": "My grandpa likes to go fishing.\nMy grandpa likes to go fishing.\nWe go fishing on Sunday.",
+          "example_cn": "我爷爷喜欢去钓鱼。\n我爷爷喜欢去钓鱼。\n我们星期天去钓鱼。",
           "syllable": "go fish-ing",
           "unit": 1,
           "ipa_source": "youdao",
@@ -363,7 +371,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/go_fishing-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/go_fishing-us.mp3"
+          "audio_us": "media/BJ-6A/audio/go_fishing-us.mp3",
+          "collocation": "go fishing by the lake::在湖边钓鱼\ngo fishing with Dad::跟爸爸去钓鱼",
+          "confusable": "go swimming::去游泳（go fishing 是去钓鱼）"
         },
         {
           "id": "BJ-6A-u1-daytime",
@@ -374,8 +384,8 @@
           "cn": [
             "白天"
           ],
-          "example_en": "We see the birds in the daytime.",
-          "example_cn": "白天我们能看到鸟。",
+          "example_en": "We see the birds in the daytime.\nOwls sleep in the daytime.\nThe museum is open in the daytime.",
+          "example_cn": "白天我们能看到鸟。\n猫头鹰白天睡觉。\n博物馆白天开放。",
           "syllable": "day-time",
           "unit": 1,
           "ipa_source": "youdao",
@@ -393,7 +403,7 @@
           "audio_us": "media/BJ-6A/audio/daytime-us.mp3",
           "form": "daytimes::复数",
           "collocation": "in the daytime::在白天\ndaytime classes::白天的课",
-          "confusable": "night::夜晚（一对反义）"
+          "confusable": "night::夜晚（daytime 的反面）"
         },
         {
           "id": "BJ-6A-u1-university",
@@ -404,8 +414,8 @@
           "cn": [
             "大学"
           ],
-          "example_en": "My sister studies at a university.",
-          "example_cn": "我姐姐在大学读书。",
+          "example_en": "My sister studies at a university.\nThe university is near the park.\nMy brother studies at a university.",
+          "example_cn": "我姐姐在大学读书。\n这所大学在公园附近。\n我哥哥在一所大学读书。",
           "syllable": "uni-ver-si-ty",
           "unit": 1,
           "ipa_source": "youdao",
@@ -434,8 +444,8 @@
           "cn": [
             "多伦多"
           ],
-          "example_en": "Toronto is a big city in Canada.",
-          "example_cn": "多伦多是加拿大的大城市。",
+          "example_en": "Toronto is a big city in Canada.\nToronto is in Canada.\nMy uncle lives in Toronto.",
+          "example_cn": "多伦多是加拿大的大城市。\n多伦多在加拿大。\n我叔叔住在多伦多。",
           "syllable": "Toron-to",
           "unit": 1,
           "ipa_source": "youdao",
@@ -463,8 +473,8 @@
           "cn": [
             "渥太华"
           ],
-          "example_en": "Ottawa is the capital of Canada.",
-          "example_cn": "渥太华是加拿大的首都。",
+          "example_en": "Ottawa is the capital of Canada.\nOttawa is a beautiful city.\nOttawa is not very big.",
+          "example_cn": "渥太华是加拿大的首都。\n渥太华是座美丽的城市。\n渥太华不算很大的城市。",
           "syllable": "Ot-tawa",
           "unit": 1,
           "ipa_source": "youdao",
@@ -492,8 +502,8 @@
           "cn": [
             "医院"
           ],
-          "example_en": "The hospital is near my home.",
-          "example_cn": "医院在我家附近。",
+          "example_en": "The hospital is near my home.\nMy mum works in a hospital.\nThe hospital is new.",
+          "example_cn": "医院在我家附近。\n我妈妈在一家医院工作。\n这家医院是新的。",
           "syllable": "hos-pi-tal",
           "unit": 1,
           "ipa_source": "youdao",
@@ -523,8 +533,8 @@
           "cn": [
             "（使）移动"
           ],
-          "example_en": "The bird moves its head.",
-          "example_cn": "鸟动它的头。",
+          "example_en": "The bird moves its head.\nThe dog moves its tail.\nPlease move your chair a little.",
+          "example_cn": "鸟动它的头。\n狗摇着尾巴。\n请把椅子挪一挪。",
           "syllable": "move",
           "unit": 1,
           "ipa_source": "youdao",
@@ -559,8 +569,8 @@
           "cn": [
             "头"
           ],
-          "example_en": "My head hurts.",
-          "example_cn": "我头疼。",
+          "example_en": "My head hurts.\nPut the hat on your head.\nHe nods his head.",
+          "example_cn": "我头疼。\n把帽子戴在头上。\n他点了点头。",
           "syllable": "head",
           "unit": 2,
           "ipa_source": "youdao",
@@ -591,8 +601,8 @@
             "头盔",
             "安全帽"
           ],
-          "example_en": "Wear a helmet when you ride.",
-          "example_cn": "骑车时戴头盔。",
+          "example_en": "Wear a helmet when you ride.\nWear a helmet when you ride.\nMy helmet is blue.",
+          "example_cn": "骑车时戴头盔。\n骑车时要戴头盔。\n我的头盔是蓝色的。",
           "syllable": "hel-met",
           "unit": 2,
           "ipa_source": "youdao",
@@ -623,8 +633,8 @@
             "听从",
             "跟踪"
           ],
-          "example_en": "Follow the rules, please.",
-          "example_cn": "请遵守规章。",
+          "example_en": "Follow the rules, please.\nFollow the rules in the lab.\nFollow me, please.",
+          "example_cn": "请遵守规章。\n在实验室里要遵守规章。\n请跟我走。",
           "syllable": "fol-low",
           "unit": 2,
           "ipa_source": "youdao",
@@ -642,7 +652,7 @@
           "audio_us": "media/BJ-6A/audio/follow-us.mp3",
           "form": "follows::三单\nfollowed::过去式\nfollowing::现在分词",
           "collocation": "follow me::跟着我\nfollow the rules::遵守规则",
-          "confusable": "followed::follow 的过去式"
+          "confusable": "following::接下来的（follow 是跟着走）"
         },
         {
           "id": "BJ-6A-u2-safety",
@@ -653,8 +663,8 @@
           "cn": [
             "安全"
           ],
-          "example_en": "Safety comes first.",
-          "example_cn": "安全第一。",
+          "example_en": "Safety comes first.\nSafety comes first.\nWe learn road safety at school.",
+          "example_cn": "安全第一。\n安全第一。\n我们在学校学交通安全。",
           "syllable": "safe-ty",
           "unit": 2,
           "ipa_source": "youdao",
@@ -672,7 +682,7 @@
           "audio_us": "media/BJ-6A/audio/safety-us.mp3",
           "form": "safeties::复数",
           "collocation": "road safety::道路安全\nsafety first::安全第一",
-          "confusable": "safe::安全的（safety 是安全）"
+          "confusable": "safe::安全的（safety 是安全这件事）"
         },
         {
           "id": "BJ-6A-u2-rule",
@@ -685,8 +695,8 @@
             "条例",
             "规则"
           ],
-          "example_en": "This is an important rule.",
-          "example_cn": "这是一条重要的规章。",
+          "example_en": "This is an important rule.\nFollow the school rules.\nThere is a new rule here.",
+          "example_cn": "这是一条重要的规章。\n遵守校规。\n这里有一条新规定。",
           "syllable": "rule",
           "unit": 2,
           "ipa_source": "youdao",
@@ -716,8 +726,8 @@
             "胃痛",
             "肚子痛"
           ],
-          "example_en": "I have a stomachache.",
-          "example_cn": "我胃痛。",
+          "example_en": "I have a stomachache.\nHe has a stomachache.\nI get a stomachache after eating too much.",
+          "example_cn": "我胃痛。\n他胃疼。\n吃多了我就胃疼。",
           "syllable": "stom-ach-ache",
           "unit": 2,
           "ipa_source": "youdao",
@@ -735,7 +745,7 @@
           "audio_us": "media/BJ-6A/audio/stomachache-us.mp3",
           "form": "stomachaches::复数",
           "collocation": "have a stomachache::肚子疼\na bad stomachache::肚子疼得厉害",
-          "confusable": "stomach::胃（stomachache 是肚子疼）"
+          "confusable": "stomach::胃（stomachache 是胃痛）"
         },
         {
           "id": "BJ-6A-u2-touch",
@@ -747,8 +757,8 @@
             "触摸",
             "碰"
           ],
-          "example_en": "Don't touch the hot bowl.",
-          "example_cn": "别碰烫的碗。",
+          "example_en": "Don't touch the hot bowl.\nDon't touch the hot pot.\nThe cat touches my hand.",
+          "example_cn": "别碰烫的碗。\n别碰烫的锅。\n猫碰了碰我的手。",
           "syllable": "touch",
           "unit": 2,
           "ipa_source": "youdao",
@@ -778,8 +788,8 @@
             "碗",
             "钵"
           ],
-          "example_en": "The bowl is on the table.",
-          "example_cn": "碗在桌上。",
+          "example_en": "The bowl is on the table.\nThe bowl is full of rice.\nWash the bowl after dinner.",
+          "example_cn": "碗在桌上。\n碗里装满了米饭。\n晚饭后洗碗。",
           "syllable": "bowl",
           "unit": 2,
           "ipa_source": "youdao",
@@ -810,8 +820,8 @@
             "劝告",
             "建议"
           ],
-          "example_en": "Thank you for your advice.",
-          "example_cn": "谢谢你的忠告。",
+          "example_en": "Thank you for your advice.\nThanks for your advice.\nMy teacher gives me good advice.",
+          "example_cn": "谢谢你的忠告。\n谢谢你的建议。\n老师给了我很好的建议。",
           "syllable": "ad-vice",
           "unit": 2,
           "ipa_source": "youdao",
@@ -829,7 +839,7 @@
           "audio_us": "media/BJ-6A/audio/advice-us.mp3",
           "form": "advices::复数",
           "collocation": "a piece of advice::一条建议\nask for advice::征求意见",
-          "confusable": "advice::不可数名词，不加 s"
+          "confusable": "advise::建议（advice 是名词，advise 是动词）"
         },
         {
           "id": "BJ-6A-u2-too much",
@@ -840,8 +850,8 @@
           "cn": [
             "太多"
           ],
-          "example_en": "Don't eat too much candy.",
-          "example_cn": "不要吃太多糖果。",
+          "example_en": "Don't eat too much candy.\nDon't eat too much candy.\nHe plays too much on the phone.",
+          "example_cn": "不要吃太多糖果。\n不要吃太多糖果。\n他玩手机玩得太多。",
           "syllable": "too much",
           "unit": 2,
           "ipa_source": "cmu",
@@ -856,7 +866,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/too_much-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/too_much-us.mp3"
+          "audio_us": "media/BJ-6A/audio/too_much-us.mp3",
+          "collocation": "eat too much::吃太多\ntoo much water::太多水",
+          "confusable": "too many::太多（too many 后接可数名词复数）"
         },
         {
           "id": "BJ-6A-u2-right after",
@@ -868,8 +880,8 @@
             "紧接着",
             "在⋯⋯之后"
           ],
-          "example_en": "Wash your hands right after you eat.",
-          "example_cn": "吃完立刻洗手。",
+          "example_en": "Wash your hands right after you eat.\nWash your hands right after dinner.\nHe goes home right after class.",
+          "example_cn": "吃完立刻洗手。\n吃完饭立刻洗手。\n他一上完课就回家。",
           "syllable": "right af-ter",
           "unit": 2,
           "ipa_source": "manual",
@@ -884,19 +896,21 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/right_after-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/right_after-us.mp3"
+          "audio_us": "media/BJ-6A/audio/right_after-us.mp3",
+          "collocation": "right after dinner::一吃完饭\nright after school::一放学",
+          "confusable": "after::之后（right after 强调「马上就」）"
         },
         {
           "id": "BJ-6A-u2-those",
           "word": "those",
           "ipa": "/ðəʊz/",
           "ipa_us": "/ðoʊz/",
-          "pos": "det.",
+          "pos": "pron.",
           "cn": [
             "那些（that 的复数）"
           ],
-          "example_en": "Those are my books.",
-          "example_cn": "那些是我的书。",
+          "example_en": "Those are my books.\nThose are my shoes.\nI like those pictures.",
+          "example_cn": "那些是我的书。\n那些是我的鞋。\n我喜欢那些图画。",
           "syllable": "those",
           "unit": 2,
           "ipa_source": "youdao",
@@ -913,7 +927,7 @@
           "audio_uk": "media/BJ-6A/audio/those-uk.mp3",
           "audio_us": "media/BJ-6A/audio/those-us.mp3",
           "collocation": "those books::那些书\nthose are mine::那些是我的",
-          "confusable": "these::这些（those 是那些）"
+          "confusable": "these::这些（those 指较远的）"
         },
         {
           "id": "BJ-6A-u2-fire",
@@ -925,8 +939,8 @@
             "失火",
             "火灾"
           ],
-          "example_en": "There is a fire in the building.",
-          "example_cn": "楼里失火了。",
+          "example_en": "There is a fire in the building.\nDon't play with fire.\nThe fire is very hot.",
+          "example_cn": "楼里失火了。\n不要玩火。\n火很热。",
           "syllable": "fire",
           "unit": 2,
           "ipa_source": "youdao",
@@ -956,8 +970,8 @@
             "转变成",
             "变成"
           ],
-          "example_en": "Water can turn into ice.",
-          "example_cn": "水能变成冰。",
+          "example_en": "Water can turn into ice.\nWater can turn into ice.\nThe chick turns into a big chicken.",
+          "example_cn": "水能变成冰。\n水能变成冰。\n小鸡会长成大鸡。",
           "syllable": "turn in-to",
           "unit": 2,
           "ipa_source": "manual",
@@ -972,7 +986,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/turn_into-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/turn_into-us.mp3"
+          "audio_us": "media/BJ-6A/audio/turn_into-us.mp3",
+          "collocation": "turn into ice::变成冰\nturn into water::变成水",
+          "confusable": "turn on::打开（turn into 是变成）"
         },
         {
           "id": "BJ-6A-u2-candle",
@@ -983,8 +999,8 @@
           "cn": [
             "蜡烛"
           ],
-          "example_en": "The candle is on the cake.",
-          "example_cn": "蜡烛在蛋糕上。",
+          "example_en": "The candle is on the cake.\nLight the candle, please.\nThere are ten candles on the cake.",
+          "example_cn": "蜡烛在蛋糕上。\n请把蜡烛点上。\n蛋糕上有十支蜡烛。",
           "syllable": "can-dle",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1014,8 +1030,8 @@
             "危险",
             "危险因素"
           ],
-          "example_en": "Fire is a danger.",
-          "example_cn": "火是危险。",
+          "example_en": "Fire is a danger.\nFire is a danger to us all.\nThe sign says danger.",
+          "example_cn": "火是危险。\n火对我们大家都很危险。\n牌子上写着「危险」。",
           "syllable": "dan-ger",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1033,7 +1049,7 @@
           "audio_us": "media/BJ-6A/audio/danger-us.mp3",
           "form": "dangers::复数",
           "collocation": "in danger::处于危险中\na great danger::很大的危险",
-          "confusable": "dangerous::危险的（danger 是危险）"
+          "confusable": "dangerous::危险的（danger 是危险这件事）"
         },
         {
           "id": "BJ-6A-u2-talk",
@@ -1045,8 +1061,8 @@
             "说话",
             "交谈"
           ],
-          "example_en": "Let's talk about the trip.",
-          "example_cn": "我们聊聊这次旅行吧。",
+          "example_en": "Let's talk about the trip.\nLet's talk about the trip.\nDon't talk in class.",
+          "example_cn": "我们聊聊这次旅行吧。\n我们聊聊这次旅行。\n上课不要讲话。",
           "syllable": "talk",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1075,8 +1091,8 @@
           "cn": [
             "出口"
           ],
-          "example_en": "The exit is on the left.",
-          "example_cn": "出口在左边。",
+          "example_en": "The exit is on the left.\nThe exit is on the left.\nRun to the exit quickly.",
+          "example_cn": "出口在左边。\n出口在左边。\n快跑到出口。",
           "syllable": "ex-it",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1094,7 +1110,7 @@
           "audio_us": "media/BJ-6A/audio/exit-us.mp3",
           "form": "exits::复数",
           "collocation": "the exit door::出口的门\nat the exit::在出口处",
-          "confusable": "enter::进入（一对反义）"
+          "confusable": "entrance::入口（exit 的反面）"
         },
         {
           "id": "BJ-6A-u2-right away",
@@ -1106,8 +1122,8 @@
             "立刻",
             "马上"
           ],
-          "example_en": "Call 119 right away.",
-          "example_cn": "立刻拨打119。",
+          "example_en": "Call 119 right away.\nCall 119 right away.\nPlease come here right away.",
+          "example_cn": "立刻拨打119。\n立刻拨打 119。\n请马上来这里。",
           "syllable": "right away",
           "unit": 2,
           "ipa_source": "manual",
@@ -1122,7 +1138,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/right_away-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/right_away-us.mp3"
+          "audio_us": "media/BJ-6A/audio/right_away-us.mp3",
+          "collocation": "call 119 right away::立刻打 119\nleave right away::马上离开",
+          "confusable": "right after::之后马上（right away 是「现在就」）"
         },
         {
           "id": "BJ-6A-u2-cover",
@@ -1134,8 +1152,8 @@
             "盖住",
             "捂住"
           ],
-          "example_en": "Cover your mouth when you cough.",
-          "example_cn": "咳嗽时捂住嘴。",
+          "example_en": "Cover your mouth when you cough.\nCover your mouth when you cough.\nSnow covers the hill.",
+          "example_cn": "咳嗽时捂住嘴。\n咳嗽时捂住嘴。\n雪覆盖了小山。",
           "syllable": "cov-er",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1164,8 +1182,8 @@
           "cn": [
             "电梯"
           ],
-          "example_en": "Don't use the lift in a fire.",
-          "example_cn": "火灾时不要用电梯。",
+          "example_en": "Don't use the lift in a fire.\nDon't use the lift in a fire.\nThe lift is broken today.",
+          "example_cn": "火灾时不要用电梯。\n火灾时不要用电梯。\n今天电梯坏了。",
           "syllable": "lift",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1183,7 +1201,7 @@
           "audio_us": "media/BJ-6A/audio/lift-us.mp3",
           "form": "lifts::复数",
           "collocation": "lift the box::抬起箱子\nlift me up::把我举起来",
-          "confusable": "left::左边（读音像）"
+          "confusable": "elevator::电梯（lift 是英式说法）"
         },
         {
           "id": "BJ-6A-u2-firefighter",
@@ -1194,8 +1212,8 @@
           "cn": [
             "消防员"
           ],
-          "example_en": "The firefighter is brave.",
-          "example_cn": "消防员很勇敢。",
+          "example_en": "The firefighter is brave.\nThe firefighter saves the cat.\nFirefighters are brave.",
+          "example_cn": "消防员很勇敢。\n消防员救了那只猫。\n消防员很勇敢。",
           "syllable": "fire-fight-er",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1224,8 +1242,8 @@
           "cn": [
             "熄灭"
           ],
-          "example_en": "Firefighters put out the fire.",
-          "example_cn": "消防员把火扑灭。",
+          "example_en": "Firefighters put out the fire.\nFirefighters put out the fire.\nShe puts out the candle.",
+          "example_cn": "消防员把火扑灭。\n消防员把火扑灭。\n她把蜡烛吹灭了。",
           "syllable": "put out",
           "unit": 2,
           "ipa_source": "cmu",
@@ -1240,7 +1258,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/put_out-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/put_out-us.mp3"
+          "audio_us": "media/BJ-6A/audio/put_out-us.mp3",
+          "collocation": "put out the fire::把火扑灭\nput out a candle::吹灭蜡烛",
+          "confusable": "put on::穿上（put out 是扑灭、熄灭）"
         },
         {
           "id": "BJ-6A-u2-blow",
@@ -1254,8 +1274,8 @@
             "吹",
             "吹气"
           ],
-          "example_en": "Blow your nose, please.",
-          "example_cn": "请擤鼻子。",
+          "example_en": "Blow your nose, please.\nBlow your nose, please.\nThe wind blows hard.",
+          "example_cn": "请擤鼻子。\n请擤一下鼻子。\n风刮得很猛。",
           "syllable": "blow",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1286,8 +1306,8 @@
             "或者",
             "还是"
           ],
-          "example_en": "Do you want tea or water?",
-          "example_cn": "你要茶还是水？",
+          "example_en": "Do you want tea or water?\nDo you like tea or water?\nHurry up, or we will be late.",
+          "example_cn": "你要茶还是水？\n你喜欢茶还是水？\n快点，不然我们要迟到了。",
           "syllable": "or",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1315,8 +1335,8 @@
           "cn": [
             "杯子"
           ],
-          "example_en": "I want a cup of tea.",
-          "example_cn": "我想要一杯茶。",
+          "example_en": "I want a cup of tea.\nI want a cup of tea.\nThe cup is on the table.",
+          "example_cn": "我想要一杯茶。\n我想要一杯茶。\n杯子在桌上。",
           "syllable": "cup",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1334,7 +1354,7 @@
           "audio_us": "media/BJ-6A/audio/cup-us.mp3",
           "form": "cups::复数",
           "collocation": "a cup of tea::一杯茶\ntwo cups::两个杯子",
-          "confusable": "cap::帽子（读音像）"
+          "confusable": "glass::玻璃杯（cup 多指带把的茶杯）"
         },
         {
           "id": "BJ-6A-u2-stranger",
@@ -1345,8 +1365,8 @@
           "cn": [
             "陌生人"
           ],
-          "example_en": "Don't talk to a stranger.",
-          "example_cn": "不要和陌生人说话。",
+          "example_en": "Don't talk to a stranger.\nDon't talk to a stranger.\nA stranger asks me the way.",
+          "example_cn": "不要和陌生人说话。\n不要和陌生人说话。\n一个陌生人向我问路。",
           "syllable": "stran-ger",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1376,8 +1396,8 @@
             "身体",
             "（人）身体"
           ],
-          "example_en": "My body is strong.",
-          "example_cn": "我的身体很强壮。",
+          "example_en": "My body is strong.\nMy body is strong.\nWash your body every day.",
+          "example_cn": "我的身体很强壮。\n我的身体很强壮。\n每天要洗澡。",
           "syllable": "body",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1407,8 +1427,8 @@
           "cn": [
             "某人"
           ],
-          "example_en": "Someone is at the door.",
-          "example_cn": "有人在门口。",
+          "example_en": "Someone is at the door.\nSomeone is at the door.\nSomeone helps me with my bag.",
+          "example_cn": "有人在门口。\n有人在门口。\n有人帮我拎包。",
           "syllable": "some-one",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1425,7 +1445,7 @@
           "audio_uk": "media/BJ-6A/audio/someone-uk.mp3",
           "audio_us": "media/BJ-6A/audio/someone-us.mp3",
           "collocation": "someone is knocking::有人在敲门\nhelp someone::帮某人",
-          "confusable": "somebody::某人（意思一样）"
+          "confusable": "anyone::任何人（someone 指不确定的某个人，多用于肯定句）"
         },
         {
           "id": "BJ-6A-u2-reason",
@@ -1437,8 +1457,8 @@
             "理由",
             "原因"
           ],
-          "example_en": "Tell me the reason, please.",
-          "example_cn": "请告诉我理由。",
+          "example_en": "Tell me the reason, please.\nTell me the reason, please.\nThis is the reason for his joy.",
+          "example_cn": "请告诉我理由。\n请告诉我理由。\n这就是他高兴的原因。",
           "syllable": "rea-son",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1468,8 +1488,8 @@
             "不自在的",
             "不舒服的"
           ],
-          "example_en": "I feel uncomfortable here.",
-          "example_cn": "我在这里感到不自在。",
+          "example_en": "I feel uncomfortable here.\nI feel uncomfortable here.\nThis chair is uncomfortable.",
+          "example_cn": "我在这里感到不自在。\n我在这里觉得不自在。\n这把椅子不舒服。",
           "syllable": "un-com-fort-able",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1487,7 +1507,7 @@
           "audio_us": "media/BJ-6A/audio/uncomfortable-us.mp3",
           "form": "more uncomfortable::比较级\nmost uncomfortable::最高级",
           "collocation": "feel uncomfortable::觉得不舒服\nan uncomfortable chair::一把不舒服的椅子",
-          "confusable": "comfortable::舒服（一对反义）"
+          "confusable": "comfortable::舒服的（uncomfortable 的反面）"
         },
         {
           "id": "BJ-6A-u2-secret",
@@ -1498,8 +1518,8 @@
           "cn": [
             "秘密"
           ],
-          "example_en": "This is a secret.",
-          "example_cn": "这是个秘密。",
+          "example_en": "This is a secret.\nThis is a secret between us.\nPlease keep the secret.",
+          "example_cn": "这是个秘密。\n这是我们俩的秘密。\n请保守这个秘密。",
           "syllable": "se-cret",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1528,8 +1548,8 @@
           "cn": [
             "保持联系"
           ],
-          "example_en": "We keep in touch by phone.",
-          "example_cn": "我们用电话保持联系。",
+          "example_en": "We keep in touch by phone.\nWe keep in touch by phone.\nLet's keep in touch after school.",
+          "example_cn": "我们用电话保持联系。\n我们用电话保持联系。\n毕业后我们保持联系吧。",
           "syllable": "keep in touch",
           "unit": 2,
           "ipa_source": "cmu",
@@ -1544,7 +1564,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/keep_in_touch-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/keep_in_touch-us.mp3"
+          "audio_us": "media/BJ-6A/audio/keep_in_touch-us.mp3",
+          "collocation": "keep in touch with friends::和朋友保持联系\nkeep in touch by phone::用电话保持联系",
+          "confusable": "get in touch::联系上（keep in touch 是一直保持）"
         },
         {
           "id": "BJ-6A-u2-platform",
@@ -1555,8 +1577,8 @@
           "cn": [
             "平台"
           ],
-          "example_en": "This platform is useful.",
-          "example_cn": "这个平台很有用。",
+          "example_en": "This platform is useful.\nThe train is at platform 3.\nThis platform helps us learn online.",
+          "example_cn": "这个平台很有用。\n火车在三号站台。\n这个平台帮我们在线学习。",
           "syllable": "plat-form",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1585,8 +1607,8 @@
           "cn": [
             "例如"
           ],
-          "example_en": "For example, we can learn online.",
-          "example_cn": "例如，我们可以在线学习。",
+          "example_en": "For example, we can learn online.\nFor example, we can learn online.\nMany fruits, for example apples, are sweet.",
+          "example_cn": "例如，我们可以在线学习。\n例如，我们可以在线学习。\n很多水果，比如苹果，是甜的。",
           "syllable": "for ex-am-ple",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1601,7 +1623,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/for_example-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/for_example-us.mp3"
+          "audio_us": "media/BJ-6A/audio/for_example-us.mp3",
+          "collocation": "for example, we can ...::例如，我们可以……",
+          "confusable": "such as::比如（for example 后面常接完整句子）"
         },
         {
           "id": "BJ-6A-u2-as before",
@@ -1612,8 +1636,8 @@
           "cn": [
             "像以前那样"
           ],
-          "example_en": "The city looks as before.",
-          "example_cn": "这座城市和以前一样。",
+          "example_en": "The city looks as before.\nThe city looks as before.\nHe goes to work as before.",
+          "example_cn": "这座城市和以前一样。\n这座城市和以前一样。\n他照旧去上班。",
           "syllable": "as be-fore",
           "unit": 2,
           "ipa_source": "manual",
@@ -1628,7 +1652,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/as_before-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/as_before-us.mp3"
+          "audio_us": "media/BJ-6A/audio/as_before-us.mp3",
+          "collocation": "as before, ...::和以前一样\nwork as before::照旧干活",
+          "confusable": "as usual::像平常一样（意思接近）"
         },
         {
           "id": "BJ-6A-u2-educator",
@@ -1639,8 +1665,8 @@
           "cn": [
             "教育家"
           ],
-          "example_en": "She is a great educator.",
-          "example_cn": "她是一位伟大的教育家。",
+          "example_en": "She is a great educator.\nConfucius was a great educator.\nThe educator loves his students.",
+          "example_cn": "她是一位伟大的教育家。\n孔子是一位伟大的教育家。\n这位教育家爱他的学生。",
           "syllable": "ed-u-ca-tor",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1658,7 +1684,7 @@
           "audio_us": "media/BJ-6A/audio/educator-us.mp3",
           "form": "educators::复数",
           "collocation": "a great educator::一位伟大的教育家\nan educator's job::教育工作者的工作",
-          "confusable": "education::教育（educator 是教育者）"
+          "confusable": "education::教育（educator 是搞教育的人）"
         },
         {
           "id": "BJ-6A-u2-worth",
@@ -1670,8 +1696,8 @@
             "值得的",
             "价值"
           ],
-          "example_en": "This book is worth reading.",
-          "example_cn": "这本书值得一读。",
+          "example_en": "This book is worth reading.\nThe book is worth reading.\nIt is worth a try.",
+          "example_cn": "这本书值得一读。\n这本书值得一读。\n这个值得一试。",
           "syllable": "worth",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1700,8 +1726,8 @@
           "cn": [
             "发明家"
           ],
-          "example_en": "He is a great inventor.",
-          "example_cn": "他是一位伟大的发明家。",
+          "example_en": "He is a great inventor.\nEdison was a great inventor.\nThe inventor made a new machine.",
+          "example_cn": "他是一位伟大的发明家。\n爱迪生是位伟大的发明家。\n这位发明家做了一台新机器。",
           "syllable": "in-ven-tor",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1719,7 +1745,7 @@
           "audio_us": "media/BJ-6A/audio/inventor-us.mp3",
           "form": "inventors::复数",
           "collocation": "a great inventor::一位伟大的发明家\na young inventor::一位年轻发明家",
-          "confusable": "invent::发明（inventor 是人）"
+          "confusable": "invention::发明（inventor 是发明的人）"
         },
         {
           "id": "BJ-6A-u2-outdoors",
@@ -1731,8 +1757,8 @@
             "（在）户外",
             "（在）野外"
           ],
-          "example_en": "We play outdoors after school.",
-          "example_cn": "放学后我们在户外玩。",
+          "example_en": "We play outdoors after school.\nWe play outdoors after school.\nIt is cold outdoors today.",
+          "example_cn": "放学后我们在户外玩。\n放学后我们在户外玩。\n今天外面很冷。",
           "syllable": "out-doors",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1749,7 +1775,7 @@
           "audio_uk": "media/BJ-6A/audio/outdoors-uk.mp3",
           "audio_us": "media/BJ-6A/audio/outdoors-us.mp3",
           "collocation": "play outdoors::在户外玩\noutdoors in winter::冬天的户外",
-          "confusable": "indoor::室内（一对反义）"
+          "confusable": "indoors::在室内（outdoors 的反面）"
         },
         {
           "id": "BJ-6A-u2-uniform",
@@ -1760,8 +1786,8 @@
           "cn": [
             "制服"
           ],
-          "example_en": "We wear a school uniform.",
-          "example_cn": "我们穿校服。",
+          "example_en": "We wear a school uniform.\nWe wear school uniforms.\nThe uniform is blue and white.",
+          "example_cn": "我们穿校服。\n我们穿校服。\n校服是蓝白两色。",
           "syllable": "uni-form",
           "unit": 2,
           "ipa_source": "youdao",
@@ -1796,8 +1822,8 @@
           "cn": [
             "科技"
           ],
-          "example_en": "Technology helps us a lot.",
-          "example_cn": "科技对我们帮助很大。",
+          "example_en": "Technology helps us a lot.\nTechnology changes our life.\nModern technology is fast.",
+          "example_cn": "科技对我们帮助很大。\n科技改变我们的生活。\n现代科技发展很快。",
           "syllable": "tech-nol-o-gy",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1827,8 +1853,8 @@
             "传统",
             "惯例"
           ],
-          "example_en": "It is a Chinese tradition.",
-          "example_cn": "这是中国的传统。",
+          "example_en": "It is a Chinese tradition.\nIt is a Chinese tradition.\nWe keep this tradition at home.",
+          "example_cn": "这是中国的传统。\n这是中国的传统。\n我们在家里保留这个传统。",
           "syllable": "tra-di-tion",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1846,7 +1872,7 @@
           "audio_us": "media/BJ-6A/audio/tradition-us.mp3",
           "form": "traditions::复数",
           "collocation": "an old tradition::一个古老的传统\nkeep the tradition::保留传统",
-          "confusable": "traditional::传统的（tradition 是传统）"
+          "confusable": "traditional::传统的（tradition 是名词）"
         },
         {
           "id": "BJ-6A-u3-collect",
@@ -1857,8 +1883,8 @@
           "cn": [
             "收集"
           ],
-          "example_en": "I collect stamps.",
-          "example_cn": "我收集邮票。",
+          "example_en": "I collect stamps.\nI collect stamps.\nHe collects old coins.",
+          "example_cn": "我收集邮票。\n我收集邮票。\n他收集旧硬币。",
           "syllable": "col-lect",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1876,7 +1902,7 @@
           "audio_us": "media/BJ-6A/audio/collect-us.mp3",
           "form": "collects::三单\ncollected::过去式\ncollecting::现在分词",
           "collocation": "collect stamps::集邮\ncollect old books::收集旧书",
-          "confusable": "collected::collect 的过去式"
+          "confusable": "collection::收藏（collect 是去收集的动作）"
         },
         {
           "id": "BJ-6A-u3-in the past",
@@ -1887,8 +1913,8 @@
           "cn": [
             "在过去"
           ],
-          "example_en": "In the past, people wrote letters.",
-          "example_cn": "过去人们写信。",
+          "example_en": "In the past, people wrote letters.\nIn the past, people wrote letters.\nIn the past, our school was small.",
+          "example_cn": "过去人们写信。\n过去人们写信。\n过去我们学校很小。",
           "syllable": "in the past",
           "unit": 3,
           "ipa_source": "cmu",
@@ -1904,7 +1930,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/in_the_past-uk.mp3",
           "audio_us": "media/BJ-6A/audio/in_the_past-us.mp3",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "in the past, people ...::过去，人们……\nin the past ten years::在过去十年里",
+          "confusable": "in the future::在未来（in the past 指过去）"
         },
         {
           "id": "BJ-6A-u3-change",
@@ -1916,8 +1944,8 @@
             "改变",
             "变化"
           ],
-          "example_en": "Our life changes a lot.",
-          "example_cn": "我们的生活变化很大。",
+          "example_en": "Our life changes a lot.\nOur life changes a lot.\nThe weather changes in spring.",
+          "example_cn": "我们的生活变化很大。\n我们的生活变化很大。\n春天天气会变。",
           "syllable": "change",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1947,8 +1975,8 @@
             "交流",
             "沟通"
           ],
-          "example_en": "Communication is easy now.",
-          "example_cn": "现在交流很方便。",
+          "example_en": "Communication is easy now.\nCommunication is easy now.\nGood communication makes friends.",
+          "example_cn": "现在交流很方便。\n现在交流很方便。\n好好沟通能交到朋友。",
           "syllable": "com-mu-ni-ca-tion",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1966,7 +1994,7 @@
           "audio_us": "media/BJ-6A/audio/communication-us.mp3",
           "form": "communications::复数",
           "collocation": "good communication::良好的沟通\nby communication::通过交流",
-          "confusable": "communicate::交流（communication 是沟通）"
+          "confusable": "communicate::交流（communication 是名词）"
         },
         {
           "id": "BJ-6A-u3-anytime",
@@ -1977,8 +2005,8 @@
           "cn": [
             "任何时候"
           ],
-          "example_en": "You can call me anytime.",
-          "example_cn": "你随时可以给我打电话。",
+          "example_en": "You can call me anytime.\nYou can call me anytime.\nAnytime is fine for me.",
+          "example_cn": "你随时可以给我打电话。\n你随时可以给我打电话。\n任何时候对我都行。",
           "syllable": "any-time",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2006,8 +2034,8 @@
           "cn": [
             "任何地点"
           ],
-          "example_en": "We can talk anywhere.",
-          "example_cn": "我们在哪儿都能说话。",
+          "example_en": "We can talk anywhere.\nWe can talk anywhere.\nI can't find my pen anywhere.",
+          "example_cn": "我们在哪儿都能说话。\n我们到处都能聊天。\n我哪儿都找不到我的笔。",
           "syllable": "any-where",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2037,8 +2065,8 @@
             "达到",
             "抵达"
           ],
-          "example_en": "You can reach me by email.",
-          "example_cn": "你可以通过邮件联系我。",
+          "example_en": "You can reach me by email.\nYou can reach me by email.\nI can't reach the top shelf.",
+          "example_cn": "你可以通过邮件联系我。\n你可以用邮件联系到我。\n我够不到最上面的架子。",
           "syllable": "reach",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2067,8 +2095,8 @@
           "cn": [
             "国家智慧教育公共服务平台"
           ],
-          "example_en": "We study on Smart Education of China.",
-          "example_cn": "我们在国家智慧教育平台上学习。",
+          "example_en": "We study on Smart Education of China.\nWe study on Smart Education of China.\nSmart Education of China has many lessons.",
+          "example_cn": "我们在国家智慧教育平台上学习。\n我们在国家智慧教育平台上学习。\n国家智慧教育平台有很多课。",
           "syllable": "",
           "unit": 3,
           "ipa_source": "manual",
@@ -2083,19 +2111,21 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/smart_education_of_china-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/smart_education_of_china-us.mp3"
+          "audio_us": "media/BJ-6A/audio/smart_education_of_china-us.mp3",
+          "collocation": "learn on Smart Education of China::在国家智慧教育平台上学习",
+          "confusable": "platform::平台（这是国家智慧教育平台的专名）"
         },
         {
           "id": "BJ-6A-u3-vr",
           "word": "VR",
           "ipa": "/ˌviː ˈɑː(r)/",
           "ipa_us": "/ˌviː ˈɑː(r)/",
-          "pos": "abbr.",
+          "pos": "n.",
           "cn": [
             "虚拟现实"
           ],
-          "example_en": "We learn with VR.",
-          "example_cn": "我们用虚拟现实学习。",
+          "example_en": "We learn with VR.\nWe learn with VR.\nVR makes lessons fun.",
+          "example_cn": "我们用虚拟现实学习。\n我们用虚拟现实学习。\n虚拟现实让课程更有趣。",
           "syllable": "VR",
           "unit": 3,
           "ipa_source": "manual",
@@ -2112,7 +2142,7 @@
           "audio_uk": "media/BJ-6A/audio/vr-uk.mp3",
           "audio_us": "media/BJ-6A/audio/vr-us.mp3",
           "collocation": "a VR game::一个虚拟现实游戏\nVR glasses::虚拟现实眼镜",
-          "confusable": "VR::虚拟现实，要大写"
+          "confusable": "VR goggles::VR 眼镜（VR 是虚拟现实技术）"
         },
         {
           "id": "BJ-6A-u3-finland",
@@ -2123,8 +2153,8 @@
           "cn": [
             "芬兰（欧洲）"
           ],
-          "example_en": "Finland is in Europe.",
-          "example_cn": "芬兰在欧洲。",
+          "example_en": "Finland is in Europe.\nFinland is a small country.\nFinland is in the north of Europe.",
+          "example_cn": "芬兰在欧洲。\n芬兰是个小国。\n芬兰在欧洲北部。",
           "syllable": "Fin-land",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2153,8 +2183,8 @@
             "铁路",
             "铁道"
           ],
-          "example_en": "The railway is very long.",
-          "example_cn": "这条铁路很长。",
+          "example_en": "The railway is very long.\nThe railway is very long.\nWe take the railway to the city.",
+          "example_cn": "这条铁路很长。\n这条铁路很长。\n我们坐火车去城里。",
           "syllable": "rail-way",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2172,7 +2202,7 @@
           "audio_us": "media/BJ-6A/audio/railway-us.mp3",
           "form": "railways::复数",
           "collocation": "by railway::坐火车\na railway station::一个火车站",
-          "confusable": "road::公路（railway 是铁路）"
+          "confusable": "railroad::铁路（美式说法）"
         },
         {
           "id": "BJ-6A-u3-connect",
@@ -2184,8 +2214,8 @@
             "联系",
             "连接"
           ],
-          "example_en": "The railway connects two cities.",
-          "example_cn": "这条铁路连接两座城市。",
+          "example_en": "The railway connects two cities.\nThe railway connects two cities.\nThis road connects the school and the park.",
+          "example_cn": "这条铁路连接两座城市。\n这条铁路连接两座城市。\n这条路连着学校和公园。",
           "syllable": "con-nect",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2214,8 +2244,8 @@
           "cn": [
             "开始服务"
           ],
-          "example_en": "The new train goes into service.",
-          "example_cn": "这列新火车开始服务。",
+          "example_en": "The new train goes into service.\nThe new train goes into service.\nThe railway goes into service next month.",
+          "example_cn": "这列新火车开始服务。\n这列新火车开始运行。\n这条铁路下个月投入使用。",
           "syllable": "go in-to ser-vice",
           "unit": 3,
           "ipa_source": "manual",
@@ -2230,7 +2260,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/go_into_service-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/go_into_service-us.mp3"
+          "audio_us": "media/BJ-6A/audio/go_into_service-us.mp3",
+          "collocation": "go into service next year::明年投入使用\ngo into service in May::五月开始运行",
+          "confusable": "at your service::为您服务（go into service 是投入运行）"
         },
         {
           "id": "BJ-6A-u3-think",
@@ -2242,8 +2274,8 @@
             "认为",
             "觉得"
           ],
-          "example_en": "I think it is a good idea.",
-          "example_cn": "我认为这是个好主意。",
+          "example_en": "I think it is a good idea.\nI think it is a good idea.\nWhat do you think of the book?",
+          "example_cn": "我认为这是个好主意。\n我认为这是个好主意。\n你觉得这本书怎么样？",
           "syllable": "think",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2273,8 +2305,8 @@
             "建造",
             "修建"
           ],
-          "example_en": "They build a new bridge.",
-          "example_cn": "他们建造一座新桥。",
+          "example_en": "They build a new bridge.\nThey build a new bridge.\nWe build a sand castle.",
+          "example_cn": "他们建造一座新桥。\n他们建造一座新桥。\n我们堆一座沙堡。",
           "syllable": "build",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2303,8 +2335,8 @@
           "cn": [
             "北斗卫星导航系统"
           ],
-          "example_en": "BeiDou Navigation Satellite System helps us find the way.",
-          "example_cn": "北斗卫星导航系统帮我们找到方向。",
+          "example_en": "BeiDou Navigation Satellite System helps us find the way.\nBeiDou Navigation Satellite System helps us find the way.\nMany cars use BeiDou Navigation Satellite System.",
+          "example_cn": "北斗卫星导航系统帮我们找到方向。\n北斗卫星导航系统帮我们找到方向。\n很多车用北斗卫星导航系统。",
           "syllable": "",
           "unit": 3,
           "ipa_source": "manual",
@@ -2319,7 +2351,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/beidou_navigation_satellite_system-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/beidou_navigation_satellite_system-us.mp3"
+          "audio_us": "media/BJ-6A/audio/beidou_navigation_satellite_system-us.mp3",
+          "collocation": "use BeiDou Navigation Satellite System::使用北斗卫星导航系统",
+          "confusable": "satellite::卫星（北斗是卫星导航系统）"
         },
         {
           "id": "BJ-6A-u3-earth",
@@ -2330,8 +2364,8 @@
           "cn": [
             "[专] 地球"
           ],
-          "example_en": "The Earth is our home.",
-          "example_cn": "地球是我们的家。",
+          "example_en": "The Earth is our home.\nEarth is our home.\nWe must take care of Earth.",
+          "example_cn": "地球是我们的家。\n地球是我们的家。\n我们必须爱护地球。",
           "syllable": "Earth",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2359,8 +2393,8 @@
           "cn": [
             "人造卫星"
           ],
-          "example_en": "The satellite flies around the Earth.",
-          "example_cn": "卫星绕着地球飞。",
+          "example_en": "The satellite flies around the Earth.\nThe satellite flies around Earth.\nThere are many satellites in space.",
+          "example_cn": "卫星绕着地球飞。\n卫星绕着地球飞。\n太空里有很多卫星。",
           "syllable": "satel-lite",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2390,8 +2424,8 @@
             "机器",
             "机械（装置）"
           ],
-          "example_en": "This machine is big.",
-          "example_cn": "这台机器很大。",
+          "example_en": "This machine is big.\nThe machine is big and heavy.\nThis machine helps farmers.",
+          "example_cn": "这台机器很大。\n这台机器又大又重。\n这台机器帮了农民不少忙。",
           "syllable": "ma-chine",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2421,8 +2455,8 @@
             "专辑",
             "作品集"
           ],
-          "example_en": "This is his collection of stamps.",
-          "example_cn": "这是他的邮票专辑。",
+          "example_en": "This is his collection of stamps.\nThis is his stamp collection.\nShe has a big collection of books.",
+          "example_cn": "这是他的邮票专辑。\n这是他的邮票收藏。\n她收藏了很多书。",
           "syllable": "col-lec-tion",
           "unit": 3,
           "ipa_source": "youdao",
@@ -2457,8 +2491,8 @@
           "cn": [
             "榜样"
           ],
-          "example_en": "My teacher is my role model.",
-          "example_cn": "我的老师是我的榜样。",
+          "example_en": "My teacher is my role model.\nMy teacher is my role model.\nHe is a role model to all of us.",
+          "example_cn": "我的老师是我的榜样。\n我的老师是我的榜样。\n他是我们大家的榜样。",
           "syllable": "role mod-el",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2473,7 +2507,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/role_model-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/role_model-us.mp3"
+          "audio_us": "media/BJ-6A/audio/role_model-us.mp3",
+          "collocation": "be a role model to kids::成为孩子的榜样\nmy role model::我的榜样",
+          "confusable": "model::模型（role model 指值得学的人）"
         },
         {
           "id": "BJ-6A-u4-musician",
@@ -2484,8 +2520,8 @@
           "cn": [
             "音乐家"
           ],
-          "example_en": "He is a famous musician.",
-          "example_cn": "他是著名的音乐家。",
+          "example_en": "He is a famous musician.\nHe is a famous musician.\nThe musician plays the piano well.",
+          "example_cn": "他是著名的音乐家。\n他是位著名的音乐家。\n这位音乐家钢琴弹得很好。",
           "syllable": "mu-si-cian",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2503,7 +2539,7 @@
           "audio_us": "media/BJ-6A/audio/musician-us.mp3",
           "form": "musicians::复数",
           "collocation": "a young musician::一位年轻音乐家\na folk musician::一位民间音乐家",
-          "confusable": "music::音乐（musician 是音乐家）"
+          "confusable": "music::音乐（musician 是搞音乐的人）"
         },
         {
           "id": "BJ-6A-u4-march of the volunteers",
@@ -2514,8 +2550,8 @@
           "cn": [
             "义勇军进行曲"
           ],
-          "example_en": "We sing March of the Volunteers.",
-          "example_cn": "我们唱义勇军进行曲。",
+          "example_en": "We sing March of the Volunteers.\nWe sing March of the Volunteers on Monday.\nEveryone knows March of the Volunteers.",
+          "example_cn": "我们唱义勇军进行曲。\n我们星期一唱义勇军进行曲。\n人人都会唱义勇军进行曲。",
           "syllable": "",
           "unit": 4,
           "ipa_source": "manual",
@@ -2530,7 +2566,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/march_of_the_volunteers-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/march_of_the_volunteers-us.mp3"
+          "audio_us": "media/BJ-6A/audio/march_of_the_volunteers-us.mp3",
+          "collocation": "sing March of the Volunteers::唱义勇军进行曲",
+          "confusable": "national anthem::国歌（这首歌就是中国国歌）"
         },
         {
           "id": "BJ-6A-u4-national anthem",
@@ -2541,8 +2579,8 @@
           "cn": [
             "国歌"
           ],
-          "example_en": "We sing the national anthem at school.",
-          "example_cn": "我们在学校唱国歌。",
+          "example_en": "We sing the national anthem at school.\nWe sing the national anthem at school.\nPlease stand up for the national anthem.",
+          "example_cn": "我们在学校唱国歌。\n我们在学校唱国歌。\n奏国歌请起立。",
           "syllable": "na-tion-al an-them",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2557,7 +2595,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/national_anthem-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/national_anthem-us.mp3"
+          "audio_us": "media/BJ-6A/audio/national_anthem-us.mp3",
+          "collocation": "sing the national anthem::唱国歌\nstand up for the national anthem::奏国歌时起立",
+          "confusable": "March of the Volunteers::义勇军进行曲（中国国歌）"
         },
         {
           "id": "BJ-6A-u4-person",
@@ -2568,8 +2608,8 @@
           "cn": [
             "人"
           ],
-          "example_en": "He is a kind person.",
-          "example_cn": "他是个善良的人。",
+          "example_en": "He is a kind person.\nHe is a kind person.\nThree persons are in the room.",
+          "example_cn": "他是个善良的人。\n他是个善良的人。\n房间里有三个人。",
           "syllable": "per-son",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2598,8 +2638,8 @@
           "cn": [
             "（尤指学校）教育"
           ],
-          "example_en": "Education is important.",
-          "example_cn": "教育很重要。",
+          "example_en": "Education is important.\nEducation is very important.\nShe gets a good education.",
+          "example_cn": "教育很重要。\n教育很重要。\n她受到良好的教育。",
           "syllable": "ed-u-ca-tion",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2628,8 +2668,8 @@
           "cn": [
             "读者"
           ],
-          "example_en": "The readers like this book.",
-          "example_cn": "读者们喜欢这本书。",
+          "example_en": "The readers like this book.\nReaders like this book.\nHe is a slow reader.",
+          "example_cn": "读者们喜欢这本书。\n读者们喜欢这本书。\n他读书不快。",
           "syllable": "read-er",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2647,7 +2687,7 @@
           "audio_us": "media/BJ-6A/audio/reader-us.mp3",
           "form": "readers::复数",
           "collocation": "a young reader::一位小读者\na book reader::爱读书的人",
-          "confusable": "read::读（reader 是读者）"
+          "confusable": "read::读（reader 是读书的人）"
         },
         {
           "id": "BJ-6A-u4-denmark",
@@ -2658,8 +2698,8 @@
           "cn": [
             "丹麦（欧洲）"
           ],
-          "example_en": "Denmark is a small country.",
-          "example_cn": "丹麦是个小国。",
+          "example_en": "Denmark is a small country.\nDenmark is a small country in Europe.\nThe little mermaid is in Denmark.",
+          "example_cn": "丹麦是个小国。\n丹麦是欧洲的小国。\n小小美人鱼在丹麦。",
           "syllable": "Den-mark",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2687,8 +2727,8 @@
           "cn": [
             "友好的"
           ],
-          "example_en": "The people here are friendly.",
-          "example_cn": "这里的人很友好。",
+          "example_en": "The people here are friendly.\nThe people here are friendly.\nShe gives me a friendly smile.",
+          "example_cn": "这里的人很友好。\n这里的人很友好。\n她朝我友好地笑了笑。",
           "syllable": "friend-ly",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2717,8 +2757,8 @@
           "cn": [
             "糖丸"
           ],
-          "example_en": "The sugar pill is sweet.",
-          "example_cn": "糖丸是甜的。",
+          "example_en": "The sugar pill is sweet.\nThe sugar pill is sweet.\nKids take the sugar pill to stay well.",
+          "example_cn": "糖丸是甜的。\n糖丸是甜的。\n孩子们吃糖丸以防生病。",
           "syllable": "sug-ar pill",
           "unit": 4,
           "ipa_source": "manual",
@@ -2733,7 +2773,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/sugar_pill-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/sugar_pill-us.mp3"
+          "audio_us": "media/BJ-6A/audio/sugar_pill-us.mp3",
+          "collocation": "take a sugar pill::吃糖丸\nsugar pills for kids::给孩子的糖丸",
+          "confusable": "pill::药丸（sugar pill 是做成糖丸样子的疫苗）"
         },
         {
           "id": "BJ-6A-u4-develop",
@@ -2745,8 +2787,8 @@
             "研发",
             "开发"
           ],
-          "example_en": "Scientists develop new medicine.",
-          "example_cn": "科学家研发新药。",
+          "example_en": "Scientists develop new medicine.\nScientists develop a new medicine.\nThe city develops very fast.",
+          "example_cn": "科学家研发新药。\n科学家研发一种新药。\n这座城市发展得很快。",
           "syllable": "de-vel-op",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2764,7 +2806,7 @@
           "audio_us": "media/BJ-6A/audio/develop-us.mp3",
           "form": "develops::三单\ndeveloped::过去式\ndeveloping::现在分词",
           "collocation": "develop a vaccine::研制疫苗\ndevelop fast::发展很快",
-          "confusable": "developed::develop 的过去式"
+          "confusable": "development::发展（develop 是动词）"
         },
         {
           "id": "BJ-6A-u4-polio",
@@ -2775,8 +2817,8 @@
           "cn": [
             "脊髓灰质炎（小儿麻痹症）"
           ],
-          "example_en": "Polio is a bad disease.",
-          "example_cn": "脊髓灰质炎是一种严重的病。",
+          "example_en": "Polio is a bad disease.\nPolio is a serious disease.\nVaccines can stop polio.",
+          "example_cn": "脊髓灰质炎是一种严重的病。\n脊髓灰质炎是一种严重的病。\n疫苗能阻止脊髓灰质炎。",
           "syllable": "po-lio",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2794,7 +2836,7 @@
           "audio_us": "media/BJ-6A/audio/polio-us.mp3",
           "form": "polioes::复数",
           "collocation": "a polio vaccine::小儿麻痹疫苗\nfight polio::抗击小儿麻痹",
-          "confusable": "polio::是小儿麻痹症"
+          "confusable": "disease::疾病（polio 是具体的一种病）"
         },
         {
           "id": "BJ-6A-u4-spread",
@@ -2806,8 +2848,8 @@
             "扩散",
             "传播"
           ],
-          "example_en": "The disease can spread fast.",
-          "example_cn": "这种病传播得很快。",
+          "example_en": "The disease can spread fast.\nThe disease spreads fast.\nDon't spread the news everywhere.",
+          "example_cn": "这种病传播得很快。\n这种病传播得很快。\n别到处传这个消息。",
           "syllable": "spread",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2836,8 +2878,8 @@
           "cn": [
             "疫苗"
           ],
-          "example_en": "The vaccine protects children.",
-          "example_cn": "疫苗保护儿童。",
+          "example_en": "The vaccine protects children.\nThe vaccine protects children.\nHe gets a vaccine today.",
+          "example_cn": "疫苗保护儿童。\n疫苗保护儿童。\n他今天打了疫苗。",
           "syllable": "vac-cine",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2866,8 +2908,8 @@
           "cn": [
             "甚至"
           ],
-          "example_en": "Even children know this.",
-          "example_cn": "连孩子都知道这个。",
+          "example_en": "Even children know this.\nEven a child knows it.\nHe is even taller than his dad.",
+          "example_cn": "连孩子都知道这个。\n连孩子都知道这个。\n他甚至比他爸爸还高。",
           "syllable": "even",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2895,8 +2937,8 @@
           "cn": [
             "十二月"
           ],
-          "example_en": "It is cold in December.",
-          "example_cn": "十二月很冷。",
+          "example_en": "It is cold in December.\nDecember is very cold.\nChristmas is in December.",
+          "example_cn": "十二月很冷。\n十二月很冷。\n圣诞节在十二月。",
           "syllable": "De-cem-ber",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2926,8 +2968,8 @@
             "百万",
             "许多"
           ],
-          "example_en": "Millions of people use it.",
-          "example_cn": "数百万人使用它。",
+          "example_en": "Millions of people use it.\nMillions of people use it.\nThere are a million stars in the sky.",
+          "example_cn": "数百万人使用它。\n数百万人使用它。\n天上有上百万颗星星。",
           "syllable": "mil-lion",
           "unit": 4,
           "ipa_source": "youdao",
@@ -2955,8 +2997,8 @@
           "cn": [
             "拯救⋯⋯免于⋯⋯"
           ],
-          "example_en": "The vaccine saves children from polio.",
-          "example_cn": "疫苗使儿童免于小儿麻痹症。",
+          "example_en": "The vaccine saves children from polio.\nThe vaccine saves children from polio.\nThe firefighter saves the boy from the fire.",
+          "example_cn": "疫苗使儿童免于小儿麻痹症。\n疫苗使儿童免于小儿麻痹症。\n消防员把这个男孩从火里救出来。",
           "syllable": "save ... from",
           "unit": 4,
           "ipa_source": "cmu",
@@ -2971,19 +3013,21 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/save_from-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/save_from-us.mp3"
+          "audio_us": "media/BJ-6A/audio/save_from-us.mp3",
+          "collocation": "save kids from polio::让孩子免于小儿麻痹症\nsave him from danger::把他从危险中救出",
+          "confusable": "save::节省（save A from B 是从 B 里救出 A）"
         },
         {
           "id": "BJ-6A-u4-who",
           "word": "WHO",
           "ipa": "/huː/",
           "ipa_us": "/huː/",
-          "pos": "abbr.",
+          "pos": "n.",
           "cn": [
             "世界卫生组织"
           ],
-          "example_en": "The WHO helps people all over the world.",
-          "example_cn": "世界卫生组织帮助全世界的人。",
+          "example_en": "The WHO helps people all over the world.\nWHO helps people all over the world.\nWHO works on health problems.",
+          "example_cn": "世界卫生组织帮助全世界的人。\n世界卫生组织帮助全世界的人。\n世界卫生组织处理健康问题。",
           "syllable": "WHO",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3012,8 +3056,8 @@
           "cn": [
             "直到"
           ],
-          "example_en": "The work takes up to ten years.",
-          "example_cn": "这项工作要花十年之久。",
+          "example_en": "The work takes up to ten years.\nThe work takes up to ten years.\nUp to fifty kids join the game.",
+          "example_cn": "这项工作要花十年之久。\n这项工作要花十年之久。\n最多五十个孩子参加这个游戏。",
           "syllable": "up to",
           "unit": 4,
           "ipa_source": "cmu",
@@ -3028,7 +3072,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/up_to-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/up_to-us.mp3"
+          "audio_us": "media/BJ-6A/audio/up_to-us.mp3",
+          "collocation": "up to ten years::长达十年\nup to now::直到现在",
+          "confusable": "until::直到（up to 常接数量或时间上限）"
         },
         {
           "id": "BJ-6A-u4-movable-type printing",
@@ -3039,8 +3085,8 @@
           "cn": [
             "活字印刷术"
           ],
-          "example_en": "Movable-type printing is a Chinese invention.",
-          "example_cn": "活字印刷术是中国的发明。",
+          "example_en": "Movable-type printing is a Chinese invention.\nMovable-type printing is a Chinese invention.\nMovable-type printing changed the world.",
+          "example_cn": "活字印刷术是中国的发明。\n活字印刷术是中国的发明。\n活字印刷术改变了世界。",
           "syllable": "mov-able-type print-ing",
           "unit": 4,
           "ipa_source": "manual",
@@ -3055,7 +3101,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/movable_type_printing-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/movable_type_printing-us.mp3"
+          "audio_us": "media/BJ-6A/audio/movable_type_printing-us.mp3",
+          "collocation": "movable-type printing from China::中国的活字印刷术",
+          "confusable": "printing::印刷（movable-type printing 指活字印刷）"
         },
         {
           "id": "BJ-6A-u4-invention",
@@ -3068,8 +3116,8 @@
             "创造",
             "发明物"
           ],
-          "example_en": "Paper is a great invention.",
-          "example_cn": "纸是伟大的发明。",
+          "example_en": "Paper is a great invention.\nPaper is a great invention.\nThe phone is a useful invention.",
+          "example_cn": "纸是伟大的发明。\n纸是伟大的发明。\n电话是有用的发明。",
           "syllable": "in-ven-tion",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3099,8 +3147,8 @@
             "知识",
             "学问"
           ],
-          "example_en": "Books give us knowledge.",
-          "example_cn": "书给我们知识。",
+          "example_en": "Books give us knowledge.\nBooks give us knowledge.\nHe has a lot of knowledge about stars.",
+          "example_cn": "书给我们知识。\n书给我们知识。\n他对星星知道得很多。",
           "syllable": "knowl-edge",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3118,7 +3166,7 @@
           "audio_us": "media/BJ-6A/audio/knowledge-us.mp3",
           "form": "knowledges::复数",
           "collocation": "a lot of knowledge::很多知识\nknowledge of science::科学知识",
-          "confusable": "knowledge::不可数名词，不加 s"
+          "confusable": "know::知道（knowledge 是名词，不可数）"
         },
         {
           "id": "BJ-6A-u4-light bulb",
@@ -3129,8 +3177,8 @@
           "cn": [
             "电灯泡"
           ],
-          "example_en": "The light bulb is bright.",
-          "example_cn": "电灯泡很亮。",
+          "example_en": "The light bulb is bright.\nThe light bulb is bright.\nThe light bulb is broken.",
+          "example_cn": "电灯泡很亮。\n电灯泡很亮。\n灯泡坏了。",
           "syllable": "light bulb",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3145,7 +3193,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/light_bulb-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/light_bulb-us.mp3"
+          "audio_us": "media/BJ-6A/audio/light_bulb-us.mp3",
+          "collocation": "turn on the light bulb::开灯\nan old light bulb::一个旧灯泡",
+          "confusable": "lamp::台灯（light bulb 是灯泡）"
         },
         {
           "id": "BJ-6A-u4-experiment",
@@ -3156,8 +3206,8 @@
           "cn": [
             "实验"
           ],
-          "example_en": "We do an experiment in class.",
-          "example_cn": "我们在课上做实验。",
+          "example_en": "We do an experiment in class.\nWe do an experiment in class.\nThe experiment is easy.",
+          "example_cn": "我们在课上做实验。\n我们在课上做实验。\n这个实验很容易。",
           "syllable": "ex-per-i-ment",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3186,8 +3236,8 @@
           "cn": [
             "诗人"
           ],
-          "example_en": "He is a famous poet.",
-          "example_cn": "他是著名的诗人。",
+          "example_en": "He is a famous poet.\nLi Bai is a famous poet.\nThe poet writes about the moon.",
+          "example_cn": "他是著名的诗人。\n李白是位著名的诗人。\n这位诗人写月亮。",
           "syllable": "po-et",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3205,7 +3255,7 @@
           "audio_us": "media/BJ-6A/audio/poet-us.mp3",
           "form": "poets::复数",
           "collocation": "a great poet::一位伟大的诗人\na Chinese poet::一位中国诗人",
-          "confusable": "poem::诗（poet 是诗人）"
+          "confusable": "poem::诗（poet 是写诗的人）"
         },
         {
           "id": "BJ-6A-u4-friendship",
@@ -3216,8 +3266,8 @@
           "cn": [
             "友谊"
           ],
-          "example_en": "Our friendship is deep.",
-          "example_cn": "我们的友谊很深。",
+          "example_en": "Our friendship is deep.\nOur friendship is deep.\nFriendship makes us happy.",
+          "example_cn": "我们的友谊很深。\n我们的友谊很深。\n友谊让我们快乐。",
           "syllable": "friend-ship",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3247,8 +3297,8 @@
             "背诵",
             "熟记"
           ],
-          "example_en": "I can recite the poem.",
-          "example_cn": "我能背诵这首诗。",
+          "example_en": "I can recite the poem.\nI can recite this poem.\nShe recites the text every morning.",
+          "example_cn": "我能背诵这首诗。\n我能背诵这首诗。\n她每天早上背课文。",
           "syllable": "re-cite",
           "unit": 4,
           "ipa_source": "youdao",
@@ -3283,8 +3333,8 @@
           "cn": [
             "德国（欧洲）"
           ],
-          "example_en": "Germany is in Europe.",
-          "example_cn": "德国在欧洲。",
+          "example_en": "Germany is in Europe.\nGermany is in Europe.\nMy pen friend is from Germany.",
+          "example_cn": "德国在欧洲。\n德国在欧洲。\n我的笔友来自德国。",
           "syllable": "Ger-many",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3313,8 +3363,8 @@
             "丢失",
             "丧失"
           ],
-          "example_en": "Don't lose your keys.",
-          "example_cn": "别丢了钥匙。",
+          "example_en": "Don't lose your keys.\nDon't lose your keys.\nI lose my book on the bus.",
+          "example_cn": "别丢了钥匙。\n别把钥匙弄丢了。\n我在公交车上丢了书。",
           "syllable": "lose",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3332,7 +3382,7 @@
           "audio_us": "media/BJ-6A/audio/lose-us.mp3",
           "form": "loses::三单\nlost::过去式\nlosing::现在分词",
           "collocation": "lose the game::输掉比赛\ndon't lose it::别把它弄丢",
-          "confusable": "lost::lose 的过去式"
+          "confusable": "lost::丢了（lose 的过去式）"
         },
         {
           "id": "BJ-6A-u5-speech",
@@ -3344,8 +3394,8 @@
             "演讲",
             "发言"
           ],
-          "example_en": "He gives a speech at school.",
-          "example_cn": "他在学校做演讲。",
+          "example_en": "He gives a speech at school.\nHe makes a speech at school.\nHer speech is short and clear.",
+          "example_cn": "他在学校做演讲。\n他在学校做演讲。\n她的演讲又短又清楚。",
           "syllable": "speech",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3363,7 +3413,7 @@
           "audio_us": "media/BJ-6A/audio/speech-us.mp3",
           "form": "speeches::复数",
           "collocation": "give a speech::做一场演讲\na short speech::一个简短的演讲",
-          "confusable": "speak::说（speech 是演讲）"
+          "confusable": "speak::说话（speech 是演讲）"
         },
         {
           "id": "BJ-6A-u5-dress",
@@ -3374,8 +3424,8 @@
           "cn": [
             "给……穿衣"
           ],
-          "example_en": "She dresses her little sister.",
-          "example_cn": "她给妹妹穿衣。",
+          "example_en": "She dresses her little sister.\nShe dresses her little sister.\nHe dresses quickly in the morning.",
+          "example_cn": "她给妹妹穿衣。\n她给妹妹穿衣。\n他早上穿衣服很快。",
           "syllable": "dress",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3393,7 +3443,7 @@
           "audio_us": "media/BJ-6A/audio/dress-us.mp3",
           "form": "dresses::三单\ndressed::过去式\ndressing::现在分词",
           "collocation": "a red dress::一条红裙子\ndress up::打扮起来",
-          "confusable": "address::地址（多一个 ad）"
+          "confusable": "dress::连衣裙（名词意指裙子，动词是穿衣）"
         },
         {
           "id": "BJ-6A-u5-a pair of",
@@ -3405,8 +3455,8 @@
             "一双",
             "一对"
           ],
-          "example_en": "I want a pair of new shoes.",
-          "example_cn": "我想要一双新鞋。",
+          "example_en": "I want a pair of new shoes.\nI want a pair of new shoes.\nShe buys a pair of glasses.",
+          "example_cn": "我想要一双新鞋。\n我想要一双新鞋。\n她买了一副眼镜。",
           "syllable": "a pair of",
           "unit": 5,
           "ipa_source": "cmu",
@@ -3422,7 +3472,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/a_pair_of-uk.mp3",
           "audio_us": "media/BJ-6A/audio/a_pair_of-us.mp3",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "a pair of shoes::一双鞋\na pair of glasses::一副眼镜",
+          "confusable": "pair::一双（a pair of 后接复数名词）"
         },
         {
           "id": "BJ-6A-u5-reuse",
@@ -3434,8 +3486,8 @@
             "再次利用",
             "重复使用"
           ],
-          "example_en": "We reuse old bottles.",
-          "example_cn": "我们再次利用旧瓶子。",
+          "example_en": "We reuse old bottles.\nWe reuse old bottles.\nI reuse my plastic bag.",
+          "example_cn": "我们再次利用旧瓶子。\n我们重复利用旧瓶子。\n我重复使用塑料袋。",
           "syllable": "re-use",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3453,7 +3505,7 @@
           "audio_us": "media/BJ-6A/audio/reuse-us.mp3",
           "form": "reuses::三单\nreused::过去式\nreusing::现在分词",
           "collocation": "reuse old paper::重复利用旧纸\nreuse the bag::重复用这个袋子",
-          "confusable": "recyclable::可回收的（reuse 是再用）"
+          "confusable": "recycle::回收再加工（reuse 是直接用第二次）"
         },
         {
           "id": "BJ-6A-u5-cut down on",
@@ -3465,8 +3517,8 @@
             "减少",
             "削减"
           ],
-          "example_en": "We should cut down on water.",
-          "example_cn": "我们应该减少用水。",
+          "example_en": "We should cut down on water.\nWe should cut down on water.\nPlease cut down on sweets.",
+          "example_cn": "我们应该减少用水。\n我们应该减少用水。\n请少吃点甜食。",
           "syllable": "cut down on",
           "unit": 5,
           "ipa_source": "cmu",
@@ -3482,7 +3534,9 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/cut_down_on-uk.mp3",
           "audio_us": "media/BJ-6A/audio/cut_down_on-us.mp3",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "cut down on water::减少用水\ncut down on sugar::少吃糖",
+          "confusable": "cut down::砍倒（cut down on 是减少用量）"
         },
         {
           "id": "BJ-6A-u5-in need",
@@ -3493,8 +3547,8 @@
           "cn": [
             "处于需要⋯⋯的状态"
           ],
-          "example_en": "We help people in need.",
-          "example_cn": "我们帮助有需要的人。",
+          "example_en": "We help people in need.\nWe help people in need.\nThe food goes to kids in need.",
+          "example_cn": "我们帮助有需要的人。\n我们帮助有需要的人。\n这些食物送给需要帮助的孩子。",
           "syllable": "in need",
           "unit": 5,
           "ipa_source": "cmu",
@@ -3509,7 +3563,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/in_need-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/in_need-us.mp3"
+          "audio_us": "media/BJ-6A/audio/in_need-us.mp3",
+          "collocation": "people in need::有需要的人\nhelp those in need::帮助有困难的人",
+          "confusable": "need::需要（in need 指处在需要帮助的境地）"
         },
         {
           "id": "BJ-6A-u5-useless",
@@ -3521,8 +3577,8 @@
             "无用的",
             "无价值的"
           ],
-          "example_en": "This old box is useless.",
-          "example_cn": "这个旧盒子没用了。",
+          "example_en": "This old box is useless.\nThis old box is useless.\nThe broken pen is useless.",
+          "example_cn": "这个旧盒子没用了。\n这个旧盒子没用了。\n这支坏笔不能用了。",
           "syllable": "use-less",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3540,7 +3596,7 @@
           "audio_us": "media/BJ-6A/audio/useless-us.mp3",
           "form": "more useless::比较级\nmost useless::最高级",
           "collocation": "a useless box::一个没用的盒子\nit's useless::没用的",
-          "confusable": "useful::有用（一对反义）"
+          "confusable": "useful::有用的（useless 的反面）"
         },
         {
           "id": "BJ-6A-u5-make use of",
@@ -3551,8 +3607,8 @@
           "cn": [
             "利用"
           ],
-          "example_en": "We make use of old paper.",
-          "example_cn": "我们利用旧纸张。",
+          "example_en": "We make use of old paper.\nWe make use of old paper.\nMake good use of your time.",
+          "example_cn": "我们利用旧纸张。\n我们利用旧纸张。\n好好利用你的时间。",
           "syllable": "make use of",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3567,7 +3623,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/make_use_of-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/make_use_of-us.mp3"
+          "audio_us": "media/BJ-6A/audio/make_use_of-us.mp3",
+          "collocation": "make use of old paper::利用旧纸\nmake use of free time::利用空闲时间",
+          "confusable": "use::使用（make use of 强调把东西用起来）"
         },
         {
           "id": "BJ-6A-u5-health",
@@ -3578,8 +3636,8 @@
           "cn": [
             "健康"
           ],
-          "example_en": "Good food is good for health.",
-          "example_cn": "好食物有益健康。",
+          "example_en": "Good food is good for health.\nGood food is good for health.\nHealth is more important than money.",
+          "example_cn": "好食物有益健康。\n好食物有益健康。\n健康比金钱更重要。",
           "syllable": "health",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3596,7 +3654,7 @@
           "audio_uk": "media/BJ-6A/audio/health-uk.mp3",
           "audio_us": "media/BJ-6A/audio/health-us.mp3",
           "collocation": "good health::良好的健康\nhealth is important::健康很重要",
-          "confusable": "healthy::健康的（health 是健康）"
+          "confusable": "healthy::健康的（health 是名词）"
         },
         {
           "id": "BJ-6A-u5-wrong",
@@ -3608,8 +3666,8 @@
             "有问题的",
             "错误的"
           ],
-          "example_en": "There is something wrong with my bike.",
-          "example_cn": "我的自行车出了问题。",
+          "example_en": "There is something wrong with my bike.\nMy bike is wrong.\nThere is something wrong with the clock.",
+          "example_cn": "我的自行车出了问题。\n我的自行车出了问题。\n这个钟有点毛病。",
           "syllable": "wrong",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3626,7 +3684,7 @@
           "audio_uk": "media/BJ-6A/audio/wrong-uk.mp3",
           "audio_us": "media/BJ-6A/audio/wrong-us.mp3",
           "collocation": "the wrong answer::错误的答案\nwhat's wrong::怎么了",
-          "confusable": "right::正确（一对反义）"
+          "confusable": "right::对的（wrong 的反面）"
         },
         {
           "id": "BJ-6A-u5-environment",
@@ -3637,8 +3695,8 @@
           "cn": [
             "环境"
           ],
-          "example_en": "We should protect the environment.",
-          "example_cn": "我们应该保护环境。",
+          "example_en": "We should protect the environment.\nWe must protect the environment.\nThe environment here is clean.",
+          "example_cn": "我们应该保护环境。\n我们必须保护环境。\n这里的环境很干净。",
           "syllable": "en-vi-ron-ment",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3667,8 +3725,8 @@
           "cn": [
             "警察"
           ],
-          "example_en": "The police help us.",
-          "example_cn": "警察帮助我们。",
+          "example_en": "The police help us.\nThe police help us.\nCall the police at once.",
+          "example_cn": "警察帮助我们。\n警察帮助我们。\n赶紧报警。",
           "syllable": "po-lice",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3697,8 +3755,8 @@
             "（使）远离",
             "（使）不靠近"
           ],
-          "example_en": "Keep the fire away from children.",
-          "example_cn": "让孩子远离火。",
+          "example_en": "Keep the fire away from children.\nKeep the kids away from fire.\nKeep the dog away from the food.",
+          "example_cn": "让孩子远离火。\n让孩子远离火。\n别让狗靠近食物。",
           "syllable": "keep ... away",
           "unit": 5,
           "ipa_source": "manual",
@@ -3713,7 +3771,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/keep_away-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/keep_away-us.mp3"
+          "audio_us": "media/BJ-6A/audio/keep_away-us.mp3",
+          "collocation": "keep kids away from fire::让孩子远离火\nkeep the flies away::把苍蝇赶开",
+          "confusable": "keep in touch::保持联系（keep away 是让保持距离）"
         },
         {
           "id": "BJ-6A-u5-heat",
@@ -3725,8 +3785,8 @@
             "热",
             "高温"
           ],
-          "example_en": "The heat of the sun is strong.",
-          "example_cn": "太阳的热量很强。",
+          "example_en": "The heat of the sun is strong.\nThe heat of the sun is strong.\nTurn down the heat, please.",
+          "example_cn": "太阳的热量很强。\n太阳的热量很强。\n请把火关小一点。",
           "syllable": "heat",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3744,7 +3804,7 @@
           "audio_us": "media/BJ-6A/audio/heat-us.mp3",
           "form": "heats::复数",
           "collocation": "the heat of the sun::太阳的热\nin the heat::在炎热中",
-          "confusable": "hot::热的（heat 是热）"
+          "confusable": "hot::热的（heat 是名词）"
         },
         {
           "id": "BJ-6A-u5-glow",
@@ -3755,8 +3815,8 @@
           "cn": [
             "发微光"
           ],
-          "example_en": "The stars glow at night.",
-          "example_cn": "星星夜里发着微光。",
+          "example_en": "The stars glow at night.\nThe stars glow at night.\nThe lamp glows softly.",
+          "example_cn": "星星夜里发着微光。\n星星在夜里发光。\n灯发出柔和的光。",
           "syllable": "glow",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3785,8 +3845,8 @@
           "cn": [
             "宇航服"
           ],
-          "example_en": "The astronaut wears a spacesuit.",
-          "example_cn": "宇航员穿着宇航服。",
+          "example_en": "The astronaut wears a spacesuit.\nThe astronaut wears a spacesuit.\nA spacesuit is heavy.",
+          "example_cn": "宇航员穿着宇航服。\n宇航员穿着宇航服。\n宇航服很重。",
           "syllable": "space-suit",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3804,7 +3864,7 @@
           "audio_us": "media/BJ-6A/audio/spacesuit-us.mp3",
           "form": "spacesuits::复数",
           "collocation": "wear a spacesuit::穿航天服\na heavy spacesuit::一件笨重的航天服",
-          "confusable": "space::太空（spacesuit 是航天服）"
+          "confusable": "suit::套装（spacesuit 是太空服）"
         },
         {
           "id": "BJ-6A-u5-mask",
@@ -3816,8 +3876,8 @@
             "口罩",
             "防毒面具"
           ],
-          "example_en": "Wear a mask in the hospital.",
-          "example_cn": "在医院要戴口罩。",
+          "example_en": "Wear a mask in the hospital.\nWear a mask in the hospital.\nMy mask is white.",
+          "example_cn": "在医院要戴口罩。\n在医院要戴口罩。\n我的口罩是白色的。",
           "syllable": "mask",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3846,8 +3906,8 @@
           "cn": [
             "意味着"
           ],
-          "example_en": "What does this word mean?",
-          "example_cn": "这个词是什么意思？",
+          "example_en": "What does this word mean?\nWhat does this word mean?\nI don't mean that.",
+          "example_cn": "这个词是什么意思？\n这个词是什么意思？\n我不是那个意思。",
           "syllable": "mean",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3877,8 +3937,8 @@
             "意义",
             "价值"
           ],
-          "example_en": "What is the meaning of this?",
-          "example_cn": "这是什么意思？",
+          "example_en": "What is the meaning of this?\nWhat is the meaning of this word?\nThe poem has a deep meaning.",
+          "example_cn": "这是什么意思？\n这个词是什么意思？\n这首诗含义很深。",
           "syllable": "mean-ing",
           "unit": 5,
           "ipa_source": "youdao",
@@ -3913,8 +3973,8 @@
           "cn": [
             "生肖"
           ],
-          "example_en": "The Chinese zodiac has twelve animals.",
-          "example_cn": "十二生肖有十二种动物。",
+          "example_en": "The Chinese zodiac has twelve animals.\nThe Chinese zodiac has twelve animals.\nMy zodiac is the rat.",
+          "example_cn": "十二生肖有十二种动物。\n十二生肖有十二种动物。\n我属鼠。",
           "syllable": "zo-di-ac",
           "unit": 6,
           "ipa_source": "youdao",
@@ -3932,7 +3992,7 @@
           "audio_us": "media/BJ-6A/audio/zodiac-us.mp3",
           "form": "zodiacs::复数",
           "collocation": "the Chinese zodiac::十二生肖\nin the zodiac::在十二生肖里",
-          "confusable": "zodiac::是十二生肖，不是星座"
+          "confusable": "animal::动物（zodiac 指十二生肖）"
         },
         {
           "id": "BJ-6A-u6-be named after",
@@ -3943,8 +4003,8 @@
           "cn": [
             "以⋯⋯命名"
           ],
-          "example_en": "The year is named after an animal.",
-          "example_cn": "这一年以一种动物命名。",
+          "example_en": "The year is named after an animal.\nThe year is named after an animal.\nHe is named after his grandpa.",
+          "example_cn": "这一年以一种动物命名。\n这一年以一种动物命名。\n他是按爷爷的名字取的名。",
           "syllable": "be named af-ter",
           "unit": 6,
           "ipa_source": "manual",
@@ -3959,7 +4019,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/be_named_after-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/be_named_after-us.mp3"
+          "audio_us": "media/BJ-6A/audio/be_named_after-us.mp3",
+          "collocation": "be named after an animal::以一种动物命名\nbe named after his father::以他父亲的名字命名",
+          "confusable": "name::名字（be named after 是「以……命名」）"
         },
         {
           "id": "BJ-6A-u6-rat",
@@ -3970,8 +4032,8 @@
           "cn": [
             "鼠"
           ],
-          "example_en": "The rat is the first in the zodiac.",
-          "example_cn": "鼠在生肖里排第一。",
+          "example_en": "The rat is the first in the zodiac.\nThe rat is the first in the zodiac.\nA rat runs fast.",
+          "example_cn": "鼠在生肖里排第一。\n鼠在生肖里排第一。\n老鼠跑得快。",
           "syllable": "rat",
           "unit": 6,
           "ipa_source": "youdao",
@@ -3989,7 +4051,7 @@
           "audio_us": "media/BJ-6A/audio/rat-us.mp3",
           "form": "rats::复数",
           "collocation": "a little rat::一只小老鼠\nthe year of the rat::鼠年",
-          "confusable": "rat::比 mouse 大一些"
+          "confusable": "mouse::老鼠（rat 体型更大，生肖里用 rat）"
         },
         {
           "id": "BJ-6A-u6-ox",
@@ -4000,8 +4062,8 @@
           "cn": [
             "牛"
           ],
-          "example_en": "The ox is strong.",
-          "example_cn": "牛很强壮。",
+          "example_en": "The ox is strong.\nThe ox is strong.\nThe farmer works with an ox.",
+          "example_cn": "牛很强壮。\n牛很强壮。\n农民用牛干活。",
           "syllable": "ox",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4019,7 +4081,7 @@
           "audio_us": "media/BJ-6A/audio/ox-us.mp3",
           "form": "oxes::复数",
           "collocation": "a strong ox::一头壮牛\nthe year of the ox::牛年",
-          "confusable": "ox::复数是 oxen"
+          "confusable": "cow::奶牛（ox 是干活的公牛）"
         },
         {
           "id": "BJ-6A-u6-dragon",
@@ -4030,8 +4092,8 @@
           "cn": [
             "龙"
           ],
-          "example_en": "The dragon is a Chinese symbol.",
-          "example_cn": "龙是中国的象征。",
+          "example_en": "The dragon is a Chinese symbol.\nThe dragon is a symbol of China.\nWe see a dragon dance.",
+          "example_cn": "龙是中国的象征。\n龙是中国的象征。\n我们看舞龙。",
           "syllable": "drag-on",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4060,8 +4122,8 @@
           "cn": [
             "蛇"
           ],
-          "example_en": "The snake is long.",
-          "example_cn": "蛇很长。",
+          "example_en": "The snake is long.\nThe snake is long.\nSnakes live in the grass.",
+          "example_cn": "蛇很长。\n蛇很长。\n蛇住在草里。",
           "syllable": "snake",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4090,8 +4152,8 @@
           "cn": [
             "羊"
           ],
-          "example_en": "The goat eats grass.",
-          "example_cn": "羊吃草。",
+          "example_en": "The goat eats grass.\nThe goat eats grass.\nThe goat is white.",
+          "example_cn": "羊吃草。\n羊吃草。\n这只羊是白色的。",
           "syllable": "goat",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4120,8 +4182,8 @@
           "cn": [
             "剪纸"
           ],
-          "example_en": "Paper-cutting is a Chinese art.",
-          "example_cn": "剪纸是中国的艺术。",
+          "example_en": "Paper-cutting is a Chinese art.\nPaper-cutting is a Chinese art.\nWe learn paper-cutting at school.",
+          "example_cn": "剪纸是中国的艺术。\n剪纸是中国的艺术。\n我们在学校学剪纸。",
           "syllable": "pa-per-cut-ting",
           "unit": 6,
           "ipa_source": "manual",
@@ -4150,8 +4212,8 @@
           "cn": [
             "在⋯⋯期间"
           ],
-          "example_en": "We eat moon cakes during the festival.",
-          "example_cn": "节日期间我们吃月饼。",
+          "example_en": "We eat moon cakes during the festival.\nWe eat moon cakes during the festival.\nDon't talk during the film.",
+          "example_cn": "节日期间我们吃月饼。\n节日期间我们吃月饼。\n看电影时别说话。",
           "syllable": "dur-ing",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4180,8 +4242,8 @@
             "查明",
             "发现"
           ],
-          "example_en": "Let's find out the answer.",
-          "example_cn": "我们来查明答案吧。",
+          "example_en": "Let's find out the answer.\nLet's find out the answer.\nI find out why he is late.",
+          "example_cn": "我们来查明答案吧。\n我们来查明答案吧。\n我弄明白了他为什么迟到。",
           "syllable": "find out",
           "unit": 6,
           "ipa_source": "cmu",
@@ -4196,7 +4258,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/find_out-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/find_out-us.mp3"
+          "audio_us": "media/BJ-6A/audio/find_out-us.mp3",
+          "collocation": "find out the answer::找出答案\nfind out the truth::查明真相",
+          "confusable": "find::找到（find out 是查明、弄清楚）"
         },
         {
           "id": "BJ-6A-u6-stamp",
@@ -4207,8 +4271,8 @@
           "cn": [
             "邮票"
           ],
-          "example_en": "I collect stamps.",
-          "example_cn": "我收集邮票。",
+          "example_en": "I collect stamps.\nI collect stamps.\nThis stamp is old.",
+          "example_cn": "我收集邮票。\n我收集邮票。\n这张邮票很旧。",
           "syllable": "stamp",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4238,8 +4302,8 @@
             "一组",
             "一套"
           ],
-          "example_en": "I have a set of stamps.",
-          "example_cn": "我有一套邮票。",
+          "example_en": "I have a set of stamps.\nI have a set of stamps.\nThe set has ten cards.",
+          "example_cn": "我有一套邮票。\n我有一套邮票。\n这套有十张卡片。",
           "syllable": "set",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4269,8 +4333,8 @@
             "赛跑",
             "竞争"
           ],
-          "example_en": "We watch a boat race.",
-          "example_cn": "我们看划船比赛。",
+          "example_en": "We watch a boat race.\nWe watch a boat race.\nHe wins the race.",
+          "example_cn": "我们看划船比赛。\n我们看划船比赛。\n他赢了比赛。",
           "syllable": "race",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4299,8 +4363,8 @@
           "cn": [
             "终点"
           ],
-          "example_en": "He runs to the finish.",
-          "example_cn": "他跑向终点。",
+          "example_en": "He runs to the finish.\nHe runs to the finish.\nThe finish line is near.",
+          "example_cn": "他跑向终点。\n他跑向终点。\n终点线就在前面。",
           "syllable": "fin-ish",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4329,8 +4393,8 @@
           "cn": [
             "获胜者"
           ],
-          "example_en": "She is the winner.",
-          "example_cn": "她是获胜者。",
+          "example_en": "She is the winner.\nShe is the winner.\nThe winner gets a medal.",
+          "example_cn": "她是获胜者。\n她是获胜者。\n获胜者得到一枚奖牌。",
           "syllable": "win-ner",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4348,7 +4412,7 @@
           "audio_us": "media/BJ-6A/audio/winner-us.mp3",
           "form": "winners::复数",
           "collocation": "the winner of the race::赛跑的获胜者\na happy winner::一个开心的获胜者",
-          "confusable": "win::赢（winner 是赢家）"
+          "confusable": "win::赢（winner 是赢的人）"
         },
         {
           "id": "BJ-6A-u6-stone",
@@ -4360,8 +4424,8 @@
             "石头",
             "石块"
           ],
-          "example_en": "The bridge is made of stone.",
-          "example_cn": "这座桥是石头做的。",
+          "example_en": "The bridge is made of stone.\nThe bridge is made of stone.\nI pick up a small stone.",
+          "example_cn": "这座桥是石头做的。\n这座桥是石头做的。\n我捡起一块小石头。",
           "syllable": "stone",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4391,8 +4455,8 @@
             "最后",
             "终于"
           ],
-          "example_en": "Finally, we get home.",
-          "example_cn": "最后我们到家了。",
+          "example_en": "Finally, we get home.\nFinally, we get home.\nHe finally finds his key.",
+          "example_cn": "最后我们到家了。\n最后我们到家了。\n他终于找到了钥匙。",
           "syllable": "fi-nal-ly",
           "unit": 6,
           "ipa_source": "youdao",
@@ -4409,7 +4473,7 @@
           "audio_uk": "media/BJ-6A/audio/finally-uk.mp3",
           "audio_us": "media/BJ-6A/audio/finally-us.mp3",
           "collocation": "finally we won::最后我们赢了\nfinally home::终于到家",
-          "confusable": "final::最后的（finally 是最后）"
+          "confusable": "at last::终于（意思接近）"
         },
         {
           "id": "BJ-6A-u6-fall back",
@@ -4420,8 +4484,8 @@
           "cn": [
             "后退"
           ],
-          "example_en": "Don't fall back.",
-          "example_cn": "不要后退。",
+          "example_en": "Don't fall back.\nDon't fall back in the race.\nHe falls back to let others pass.",
+          "example_cn": "不要后退。\n比赛中不要后退。\n他退后让别人先过。",
           "syllable": "fall back",
           "unit": 6,
           "ipa_source": "cmu",
@@ -4436,7 +4500,9 @@
           ],
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/fall_back-uk.mp3",
-          "audio_us": "media/BJ-6A/audio/fall_back-us.mp3"
+          "audio_us": "media/BJ-6A/audio/fall_back-us.mp3",
+          "collocation": "fall back in the race::比赛落后\nfall back and wait::退回去等",
+          "confusable": "fall over::绊倒（fall back 是后退）"
         }
       ]
     }

@@ -1,0 +1,191 @@
+{
+  "BJ-6A": {
+    "Germany": {
+      "add_example_en": "Germany is in Europe.\nMy pen friend is from Germany.",
+      "add_example_cn": "德国在欧洲。\n我的笔友来自德国。"
+    },
+    "lose": {
+      "add_example_en": "Don't lose your keys.\nI lose my book on the bus.",
+      "add_example_cn": "别把钥匙弄丢了。\n我在公交车上丢了书。",
+      "confusable": "lost::丢了（lose 的过去式）"
+    },
+    "speech": {
+      "add_example_en": "He makes a speech at school.\nHer speech is short and clear.",
+      "add_example_cn": "他在学校做演讲。\n她的演讲又短又清楚。",
+      "confusable": "speak::说话（speech 是演讲）"
+    },
+    "dress": {
+      "add_example_en": "She dresses her little sister.\nHe dresses quickly in the morning.",
+      "add_example_cn": "她给妹妹穿衣。\n他早上穿衣服很快。",
+      "confusable": "dress::连衣裙（名词意指裙子，动词是穿衣）"
+    },
+    "a pair of": {
+      "collocation": "a pair of shoes::一双鞋\na pair of glasses::一副眼镜",
+      "confusable": "pair::一双（a pair of 后接复数名词）",
+      "add_example_en": "I want a pair of new shoes.\nShe buys a pair of glasses.",
+      "add_example_cn": "我想要一双新鞋。\n她买了一副眼镜。"
+    },
+    "reuse": {
+      "add_example_en": "We reuse old bottles.\nI reuse my plastic bag.",
+      "add_example_cn": "我们重复利用旧瓶子。\n我重复使用塑料袋。",
+      "confusable": "recycle::回收再加工（reuse 是直接用第二次）"
+    },
+    "cut down on": {
+      "collocation": "cut down on water::减少用水\ncut down on sugar::少吃糖",
+      "confusable": "cut down::砍倒（cut down on 是减少用量）",
+      "add_example_en": "We should cut down on water.\nPlease cut down on sweets.",
+      "add_example_cn": "我们应该减少用水。\n请少吃点甜食。"
+    },
+    "in need": {
+      "collocation": "people in need::有需要的人\nhelp those in need::帮助有困难的人",
+      "confusable": "need::需要（in need 指处在需要帮助的境地）",
+      "add_example_en": "We help people in need.\nThe food goes to kids in need.",
+      "add_example_cn": "我们帮助有需要的人。\n这些食物送给需要帮助的孩子。"
+    },
+    "useless": {
+      "add_example_en": "This old box is useless.\nThe broken pen is useless.",
+      "add_example_cn": "这个旧盒子没用了。\n这支坏笔不能用了。",
+      "confusable": "useful::有用的（useless 的反面）"
+    },
+    "make use of": {
+      "collocation": "make use of old paper::利用旧纸\nmake use of free time::利用空闲时间",
+      "confusable": "use::使用（make use of 强调把东西用起来）",
+      "add_example_en": "We make use of old paper.\nMake good use of your time.",
+      "add_example_cn": "我们利用旧纸张。\n好好利用你的时间。"
+    },
+    "health": {
+      "add_example_en": "Good food is good for health.\nHealth is more important than money.",
+      "add_example_cn": "好食物有益健康。\n健康比金钱更重要。",
+      "confusable": "healthy::健康的（health 是名词）"
+    },
+    "wrong": {
+      "add_example_en": "My bike is wrong.\nThere is something wrong with the clock.",
+      "add_example_cn": "我的自行车出了问题。\n这个钟有点毛病。",
+      "confusable": "right::对的（wrong 的反面）"
+    },
+    "environment": {
+      "add_example_en": "We must protect the environment.\nThe environment here is clean.",
+      "add_example_cn": "我们必须保护环境。\n这里的环境很干净。"
+    },
+    "police": {
+      "add_example_en": "The police help us.\nCall the police at once.",
+      "add_example_cn": "警察帮助我们。\n赶紧报警。"
+    },
+    "keep ... away": {
+      "collocation": "keep kids away from fire::让孩子远离火\nkeep the flies away::把苍蝇赶开",
+      "confusable": "keep in touch::保持联系（keep away 是让保持距离）",
+      "add_example_en": "Keep the kids away from fire.\nKeep the dog away from the food.",
+      "add_example_cn": "让孩子远离火。\n别让狗靠近食物。"
+    },
+    "heat": {
+      "add_example_en": "The heat of the sun is strong.\nTurn down the heat, please.",
+      "add_example_cn": "太阳的热量很强。\n请把火关小一点。",
+      "confusable": "hot::热的（heat 是名词）"
+    },
+    "glow": {
+      "add_example_en": "The stars glow at night.\nThe lamp glows softly.",
+      "add_example_cn": "星星在夜里发光。\n灯发出柔和的光。"
+    },
+    "spacesuit": {
+      "add_example_en": "The astronaut wears a spacesuit.\nA spacesuit is heavy.",
+      "add_example_cn": "宇航员穿着宇航服。\n宇航服很重。",
+      "confusable": "suit::套装（spacesuit 是太空服）"
+    },
+    "mask": {
+      "add_example_en": "Wear a mask in the hospital.\nMy mask is white.",
+      "add_example_cn": "在医院要戴口罩。\n我的口罩是白色的。"
+    },
+    "mean": {
+      "add_example_en": "What does this word mean?\nI don't mean that.",
+      "add_example_cn": "这个词是什么意思？\n我不是那个意思。"
+    },
+    "meaning": {
+      "add_example_en": "What is the meaning of this word?\nThe poem has a deep meaning.",
+      "add_example_cn": "这个词是什么意思？\n这首诗含义很深。",
+      "confusable": "mean::意思是（meaning 是名词）"
+    },
+    "zodiac": {
+      "add_example_en": "The Chinese zodiac has twelve animals.\nMy zodiac is the rat.",
+      "add_example_cn": "十二生肖有十二种动物。\n我属鼠。",
+      "confusable": "animal::动物（zodiac 指十二生肖）"
+    },
+    "be named after": {
+      "collocation": "be named after an animal::以一种动物命名\nbe named after his father::以他父亲的名字命名",
+      "confusable": "name::名字（be named after 是「以……命名」）",
+      "add_example_en": "The year is named after an animal.\nHe is named after his grandpa.",
+      "add_example_cn": "这一年以一种动物命名。\n他是按爷爷的名字取的名。"
+    },
+    "rat": {
+      "add_example_en": "The rat is the first in the zodiac.\nA rat runs fast.",
+      "add_example_cn": "鼠在生肖里排第一。\n老鼠跑得快。",
+      "confusable": "mouse::老鼠（rat 体型更大，生肖里用 rat）"
+    },
+    "ox": {
+      "add_example_en": "The ox is strong.\nThe farmer works with an ox.",
+      "add_example_cn": "牛很强壮。\n农民用牛干活。",
+      "confusable": "cow::奶牛（ox 是干活的公牛）"
+    },
+    "dragon": {
+      "add_example_en": "The dragon is a symbol of China.\nWe see a dragon dance.",
+      "add_example_cn": "龙是中国的象征。\n我们看舞龙。"
+    },
+    "snake": {
+      "add_example_en": "The snake is long.\nSnakes live in the grass.",
+      "add_example_cn": "蛇很长。\n蛇住在草里。"
+    },
+    "goat": {
+      "add_example_en": "The goat eats grass.\nThe goat is white.",
+      "add_example_cn": "羊吃草。\n这只羊是白色的。"
+    },
+    "paper-cutting": {
+      "add_example_en": "Paper-cutting is a Chinese art.\nWe learn paper-cutting at school.",
+      "add_example_cn": "剪纸是中国的艺术。\n我们在学校学剪纸。"
+    },
+    "during": {
+      "add_example_en": "We eat moon cakes during the festival.\nDon't talk during the film.",
+      "add_example_cn": "节日期间我们吃月饼。\n看电影时别说话。"
+    },
+    "find out": {
+      "collocation": "find out the answer::找出答案\nfind out the truth::查明真相",
+      "confusable": "find::找到（find out 是查明、弄清楚）",
+      "add_example_en": "Let's find out the answer.\nI find out why he is late.",
+      "add_example_cn": "我们来查明答案吧。\n我弄明白了他为什么迟到。"
+    },
+    "stamp": {
+      "add_example_en": "I collect stamps.\nThis stamp is old.",
+      "add_example_cn": "我收集邮票。\n这张邮票很旧。"
+    },
+    "set": {
+      "add_example_en": "I have a set of stamps.\nThe set has ten cards.",
+      "add_example_cn": "我有一套邮票。\n这套有十张卡片。"
+    },
+    "race": {
+      "add_example_en": "We watch a boat race.\nHe wins the race.",
+      "add_example_cn": "我们看划船比赛。\n他赢了比赛。"
+    },
+    "finish": {
+      "add_example_en": "He runs to the finish.\nThe finish line is near.",
+      "add_example_cn": "他跑向终点。\n终点线就在前面。"
+    },
+    "winner": {
+      "add_example_en": "She is the winner.\nThe winner gets a medal.",
+      "add_example_cn": "她是获胜者。\n获胜者得到一枚奖牌。",
+      "confusable": "win::赢（winner 是赢的人）"
+    },
+    "stone": {
+      "add_example_en": "The bridge is made of stone.\nI pick up a small stone.",
+      "add_example_cn": "这座桥是石头做的。\n我捡起一块小石头。"
+    },
+    "finally": {
+      "add_example_en": "Finally, we get home.\nHe finally finds his key.",
+      "add_example_cn": "最后我们到家了。\n他终于找到了钥匙。",
+      "confusable": "at last::终于（意思接近）"
+    },
+    "fall back": {
+      "collocation": "fall back in the race::比赛落后\nfall back and wait::退回去等",
+      "confusable": "fall over::绊倒（fall back 是后退）",
+      "add_example_en": "Don't fall back in the race.\nHe falls back to let others pass.",
+      "add_example_cn": "比赛中不要后退。\n他退后让别人先过。"
+    }
+  }
+}

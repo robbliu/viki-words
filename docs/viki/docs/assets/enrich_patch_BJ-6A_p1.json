@@ -1,0 +1,286 @@
+{
+  "BJ-6A": {
+    "northeast": {
+      "add_example_en": "Harbin is in the northeast of China.\nThe wind comes from the northeast.",
+      "add_example_cn": "哈尔滨在中国东北。\n风从东北方向吹来。"
+    },
+    "beach": {
+      "add_example_en": "The beach is near the sea.\nWe play ball on the beach.",
+      "add_example_cn": "海滩离海很近。\n我们在海滩上打球。"
+    },
+    "wonderful": {
+      "add_example_en": "What a wonderful day!\nThe show is wonderful.",
+      "add_example_cn": "多么美好的一天！\n这场演出棒极了。"
+    },
+    "meaningful": {
+      "add_example_en": "It is a meaningful book.\nWe have a meaningful talk.",
+      "add_example_cn": "这是一本有意义的书。\n我们进行了一次有意义的谈话。"
+    },
+    "National Library of China": {
+      "collocation": "visit the National Library of China::参观中国国家图书馆\nread in the National Library of China::在中国国家图书馆看书",
+      "confusable": "library::图书馆（这是中国国家图书馆的专名）",
+      "add_example_en": "The National Library of China is in Beijing.\nWe read books in the National Library of China.",
+      "add_example_cn": "中国国家图书馆在北京。\n我们在中国国家图书馆看书。"
+    },
+    "on foot": {
+      "collocation": "go to school on foot::步行上学\ngo there on foot::走路去那里",
+      "confusable": "by bus::坐公交车（on foot 是走路）",
+      "add_example_en": "We go to the park on foot.\nMy school is near, so I go on foot.",
+      "add_example_cn": "我们走路去公园。\n学校离得近，所以我走路上学。"
+    },
+    "China Science and Technology Museum": {
+      "collocation": "visit China Science and Technology Museum::参观中国科学技术馆\na show in China Science and Technology Museum::中国科学技术馆里的展览",
+      "confusable": "museum::博物馆（这是科技馆的专名，不是博物馆）",
+      "add_example_en": "China Science and Technology Museum is fun.\nWe see robots in China Science and Technology Museum.",
+      "add_example_cn": "中国科学技术馆很好玩。\n我们在这里看到机器人。"
+    },
+    "far from": {
+      "collocation": "far from home::离家很远\nfar from the city::离城区很远",
+      "confusable": "near::近（far from 的反面）",
+      "add_example_en": "The zoo is far from my home.\nThe school is far from here.",
+      "add_example_cn": "动物园离我家很远。\n学校离这里很远。"
+    },
+    "baby": {
+      "add_example_en": "The baby is sleeping.\nShe has a baby brother.",
+      "add_example_cn": "宝宝在睡觉。\n她有个小弟弟。",
+      "confusable": "child::孩子（baby 指很小的婴儿）"
+    },
+    "chick": {
+      "add_example_en": "The chick follows its mother.\nThe chick is very small.",
+      "add_example_cn": "小鸡跟着妈妈。\n这只小鸡非常小。",
+      "confusable": "chicken::鸡（chick 是小鸡）"
+    },
+    "sometimes": {
+      "add_example_en": "Sometimes I walk to school.\nHe sometimes plays chess.",
+      "add_example_cn": "有时我走路上学。\n他有时下棋。",
+      "confusable": "always::总是（sometimes 是偶尔）"
+    },
+    "go fishing": {
+      "collocation": "go fishing by the lake::在湖边钓鱼\ngo fishing with Dad::跟爸爸去钓鱼",
+      "confusable": "go swimming::去游泳（go fishing 是去钓鱼）",
+      "add_example_en": "My grandpa likes to go fishing.\nWe go fishing on Sunday.",
+      "add_example_cn": "我爷爷喜欢去钓鱼。\n我们星期天去钓鱼。"
+    },
+    "daytime": {
+      "add_example_en": "Owls sleep in the daytime.\nThe museum is open in the daytime.",
+      "add_example_cn": "猫头鹰白天睡觉。\n博物馆白天开放。",
+      "confusable": "night::夜晚（daytime 的反面）"
+    },
+    "university": {
+      "add_example_en": "The university is near the park.\nMy brother studies at a university.",
+      "add_example_cn": "这所大学在公园附近。\n我哥哥在一所大学读书。"
+    },
+    "Toronto": {
+      "add_example_en": "Toronto is in Canada.\nMy uncle lives in Toronto.",
+      "add_example_cn": "多伦多在加拿大。\n我叔叔住在多伦多。"
+    },
+    "Ottawa": {
+      "add_example_en": "Ottawa is a beautiful city.\nOttawa is not very big.",
+      "add_example_cn": "渥太华是座美丽的城市。\n渥太华不算很大的城市。"
+    },
+    "hospital": {
+      "add_example_en": "My mum works in a hospital.\nThe hospital is new.",
+      "add_example_cn": "我妈妈在一家医院工作。\n这家医院是新的。"
+    },
+    "move": {
+      "add_example_en": "The dog moves its tail.\nPlease move your chair a little.",
+      "add_example_cn": "狗摇着尾巴。\n请把椅子挪一挪。"
+    },
+    "head": {
+      "add_example_en": "Put the hat on your head.\nHe nods his head.",
+      "add_example_cn": "把帽子戴在头上。\n他点了点头。"
+    },
+    "helmet": {
+      "add_example_en": "Wear a helmet when you ride.\nMy helmet is blue.",
+      "add_example_cn": "骑车时要戴头盔。\n我的头盔是蓝色的。"
+    },
+    "follow": {
+      "add_example_en": "Follow the rules in the lab.\nFollow me, please.",
+      "add_example_cn": "在实验室里要遵守规章。\n请跟我走。",
+      "confusable": "following::接下来的（follow 是跟着走）"
+    },
+    "safety": {
+      "add_example_en": "Safety comes first.\nWe learn road safety at school.",
+      "add_example_cn": "安全第一。\n我们在学校学交通安全。",
+      "confusable": "safe::安全的（safety 是安全这件事）"
+    },
+    "rule": {
+      "add_example_en": "Follow the school rules.\nThere is a new rule here.",
+      "add_example_cn": "遵守校规。\n这里有一条新规定。"
+    },
+    "stomachache": {
+      "add_example_en": "He has a stomachache.\nI get a stomachache after eating too much.",
+      "add_example_cn": "他胃疼。\n吃多了我就胃疼。",
+      "confusable": "stomach::胃（stomachache 是胃痛）"
+    },
+    "touch": {
+      "add_example_en": "Don't touch the hot pot.\nThe cat touches my hand.",
+      "add_example_cn": "别碰烫的锅。\n猫碰了碰我的手。"
+    },
+    "bowl": {
+      "add_example_en": "The bowl is full of rice.\nWash the bowl after dinner.",
+      "add_example_cn": "碗里装满了米饭。\n晚饭后洗碗。"
+    },
+    "advice": {
+      "add_example_en": "Thanks for your advice.\nMy teacher gives me good advice.",
+      "add_example_cn": "谢谢你的建议。\n老师给了我很好的建议。",
+      "confusable": "advise::建议（advice 是名词，advise 是动词）"
+    },
+    "too much": {
+      "collocation": "eat too much::吃太多\ntoo much water::太多水",
+      "confusable": "too many::太多（too many 后接可数名词复数）",
+      "add_example_en": "Don't eat too much candy.\nHe plays too much on the phone.",
+      "add_example_cn": "不要吃太多糖果。\n他玩手机玩得太多。"
+    },
+    "right after": {
+      "collocation": "right after dinner::一吃完饭\nright after school::一放学",
+      "confusable": "after::之后（right after 强调「马上就」）",
+      "add_example_en": "Wash your hands right after dinner.\nHe goes home right after class.",
+      "add_example_cn": "吃完饭立刻洗手。\n他一上完课就回家。"
+    },
+    "those": {
+      "pos": "pron.",
+      "add_example_en": "Those are my shoes.\nI like those pictures.",
+      "add_example_cn": "那些是我的鞋。\n我喜欢那些图画。",
+      "confusable": "these::这些（those 指较远的）"
+    },
+    "fire": {
+      "add_example_en": "Don't play with fire.\nThe fire is very hot.",
+      "add_example_cn": "不要玩火。\n火很热。"
+    },
+    "turn into": {
+      "collocation": "turn into ice::变成冰\nturn into water::变成水",
+      "confusable": "turn on::打开（turn into 是变成）",
+      "add_example_en": "Water can turn into ice.\nThe chick turns into a big chicken.",
+      "add_example_cn": "水能变成冰。\n小鸡会长成大鸡。"
+    },
+    "candle": {
+      "add_example_en": "Light the candle, please.\nThere are ten candles on the cake.",
+      "add_example_cn": "请把蜡烛点上。\n蛋糕上有十支蜡烛。"
+    },
+    "danger": {
+      "add_example_en": "Fire is a danger to us all.\nThe sign says danger.",
+      "add_example_cn": "火对我们大家都很危险。\n牌子上写着「危险」。",
+      "confusable": "dangerous::危险的（danger 是危险这件事）"
+    },
+    "talk": {
+      "add_example_en": "Let's talk about the trip.\nDon't talk in class.",
+      "add_example_cn": "我们聊聊这次旅行。\n上课不要讲话。"
+    },
+    "exit": {
+      "add_example_en": "The exit is on the left.\nRun to the exit quickly.",
+      "add_example_cn": "出口在左边。\n快跑到出口。",
+      "confusable": "entrance::入口（exit 的反面）"
+    },
+    "right away": {
+      "collocation": "call 119 right away::立刻打 119\nleave right away::马上离开",
+      "confusable": "right after::之后马上（right away 是「现在就」）",
+      "add_example_en": "Call 119 right away.\nPlease come here right away.",
+      "add_example_cn": "立刻拨打 119。\n请马上来这里。"
+    },
+    "cover": {
+      "add_example_en": "Cover your mouth when you cough.\nSnow covers the hill.",
+      "add_example_cn": "咳嗽时捂住嘴。\n雪覆盖了小山。"
+    },
+    "lift": {
+      "add_example_en": "Don't use the lift in a fire.\nThe lift is broken today.",
+      "add_example_cn": "火灾时不要用电梯。\n今天电梯坏了。",
+      "confusable": "elevator::电梯（lift 是英式说法）"
+    },
+    "firefighter": {
+      "add_example_en": "The firefighter saves the cat.\nFirefighters are brave.",
+      "add_example_cn": "消防员救了那只猫。\n消防员很勇敢。"
+    },
+    "put out": {
+      "collocation": "put out the fire::把火扑灭\nput out a candle::吹灭蜡烛",
+      "confusable": "put on::穿上（put out 是扑灭、熄灭）",
+      "add_example_en": "Firefighters put out the fire.\nShe puts out the candle.",
+      "add_example_cn": "消防员把火扑灭。\n她把蜡烛吹灭了。"
+    },
+    "blow": {
+      "add_example_en": "Blow your nose, please.\nThe wind blows hard.",
+      "add_example_cn": "请擤一下鼻子。\n风刮得很猛。"
+    },
+    "or": {
+      "add_example_en": "Do you like tea or water?\nHurry up, or we will be late.",
+      "add_example_cn": "你喜欢茶还是水？\n快点，不然我们要迟到了。"
+    },
+    "cup": {
+      "add_example_en": "I want a cup of tea.\nThe cup is on the table.",
+      "add_example_cn": "我想要一杯茶。\n杯子在桌上。",
+      "confusable": "glass::玻璃杯（cup 多指带把的茶杯）"
+    },
+    "stranger": {
+      "add_example_en": "Don't talk to a stranger.\nA stranger asks me the way.",
+      "add_example_cn": "不要和陌生人说话。\n一个陌生人向我问路。",
+      "confusable": "strange::奇怪的（stranger 是陌生人）"
+    },
+    "body": {
+      "add_example_en": "My body is strong.\nWash your body every day.",
+      "add_example_cn": "我的身体很强壮。\n每天要洗澡。"
+    },
+    "someone": {
+      "add_example_en": "Someone is at the door.\nSomeone helps me with my bag.",
+      "add_example_cn": "有人在门口。\n有人帮我拎包。",
+      "confusable": "anyone::任何人（someone 指不确定的某个人，多用于肯定句）"
+    },
+    "reason": {
+      "add_example_en": "Tell me the reason, please.\nThis is the reason for his joy.",
+      "add_example_cn": "请告诉我理由。\n这就是他高兴的原因。"
+    },
+    "uncomfortable": {
+      "add_example_en": "I feel uncomfortable here.\nThis chair is uncomfortable.",
+      "add_example_cn": "我在这里觉得不自在。\n这把椅子不舒服。",
+      "confusable": "comfortable::舒服的（uncomfortable 的反面）"
+    },
+    "secret": {
+      "add_example_en": "This is a secret between us.\nPlease keep the secret.",
+      "add_example_cn": "这是我们俩的秘密。\n请保守这个秘密。"
+    },
+    "keep in touch": {
+      "collocation": "keep in touch with friends::和朋友保持联系\nkeep in touch by phone::用电话保持联系",
+      "confusable": "get in touch::联系上（keep in touch 是一直保持）",
+      "add_example_en": "We keep in touch by phone.\nLet's keep in touch after school.",
+      "add_example_cn": "我们用电话保持联系。\n毕业后我们保持联系吧。"
+    },
+    "platform": {
+      "add_example_en": "The train is at platform 3.\nThis platform helps us learn online.",
+      "add_example_cn": "火车在三号站台。\n这个平台帮我们在线学习。"
+    },
+    "for example": {
+      "collocation": "for example, we can ...::例如，我们可以……",
+      "confusable": "such as::比如（for example 后面常接完整句子）",
+      "add_example_en": "For example, we can learn online.\nMany fruits, for example apples, are sweet.",
+      "add_example_cn": "例如，我们可以在线学习。\n很多水果，比如苹果，是甜的。"
+    },
+    "as before": {
+      "collocation": "as before, ...::和以前一样\nwork as before::照旧干活",
+      "confusable": "as usual::像平常一样（意思接近）",
+      "add_example_en": "The city looks as before.\nHe goes to work as before.",
+      "add_example_cn": "这座城市和以前一样。\n他照旧去上班。"
+    },
+    "educator": {
+      "add_example_en": "Confucius was a great educator.\nThe educator loves his students.",
+      "add_example_cn": "孔子是一位伟大的教育家。\n这位教育家爱他的学生。",
+      "confusable": "education::教育（educator 是搞教育的人）"
+    },
+    "worth": {
+      "add_example_en": "The book is worth reading.\nIt is worth a try.",
+      "add_example_cn": "这本书值得一读。\n这个值得一试。"
+    },
+    "inventor": {
+      "add_example_en": "Edison was a great inventor.\nThe inventor made a new machine.",
+      "add_example_cn": "爱迪生是位伟大的发明家。\n这位发明家做了一台新机器。",
+      "confusable": "invention::发明（inventor 是发明的人）"
+    },
+    "outdoors": {
+      "add_example_en": "We play outdoors after school.\nIt is cold outdoors today.",
+      "add_example_cn": "放学后我们在户外玩。\n今天外面很冷。",
+      "confusable": "indoors::在室内（outdoors 的反面）"
+    },
+    "uniform": {
+      "add_example_en": "We wear school uniforms.\nThe uniform is blue and white.",
+      "add_example_cn": "我们穿校服。\n校服是蓝白两色。"
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "BJ-6A": {
+    "technology": {
+      "add_example_en": "Technology changes our life.\nModern technology is fast.",
+      "add_example_cn": "科技改变我们的生活。\n现代科技发展很快。"
+    },
+    "tradition": {
+      "add_example_en": "It is a Chinese tradition.\nWe keep this tradition at home.",
+      "add_example_cn": "这是中国的传统。\n我们在家里保留这个传统。",
+      "confusable": "traditional::传统的（tradition 是名词）"
+    },
+    "collect": {
+      "add_example_en": "I collect stamps.\nHe collects old coins.",
+      "add_example_cn": "我收集邮票。\n他收集旧硬币。",
+      "confusable": "collection::收藏（collect 是去收集的动作）"
+    },
+    "in the past": {
+      "collocation": "in the past, people ...::过去，人们……\nin the past ten years::在过去十年里",
+      "confusable": "in the future::在未来（in the past 指过去）",
+      "add_example_en": "In the past, people wrote letters.\nIn the past, our school was small.",
+      "add_example_cn": "过去人们写信。\n过去我们学校很小。"
+    },
+    "change": {
+      "add_example_en": "Our life changes a lot.\nThe weather changes in spring.",
+      "add_example_cn": "我们的生活变化很大。\n春天天气会变。"
+    },
+    "communication": {
+      "add_example_en": "Communication is easy now.\nGood communication makes friends.",
+      "add_example_cn": "现在交流很方便。\n好好沟通能交到朋友。",
+      "confusable": "communicate::交流（communication 是名词）"
+    },
+    "anytime": {
+      "add_example_en": "You can call me anytime.\nAnytime is fine for me.",
+      "add_example_cn": "你随时可以给我打电话。\n任何时候对我都行。"
+    },
+    "anywhere": {
+      "add_example_en": "We can talk anywhere.\nI can't find my pen anywhere.",
+      "add_example_cn": "我们到处都能聊天。\n我哪儿都找不到我的笔。"
+    },
+    "reach": {
+      "add_example_en": "You can reach me by email.\nI can't reach the top shelf.",
+      "add_example_cn": "你可以用邮件联系到我。\n我够不到最上面的架子。"
+    },
+    "Smart Education of China": {
+      "collocation": "learn on Smart Education of China::在国家智慧教育平台上学习",
+      "confusable": "platform::平台（这是国家智慧教育平台的专名）",
+      "add_example_en": "We study on Smart Education of China.\nSmart Education of China has many lessons.",
+      "add_example_cn": "我们在国家智慧教育平台上学习。\n国家智慧教育平台有很多课。"
+    },
+    "VR": {
+      "pos": "n.",
+      "add_example_en": "We learn with VR.\nVR makes lessons fun.",
+      "add_example_cn": "我们用虚拟现实学习。\n虚拟现实让课程更有趣。",
+      "confusable": "VR goggles::VR 眼镜（VR 是虚拟现实技术）"
+    },
+    "Finland": {
+      "add_example_en": "Finland is a small country.\nFinland is in the north of Europe.",
+      "add_example_cn": "芬兰是个小国。\n芬兰在欧洲北部。"
+    },
+    "railway": {
+      "add_example_en": "The railway is very long.\nWe take the railway to the city.",
+      "add_example_cn": "这条铁路很长。\n我们坐火车去城里。",
+      "confusable": "railroad::铁路（美式说法）"
+    },
+    "connect": {
+      "add_example_en": "The railway connects two cities.\nThis road connects the school and the park.",
+      "add_example_cn": "这条铁路连接两座城市。\n这条路连着学校和公园。"
+    },
+    "go into service": {
+      "collocation": "go into service next year::明年投入使用\ngo into service in May::五月开始运行",
+      "confusable": "at your service::为您服务（go into service 是投入运行）",
+      "add_example_en": "The new train goes into service.\nThe railway goes into service next month.",
+      "add_example_cn": "这列新火车开始运行。\n这条铁路下个月投入使用。"
+    },
+    "think": {
+      "add_example_en": "I think it is a good idea.\nWhat do you think of the book?",
+      "add_example_cn": "我认为这是个好主意。\n你觉得这本书怎么样？"
+    },
+    "build": {
+      "add_example_en": "They build a new bridge.\nWe build a sand castle.",
+      "add_example_cn": "他们建造一座新桥。\n我们堆一座沙堡。"
+    },
+    "BeiDou Navigation Satellite System": {
+      "collocation": "use BeiDou Navigation Satellite System::使用北斗卫星导航系统",
+      "confusable": "satellite::卫星（北斗是卫星导航系统）",
+      "add_example_en": "BeiDou Navigation Satellite System helps us find the way.\nMany cars use BeiDou Navigation Satellite System.",
+      "add_example_cn": "北斗卫星导航系统帮我们找到方向。\n很多车用北斗卫星导航系统。"
+    },
+    "Earth": {
+      "add_example_en": "Earth is our home.\nWe must take care of Earth.",
+      "add_example_cn": "地球是我们的家。\n我们必须爱护地球。"
+    },
+    "satellite": {
+      "add_example_en": "The satellite flies around Earth.\nThere are many satellites in space.",
+      "add_example_cn": "卫星绕着地球飞。\n太空里有很多卫星。"
+    },
+    "machine": {
+      "add_example_en": "The machine is big and heavy.\nThis machine helps farmers.",
+      "add_example_cn": "这台机器又大又重。\n这台机器帮了农民不少忙。"
+    },
+    "collection": {
+      "add_example_en": "This is his stamp collection.\nShe has a big collection of books.",
+      "add_example_cn": "这是他的邮票收藏。\n她收藏了很多书。"
+    },
+    "role model": {
+      "collocation": "be a role model to kids::成为孩子的榜样\nmy role model::我的榜样",
+      "confusable": "model::模型（role model 指值得学的人）",
+      "add_example_en": "My teacher is my role model.\nHe is a role model to all of us.",
+      "add_example_cn": "我的老师是我的榜样。\n他是我们大家的榜样。"
+    },
+    "musician": {
+      "add_example_en": "He is a famous musician.\nThe musician plays the piano well.",
+      "add_example_cn": "他是位著名的音乐家。\n这位音乐家钢琴弹得很好。",
+      "confusable": "music::音乐（musician 是搞音乐的人）"
+    },
+    "March of the Volunteers": {
+      "collocation": "sing March of the Volunteers::唱义勇军进行曲",
+      "confusable": "national anthem::国歌（这首歌就是中国国歌）",
+      "add_example_en": "We sing March of the Volunteers on Monday.\nEveryone knows March of the Volunteers.",
+      "add_example_cn": "我们星期一唱义勇军进行曲。\n人人都会唱义勇军进行曲。"
+    },
+    "national anthem": {
+      "collocation": "sing the national anthem::唱国歌\nstand up for the national anthem::奏国歌时起立",
+      "confusable": "March of the Volunteers::义勇军进行曲（中国国歌）",
+      "add_example_en": "We sing the national anthem at school.\nPlease stand up for the national anthem.",
+      "add_example_cn": "我们在学校唱国歌。\n奏国歌请起立。"
+    },
+    "person": {
+      "add_example_en": "He is a kind person.\nThree persons are in the room.",
+      "add_example_cn": "他是个善良的人。\n房间里有三个人。"
+    },
+    "education": {
+      "add_example_en": "Education is very important.\nShe gets a good education.",
+      "add_example_cn": "教育很重要。\n她受到良好的教育。"
+    },
+    "reader": {
+      "add_example_en": "Readers like this book.\nHe is a slow reader.",
+      "add_example_cn": "读者们喜欢这本书。\n他读书不快。",
+      "confusable": "read::读（reader 是读书的人）"
+    },
+    "Denmark": {
+      "add_example_en": "Denmark is a small country in Europe.\nThe little mermaid is in Denmark.",
+      "add_example_cn": "丹麦是欧洲的小国。\n小小美人鱼在丹麦。"
+    },
+    "friendly": {
+      "add_example_en": "The people here are friendly.\nShe gives me a friendly smile.",
+      "add_example_cn": "这里的人很友好。\n她朝我友好地笑了笑。",
+      "confusable": "friend::朋友（friendly 是友好的）"
+    },
+    "sugar pill": {
+      "collocation": "take a sugar pill::吃糖丸\nsugar pills for kids::给孩子的糖丸",
+      "confusable": "pill::药丸（sugar pill 是做成糖丸样子的疫苗）",
+      "add_example_en": "The sugar pill is sweet.\nKids take the sugar pill to stay well.",
+      "add_example_cn": "糖丸是甜的。\n孩子们吃糖丸以防生病。"
+    },
+    "develop": {
+      "add_example_en": "Scientists develop a new medicine.\nThe city develops very fast.",
+      "add_example_cn": "科学家研发一种新药。\n这座城市发展得很快。",
+      "confusable": "development::发展（develop 是动词）"
+    },
+    "polio": {
+      "add_example_en": "Polio is a serious disease.\nVaccines can stop polio.",
+      "add_example_cn": "脊髓灰质炎是一种严重的病。\n疫苗能阻止脊髓灰质炎。",
+      "confusable": "disease::疾病（polio 是具体的一种病）"
+    },
+    "spread": {
+      "add_example_en": "The disease spreads fast.\nDon't spread the news everywhere.",
+      "add_example_cn": "这种病传播得很快。\n别到处传这个消息。"
+    },
+    "vaccine": {
+      "add_example_en": "The vaccine protects children.\nHe gets a vaccine today.",
+      "add_example_cn": "疫苗保护儿童。\n他今天打了疫苗。"
+    },
+    "even": {
+      "add_example_en": "Even a child knows it.\nHe is even taller than his dad.",
+      "add_example_cn": "连孩子都知道这个。\n他甚至比他爸爸还高。"
+    },
+    "December": {
+      "add_example_en": "December is very cold.\nChristmas is in December.",
+      "add_example_cn": "十二月很冷。\n圣诞节在十二月。"
+    },
+    "million": {
+      "add_example_en": "Millions of people use it.\nThere are a million stars in the sky.",
+      "add_example_cn": "数百万人使用它。\n天上有上百万颗星星。"
+    },
+    "save ... from": {
+      "collocation": "save kids from polio::让孩子免于小儿麻痹症\nsave him from danger::把他从危险中救出",
+      "confusable": "save::节省（save A from B 是从 B 里救出 A）",
+      "add_example_en": "The vaccine saves children from polio.\nThe firefighter saves the boy from the fire.",
+      "add_example_cn": "疫苗使儿童免于小儿麻痹症。\n消防员把这个男孩从火里救出来。"
+    },
+    "WHO": {
+      "pos": "n.",
+      "add_example_en": "WHO helps people all over the world.\nWHO works on health problems.",
+      "add_example_cn": "世界卫生组织帮助全世界的人。\n世界卫生组织处理健康问题。"
+    },
+    "up to": {
+      "collocation": "up to ten years::长达十年\nup to now::直到现在",
+      "confusable": "until::直到（up to 常接数量或时间上限）",
+      "add_example_en": "The work takes up to ten years.\nUp to fifty kids join the game.",
+      "add_example_cn": "这项工作要花十年之久。\n最多五十个孩子参加这个游戏。"
+    },
+    "movable-type printing": {
+      "collocation": "movable-type printing from China::中国的活字印刷术",
+      "confusable": "printing::印刷（movable-type printing 指活字印刷）",
+      "add_example_en": "Movable-type printing is a Chinese invention.\nMovable-type printing changed the world.",
+      "add_example_cn": "活字印刷术是中国的发明。\n活字印刷术改变了世界。"
+    },
+    "invention": {
+      "add_example_en": "Paper is a great invention.\nThe phone is a useful invention.",
+      "add_example_cn": "纸是伟大的发明。\n电话是有用的发明。"
+    },
+    "knowledge": {
+      "add_example_en": "Books give us knowledge.\nHe has a lot of knowledge about stars.",
+      "add_example_cn": "书给我们知识。\n他对星星知道得很多。",
+      "confusable": "know::知道（knowledge 是名词，不可数）"
+    },
+    "light bulb": {
+      "collocation": "turn on the light bulb::开灯\nan old light bulb::一个旧灯泡",
+      "confusable": "lamp::台灯（light bulb 是灯泡）",
+      "add_example_en": "The light bulb is bright.\nThe light bulb is broken.",
+      "add_example_cn": "电灯泡很亮。\n灯泡坏了。"
+    },
+    "experiment": {
+      "add_example_en": "We do an experiment in class.\nThe experiment is easy.",
+      "add_example_cn": "我们在课上做实验。\n这个实验很容易。"
+    },
+    "poet": {
+      "add_example_en": "Li Bai is a famous poet.\nThe poet writes about the moon.",
+      "add_example_cn": "李白是位著名的诗人。\n这位诗人写月亮。",
+      "confusable": "poem::诗（poet 是写诗的人）"
+    },
+    "friendship": {
+      "add_example_en": "Our friendship is deep.\nFriendship makes us happy.",
+      "add_example_cn": "我们的友谊很深。\n友谊让我们快乐。",
+      "confusable": "friend::朋友（friendship 是友谊）"
+    },
+    "recite": {
+      "add_example_en": "I can recite this poem.\nShe recites the text every morning.",
+      "add_example_cn": "我能背诵这首诗。\n她每天早上背课文。"
+    }
+  }
+}
