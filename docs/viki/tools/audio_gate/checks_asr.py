@@ -568,6 +568,13 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
             with open(out_cache, "w", encoding="utf-8") as f:
                 for r in rows:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            try:  # 原样回写 from_cache，把缓存升级成带 size/file 的版本
+                if os.path.abspath(from_cache) != os.path.abspath(out_cache):
+                    with open(from_cache, "w", encoding="utf-8") as f:
+                        for r in rows:
+                            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            except Exception as e:
+                print(f"[asr] 缓存回写失败（不影响本次判定）：{type(e).__name__}: {e}", file=sys.stderr)
             counts = {}
             for r in rows:
                 counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
