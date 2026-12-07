@@ -1,0 +1,204 @@
+{
+  "BJ-4B": {
+    "fun": {
+      "add_example_en": "The game is fun.\nWe had a fun day.",
+      "add_example_cn": "这个游戏很好玩。\n我们过了有趣的一天。",
+      "confusable": "funny::好笑的（fun 是有趣，funny 是逗人笑）"
+    },
+    "game": {
+      "add_example_en": "Let's play a game.\nWe win the game.",
+      "add_example_cn": "我们玩个游戏吧。\n我们赢了这场比赛。"
+    },
+    "be good at": {
+      "collocation": "be good at English::擅长英语\nbe good at swimming::擅长游泳",
+      "confusable": "be good for::对……有好处（at 和 for 意思完全不同）",
+      "add_example_en": "He is good at kung fu.\nShe is good at maths.",
+      "add_example_cn": "他擅长功夫。\n她擅长数学。"
+    },
+    "seventy": {
+      "add_example_en": "My grandpa is seventy.\nSeventy and ten is eighty.",
+      "add_example_cn": "我爷爷七十岁。\n七十加十是八十。"
+    },
+    "eighty": {
+      "pos": "num.",
+      "form": "-",
+      "add_example_en": "There are eighty students.\nMy grandma is eighty.",
+      "add_example_cn": "有八十个学生。\n我奶奶八十岁。"
+    },
+    "ninety": {
+      "add_example_en": "The book has ninety pages.\nNinety and ten is one hundred.",
+      "add_example_cn": "这本书有九十页。\n九十加十是一百。"
+    },
+    "tired": {
+      "add_example_en": "I am tired after running.\nMum is tired today.",
+      "add_example_cn": "跑完步我很累。\n妈妈今天很累。",
+      "confusable": "tire::使累（动词）"
+    },
+    "win": {
+      "add_example_en": "Our team can win.\nWe win the game!",
+      "add_example_cn": "我们队能赢。\n我们赢了比赛！",
+      "confusable": "beat::打败（win 是赢下来，beat 是打败谁）"
+    },
+    "hundred": {
+      "add_example_en": "I can count to one hundred.\nThere are one hundred trees.",
+      "add_example_cn": "我能数到一百。\n有一百棵树。"
+    },
+    "kung fu": {
+      "collocation": "do kung fu::练功夫\ngood at kung fu::功夫好",
+      "confusable": "wushu::武术（意思很接近，中文常说 wushu）",
+      "add_example_en": "He does kung fu every day.\nKung fu is very cool.",
+      "add_example_cn": "他每天练功夫。\n功夫很酷。"
+    },
+    "leg": {
+      "add_example_en": "My leg hurts.\nA dog has four legs.",
+      "add_example_cn": "我的腿疼。\n狗有四条腿。"
+    },
+    "hurt": {
+      "add_example_en": "My hand hurts.\nDon't hurt the animals.",
+      "add_example_cn": "我的手疼。\n别伤害动物。",
+      "confusable": "ache::疼（hurt 是伤了、使疼，ache 是一直隐隐的疼）"
+    },
+    "badly": {
+      "add_example_en": "He fell badly.\nShe sings badly.",
+      "add_example_cn": "他摔得很重。\n她唱得很难听。",
+      "confusable": "bad::坏的（badly 是副词，说「做得不好」）"
+    },
+    "king": {
+      "add_example_en": "The king is kind.\nThe king lives in a big castle.",
+      "add_example_cn": "国王很和善。\n国王住在一座大城堡里。",
+      "confusable": "queen::女王（king 是男的）"
+    },
+    "visit": {
+      "add_example_en": "Let's visit the Great Wall.\nWe visit my grandma on Sunday.",
+      "add_example_cn": "我们去参观长城吧。\n我们星期天去看奶奶。",
+      "confusable": "visit::拜访（后面直接接人或地方，不加 to）"
+    },
+    "the Great Wall": {
+      "collocation": "visit the Great Wall::参观长城\nclimb the Great Wall::爬长城",
+      "confusable": "wall::墙（the Great Wall 是长城）",
+      "add_example_en": "The Great Wall is very long.\nWe take photos on the Great Wall.",
+      "add_example_cn": "长城非常长。\n我们在长城上拍照。"
+    },
+    "hero": {
+      "add_example_en": "He is my hero.\nThe firefighter is a hero.",
+      "add_example_cn": "他是我的英雄。\n这位消防员是英雄。"
+    },
+    "him": {
+      "add_example_en": "Give the ball to him.\nI like him very much.",
+      "add_example_cn": "把球给他。\n我很喜欢他。",
+      "confusable": "her::她（him 是男的）"
+    },
+    "Labour Day": {
+      "collocation": "on Labour Day::在劳动节\nhave a holiday on Labour Day::劳动节放假",
+      "confusable": "May Day::五一（Labour Day 就是劳动节）",
+      "add_example_en": "We have a holiday on Labour Day.\nLabour Day is in May.",
+      "add_example_cn": "劳动节我们放假。\n劳动节在五月。"
+    },
+    "holiday": {
+      "add_example_en": "I like the summer holiday.\nWe go to Beijing on holiday.",
+      "add_example_cn": "我喜欢暑假。\n我们假期去北京。",
+      "confusable": "vacation::假期（意思一样，美式多说 vacation）"
+    },
+    "May": {
+      "form": "-",
+      "add_example_en": "It is warm in May.\nWe have a holiday in May.",
+      "add_example_cn": "五月很暖和。\n五月我们放假。"
+    },
+    "chore": {
+      "add_example_en": "I do chores at home.\nShe helps her mum with the chores.",
+      "add_example_cn": "我在家做家务。\n她帮妈妈做家务。",
+      "confusable": "housework::家务（意思一样，housework 不加 s）"
+    },
+    "the USA": {
+      "collocation": "in the USA::在美国\ngo to the USA::去美国",
+      "confusable": "America::美国（口语里常说 America）",
+      "add_example_en": "My uncle lives in the USA.\nThe USA is a big country.",
+      "add_example_cn": "我叔叔住在美国。\n美国是个大国。"
+    },
+    "September": {
+      "add_example_en": "School begins in September.\nSeptember is cool.",
+      "add_example_cn": "九月开学。\n九月很凉爽。"
+    },
+    "June": {
+      "add_example_en": "June has thirty days.\nChildren's Day is on June 1st.",
+      "add_example_cn": "六月有三十天。\n儿童节在六月一日。"
+    },
+    "November": {
+      "add_example_en": "It is cold in November.\nMy birthday is in November.",
+      "add_example_cn": "十一月很冷。\n我的生日在十一月。"
+    },
+    "Canada": {
+      "add_example_en": "Canada is a big country.\nMy aunt lives in Canada.",
+      "add_example_cn": "加拿大是个大国。\n我姑姑住在加拿大。"
+    },
+    "often": {
+      "add_example_en": "We often go to the cinema.\nI often read books.",
+      "add_example_cn": "我们经常去看电影。\n我常常读书。"
+    },
+    "cinema": {
+      "add_example_en": "The cinema is near my home.\nLet's go to the cinema.",
+      "add_example_cn": "电影院离我家很近。\n我们去看电影吧。",
+      "confusable": "movie theater::电影院（美式说法）"
+    },
+    "zoo": {
+      "add_example_en": "We see pandas at the zoo.\nThe zoo is big.",
+      "add_example_cn": "我们在动物园看熊猫。\n这个动物园很大。"
+    },
+    "National Day": {
+      "collocation": "on National Day::在国庆节\nNational Day holiday::国庆假期",
+      "confusable": "October 1st::十月一日（国庆节就是这一天）",
+      "add_example_en": "National Day is on October 1st.\nWe have a holiday on National Day.",
+      "add_example_cn": "国庆节在十月一日。\n国庆节我们放假。"
+    },
+    "October": {
+      "add_example_en": "We fly kites in October.\nOctober is cool.",
+      "add_example_cn": "我们十月放风筝。\n十月很凉爽。"
+    },
+    "flag": {
+      "add_example_en": "I see a red flag.\nThe flag is flying.",
+      "add_example_cn": "我看见一面红旗。\n旗子在飘。"
+    },
+    "watch": {
+      "add_example_en": "We watch a film at home.\nWatch me, please.",
+      "add_example_cn": "我们在家看电影。\n请看我的动作。",
+      "confusable": "see::看见（watch 是盯着看一会儿）"
+    },
+    "early": {
+      "add_example_en": "I get up early every day.\nWe go to bed early.",
+      "add_example_cn": "我每天起得早。\n我们早睡。",
+      "confusable": "late::晚的（early 的反面）"
+    },
+    "special": {
+      "add_example_en": "Today is a special day.\nThis is a special gift.",
+      "add_example_cn": "今天是特别的一天。\n这是一份特别的礼物。"
+    },
+    "Water-Splashing Festival": {
+      "collocation": "at the Water-Splashing Festival::在泼水节\nsing and dance at the Water-Splashing Festival::泼水节唱歌跳舞",
+      "confusable": "Spring Festival::春节（泼水节是傣族的新年）",
+      "add_example_en": "We sing and dance at the Water-Splashing Festival.\nThe Water-Splashing Festival is in April.",
+      "add_example_cn": "泼水节我们唱歌跳舞。\n泼水节在四月。"
+    },
+    "April": {
+      "add_example_en": "It often rains in April.\nApril is warm.",
+      "add_example_cn": "四月常常下雨。\n四月很暖和。"
+    },
+    "Inner Mongolia": {
+      "collocation": "in Inner Mongolia::在内蒙古\ngo to Inner Mongolia::去内蒙古",
+      "confusable": "Mongolia::蒙古国（Inner Mongolia 是中国的一个自治区）",
+      "add_example_en": "We visit Inner Mongolia in July.\nInner Mongolia is in the north.",
+      "add_example_cn": "我们七月去内蒙古。\n内蒙古在北方。"
+    },
+    "Naadam": {
+      "add_example_en": "Naadam is a big festival.\nWe watch horse racing at Naadam.",
+      "add_example_cn": "那达慕是个大节日。\n那达慕上我们看赛马。"
+    },
+    "July": {
+      "add_example_en": "July is hot here.\nWe swim in July.",
+      "add_example_cn": "这里七月很热。\n七月我们游泳。"
+    },
+    "August": {
+      "add_example_en": "We go swimming in August.\nAugust is the last month of summer.",
+      "add_example_cn": "我们八月去游泳。\n八月是夏天的最后一个月。"
+    }
+  }
+}

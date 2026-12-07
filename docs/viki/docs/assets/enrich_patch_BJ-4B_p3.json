@@ -1,0 +1,226 @@
+{
+  "BJ-4B": {
+    "grandma": {
+      "add_example_en": "My grandma makes tea for us.\nI visit my grandma on Sunday.",
+      "add_example_cn": "奶奶给我们泡茶。\n我星期天去看奶奶。",
+      "confusable": "grandpa::爷爷（grandma 是女的）"
+    },
+    "dear": {
+      "add_example_en": "Dear Mum, thank you for your help.\nShe is my dear friend.",
+      "add_example_cn": "亲爱的妈妈，谢谢你的帮助。\n她是我亲爱的朋友。"
+    },
+    "grandpa": {
+      "add_example_en": "My grandpa likes planting flowers.\nMy grandpa is sixty.",
+      "add_example_cn": "我爷爷喜欢种花。\n我爷爷六十岁。"
+    },
+    "plant": {
+      "add_example_en": "We plant trees in spring.\nThere are many plants in the garden.",
+      "add_example_cn": "我们春天种树。\n花园里有很多植物。",
+      "confusable": "tree::树（plant 可以是花草、小苗，范围更大）"
+    },
+    "kitchen": {
+      "add_example_en": "Mum is in the kitchen.\nOur kitchen is clean.",
+      "add_example_cn": "妈妈在厨房里。\n我们的厨房很干净。"
+    },
+    "weekend": {
+      "add_example_en": "We visit my grandma on the weekend.\nHave a nice weekend!",
+      "add_example_cn": "我们周末去看奶奶。\n周末愉快！",
+      "confusable": "week::星期（weekend 是周六周日）"
+    },
+    "people": {
+      "add_example_en": "Many people like tea.\nThere are three people in my family.",
+      "add_example_cn": "很多人喜欢茶。\n我家有三口人。",
+      "confusable": "person::一个人（people 是复数，一个人要说 person）"
+    },
+    "they": {
+      "add_example_en": "They are my parents.\nThey like music.",
+      "add_example_cn": "他们是我的父母。\n他们喜欢音乐。",
+      "confusable": "them::他们（宾格，放在动词后面）"
+    },
+    "sky": {
+      "add_example_en": "The sky is blue today.\nBirds fly in the sky.",
+      "add_example_cn": "今天天空很蓝。\n鸟儿在天上飞。"
+    },
+    "fly": {
+      "add_example_en": "Birds fly in the sky.\nWe fly kites in spring.",
+      "add_example_cn": "鸟儿在天上飞。\n我们春天放风筝。",
+      "confusable": "fly::苍蝇（当名词是一只苍蝇）"
+    },
+    "put": {
+      "add_example_en": "Put the tea on the table.\nPut your coat on.",
+      "add_example_cn": "把茶放到桌子上。\n穿上你的外套。"
+    },
+    "role": {
+      "add_example_en": "She plays the role of a rabbit.\nI want a big role in the play.",
+      "add_example_cn": "她演兔子的角色。\n我想在剧里演个大角色。"
+    },
+    "paint": {
+      "add_example_en": "He paints a picture of the sky.\nI paint a flower.",
+      "add_example_cn": "他画了一幅天空的画。\n我画一朵花。",
+      "confusable": "draw::画（用铅笔、笔画；paint 用颜料）"
+    },
+    "funny": {
+      "add_example_en": "The story is funny.\nHe is a funny boy.",
+      "add_example_cn": "这个故事很好笑。\n他是个好玩的男孩。",
+      "confusable": "fun::好玩（funny 是逗人笑）"
+    },
+    "brave": {
+      "add_example_en": "The boy is brave.\nBe brave, don't cry.",
+      "add_example_cn": "这个男孩很勇敢。\n勇敢点，别哭。",
+      "confusable": "afraid::害怕的（brave 的反面）"
+    },
+    "enjoy": {
+      "add_example_en": "We enjoy the tea together.\nThey enjoy the game.",
+      "add_example_cn": "我们一起享受喝茶。\n他们很享受这个游戏。",
+      "confusable": "enjoy doing::喜欢做某事（后面接 -ing 形式）"
+    },
+    "world": {
+      "add_example_en": "Tea is popular in the world.\nI want to travel around the world.",
+      "add_example_cn": "茶在世界上很受欢迎。\n我想环游世界。"
+    },
+    "woman": {
+      "add_example_en": "The woman is my aunt.\nTwo women are talking.",
+      "add_example_cn": "那位女士是我姑姑。\n两个女人在说话。",
+      "confusable": "women::女人的复数（一个 woman，两个 women）"
+    },
+    "tea": {
+      "add_example_en": "I drink tea after dinner.\nWould you like some tea?",
+      "add_example_cn": "我晚饭后喝茶。\n你想喝点茶吗？"
+    },
+    "rabbit": {
+      "add_example_en": "The rabbit is white.\nRabbits like carrots.",
+      "add_example_cn": "兔子是白色的。\n兔子喜欢胡萝卜。",
+      "confusable": "bunny::小兔子（口语，多给孩子说）"
+    },
+    "glad": {
+      "add_example_en": "I am glad to see you.\nShe is glad to help.",
+      "add_example_cn": "见到你很高兴。\n她很高兴能帮忙。",
+      "confusable": "happy::高兴（glad 多用在「见到、听到」的时候）"
+    },
+    "need": {
+      "add_example_en": "I need a new pen.\nYou need to rest.",
+      "add_example_cn": "我需要一支新钢笔。\n你需要休息。"
+    },
+    "buy": {
+      "add_example_en": "Let's buy some fruit.\nMum buys me a book.",
+      "add_example_cn": "我们买点水果吧。\n妈妈给我买了一本书。",
+      "confusable": "sell::卖（buy 的反面）"
+    },
+    "tell": {
+      "add_example_en": "Tell me the way, please.\nShe tells me a story.",
+      "add_example_cn": "请告诉怎么走。\n她给我讲了个故事。",
+      "confusable": "say::说（tell 后面要接人）"
+    },
+    "way": {
+      "add_example_en": "This way goes to the shop.\nCan you tell me the way to the zoo?",
+      "add_example_cn": "这条通往商店。\n你能告诉我去动物园的路吗？"
+    },
+    "shop": {
+      "add_example_en": "The shop is near my home.\nWe buy milk in the shop.",
+      "add_example_cn": "商店离我家很近。\n我们在商店买牛奶。",
+      "confusable": "store::商店（美式多说 store）"
+    },
+    "near": {
+      "add_example_en": "My school is near.\nThe shop is near the school.",
+      "add_example_cn": "我的学校很近。\n商店在学校附近。",
+      "confusable": "far::远（near 的反面）"
+    },
+    "front": {
+      "add_example_en": "There is a big tree in front.\nSit in the front, please.",
+      "add_example_cn": "前面有一棵大树。\n请坐在前面。"
+    },
+    "in front of": {
+      "collocation": "in front of the school::在学校前面\nsit in front of me::坐在我前面",
+      "confusable": "behind::在后面（in front of 是前面）",
+      "add_example_en": "The shop is in front of the school.\nHe stands in front of the door.",
+      "add_example_cn": "商店在学校前面。\n他站在门前。"
+    },
+    "building": {
+      "add_example_en": "That building is tall.\nThere are many buildings here.",
+      "add_example_cn": "那栋楼很高。\n这里有很多楼房。",
+      "confusable": "house::房子（building 一般指楼房）"
+    },
+    "far": {
+      "add_example_en": "The zoo is far from here.\nHow far is the park?",
+      "add_example_cn": "动物园离这里很远。\n公园有多远？",
+      "confusable": "near::近（far 的反面）"
+    },
+    "robot": {
+      "add_example_en": "The robot can help us.\nThis robot is smart.",
+      "add_example_cn": "机器人能帮我们。\n这个机器人很聪明。"
+    },
+    "know": {
+      "add_example_en": "I know the way.\nDo you know him?",
+      "add_example_cn": "我认识这条路。\n你认识他吗？",
+      "confusable": "no::不（know 的第一个字母 k 不发音）"
+    },
+    "third": {
+      "add_example_en": "My classroom is on the third floor.\nHe is the third in the line.",
+      "add_example_cn": "我的教室在三楼。\n他排在第三个。"
+    },
+    "shelf": {
+      "add_example_en": "The books are on the shelf.\nPut the cup on the shelf.",
+      "add_example_cn": "书在架子上。\n把杯子放在架子上。",
+      "confusable": "shelves::架子的复数（一个 shelf，两个 shelves）"
+    },
+    "letter": {
+      "add_example_en": "The word has six letters.\nI write a letter to my friend.",
+      "add_example_cn": "这个词有六个字母。\n我给朋友写一封信。"
+    },
+    "second": {
+      "add_example_en": "My room is on the second floor.\nHe is the second in the line.",
+      "add_example_cn": "我的房间在二楼。\n他排第二个。"
+    },
+    "beside": {
+      "add_example_en": "The bank is beside the shop.\nSit beside me.",
+      "add_example_cn": "银行在商店旁边。\n坐在我旁边。",
+      "confusable": "next to::紧挨着（意思很接近，都可以用）"
+    },
+    "playground": {
+      "add_example_en": "We play on the playground.\nThe playground is big.",
+      "add_example_cn": "我们在操场上玩。\n操场很大。"
+    },
+    "centre": {
+      "add_example_en": "The shop is in the centre of the community.\nWe meet in the centre of the park.",
+      "add_example_cn": "商店在小区中心。\n我们在公园中心见。",
+      "confusable": "center::中心（美式写法，意思一样）"
+    },
+    "smart": {
+      "add_example_en": "This is a smart robot.\nShe is a smart girl.",
+      "add_example_cn": "这是一个智能机器人。\n她是个聪明的女孩。",
+      "confusable": "clever::聪明（意思很接近）"
+    },
+    "community": {
+      "add_example_en": "Our community is clean.\nThere is a park in our community.",
+      "add_example_cn": "我们小区很干净。\n我们小区有个公园。"
+    },
+    "themselves": {
+      "add_example_en": "They do the chores themselves.\nThe kids dress themselves.",
+      "add_example_cn": "他们自己做家务。\n孩子们自己穿衣服。",
+      "confusable": "ourselves::我们自己（说的是 we）"
+    },
+    "dark": {
+      "add_example_en": "It is dark at night.\nThe room is dark.",
+      "add_example_cn": "夜里很黑。\n房间很暗。",
+      "confusable": "bright::亮的（dark 的反面）"
+    },
+    "toilet": {
+      "add_example_en": "The toilet is clean.\nWhere is the toilet?",
+      "add_example_cn": "卫生间很干净。\n卫生间在哪里？"
+    },
+    "between": {
+      "add_example_en": "The shop is between the bank and the school.\nSit between Tom and me.",
+      "add_example_cn": "商店在银行和学校之间。\n坐在汤姆和我中间。",
+      "confusable": "among::在……之中（三个以上用 among）"
+    },
+    "supermarket": {
+      "add_example_en": "We buy food in the supermarket.\nThe supermarket is big.",
+      "add_example_cn": "我们在超市买吃的。\n这个超市很大。"
+    },
+    "quickly": {
+      "add_example_en": "He walks quickly.\nShe eats quickly.",
+      "add_example_cn": "他走得很快。\n她吃得很快。",
+      "confusable": "fast::快（quickly 更强调动作迅速）"
+    }
+  }
+}

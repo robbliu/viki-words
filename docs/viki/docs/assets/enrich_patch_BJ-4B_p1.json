@@ -1,0 +1,173 @@
+{
+  "BJ-4B": {
+    "hobby": {
+      "add_example_en": "My hobby is drawing.\nReading is my hobby.",
+      "add_example_cn": "我的爱好是画画。\n读书是我的爱好。"
+    },
+    "kind": {
+      "add_example_en": "What kind of music do you like?\nI like this kind of cake.",
+      "add_example_cn": "你喜欢哪种音乐？\n我喜欢这种蛋糕。",
+      "confusable": "kind::和善的（这里是名词「种类」；当形容词是「和善的」）"
+    },
+    "folk": {
+      "add_example_en": "I like folk songs.\nMy grandma sings folk songs.",
+      "add_example_cn": "我喜欢民歌。\n我奶奶会唱民歌。",
+      "confusable": "folk song::民歌（folk 是「民间的」）"
+    },
+    "club": {
+      "add_example_en": "We have a chess club.\nI want to join the art club.",
+      "add_example_cn": "我们有一个棋类社团。\n我想参加美术社团。"
+    },
+    "join": {
+      "add_example_en": "Can I join your club?\nCome and join us!",
+      "add_example_cn": "我可以加入你们的社团吗？\n来加入我们吧！",
+      "confusable": "join in::参加活动（join 是加入团体）"
+    },
+    "because": {
+      "add_example_en": "I like it because it is fun.\nHe is late because of the rain.",
+      "add_example_cn": "我喜欢它，因为它很好玩。\n他迟到是因为下雨。",
+      "confusable": "so::所以（because 说原因，so 说结果）"
+    },
+    "science": {
+      "add_example_en": "Science is my favourite subject.\nWe have science on Monday.",
+      "add_example_cn": "科学是我最喜欢的科目。\n我们星期一有科学课。"
+    },
+    "chess": {
+      "add_example_en": "He plays chess very well.\nLet's play chess after school.",
+      "add_example_cn": "他国际象棋下得很好。\n放学后我们下棋吧。",
+      "confusable": "Chinese chess::中国象棋（chess 一般指国际象棋）"
+    },
+    "well": {
+      "add_example_en": "She sings well.\nHe plays football well.",
+      "add_example_cn": "她唱得很好。\n他足球踢得好。",
+      "confusable": "good::好的（形容词；well 是副词，说「做得好」）"
+    },
+    "why": {
+      "add_example_en": "Why do you like drawing?\nWhy are you late?",
+      "add_example_cn": "你为什么喜欢画画？\n你为什么迟到？",
+      "confusable": "because::因为（why 问原因，because 回答原因）"
+    },
+    "fan": {
+      "add_example_en": "I am a football fan.\nHe is a film fan.",
+      "add_example_cn": "我是足球迷。\n他是电影迷。"
+    },
+    "travel": {
+      "add_example_en": "We travel by train.\nI want to travel to Beijing.",
+      "add_example_cn": "我们坐火车旅行。\n我想去北京旅行。",
+      "confusable": "trip::旅行（名词，a trip 是一次旅行）"
+    },
+    "study": {
+      "add_example_en": "I study birds in the park.\nShe studies English every day.",
+      "add_example_cn": "我在公园观察鸟。\n她每天学英语。"
+    },
+    "face": {
+      "add_example_en": "Wash your face, please.\nHer face is red.",
+      "add_example_cn": "请洗洗脸。\n她的脸红了。"
+    },
+    "feeling": {
+      "add_example_en": "I know your feeling.\nI have a good feeling today.",
+      "add_example_cn": "我明白你的感受。\n我今天感觉很好。",
+      "confusable": "feel::感觉（动词，feeling 是名词）"
+    },
+    "throw": {
+      "add_example_en": "Don't throw the ball in the room.\nHe throws the ball to me.",
+      "add_example_cn": "别在屋里扔球。\n他把球扔给我。",
+      "confusable": "catch::接住（throw 是扔）"
+    },
+    "thing": {
+      "add_example_en": "Put your things in the bag.\nI have many things to do.",
+      "add_example_cn": "把你的东西放进书包。\n我有很多事要做。"
+    },
+    "out": {
+      "add_example_en": "Don't go out alone.\nLet's go out and play.",
+      "add_example_cn": "别一个人出去。\n我们出去玩吧。",
+      "confusable": "outside::外面（out 多跟动词连用，如 go out）"
+    },
+    "safe": {
+      "add_example_en": "The playground is safe.\nIt is safe to cross here.",
+      "add_example_cn": "操场很安全。\n在这里过马路很安全。",
+      "confusable": "dangerous::危险的（safe 的反面）"
+    },
+    "down": {
+      "add_example_en": "Walk down the stairs slowly.\nSit down, please.",
+      "add_example_cn": "慢慢下楼梯。\n请坐下。",
+      "confusable": "up::向上（down 的反面）"
+    },
+    "stair": {
+      "add_example_en": "Be careful on the stair.\nThe stairs are high.",
+      "add_example_cn": "上下楼梯要小心。\n这些台阶很高。",
+      "confusable": "stairs::楼梯（一般说 stairs，多用复数）"
+    },
+    "skate": {
+      "add_example_en": "We skate on the ice.\nHe skates very well.",
+      "add_example_cn": "我们在冰上滑冰。\n他滑得很好。"
+    },
+    "fall": {
+      "add_example_en": "Don't let the cup fall.\nLeaves fall in autumn.",
+      "add_example_cn": "别让杯子掉下来。\n秋天树叶落下来。",
+      "confusable": "fell::跌倒的过去式（和 fall 形似）"
+    },
+    "March": {
+      "pos": "n.",
+      "form": "-",
+      "add_example_en": "It is warm in March.\nWe plant trees in March.",
+      "add_example_cn": "三月天气暖和。\n我们三月种树。"
+    },
+    "thin": {
+      "add_example_en": "The ice is thin.\nThe book is thin.",
+      "add_example_cn": "冰很薄。\n这本书很薄。",
+      "confusable": "thick::厚的（thin 的反面）"
+    },
+    "dangerous": {
+      "add_example_en": "It is dangerous to play here.\nThe road is dangerous.",
+      "add_example_cn": "在这里玩很危险。\n这条路很危险。",
+      "confusable": "safe::安全的（dangerous 的反面）"
+    },
+    "board": {
+      "add_example_en": "Read the board first.\nThe board says “No swimming”.",
+      "add_example_cn": "先看看告示牌。\n牌子上写着「禁止游泳」。"
+    },
+    "lake": {
+      "add_example_en": "The lake is very big.\nWe boat on the lake.",
+      "add_example_cn": "湖很大。\n我们在湖上划船。",
+      "confusable": "river::河（lake 是不流动的）"
+    },
+    "careful": {
+      "add_example_en": "Be careful with the knife.\nBe careful on the road.",
+      "add_example_cn": "用刀要小心。\n路上要小心。",
+      "confusable": "careless::粗心（careful 的反面）"
+    },
+    "push": {
+      "add_example_en": "Don't push others.\nHe pushes the door open.",
+      "add_example_cn": "别推别人。\n他把门推开了。",
+      "confusable": "pull::拉（push 的反面）"
+    },
+    "crowd": {
+      "add_example_en": "There is a big crowd here.\nThe crowd is cheering.",
+      "add_example_cn": "这里人很多。\n人群在欢呼。"
+    },
+    "slowly": {
+      "add_example_en": "Please walk slowly.\nShe reads slowly.",
+      "add_example_cn": "请慢慢走。\n她读得很慢。",
+      "confusable": "fast::快（slowly 的反面）"
+    },
+    "fast": {
+      "add_example_en": "Don't run too fast.\nHe swims fast.",
+      "add_example_cn": "别跑太快。\n他游得很快。",
+      "confusable": "slowly::慢（fast 的反面）"
+    },
+    "street": {
+      "add_example_en": "We cross the street here.\nThe street is clean.",
+      "add_example_cn": "我们在这里过马路。\n这条街道很干净。",
+      "confusable": "road::路（street 多指城里有房子的路）"
+    },
+    "light": {
+      "add_example_en": "Wait for the green light.\nTurn on the light.",
+      "add_example_cn": "等绿灯。\n把灯打开。"
+    },
+    "again": {
+      "add_example_en": "Please say it again.\nLet's try again.",
+      "add_example_cn": "请再说一遍。\n我们再试一次。"
+    }
+  }
+}
