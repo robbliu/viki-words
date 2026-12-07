@@ -53,8 +53,9 @@ data class StudyPhrases(
  * 只读单词卡要展示的整条内容，全部来自 note 的同一行——释义按词性分行、例句 1–3 条、三字段，
  * 口径与学习卡背面完全一致（学习卡走 [StudyWord]，词书预览走这里）。
  *
- * 词库资产 `viki_library.json` 只有单个 pos/cn 和 1 条例句，所以预览卡不再以资产为准，
- * 有 note 就用 note，note 缺才回落到资产。
+ * 词库资产 `viki_library.json` 的 pos/cn 仍是词典口径单条，但例句与三字段自 2026-12-07 起
+ * 已由 tools/sync_library.py 从 wordbank 回灌（st/sc 三行、fo/co/cf 多行），所以预览卡
+ * 仍以 note 为准，note 缺才回落到资产——两边现在同口径，回落也不会掉内容。
  */
 data class StudyDetail(
     val pos: String = "",

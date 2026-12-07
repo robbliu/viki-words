@@ -511,11 +511,12 @@ internal fun WordDetailSheet(
             }
 
             // 词形 / 常搭配 / 易混：与学习卡背面同一套口径（标签 56dp + 奶黄小卡），没有就整块不显示
+            // note 缺字段时回落到资产（viki_library 的 fo/co/cf，2026-12-07 起与词库同步）
             val phraseRows =
                 listOf(
-                    "词形" to parseSheetPhrases(detail.form),
-                    "常搭配" to parseSheetPhrases(detail.collocation),
-                    "易混" to parseSheetPhrases(detail.confusable),
+                    "词形" to parseSheetPhrases(detail.form.ifBlank { entry?.form.orEmpty() }),
+                    "常搭配" to parseSheetPhrases(detail.collocation.ifBlank { entry?.collocation.orEmpty() }),
+                    "易混" to parseSheetPhrases(detail.confusable.ifBlank { entry?.confusable.orEmpty() }),
                 ).filter { it.second.isNotEmpty() }
             if (phraseRows.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))

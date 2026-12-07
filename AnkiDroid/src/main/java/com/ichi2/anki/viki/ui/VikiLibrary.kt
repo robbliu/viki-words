@@ -60,6 +60,12 @@ data class VikiEntry(
     val sentCn: String,
     val syllable: String,
     val image: String,
+    /** 词形（英文::标签，多行）——与 note 第 14 字段同口径，仅 note 缺失时兜底 */
+    val form: String = "",
+    /** 常搭配（英文::中文，多行） */
+    val collocation: String = "",
+    /** 易混（英文::中文，多行） */
+    val confusable: String = "",
 )
 
 /** 一条命中：词条 + 它出现在哪些书里 */
@@ -257,6 +263,9 @@ data class VikiLibrary(
                         sentCn = it.optString("sc"),
                         syllable = it.optString("syl"),
                         image = it.optString("img"),
+                        form = it.optString("fo"),
+                        collocation = it.optString("co"),
+                        confusable = it.optString("cf"),
                     )
                 }
             val books =
