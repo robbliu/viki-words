@@ -32,6 +32,7 @@ import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -600,7 +601,13 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
     os.makedirs(cache_dir, exist_ok=True)
     _init_model(model_name)
 
-    rows, fails, warns = [], [], []
+    # 增量分支在上面已经构造好「复用行」rows（全部历史词条）；这里绝不能再清空，
+    # 否则判据、报告和缓存回写都只剩本次重听的几条 —— 2026-12-08 就因此把 1452 行的缓存写成 2 行。
+    if incremental and from_cache:
+        rows = list(rows)
+        fails, warns = [], []
+    else:
+        rows, fails, warns = [], [], []
 
     if mode == "words":
         files = _collect_word_files(root, lang)
@@ -667,6 +674,12 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
     # 判断某个词到底有没有被重新生成，否则永远停在"按词名复用"的粗判上。
     if incremental and from_cache and os.path.abspath(from_cache) != os.path.abspath(cache):
         try:
+            hist_n = sum(1 for l in open(from_cache, encoding="utf-8") if l.strip())
+            if len(rows) < hist_n:
+                # 行数变少说明只拿到了本批重听的行，写下去会把整库缓存毁掉
+                raise RuntimeError(f"拒绝回写：新缓存 {len(rows)} 行 < 原缓存 {hist_n} 行")
+            bak = from_cache + ".bak"
+            shutil.copyfile(from_cache, bak)
             with open(from_cache, "w", encoding="utf-8") as f:
                 for r in rows:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
