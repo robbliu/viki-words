@@ -1,0 +1,214 @@
+{
+  "BJ-4A": {
+    "worried": {
+      "add_example_en": "Mum looks worried.\nDon't be worried, I can help.",
+      "add_example_cn": "妈妈看起来很担心。\n别担心，我能帮忙。",
+      "confusable": "worry::担心（动词，worried 是形容词）"
+    },
+    "late": {
+      "add_example_en": "Sorry, I am late.\nDon't be late again.",
+      "add_example_cn": "对不起，我迟到了。\n别再迟到了。",
+      "confusable": "early::早的（late 的反面）"
+    },
+    "worry": {
+      "add_example_en": "Don't worry.\nMum worries about me.",
+      "add_example_cn": "别担心。\n妈妈为我担心。",
+      "confusable": "worried::担心的（形容词，说人的样子）"
+    },
+    "just": {
+      "add_example_en": "I just had lunch.\nThis is just what I want.",
+      "add_example_cn": "我刚吃过午饭。\n这正是我想要的。"
+    },
+    "in time": {
+      "collocation": "arrive in time::及时赶到\nin time for dinner::赶得上晚饭",
+      "confusable": "on time::准时（in time 是来得及，on time 是不早不晚）",
+      "add_example_en": "We got to the station in time.\nAre we in time for the film?",
+      "add_example_cn": "我们及时赶到了车站。\n我们赶得上看电影吗？"
+    },
+    "welcome": {
+      "add_example_en": "Welcome to Beijing!\nThey welcome us warmly.",
+      "add_example_cn": "欢迎到北京来！\n他们热情地欢迎我们。"
+    },
+    "feel": {
+      "add_example_en": "I feel cold.\nHow do you feel now?",
+      "add_example_cn": "我觉得冷。\n你现在感觉怎么样？"
+    },
+    "today": {
+      "add_example_en": "Today is Tuesday.\nWhat day is it today?",
+      "add_example_cn": "今天是星期二。\n今天星期几？",
+      "confusable": "tomorrow::明天（today 是今天）"
+    },
+    "so": {
+      "add_example_en": "The box is so heavy.\nI am so happy.",
+      "add_example_cn": "这个盒子真重。\n我太高兴了。",
+      "confusable": "very::非常（so 更口语，常带感叹）"
+    },
+    "excited": {
+      "add_example_en": "The children are excited.\nI am excited about the trip.",
+      "add_example_cn": "孩子们很兴奋。\n我对这次旅行很兴奋。",
+      "confusable": "exciting::令人兴奋的（说事情，不说人）"
+    },
+    "matter": {
+      "add_example_en": "What's the matter?\nIt's a small matter.",
+      "add_example_cn": "怎么了？\n这是件小事。"
+    },
+    "sad": {
+      "add_example_en": "She looks sad.\nWhy are you sad?",
+      "add_example_cn": "她看起来很难过。\n你为什么难过？",
+      "confusable": "happy::高兴的（sad 的反面）"
+    },
+    "find": {
+      "add_example_en": "I can't find my key.\nDid you find your book?",
+      "add_example_cn": "我找不到钥匙。\n你找到你的书了吗？",
+      "confusable": "look for::找（find 是找到了，look for 是在找）"
+    },
+    "dog": {
+      "add_example_en": "The dog is in the garden.\nMy dog likes to run.",
+      "add_example_cn": "狗在花园里。\n我的狗喜欢跑。"
+    },
+    "cry": {
+      "add_example_en": "The baby is crying.\nDon't cry, please.",
+      "add_example_cn": "宝宝在哭。\n请不要哭。"
+    },
+    "together": {
+      "add_example_en": "We read together.\nLet's go together.",
+      "add_example_cn": "我们一起读书。\n我们一起去吧。",
+      "confusable": "alone::独自（together 是一起）"
+    },
+    "with": {
+      "add_example_en": "I go to school with my sister.\nCome with me, please.",
+      "add_example_cn": "我和姐姐一起上学。\n请跟我来。",
+      "confusable": "without::没有（with 的反面）"
+    },
+    "model": {
+      "add_example_en": "This is a model plane.\nI make a model car.",
+      "add_example_cn": "这是一架飞机模型。\n我做一个汽车模型。"
+    },
+    "plane": {
+      "add_example_en": "The plane is flying.\nWe go there by plane.",
+      "add_example_cn": "飞机在飞。\n我们坐飞机去那里。",
+      "confusable": "model plane::模型飞机（不是真能飞的飞机）"
+    },
+    "sorry": {
+      "add_example_en": "I am sorry I am late.\nSorry, I don't know.",
+      "add_example_cn": "对不起我迟到了。\n抱歉，我不知道。",
+      "confusable": "excuse me::打扰一下（打断别人时说这个）"
+    },
+    "soup": {
+      "add_example_en": "The soup is hot.\nI want some soup.",
+      "add_example_cn": "汤很烫。\n我想喝点汤。"
+    },
+    "plate": {
+      "add_example_en": "The plate is on the table.\nPut the meat on the plate.",
+      "add_example_cn": "盘子在桌子上。\n把肉放在盘子里。"
+    },
+    "without": {
+      "add_example_en": "Fish can't live without water.\nI can't go without you.",
+      "add_example_cn": "鱼没有水活不了。\n没有你我走不了。",
+      "confusable": "with::和……一起（without 是没有）"
+    },
+    "sound": {
+      "add_example_en": "I hear a loud sound.\nThe sound is very nice.",
+      "add_example_cn": "我听见很大的声音。\n这声音很好听。"
+    },
+    "angry": {
+      "add_example_en": "Dad is angry with me.\nDon't be angry, please.",
+      "add_example_cn": "爸爸生我的气了。\n请不要生气。",
+      "confusable": "worried::担心的（angry 是生气）"
+    },
+    "better": {
+      "form": "best::最高级",
+      "add_example_en": "You feel better now.\nIt's better to go now.",
+      "add_example_cn": "你现在感觉好些了。\n现在就走更好。"
+    },
+    "calm down": {
+      "collocation": "calm down and listen::冷静下来听\ncalm down, please::请冷静",
+      "confusable": "quiet::安静（calm down 是说心情平静下来）",
+      "add_example_en": "Please calm down.\nHe calmed down after a while.",
+      "add_example_cn": "请冷静下来。\n过了一会儿他平静下来了。"
+    },
+    "fix": {
+      "add_example_en": "Dad can fix my bike.\nCan you fix the clock?",
+      "add_example_cn": "爸爸会修我的自行车。\n你会修钟吗？",
+      "confusable": "mend::修补（意思很接近，mend 多指补衣服、补洞）"
+    },
+    "his": {
+      "add_example_en": "This is his bag.\nHis name is Tom.",
+      "add_example_cn": "这是他的书包。\n他叫汤姆。",
+      "confusable": "her::她的（说女的）"
+    },
+    "mouse": {
+      "add_example_en": "The mouse is small.\nThe cat runs after the mouse.",
+      "add_example_cn": "老鼠很小。\n猫在追老鼠。",
+      "confusable": "mice::老鼠的复数（一只 mouse，几只 mice）"
+    },
+    "come": {
+      "add_example_en": "Come here, please.\nMy cousin comes on Sunday.",
+      "add_example_cn": "请过来。\n我表哥星期天来。",
+      "confusable": "go::去（come 是来）"
+    },
+    "have": {
+      "add_example_en": "I have a new pen.\nHe has two books.",
+      "add_example_cn": "我有一支新钢笔。\n他有两本书。"
+    },
+    "idea": {
+      "add_example_en": "That's a good idea.\nI have an idea.",
+      "add_example_cn": "这是个好主意。\n我有个主意。"
+    },
+    "stop": {
+      "add_example_en": "Stop talking, please.\nThe bus stops here.",
+      "add_example_cn": "请停止说话。\n公交车在这里停。"
+    },
+    "but": {
+      "add_example_en": "I am tired but happy.\nIt is small but nice.",
+      "add_example_cn": "我累但很开心。\n它虽小但很好。",
+      "confusable": "and::和（but 表示转折）"
+    },
+    "animal": {
+      "add_example_en": "The panda is my favourite animal.\nMany animals live here.",
+      "add_example_cn": "熊猫是我最喜欢的动物。\n很多动物住在这里。"
+    },
+    "different": {
+      "add_example_en": "We like different colours.\nThis book is different.",
+      "add_example_cn": "我们喜欢不同的颜色。\n这本书不一样。",
+      "confusable": "same::相同的（different 的反面）"
+    },
+    "interesting": {
+      "add_example_en": "This story is interesting.\nThe film is interesting.",
+      "add_example_cn": "这个故事很有趣。\n这部电影很有趣。",
+      "confusable": "interested::感兴趣的（说人）"
+    },
+    "story": {
+      "add_example_en": "Grandma tells me a story.\nThis story is about a dog.",
+      "add_example_cn": "奶奶给我讲故事。\n这个故事讲一只狗。"
+    },
+    "brush": {
+      "add_example_en": "I use a brush to paint.\nThe brush is dirty.",
+      "add_example_cn": "我用刷子画画。\n这把刷子脏了。"
+    },
+    "remember": {
+      "add_example_en": "Remember to bring your book.\nI remember your name.",
+      "add_example_cn": "记得带上你的书。\n我记得你的名字。",
+      "confusable": "forget::忘记（remember 的反面）"
+    },
+    "poem": {
+      "add_example_en": "We read a poem in class.\nThis poem is about spring.",
+      "add_example_cn": "我们在课上读诗。\n这首诗讲春天。"
+    },
+    "hard": {
+      "add_example_en": "This question is hard.\nIt's hard to say.",
+      "add_example_cn": "这道题很难。\n这很难说。",
+      "confusable": "easy::容易的（hard 的反面）"
+    },
+    "may": {
+      "add_example_en": "It may rain today.\nMay I come in?",
+      "add_example_cn": "今天可能会下雨。\n我可以进来吗？",
+      "confusable": "can::能够（may 更客气，还说「可能」）"
+    },
+    "try": {
+      "add_example_en": "Let me try again.\nTry this cake.",
+      "add_example_cn": "让我再试一次。\n尝尝这个蛋糕。",
+      "confusable": "try on::试穿（衣服、鞋）"
+    }
+  }
+}

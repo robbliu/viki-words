@@ -1,5 +1,5 @@
 import json
-for code in ("BJ-3B",):
+for code in ("BJ-4A",):
     d=json.load(open(f"wordbank/{code}.json",encoding="utf-8"))
     print(code, d["book"]["title"])
     for u in d["units"]:

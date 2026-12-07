@@ -1,0 +1,180 @@
+{
+  "BJ-4A": {
+    "nature": {
+      "add_example_en": "We learn about nature at school.\nI love nature.",
+      "add_example_cn": "我们在学校认识大自然。\n我爱大自然。"
+    },
+    "Internet": {
+      "add_example_en": "I read the news on the Internet.\nWe learn English on the Internet.",
+      "add_example_cn": "我在网上看新闻。\n我们在网上学英语。",
+      "confusable": "online::在网上（Internet 是网络本身）"
+    },
+    "everything": {
+      "add_example_en": "Everything is ready.\nEverything is new here.",
+      "add_example_cn": "一切都准备好了。\n这里的一切都是新的。"
+    },
+    "air": {
+      "add_example_en": "The air in the forest is fresh.\nThe air is cold today.",
+      "add_example_cn": "森林里的空气很新鲜。\n今天的空气很冷。",
+      "confusable": "hair::头发（和 air 只差一个字母）"
+    },
+    "around": {
+      "add_example_en": "There are trees around the school.\nLook around, please.",
+      "add_example_cn": "学校四周有树。\n请四处看看。",
+      "confusable": "about::关于（around 是说四周、大约）"
+    },
+    "live": {
+      "add_example_en": "Many animals live in the forest.\nI live near the school.",
+      "add_example_cn": "很多动物生活在森林里。\n我住在学校附近。",
+      "confusable": "life::生活（名词，live 是动词）"
+    },
+    "farm": {
+      "add_example_en": "My grandpa works on a farm.\nThe farm is big.",
+      "add_example_cn": "我爷爷在农场干活。\n这个农场很大。",
+      "confusable": "farmer::农民（farm 是农场）"
+    },
+    "feed": {
+      "add_example_en": "I feed the hens every morning.\nFeed the pig, please.",
+      "add_example_cn": "我每天早上喂鸡。\n请去喂猪。",
+      "confusable": "eat::吃（feed 是喂给别人吃）"
+    },
+    "pig": {
+      "add_example_en": "The pig is on the farm.\nThe pigs are fat.",
+      "add_example_cn": "猪在农场里。\n这些猪很肥。"
+    },
+    "smell": {
+      "add_example_en": "The flower has a sweet smell.\nI like the smell of the soup.",
+      "add_example_cn": "这花有甜甜的气味。\n我喜欢这个汤的味道。",
+      "confusable": "smell::闻（也可以当动词，这里是名词「气味」）"
+    },
+    "listen": {
+      "add_example_en": "Listen to the teacher, please.\nI listen to music after dinner.",
+      "add_example_cn": "请听老师讲。\n我晚饭后听音乐。",
+      "confusable": "hear::听见（listen 是有心去听，要加 to）"
+    },
+    "hear": {
+      "add_example_en": "I can hear a bird.\nCan you hear me?",
+      "add_example_cn": "我能听见鸟叫。\n你能听见我说话吗？",
+      "confusable": "listen::听（hear 是不用特意就听见了）"
+    },
+    "glass": {
+      "add_example_en": "The glass is on the table.\nDon't break the glass.",
+      "add_example_cn": "玻璃杯在桌子上。\n别打碎玻璃杯。",
+      "confusable": "glasses::眼镜（加 s 意思就变了）"
+    },
+    "turn": {
+      "add_example_en": "Turn left at the corner.\nTurn to page ten.",
+      "add_example_cn": "在拐角处左转。\n翻到第十页。"
+    },
+    "after": {
+      "add_example_en": "After lunch, we read books.\nWe play after school.",
+      "add_example_cn": "午饭后我们读书。\n我们放学后玩。",
+      "confusable": "before::在……之前（after 的反面）"
+    },
+    "sun": {
+      "add_example_en": "The sun is bright.\nThe sun is hot today.",
+      "add_example_cn": "太阳很亮。\n今天太阳很晒。",
+      "confusable": "son::儿子（和 sun 读音一样，意思完全不同）"
+    },
+    "bad": {
+      "add_example_en": "The weather is bad today.\nIt's bad for your eyes.",
+      "add_example_cn": "今天天气不好。\n这对眼睛不好。",
+      "confusable": "good::好的（bad 的反面）"
+    },
+    "start": {
+      "add_example_en": "The class starts at eight.\nLet's start now.",
+      "add_example_cn": "八点开始上课。\n我们现在开始吧。",
+      "confusable": "begin::开始（意思一样，可以换着用）"
+    },
+    "cross": {
+      "add_example_en": "We cross the road at the light.\nLook before you cross.",
+      "add_example_cn": "我们看红绿灯过马路。\n过马路前先看看。",
+      "confusable": "across::穿过（across 是介词，cross 是动词）"
+    },
+    "gift": {
+      "add_example_en": "This gift is for you.\nI have a gift for Mum.",
+      "add_example_cn": "这份礼物是给你的。\n我有一份礼物给妈妈。",
+      "confusable": "present::礼物（意思一样，更郑重）"
+    },
+    "firework": {
+      "add_example_en": "We watch fireworks at night.\nThe fireworks are beautiful.",
+      "add_example_cn": "我们晚上看烟花。\n烟花很美。"
+    },
+    "January": {
+      "add_example_en": "January is the first month.\nIt is cold in January.",
+      "add_example_cn": "一月是第一个月。\n一月很冷。"
+    },
+    "goal": {
+      "add_example_en": "My goal is to read ten books.\nHe scores a goal!",
+      "add_example_cn": "我的目标是读十本书。\n他进了一个球！"
+    },
+    "fifty": {
+      "add_example_en": "There are fifty students.\nMy dad is fifty.",
+      "add_example_cn": "有五十个学生。\n我爸爸五十岁。"
+    },
+    "sixty": {
+      "add_example_en": "My grandpa is sixty.\nSixty and ten is seventy.",
+      "add_example_cn": "我爷爷六十岁。\n六十加十是七十。"
+    },
+    "Spring Festival": {
+      "collocation": "at Spring Festival::在春节\nHappy Spring Festival!::春节快乐！",
+      "confusable": "New Year::新年（Spring Festival 是中国的春节）",
+      "add_example_en": "We have a big dinner at Spring Festival.\nSpring Festival is a happy time.",
+      "add_example_cn": "春节我们吃一顿大餐。\n春节是快乐的时光。"
+    },
+    "Mrs": {
+      "add_example_en": "Mrs Li is my English teacher.\nGood morning, Mrs Wang!",
+      "add_example_cn": "李太太是我的英语老师。\n早上好，王太太！",
+      "confusable": "Mr::先生（Mrs 说结了婚的女的）"
+    },
+    "lucky": {
+      "add_example_en": "Red is a lucky colour.\nYou are lucky!",
+      "add_example_cn": "红色是幸运的颜色。\n你真幸运！",
+      "confusable": "luck::运气（名词，lucky 是形容词）"
+    },
+    "money": {
+      "add_example_en": "I have some money in my bag.\nHe saves money for a bike.",
+      "add_example_cn": "我包里有 some 钱。\n他攒钱想买自行车。"
+    },
+    "wish": {
+      "add_example_en": "I wish you a happy birthday.\nI wish I could fly.",
+      "add_example_cn": "祝你生日快乐。\n我希望我能飞。",
+      "confusable": "hope::希望（wish 更多用在祝愿上）"
+    },
+    "mean": {
+      "add_example_en": "What does this word mean?\nRed means good luck.",
+      "add_example_cn": "这个词是什么意思？\n红色代表好运。"
+    },
+    "Lantern Festival": {
+      "collocation": "at Lantern Festival::在元宵节\neat yuanxiao at Lantern Festival::元宵节吃元宵",
+      "confusable": "Spring Festival::春节（Lantern Festival 在正月十五）",
+      "add_example_en": "We see lanterns at Lantern Festival.\nLantern Festival comes after Spring Festival.",
+      "add_example_cn": "元宵节我们看花灯。\n元宵节在春节之后。"
+    },
+    "February": {
+      "add_example_en": "February comes after January.\nIt is still cold in February.",
+      "add_example_cn": "二月在一月之后。\n二月还很冷。"
+    },
+    "riddle": {
+      "add_example_en": "Let me guess your riddle.\nThis riddle is easy.",
+      "add_example_cn": "让我猜猜你的谜语。\n这个谜语很简单。"
+    },
+    "guess": {
+      "add_example_en": "Can you guess my name?\nGuess what!",
+      "add_example_cn": "你能猜出我的名字吗？\n你猜怎么着！"
+    },
+    "of": {
+      "add_example_en": "This is a photo of my family.\nA cup of tea, please.",
+      "add_example_cn": "这是我家的照片。\n请来一杯茶。"
+    },
+    "loud": {
+      "add_example_en": "The music is too loud.\nHe has a loud voice.",
+      "add_example_cn": "音乐太吵了。\n他嗓门很大。",
+      "confusable": "quiet::安静的（loud 的反面）"
+    },
+    "run": {
+      "add_example_en": "The boys run in the playground.\nI run every morning.",
+      "add_example_cn": "男孩们在操场上跑。\n我每天早上跑步。"
+    }
+  }
+}

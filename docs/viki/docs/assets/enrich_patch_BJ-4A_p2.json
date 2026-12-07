@@ -1,0 +1,237 @@
+{
+  "BJ-4A": {
+    "ill": {
+      "add_example_en": "My sister is ill.\nShe is ill in bed.",
+      "add_example_cn": "我妹妹病了。\n她病在床上起不来。",
+      "confusable": "sick::生病（意思一样，更口语）"
+    },
+    "call": {
+      "add_example_en": "I call my grandma every week.\nCall me at six.",
+      "add_example_cn": "我每周给奶奶打电话。\n六点给我打电话。"
+    },
+    "her": {
+      "add_example_en": "Give her the book.\nHer name is Lily.",
+      "add_example_cn": "把书给她。\n她叫莉莉。",
+      "confusable": "his::他的（her 说女的）"
+    },
+    "tomorrow": {
+      "add_example_en": "We will go tomorrow.\nSee you tomorrow!",
+      "add_example_cn": "我们明天去。\n明天见！",
+      "confusable": "today::今天（tomorrow 是明天）"
+    },
+    "should": {
+      "add_example_en": "You should go to bed early.\nWe should help each other.",
+      "add_example_cn": "你应该早点睡。\n我们应该互相帮助。",
+      "confusable": "must::必须（should 是应该，must 是必须）"
+    },
+    "rest": {
+      "add_example_en": "Let him rest for a while.\nRest after lunch.",
+      "add_example_cn": "让他休息一会儿。\n午饭后休息一下。"
+    },
+    "wait": {
+      "add_example_en": "Wait for me, please.\nWait here, please.",
+      "add_example_cn": "请等等我。\n请在这里等。",
+      "confusable": "wait for::等候某人（接人时要加 for）"
+    },
+    "mouth": {
+      "add_example_en": "Open your mouth wide.\nMy mouth is dry.",
+      "add_example_cn": "把嘴张大。\n我的嘴很干。"
+    },
+    "best": {
+      "form": "better::比较级",
+      "add_example_en": "He is my best friend.\nThis is the best cake.",
+      "add_example_cn": "他是我最好的朋友。\n这是最好吃的蛋糕。"
+    },
+    "share": {
+      "add_example_en": "Let's share the apples.\nShe shares her toys with me.",
+      "add_example_cn": "我们分苹果吧。\n她把玩具分给我玩。",
+      "confusable": "share with::和……分（share 后面常接 with）"
+    },
+    "little": {
+      "add_example_en": "A little cat is on the chair.\nGive me a little water.",
+      "add_example_cn": "一只小猫在椅子上。\n给我一点水。",
+      "confusable": "small::小的（little 也指「一点点」数量）"
+    },
+    "small": {
+      "add_example_en": "My room is small.\nThe shoes are too small.",
+      "add_example_cn": "我的房间很小。\n这鞋太小了。",
+      "confusable": "big::大的（small 的反面）"
+    },
+    "excuse me": {
+      "collocation": "Excuse me, may I come in?::打扰一下，我可以进来吗？\nExcuse me, where is the zoo?::请问动物园在哪儿？",
+      "confusable": "sorry::对不起（做错事道歉时才用 sorry）",
+      "add_example_en": "Excuse me, where is the library?\nExcuse me, is this your pen?",
+      "add_example_cn": "打扰一下，图书馆在哪儿？\n打扰一下，这是你的笔吗？"
+    },
+    "please": {
+      "add_example_en": "Sit down, please.\nPlease help me.",
+      "add_example_cn": "请坐。\n请帮帮我。"
+    },
+    "bat": {
+      "add_example_en": "This is my ping-pong bat.\nMy bat is new.",
+      "add_example_cn": "这是我的乒乓球拍。\n我的球拍是新的。",
+      "confusable": "racket::球拍（打羽毛球、网球用的）"
+    },
+    "use": {
+      "add_example_en": "May I use your pen?\nWe use water every day.",
+      "add_example_cn": "我可以用你的钢笔吗？\n我们每天用水。"
+    },
+    "would": {
+      "add_example_en": "Would you like some juice?\nI would like a cup of tea.",
+      "add_example_cn": "你想喝点果汁吗？\n我想要一杯茶。",
+      "confusable": "will::将要（would 说得更客气）"
+    },
+    "open": {
+      "add_example_en": "The door is open.\nPlease open the window.",
+      "add_example_cn": "门是开着的。\n请打开窗户。",
+      "confusable": "close::关上（open 的反面）"
+    },
+    "door": {
+      "add_example_en": "Close the door, please.\nThe door is open.",
+      "add_example_cn": "请关上门。\n门开着。"
+    },
+    "problem": {
+      "add_example_en": "No problem.\nWhat's the problem?",
+      "add_example_cn": "没问题。\n出什么问题了？",
+      "confusable": "question::问题（考试、课上提的题）"
+    },
+    "must": {
+      "add_example_en": "You must wash your hands.\nWe must be on time.",
+      "add_example_cn": "你必须洗手。\n我们必须准时。",
+      "confusable": "should::应该（must 更强制）"
+    },
+    "stand": {
+      "add_example_en": "Please stand up.\nHe stands by the door.",
+      "add_example_cn": "请站起来。\n他站在门边。",
+      "confusable": "sit::坐（stand 的反面）"
+    },
+    "polite": {
+      "add_example_en": "He is a polite boy.\nIt is polite to say thank you.",
+      "add_example_cn": "他是个有礼貌的男孩。\n说谢谢是有礼貌的。",
+      "confusable": "rude::没礼貌（polite 的反面）"
+    },
+    "could": {
+      "add_example_en": "Could you help me, please?\nCould I use your phone?",
+      "add_example_cn": "你能帮我一下吗？\n我可以用你的手机吗？",
+      "confusable": "can::能（could 说得更客气）"
+    },
+    "forest": {
+      "add_example_en": "The forest is big and green.\nAnimals live in the forest.",
+      "add_example_cn": "森林又大又绿。\n动物住在森林里。"
+    },
+    "get": {
+      "add_example_en": "Get me some water, please.\nI get a letter from my friend.",
+      "add_example_cn": "请给我拿点水。\n我收到朋友的一封信。",
+      "confusable": "get up::起床（get 是拿到、得到）"
+    },
+    "monkey": {
+      "add_example_en": "The monkey is in the tree.\nMonkeys like bananas.",
+      "add_example_cn": "猴子在树上。\n猴子喜欢香蕉。"
+    },
+    "banana": {
+      "add_example_en": "I eat a banana every morning.\nThe bananas are yellow.",
+      "add_example_cn": "我每天早上吃一根香蕉。\n这些香蕉是黄色的。"
+    },
+    "garden": {
+      "add_example_en": "There are flowers in the garden.\nMy grandpa works in the garden.",
+      "add_example_cn": "花园里有花。\n我爷爷在花园里干活。"
+    },
+    "want": {
+      "add_example_en": "I want a new bike.\nDo you want some water?",
+      "add_example_cn": "我想要一辆新自行车。\n你想要点水吗？",
+      "confusable": "would like::想要（更客气，点东西时说）"
+    },
+    "sandwich": {
+      "add_example_en": "I have a sandwich for lunch.\nThis sandwich is big.",
+      "add_example_cn": "我午饭吃一个三明治。\n这个三明治很大。"
+    },
+    "tomato": {
+      "add_example_en": "This tomato is red.\nI eat tomatoes every day.",
+      "add_example_cn": "这个西红柿是红的。\n我每天吃西红柿。"
+    },
+    "potato": {
+      "add_example_en": "I like potatoes.\nMum cooks potatoes for us.",
+      "add_example_cn": "我喜欢土豆。\n妈妈给我们煮土豆。"
+    },
+    "meatball": {
+      "add_example_en": "There are meatballs in the soup.\nI eat two meatballs.",
+      "add_example_cn": "汤里有肉丸。\n我吃两个肉丸。"
+    },
+    "eat": {
+      "add_example_en": "We eat rice at lunch.\nEat some fruit, please.",
+      "add_example_cn": "我们午饭吃米饭。\n吃点水果吧。",
+      "confusable": "drink::喝（吃用 eat，喝用 drink）"
+    },
+    "steak": {
+      "add_example_en": "Dad likes steak.\nWe have steak for dinner.",
+      "add_example_cn": "爸爸喜欢牛排。\n我们晚饭吃牛排。"
+    },
+    "dessert": {
+      "add_example_en": "We have dessert after dinner.\nThis dessert is sweet.",
+      "add_example_cn": "我们晚饭后吃甜点。\n这个甜点很甜。"
+    },
+    "ice cream": {
+      "collocation": "an ice cream::一个冰激凌\nice cream in summer::夏天的冰激凌",
+      "confusable": "ice::冰（ice cream 是冰激凌，一样吃的）",
+      "add_example_en": "I like ice cream in summer.\nMum buys ice cream for us.",
+      "add_example_cn": "夏天我喜欢吃冰激凌。\n妈妈给我们买冰激凌。"
+    },
+    "chopsticks": {
+      "add_example_en": "I can use chopsticks.\nThese chopsticks are new.",
+      "add_example_cn": "我会用筷子。\n这双筷子是新的。",
+      "confusable": "fork::叉子（吃西餐用的）"
+    },
+    "them": {
+      "add_example_en": "I like them very much.\nGive them the books.",
+      "add_example_cn": "我很喜欢他们。\n把书给他们。"
+    },
+    "cut": {
+      "add_example_en": "Cut the apple with a knife.\nCut the paper, please.",
+      "add_example_cn": "用刀切苹果。\n请把纸剪开。"
+    },
+    "knife": {
+      "add_example_en": "The knife is on the table.\nUse a knife to cut the meat.",
+      "add_example_cn": "刀在桌子上。\n用刀切肉。"
+    },
+    "fork": {
+      "add_example_en": "Use a fork and a knife.\nThe fork is on the plate.",
+      "add_example_cn": "用叉子和刀。\n叉子在盘子上。"
+    },
+    "right": {
+      "add_example_en": "The library is on the right.\nYou are right.",
+      "add_example_cn": "图书馆在右边。\n你说得对。",
+      "confusable": "left::左边（right 的反面），也说「正确的」"
+    },
+    "left": {
+      "add_example_en": "My bag is on the left.\nTurn left at the corner.",
+      "add_example_cn": "我的书包在左边。\n在拐角处左转。",
+      "confusable": "right::右边（left 的反面）"
+    },
+    "apple": {
+      "add_example_en": "I eat an apple every day.\nThe apples are red.",
+      "add_example_cn": "我每天吃一个苹果。\n这些苹果是红色的。"
+    },
+    "salad": {
+      "add_example_en": "This salad is fresh.\nI like fruit salad.",
+      "add_example_cn": "这个沙拉很新鲜。\n我喜欢水果沙拉。"
+    },
+    "first": {
+      "add_example_en": "First, wash the tomatoes.\nFirst, read the question.",
+      "add_example_cn": "首先，把西红柿洗一洗。\n首先，读一下题目。",
+      "confusable": "next::接下来（first 是第一步）"
+    },
+    "next": {
+      "add_example_en": "Next, cut them into pieces.\nNext, put them in the bowl.",
+      "add_example_cn": "接下来，把它们切成块。\n接下来，把它们放进碗里。"
+    },
+    "then": {
+      "add_example_en": "Then put them on a plate.\nThen we went home.",
+      "add_example_cn": "然后把它们放在盘子里。\n然后我们就回家了。"
+    },
+    "last": {
+      "add_example_en": "Last, add some salad dressing.\nLast, close the book.",
+      "add_example_cn": "最后，加一些沙拉酱。\n最后，把书合上。",
+      "confusable": "first::首先（last 是最后一步）"
+    }
+  }
+}
