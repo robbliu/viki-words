@@ -21,7 +21,7 @@
 - **mp3 64 kbps、单声道、24 kHz**（`-b:a 64k -ac 1 -ar 24000`）
 - 落点：整词 `assets/audio/{us,uk}/<slug>.mp3`；音节 `assets/audio/syl/<slug>_<i>.mp3`
 - 音节键是**「词 + 序号」**，不是片段字符串：同一个拼写片段在不同词里读音不同（`re` 在 `record` / `rent`），旧的片段键方案必然串音
-- 验收：整词 ≤ 1.5s、音节片段 ≤ 1.4s；每条 `ffprobe` 校验 `24000,1,64000`
+- 验收（与闸门 L0 同一口径，2026-12-08 定稿）：整词 soft 2.2s / hard 2.8s，短语与整句词条（`word` 含空格）soft 3.5s / hard 4.5s，超 soft 记 warn、超 hard 记 fail；音节片段 ≤ 1.4s（实测 p50 0.77s、max 1.18s，从未触碰，保留）；每条 `ffprobe` 校验 `24000,1,64000`
 - 成本：整词约 6–12 KB、音节片段约 5–8 KB，全库合计约 65 MB
 
 **校验口径**
@@ -188,7 +188,7 @@
    - `manifest.wordSyllables` 的每个路径都在文件系统里存在；`ls audio/syl | wc -l` = 数组条目总数
    - `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致，覆盖所有词条
    - 抽 5 条整词、5 条音节 `ffprobe`：`24000 Hz, mono, 64 kb/s`
-   - 时长：整词 ≤ 1.5s、音节 ≤ 1.4s；超 1.4s 的多为短语或专名，列清单人工看
+   - 时长：整词 soft 2.2s / hard 2.8s、短语与整句 soft 3.5s / hard 4.5s、音节 ≤ 1.4s（与 `checks_static.py` 常量一致）；超 soft 的列清单人工看，超 hard 的直接 fail
    - **听检**：随机抽 10 个多音节词，逐段听音节，确认没有「字母串读音」和段首多余爆破音
    - **整词 ASR 听写（强制，2026-12-06 起）**：新增词**全量**跑、全库**里程碑/大改后**全量跑——
      `python3 audit_asr.py --lang us`（再 `--lang uk`），verdict 为 `trailing` 的一律当缺陷处理，不许放过。
@@ -226,7 +226,7 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 1. `base_words.json` 的 `count` 与 `items` 实际数一致。
 2. 每个词 `ipa / syllable / image / audio` 四字段覆盖率打印出来，缺的列清单。
 3. 图片：`ls assets/base/images/*.webp | wc -l` 与「有多少词有 image 值」一致；抽查 10 张无文字、无边框。
-4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 ≤1.5s、音节 ≤1.4s（**与闸门 L0 的 2.2s 软阈值不一致，见 `音频闸门_SPEC.md` §6/§7**）。
+4. 音频：**先 `audit_syl.py` 退出码为 0**（全库切分断言 + 10 词黄金回归），再核 `ls audio/us | wc -l` 与 `ls audio/uk | wc -l` 一致；抽 3 条 `ffprobe` 确认 64 kbps 单声道 24 kHz；音节按 `manifest.wordSyllables` 逐条核对文件存在，总数与 `audio/syl` 文件数一致；整词 soft 2.2s / hard 2.8s、短语与整句词条 soft 3.5s / hard 4.5s、音节 ≤1.4s（与闸门 L0 常量一致，2026-12-08 统一口径，见 `音频闸门_SPEC.md` §6）。
 4.1 整词听写：`audit_asr.py` 跑完，`trailing` 为 0（新增词全量；全库每轮大改后全量），`other` 已人工过一遍。
 5. 词形表：答案不在干扰项里、三条干扰项互不重复。
 5.1 音节胶囊：抽查 3 个短语/缩写词（如 `go to school`、`UN`、`LED`）确认界面上**不出现**音节胶囊；再抽 2 个多音节词确认胶囊数与音频数一致；再抽 1 个合并成单段的词（如 `button`、`drive`）确认**不显示胶囊**且整词仍能读。
