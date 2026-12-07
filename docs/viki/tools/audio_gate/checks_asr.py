@@ -504,6 +504,14 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
                 fails.append(dict(item, kind="asr_" + v))
             elif v == "suspect":
                 warns.append(dict(item, kind="asr_suspect"))
+        # 把重判结果落到新缓存，供 L4 与基线复用（否则 L4 读到的还是旧判定）
+        import tempfile
+        cdir = cache_dir or os.path.join(tempfile.gettempdir(), "viki_gate_asr")
+        os.makedirs(cdir, exist_ok=True)
+        out_cache = os.path.join(cdir, f"l2_words_{lang}_regraded.jsonl")
+        with open(out_cache, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
         counts = {}
         for r in rows:
             counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
@@ -512,7 +520,7 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
                 "summary": f"words/{lang} 共 {len(rows)} 条（复用缓存重判）；"
                            + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
                 "items": fails + warns,
-                "meta": {"mode": "words", "lang": lang, "cache": from_cache,
+                "meta": {"mode": "words", "lang": lang, "cache": out_cache,
                          "counts": counts, "lexicon": len(_IPA)}}
 
     try:
