@@ -31,6 +31,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ("form", "collocation", "confusable")
 MAX_EXAMPLES = 3
+# 值与界面 VikiComponents.POS_CN 严格对齐，多一个都会在卡上裸露英文
+POS_OK = {
+    "n.", "v.", "vt.", "vi.", "adj.", "adv.", "prep.", "conj.",
+    "pron.", "num.", "art.", "int.", "aux.", "phr.",
+}
+# 三字段写 "-" 表示主动清空（例如月份被误填了「复数」）
+CLEAR = "-"
 
 
 def lines_of(s: str) -> list[str]:
@@ -49,7 +56,8 @@ def main() -> int:
     wb = Path(args.wordbank)
     errors: list[str] = []
     touched: list[str] = []
-    counts = {"form": 0, "collocation": 0, "confusable": 0, "examples": 0}
+    cleared: list[str] = []
+    counts = {"form": 0, "collocation": 0, "confusable": 0, "examples": 0, "pos": 0}
 
     for code, words in patch.items():
         path = wb / f"{code}.json"
@@ -68,6 +76,11 @@ def main() -> int:
                 val = (entry.get(field) or "").strip()
                 if not val:
                     continue
+                if val == CLEAR:
+                    if w.get(field):
+                        w[field] = ""
+                        cleared.append(f"{code}/{word}/{field}")
+                    continue
                 bad = [ln for ln in lines_of(val) if "::" not in ln]
                 if bad:
                     errors.append(f"{code}/{word}/{field}: 缺 :: 的行 {bad}")
@@ -76,6 +89,14 @@ def main() -> int:
                     continue
                 w[field] = val
                 counts[field] += 1
+
+            pos = (entry.get("pos") or "").strip()
+            if pos:
+                if pos not in POS_OK:
+                    errors.append(f"{code}/{word}/pos: 「{pos}」不在允许的 14 个词性缩写里")
+                else:
+                    w["pos"] = pos
+                    counts["pos"] += 1
 
             add_en = lines_of(entry.get("add_example_en", ""))
             add_cn = lines_of(entry.get("add_example_cn", ""))
@@ -106,7 +127,13 @@ def main() -> int:
         for e in errors:
             print("  -", e, file=sys.stderr)
         return 1
-    print(f"{'[dry-run] ' if args.dry_run else ''}词包 {len(touched)} 个 ｜ 词形 {counts['form']} ｜ 搭配 {counts['collocation']} ｜ 易混 {counts['confusable']} ｜ 新增例句 {counts['examples']} 条")
+    print(
+        f"{'[dry-run] ' if args.dry_run else ''}词包 {len(touched)} 个 ｜ 词形 {counts['form']} ｜ "
+        f"搭配 {counts['collocation']} ｜ 易混 {counts['confusable']} ｜ 词性 {counts['pos']} ｜ "
+        f"新增例句 {counts['examples']} 条 ｜ 清空 {len(cleared)} 处"
+    )
+    for c in cleared:
+        print("  清空:", c)
     return 0
 
 

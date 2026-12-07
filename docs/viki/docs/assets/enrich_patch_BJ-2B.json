@@ -1,0 +1,199 @@
+{
+  "BJ-2B": {
+    "spring": {
+      "add_example_en": "Flowers come out in spring.\nWe fly kites in spring.",
+      "add_example_cn": "春天花儿开了。\n我们在春天放风筝。"
+    },
+    "summer": {
+      "add_example_en": "We swim in summer.\nSummer days are long.",
+      "add_example_cn": "我们在夏天游泳。\n夏天的白天很长。"
+    },
+    "autumn": {
+      "add_example_en": "Leaves turn red in autumn.\nWe pick apples in autumn.",
+      "add_example_cn": "秋天树叶变红。\n我们在秋天摘苹果。"
+    },
+    "winter": {
+      "add_example_en": "It snows in winter.\nWe wear coats in winter.",
+      "add_example_cn": "冬天下雪。\n我们冬天穿大衣。"
+    },
+    "trees": {
+      "add_example_en": "The trees are green in spring.\nBirds sing in the trees.",
+      "add_example_cn": "春天树是绿的。\n鸟儿在树上唱歌。"
+    },
+    "flowers": {
+      "add_example_en": "The flowers smell sweet.\nMum puts flowers on the table.",
+      "add_example_cn": "花儿很香。\n妈妈把花放在桌子上。"
+    },
+    "green leaves": {
+      "collocation": "green leaves on the tree::树上绿色的叶子\nnew green leaves::新长出来的绿叶",
+      "confusable": "green::绿色的（只讲颜色，不指叶子）",
+      "add_example_en": "Green leaves come out in spring.\nThe tree is full of green leaves.",
+      "add_example_cn": "春天长出绿叶。\n树上长满了绿叶。"
+    },
+    "red leaves": {
+      "collocation": "red leaves in autumn::秋天的红叶\nlook at the red leaves::看那些红叶",
+      "confusable": "autumn leaves::秋天的树叶（不一定红）",
+      "add_example_en": "I see red leaves in autumn.\nThe red leaves fall down.",
+      "add_example_cn": "秋天我看见红叶。\n红叶落下来了。"
+    },
+    "rainy": {
+      "add_example_en": "Take an umbrella on a rainy day.\nIt is rainy and cold today.",
+      "add_example_cn": "下雨天要带伞。\n今天又下雨又冷。"
+    },
+    "sunny": {
+      "add_example_en": "We go out on a sunny day.\nIt is sunny and warm.",
+      "add_example_cn": "晴天我们出去玩。\n天气晴又暖和。"
+    },
+    "windy": {
+      "add_example_en": "It is windy near the sea.\nA windy day is good for kites.",
+      "add_example_cn": "海边风很大。\n有风的日子适合放风筝。"
+    },
+    "cloudy": {
+      "add_example_en": "The sky is cloudy today.\nIt is cloudy but not cold.",
+      "add_example_cn": "今天天上多云。\n多云但不冷。"
+    },
+    "hot": {
+      "add_example_en": "The soup is hot.\nIt is hot in July.",
+      "add_example_cn": "汤很烫。\n七月很热。"
+    },
+    "cold": {
+      "add_example_en": "My hands are cold.\nIt is cold in winter.",
+      "add_example_cn": "我的手很冷。\n冬天很冷。"
+    },
+    "warm": {
+      "add_example_en": "The room is warm.\nSpring days are warm.",
+      "add_example_cn": "房间很暖和。\n春天的日子很暖和。"
+    },
+    "cool": {
+      "add_example_en": "Autumn is cool in Beijing.\nThe water is cool, not cold.",
+      "add_example_cn": "北京的秋天很凉爽。\n水是凉的，不冷。"
+    },
+    "snow": {
+      "add_example_en": "The snow is white.\nChildren play in the snow.",
+      "add_example_cn": "雪是白色的。\n孩子们在雪里玩。"
+    },
+    "shirt": {
+      "add_example_en": "My shirt is blue.\nHe wears a white shirt.",
+      "add_example_cn": "我的衬衫是蓝色的。\n他穿一件白衬衫。"
+    },
+    "T-shirt": {
+      "add_example_en": "I like this red T-shirt.\nHe puts on a T-shirt.",
+      "add_example_cn": "我喜欢这件红 T 恤。\n他穿上一件 T 恤。"
+    },
+    "hat": {
+      "add_example_en": "Put on your hat.\nMy hat is on the chair.",
+      "add_example_cn": "戴上你的帽子。\n我的帽子在椅子上。"
+    },
+    "coat": {
+      "add_example_en": "My coat is warm.\nTake your coat with you.",
+      "add_example_cn": "我的大衣很暖和。\n带上你的大衣。"
+    },
+    "sweater": {
+      "add_example_en": "This sweater is soft.\nMum wears a grey sweater.",
+      "add_example_cn": "这件毛衣很软。\n妈妈穿着一件灰毛衣。"
+    },
+    "January": {
+      "add_example_en": "January is cold in Beijing.\nWe have a holiday in January.",
+      "add_example_cn": "北京的冬天一月很冷。\n我们一月放假。"
+    },
+    "February": {
+      "add_example_en": "February is a short month.\nSpring Festival is often in February.",
+      "add_example_cn": "二月是个短月份。\n春节常常在二月。"
+    },
+    "March": {
+      "pos": "n.",
+      "add_example_en": "It is warm in March.\nWe plant trees in March.",
+      "add_example_cn": "三月天气暖和。\n我们三月种树。"
+    },
+    "April": {
+      "add_example_en": "April has many rainy days.\nThe flowers open in April.",
+      "add_example_cn": "四月有很多雨天。\n花儿在四月开。"
+    },
+    "May": {
+      "form": "-",
+      "add_example_en": "May is warm and green.\nChildren's Day is on the first of May.",
+      "add_example_cn": "五月又暖又绿。\n儿童节在五月一日。"
+    },
+    "June": {
+      "add_example_en": "June days are long.\nChildren's Day is on the first of June.",
+      "add_example_cn": "六月的白天很长。\n儿童节在六月一日。"
+    },
+    "July": {
+      "add_example_en": "July is very hot.\nWe swim in July.",
+      "add_example_cn": "七月很热。\n我们在七月游泳。"
+    },
+    "August": {
+      "pos": "n.",
+      "add_example_en": "August is the last month of summer.\nIt rains a lot in August.",
+      "add_example_cn": "八月是夏天的最后一个月。\n八月常下雨。"
+    },
+    "September": {
+      "add_example_en": "School starts in September.\nSeptember is cool.",
+      "add_example_cn": "九月开学。\n九月很凉爽。"
+    },
+    "October": {
+      "add_example_en": "We go to the park in October.\nOctober days are cool.",
+      "add_example_cn": "我们十月去公园。\n十月的日子很凉爽。"
+    },
+    "November": {
+      "add_example_en": "November is cold.\nIt gets dark early in November.",
+      "add_example_cn": "十一月很冷。\n十一月天黑得早。"
+    },
+    "December": {
+      "add_example_en": "December is the last month of the year.\nWe make cards in December.",
+      "add_example_cn": "十二月是一年最后一个月。\n我们十二月做卡片。"
+    },
+    "happy birthday": {
+      "collocation": "Happy birthday to you!::祝你生日快乐！\nHappy birthday, Mum!::妈妈生日快乐！",
+      "confusable": "birthday::生日（那个日子本身）",
+      "add_example_en": "Happy birthday, Tom!\nWe say happy birthday to her.",
+      "add_example_cn": "汤姆，生日快乐！\n我们对她说生日快乐。"
+    },
+    "cake": {
+      "add_example_en": "The cake is on the table.\nMum cuts the cake.",
+      "add_example_cn": "蛋糕在桌子上。\n妈妈切蛋糕。"
+    },
+    "birthday cake": {
+      "collocation": "a big birthday cake::一个大生日蛋糕\ncut the birthday cake::切生日蛋糕",
+      "confusable": "cake::蛋糕（不一定过生日）",
+      "add_example_en": "This birthday cake is for you.\nWe eat the birthday cake together.",
+      "add_example_cn": "这个生日蛋糕是给你的。\n我们一起吃生日蛋糕。"
+    },
+    "card": {
+      "add_example_en": "This card is for my teacher.\nI write a card to my friend.",
+      "add_example_cn": "这张卡片是给老师的。\n我给朋友写一张卡片。"
+    },
+    "mum": {
+      "add_example_en": "Mum is in the kitchen.\nI love my mum.",
+      "add_example_cn": "妈妈在厨房里。\n我爱我妈妈。"
+    },
+    "please": {
+      "add_example_en": "Come in, please.\nPlease open the window.",
+      "add_example_cn": "请进。\n请打开窗户。"
+    },
+    "thank you": {
+      "collocation": "Thank you very much.::非常感谢。\nThank you for your help.::谢谢你的帮助。",
+      "confusable": "Thanks::谢谢（更随便的说法）",
+      "add_example_en": "Thank you for the card.\nThank you, Miss Li.",
+      "add_example_cn": "谢谢你的卡片。\n谢谢您，李老师。"
+    },
+    "Excuse me.": {
+      "collocation": "Excuse me, may I come in?::打扰一下，我可以进来吗？\nExcuse me, where is the zoo?::请问动物园在哪儿？",
+      "confusable": "Sorry::对不起（做错事道歉才用）",
+      "add_example_en": "Excuse me, is this your pen?\nExcuse me, may I ask a question?",
+      "add_example_cn": "打扰一下，这是你的笔吗？\n打扰一下，我可以问个问题吗？"
+    },
+    "Here you are.": {
+      "collocation": "Here you are, your book.::给你，你的书。\nHere it is.::在这里（找到了）",
+      "confusable": "Here we are.::我们到了（到了某个地方）",
+      "add_example_en": "Here you are, a red card.\n—Can I use your ruler? —Here you are.",
+      "add_example_cn": "给你，一张红卡片。\n——我能用一下你的尺子吗？——给你。"
+    },
+    "You're welcome.": {
+      "collocation": "You're welcome.::不客气。\nThat's all right.::没关系。",
+      "confusable": "Welcome::欢迎（有人来你家、来学校时说）",
+      "add_example_en": "—Thank you. —You're welcome.\n—Thanks a lot! —You're welcome.",
+      "add_example_cn": "——谢谢你。——不客气。\n——太谢谢了！——不客气。"
+    }
+  }
+}

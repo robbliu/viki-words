@@ -1,0 +1,172 @@
+{
+  "BJ-2A": {
+    "Monday": {
+      "add_example_en": "Monday is the first day of the week.\nI go swimming every Monday.",
+      "add_example_cn": "星期一是一周的第一天。\n我每个星期一去游泳。"
+    },
+    "cook": {
+      "pos": "v.",
+      "form": "cooks::三单\ncooked::过去式\ncooking::现在分词",
+      "add_example_en": "My mum cooks noodles for us.\nCan you cook eggs?",
+      "add_example_cn": "我妈妈给我们做面条。\n你会煮鸡蛋吗？"
+    },
+    "get up": {
+      "collocation": "get up early::早起\nget up at seven::七点起床",
+      "confusable": "wake up::醒来（醒了不一定下床）",
+      "add_example_en": "I get up at six thirty.\nGet up, or you will be late.",
+      "add_example_cn": "我六点半起床。\n起床，不然你要迟到了。"
+    },
+    "Tuesday": {
+      "add_example_en": "We have art on Tuesday.\nTuesday comes after Monday.",
+      "add_example_cn": "我们星期二有美术课。\n星期二在星期一后面。"
+    },
+    "bus": {
+      "add_example_en": "The bus is late today.\nWe go to the zoo by bus.",
+      "add_example_cn": "今天公交车晚了。\n我们坐公交车去动物园。"
+    },
+    "car": {
+      "add_example_en": "My dad drives a car.\nThe car is in front of the house.",
+      "add_example_cn": "我爸爸开汽车。\n汽车在房子前面。"
+    },
+    "walk": {
+      "add_example_en": "I walk to school every day.\nLet's walk in the park.",
+      "add_example_cn": "我每天走路上学。\n我们去公园走走吧。"
+    },
+    "bike": {
+      "add_example_en": "My bike is new.\nHe rides a bike to the park.",
+      "add_example_cn": "我的自行车是新的。\n他骑自行车去公园。"
+    },
+    "Wednesday": {
+      "add_example_en": "We have PE on Wednesday.\nWednesday is in the middle of the week.",
+      "add_example_cn": "我们星期三有体育课。\n星期三在一周的中间。"
+    },
+    "write": {
+      "add_example_en": "I write a card for my mum.\nPlease write your name here.",
+      "add_example_cn": "我给妈妈写一张卡片。\n请把你的名字写在这里。"
+    },
+    "draw": {
+      "add_example_en": "I draw a tree and a bird.\nShe draws very well.",
+      "add_example_cn": "我画一棵树和一只鸟。\n她画得很好。"
+    },
+    "Thursday": {
+      "add_example_en": "We have music on Thursday.\nI play ping-pong on Thursday.",
+      "add_example_cn": "我们星期四有音乐课。\n我星期四打乒乓球。"
+    },
+    "read": {
+      "add_example_en": "I read a book with my dad.\nShe reads English every morning.",
+      "add_example_cn": "我和爸爸一起读书。\n她每天早上读英语。"
+    },
+    "Friday": {
+      "add_example_en": "We have a party on Friday.\nFriday is my favourite day.",
+      "add_example_cn": "我们星期五开派对。\n星期五是我最喜欢的一天。"
+    },
+    "clean": {
+      "add_example_en": "My hands are clean.\nThe classroom is clean and bright.",
+      "add_example_cn": "我的手很干净。\n教室又干净又明亮。"
+    },
+    "go home": {
+      "collocation": "go home after school::放学回家\nLet's go home::我们回家吧",
+      "confusable": "go to school::去上学（home 前面不加 to）",
+      "add_example_en": "We go home at four.\nIt's late. Let's go home.",
+      "add_example_cn": "我们四点回家。\n很晚了，我们回家吧。"
+    },
+    "Weekend": {
+      "add_example_en": "I go to the park on the weekend.\nHave a nice weekend!",
+      "add_example_cn": "我周末去公园。\n周末愉快！"
+    },
+    "Saturday": {
+      "add_example_en": "I do my homework on Saturday.\nWe visit grandpa on Saturday.",
+      "add_example_cn": "我星期六写作业。\n我们星期六去看爷爷。"
+    },
+    "Sunday": {
+      "add_example_en": "I read books on Sunday.\nSunday is a happy day.",
+      "add_example_cn": "我星期天看书。\n星期天是快乐的一天。"
+    },
+    "go shopping": {
+      "collocation": "go shopping with Mum::和妈妈去购物\ngo shopping in the supermarket::去超市购物",
+      "confusable": "shop::商店（go shopping 是去逛、去买东西）",
+      "add_example_en": "We go shopping on Saturday.\nMum goes shopping in the morning.",
+      "add_example_cn": "我们星期六去购物。\n妈妈早上去买东西。"
+    },
+    "go to bed": {
+      "collocation": "go to bed early::早睡\ngo to bed at nine::九点上床",
+      "confusable": "go to sleep::睡着（go to bed 只是上床躺下）",
+      "add_example_en": "I go to bed at nine every day.\nIt's late. Go to bed now.",
+      "add_example_cn": "我每天九点上床睡觉。\n很晚了，快去睡觉。"
+    },
+    "bear": {
+      "pos": "n.",
+      "form": "bears::复数",
+      "add_example_en": "The bear is sleeping.\nI see a big bear at the zoo.",
+      "add_example_cn": "熊在睡觉。\n我在动物园看见一头大熊。"
+    },
+    "play ping-pong": {
+      "collocation": "play ping-pong with me::和我打乒乓球\nplay ping-pong after school::放学后打乒乓球",
+      "confusable": "ping-pong ball::乒乓球（一个小球）",
+      "add_example_en": "We play ping-pong after school.\nCan you play ping-pong?",
+      "add_example_cn": "我们放学后打乒乓球。\n你会打乒乓球吗？"
+    },
+    "duck": {
+      "add_example_en": "The duck is in the water.\nTwo ducks swim in the lake.",
+      "add_example_cn": "鸭子在水里。\n两只鸭子在湖里游泳。"
+    },
+    "play football": {
+      "collocation": "play football with friends::和朋友踢足球\nplay football on the playground::在操场踢足球",
+      "confusable": "football::足球（那个球）",
+      "add_example_en": "We play football after class.\nThe boys play football on the playground.",
+      "add_example_cn": "我们下课后踢足球。\n男孩们在操场上踢足球。"
+    },
+    "jump rope": {
+      "collocation": "play jump rope::跳绳\njump rope with me::和我一起跳绳",
+      "confusable": "rope::绳子（一根绳）",
+      "add_example_en": "I jump rope every morning.\nWe play jump rope in the playground.",
+      "add_example_cn": "我每天早上跳绳。\n我们在操场上跳绳。"
+    },
+    "elephant": {
+      "add_example_en": "The elephant is very big.\nTwo elephants are drinking water.",
+      "add_example_cn": "大象非常大。\n两头大象在喝水。"
+    },
+    "tiger": {
+      "add_example_en": "The tiger is in the forest.\nTigers are strong animals.",
+      "add_example_cn": "老虎在森林里。\n老虎是强壮的动物。"
+    },
+    "rabbit": {
+      "add_example_en": "The rabbit is white.\nA rabbit can jump very high.",
+      "add_example_cn": "这只兔子是白色的。\n兔子能跳得很高。"
+    },
+    "leg": {
+      "add_example_en": "My legs are strong.\nThe dog has four legs.",
+      "add_example_cn": "我的腿很有力。\n狗有四条腿。"
+    },
+    "run fast": {
+      "collocation": "run fast like a rabbit::跑得像兔子一样快\ncan run fast::能跑得快",
+      "confusable": "fast::快的（run fast 是跑这个动作加上快）",
+      "add_example_en": "He can run very fast.\nThe rabbit runs fast.",
+      "add_example_cn": "他能跑得很快。\n兔子跑得很快。"
+    },
+    "cat": {
+      "add_example_en": "The cat is on the bed.\nMy cat likes fish.",
+      "add_example_cn": "猫在床上。\n我的猫爱吃鱼。"
+    },
+    "dog": {
+      "add_example_en": "The dog is in the garden.\nI walk my dog every day.",
+      "add_example_cn": "狗在花园里。\n我每天遛狗。"
+    },
+    "monkey": {
+      "add_example_en": "The monkey is in the tree.\nMonkeys like bananas.",
+      "add_example_cn": "猴子在树上。\n猴子喜欢香蕉。"
+    },
+    "jump high": {
+      "collocation": "jump high like a frog::跳得像青蛙一样高\ncan jump high::能跳得高",
+      "confusable": "high::高的（jump high 是跳得高这个动作）",
+      "add_example_en": "The boy can jump very high.\nFrogs jump high.",
+      "add_example_cn": "这个男孩能跳得很高。\n青蛙跳得高。"
+    },
+    "play basketball": {
+      "collocation": "play basketball on the playground::在操场打篮球\nplay basketball with my brother::和我哥哥打篮球",
+      "confusable": "basketball::篮球（那个球）",
+      "add_example_en": "We play basketball on Friday.\nMy brother likes to play basketball.",
+      "add_example_cn": "我们星期五打篮球。\n我哥哥喜欢打篮球。"
+    }
+  }
+}

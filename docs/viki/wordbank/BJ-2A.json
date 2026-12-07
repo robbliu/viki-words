@@ -23,8 +23,8 @@
           "cn": [
             "星期一"
           ],
-          "example_en": "We have English on Monday.",
-          "example_cn": "我们星期一有英语课。",
+          "example_en": "We have English on Monday.\nMonday is the first day of the week.\nI go swimming every Monday.",
+          "example_cn": "我们星期一有英语课。\n星期一是一周的第一天。\n我每个星期一去游泳。",
           "syllable": "Mon-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -48,12 +48,12 @@
           "word": "cook",
           "ipa": "/kʊk/",
           "ipa_us": "/kʊk/",
-          "pos": "n.",
+          "pos": "v.",
           "cn": [
             "烹饪"
           ],
-          "example_en": "My dad can cook.",
-          "example_cn": "我爸爸会做饭。",
+          "example_en": "My dad can cook.\nMy mum cooks noodles for us.\nCan you cook eggs?",
+          "example_cn": "我爸爸会做饭。\n我妈妈给我们做面条。\n你会煮鸡蛋吗？",
           "syllable": "cook",
           "unit": 1,
           "ipa_source": "youdao",
@@ -69,7 +69,7 @@
           "audio_uk": "media/BJ-2A/audio/cook-uk.mp3",
           "audio_us": "media/BJ-2A/audio/cook-us.mp3",
           "image": "media/BJ-2A/images/cook.jpg",
-          "form": "cooks::复数",
+          "form": "cooks::三单\ncooked::过去式\ncooking::现在分词",
           "collocation": "cook rice::煮饭\nmy mother cooks::我妈妈做饭",
           "confusable": "cooker::锅（cook 是人和做饭）"
         },
@@ -82,8 +82,8 @@
           "cn": [
             "起床"
           ],
-          "example_en": "I get up at seven.",
-          "example_cn": "我七点起床。",
+          "example_en": "I get up at seven.\nI get up at six thirty.\nGet up, or you will be late.",
+          "example_cn": "我七点起床。\n我六点半起床。\n起床，不然你要迟到了。",
           "syllable": "get up",
           "unit": 1,
           "ipa_source": "youdao",
@@ -98,7 +98,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/get_up-uk.mp3",
           "audio_us": "media/BJ-2A/audio/get_up-us.mp3",
-          "image": "media/BJ-2A/images/get_up.jpg"
+          "image": "media/BJ-2A/images/get_up.jpg",
+          "collocation": "get up early::早起\nget up at seven::七点起床",
+          "confusable": "wake up::醒来（醒了不一定下床）"
         },
         {
           "id": "BJ-2A-u1-tuesday",
@@ -109,8 +111,8 @@
           "cn": [
             "星期二"
           ],
-          "example_en": "We play football on Tuesday.",
-          "example_cn": "我们星期二踢足球。",
+          "example_en": "We play football on Tuesday.\nWe have art on Tuesday.\nTuesday comes after Monday.",
+          "example_cn": "我们星期二踢足球。\n我们星期二有美术课。\n星期二在星期一后面。",
           "syllable": "Tues-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -138,8 +140,8 @@
           "cn": [
             "公共汽车"
           ],
-          "example_en": "I go to school by bus.",
-          "example_cn": "我坐公交车去学校。",
+          "example_en": "I go to school by bus.\nThe bus is late today.\nWe go to the zoo by bus.",
+          "example_cn": "我坐公交车去学校。\n今天公交车晚了。\n我们坐公交车去动物园。",
           "syllable": "bus",
           "unit": 1,
           "ipa_source": "youdao",
@@ -168,8 +170,8 @@
           "cn": [
             "汽车"
           ],
-          "example_en": "The car is red.",
-          "example_cn": "这辆车是红色的。",
+          "example_en": "The car is red.\nMy dad drives a car.\nThe car is in front of the house.",
+          "example_cn": "这辆车是红色的。\n我爸爸开汽车。\n汽车在房子前面。",
           "syllable": "car",
           "unit": 1,
           "ipa_source": "youdao",
@@ -198,8 +200,8 @@
           "cn": [
             "步行"
           ],
-          "example_en": "We walk to the park.",
-          "example_cn": "我们走路去公园。",
+          "example_en": "We walk to the park.\nI walk to school every day.\nLet's walk in the park.",
+          "example_cn": "我们走路去公园。\n我每天走路上学。\n我们去公园走走吧。",
           "syllable": "walk",
           "unit": 1,
           "ipa_source": "youdao",
@@ -228,8 +230,8 @@
           "cn": [
             "自行车"
           ],
-          "example_en": "I ride my bike after school.",
-          "example_cn": "放学后我骑自行车。",
+          "example_en": "I ride my bike after school.\nMy bike is new.\nHe rides a bike to the park.",
+          "example_cn": "放学后我骑自行车。\n我的自行车是新的。\n他骑自行车去公园。",
           "syllable": "bike",
           "unit": 1,
           "ipa_source": "youdao",
@@ -258,8 +260,8 @@
           "cn": [
             "星期三"
           ],
-          "example_en": "We have music on Wednesday.",
-          "example_cn": "我们星期三有音乐课。",
+          "example_en": "We have music on Wednesday.\nWe have PE on Wednesday.\nWednesday is in the middle of the week.",
+          "example_cn": "我们星期三有音乐课。\n我们星期三有体育课。\n星期三在一周的中间。",
           "syllable": "Wednes-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -287,8 +289,8 @@
           "cn": [
             "写"
           ],
-          "example_en": "I write my name here.",
-          "example_cn": "我在这里写我的名字。",
+          "example_en": "I write my name here.\nI write a card for my mum.\nPlease write your name here.",
+          "example_cn": "我在这里写我的名字。\n我给妈妈写一张卡片。\n请把你的名字写在这里。",
           "syllable": "write",
           "unit": 1,
           "ipa_source": "youdao",
@@ -317,8 +319,8 @@
           "cn": [
             "画"
           ],
-          "example_en": "I can draw a panda.",
-          "example_cn": "我会画熊猫。",
+          "example_en": "I can draw a panda.\nI draw a tree and a bird.\nShe draws very well.",
+          "example_cn": "我会画熊猫。\n我画一棵树和一只鸟。\n她画得很好。",
           "syllable": "draw",
           "unit": 1,
           "ipa_source": "youdao",
@@ -347,8 +349,8 @@
           "cn": [
             "星期四"
           ],
-          "example_en": "We read books on Thursday.",
-          "example_cn": "我们星期四读书。",
+          "example_en": "We read books on Thursday.\nWe have music on Thursday.\nI play ping-pong on Thursday.",
+          "example_cn": "我们星期四读书。\n我们星期四有音乐课。\n我星期四打乒乓球。",
           "syllable": "Thurs-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -376,8 +378,8 @@
           "cn": [
             "阅读"
           ],
-          "example_en": "I read a story every night.",
-          "example_cn": "我每天晚上读一个故事。",
+          "example_en": "I read a story every night.\nI read a book with my dad.\nShe reads English every morning.",
+          "example_cn": "我每天晚上读一个故事。\n我和爸爸一起读书。\n她每天早上读英语。",
           "syllable": "read",
           "unit": 1,
           "ipa_source": "youdao",
@@ -406,8 +408,8 @@
           "cn": [
             "星期五"
           ],
-          "example_en": "I like Friday best.",
-          "example_cn": "我最喜欢星期五。",
+          "example_en": "I like Friday best.\nWe have a party on Friday.\nFriday is my favourite day.",
+          "example_cn": "我最喜欢星期五。\n我们星期五开派对。\n星期五是我最喜欢的一天。",
           "syllable": "Fri-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -436,8 +438,8 @@
             "打扫",
             "清洁的"
           ],
-          "example_en": "My room is clean.",
-          "example_cn": "我的房间很干净。",
+          "example_en": "My room is clean.\nMy hands are clean.\nThe classroom is clean and bright.",
+          "example_cn": "我的房间很干净。\n我的手很干净。\n教室又干净又明亮。",
           "syllable": "clean",
           "unit": 1,
           "ipa_source": "youdao",
@@ -466,8 +468,8 @@
           "cn": [
             "回家"
           ],
-          "example_en": "Let's go home now.",
-          "example_cn": "我们现在回家吧。",
+          "example_en": "Let's go home now.\nWe go home at four.\nIt's late. Let's go home.",
+          "example_cn": "我们现在回家吧。\n我们四点回家。\n很晚了，我们回家吧。",
           "syllable": "go home",
           "unit": 1,
           "ipa_source": "cmu",
@@ -483,7 +485,9 @@
           "audio_uk": "media/BJ-2A/audio/go_home-uk.mp3",
           "audio_us": "media/BJ-2A/audio/go_home-us.mp3",
           "image": "media/BJ-2A/images/go_home.jpg",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "go home after school::放学回家\nLet's go home::我们回家吧",
+          "confusable": "go to school::去上学（home 前面不加 to）"
         },
         {
           "id": "BJ-2A-u1-weekend",
@@ -494,8 +498,8 @@
           "cn": [
             "周末"
           ],
-          "example_en": "I play with my friends on the weekend.",
-          "example_cn": "周末我和朋友一起玩。",
+          "example_en": "I play with my friends on the weekend.\nI go to the park on the weekend.\nHave a nice weekend!",
+          "example_cn": "周末我和朋友一起玩。\n我周末去公园。\n周末愉快！",
           "syllable": "Week-end",
           "unit": 1,
           "ipa_source": "youdao",
@@ -524,8 +528,8 @@
           "cn": [
             "星期六"
           ],
-          "example_en": "We go to the park on Saturday.",
-          "example_cn": "我们星期六去公园。",
+          "example_en": "We go to the park on Saturday.\nI do my homework on Saturday.\nWe visit grandpa on Saturday.",
+          "example_cn": "我们星期六去公园。\n我星期六写作业。\n我们星期六去看爷爷。",
           "syllable": "Sat-ur-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -553,8 +557,8 @@
           "cn": [
             "星期日"
           ],
-          "example_en": "I visit my grandma on Sunday.",
-          "example_cn": "我星期天去看奶奶。",
+          "example_en": "I visit my grandma on Sunday.\nI read books on Sunday.\nSunday is a happy day.",
+          "example_cn": "我星期天去看奶奶。\n我星期天看书。\n星期天是快乐的一天。",
           "syllable": "Sun-day",
           "unit": 1,
           "ipa_source": "youdao",
@@ -582,8 +586,8 @@
           "cn": [
             "购物"
           ],
-          "example_en": "Mum and I go shopping together.",
-          "example_cn": "妈妈和我一起去购物。",
+          "example_en": "Mum and I go shopping together.\nWe go shopping on Saturday.\nMum goes shopping in the morning.",
+          "example_cn": "妈妈和我一起去购物。\n我们星期六去购物。\n妈妈早上去买东西。",
           "syllable": "go shop-ping",
           "unit": 1,
           "ipa_source": "manual",
@@ -598,7 +602,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/go_shopping-uk.mp3",
           "audio_us": "media/BJ-2A/audio/go_shopping-us.mp3",
-          "image": "media/BJ-2A/images/go_shopping.jpg"
+          "image": "media/BJ-2A/images/go_shopping.jpg",
+          "collocation": "go shopping with Mum::和妈妈去购物\ngo shopping in the supermarket::去超市购物",
+          "confusable": "shop::商店（go shopping 是去逛、去买东西）"
         },
         {
           "id": "BJ-2A-u1-go to bed",
@@ -609,8 +615,8 @@
           "cn": [
             "去睡觉"
           ],
-          "example_en": "I go to bed at nine.",
-          "example_cn": "我九点去睡觉。",
+          "example_en": "I go to bed at nine.\nI go to bed at nine every day.\nIt's late. Go to bed now.",
+          "example_cn": "我九点去睡觉。\n我每天九点上床睡觉。\n很晚了，快去睡觉。",
           "syllable": "go to bed",
           "unit": 1,
           "ipa_source": "cmu",
@@ -626,19 +632,21 @@
           "audio_uk": "media/BJ-2A/audio/go_to_bed-uk.mp3",
           "audio_us": "media/BJ-2A/audio/go_to_bed-us.mp3",
           "image": "media/BJ-2A/images/go_to_bed.jpg",
-          "ipa_us_source": "composed"
+          "ipa_us_source": "composed",
+          "collocation": "go to bed early::早睡\ngo to bed at nine::九点上床",
+          "confusable": "go to sleep::睡着（go to bed 只是上床躺下）"
         },
         {
           "id": "BJ-2A-u1-bear",
           "word": "bear",
           "ipa": "/beə(r)/",
           "ipa_us": "/ber/",
-          "pos": "v.",
+          "pos": "n.",
           "cn": [
             "熊"
           ],
-          "example_en": "The bear is big and brown.",
-          "example_cn": "这只熊又大又棕。",
+          "example_en": "The bear is big and brown.\nThe bear is sleeping.\nI see a big bear at the zoo.",
+          "example_cn": "这只熊又大又棕。\n熊在睡觉。\n我在动物园看见一头大熊。",
           "syllable": "bear",
           "unit": 1,
           "ipa_source": "youdao",
@@ -654,7 +662,7 @@
           "audio_uk": "media/BJ-2A/audio/bear-uk.mp3",
           "audio_us": "media/BJ-2A/audio/bear-us.mp3",
           "image": "media/BJ-2A/images/bear.jpg",
-          "form": "bears::三单\nbore::过去式\nbearing::现在分词",
+          "form": "bears::复数",
           "collocation": "a brown bear::一只棕熊\npolar bear::北极熊",
           "confusable": "pear::梨（读音像）"
         },
@@ -667,8 +675,8 @@
           "cn": [
             "打乒乓球"
           ],
-          "example_en": "Let's play ping-pong after school.",
-          "example_cn": "放学后我们打乒乓球吧。",
+          "example_en": "Let's play ping-pong after school.\nWe play ping-pong after school.\nCan you play ping-pong?",
+          "example_cn": "放学后我们打乒乓球吧。\n我们放学后打乒乓球。\n你会打乒乓球吗？",
           "syllable": "play ping-pong",
           "unit": 1,
           "ipa_source": "manual",
@@ -683,7 +691,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/play_ping_pong-uk.mp3",
           "audio_us": "media/BJ-2A/audio/play_ping_pong-us.mp3",
-          "image": "media/BJ-2A/images/play_ping_pong.jpg"
+          "image": "media/BJ-2A/images/play_ping_pong.jpg",
+          "collocation": "play ping-pong with me::和我打乒乓球\nplay ping-pong after school::放学后打乒乓球",
+          "confusable": "ping-pong ball::乒乓球（一个小球）"
         },
         {
           "id": "BJ-2A-u1-duck",
@@ -694,8 +704,8 @@
           "cn": [
             "鸭"
           ],
-          "example_en": "The duck can swim.",
-          "example_cn": "鸭子会游泳。",
+          "example_en": "The duck can swim.\nThe duck is in the water.\nTwo ducks swim in the lake.",
+          "example_cn": "鸭子会游泳。\n鸭子在水里。\n两只鸭子在湖里游泳。",
           "syllable": "duck",
           "unit": 1,
           "ipa_source": "youdao",
@@ -724,8 +734,8 @@
           "cn": [
             "踢足球"
           ],
-          "example_en": "The boys play football in the park.",
-          "example_cn": "男孩们在公园里踢足球。",
+          "example_en": "The boys play football in the park.\nWe play football after class.\nThe boys play football on the playground.",
+          "example_cn": "男孩们在公园里踢足球。\n我们下课后踢足球。\n男孩们在操场上踢足球。",
           "syllable": "play foot-ball",
           "unit": 1,
           "ipa_source": "manual",
@@ -740,7 +750,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/play_football-uk.mp3",
           "audio_us": "media/BJ-2A/audio/play_football-us.mp3",
-          "image": "media/BJ-2A/images/play_football.jpg"
+          "image": "media/BJ-2A/images/play_football.jpg",
+          "collocation": "play football with friends::和朋友踢足球\nplay football on the playground::在操场踢足球",
+          "confusable": "football::足球（那个球）"
         },
         {
           "id": "BJ-2A-u1-jump rope",
@@ -751,8 +763,8 @@
           "cn": [
             "跳绳"
           ],
-          "example_en": "We play jump rope after class.",
-          "example_cn": "我们下课后跳绳。",
+          "example_en": "We play jump rope after class.\nI jump rope every morning.\nWe play jump rope in the playground.",
+          "example_cn": "我们下课后跳绳。\n我每天早上跳绳。\n我们在操场上跳绳。",
           "syllable": "jump rope",
           "unit": 1,
           "ipa_source": "youdao",
@@ -767,7 +779,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/jump_rope-uk.mp3",
           "audio_us": "media/BJ-2A/audio/jump_rope-us.mp3",
-          "image": "media/BJ-2A/images/jump_rope.jpg"
+          "image": "media/BJ-2A/images/jump_rope.jpg",
+          "collocation": "play jump rope::跳绳\njump rope with me::和我一起跳绳",
+          "confusable": "rope::绳子（一根绳）"
         },
         {
           "id": "BJ-2A-u1-elephant",
@@ -778,8 +792,8 @@
           "cn": [
             "大象"
           ],
-          "example_en": "The elephant has a long nose.",
-          "example_cn": "大象有长鼻子。",
+          "example_en": "The elephant has a long nose.\nThe elephant is very big.\nTwo elephants are drinking water.",
+          "example_cn": "大象有长鼻子。\n大象非常大。\n两头大象在喝水。",
           "syllable": "ele-phant",
           "unit": 1,
           "ipa_source": "youdao",
@@ -808,8 +822,8 @@
           "cn": [
             "老虎"
           ],
-          "example_en": "The tiger is strong.",
-          "example_cn": "老虎很强壮。",
+          "example_en": "The tiger is strong.\nThe tiger is in the forest.\nTigers are strong animals.",
+          "example_cn": "老虎很强壮。\n老虎在森林里。\n老虎是强壮的动物。",
           "syllable": "ti-ger",
           "unit": 1,
           "ipa_source": "youdao",
@@ -838,8 +852,8 @@
           "cn": [
             "兔子"
           ],
-          "example_en": "The rabbit has long ears.",
-          "example_cn": "兔子有长耳朵。",
+          "example_en": "The rabbit has long ears.\nThe rabbit is white.\nA rabbit can jump very high.",
+          "example_cn": "兔子有长耳朵。\n这只兔子是白色的。\n兔子能跳得很高。",
           "syllable": "rab-bit",
           "unit": 1,
           "ipa_source": "youdao",
@@ -868,8 +882,8 @@
           "cn": [
             "腿"
           ],
-          "example_en": "My leg is long.",
-          "example_cn": "我的腿很长。",
+          "example_en": "My leg is long.\nMy legs are strong.\nThe dog has four legs.",
+          "example_cn": "我的腿很长。\n我的腿很有力。\n狗有四条腿。",
           "syllable": "leg",
           "unit": 1,
           "ipa_source": "youdao",
@@ -898,8 +912,8 @@
           "cn": [
             "跑得快"
           ],
-          "example_en": "The dog can run fast.",
-          "example_cn": "这只狗跑得很快。",
+          "example_en": "The dog can run fast.\nHe can run very fast.\nThe rabbit runs fast.",
+          "example_cn": "这只狗跑得很快。\n他能跑得很快。\n兔子跑得很快。",
           "syllable": "run fast",
           "unit": 1,
           "ipa_source": "cmu",
@@ -914,7 +928,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/run_fast-uk.mp3",
           "audio_us": "media/BJ-2A/audio/run_fast-us.mp3",
-          "image": "media/BJ-2A/images/run_fast.jpg"
+          "image": "media/BJ-2A/images/run_fast.jpg",
+          "collocation": "run fast like a rabbit::跑得像兔子一样快\ncan run fast::能跑得快",
+          "confusable": "fast::快的（run fast 是跑这个动作加上快）"
         },
         {
           "id": "BJ-2A-u1-cat",
@@ -925,8 +941,8 @@
           "cn": [
             "猫"
           ],
-          "example_en": "My cat is white.",
-          "example_cn": "我的猫是白色的。",
+          "example_en": "My cat is white.\nThe cat is on the bed.\nMy cat likes fish.",
+          "example_cn": "我的猫是白色的。\n猫在床上。\n我的猫爱吃鱼。",
           "syllable": "cat",
           "unit": 1,
           "ipa_source": "youdao",
@@ -955,8 +971,8 @@
           "cn": [
             "狗"
           ],
-          "example_en": "The dog is my friend.",
-          "example_cn": "狗是我的朋友。",
+          "example_en": "The dog is my friend.\nThe dog is in the garden.\nI walk my dog every day.",
+          "example_cn": "狗是我的朋友。\n狗在花园里。\n我每天遛狗。",
           "syllable": "dog",
           "unit": 1,
           "ipa_source": "youdao",
@@ -985,8 +1001,8 @@
           "cn": [
             "猴子"
           ],
-          "example_en": "The monkey likes bananas.",
-          "example_cn": "猴子喜欢香蕉。",
+          "example_en": "The monkey likes bananas.\nThe monkey is in the tree.\nMonkeys like bananas.",
+          "example_cn": "猴子喜欢香蕉。\n猴子在树上。\n猴子喜欢香蕉。",
           "syllable": "mon-key",
           "unit": 1,
           "ipa_source": "youdao",
@@ -1015,8 +1031,8 @@
           "cn": [
             "跳得高"
           ],
-          "example_en": "The boy can jump high.",
-          "example_cn": "这个男孩跳得很高。",
+          "example_en": "The boy can jump high.\nThe boy can jump very high.\nFrogs jump high.",
+          "example_cn": "这个男孩跳得很高。\n这个男孩能跳得很高。\n青蛙跳得高。",
           "syllable": "jump high",
           "unit": 1,
           "ipa_source": "cmu",
@@ -1031,7 +1047,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/jump_high-uk.mp3",
           "audio_us": "media/BJ-2A/audio/jump_high-us.mp3",
-          "image": "media/BJ-2A/images/jump_high.jpg"
+          "image": "media/BJ-2A/images/jump_high.jpg",
+          "collocation": "jump high like a frog::跳得像青蛙一样高\ncan jump high::能跳得高",
+          "confusable": "high::高的（jump high 是跳得高这个动作）"
         },
         {
           "id": "BJ-2A-u1-play basketball",
@@ -1042,8 +1060,8 @@
           "cn": [
             "打篮球"
           ],
-          "example_en": "We play basketball on Friday.",
-          "example_cn": "我们星期五打篮球。",
+          "example_en": "We play basketball on Friday.\nWe play basketball on Friday.\nMy brother likes to play basketball.",
+          "example_cn": "我们星期五打篮球。\n我们星期五打篮球。\n我哥哥喜欢打篮球。",
           "syllable": "play bas-ket-ball",
           "unit": 1,
           "ipa_source": "manual",
@@ -1058,7 +1076,9 @@
           ],
           "audio_uk": "media/BJ-2A/audio/play_basketball-uk.mp3",
           "audio_us": "media/BJ-2A/audio/play_basketball-us.mp3",
-          "image": "media/BJ-2A/images/play_basketball.jpg"
+          "image": "media/BJ-2A/images/play_basketball.jpg",
+          "collocation": "play basketball on the playground::在操场打篮球\nplay basketball with my brother::和我哥哥打篮球",
+          "confusable": "basketball::篮球（那个球）"
         }
       ]
     }

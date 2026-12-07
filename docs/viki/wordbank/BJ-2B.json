@@ -23,8 +23,8 @@
           "cn": [
             "春天"
           ],
-          "example_en": "Spring is warm.",
-          "example_cn": "春天是暖和的。",
+          "example_en": "Spring is warm.\nFlowers come out in spring.\nWe fly kites in spring.",
+          "example_cn": "春天是暖和的。\n春天花儿开了。\n我们在春天放风筝。",
           "syllable": "spring",
           "unit": 1,
           "ipa_source": "youdao",
@@ -54,8 +54,8 @@
           "cn": [
             "夏天"
           ],
-          "example_en": "Summer is hot.",
-          "example_cn": "夏天很热。",
+          "example_en": "Summer is hot.\nWe swim in summer.\nSummer days are long.",
+          "example_cn": "夏天很热。\n我们在夏天游泳。\n夏天的白天很长。",
           "syllable": "sum-mer",
           "unit": 1,
           "ipa_source": "youdao",
@@ -85,8 +85,8 @@
           "cn": [
             "秋天"
           ],
-          "example_en": "Autumn is cool.",
-          "example_cn": "秋天很凉爽。",
+          "example_en": "Autumn is cool.\nLeaves turn red in autumn.\nWe pick apples in autumn.",
+          "example_cn": "秋天很凉爽。\n秋天树叶变红。\n我们在秋天摘苹果。",
           "syllable": "au-tumn",
           "unit": 1,
           "ipa_source": "youdao",
@@ -116,8 +116,8 @@
           "cn": [
             "冬天"
           ],
-          "example_en": "Winter is cold.",
-          "example_cn": "冬天很冷。",
+          "example_en": "Winter is cold.\nIt snows in winter.\nWe wear coats in winter.",
+          "example_cn": "冬天很冷。\n冬天下雪。\n我们冬天穿大衣。",
           "syllable": "win-ter",
           "unit": 1,
           "ipa_source": "youdao",
@@ -147,8 +147,8 @@
           "cn": [
             "树木"
           ],
-          "example_en": "The trees are tall.",
-          "example_cn": "这些树很高。",
+          "example_en": "The trees are tall.\nThe trees are green in spring.\nBirds sing in the trees.",
+          "example_cn": "这些树很高。\n春天树是绿的。\n鸟儿在树上唱歌。",
           "syllable": "trees",
           "unit": 1,
           "ipa_source": "youdao",
@@ -177,8 +177,8 @@
           "cn": [
             "花儿"
           ],
-          "example_en": "The flowers are red.",
-          "example_cn": "花儿是红色的。",
+          "example_en": "The flowers are red.\nThe flowers smell sweet.\nMum puts flowers on the table.",
+          "example_cn": "花儿是红色的。\n花儿很香。\n妈妈把花放在桌子上。",
           "syllable": "flow-ers",
           "unit": 1,
           "ipa_source": "youdao",
@@ -207,8 +207,8 @@
           "cn": [
             "绿叶"
           ],
-          "example_en": "The trees have green leaves.",
-          "example_cn": "树上有绿叶。",
+          "example_en": "The trees have green leaves.\nGreen leaves come out in spring.\nThe tree is full of green leaves.",
+          "example_cn": "树上有绿叶。\n春天长出绿叶。\n树上长满了绿叶。",
           "syllable": "green leaves",
           "unit": 1,
           "ipa_source": "manual",
@@ -224,7 +224,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/green_leaves-uk.mp3",
           "audio_us": "media/BJ-2B/audio/green_leaves-us.mp3",
-          "image": "media/BJ-2B/images/green_leaves.jpg"
+          "image": "media/BJ-2B/images/green_leaves.jpg",
+          "collocation": "green leaves on the tree::树上绿色的叶子\nnew green leaves::新长出来的绿叶",
+          "confusable": "green::绿色的（只讲颜色，不指叶子）"
         },
         {
           "id": "BJ-2B-u1-red leaves",
@@ -235,8 +237,8 @@
           "cn": [
             "红叶"
           ],
-          "example_en": "I see red leaves in autumn.",
-          "example_cn": "秋天我看到红叶。",
+          "example_en": "I see red leaves in autumn.\nI see red leaves in autumn.\nThe red leaves fall down.",
+          "example_cn": "秋天我看到红叶。\n秋天我看见红叶。\n红叶落下来了。",
           "syllable": "red leaves",
           "unit": 1,
           "ipa_source": "manual",
@@ -252,7 +254,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/red_leaves-uk.mp3",
           "audio_us": "media/BJ-2B/audio/red_leaves-us.mp3",
-          "image": "media/BJ-2B/images/red_leaves.jpg"
+          "image": "media/BJ-2B/images/red_leaves.jpg",
+          "collocation": "red leaves in autumn::秋天的红叶\nlook at the red leaves::看那些红叶",
+          "confusable": "autumn leaves::秋天的树叶（不一定红）"
         }
       ]
     },
@@ -269,8 +273,8 @@
           "cn": [
             "下雨的"
           ],
-          "example_en": "It is rainy today.",
-          "example_cn": "今天下雨。",
+          "example_en": "It is rainy today.\nTake an umbrella on a rainy day.\nIt is rainy and cold today.",
+          "example_cn": "今天下雨。\n下雨天要带伞。\n今天又下雨又冷。",
           "syllable": "rain-y",
           "unit": 2,
           "ipa_source": "youdao",
@@ -300,8 +304,8 @@
           "cn": [
             "晴朗的"
           ],
-          "example_en": "It is sunny today.",
-          "example_cn": "今天晴天。",
+          "example_en": "It is sunny today.\nWe go out on a sunny day.\nIt is sunny and warm.",
+          "example_cn": "今天晴天。\n晴天我们出去玩。\n天气晴又暖和。",
           "syllable": "sun-ny",
           "unit": 2,
           "ipa_source": "youdao",
@@ -331,8 +335,8 @@
           "cn": [
             "多风的"
           ],
-          "example_en": "It is windy outside.",
-          "example_cn": "外面刮风。",
+          "example_en": "It is windy outside.\nIt is windy near the sea.\nA windy day is good for kites.",
+          "example_cn": "外面刮风。\n海边风很大。\n有风的日子适合放风筝。",
           "syllable": "wind-y",
           "unit": 2,
           "ipa_source": "youdao",
@@ -362,8 +366,8 @@
           "cn": [
             "多云的"
           ],
-          "example_en": "It is cloudy today.",
-          "example_cn": "今天多云。",
+          "example_en": "It is cloudy today.\nThe sky is cloudy today.\nIt is cloudy but not cold.",
+          "example_cn": "今天多云。\n今天天上多云。\n多云但不冷。",
           "syllable": "cloud-y",
           "unit": 2,
           "ipa_source": "youdao",
@@ -393,8 +397,8 @@
           "cn": [
             "炎热的"
           ],
-          "example_en": "It is hot in summer.",
-          "example_cn": "夏天很热。",
+          "example_en": "It is hot in summer.\nThe soup is hot.\nIt is hot in July.",
+          "example_cn": "夏天很热。\n汤很烫。\n七月很热。",
           "syllable": "hot",
           "unit": 2,
           "ipa_source": "youdao",
@@ -424,8 +428,8 @@
           "cn": [
             "寒冷的"
           ],
-          "example_en": "The snow is cold.",
-          "example_cn": "雪是冰凉的。",
+          "example_en": "The snow is cold.\nMy hands are cold.\nIt is cold in winter.",
+          "example_cn": "雪是冰凉的。\n我的手很冷。\n冬天很冷。",
           "syllable": "cold",
           "unit": 2,
           "ipa_source": "youdao",
@@ -455,8 +459,8 @@
           "cn": [
             "温暖的"
           ],
-          "example_en": "The water is warm.",
-          "example_cn": "水是暖的。",
+          "example_en": "The water is warm.\nThe room is warm.\nSpring days are warm.",
+          "example_cn": "水是暖的。\n房间很暖和。\n春天的日子很暖和。",
           "syllable": "warm",
           "unit": 2,
           "ipa_source": "youdao",
@@ -486,8 +490,8 @@
           "cn": [
             "凉爽的"
           ],
-          "example_en": "The wind is cool.",
-          "example_cn": "风很凉爽。",
+          "example_en": "The wind is cool.\nAutumn is cool in Beijing.\nThe water is cool, not cold.",
+          "example_cn": "风很凉爽。\n北京的秋天很凉爽。\n水是凉的，不冷。",
           "syllable": "cool",
           "unit": 2,
           "ipa_source": "youdao",
@@ -517,8 +521,8 @@
           "cn": [
             "雪"
           ],
-          "example_en": "I like playing in the snow.",
-          "example_cn": "我喜欢在雪里玩。",
+          "example_en": "I like playing in the snow.\nThe snow is white.\nChildren play in the snow.",
+          "example_cn": "我喜欢在雪里玩。\n雪是白色的。\n孩子们在雪里玩。",
           "syllable": "snow",
           "unit": 2,
           "ipa_source": "youdao",
@@ -547,8 +551,8 @@
           "cn": [
             "衬衫"
           ],
-          "example_en": "My shirt is white.",
-          "example_cn": "我的衬衫是白色的。",
+          "example_en": "My shirt is white.\nMy shirt is blue.\nHe wears a white shirt.",
+          "example_cn": "我的衬衫是白色的。\n我的衬衫是蓝色的。\n他穿一件白衬衫。",
           "syllable": "shirt",
           "unit": 2,
           "ipa_source": "youdao",
@@ -578,8 +582,8 @@
           "cn": [
             "T恤衫"
           ],
-          "example_en": "He wears a blue T-shirt.",
-          "example_cn": "他穿着一件蓝色T恤衫。",
+          "example_en": "He wears a blue T-shirt.\nI like this red T-shirt.\nHe puts on a T-shirt.",
+          "example_cn": "他穿着一件蓝色T恤衫。\n我喜欢这件红 T 恤。\n他穿上一件 T 恤。",
           "syllable": "T-shirt",
           "unit": 2,
           "ipa_source": "youdao",
@@ -609,8 +613,8 @@
           "cn": [
             "帽子"
           ],
-          "example_en": "I have a new hat.",
-          "example_cn": "我有一顶新帽子。",
+          "example_en": "I have a new hat.\nPut on your hat.\nMy hat is on the chair.",
+          "example_cn": "我有一顶新帽子。\n戴上你的帽子。\n我的帽子在椅子上。",
           "syllable": "hat",
           "unit": 2,
           "ipa_source": "youdao",
@@ -640,8 +644,8 @@
           "cn": [
             "外套"
           ],
-          "example_en": "Put on your coat.",
-          "example_cn": "穿上你的外套。",
+          "example_en": "Put on your coat.\nMy coat is warm.\nTake your coat with you.",
+          "example_cn": "穿上你的外套。\n我的大衣很暖和。\n带上你的大衣。",
           "syllable": "coat",
           "unit": 2,
           "ipa_source": "youdao",
@@ -671,8 +675,8 @@
           "cn": [
             "毛衣"
           ],
-          "example_en": "Mum buys me a sweater.",
-          "example_cn": "妈妈给我买了一件毛衣。",
+          "example_en": "Mum buys me a sweater.\nThis sweater is soft.\nMum wears a grey sweater.",
+          "example_cn": "妈妈给我买了一件毛衣。\n这件毛衣很软。\n妈妈穿着一件灰毛衣。",
           "syllable": "sweat-er",
           "unit": 2,
           "ipa_source": "youdao",
@@ -708,8 +712,8 @@
           "cn": [
             "一月"
           ],
-          "example_en": "January is the first month.",
-          "example_cn": "一月是第一个月。",
+          "example_en": "January is the first month.\nJanuary is cold in Beijing.\nWe have a holiday in January.",
+          "example_cn": "一月是第一个月。\n北京的一月很冷。\n我们一月放假。",
           "syllable": "Jan-u-ary",
           "unit": 3,
           "ipa_source": "youdao",
@@ -738,8 +742,8 @@
           "cn": [
             "二月"
           ],
-          "example_en": "My birthday is in February.",
-          "example_cn": "我的生日在二月。",
+          "example_en": "My birthday is in February.\nFebruary is a short month.\nSpring Festival is often in February.",
+          "example_cn": "我的生日在二月。\n二月是个短月份。\n春节常常在二月。",
           "syllable": "Feb-ru-ary",
           "unit": 3,
           "ipa_source": "youdao",
@@ -764,12 +768,12 @@
           "word": "March",
           "ipa": "/mɑːtʃ/",
           "ipa_us": "/mɑːrtʃ/",
-          "pos": "v.",
+          "pos": "n.",
           "cn": [
             "三月"
           ],
-          "example_en": "March comes after February.",
-          "example_cn": "三月在二月之后。",
+          "example_en": "March comes after February.\nIt is warm in March.\nWe plant trees in March.",
+          "example_cn": "三月在二月之后。\n三月天气暖和。\n我们三月种树。",
           "syllable": "March",
           "unit": 3,
           "ipa_source": "youdao",
@@ -798,8 +802,8 @@
           "cn": [
             "四月"
           ],
-          "example_en": "It rains a lot in April.",
-          "example_cn": "四月经常下雨。",
+          "example_en": "It rains a lot in April.\nApril has many rainy days.\nThe flowers open in April.",
+          "example_cn": "四月经常下雨。\n四月有很多雨天。\n花儿在四月开。",
           "syllable": "A-pril",
           "unit": 3,
           "ipa_source": "youdao",
@@ -828,8 +832,8 @@
           "cn": [
             "五月"
           ],
-          "example_en": "May has thirty-one days.",
-          "example_cn": "五月有三十一天。",
+          "example_en": "May has thirty-one days.\nMay is warm and green.\nChildren's Day is on the first of May.",
+          "example_cn": "五月有三十一天。\n五月又暖又绿。\n儿童节在五月一日。",
           "syllable": "May",
           "unit": 3,
           "ipa_source": "youdao",
@@ -846,7 +850,7 @@
           "audio_uk": "media/BJ-2B/audio/may-uk.mp3",
           "audio_us": "media/BJ-2B/audio/may-us.mp3",
           "image": "media/BJ-2B/images/may.jpg",
-          "form": "mays::复数",
+          "form": "",
           "collocation": "in May::在五月\nMay Day::五一节",
           "confusable": "may::可以（大写才是五月）"
         },
@@ -859,8 +863,8 @@
           "cn": [
             "六月"
           ],
-          "example_en": "Children's Day is in June.",
-          "example_cn": "儿童节在六月。",
+          "example_en": "Children's Day is in June.\nJune days are long.\nChildren's Day is on the first of June.",
+          "example_cn": "儿童节在六月。\n六月的白天很长。\n儿童节在六月一日。",
           "syllable": "June",
           "unit": 3,
           "ipa_source": "youdao",
@@ -889,8 +893,8 @@
           "cn": [
             "七月"
           ],
-          "example_en": "We go swimming in July.",
-          "example_cn": "我们在七月去游泳。",
+          "example_en": "We go swimming in July.\nJuly is very hot.\nWe swim in July.",
+          "example_cn": "我们在七月去游泳。\n七月很热。\n我们在七月游泳。",
           "syllable": "Ju-ly",
           "unit": 3,
           "ipa_source": "youdao",
@@ -915,12 +919,12 @@
           "word": "August",
           "ipa": "/ɔːˈɡʌst/",
           "ipa_us": "/ɔːˈɡʌst/",
-          "pos": "adj.",
+          "pos": "n.",
           "cn": [
             "八月"
           ],
-          "example_en": "August is very hot.",
-          "example_cn": "八月非常热。",
+          "example_en": "August is very hot.\nAugust is the last month of summer.\nIt rains a lot in August.",
+          "example_cn": "八月非常热。\n八月是夏天的最后一个月。\n八月常下雨。",
           "syllable": "Au-gust",
           "unit": 3,
           "ipa_source": "youdao",
@@ -949,8 +953,8 @@
           "cn": [
             "九月"
           ],
-          "example_en": "School begins in September.",
-          "example_cn": "九月开学。",
+          "example_en": "School begins in September.\nSchool starts in September.\nSeptember is cool.",
+          "example_cn": "九月开学。\n九月开学。\n九月很凉爽。",
           "syllable": "Sep-tem-ber",
           "unit": 3,
           "ipa_source": "youdao",
@@ -979,8 +983,8 @@
           "cn": [
             "十月"
           ],
-          "example_en": "The leaves turn red in October.",
-          "example_cn": "十月树叶变红。",
+          "example_en": "The leaves turn red in October.\nWe go to the park in October.\nOctober days are cool.",
+          "example_cn": "十月树叶变红。\n我们十月去公园。\n十月的日子很凉爽。",
           "syllable": "Oc-to-ber",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1009,8 +1013,8 @@
           "cn": [
             "十一月"
           ],
-          "example_en": "November is cool.",
-          "example_cn": "十一月很凉爽。",
+          "example_en": "November is cool.\nNovember is cold.\nIt gets dark early in November.",
+          "example_cn": "十一月很凉爽。\n十一月很冷。\n十一月天黑得早。",
           "syllable": "No-vem-ber",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1039,8 +1043,8 @@
           "cn": [
             "十二月"
           ],
-          "example_en": "December is the last month.",
-          "example_cn": "十二月是最后一个月。",
+          "example_en": "December is the last month.\nDecember is the last month of the year.\nWe make cards in December.",
+          "example_cn": "十二月是最后一个月。\n十二月是一年最后一个月。\n我们十二月做卡片。",
           "syllable": "De-cem-ber",
           "unit": 3,
           "ipa_source": "youdao",
@@ -1075,8 +1079,8 @@
           "cn": [
             "生日快乐"
           ],
-          "example_en": "Happy birthday to you!",
-          "example_cn": "祝你生日快乐！",
+          "example_en": "Happy birthday to you!\nHappy birthday, Tom!\nWe say happy birthday to her.",
+          "example_cn": "祝你生日快乐！\n汤姆，生日快乐！\n我们对她说生日快乐。",
           "syllable": "hap-py birth-day",
           "unit": 4,
           "ipa_source": "manual",
@@ -1092,7 +1096,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/happy_birthday-uk.mp3",
           "audio_us": "media/BJ-2B/audio/happy_birthday-us.mp3",
-          "image": "media/BJ-2B/images/happy_birthday.jpg"
+          "image": "media/BJ-2B/images/happy_birthday.jpg",
+          "collocation": "Happy birthday to you!::祝你生日快乐！\nHappy birthday, Mum!::妈妈生日快乐！",
+          "confusable": "birthday::生日（那个日子本身）"
         },
         {
           "id": "BJ-2B-u4-cake",
@@ -1103,8 +1109,8 @@
           "cn": [
             "蛋糕"
           ],
-          "example_en": "The cake is sweet.",
-          "example_cn": "这个蛋糕很甜。",
+          "example_en": "The cake is sweet.\nThe cake is on the table.\nMum cuts the cake.",
+          "example_cn": "这个蛋糕很甜。\n蛋糕在桌子上。\n妈妈切蛋糕。",
           "syllable": "cake",
           "unit": 4,
           "ipa_source": "youdao",
@@ -1134,8 +1140,8 @@
           "cn": [
             "生日蛋糕"
           ],
-          "example_en": "This birthday cake is big.",
-          "example_cn": "这个生日蛋糕很大。",
+          "example_en": "This birthday cake is big.\nThis birthday cake is for you.\nWe eat the birthday cake together.",
+          "example_cn": "这个生日蛋糕很大。\n这个生日蛋糕是给你的。\n我们一起吃生日蛋糕。",
           "syllable": "birth-day cake",
           "unit": 4,
           "ipa_source": "manual",
@@ -1151,7 +1157,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/birthday_cake-uk.mp3",
           "audio_us": "media/BJ-2B/audio/birthday_cake-us.mp3",
-          "image": "media/BJ-2B/images/birthday_cake.jpg"
+          "image": "media/BJ-2B/images/birthday_cake.jpg",
+          "collocation": "a big birthday cake::一个大生日蛋糕\ncut the birthday cake::切生日蛋糕",
+          "confusable": "cake::蛋糕（不一定过生日）"
         },
         {
           "id": "BJ-2B-u4-card",
@@ -1162,8 +1170,8 @@
           "cn": [
             "卡片"
           ],
-          "example_en": "I make a card for Mum.",
-          "example_cn": "我给妈妈做了一张卡片。",
+          "example_en": "I make a card for Mum.\nThis card is for my teacher.\nI write a card to my friend.",
+          "example_cn": "我给妈妈做了一张卡片。\n这张卡片是给老师的。\n我给朋友写一张卡片。",
           "syllable": "card",
           "unit": 4,
           "ipa_source": "youdao",
@@ -1193,8 +1201,8 @@
           "cn": [
             "妈妈"
           ],
-          "example_en": "Mum makes a cake for me.",
-          "example_cn": "妈妈给我做了一个蛋糕。",
+          "example_en": "Mum makes a cake for me.\nMum is in the kitchen.\nI love my mum.",
+          "example_cn": "妈妈给我做了一个蛋糕。\n妈妈在厨房里。\n我爱我妈妈。",
           "syllable": "mum",
           "unit": 4,
           "ipa_source": "youdao",
@@ -1230,8 +1238,8 @@
           "cn": [
             "请"
           ],
-          "example_en": "Sit down, please.",
-          "example_cn": "请坐。",
+          "example_en": "Sit down, please.\nCome in, please.\nPlease open the window.",
+          "example_cn": "请坐。\n请进。\n请打开窗户。",
           "syllable": "please",
           "unit": 5,
           "ipa_source": "youdao",
@@ -1260,8 +1268,8 @@
           "cn": [
             "谢谢你"
           ],
-          "example_en": "Thank you for your card.",
-          "example_cn": "谢谢你的卡片。",
+          "example_en": "Thank you for your card.\nThank you for the card.\nThank you, Miss Li.",
+          "example_cn": "谢谢你的卡片。\n谢谢你的卡片。\n谢谢您，李老师。",
           "syllable": "thank you",
           "unit": 5,
           "ipa_source": "youdao",
@@ -1277,7 +1285,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/thank_you-uk.mp3",
           "audio_us": "media/BJ-2B/audio/thank_you-us.mp3",
-          "image": "media/BJ-2B/images/thank_you.jpg"
+          "image": "media/BJ-2B/images/thank_you.jpg",
+          "collocation": "Thank you very much.::非常感谢。\nThank you for your help.::谢谢你的帮助。",
+          "confusable": "Thanks::谢谢（更随便的说法）"
         },
         {
           "id": "BJ-2B-u5-excuse me.",
@@ -1288,8 +1298,8 @@
           "cn": [
             "对不起，打扰一下。"
           ],
-          "example_en": "Excuse me, is this your bag?",
-          "example_cn": "打扰一下，这是你的包吗？",
+          "example_en": "Excuse me, is this your bag?\nExcuse me, is this your pen?\nExcuse me, may I ask a question?",
+          "example_cn": "打扰一下，这是你的包吗？\n打扰一下，这是你的笔吗？\n打扰一下，我可以问个问题吗？",
           "syllable": "Ex-cuse me.",
           "unit": 5,
           "ipa_source": "youdao",
@@ -1305,7 +1315,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/excuse_me-uk.mp3",
           "audio_us": "media/BJ-2B/audio/excuse_me-us.mp3",
-          "image": "media/BJ-2B/images/excuse_me.jpg"
+          "image": "media/BJ-2B/images/excuse_me.jpg",
+          "collocation": "Excuse me, may I come in?::打扰一下，我可以进来吗？\nExcuse me, where is the zoo?::请问动物园在哪儿？",
+          "confusable": "Sorry::对不起（做错事道歉才用）"
         },
         {
           "id": "BJ-2B-u5-here you are.",
@@ -1316,8 +1328,8 @@
           "cn": [
             "给你。"
           ],
-          "example_en": "Here you are, a red card.",
-          "example_cn": "给你，一张红卡片。",
+          "example_en": "Here you are, a red card.\nHere you are, a red card.\n—Can I use your ruler? —Here you are.",
+          "example_cn": "给你，一张红卡片。\n给你，一张红卡片。\n——我能用一下你的尺子吗？——给你。",
           "syllable": "Here you are.",
           "unit": 5,
           "ipa_source": "manual",
@@ -1333,7 +1345,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/here_you_are-uk.mp3",
           "audio_us": "media/BJ-2B/audio/here_you_are-us.mp3",
-          "image": "media/BJ-2B/images/here_you_are.jpg"
+          "image": "media/BJ-2B/images/here_you_are.jpg",
+          "collocation": "Here you are, your book.::给你，你的书。\nHere it is.::在这里（找到了）",
+          "confusable": "Here we are.::我们到了（到了某个地方）"
         },
         {
           "id": "BJ-2B-u5-you're welcome.",
@@ -1344,8 +1358,8 @@
           "cn": [
             "不客气。"
           ],
-          "example_en": "—Thank you. —You're welcome.",
-          "example_cn": "——谢谢你。——不客气。",
+          "example_en": "—Thank you. —You're welcome.\n—Thank you. —You're welcome.\n—Thanks a lot! —You're welcome.",
+          "example_cn": "——谢谢你。——不客气。\n——谢谢你。——不客气。\n——太谢谢了！——不客气。",
           "syllable": "You're wel-come.",
           "unit": 5,
           "ipa_source": "manual",
@@ -1361,7 +1375,9 @@
           ],
           "audio_uk": "media/BJ-2B/audio/you_re_welcome-uk.mp3",
           "audio_us": "media/BJ-2B/audio/you_re_welcome-us.mp3",
-          "image": "media/BJ-2B/images/you_re_welcome.jpg"
+          "image": "media/BJ-2B/images/you_re_welcome.jpg",
+          "collocation": "You're welcome.::不客气。\nThat's all right.::没关系。",
+          "confusable": "Welcome::欢迎（有人来你家、来学校时说）"
         }
       ]
     }
