@@ -1919,6 +1919,9 @@ internal fun QuizRunner(
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             letters.indices.chunked(7).forEach { rowIdx ->
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                    // 不满 7 个的那一行整体居中（左右各补等宽空位）
+                                    val pad = (7 - rowIdx.size) / 2f
+                                    if (pad > 0f) Spacer(Modifier.weight(pad))
                                     rowIdx.forEach { idx ->
                                         val used = picked.contains(idx)
                                         Box(
@@ -1943,7 +1946,7 @@ internal fun QuizRunner(
                                             )
                                         }
                                     }
-                                    repeat(7 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
+                                    if (pad > 0f) Spacer(Modifier.weight(pad))
                                 }
                             }
                         }
@@ -1996,6 +1999,9 @@ internal fun QuizRunner(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 choices.indices.chunked(4).forEach { rowIdx ->
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                        // 不满 4 个的那一行整体居中（左右各补等宽空位）
+                                        val pad = (4 - rowIdx.size) / 2f
+                                        if (pad > 0f) Spacer(Modifier.weight(pad))
                                         rowIdx.forEach { idx ->
                                             val used = picked.contains(idx)
                                             Box(
@@ -2020,7 +2026,7 @@ internal fun QuizRunner(
                                                 )
                                             }
                                         }
-                                        repeat(4 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
+                                        if (pad > 0f) Spacer(Modifier.weight(pad))
                                     }
                                 }
                             }
@@ -2382,10 +2388,11 @@ private fun VikiKeyboard(
                 if (pad > 0f) Spacer(Modifier.weight(pad))
             }
         }
+        // 底行顺序：- ' 空格 ⌫（空格紧挨退格，标点退到最左）
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-            KeyCap("空格", enabled, Modifier.weight(3f)) { tap { onKey(" ") } }
             KeyCap("-", enabled) { tap { onKey("-") } }
             KeyCap("'", enabled) { tap { onKey("'") } }
+            KeyCap("空格", enabled, Modifier.weight(3f)) { tap { onKey(" ") } }
             KeyCap("⌫", enabled, Modifier.weight(1.4f)) { tap { onBackspace() } }
         }
     }

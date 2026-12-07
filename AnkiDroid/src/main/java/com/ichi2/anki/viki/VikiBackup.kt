@@ -129,20 +129,20 @@ object VikiBackup {
      */
     private val PROGRESS_PREFIXES = listOf(SEEN, REC, RECDAY, STREAK, LASTDAY, RECOG, FIRSTDAY).sortedByDescending { it.length }
 
-    /** 不备份：家长密码（属于本机门禁，不跟着数据跑） */
-    private val SKIP_KEYS = setOf("viki_parent_pin", KEY_DEVICE_ID)
+    /**
+     * 不备份：家长密码（本机门禁）、设备 id、集合路径（跨机无效）。
+     * 其余设置一律进包——「设置整组以备份为准」必须真的整组。
+     */
+    private val SKIP_KEYS = setOf("viki_parent_pin", KEY_DEVICE_ID, "deckPath")
 
     /** 不备份：备份自身的记账项 */
     private val SKIP_PREFIXES = listOf("viki_backup_")
 
     private fun prefs(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx)
 
-    // ---------------- 白名单 ----------------
+    // ---------------- 黑名单（默认全收） ----------------
 
-    private fun exportable(key: String): Boolean =
-        (key.startsWith("viki_") || key == "keepScreenOn") &&
-            key !in SKIP_KEYS &&
-            SKIP_PREFIXES.none { key.startsWith(it) }
+    private fun exportable(key: String): Boolean = key !in SKIP_KEYS && SKIP_PREFIXES.none { key.startsWith(it) }
 
     /** 词条的「复习进度」key 才算进度；词书/计划/设置都不算 */
     private fun progressPrefixOf(key: String): String? = PROGRESS_PREFIXES.firstOrNull { key.startsWith(it) }
@@ -659,6 +659,9 @@ object VikiBackup {
                 }
             }
         }
+        // 每日新词/复习上限写在牌组配置里（不在 prefs）：清掉「已应用」标记，
+        // 下次进复习页会按恢复后的设置把牌组上限重写一遍，否则新机沿用旧上限。
+        editor.remove("viki_deck_preset_applied")
         editor.apply()
         if (parsed.plan.isNotEmpty()) {
             VikiPlan.setBooks(ctx, parsed.plan)
