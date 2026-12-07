@@ -3,6 +3,9 @@
 判据（fail-closed）：
 1. 词库字段：每个词 id/word/cn/ipa/example_en/example_cn/syllable 非空
 2. 音频路径：audio_us / audio_uk 指向的文件真实存在
+   例外（运行时 TTS 词条）：两个音频字段**同时为空**的整词/短语，App 走 VikiSpeaker
+   现场合成、本就没有 mp3，L0 不审音频、记 note，可读性由 L2（词典覆盖）+ L3（句子级
+   听写）覆盖。只空一边仍算 fail（那是漏生成的半成品）。`--strict-audio` 可恢复旧口径。
 3. 音频规格：24000 Hz / 单声道；时长 整词 hard ≤ 2.5s、soft ≤ 1.8s（超出记 warn）
 4. 音节：syllable 去连字符后与 word 完全一致（大小写不敏感）；单段词不参与
 5. 例句：example_en / example_cn 覆盖率 100%
@@ -11,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import glob
 
@@ -43,8 +47,30 @@ def load_books(root: str):
     return out, base
 
 
+def ffmpeg_exe():
+    """ffmpeg 可执行文件：PATH 优先，其次 imageio-ffmpeg 自带的静态版（PC 上没装 ffmpeg 时用）。"""
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+def _probe_mutagen(path: str):
+    """没有 ffprobe 时的兜底：直接读 mp3 头（Info/Xing），毫秒级、准确。"""
+    try:
+        from mutagen.mp3 import MP3
+        m = MP3(path)
+        return int(m.info.sample_rate), int(m.info.channels), float(m.info.length)
+    except Exception:
+        return None
+
+
 def probe(path: str):
-    """返回 (sample_rate, channels, duration)；ffprobe 不可用返回 None"""
+    """返回 (sample_rate, channels, duration)；ffprobe 与 mutagen 都不可用返回 None"""
     try:
         p = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries",
@@ -59,7 +85,8 @@ def probe(path: str):
         dur = float((d.get("format") or {}).get("duration") or 0)
         return int(st.get("sample_rate") or 0), int(st.get("channels") or 0), dur
     except Exception:
-        return None
+        pass
+    return _probe_mutagen(path)
 
 
 # syllable 不是必填：短语、缩写、整句词条本来就不做音节（SOP 第 7 步第 3 条）
@@ -70,9 +97,10 @@ def _norm_spell(s: str) -> str:
     return (s or "").replace("-", "").replace(" ", "").lower()
 
 
-def run(root: str, sample_probe: int = 0) -> dict:
+def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
     words, base = load_books(root)
     fails, warns, notes = [], [], []
+    runtime_tts = {}
     n_words = 0
     n_no_audio = 0
     checked_probe = 0
@@ -95,7 +123,12 @@ def run(root: str, sample_probe: int = 0) -> dict:
             fails.append({"kind": "syllable_mismatch", "book": code,
                           "word": w.get("word"), "syllable": syl})
 
-        # 音频存在
+        # 音频存在（两个都空 = 运行时 TTS 词条，默认不审；只空一边 = 漏生成，仍 fail）
+        empties = [f for f in ("audio_us", "audio_uk") if not w.get(f)]
+        if len(empties) == 2 and not strict_audio:
+            runtime_tts[code] = runtime_tts.get(code, 0) + 1
+            n_no_audio += 1
+            continue
         for fld in ("audio_us", "audio_uk"):
             rel = w.get(fld)
             if not rel:
@@ -126,12 +159,18 @@ def run(root: str, sample_probe: int = 0) -> dict:
             elif dur > soft:
                 warns.append({"kind": "audio_long_soft", "path": rel, "duration": round(dur, 3)})
 
+    if runtime_tts:
+        notes.append({"kind": "runtime_tts", "books": runtime_tts,
+                      "words": sum(runtime_tts.values()),
+                      "detail": "两个音频字段皆空，按运行时 TTS 处理（L0 不审音频，L2+L3 覆盖）"})
+
     status = "fail" if fails else ("warn" if warns else "ok")
     return {
         "level": "L0",
         "name": "资产完整性",
         "status": status,
-        "summary": f"词条 {n_words}，检查音频 {checked_probe} 条；fail {len(fails)} / warn {len(warns)}",
-        "items": fails + warns,
-        "meta": {"words": n_words, "audio_probed": checked_probe},
+        "summary": (f"词条 {n_words}，检查音频 {checked_probe} 条；fail {len(fails)} / warn {len(warns)}"
+                    + (f"；运行时 TTS {sum(runtime_tts.values())} 词（{len(runtime_tts)} 册）" if runtime_tts else "")),
+        "items": fails + warns + notes,
+        "meta": {"words": n_words, "audio_probed": checked_probe, "runtime_tts": runtime_tts},
     }

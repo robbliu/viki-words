@@ -5,9 +5,10 @@
 任何一层 status=fail，退出码 1；任何一层因为缺依赖 status=skip，退出码 2（也算没通关）。
 
 用法：
-  python3 gate.py                        # 默认跑 L0+L1（不需要引擎，几秒钟）
-  python3 gate.py --levels L0,L1,L2      # 加听写（需 faster_whisper）
-  python3 gate.py --levels all --kokoro-dir <dir>   # 全量（含句子级，需 sherpa-onnx）
+  python3 gate.py                        # 默认 L0~L4 全跑（整词听写；句子级需 --kokoro-dir）
+  python3 gate.py --levels L0,L1,L2      # 只跑静态三层（不需要引擎，几秒钟）
+  python3 gate.py --levels L3 --mode words   # 整词听写（需 faster_whisper）
+  python3 gate.py --levels all --kokoro-dir <dir> --mode sentences  # 句子级听写 + 黄金集
   python3 gate.py --update-golden        # 建立/刷新 L3 基准（只在"确认全过"之后做）
 
 产物：
@@ -20,6 +21,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +41,13 @@ def default_root() -> str:
     return os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 
 
+def _golden_key(word: str) -> str:
+    """黄金集词条 ↔ 听写结果的对齐键：大小写、下划线/空格、首尾标点都不算差别。"""
+    k = (word or "").lower().replace("_", " ")
+    k = re.sub(r"[^a-z0-9 ]", " ", k)
+    return " ".join(k.split())
+
+
 def level_golden(root: str, l2_result: dict) -> dict:
     """L4 黄金集回归：拿 L3 听写的结果与上次基线比，任何一条从 ok 变坏就是回归。"""
     if not os.path.exists(GOLDEN_PATH):
@@ -52,12 +61,12 @@ def level_golden(root: str, l2_result: dict) -> dict:
     rows = []
     if cache and os.path.exists(cache):
         rows = [json.loads(l) for l in open(cache, encoding="utf-8") if l.strip()]
-    index = {(r.get("word") or "").lower(): r for r in rows}
+    index = {_golden_key(r.get("word")): r for r in rows}
     baseline = json.load(open(BASELINE_PATH, encoding="utf-8")) if os.path.exists(BASELINE_PATH) else None
 
     fails, cur = [], {}
     for item in golden.get("items", []):
-        key = (item.get("word") or "").lower()
+        key = _golden_key(item.get("word"))
         row = index.get(key)
         if not row:
             fails.append({"kind": "golden_missing", "word": item.get("word")})
@@ -83,7 +92,7 @@ def write_baseline(l2_result: dict):
         print("[gate] 无法建立基线：L3 没产出结果", file=sys.stderr)
         return False
     rows = [json.loads(l) for l in open(cache, encoding="utf-8") if l.strip()]
-    baseline = {(r.get("word") or "").lower(): {"verdict": r.get("verdict"), "asr": r.get("asr")}
+    baseline = {_golden_key(r.get("word")): {"verdict": r.get("verdict"), "asr": r.get("asr")}
                 for r in rows}
     json.dump(baseline, open(BASELINE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[gate] 基线已更新：{BASELINE_PATH}（{len(baseline)} 条）")
@@ -122,7 +131,7 @@ def render_md(results, root, args) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=default_root())
-    ap.add_argument("--levels", default="L0,L1,L2")
+    ap.add_argument("--levels", default="L0,L1,L2,L3,L4")
     ap.add_argument("--out", default=None)
     ap.add_argument("--mode", default="words", choices=["words", "sentences"])
     ap.add_argument("--lang", default="us")
@@ -134,6 +143,8 @@ def main() -> int:
     ap.add_argument("--lexicon-dir", default=None, help="L2 词典目录，默认 AnkiDroid/src/main/assets/tts/kokoro")
     ap.add_argument("--update-golden", action="store_true")
     ap.add_argument("--allow-skip", action="store_true", help="skip 不算失败（仅用于本地调试）")
+    ap.add_argument("--strict-audio", action="store_true",
+                    help="L0 恢复旧口径：运行时 TTS 词条（音频字段全空）也判 fail")
     args = ap.parse_args()
 
     levels = [x.strip().upper() for x in args.levels.split(",")]
@@ -146,7 +157,7 @@ def main() -> int:
     results, asr = [], None
     for lv in levels:
         if lv == "L0":
-            results.append(checks_static.run(root, sample_probe=args.probe))
+            results.append(checks_static.run(root, sample_probe=args.probe, strict_audio=args.strict_audio))
         elif lv == "L1":
             results.append(checks_phoneme.run(root))
         elif lv == "L2":

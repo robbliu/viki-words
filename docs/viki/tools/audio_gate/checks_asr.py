@@ -1,4 +1,4 @@
-"""L2 听写闸门：把音频真的听一遍，与应该读出来的文本比对。
+"""L3 听写闸门：把音频真的听一遍，与应该读出来的文本比对。
 
 两种模式：
   words      —— 审已有整词 mp3（docs/viki/wordbank/media/<CODE>/audio/*.mp3），不需要引擎
@@ -91,7 +91,9 @@ def _init_model(name: str):
 
 def decode_to_f32(path: str):
     import numpy as np
-    p = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-f", "f32le",
+    import checks_static
+    exe = checks_static.ffmpeg_exe() or "ffmpeg"
+    p = subprocess.run([exe, "-v", "quiet", "-i", path, "-f", "f32le",
                         "-ac", "1", "-ar", "16000", "-"], capture_output=True)
     return np.frombuffer(p.stdout, dtype=np.float32)
 
@@ -172,7 +174,7 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
     try:
         import faster_whisper  # noqa: F401
     except Exception as e:
-        return {"level": "L2", "name": "听写", "status": "skip",
+        return {"level": "L3", "name": "听写", "status": "skip",
                 "summary": f"缺 faster_whisper：{e}（装 requirements 后重跑；不允许静默放过）",
                 "items": [], "meta": {"mode": mode}}
 
@@ -200,7 +202,7 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
                               "file": os.path.relpath(path, root)})
     else:
         if not kokoro_dir or not os.path.isdir(kokoro_dir):
-            return {"level": "L2", "name": "听写", "status": "skip",
+            return {"level": "L3", "name": "听写", "status": "skip",
                     "summary": "sentences 模式需 --kokoro-dir（含 model.int8.onnx / voices.bin / espeak-ng-data），"
                                "本机缺依赖即 skip，视为未通关",
                     "items": [], "meta": {"mode": mode}}
@@ -211,7 +213,7 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
         for i, (word, sent) in enumerate(items):
             ok = synth_sentence(kokoro_dir, sent, voice, speed, tmp)
             if not ok:
-                return {"level": "L2", "name": "听写", "status": "skip",
+                return {"level": "L3", "name": "听写", "status": "skip",
                         "summary": "sherpa-onnx 合成不可用（缺包或模型路径不对），句子级未通关",
                         "items": fails, "meta": {"mode": mode}}
             try:
@@ -235,7 +237,7 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     status = "fail" if fails else ("warn" if warns else "ok")
     return {
-        "level": "L2",
+        "level": "L3",
         "name": "听写",
         "status": status,
         "summary": f"{mode}/{lang} 共 {len(rows)} 条；" + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
