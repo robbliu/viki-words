@@ -1,0 +1,242 @@
+{
+  "BJ-3A": {
+    "what": {
+      "add_example_en": "What is this?\nWhat colour is your bag?",
+      "add_example_cn": "这是什么？\n你的书包是什么颜色的？"
+    },
+    "your": {
+      "add_example_en": "Is this your pen?\nYour name is Lily.",
+      "add_example_cn": "这是你的钢笔吗？\n你的名字叫莉莉。"
+    },
+    "name": {
+      "add_example_en": "What's your name?\nHer name is Mary.",
+      "add_example_cn": "你叫什么名字？\n她叫玛丽。"
+    },
+    "nice": {
+      "add_example_en": "Nice to meet you.\nIt's a nice day.",
+      "add_example_cn": "很高兴见到你。\n今天天气很好。"
+    },
+    "meet": {
+      "add_example_en": "Nice to meet you, too.\nLet's meet at the school gate.",
+      "add_example_cn": "我也很高兴见到你。\n我们在校门口见。"
+    },
+    "from": {
+      "add_example_en": "Where are you from?\nThis apple is from the farm.",
+      "add_example_cn": "你从哪里来？\n这个苹果来自农场。"
+    },
+    "you": {
+      "add_example_en": "I like you.\nCan I help you?",
+      "add_example_cn": "我喜欢你。\n我能帮你吗？"
+    },
+    "this": {
+      "add_example_en": "What is this?\nThis is my bag.",
+      "add_example_cn": "这是什么？\n这是我的书包。",
+      "confusable": "that::那个（离得远的东西）"
+    },
+    "he": {
+      "add_example_en": "He is my friend.\nIs he your brother?",
+      "add_example_cn": "他是我的朋友。\n他是你的哥哥吗？"
+    },
+    "good": {
+      "add_example_en": "Good morning!\nThis is a good book.",
+      "add_example_cn": "早上好！\n这是一本好书。"
+    },
+    "morning": {
+      "add_example_en": "Good morning, Miss Li!\nI read English in the morning.",
+      "add_example_cn": "早上好，李老师！\n我早晨读英语。"
+    },
+    "Miss": {
+      "add_example_en": "Miss Li is our English teacher.\nGood morning, Miss Zhang!",
+      "add_example_cn": "李老师是我们的英语老师。\n早上好，张老师！",
+      "confusable": "Mr::先生（说男的老师）\nMrs::太太（说结婚的女老师）"
+    },
+    "how": {
+      "add_example_en": "How are you?\nHow many books do you have?",
+      "add_example_cn": "你好吗？\n你有多少本书？"
+    },
+    "fine": {
+      "add_example_en": "I'm fine, thanks.\nIt's a fine day.",
+      "add_example_cn": "我很好，谢谢。\n今天天气很好。",
+      "confusable": "good::好的（好坏的程度更重）"
+    },
+    "afternoon": {
+      "add_example_en": "Good afternoon, Mr Wang!\nWe have a class in the afternoon.",
+      "add_example_cn": "下午好，王老师！\n我们下午有一节课。"
+    },
+    "Mr": {
+      "add_example_en": "Mr Green is my teacher.\nGood morning, Mr Li!",
+      "add_example_cn": "格林先生是我的老师。\n早上好，李先生！",
+      "confusable": "Miss::女士（说未婚的女的）\nMrs::太太（说已婚的女的）"
+    },
+    "friend": {
+      "add_example_en": "This is my friend Lily.\nWe are good friends.",
+      "add_example_cn": "这是我的朋友莉莉。\n我们是好朋友。"
+    },
+    "help": {
+      "add_example_en": "Let me help you.\nThank you for your help.",
+      "add_example_cn": "我来帮你。\n谢谢你的帮助。"
+    },
+    "evening": {
+      "add_example_en": "Good evening, children!\nWe watch TV in the evening.",
+      "add_example_cn": "孩子们，晚上好！\n我们晚上看电视。",
+      "confusable": "night::夜晚（夜里，要睡觉的时候）"
+    },
+    "night": {
+      "add_example_en": "Good night, Mum!\nI read a book at night.",
+      "add_example_cn": "妈妈晚安！\n我夜里看书。"
+    },
+    "class": {
+      "add_example_en": "It's time for class.\nWe have four classes in the morning.",
+      "add_example_cn": "该上课了。\n我们上午有四节课。"
+    },
+    "there": {
+      "add_example_en": "Look! There is a cat there.\nThere are two birds there.",
+      "add_example_cn": "看！那里有一只猫。\n那里有两只鸟。"
+    },
+    "hen": {
+      "add_example_en": "The hen is on the farm.\nThe hen has three eggs.",
+      "add_example_cn": "母鸡在农场里。\n这只母鸡有三个蛋。"
+    },
+    "sheep": {
+      "form": "sheep::复数",
+      "add_example_en": "The sheep is white.\nI can see five sheep.",
+      "add_example_cn": "这只羊是白色的。\n我能看见五只羊。",
+      "confusable": "ship::船（和 sheep 只差一个字母）"
+    },
+    "goodbye": {
+      "add_example_en": "Goodbye, see you tomorrow!\nGoodbye, Mum!",
+      "add_example_cn": "再见，明天见！\n再见，妈妈！"
+    },
+    "tall": {
+      "add_example_en": "The boy is tall.\nHow tall are you?",
+      "add_example_cn": "这个男孩很高。\n你有多高？"
+    },
+    "show": {
+      "add_example_en": "Show me your new pen.\nWe show our pictures to the class.",
+      "add_example_cn": "给我看看你的新钢笔。\n我们把画给全班看。"
+    },
+    "everywhere": {
+      "add_example_en": "I can see flowers everywhere.\nWater is everywhere in the sea.",
+      "add_example_cn": "到处都能看见花。\n海里到处都是水。"
+    },
+    "brother": {
+      "add_example_en": "My brother is eight.\nThis is my little brother.",
+      "add_example_cn": "我哥哥八岁。\n这是我弟弟。",
+      "confusable": "sister::姐妹（brother 是男的）"
+    },
+    "she": {
+      "add_example_en": "She is my mum.\nIs she your teacher?",
+      "add_example_cn": "她是我妈妈。\n她是你的老师吗？",
+      "confusable": "he::他（she 指女的）"
+    },
+    "teacher": {
+      "add_example_en": "My teacher is kind.\nThis is our English teacher.",
+      "add_example_cn": "我的老师很和蔼。\n这是我们的英语老师。"
+    },
+    "new": {
+      "add_example_en": "This is my new bag.\nHappy New Year!",
+      "add_example_cn": "这是我的新书包。\n新年快乐！",
+      "confusable": "old::旧的（new 反过来）"
+    },
+    "many": {
+      "add_example_en": "I have many books.\nHow many apples do you have?",
+      "add_example_cn": "我有很多书。\n你有多少个苹果？",
+      "confusable": "much::多（修饰数不出来的东西，如 water）"
+    },
+    "one": {
+      "add_example_en": "This is one apple.\nOne and one is two.",
+      "add_example_cn": "这是一个苹果。\n一加一等于二。"
+    },
+    "two": {
+      "add_example_en": "I have two pens.\nTwo cats are on the bed.",
+      "add_example_cn": "我有两支钢笔。\n床上有两只猫。"
+    },
+    "three": {
+      "add_example_en": "Three birds are in the tree.\nCount from one to three.",
+      "add_example_cn": "树上有三只鸟。\n从一数到三。"
+    },
+    "six": {
+      "add_example_en": "Six children are playing.\nMy sister is six.",
+      "add_example_cn": "六个孩子在玩。\n我妹妹六岁。"
+    },
+    "pencil": {
+      "add_example_en": "I have a red pencil.\nPut your pencil in the box.",
+      "add_example_cn": "我有一支红铅笔。\n把你的铅笔放进盒子里。"
+    },
+    "old": {
+      "add_example_en": "My bike is old.\nHow old is your brother?",
+      "add_example_cn": "我的自行车很旧了。\n你哥哥多大了？",
+      "confusable": "new::新的（old 反过来）"
+    },
+    "seven": {
+      "add_example_en": "Seven days make a week.\nI have seven pencils.",
+      "add_example_cn": "七天是一周。\n我有七支铅笔。"
+    },
+    "eight": {
+      "add_example_en": "Eight students are in the room.\nCount to eight.",
+      "add_example_cn": "房间里有八个学生。\n数到八。"
+    },
+    "nine": {
+      "pos": "num.",
+      "add_example_en": "Nine birds are in the sky.\nMy cousin is nine.",
+      "add_example_cn": "天上有九只鸟。\n我表妹九岁。"
+    },
+    "yes": {
+      "add_example_en": "Yes, it is.\nYes, I can.",
+      "add_example_cn": "是的，它是。\n是的，我会。",
+      "confusable": "no::不（yes 的反面）"
+    },
+    "sit": {
+      "add_example_en": "Sit down, please.\nThe cat sits on the chair.",
+      "add_example_cn": "请坐。\n猫坐在椅子上。",
+      "confusable": "stand::站（sit 是坐）"
+    },
+    "four": {
+      "add_example_en": "A dog has four legs.\nFour boys are playing.",
+      "add_example_cn": "狗有四条腿。\n四个男孩在玩。"
+    },
+    "five": {
+      "add_example_en": "I have five apples.\nCount from one to five.",
+      "add_example_cn": "我有五个苹果。\n从一数到五。"
+    },
+    "basketball": {
+      "add_example_en": "Let's play basketball.\nI have a new basketball.",
+      "add_example_cn": "我们打篮球吧。\n我有一个新篮球。",
+      "confusable": "football::足球（用脚踢的那个）"
+    },
+    "ten": {
+      "add_example_en": "Ten children are here.\nCount from one to ten.",
+      "add_example_cn": "十个孩子在这里。\n从一数到十。"
+    },
+    "eleven": {
+      "add_example_en": "I have eleven books.\nEleven and one is twelve.",
+      "add_example_cn": "我有十一本书。\n十一加一等于十二。"
+    },
+    "twelve": {
+      "add_example_en": "A year has twelve months.\nTwelve birds are in the tree.",
+      "add_example_cn": "一年有十二个月。\n树上有十二只鸟。"
+    },
+    "star": {
+      "add_example_en": "Stars are in the sky.\nI can see a bright star.",
+      "add_example_cn": "星星在天上。\n我能看见一颗亮星星。",
+      "confusable": "moon::月亮（星星和月亮都在天上）"
+    },
+    "thirteen": {
+      "add_example_en": "Thirteen boys are in the team.\nMy sister is thirteen.",
+      "add_example_cn": "队里有十三个男孩。\n我姐姐十三岁。"
+    },
+    "fourteen": {
+      "add_example_en": "Fourteen students are in the class.\nMy brother is fourteen.",
+      "add_example_cn": "班里有十四个学生。\n我哥哥十四岁。"
+    },
+    "great": {
+      "add_example_en": "Your picture is great!\nWe have a great day.",
+      "add_example_cn": "你的画太棒了！\n我们过了很棒的一天。",
+      "confusable": "good::好的（great 比 good 更好）"
+    },
+    "fifteen": {
+      "add_example_en": "Fifteen children are singing.\nCount from ten to fifteen.",
+      "add_example_cn": "十五个孩子在唱歌。\n从十数到十五。"
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "BJ-3A": {
+    "panda": {
+      "add_example_en": "Pandas eat bamboo.\nThe panda is black and white.",
+      "add_example_cn": "熊猫吃竹子。\n这只熊猫是黑白两色的。"
+    },
+    "family": {
+      "add_example_en": "I love my family.\nMy family is big.",
+      "add_example_cn": "我爱我的家。\n我家人口很多。"
+    },
+    "duck": {
+      "add_example_en": "The duck can swim.\nDucks are on the lake.",
+      "add_example_cn": "鸭子会游泳。\n鸭子们在湖面上。"
+    },
+    "cow": {
+      "add_example_en": "The cow gives us milk.\nI see a cow on the farm.",
+      "add_example_cn": "奶牛给我们牛奶。\n我在农场看见一头奶牛。"
+    },
+    "horse": {
+      "add_example_en": "The horse is white.\nHorses run fast.",
+      "add_example_cn": "这匹马是白色的。\n马跑得很快。"
+    },
+    "cute": {
+      "add_example_en": "The baby is cute.\nYour dog is very cute.",
+      "add_example_cn": "宝宝很可爱。\n你的狗很可爱。"
+    },
+    "that": {
+      "add_example_en": "That is my school.\nWhat is that?",
+      "add_example_cn": "那是我的学校。\n那是什么？",
+      "confusable": "this::这个（离得近的东西）"
+    },
+    "big": {
+      "add_example_en": "My bag is big.\nA bear is a big animal.",
+      "add_example_cn": "我的书包很大。\n熊是很大的动物。",
+      "confusable": "small::小的（big 的反面）"
+    },
+    "elephant": {
+      "add_example_en": "An elephant has a long nose.\nThe elephant is very big.",
+      "add_example_cn": "大象有长鼻子。\n大象非常大。"
+    },
+    "ear": {
+      "add_example_en": "I hear with my ears.\nThe rabbit has long ears.",
+      "add_example_cn": "我用耳朵听。\n兔子有长长的耳朵。"
+    },
+    "long": {
+      "add_example_en": "The rope is long.\nShe has long hair.",
+      "add_example_cn": "这条绳子很长。\n她留着长头发。",
+      "confusable": "short::短的（long 的反面）"
+    },
+    "nose": {
+      "add_example_en": "I smell with my nose.\nThe elephant has a long nose.",
+      "add_example_cn": "我用鼻子闻。\n大象有长鼻子。"
+    },
+    "lion": {
+      "add_example_en": "The lion is in the zoo.\nLions are strong.",
+      "add_example_cn": "狮子在动物园里。\n狮子很强壮。"
+    },
+    "tiger": {
+      "add_example_en": "The tiger can run fast.\nI see a tiger behind the tree.",
+      "add_example_cn": "老虎跑得很快。\n我看见树后有一只老虎。"
+    },
+    "cat": {
+      "add_example_en": "My cat likes fish.\nThe cat is on the chair.",
+      "add_example_cn": "我的猫爱吃鱼。\n猫在椅子上。"
+    },
+    "bird": {
+      "add_example_en": "The bird is in the tree.\nBirds can sing well.",
+      "add_example_cn": "鸟在树上。\n鸟儿唱歌很好听。"
+    },
+    "take care of": {
+      "collocation": "take care of my pet::照顾我的宠物\ntake care of the baby::照顾宝宝",
+      "confusable": "look after::照顾（意思一样，说法更口语）",
+      "add_example_en": "I take care of my pet every day.\nPlease take care of my dog.",
+      "add_example_cn": "我每天照顾我的宠物。\n请帮我照顾我的狗。"
+    },
+    "pet": {
+      "add_example_en": "I have a pet cat.\nMy pet is a cute dog.",
+      "add_example_cn": "我有一只宠物猫。\n我的宠物是一只可爱的狗。"
+    },
+    "tail": {
+      "add_example_en": "The dog has a long tail.\nThe cat's tail is short.",
+      "add_example_cn": "狗有长尾巴。\n猫的尾巴是短的。"
+    },
+    "beautiful": {
+      "add_example_en": "The sky is beautiful.\nWhat a beautiful flower!",
+      "add_example_cn": "天空很美。\n多美的花啊！",
+      "confusable": "pretty::漂亮的（更口语，多说女孩和小东西）"
+    },
+    "neck": {
+      "add_example_en": "The giraffe has a long neck.\nMy neck is cold.",
+      "add_example_cn": "长颈鹿有长脖子。\n我的脖子很凉。"
+    },
+    "arm": {
+      "add_example_en": "He has strong arms.\nPut up your arm.",
+      "add_example_cn": "他的胳膊很有力。\n抬起你的胳膊。"
+    },
+    "wing": {
+      "add_example_en": "The bird has two wings.\nThe butterfly's wings are red.",
+      "add_example_cn": "鸟有两个翅膀。\n蝴蝶的翅膀是红色的。"
+    },
+    "bear": {
+      "add_example_en": "The bear has big ears.\nA bear is not a pet.",
+      "add_example_cn": "熊有很大的耳朵。\n熊不是宠物。"
+    },
+    "school": {
+      "add_example_en": "I go to school at seven.\nThis is our school.",
+      "add_example_cn": "我七点去上学。\n这是我们的学校。"
+    },
+    "can": {
+      "add_example_en": "Can you swim?\nI can sing English songs.",
+      "add_example_cn": "你会游泳吗？\n我会唱英文歌。",
+      "confusable": "may::可以（问别人行不行、请求允许）"
+    },
+    "do": {
+      "add_example_en": "What do you do on Sunday?\nI do my homework at home.",
+      "add_example_cn": "你星期天做什么？\n我在家写作业。"
+    },
+    "dance": {
+      "add_example_en": "She can dance.\nLet's dance together.",
+      "add_example_cn": "她会跳舞。\n我们一起跳舞吧。"
+    },
+    "play": {
+      "add_example_en": "We play games after class.\nHe plays the piano very well.",
+      "add_example_cn": "我们下课后玩游戏。\n他钢琴弹得很好。",
+      "confusable": "play the piano::弹钢琴（乐器前面要加 the）\nplay football::踢足球（球类前面不加 the）"
+    },
+    "piano": {
+      "add_example_en": "I play the piano every day.\nShe has a new piano.",
+      "add_example_cn": "我每天弹钢琴。\n她有一架新钢琴。"
+    },
+    "sing": {
+      "add_example_en": "She can sing well.\nLet's sing a song.",
+      "add_example_cn": "她唱得很好。\n我们唱首歌吧。",
+      "confusable": "song::歌（唱出来的那一首）"
+    },
+    "we": {
+      "add_example_en": "We are in Class One.\nWe like our teacher.",
+      "add_example_cn": "我们在一班。\n我们喜欢我们的老师。"
+    },
+    "ping-pong": {
+      "add_example_en": "We play ping-pong after school.\nHe is good at ping-pong.",
+      "add_example_cn": "我们放学后打乒乓球。\n他乒乓球打得很好。"
+    },
+    "let": {
+      "add_example_en": "Let me try.\nLet's go home.",
+      "add_example_cn": "让我试试。\n我们回家吧。",
+      "confusable": "let's::我们……吧（let us 的缩写，一起做）"
+    },
+    "jump": {
+      "add_example_en": "The frog can jump high.\nLet's jump and run.",
+      "add_example_cn": "青蛙能跳得很高。\n我们跳一跳、跑一跑吧。"
+    },
+    "rope": {
+      "add_example_en": "This rope is long.\nWe jump over the rope.",
+      "add_example_cn": "这根绳子很长。\n我们跳大绳。"
+    },
+    "no": {
+      "add_example_en": "No, thank you.\nThere is no milk in the cup.",
+      "add_example_cn": "不用了，谢谢。\n杯子里没有牛奶。",
+      "confusable": "not::不（放在句子里把话变成否定）"
+    },
+    "easy": {
+      "add_example_en": "This question is easy.\nEnglish is easy for her.",
+      "add_example_cn": "这道题很容易。\n英语对她来说不难。",
+      "confusable": "hard::难的（easy 的反面）"
+    },
+    "child": {
+      "form": "children::复数",
+      "add_example_en": "The child is drawing.\nTwo children are playing.",
+      "add_example_cn": "这个孩子在画画。\n两个孩子在玩。"
+    },
+    "our": {
+      "add_example_en": "Our school is big.\nThis is our classroom.",
+      "add_example_cn": "我们的学校很大。\n这是我们的教室。"
+    },
+    "clean": {
+      "add_example_en": "Please clean the blackboard.\nThe room is clean.",
+      "add_example_cn": "请擦黑板。\n房间很干净。"
+    },
+    "put": {
+      "add_example_en": "Put your book here.\nShe puts the pen in her bag.",
+      "add_example_cn": "把你的书放在这里。\n她把钢笔放进书包。"
+    },
+    "sweep": {
+      "add_example_en": "I sweep the floor after dinner.\nLet's sweep the classroom.",
+      "add_example_cn": "晚饭后我扫地。\n我们打扫教室吧。"
+    },
+    "floor": {
+      "add_example_en": "We sit on the floor.\nThe floor is very clean.",
+      "add_example_cn": "我们坐在地板上。\n地板很干净。"
+    },
+    "blackboard": {
+      "add_example_en": "Clean the blackboard, please.\nThe teacher writes on the blackboard.",
+      "add_example_cn": "请擦黑板。\n老师在黑板上写字。"
+    },
+    "book": {
+      "add_example_en": "I read a book every night.\nThis is a story book.",
+      "add_example_cn": "我每天晚上看书。\n这是一本故事书。"
+    },
+    "girl": {
+      "add_example_en": "The girl is singing.\nTwo girls are dancing.",
+      "add_example_cn": "这个女孩在唱歌。\n两个女孩在跳舞。"
+    },
+    "room": {
+      "add_example_en": "My room is small but clean.\nCome into my room.",
+      "add_example_cn": "我的房间小但干净。\n进我的房间来吧。"
+    },
+    "wash": {
+      "add_example_en": "I wash my face in the morning.\nShe washes the dishes after dinner.",
+      "add_example_cn": "我早晨洗脸。\n她晚饭后洗碗。"
+    },
+    "dish": {
+      "add_example_en": "This dish is clean.\nMum washes the dishes.",
+      "add_example_cn": "这个盘子很干净。\n妈妈洗碗。"
+    },
+    "read": {
+      "add_example_en": "I read English every morning.\nHe reads a story to me.",
+      "add_example_cn": "我每天早晨读英语。\n他给我读故事。"
+    },
+    "see": {
+      "add_example_en": "I can see a bird.\nWhat do you see?",
+      "add_example_cn": "我能看见一只鸟。\n你看见什么了？",
+      "confusable": "look::看（后面要加 at 才接东西）"
+    },
+    "flower": {
+      "add_example_en": "The flower is red.\nI pick flowers for Mum.",
+      "add_example_cn": "这朵花是红色的。\n我给妈妈摘花。"
+    },
+    "singer": {
+      "add_example_en": "My aunt is a singer.\nShe is a good singer.",
+      "add_example_cn": "我姑姑是歌手。\n她是个好歌手。"
+    },
+    "doctor": {
+      "add_example_en": "The doctor is kind.\nGo to see the doctor.",
+      "add_example_cn": "医生很和蔼。\n去看医生吧。"
+    }
+  }
+}

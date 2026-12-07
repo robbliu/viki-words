@@ -1,0 +1,218 @@
+{
+  "BJ-3A": {
+    "black": {
+      "add_example_en": "My shoes are black.\nA black cat is on the road.",
+      "add_example_cn": "我的鞋是黑色的。\n路上有一只黑猫。",
+      "confusable": "white::白色（black 的反面）"
+    },
+    "me": {
+      "add_example_en": "Give me a pen, please.\nLook at me!",
+      "add_example_cn": "请给我一支笔。\n看着我！",
+      "confusable": "I::我（放在句子开头当主语）"
+    },
+    "yellow": {
+      "add_example_en": "I like yellow.\nThe sun is yellow.",
+      "add_example_cn": "我喜欢黄色。\n太阳是黄色的。"
+    },
+    "bee": {
+      "add_example_en": "A bee is on the flower.\nBees make honey.",
+      "add_example_cn": "一只蜜蜂停在花上。\n蜜蜂酿蜂蜜。"
+    },
+    "blue": {
+      "add_example_en": "My bag is blue.\nThe sea is blue.",
+      "add_example_cn": "我的书包是蓝色的。\n大海是蓝色的。"
+    },
+    "green": {
+      "add_example_en": "The leaves are green.\nI have a green pen.",
+      "add_example_cn": "叶子是绿色的。\n我有一支绿钢笔。"
+    },
+    "red": {
+      "add_example_en": "The apple is red.\nShe has a red scarf.",
+      "add_example_cn": "苹果是红色的。\n她有一条红领巾。"
+    },
+    "look": {
+      "add_example_en": "Look at the blackboard.\nLook! A bird is in the tree.",
+      "add_example_cn": "看黑板。\n看！树上有只鸟。",
+      "confusable": "see::看见（look 是特地去看，接东西要加 at）"
+    },
+    "colour": {
+      "add_example_en": "What colour is your bag?\nI like the colour green.",
+      "add_example_cn": "你的书包是什么颜色？\n我喜欢绿色。",
+      "confusable": "color::颜色（美式写法，意思一样）"
+    },
+    "mix": {
+      "add_example_en": "Mix red and yellow.\nMix the eggs and the milk.",
+      "add_example_cn": "把红色和黄色混在一起。\n把鸡蛋和牛奶搅在一起。"
+    },
+    "now": {
+      "add_example_en": "Let's go now.\nI am busy now.",
+      "add_example_cn": "我们现在走吧。\n我现在很忙。",
+      "confusable": "then::那时候（now 是现在）"
+    },
+    "orange": {
+      "add_example_en": "Orange is my favourite colour.\nThe leaf is orange.",
+      "add_example_cn": "橙色是我最喜欢的颜色。\n树叶是橙色的。"
+    },
+    "purple": {
+      "add_example_en": "The flower is purple.\nI have a purple pen.",
+      "add_example_cn": "这朵花是紫色的。\n我有一支紫钢笔。"
+    },
+    "magic": {
+      "add_example_en": "This is a magic box.\nThe magic show is fun.",
+      "add_example_cn": "这是一个魔法盒子。\n这个魔术表演很好玩。",
+      "confusable": "magical::有魔力的（形容词，多说感觉）"
+    },
+    "like": {
+      "add_example_en": "I like apples.\nDo you like music?",
+      "add_example_cn": "我喜欢苹果。\n你喜欢音乐吗？",
+      "confusable": "love::爱（比 like 更深一层）"
+    },
+    "brown": {
+      "add_example_en": "The bear is brown.\nMy shoes are brown.",
+      "add_example_cn": "熊是棕色的。\n我的鞋是棕色的。"
+    },
+    "grape": {
+      "add_example_en": "This grape is sweet.\nI eat grapes after dinner.",
+      "add_example_cn": "这颗葡萄很甜。\n我晚饭后吃葡萄。"
+    },
+    "red scarf": {
+      "collocation": "wear a red scarf::戴红领巾\nput on a red scarf::系上红领巾",
+      "confusable": "scarf::围巾（红领巾是少先队员戴的那一种）",
+      "add_example_en": "We wear a red scarf at school.\nMy red scarf is new.",
+      "add_example_cn": "我们在学校戴红领巾。\n我的红领巾是新的。"
+    },
+    "pink": {
+      "add_example_en": "She has a pink bag.\nPink is a nice colour.",
+      "add_example_cn": "她有一个粉色书包。\n粉色很好看。"
+    },
+    "rainbow": {
+      "add_example_en": "The rainbow is beautiful.\nI can see a rainbow after the rain.",
+      "add_example_cn": "彩虹很美。\n雨后我能看见一道彩虹。"
+    },
+    "and": {
+      "add_example_en": "Mum and Dad are at home.\nI like cats and dogs.",
+      "add_example_cn": "妈妈和爸爸都在家。\n我喜欢猫和狗。",
+      "confusable": "or::或者（and 是都要，or 是选一个）"
+    },
+    "indigo": {
+      "add_example_en": "Indigo is a dark colour.\nThe sky is indigo at night.",
+      "add_example_cn": "靛蓝色是很深的颜色。\n夜里天空是靛蓝色的。"
+    },
+    "make": {
+      "add_example_en": "Let's make a card for Mum.\nShe makes a cake.",
+      "add_example_cn": "我们给妈妈做张卡片吧。\n她做了一个蛋糕。",
+      "confusable": "do::做（作业、家务用 do，做出一样东西用 make）"
+    },
+    "butterfly": {
+      "add_example_en": "The butterfly is on the flower.\nButterflies are beautiful.",
+      "add_example_cn": "蝴蝶停在花上。\n蝴蝶很漂亮。"
+    },
+    "who": {
+      "add_example_en": "Who is that boy?\nWho is your English teacher?",
+      "add_example_cn": "那个男孩是谁？\n你的英语老师是谁？"
+    },
+    "boy": {
+      "add_example_en": "The boy is my brother.\nTwo boys are playing football.",
+      "add_example_cn": "这个男孩是我哥哥。\n两个男孩在踢足球。",
+      "confusable": "girl::女孩（boy 是男的）"
+    },
+    "sister": {
+      "add_example_en": "My sister is a teacher.\nI have two sisters.",
+      "add_example_cn": "我姐姐是老师。\n我有两个姐姐。",
+      "confusable": "brother::兄弟（sister 是女的）"
+    },
+    "too": {
+      "add_example_en": "I like apples, too.\nIt is too hot today.",
+      "add_example_cn": "我也喜欢苹果。\n今天太热了。",
+      "confusable": "also::也（also 常放在句子中间）"
+    },
+    "mum": {
+      "add_example_en": "Mum is a doctor.\nI help my mum at home.",
+      "add_example_cn": "妈妈是医生。\n我在家帮妈妈干活。"
+    },
+    "dad": {
+      "add_example_en": "Dad is in the car.\nMy dad likes reading.",
+      "add_example_cn": "爸爸在车里。\n我爸爸喜欢看书。"
+    },
+    "photo": {
+      "add_example_en": "This is a photo of my family.\nTake a photo, please.",
+      "add_example_cn": "这是我家的照片。\n请拍一张照片。",
+      "confusable": "picture::画、图（photo 是用相机拍出来的）"
+    },
+    "eye": {
+      "add_example_en": "My eyes are big.\nClose your eyes, please.",
+      "add_example_cn": "我的眼睛很大。\n请闭上眼睛。"
+    },
+    "man": {
+      "add_example_en": "The man is a driver.\nTwo men are at the gate.",
+      "add_example_cn": "那个男人是司机。\n门口有两个男人。",
+      "confusable": "woman::女人（man 是男的）"
+    },
+    "strong": {
+      "add_example_en": "My uncle is strong.\nThe lion is very strong.",
+      "add_example_cn": "我叔叔很强壮。\n狮子非常强壮。",
+      "confusable": "weak::虚弱的（strong 的反面）"
+    },
+    "uncle": {
+      "add_example_en": "My uncle is a doctor.\nUncle Li comes on Sunday.",
+      "add_example_cn": "我叔叔是医生。\n李叔叔星期天来。",
+      "confusable": "aunt::姑姑、姨（uncle 是男的）"
+    },
+    "aunt": {
+      "add_example_en": "My aunt is a nurse.\nAunt Zhang is kind.",
+      "add_example_cn": "我姑姑是护士。\n张阿姨很和蔼。"
+    },
+    "hair": {
+      "form": "-",
+      "add_example_en": "Her hair is long.\nMy hair is black.",
+      "add_example_cn": "她的头发很长。\n我的头发是黑的。",
+      "confusable": "hairs::几根几根的头发（一整头头发只说 hair，不加 s）"
+    },
+    "cousin": {
+      "add_example_en": "My cousin is a student.\nTwo cousins are here.",
+      "add_example_cn": "我表姐是学生。\n我的两个表兄妹在这里。",
+      "confusable": "brother::兄弟（cousin 是表亲、堂亲）"
+    },
+    "super": {
+      "add_example_en": "Your new bike is super.\nWe have a super day.",
+      "add_example_cn": "你的新自行车太棒了。\n我们过了超棒的一天。",
+      "confusable": "great::很棒（意思接近，super 更夸张）"
+    },
+    "cook": {
+      "add_example_en": "My dad is a cook.\nThe cook makes nice food.",
+      "add_example_cn": "我爸爸是厨师。\n这位厨师做的饭很好吃。",
+      "confusable": "cook::做饭（这里是名词「厨师」，动词是做饭）"
+    },
+    "driver": {
+      "add_example_en": "My dad is a bus driver.\nThe driver is very careful.",
+      "add_example_cn": "我爸爸是公交司机。\n这位司机很小心。"
+    },
+    "nurse": {
+      "add_example_en": "My aunt is a nurse.\nThe nurse is kind to us.",
+      "add_example_cn": "我姑姑是护士。\n这位护士对我们很好。"
+    },
+    "bed": {
+      "add_example_en": "My bed is soft.\nGo to bed at nine.",
+      "add_example_cn": "我的床很软。\n九点上床睡觉。"
+    },
+    "parent": {
+      "add_example_en": "My parents are teachers.\nI love my parents.",
+      "add_example_cn": "我父母都是老师。\n我爱我的爸爸妈妈。"
+    },
+    "kind": {
+      "add_example_en": "My teacher is kind.\nIt is kind of you.",
+      "add_example_cn": "我的老师很和蔼。\n你真好心。",
+      "confusable": "friendly::友好的（kind 是好心、和善）"
+    },
+    "student": {
+      "add_example_en": "I am a student.\nThe students are in the classroom.",
+      "add_example_cn": "我是学生。\n学生们在教室里。",
+      "confusable": "teacher::老师（student 是学生）"
+    },
+    "love": {
+      "add_example_en": "I love my family.\nShe loves her pet dog.",
+      "add_example_cn": "我爱我的家人。\n她爱她的宠物狗。",
+      "confusable": "like::喜欢（love 比 like 更深）"
+    }
+  }
+}
