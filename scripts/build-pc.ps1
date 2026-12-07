@@ -20,7 +20,11 @@ param(
     [string]$SdkHome = "C:\Users\robb\AppData\Local\Android\Sdk",
     [string]$GitHome = "C:\Users\robb\opt\mingit\cmd",
     [string]$GradleBat = "C:\Users\robb\opt\gradle-9.8.0\bin\gradle.bat",
-    [string]$Keystore = "C:\Users\robb\viki-build\screen-lock-release.jks"
+    [string]$Keystore = "C:\Users\robb\viki-build\screen-lock-release.jks",
+    # —— 音频闸门（fail-closed，见 docs/viki/docs/音频闸门_SPEC.md）——
+    [string]$GatePython = "C:\Users\robb\viki-build\asrvenv\Scripts\python.exe",
+    [string]$GateLevels = "L0,L1,L2",
+    [switch]$SkipGate
 )
 
 $ErrorActionPreference = "Stop"
@@ -40,6 +44,26 @@ if (Test-Path $Keystore) {
 }
 
 $repo = Split-Path $PSScriptRoot -Parent
+
+# 音频闸门：出包前必过。默认跑静态三层（L0 资产 / L1 音素 / L2 词典覆盖，1~2 分钟）；
+# 整词听写要 1 小时上下，大改/换音色那轮用 -GateLevels "L0,L1,L2,L3,L4" 全跑，
+# 全过后再 `gate.py --update-golden` 刷基线。退出码 0 才继续，非 0 中止打包。
+if (-not $SkipGate) {
+    $gate = Join-Path $repo "docs\viki\tools\audio_gate\gate.py"
+    if (-not (Test-Path $gate)) {
+        throw "缺音频闸门脚本：$gate（闸门不是可选项，确认仓库完整；确需跳过用 -SkipGate）"
+    }
+    if (-not (Test-Path $GatePython)) {
+        throw "闸门 Python 不存在：$GatePython（L0 需 mutagen/imageio-ffmpeg，L3 需 faster-whisper；确需跳过用 -SkipGate）"
+    }
+    $gateOut = Join-Path $repo "docs\viki\tools\audio_gate\gate_out"
+    Write-Host "[gate] 音频闸门 levels=$GateLevels ..." -ForegroundColor Cyan
+    & $GatePython $gate --root $repo --levels $GateLevels --out $gateOut
+    if ($LASTEXITCODE -ne 0) {
+        throw "音频闸门未通过（退出码 $LASTEXITCODE），中止打包。报告：$gateOut\gate_report.md"
+    }
+}
+
 Push-Location $repo
 try {
     & $GradleBat :AnkiDroid:assembleFullDebug "-PabiFilter=$Abi" --console=plain

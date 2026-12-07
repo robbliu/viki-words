@@ -63,20 +63,60 @@ def word_verdict(word: str, asr: str):
     return "other", ""
 
 
+def _flat(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", norm(s))
+
+
+def _dist(a: str, b: str) -> int:
+    """小词的距离：只算 Levenshtein，长度差 >1 直接退出（这些词都很短）。"""
+    if abs(len(a) - len(b)) > 1:
+        return 9
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def _matched(t: str, pool: list) -> bool:
+    if t in pool:
+        return True
+    return any(_dist(t, x) <= 1 and len(t) > 2 for x in pool)
+
+
 def sent_verdict(ref: str, asr: str):
+    """句子级判定。
+
+    校准依据（2026-12-08，base.en + 20 条样本）：ASR 对连读句的失败集中在
+    ①拼写变体（Mum→Mom、Miss Li→Miss Lee）②断词（schoolbag→school bag）
+    ③个别同音错听（short→shot）。这三类不是资产缺陷，不能用来拦出包；
+    真正要拦的是**内容词凭空消失**（运行时丢词）。
+    所以：整串扁平化后的相似度 ≥0.90 直接 ok；否则只看"消失的内容词"，
+    消失了才 drop（唯一 fail 判定），多词/换词降为 warn 级，留清单人工看。
+    """
     r = norm(ref).split()
     a = norm(asr).split()
     if not a:
         return "drop", {"ref": r, "asr": a}
-    missing = [t for t in r if t not in a and t not in STOPWORDS]
+    fr, fa = _flat(ref), _flat(asr)
+    if fr == fa:
+        return "ok", {"ref": r, "asr": a}
+    import difflib
+    if difflib.SequenceMatcher(None, fr, fa).ratio() >= 0.90:
+        return "ok", {"ref": r, "asr": a, "near": True}
+    missing = [t for t in r if t not in STOPWORDS and not _matched(t, a)]
     extra = [t for t in a if t not in r and t not in STOPWORDS]
     if not missing and not extra:
         return "ok", {"ref": r, "asr": a}
-    if missing and len(missing) <= len(r) // 3 and not extra:
-        return "drop", {"ref": r, "asr": a, "missing": missing}
-    if not missing and extra:
-        return "extra", {"ref": r, "asr": a, "extra": extra}
-    return "replace", {"ref": r, "asr": a, "missing": missing, "extra": extra}
+    # 长内容词消失 = 真丢词；只剩短词/专名差异 = 听不清，不拦包
+    lost = [t for t in missing if len(t) >= 4]
+    if lost:
+        return "drop", {"ref": r, "asr": a, "missing": missing, "extra": extra}
+    if missing or extra:
+        return "replace", {"ref": r, "asr": a, "missing": missing, "extra": extra}
+    return "ok", {"ref": r, "asr": a}
 
 
 _MODEL = None
@@ -107,7 +147,8 @@ def transcribe(path: str) -> str:
 
 # —— 句子合成：Kokoro via sherpa-onnx ——
 
-def synth_sentence(kokoro_dir: str, text: str, voice: int, speed: float, out_wav: str) -> bool:
+def synth_sentence(kokoro_dir: str, text: str, voice: int, speed: float, out_wav: str,
+                   lang: str = "us") -> bool:
     try:
         import sherpa_onnx
     except Exception:
@@ -116,12 +157,20 @@ def synth_sentence(kokoro_dir: str, text: str, voice: int, speed: float, out_wav
         model = os.path.join(kokoro_dir, "model.int8.onnx")
         voices = os.path.join(kokoro_dir, "voices.bin")
         tokens = os.path.join(kokoro_dir, "tokens.txt")
+        # sherpa-onnx >= 1.12 的 Kokoro 必须显式传 lexicon，否则整句直接 tokenize 失败
+        # （报 "No lexicon available. Please provide --kokoro-lexicon"）。顺序与 App 一致：
+        # extra → us → gb，先命中先生效。
+        lex = [os.path.join(kokoro_dir, n) for n in
+               ("lexicon-extra.txt", "lexicon-us-en.txt", "lexicon-gb-en.txt")]
+        lex = [x for x in lex if os.path.exists(x)]
         cfg = sherpa_onnx.OfflineTtsConfig(
             model=sherpa_onnx.OfflineTtsModelConfig(
                 kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
                     model=model, voices=voices, tokens=tokens,
                     data_dir=os.path.join(kokoro_dir, "espeak-ng-data"),
                     dict_dir=os.path.join(kokoro_dir, ""),
+                    lexicon=",".join(lex) if lex else None,
+                    lang="en-gb" if str(lang).lower() == "uk" else "en-us",
                 ),
                 num_threads=2, provider="cpu",
             ),
@@ -137,7 +186,9 @@ def synth_sentence(kokoro_dir: str, text: str, voice: int, speed: float, out_wav
             f.setframerate(audio.sample_rate)
             f.writeframes((np.array(audio.samples) * 32767).astype("int16").tobytes())
         return True
-    except Exception:
+    except Exception as e:
+        import sys
+        print(f"[asr] 句子合成失败：{type(e).__name__}: {e}", file=sys.stderr)
         return False
 
 
@@ -211,7 +262,7 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
             items = items[:limit]
         tmp = os.path.join(cache_dir, "sent.wav")
         for i, (word, sent) in enumerate(items):
-            ok = synth_sentence(kokoro_dir, sent, voice, speed, tmp)
+            ok = synth_sentence(kokoro_dir, sent, voice, speed, tmp, lang=lang)
             if not ok:
                 return {"level": "L3", "name": "听写", "status": "skip",
                         "summary": "sherpa-onnx 合成不可用（缺包或模型路径不对），句子级未通关",
@@ -223,8 +274,10 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
                 continue
             v, detail = sent_verdict(sent, text)
             rows.append({"word": word, "sentence": sent, "asr": text, "verdict": v})
-            if v != "ok":
-                fails.append({"kind": "sent_" + v, "sentence": sent, "asr": text, "detail": detail})
+            if v == "drop":
+                fails.append({"kind": "sent_drop", "sentence": sent, "asr": text, "detail": detail})
+            elif v != "ok":
+                warns.append({"kind": "sent_" + v, "sentence": sent, "asr": text, "detail": detail})
 
     # 断点缓存
     cache = os.path.join(cache_dir, f"l2_{mode}_{lang}.jsonl")
