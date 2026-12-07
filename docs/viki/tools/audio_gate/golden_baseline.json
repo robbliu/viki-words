@@ -1,0 +1,5010 @@
+{
+ "book": {
+  "verdict": "ok",
+  "asr": "book"
+ },
+ "boys": {
+  "verdict": "ok",
+  "asr": "boys"
+ },
+ "brother": {
+  "verdict": "ok",
+  "asr": "Brother"
+ },
+ "classroom": {
+  "verdict": "ok",
+  "asr": "Classroom"
+ },
+ "ears": {
+  "verdict": "ok",
+  "asr": "Ears."
+ },
+ "eraser": {
+  "verdict": "ok",
+  "asr": "Eraser"
+ },
+ "eyes": {
+  "verdict": "ok",
+  "asr": "Eyes."
+ },
+ "face": {
+  "verdict": "ok",
+  "asr": "Face"
+ },
+ "family": {
+  "verdict": "ok",
+  "asr": "family"
+ },
+ "father": {
+  "verdict": "ok",
+  "asr": "Father"
+ },
+ "fish": {
+  "verdict": "ok",
+  "asr": "Fish"
+ },
+ "girls": {
+  "verdict": "ok",
+  "asr": "Girls"
+ },
+ "good morning": {
+  "verdict": "ok",
+  "asr": "Good morning."
+ },
+ "grandma": {
+  "verdict": "ok",
+  "asr": "Grandma"
+ },
+ "grandpa": {
+  "verdict": "ok",
+  "asr": "Grandpa"
+ },
+ "happy chinese new year": {
+  "verdict": "ok",
+  "asr": "Happy Chinese New Year!"
+ },
+ "hi my name is lingling": {
+  "verdict": "ok",
+  "asr": "Hi, my name is LingDling."
+ },
+ "jiaozi": {
+  "verdict": "suspect",
+  "asr": "Jowsy"
+ },
+ "mother": {
+  "verdict": "ok",
+  "asr": "Mother"
+ },
+ "mouth": {
+  "verdict": "ok",
+  "asr": "mouth"
+ },
+ "nice to meet you": {
+  "verdict": "ok",
+  "asr": "Nice to meet you."
+ },
+ "nose": {
+  "verdict": "ok",
+  "asr": "nose"
+ },
+ "pencil": {
+  "verdict": "ok",
+  "asr": "Pencil"
+ },
+ "pencil box": {
+  "verdict": "ok",
+  "asr": "Pencil box"
+ },
+ "ruler": {
+  "verdict": "ok",
+  "asr": "Ruler."
+ },
+ "school": {
+  "verdict": "ok",
+  "asr": "school"
+ },
+ "schoolbag": {
+  "verdict": "ok",
+  "asr": "School bag."
+ },
+ "sister": {
+  "verdict": "ok",
+  "asr": "Sister"
+ },
+ "apples": {
+  "verdict": "ok",
+  "asr": "Apples"
+ },
+ "bananas": {
+  "verdict": "ok",
+  "asr": "bananas"
+ },
+ "blue": {
+  "verdict": "ok",
+  "asr": "Blue"
+ },
+ "bread": {
+  "verdict": "ok",
+  "asr": "Bread"
+ },
+ "cake": {
+  "verdict": "ok",
+  "asr": "Cake"
+ },
+ "colourful flowers": {
+  "verdict": "ok",
+  "asr": "Colorful flowers."
+ },
+ "eggs": {
+  "verdict": "ok",
+  "asr": "Eggs."
+ },
+ "eight": {
+  "verdict": "ok",
+  "asr": "Eight."
+ },
+ "fine": {
+  "verdict": "ok",
+  "asr": "Fine"
+ },
+ "five": {
+  "verdict": "ok",
+  "asr": "Five"
+ },
+ "fly a kite": {
+  "verdict": "ok",
+  "asr": "Fly a kite"
+ },
+ "four": {
+  "verdict": "ok",
+  "asr": "4"
+ },
+ "grapes": {
+  "verdict": "ok",
+  "asr": "Crapes"
+ },
+ "green": {
+  "verdict": "ok",
+  "asr": "Green"
+ },
+ "how are you today": {
+  "verdict": "ok",
+  "asr": "How are you today?"
+ },
+ "i m hungry": {
+  "verdict": "ok",
+  "asr": "I'm hungry."
+ },
+ "jump": {
+  "verdict": "ok",
+  "asr": "Jump"
+ },
+ "nine": {
+  "verdict": "ok",
+  "asr": "9"
+ },
+ "noodles": {
+  "verdict": "ok",
+  "asr": "Noodles."
+ },
+ "one": {
+  "verdict": "ok",
+  "asr": "1"
+ },
+ "orange": {
+  "verdict": "ok",
+  "asr": "orange"
+ },
+ "oranges": {
+  "verdict": "ok",
+  "asr": "oranges"
+ },
+ "panda": {
+  "verdict": "ok",
+  "asr": "Panda."
+ },
+ "panda house": {
+  "verdict": "ok",
+  "asr": "Panda House"
+ },
+ "pears": {
+  "verdict": "ok",
+  "asr": "Pairs"
+ },
+ "red": {
+  "verdict": "ok",
+  "asr": "Red"
+ },
+ "rice": {
+  "verdict": "ok",
+  "asr": "Rice"
+ },
+ "run": {
+  "verdict": "ok",
+  "asr": "Run"
+ },
+ "seven": {
+  "verdict": "ok",
+  "asr": "7"
+ },
+ "sing and dance": {
+  "verdict": "ok",
+  "asr": "Sing and dance."
+ },
+ "six": {
+  "verdict": "ok",
+  "asr": "6"
+ },
+ "swim": {
+  "verdict": "ok",
+  "asr": "swim"
+ },
+ "ten": {
+  "verdict": "ok",
+  "asr": "10"
+ },
+ "three": {
+  "verdict": "ok",
+  "asr": "3"
+ },
+ "two": {
+  "verdict": "ok",
+  "asr": "Two."
+ },
+ "watermelon": {
+  "verdict": "ok",
+  "asr": "Watermelon"
+ },
+ "yellow": {
+  "verdict": "ok",
+  "asr": "Yellow"
+ },
+ "bear": {
+  "verdict": "suspect",
+  "asr": "There."
+ },
+ "bike": {
+  "verdict": "ok",
+  "asr": "Bike."
+ },
+ "bus": {
+  "verdict": "ok",
+  "asr": "Buss."
+ },
+ "car": {
+  "verdict": "ok",
+  "asr": "Car"
+ },
+ "cat": {
+  "verdict": "suspect",
+  "asr": "Kate?"
+ },
+ "clean": {
+  "verdict": "ok",
+  "asr": "Clean."
+ },
+ "cook": {
+  "verdict": "ok",
+  "asr": "Cook"
+ },
+ "dog": {
+  "verdict": "ok",
+  "asr": "Dog"
+ },
+ "draw": {
+  "verdict": "ok",
+  "asr": "Draw"
+ },
+ "duck": {
+  "verdict": "ok",
+  "asr": "Duck."
+ },
+ "elephant": {
+  "verdict": "ok",
+  "asr": "Elephant"
+ },
+ "friday": {
+  "verdict": "ok",
+  "asr": "Friday"
+ },
+ "get up": {
+  "verdict": "ok",
+  "asr": "Get up."
+ },
+ "go home": {
+  "verdict": "ok",
+  "asr": "Go home."
+ },
+ "go shopping": {
+  "verdict": "ok",
+  "asr": "Go shopping!"
+ },
+ "go to bed": {
+  "verdict": "ok",
+  "asr": "Go to bed."
+ },
+ "jump high": {
+  "verdict": "ok",
+  "asr": "Jump high"
+ },
+ "jump rope": {
+  "verdict": "ok",
+  "asr": "Jump rope"
+ },
+ "leg": {
+  "verdict": "ok",
+  "asr": "leg"
+ },
+ "monday": {
+  "verdict": "ok",
+  "asr": "Monday"
+ },
+ "monkey": {
+  "verdict": "ok",
+  "asr": "monkey"
+ },
+ "play basketball": {
+  "verdict": "ok",
+  "asr": "Play basketball."
+ },
+ "play football": {
+  "verdict": "ok",
+  "asr": "Play football."
+ },
+ "play ping pong": {
+  "verdict": "ok",
+  "asr": "Play ping pong"
+ },
+ "rabbit": {
+  "verdict": "ok",
+  "asr": "rabbit"
+ },
+ "read": {
+  "verdict": "ok",
+  "asr": "Read"
+ },
+ "run fast": {
+  "verdict": "ok",
+  "asr": "Run fast."
+ },
+ "saturday": {
+  "verdict": "ok",
+  "asr": "Saturday"
+ },
+ "sunday": {
+  "verdict": "ok",
+  "asr": "Sunday"
+ },
+ "thursday": {
+  "verdict": "ok",
+  "asr": "Thursday"
+ },
+ "tiger": {
+  "verdict": "ok",
+  "asr": "Tiger"
+ },
+ "tuesday": {
+  "verdict": "ok",
+  "asr": "Tuesday"
+ },
+ "walk": {
+  "verdict": "ok",
+  "asr": "Walk."
+ },
+ "wednesday": {
+  "verdict": "ok",
+  "asr": "Wednesday."
+ },
+ "weekend": {
+  "verdict": "ok",
+  "asr": "weekend"
+ },
+ "write": {
+  "verdict": "ok",
+  "asr": "Right."
+ },
+ "april": {
+  "verdict": "ok",
+  "asr": "April"
+ },
+ "august": {
+  "verdict": "ok",
+  "asr": "August"
+ },
+ "autumn": {
+  "verdict": "ok",
+  "asr": "Autumn"
+ },
+ "birthday cake": {
+  "verdict": "ok",
+  "asr": "birthday cake"
+ },
+ "card": {
+  "verdict": "ok",
+  "asr": "card"
+ },
+ "cloudy": {
+  "verdict": "ok",
+  "asr": "Cloudy"
+ },
+ "coat": {
+  "verdict": "ok",
+  "asr": "Coat"
+ },
+ "cold": {
+  "verdict": "ok",
+  "asr": "Cold"
+ },
+ "cool": {
+  "verdict": "ok",
+  "asr": "Cool."
+ },
+ "december": {
+  "verdict": "ok",
+  "asr": "December"
+ },
+ "excuse me": {
+  "verdict": "ok",
+  "asr": "Excuse me."
+ },
+ "february": {
+  "verdict": "ok",
+  "asr": "February"
+ },
+ "flowers": {
+  "verdict": "ok",
+  "asr": "Flowers"
+ },
+ "green leaves": {
+  "verdict": "ok",
+  "asr": "Green Leaves"
+ },
+ "happy birthday": {
+  "verdict": "ok",
+  "asr": "Happy Birthday!"
+ },
+ "hat": {
+  "verdict": "ok",
+  "asr": "Hat."
+ },
+ "here you are": {
+  "verdict": "ok",
+  "asr": "Here you are."
+ },
+ "hot": {
+  "verdict": "ok",
+  "asr": "Hot."
+ },
+ "january": {
+  "verdict": "ok",
+  "asr": "January"
+ },
+ "july": {
+  "verdict": "ok",
+  "asr": "July"
+ },
+ "june": {
+  "verdict": "ok",
+  "asr": "June."
+ },
+ "march": {
+  "verdict": "ok",
+  "asr": "March"
+ },
+ "may": {
+  "verdict": "ok",
+  "asr": "May"
+ },
+ "mum": {
+  "verdict": "suspect",
+  "asr": "None"
+ },
+ "november": {
+  "verdict": "ok",
+  "asr": "November"
+ },
+ "october": {
+  "verdict": "ok",
+  "asr": "October"
+ },
+ "please": {
+  "verdict": "ok",
+  "asr": "Please."
+ },
+ "rainy": {
+  "verdict": "ok",
+  "asr": "Rainy"
+ },
+ "red leaves": {
+  "verdict": "ok",
+  "asr": "Red Leaves"
+ },
+ "september": {
+  "verdict": "ok",
+  "asr": "September"
+ },
+ "shirt": {
+  "verdict": "ok",
+  "asr": "shirt"
+ },
+ "snow": {
+  "verdict": "ok",
+  "asr": "Snow"
+ },
+ "spring": {
+  "verdict": "ok",
+  "asr": "spring"
+ },
+ "summer": {
+  "verdict": "ok",
+  "asr": "summer"
+ },
+ "sunny": {
+  "verdict": "ok",
+  "asr": "Sunny"
+ },
+ "sweater": {
+  "verdict": "ok",
+  "asr": "sweater"
+ },
+ "t shirt": {
+  "verdict": "ok",
+  "asr": "T-Shirt"
+ },
+ "thank you": {
+  "verdict": "ok",
+  "asr": "Thank you."
+ },
+ "trees": {
+  "verdict": "ok",
+  "asr": "trees"
+ },
+ "warm": {
+  "verdict": "ok",
+  "asr": "warm"
+ },
+ "windy": {
+  "verdict": "ok",
+  "asr": "Windy"
+ },
+ "winter": {
+  "verdict": "ok",
+  "asr": "Winter"
+ },
+ "you re welcome": {
+  "verdict": "suspect",
+  "asr": "You're welcome."
+ },
+ "afternoon": {
+  "verdict": "ok",
+  "asr": "Afternoon."
+ },
+ "and": {
+  "verdict": "ok",
+  "asr": "and"
+ },
+ "arm": {
+  "verdict": "ok",
+  "asr": "Arm."
+ },
+ "aunt": {
+  "verdict": "ok",
+  "asr": "and"
+ },
+ "basketball": {
+  "verdict": "ok",
+  "asr": "Basketball"
+ },
+ "beautiful": {
+  "verdict": "ok",
+  "asr": "Beautiful."
+ },
+ "bed": {
+  "verdict": "ok",
+  "asr": "bed"
+ },
+ "bee": {
+  "verdict": "ok",
+  "asr": "B"
+ },
+ "big": {
+  "verdict": "ok",
+  "asr": "Big."
+ },
+ "bird": {
+  "verdict": "ok",
+  "asr": "Bird"
+ },
+ "black": {
+  "verdict": "ok",
+  "asr": "Black."
+ },
+ "blackboard": {
+  "verdict": "ok",
+  "asr": "Blackboard."
+ },
+ "boy": {
+  "verdict": "ok",
+  "asr": "Boy."
+ },
+ "brown": {
+  "verdict": "ok",
+  "asr": "Brown"
+ },
+ "butterfly": {
+  "verdict": "ok",
+  "asr": "Butterfly"
+ },
+ "can": {
+  "verdict": "ok",
+  "asr": "Can"
+ },
+ "child": {
+  "verdict": "ok",
+  "asr": "Child"
+ },
+ "class": {
+  "verdict": "ok",
+  "asr": "Class"
+ },
+ "colour": {
+  "verdict": "ok",
+  "asr": "Color"
+ },
+ "cousin": {
+  "verdict": "ok",
+  "asr": "Cousin"
+ },
+ "cow": {
+  "verdict": "ok",
+  "asr": "Cow"
+ },
+ "cute": {
+  "verdict": "ok",
+  "asr": "Hute."
+ },
+ "dad": {
+  "verdict": "ok",
+  "asr": "Dad."
+ },
+ "dance": {
+  "verdict": "ok",
+  "asr": "Dance."
+ },
+ "dish": {
+  "verdict": "ok",
+  "asr": "dish"
+ },
+ "do": {
+  "verdict": "ok",
+  "asr": "Do"
+ },
+ "doctor": {
+  "verdict": "ok",
+  "asr": "Dr."
+ },
+ "driver": {
+  "verdict": "ok",
+  "asr": "driver"
+ },
+ "ear": {
+  "verdict": "ok",
+  "asr": "Ear"
+ },
+ "easy": {
+  "verdict": "ok",
+  "asr": "Easy."
+ },
+ "eleven": {
+  "verdict": "ok",
+  "asr": "11"
+ },
+ "evening": {
+  "verdict": "ok",
+  "asr": "Evening."
+ },
+ "everywhere": {
+  "verdict": "ok",
+  "asr": "Everywhere."
+ },
+ "eye": {
+  "verdict": "ok",
+  "asr": "Bye."
+ },
+ "fifteen": {
+  "verdict": "ok",
+  "asr": "15"
+ },
+ "floor": {
+  "verdict": "ok",
+  "asr": "floor"
+ },
+ "flower": {
+  "verdict": "ok",
+  "asr": "Flower"
+ },
+ "fourteen": {
+  "verdict": "ok",
+  "asr": "14"
+ },
+ "friend": {
+  "verdict": "ok",
+  "asr": "friend"
+ },
+ "from": {
+  "verdict": "ok",
+  "asr": "from"
+ },
+ "girl": {
+  "verdict": "ok",
+  "asr": "Girl"
+ },
+ "good": {
+  "verdict": "ok",
+  "asr": "Good."
+ },
+ "goodbye": {
+  "verdict": "ok",
+  "asr": "Goodbye."
+ },
+ "grape": {
+  "verdict": "ok",
+  "asr": "Crape"
+ },
+ "great": {
+  "verdict": "ok",
+  "asr": "Great."
+ },
+ "hair": {
+  "verdict": "ok",
+  "asr": "hair"
+ },
+ "he": {
+  "verdict": "ok",
+  "asr": "He"
+ },
+ "help": {
+  "verdict": "ok",
+  "asr": "Help."
+ },
+ "hen": {
+  "verdict": "ok",
+  "asr": "Hen"
+ },
+ "horse": {
+  "verdict": "ok",
+  "asr": "Horse"
+ },
+ "how": {
+  "verdict": "ok",
+  "asr": "How?"
+ },
+ "indigo": {
+  "verdict": "ok",
+  "asr": "Indigo"
+ },
+ "kind": {
+  "verdict": "ok",
+  "asr": "Kind"
+ },
+ "let": {
+  "verdict": "ok",
+  "asr": "Let"
+ },
+ "like": {
+  "verdict": "ok",
+  "asr": "Like"
+ },
+ "lion": {
+  "verdict": "ok",
+  "asr": "Lion"
+ },
+ "long": {
+  "verdict": "ok",
+  "asr": "long"
+ },
+ "look": {
+  "verdict": "ok",
+  "asr": "Look"
+ },
+ "love": {
+  "verdict": "ok",
+  "asr": "Love"
+ },
+ "magic": {
+  "verdict": "ok",
+  "asr": "Magic"
+ },
+ "make": {
+  "verdict": "ok",
+  "asr": "Make"
+ },
+ "man": {
+  "verdict": "ok",
+  "asr": "Man"
+ },
+ "many": {
+  "verdict": "ok",
+  "asr": "Many"
+ },
+ "me": {
+  "verdict": "ok",
+  "asr": "Me"
+ },
+ "meet": {
+  "verdict": "ok",
+  "asr": "meat"
+ },
+ "miss": {
+  "verdict": "ok",
+  "asr": "Miss"
+ },
+ "mix": {
+  "verdict": "ok",
+  "asr": "mix"
+ },
+ "morning": {
+  "verdict": "ok",
+  "asr": "morning"
+ },
+ "mr": {
+  "verdict": "ok",
+  "asr": "Mr."
+ },
+ "name": {
+  "verdict": "ok",
+  "asr": "name"
+ },
+ "neck": {
+  "verdict": "ok",
+  "asr": "neck"
+ },
+ "new": {
+  "verdict": "ok",
+  "asr": "New"
+ },
+ "nice": {
+  "verdict": "ok",
+  "asr": "Nice"
+ },
+ "night": {
+  "verdict": "ok",
+  "asr": "Night"
+ },
+ "no": {
+  "verdict": "ok",
+  "asr": "No"
+ },
+ "now": {
+  "verdict": "ok",
+  "asr": "Now"
+ },
+ "nurse": {
+  "verdict": "ok",
+  "asr": "nurse"
+ },
+ "old": {
+  "verdict": "ok",
+  "asr": "Old."
+ },
+ "our": {
+  "verdict": "suspect",
+  "asr": "R."
+ },
+ "parent": {
+  "verdict": "ok",
+  "asr": "parent"
+ },
+ "pet": {
+  "verdict": "ok",
+  "asr": "pet"
+ },
+ "photo": {
+  "verdict": "ok",
+  "asr": "photo"
+ },
+ "piano": {
+  "verdict": "ok",
+  "asr": "piano"
+ },
+ "ping pong": {
+  "verdict": "ok",
+  "asr": "Ping Pong"
+ },
+ "pink": {
+  "verdict": "ok",
+  "asr": "Pink"
+ },
+ "play": {
+  "verdict": "ok",
+  "asr": "Play."
+ },
+ "purple": {
+  "verdict": "ok",
+  "asr": "Purple"
+ },
+ "put": {
+  "verdict": "ok",
+  "asr": "Put."
+ },
+ "rainbow": {
+  "verdict": "ok",
+  "asr": "Rainbow"
+ },
+ "red scarf": {
+  "verdict": "ok",
+  "asr": "Red scarf"
+ },
+ "room": {
+  "verdict": "ok",
+  "asr": "room"
+ },
+ "rope": {
+  "verdict": "ok",
+  "asr": "rope"
+ },
+ "see": {
+  "verdict": "ok",
+  "asr": "C"
+ },
+ "she": {
+  "verdict": "ok",
+  "asr": "She"
+ },
+ "sheep": {
+  "verdict": "ok",
+  "asr": "Sheep"
+ },
+ "show": {
+  "verdict": "ok",
+  "asr": "Show."
+ },
+ "sing": {
+  "verdict": "ok",
+  "asr": "Sing"
+ },
+ "singer": {
+  "verdict": "ok",
+  "asr": "Singer"
+ },
+ "sit": {
+  "verdict": "ok",
+  "asr": "Sit."
+ },
+ "star": {
+  "verdict": "ok",
+  "asr": "Star"
+ },
+ "strong": {
+  "verdict": "ok",
+  "asr": "Strong."
+ },
+ "student": {
+  "verdict": "ok",
+  "asr": "Student"
+ },
+ "super": {
+  "verdict": "ok",
+  "asr": "Super"
+ },
+ "sweep": {
+  "verdict": "ok",
+  "asr": "Sweep"
+ },
+ "tail": {
+  "verdict": "ok",
+  "asr": "tail"
+ },
+ "take care of": {
+  "verdict": "ok",
+  "asr": "Take care of."
+ },
+ "tall": {
+  "verdict": "ok",
+  "asr": "Tull"
+ },
+ "teacher": {
+  "verdict": "ok",
+  "asr": "Teacher"
+ },
+ "that": {
+  "verdict": "ok",
+  "asr": "That"
+ },
+ "there": {
+  "verdict": "ok",
+  "asr": "There."
+ },
+ "thirteen": {
+  "verdict": "ok",
+  "asr": "13"
+ },
+ "this": {
+  "verdict": "ok",
+  "asr": "This"
+ },
+ "too": {
+  "verdict": "ok",
+  "asr": "Two."
+ },
+ "twelve": {
+  "verdict": "ok",
+  "asr": "12"
+ },
+ "uncle": {
+  "verdict": "ok",
+  "asr": "Uncle."
+ },
+ "wash": {
+  "verdict": "ok",
+  "asr": "Wash"
+ },
+ "we": {
+  "verdict": "ok",
+  "asr": "We"
+ },
+ "what": {
+  "verdict": "ok",
+  "asr": "What?"
+ },
+ "who": {
+  "verdict": "ok",
+  "asr": "Who?"
+ },
+ "wing": {
+  "verdict": "ok",
+  "asr": "wing"
+ },
+ "yes": {
+  "verdict": "ok",
+  "asr": "Yes"
+ },
+ "you": {
+  "verdict": "ok",
+  "asr": "You"
+ },
+ "your": {
+  "verdict": "suspect",
+  "asr": "You're"
+ },
+ "about": {
+  "verdict": "ok",
+  "asr": "about"
+ },
+ "also": {
+  "verdict": "ok",
+  "asr": "Also"
+ },
+ "always": {
+  "verdict": "ok",
+  "asr": "Always."
+ },
+ "art": {
+  "verdict": "ok",
+  "asr": "art"
+ },
+ "at": {
+  "verdict": "ok",
+  "asr": "at"
+ },
+ "behind": {
+  "verdict": "ok",
+  "asr": "behind."
+ },
+ "beijing opera": {
+  "verdict": "ok",
+  "asr": "Beijing Opera"
+ },
+ "birthday": {
+  "verdict": "ok",
+  "asr": "birthday"
+ },
+ "boat": {
+  "verdict": "ok",
+  "asr": "boat"
+ },
+ "box": {
+  "verdict": "ok",
+  "asr": "box"
+ },
+ "breakfast": {
+  "verdict": "ok",
+  "asr": "breakfast"
+ },
+ "candy": {
+  "verdict": "ok",
+  "asr": "Candy"
+ },
+ "cap": {
+  "verdict": "ok",
+  "asr": "cap"
+ },
+ "chicken": {
+  "verdict": "ok",
+  "asr": "Chicken"
+ },
+ "chinese": {
+  "verdict": "ok",
+  "asr": "Chinese"
+ },
+ "climb": {
+  "verdict": "ok",
+  "asr": "Climb"
+ },
+ "clothes": {
+  "verdict": "ok",
+  "asr": "Clothes"
+ },
+ "day": {
+  "verdict": "ok",
+  "asr": "Day."
+ },
+ "desk": {
+  "verdict": "ok",
+  "asr": "desk"
+ },
+ "dinner": {
+  "verdict": "ok",
+  "asr": "Dinner"
+ },
+ "doll": {
+  "verdict": "suspect",
+  "asr": "Duhl."
+ },
+ "drink": {
+  "verdict": "ok",
+  "asr": "drink"
+ },
+ "egg": {
+  "verdict": "ok",
+  "asr": "egg"
+ },
+ "english": {
+  "verdict": "ok",
+  "asr": "English"
+ },
+ "favourite": {
+  "verdict": "ok",
+  "asr": "favorite"
+ },
+ "film": {
+  "verdict": "ok",
+  "asr": "Film"
+ },
+ "food": {
+  "verdict": "ok",
+  "asr": "Food"
+ },
+ "football": {
+  "verdict": "ok",
+  "asr": "Football"
+ },
+ "for": {
+  "verdict": "ok",
+  "asr": "4"
+ },
+ "forty": {
+  "verdict": "ok",
+  "asr": "40"
+ },
+ "forty five": {
+  "verdict": "ok",
+  "asr": "45"
+ },
+ "fruit": {
+  "verdict": "ok",
+  "asr": "fruit"
+ },
+ "go": {
+  "verdict": "ok",
+  "asr": "Go."
+ },
+ "golden": {
+  "verdict": "ok",
+  "asr": "Golden"
+ },
+ "half": {
+  "verdict": "ok",
+  "asr": "Half"
+ },
+ "hand": {
+  "verdict": "ok",
+  "asr": "hand"
+ },
+ "happy": {
+  "verdict": "ok",
+  "asr": "Happy"
+ },
+ "healthy": {
+  "verdict": "ok",
+  "asr": "healthy"
+ },
+ "home": {
+  "verdict": "ok",
+  "asr": "home"
+ },
+ "hot dog": {
+  "verdict": "ok",
+  "asr": "Hot Dog"
+ },
+ "hungry": {
+  "verdict": "ok",
+  "asr": "Hungry"
+ },
+ "hurry": {
+  "verdict": "ok",
+  "asr": "Hurry."
+ },
+ "ice": {
+  "verdict": "ok",
+  "asr": "Ice."
+ },
+ "ice skating": {
+  "verdict": "ok",
+  "asr": "Ice skating."
+ },
+ "in": {
+  "verdict": "ok",
+  "asr": "In."
+ },
+ "in order": {
+  "verdict": "ok",
+  "asr": "in order"
+ },
+ "juice": {
+  "verdict": "ok",
+  "asr": "Juice"
+ },
+ "kid": {
+  "verdict": "ok",
+  "asr": "Kid"
+ },
+ "kite": {
+  "verdict": "suspect",
+  "asr": "Tight."
+ },
+ "leaf": {
+  "verdict": "ok",
+  "asr": "Leaf."
+ },
+ "library": {
+  "verdict": "ok",
+  "asr": "library"
+ },
+ "lot": {
+  "verdict": "ok",
+  "asr": "Lot."
+ },
+ "lovely": {
+  "verdict": "ok",
+  "asr": "Lovely."
+ },
+ "lunch": {
+  "verdict": "ok",
+  "asr": "lunch"
+ },
+ "meat": {
+  "verdict": "ok",
+  "asr": "meat"
+ },
+ "milk": {
+  "verdict": "ok",
+  "asr": "Milk"
+ },
+ "mountain": {
+  "verdict": "ok",
+  "asr": "Mountain"
+ },
+ "museum": {
+  "verdict": "ok",
+  "asr": "Museum"
+ },
+ "my": {
+  "verdict": "ok",
+  "asr": "My"
+ },
+ "next to": {
+  "verdict": "ok",
+  "asr": "Next two."
+ },
+ "not": {
+  "verdict": "ok",
+  "asr": "Not"
+ },
+ "often": {
+  "verdict": "ok",
+  "asr": "Often"
+ },
+ "ok": {
+  "verdict": "ok",
+  "asr": "Okay."
+ },
+ "on": {
+  "verdict": "ok",
+  "asr": "On."
+ },
+ "opera": {
+  "verdict": "ok",
+  "asr": "Opera"
+ },
+ "park": {
+  "verdict": "ok",
+  "asr": "Park"
+ },
+ "party": {
+  "verdict": "ok",
+  "asr": "party"
+ },
+ "past": {
+  "verdict": "ok",
+  "asr": "past"
+ },
+ "pen": {
+  "verdict": "ok",
+  "asr": "pen"
+ },
+ "picnic": {
+  "verdict": "ok",
+  "asr": "picnic"
+ },
+ "piece": {
+  "verdict": "ok",
+  "asr": "Peace."
+ },
+ "pool": {
+  "verdict": "ok",
+  "asr": "pool"
+ },
+ "rain": {
+  "verdict": "ok",
+  "asr": "Rain"
+ },
+ "raincoat": {
+  "verdict": "ok",
+  "asr": "raincoat"
+ },
+ "river": {
+  "verdict": "ok",
+  "asr": "River"
+ },
+ "row": {
+  "verdict": "ok",
+  "asr": "Row"
+ },
+ "sea": {
+  "verdict": "ok",
+  "asr": "C"
+ },
+ "season": {
+  "verdict": "ok",
+  "asr": "Season"
+ },
+ "short": {
+  "verdict": "ok",
+  "asr": "Short"
+ },
+ "shorts": {
+  "verdict": "ok",
+  "asr": "shorts"
+ },
+ "skirt": {
+  "verdict": "ok",
+  "asr": "Skirt"
+ },
+ "sleep": {
+  "verdict": "ok",
+  "asr": "Sleep"
+ },
+ "snowy": {
+  "verdict": "ok",
+  "asr": "Snowy"
+ },
+ "sock": {
+  "verdict": "ok",
+  "asr": "Suck"
+ },
+ "space": {
+  "verdict": "ok",
+  "asr": "space"
+ },
+ "spacewoman": {
+  "verdict": "ok",
+  "asr": "Space Woman"
+ },
+ "sport": {
+  "verdict": "ok",
+  "asr": "sport"
+ },
+ "study": {
+  "verdict": "ok",
+  "asr": "Study"
+ },
+ "the": {
+  "verdict": "ok",
+  "asr": "the"
+ },
+ "these": {
+  "verdict": "ok",
+  "asr": "These"
+ },
+ "thirsty": {
+  "verdict": "suspect",
+  "asr": "Thursday"
+ },
+ "thirty": {
+  "verdict": "ok",
+  "asr": "30"
+ },
+ "tidy": {
+  "verdict": "ok",
+  "asr": "tidy"
+ },
+ "time": {
+  "verdict": "ok",
+  "asr": "Time."
+ },
+ "to": {
+  "verdict": "ok",
+  "asr": "Two."
+ },
+ "tree": {
+  "verdict": "ok",
+  "asr": "Tree"
+ },
+ "trousers": {
+  "verdict": "ok",
+  "asr": "trousers"
+ },
+ "twenty": {
+  "verdict": "ok",
+  "asr": "20"
+ },
+ "umbrella": {
+  "verdict": "ok",
+  "asr": "umbrella"
+ },
+ "under": {
+  "verdict": "ok",
+  "asr": "under"
+ },
+ "up": {
+  "verdict": "ok",
+  "asr": "Up."
+ },
+ "very": {
+  "verdict": "ok",
+  "asr": "Very"
+ },
+ "wake": {
+  "verdict": "ok",
+  "asr": "Wake"
+ },
+ "water": {
+  "verdict": "ok",
+  "asr": "water"
+ },
+ "wear": {
+  "verdict": "ok",
+  "asr": "Where?"
+ },
+ "weather": {
+  "verdict": "ok",
+  "asr": "weather"
+ },
+ "week": {
+  "verdict": "ok",
+  "asr": "Week."
+ },
+ "when": {
+  "verdict": "ok",
+  "asr": "when"
+ },
+ "where": {
+  "verdict": "ok",
+  "asr": "Where?"
+ },
+ "year": {
+  "verdict": "ok",
+  "asr": "year"
+ },
+ "after": {
+  "verdict": "ok",
+  "asr": "after"
+ },
+ "air": {
+  "verdict": "ok",
+  "asr": "Air."
+ },
+ "angry": {
+  "verdict": "ok",
+  "asr": "Angry"
+ },
+ "animal": {
+  "verdict": "ok",
+  "asr": "animal"
+ },
+ "apple": {
+  "verdict": "ok",
+  "asr": "Apple"
+ },
+ "around": {
+  "verdict": "ok",
+  "asr": "around"
+ },
+ "bad": {
+  "verdict": "ok",
+  "asr": "Bad."
+ },
+ "banana": {
+  "verdict": "ok",
+  "asr": "Banana"
+ },
+ "bat": {
+  "verdict": "suspect",
+  "asr": "That"
+ },
+ "best": {
+  "verdict": "ok",
+  "asr": "Best"
+ },
+ "better": {
+  "verdict": "ok",
+  "asr": "Better."
+ },
+ "brush": {
+  "verdict": "ok",
+  "asr": "Brush"
+ },
+ "but": {
+  "verdict": "ok",
+  "asr": "But..."
+ },
+ "call": {
+  "verdict": "ok",
+  "asr": "Call."
+ },
+ "calm down": {
+  "verdict": "ok",
+  "asr": "Calm down."
+ },
+ "chopsticks": {
+  "verdict": "ok",
+  "asr": "Chopsticks"
+ },
+ "come": {
+  "verdict": "ok",
+  "asr": "Come"
+ },
+ "could": {
+  "verdict": "ok",
+  "asr": "Could"
+ },
+ "cross": {
+  "verdict": "ok",
+  "asr": "Cross"
+ },
+ "cry": {
+  "verdict": "ok",
+  "asr": "Cry"
+ },
+ "cut": {
+  "verdict": "ok",
+  "asr": "Cut."
+ },
+ "dessert": {
+  "verdict": "ok",
+  "asr": "dessert"
+ },
+ "different": {
+  "verdict": "ok",
+  "asr": "Different"
+ },
+ "door": {
+  "verdict": "ok",
+  "asr": "door"
+ },
+ "eat": {
+  "verdict": "ok",
+  "asr": "Eat."
+ },
+ "everything": {
+  "verdict": "ok",
+  "asr": "Everything."
+ },
+ "excited": {
+  "verdict": "ok",
+  "asr": "Excited."
+ },
+ "farm": {
+  "verdict": "ok",
+  "asr": "Farm"
+ },
+ "feed": {
+  "verdict": "ok",
+  "asr": "Feed."
+ },
+ "feel": {
+  "verdict": "ok",
+  "asr": "feel"
+ },
+ "fifty": {
+  "verdict": "ok",
+  "asr": "50"
+ },
+ "find": {
+  "verdict": "ok",
+  "asr": "Find"
+ },
+ "firework": {
+  "verdict": "ok",
+  "asr": "Firework"
+ },
+ "first": {
+  "verdict": "ok",
+  "asr": "First"
+ },
+ "fix": {
+  "verdict": "ok",
+  "asr": "Fix."
+ },
+ "forest": {
+  "verdict": "ok",
+  "asr": "Forest"
+ },
+ "fork": {
+  "verdict": "ok",
+  "asr": "Fork"
+ },
+ "garden": {
+  "verdict": "ok",
+  "asr": "Garden"
+ },
+ "get": {
+  "verdict": "ok",
+  "asr": "Get"
+ },
+ "gift": {
+  "verdict": "ok",
+  "asr": "Gift"
+ },
+ "glass": {
+  "verdict": "ok",
+  "asr": "Glass"
+ },
+ "goal": {
+  "verdict": "ok",
+  "asr": "Goal"
+ },
+ "guess": {
+  "verdict": "ok",
+  "asr": "Guess."
+ },
+ "hard": {
+  "verdict": "ok",
+  "asr": "hard"
+ },
+ "have": {
+  "verdict": "ok",
+  "asr": "Have"
+ },
+ "hear": {
+  "verdict": "ok",
+  "asr": "Here."
+ },
+ "her": {
+  "verdict": "ok",
+  "asr": "Her"
+ },
+ "his": {
+  "verdict": "ok",
+  "asr": "his"
+ },
+ "ice cream": {
+  "verdict": "ok",
+  "asr": "Ice cream"
+ },
+ "idea": {
+  "verdict": "ok",
+  "asr": "idea"
+ },
+ "ill": {
+  "verdict": "suspect",
+  "asr": "Ew."
+ },
+ "in time": {
+  "verdict": "ok",
+  "asr": "in time."
+ },
+ "interesting": {
+  "verdict": "ok",
+  "asr": "Interesting."
+ },
+ "internet": {
+  "verdict": "ok",
+  "asr": "Internet"
+ },
+ "just": {
+  "verdict": "ok",
+  "asr": "Just"
+ },
+ "knife": {
+  "verdict": "ok",
+  "asr": "Knife"
+ },
+ "lantern festival": {
+  "verdict": "ok",
+  "asr": "Lantern Festival"
+ },
+ "last": {
+  "verdict": "ok",
+  "asr": "Last"
+ },
+ "late": {
+  "verdict": "ok",
+  "asr": "late"
+ },
+ "left": {
+  "verdict": "ok",
+  "asr": "Left"
+ },
+ "listen": {
+  "verdict": "ok",
+  "asr": "Listen."
+ },
+ "little": {
+  "verdict": "ok",
+  "asr": "little"
+ },
+ "live": {
+  "verdict": "ok",
+  "asr": "live"
+ },
+ "loud": {
+  "verdict": "ok",
+  "asr": "Loud"
+ },
+ "lucky": {
+  "verdict": "ok",
+  "asr": "Lucky"
+ },
+ "matter": {
+  "verdict": "ok",
+  "asr": "matter"
+ },
+ "mean": {
+  "verdict": "ok",
+  "asr": "mean"
+ },
+ "meatball": {
+  "verdict": "ok",
+  "asr": "meatball"
+ },
+ "model": {
+  "verdict": "ok",
+  "asr": "model"
+ },
+ "money": {
+  "verdict": "ok",
+  "asr": "money"
+ },
+ "mouse": {
+  "verdict": "ok",
+  "asr": "Mouse"
+ },
+ "mrs": {
+  "verdict": "ok",
+  "asr": "Mrs."
+ },
+ "must": {
+  "verdict": "ok",
+  "asr": "must"
+ },
+ "nature": {
+  "verdict": "ok",
+  "asr": "Nature"
+ },
+ "next": {
+  "verdict": "ok",
+  "asr": "Next"
+ },
+ "of": {
+  "verdict": "ok",
+  "asr": "of"
+ },
+ "open": {
+  "verdict": "ok",
+  "asr": "Open."
+ },
+ "pig": {
+  "verdict": "ok",
+  "asr": "Pig"
+ },
+ "plane": {
+  "verdict": "ok",
+  "asr": "plane"
+ },
+ "plate": {
+  "verdict": "ok",
+  "asr": "plate"
+ },
+ "poem": {
+  "verdict": "ok",
+  "asr": "poem"
+ },
+ "polite": {
+  "verdict": "ok",
+  "asr": "polite"
+ },
+ "potato": {
+  "verdict": "ok",
+  "asr": "potato"
+ },
+ "problem": {
+  "verdict": "ok",
+  "asr": "problem"
+ },
+ "remember": {
+  "verdict": "ok",
+  "asr": "Remember"
+ },
+ "rest": {
+  "verdict": "ok",
+  "asr": "Rest"
+ },
+ "riddle": {
+  "verdict": "ok",
+  "asr": "Riddle"
+ },
+ "right": {
+  "verdict": "ok",
+  "asr": "Right."
+ },
+ "sad": {
+  "verdict": "ok",
+  "asr": "Sad"
+ },
+ "salad": {
+  "verdict": "ok",
+  "asr": "Salad"
+ },
+ "sandwich": {
+  "verdict": "ok",
+  "asr": "sandwich"
+ },
+ "share": {
+  "verdict": "ok",
+  "asr": "Share"
+ },
+ "should": {
+  "verdict": "ok",
+  "asr": "Should"
+ },
+ "sixty": {
+  "verdict": "ok",
+  "asr": "60"
+ },
+ "small": {
+  "verdict": "ok",
+  "asr": "small"
+ },
+ "smell": {
+  "verdict": "ok",
+  "asr": "smell"
+ },
+ "so": {
+  "verdict": "ok",
+  "asr": "So"
+ },
+ "sorry": {
+  "verdict": "ok",
+  "asr": "Sorry."
+ },
+ "sound": {
+  "verdict": "ok",
+  "asr": "sound"
+ },
+ "soup": {
+  "verdict": "ok",
+  "asr": "soup"
+ },
+ "spring festival": {
+  "verdict": "ok",
+  "asr": "Spring Festival"
+ },
+ "stand": {
+  "verdict": "ok",
+  "asr": "Stand."
+ },
+ "start": {
+  "verdict": "ok",
+  "asr": "Start."
+ },
+ "steak": {
+  "verdict": "ok",
+  "asr": "Steak."
+ },
+ "stop": {
+  "verdict": "ok",
+  "asr": "Stop."
+ },
+ "story": {
+  "verdict": "ok",
+  "asr": "Story"
+ },
+ "sun": {
+  "verdict": "ok",
+  "asr": "Son"
+ },
+ "them": {
+  "verdict": "ok",
+  "asr": "them"
+ },
+ "then": {
+  "verdict": "ok",
+  "asr": "Then"
+ },
+ "today": {
+  "verdict": "ok",
+  "asr": "Today."
+ },
+ "together": {
+  "verdict": "ok",
+  "asr": "Together."
+ },
+ "tomato": {
+  "verdict": "ok",
+  "asr": "Tomato"
+ },
+ "tomorrow": {
+  "verdict": "ok",
+  "asr": "tomorrow"
+ },
+ "try": {
+  "verdict": "ok",
+  "asr": "Try"
+ },
+ "turn": {
+  "verdict": "ok",
+  "asr": "turn"
+ },
+ "use": {
+  "verdict": "ok",
+  "asr": "Use"
+ },
+ "wait": {
+  "verdict": "ok",
+  "asr": "Wait."
+ },
+ "want": {
+  "verdict": "ok",
+  "asr": "Want"
+ },
+ "welcome": {
+  "verdict": "ok",
+  "asr": "Welcome."
+ },
+ "wish": {
+  "verdict": "ok",
+  "asr": "Wish"
+ },
+ "with": {
+  "verdict": "ok",
+  "asr": "with"
+ },
+ "without": {
+  "verdict": "ok",
+  "asr": "without"
+ },
+ "worried": {
+  "verdict": "ok",
+  "asr": "Worried."
+ },
+ "worry": {
+  "verdict": "ok",
+  "asr": "Worry"
+ },
+ "would": {
+  "verdict": "ok",
+  "asr": "Wood"
+ },
+ "again": {
+  "verdict": "ok",
+  "asr": "Again."
+ },
+ "badly": {
+  "verdict": "ok",
+  "asr": "Badly."
+ },
+ "be good at": {
+  "verdict": "ok",
+  "asr": "Be good at."
+ },
+ "because": {
+  "verdict": "ok",
+  "asr": "Because"
+ },
+ "beside": {
+  "verdict": "ok",
+  "asr": "This side."
+ },
+ "between": {
+  "verdict": "ok",
+  "asr": "between"
+ },
+ "board": {
+  "verdict": "ok",
+  "asr": "Board"
+ },
+ "brave": {
+  "verdict": "ok",
+  "asr": "Brave"
+ },
+ "building": {
+  "verdict": "ok",
+  "asr": "Building"
+ },
+ "buy": {
+  "verdict": "ok",
+  "asr": "Bye!"
+ },
+ "canada": {
+  "verdict": "ok",
+  "asr": "Canada"
+ },
+ "careful": {
+  "verdict": "ok",
+  "asr": "Careful."
+ },
+ "centre": {
+  "verdict": "ok",
+  "asr": "Center"
+ },
+ "chess": {
+  "verdict": "ok",
+  "asr": "Chess"
+ },
+ "chore": {
+  "verdict": "suspect",
+  "asr": "Sure"
+ },
+ "cinema": {
+  "verdict": "ok",
+  "asr": "cinema"
+ },
+ "club": {
+  "verdict": "ok",
+  "asr": "Club"
+ },
+ "community": {
+  "verdict": "ok",
+  "asr": "Community"
+ },
+ "crowd": {
+  "verdict": "ok",
+  "asr": "Crowd"
+ },
+ "dangerous": {
+  "verdict": "ok",
+  "asr": "dangerous"
+ },
+ "dark": {
+  "verdict": "ok",
+  "asr": "Dark"
+ },
+ "dear": {
+  "verdict": "ok",
+  "asr": "Dear."
+ },
+ "down": {
+  "verdict": "ok",
+  "asr": "Down."
+ },
+ "early": {
+  "verdict": "ok",
+  "asr": "Early."
+ },
+ "eighty": {
+  "verdict": "ok",
+  "asr": "80"
+ },
+ "enjoy": {
+  "verdict": "ok",
+  "asr": "Enjoy!"
+ },
+ "fall": {
+  "verdict": "ok",
+  "asr": "Fall"
+ },
+ "fan": {
+  "verdict": "ok",
+  "asr": "Fan"
+ },
+ "far": {
+  "verdict": "ok",
+  "asr": "far"
+ },
+ "fast": {
+  "verdict": "ok",
+  "asr": "Fast"
+ },
+ "feeling": {
+  "verdict": "ok",
+  "asr": "Feeling"
+ },
+ "flag": {
+  "verdict": "ok",
+  "asr": "flag"
+ },
+ "fly": {
+  "verdict": "ok",
+  "asr": "fly"
+ },
+ "folk": {
+  "verdict": "ok",
+  "asr": "Folk."
+ },
+ "front": {
+  "verdict": "ok",
+  "asr": "Front"
+ },
+ "fun": {
+  "verdict": "ok",
+  "asr": "fun"
+ },
+ "funny": {
+  "verdict": "ok",
+  "asr": "Funny"
+ },
+ "game": {
+  "verdict": "ok",
+  "asr": "Game"
+ },
+ "glad": {
+  "verdict": "ok",
+  "asr": "Glad."
+ },
+ "hero": {
+  "verdict": "ok",
+  "asr": "hero"
+ },
+ "him": {
+  "verdict": "ok",
+  "asr": "Him"
+ },
+ "hobby": {
+  "verdict": "ok",
+  "asr": "hobby"
+ },
+ "holiday": {
+  "verdict": "ok",
+  "asr": "Holiday"
+ },
+ "hundred": {
+  "verdict": "ok",
+  "asr": "100"
+ },
+ "hurt": {
+  "verdict": "ok",
+  "asr": "hurt"
+ },
+ "in front of": {
+  "verdict": "ok",
+  "asr": "in front of"
+ },
+ "inner mongolia": {
+  "verdict": "ok",
+  "asr": "Inner Mongolia"
+ },
+ "join": {
+  "verdict": "ok",
+  "asr": "Join"
+ },
+ "king": {
+  "verdict": "ok",
+  "asr": "King"
+ },
+ "kitchen": {
+  "verdict": "ok",
+  "asr": "kitchen"
+ },
+ "know": {
+  "verdict": "ok",
+  "asr": "No"
+ },
+ "kung fu": {
+  "verdict": "ok",
+  "asr": "Kung Fu"
+ },
+ "labour day": {
+  "verdict": "ok",
+  "asr": "Labor Day"
+ },
+ "lake": {
+  "verdict": "ok",
+  "asr": "Lake"
+ },
+ "letter": {
+  "verdict": "ok",
+  "asr": "letter"
+ },
+ "light": {
+  "verdict": "ok",
+  "asr": "Light"
+ },
+ "naadam": {
+  "verdict": "ok",
+  "asr": "NADAM"
+ },
+ "national day": {
+  "verdict": "ok",
+  "asr": "National Day"
+ },
+ "near": {
+  "verdict": "ok",
+  "asr": "near"
+ },
+ "need": {
+  "verdict": "ok",
+  "asr": "Need"
+ },
+ "ninety": {
+  "verdict": "ok",
+  "asr": "90"
+ },
+ "out": {
+  "verdict": "ok",
+  "asr": "out"
+ },
+ "paint": {
+  "verdict": "ok",
+  "asr": "Paint."
+ },
+ "people": {
+  "verdict": "ok",
+  "asr": "People"
+ },
+ "plant": {
+  "verdict": "ok",
+  "asr": "plant"
+ },
+ "playground": {
+  "verdict": "ok",
+  "asr": "Playground"
+ },
+ "push": {
+  "verdict": "ok",
+  "asr": "Push"
+ },
+ "quickly": {
+  "verdict": "ok",
+  "asr": "Quickly."
+ },
+ "robot": {
+  "verdict": "ok",
+  "asr": "Robot"
+ },
+ "role": {
+  "verdict": "ok",
+  "asr": "roll"
+ },
+ "safe": {
+  "verdict": "ok",
+  "asr": "Safe."
+ },
+ "science": {
+  "verdict": "ok",
+  "asr": "science"
+ },
+ "second": {
+  "verdict": "ok",
+  "asr": "Second"
+ },
+ "seventy": {
+  "verdict": "ok",
+  "asr": "70"
+ },
+ "shelf": {
+  "verdict": "ok",
+  "asr": "Shelf"
+ },
+ "shop": {
+  "verdict": "ok",
+  "asr": "Shop"
+ },
+ "skate": {
+  "verdict": "ok",
+  "asr": "Skate"
+ },
+ "sky": {
+  "verdict": "ok",
+  "asr": "Skye"
+ },
+ "slowly": {
+  "verdict": "ok",
+  "asr": "Slowly."
+ },
+ "smart": {
+  "verdict": "ok",
+  "asr": "Smart"
+ },
+ "special": {
+  "verdict": "ok",
+  "asr": "Special"
+ },
+ "stair": {
+  "verdict": "ok",
+  "asr": "Stare"
+ },
+ "street": {
+  "verdict": "ok",
+  "asr": "Street"
+ },
+ "supermarket": {
+  "verdict": "ok",
+  "asr": "supermarket"
+ },
+ "tea": {
+  "verdict": "ok",
+  "asr": "T"
+ },
+ "tell": {
+  "verdict": "ok",
+  "asr": "Tell"
+ },
+ "the great wall": {
+  "verdict": "ok",
+  "asr": "The Great Wall"
+ },
+ "the usa": {
+  "verdict": "ok",
+  "asr": "The USA"
+ },
+ "themselves": {
+  "verdict": "ok",
+  "asr": "themselves."
+ },
+ "they": {
+  "verdict": "ok",
+  "asr": "They"
+ },
+ "thin": {
+  "verdict": "ok",
+  "asr": "thin"
+ },
+ "thing": {
+  "verdict": "ok",
+  "asr": "thing"
+ },
+ "third": {
+  "verdict": "ok",
+  "asr": "Third"
+ },
+ "throw": {
+  "verdict": "ok",
+  "asr": "Throw"
+ },
+ "tired": {
+  "verdict": "ok",
+  "asr": "Tired."
+ },
+ "toilet": {
+  "verdict": "ok",
+  "asr": "toilet"
+ },
+ "travel": {
+  "verdict": "ok",
+  "asr": "travel"
+ },
+ "visit": {
+  "verdict": "ok",
+  "asr": "Visit"
+ },
+ "watch": {
+  "verdict": "ok",
+  "asr": "Watch."
+ },
+ "water splashing festival": {
+  "verdict": "ok",
+  "asr": "Water Splashing Festival"
+ },
+ "way": {
+  "verdict": "ok",
+  "asr": "way"
+ },
+ "well": {
+  "verdict": "ok",
+  "asr": "Well..."
+ },
+ "why": {
+  "verdict": "ok",
+  "asr": "Why?"
+ },
+ "win": {
+  "verdict": "ok",
+  "asr": "Win"
+ },
+ "woman": {
+  "verdict": "ok",
+  "asr": "woman"
+ },
+ "world": {
+  "verdict": "ok",
+  "asr": "World."
+ },
+ "zoo": {
+  "verdict": "ok",
+  "asr": "Zoo"
+ },
+ "a few": {
+  "verdict": "ok",
+  "asr": "A few."
+ },
+ "a m": {
+  "verdict": "ok",
+  "asr": "AM"
+ },
+ "age": {
+  "verdict": "ok",
+  "asr": "Age."
+ },
+ "all": {
+  "verdict": "ok",
+  "asr": "All."
+ },
+ "amazing": {
+  "verdict": "ok",
+  "asr": "Amazing."
+ },
+ "ancient": {
+  "verdict": "ok",
+  "asr": "Ancient"
+ },
+ "another": {
+  "verdict": "ok",
+  "asr": "Another"
+ },
+ "any": {
+  "verdict": "ok",
+  "asr": "Any."
+ },
+ "asia": {
+  "verdict": "ok",
+  "asr": "Asia"
+ },
+ "ask": {
+  "verdict": "ok",
+  "asr": "Ask."
+ },
+ "badminton": {
+  "verdict": "ok",
+  "asr": "Badminton"
+ },
+ "bag": {
+  "verdict": "ok",
+  "asr": "Bag."
+ },
+ "ball": {
+  "verdict": "ok",
+  "asr": "Ball."
+ },
+ "bank": {
+  "verdict": "ok",
+  "asr": "Thank you."
+ },
+ "before": {
+  "verdict": "ok",
+  "asr": "before."
+ },
+ "big ben": {
+  "verdict": "ok",
+  "asr": "Big Ben"
+ },
+ "bin": {
+  "verdict": "suspect",
+  "asr": "Then"
+ },
+ "british": {
+  "verdict": "ok",
+  "asr": "British"
+ },
+ "busy": {
+  "verdict": "ok",
+  "asr": "Busy."
+ },
+ "by": {
+  "verdict": "ok",
+  "asr": "Bye!"
+ },
+ "calendar": {
+  "verdict": "ok",
+  "asr": "calendar"
+ },
+ "calligraphy": {
+  "verdict": "ok",
+  "asr": "Calligraphy"
+ },
+ "camp": {
+  "verdict": "ok",
+  "asr": "Camp"
+ },
+ "canadian": {
+  "verdict": "ok",
+  "asr": "Canadian"
+ },
+ "capital": {
+  "verdict": "ok",
+  "asr": "Capital"
+ },
+ "care": {
+  "verdict": "ok",
+  "asr": "care"
+ },
+ "character": {
+  "verdict": "ok",
+  "asr": "Character"
+ },
+ "china": {
+  "verdict": "ok",
+  "asr": "China"
+ },
+ "choice": {
+  "verdict": "ok",
+  "asr": "choice"
+ },
+ "city": {
+  "verdict": "ok",
+  "asr": "City"
+ },
+ "clear": {
+  "verdict": "ok",
+  "asr": "Clear."
+ },
+ "clock": {
+  "verdict": "ok",
+  "asr": "clock"
+ },
+ "convenient": {
+  "verdict": "ok",
+  "asr": "Convenient"
+ },
+ "crop": {
+  "verdict": "ok",
+  "asr": "Crop"
+ },
+ "delicious": {
+  "verdict": "ok",
+  "asr": "Delicious!"
+ },
+ "difficult": {
+  "verdict": "ok",
+  "asr": "Difficult."
+ },
+ "double": {
+  "verdict": "ok",
+  "asr": "double"
+ },
+ "double ninth festival": {
+  "verdict": "ok",
+  "asr": "Double 9th Festival"
+ },
+ "east": {
+  "verdict": "ok",
+  "asr": "East."
+ },
+ "eighth": {
+  "verdict": "ok",
+  "asr": "8th."
+ },
+ "elder": {
+  "verdict": "ok",
+  "asr": "Elder"
+ },
+ "email": {
+  "verdict": "ok",
+  "asr": "e-mail"
+ },
+ "europe": {
+  "verdict": "ok",
+  "asr": "Europe"
+ },
+ "every": {
+  "verdict": "ok",
+  "asr": "Every"
+ },
+ "exciting": {
+  "verdict": "ok",
+  "asr": "Exciting."
+ },
+ "famous": {
+  "verdict": "ok",
+  "asr": "Famous"
+ },
+ "fifteenth": {
+  "verdict": "ok",
+  "asr": "15th"
+ },
+ "france": {
+  "verdict": "ok",
+  "asr": "France"
+ },
+ "french": {
+  "verdict": "ok",
+  "asr": "French"
+ },
+ "grow": {
+  "verdict": "ok",
+  "asr": "Grow"
+ },
+ "harmful": {
+  "verdict": "ok",
+  "asr": "Harmful."
+ },
+ "harvest": {
+  "verdict": "ok",
+  "asr": "Harvest"
+ },
+ "heavy": {
+  "verdict": "ok",
+  "asr": "Heavy"
+ },
+ "helper": {
+  "verdict": "ok",
+  "asr": "helper"
+ },
+ "helpful": {
+  "verdict": "ok",
+  "asr": "Helpful."
+ },
+ "here": {
+  "verdict": "ok",
+  "asr": "Here."
+ },
+ "high speed train": {
+  "verdict": "ok",
+  "asr": "High speed train"
+ },
+ "hill": {
+  "verdict": "ok",
+  "asr": "Hill"
+ },
+ "history": {
+  "verdict": "ok",
+  "asr": "history"
+ },
+ "hit": {
+  "verdict": "ok",
+  "asr": "Hit."
+ },
+ "hometown": {
+  "verdict": "ok",
+  "asr": "hometown"
+ },
+ "hour": {
+  "verdict": "ok",
+  "asr": "hour"
+ },
+ "ice hockey": {
+  "verdict": "ok",
+  "asr": "Ice hockey"
+ },
+ "important": {
+  "verdict": "ok",
+  "asr": "important"
+ },
+ "india": {
+  "verdict": "ok",
+  "asr": "India"
+ },
+ "italy": {
+  "verdict": "ok",
+  "asr": "Italy"
+ },
+ "journey": {
+  "verdict": "ok",
+  "asr": "Journey"
+ },
+ "keep": {
+  "verdict": "ok",
+  "asr": "Keep."
+ },
+ "leave": {
+  "verdict": "ok",
+  "asr": "Leave."
+ },
+ "lesson": {
+  "verdict": "ok",
+  "asr": "lesson"
+ },
+ "life": {
+  "verdict": "ok",
+  "asr": "life"
+ },
+ "london": {
+  "verdict": "ok",
+  "asr": "London"
+ },
+ "map": {
+  "verdict": "ok",
+  "asr": "Map"
+ },
+ "maths": {
+  "verdict": "ok",
+  "asr": "Maths"
+ },
+ "medal": {
+  "verdict": "ok",
+  "asr": "Metal"
+ },
+ "mid autumn festival": {
+  "verdict": "ok",
+  "asr": "Mid-Autumn Festival"
+ },
+ "middle": {
+  "verdict": "ok",
+  "asr": "middle"
+ },
+ "month": {
+  "verdict": "ok",
+  "asr": "month"
+ },
+ "moon": {
+  "verdict": "ok",
+  "asr": "Moon"
+ },
+ "more than": {
+  "verdict": "ok",
+  "asr": "More than."
+ },
+ "mostly": {
+  "verdict": "ok",
+  "asr": "Mostly."
+ },
+ "much": {
+  "verdict": "ok",
+  "asr": "Much."
+ },
+ "music": {
+  "verdict": "ok",
+  "asr": "Music"
+ },
+ "myself": {
+  "verdict": "ok",
+  "asr": "Myself."
+ },
+ "national": {
+  "verdict": "ok",
+  "asr": "National"
+ },
+ "never": {
+  "verdict": "ok",
+  "asr": "Never"
+ },
+ "new delhi": {
+  "verdict": "ok",
+  "asr": "New Delhi"
+ },
+ "new york": {
+  "verdict": "ok",
+  "asr": "New York"
+ },
+ "news": {
+  "verdict": "ok",
+  "asr": "News"
+ },
+ "ninth": {
+  "verdict": "ok",
+  "asr": "9th"
+ },
+ "north": {
+  "verdict": "ok",
+  "asr": "North"
+ },
+ "north america": {
+  "verdict": "ok",
+  "asr": "North America"
+ },
+ "olympics": {
+  "verdict": "ok",
+  "asr": "Olympics"
+ },
+ "only": {
+  "verdict": "ok",
+  "asr": "Only."
+ },
+ "other": {
+  "verdict": "ok",
+  "asr": "Other."
+ },
+ "ourselves": {
+  "verdict": "ok",
+  "asr": "ourselves."
+ },
+ "over": {
+  "verdict": "ok",
+  "asr": "over"
+ },
+ "p m": {
+  "verdict": "ok",
+  "asr": "PM"
+ },
+ "paris": {
+  "verdict": "ok",
+  "asr": "Paris"
+ },
+ "pe": {
+  "verdict": "ok",
+  "asr": "PE"
+ },
+ "pick": {
+  "verdict": "ok",
+  "asr": "Pick."
+ },
+ "pigsy": {
+  "verdict": "ok",
+  "asr": "Pigsy"
+ },
+ "place": {
+  "verdict": "ok",
+  "asr": "Place."
+ },
+ "plan": {
+  "verdict": "ok",
+  "asr": "plan"
+ },
+ "popular": {
+  "verdict": "ok",
+  "asr": "popular"
+ },
+ "poster": {
+  "verdict": "ok",
+  "asr": "Poster"
+ },
+ "practice": {
+  "verdict": "ok",
+  "asr": "Practice."
+ },
+ "public": {
+  "verdict": "ok",
+  "asr": "public"
+ },
+ "quiet": {
+  "verdict": "ok",
+  "asr": "Quiet."
+ },
+ "really": {
+  "verdict": "ok",
+  "asr": "Really?"
+ },
+ "recyclable": {
+  "verdict": "ok",
+  "asr": "recyclable"
+ },
+ "report": {
+  "verdict": "ok",
+  "asr": "report."
+ },
+ "ride": {
+  "verdict": "ok",
+  "asr": "Ride"
+ },
+ "river thames": {
+  "verdict": "ok",
+  "asr": "River Thames"
+ },
+ "rome": {
+  "verdict": "ok",
+  "asr": "Rome"
+ },
+ "rooster": {
+  "verdict": "ok",
+  "asr": "Rooster"
+ },
+ "rubbish": {
+  "verdict": "ok",
+  "asr": "Rubbish"
+ },
+ "rugby": {
+  "verdict": "ok",
+  "asr": "Rugby"
+ },
+ "say": {
+  "verdict": "ok",
+  "asr": "Say"
+ },
+ "service": {
+  "verdict": "ok",
+  "asr": "service"
+ },
+ "set": {
+  "verdict": "ok",
+  "asr": "Set"
+ },
+ "single": {
+  "verdict": "ok",
+  "asr": "single"
+ },
+ "skiing": {
+  "verdict": "ok",
+  "asr": "Skiing"
+ },
+ "sky wheel": {
+  "verdict": "ok",
+  "asr": "Skywheel"
+ },
+ "slow": {
+  "verdict": "ok",
+  "asr": "slow"
+ },
+ "solar term": {
+  "verdict": "ok",
+  "asr": "Solar term"
+ },
+ "some": {
+  "verdict": "ok",
+  "asr": "Some"
+ },
+ "something": {
+  "verdict": "ok",
+  "asr": "Something."
+ },
+ "sort": {
+  "verdict": "ok",
+  "asr": "Sort"
+ },
+ "south": {
+  "verdict": "ok",
+  "asr": "South"
+ },
+ "speak": {
+  "verdict": "ok",
+  "asr": "Speak."
+ },
+ "stay": {
+  "verdict": "ok",
+  "asr": "Stay."
+ },
+ "store up": {
+  "verdict": "ok",
+  "asr": "Store up."
+ },
+ "subject": {
+  "verdict": "ok",
+  "asr": "Subject"
+ },
+ "sure": {
+  "verdict": "ok",
+  "asr": "Sure."
+ },
+ "taj mahal": {
+  "verdict": "ok",
+  "asr": "Taj Mahal"
+ },
+ "take": {
+  "verdict": "ok",
+  "asr": "Take"
+ },
+ "take out": {
+  "verdict": "ok",
+  "asr": "Takeout."
+ },
+ "taxi": {
+  "verdict": "ok",
+  "asr": "Taxi"
+ },
+ "team": {
+  "verdict": "ok",
+  "asr": "Team"
+ },
+ "tennis": {
+  "verdict": "ok",
+  "asr": "Tennis"
+ },
+ "their": {
+  "verdict": "ok",
+  "asr": "There."
+ },
+ "tomb": {
+  "verdict": "suspect",
+  "asr": "2"
+ },
+ "tomb sweeping day": {
+  "verdict": "ok",
+  "asr": "Tomb Sweeping Day"
+ },
+ "top": {
+  "verdict": "ok",
+  "asr": "Top"
+ },
+ "tower": {
+  "verdict": "ok",
+  "asr": "Tower"
+ },
+ "traditional": {
+  "verdict": "ok",
+  "asr": "traditional"
+ },
+ "train": {
+  "verdict": "ok",
+  "asr": "Train"
+ },
+ "trip": {
+  "verdict": "ok",
+  "asr": "trip"
+ },
+ "uk": {
+  "verdict": "ok",
+  "asr": "UK"
+ },
+ "un": {
+  "verdict": "ok",
+  "asr": "UN"
+ },
+ "us": {
+  "verdict": "ok",
+  "asr": "Us."
+ },
+ "usually": {
+  "verdict": "ok",
+  "asr": "Usually"
+ },
+ "vegetable": {
+  "verdict": "ok",
+  "asr": "vegetable"
+ },
+ "venice": {
+  "verdict": "ok",
+  "asr": "Venice"
+ },
+ "view": {
+  "verdict": "ok",
+  "asr": "View"
+ },
+ "wall": {
+  "verdict": "ok",
+  "asr": "wall"
+ },
+ "waste": {
+  "verdict": "ok",
+  "asr": "waist"
+ },
+ "west": {
+  "verdict": "ok",
+  "asr": "West"
+ },
+ "wheel": {
+  "verdict": "ok",
+  "asr": "Wheel"
+ },
+ "which": {
+  "verdict": "ok",
+  "asr": "Which"
+ },
+ "will": {
+  "verdict": "ok",
+  "asr": "Will"
+ },
+ "wonder": {
+  "verdict": "ok",
+  "asr": "Wonder"
+ },
+ "work": {
+  "verdict": "ok",
+  "asr": "Work."
+ },
+ "address": {
+  "verdict": "ok",
+  "asr": "address"
+ },
+ "afraid": {
+  "verdict": "ok",
+  "asr": "Afraid."
+ },
+ "ago": {
+  "verdict": "ok",
+  "asr": "Ego."
+ },
+ "airport": {
+  "verdict": "ok",
+  "asr": "Airport"
+ },
+ "aloud": {
+  "verdict": "ok",
+  "asr": "allowed"
+ },
+ "astronaut": {
+  "verdict": "ok",
+  "asr": "astronaut"
+ },
+ "away": {
+  "verdict": "ok",
+  "asr": "Away."
+ },
+ "back": {
+  "verdict": "ok",
+  "asr": "Back."
+ },
+ "balance": {
+  "verdict": "ok",
+  "asr": "Balance."
+ },
+ "be interested in": {
+  "verdict": "suspect",
+  "asr": "The Interested In"
+ },
+ "bean": {
+  "verdict": "ok",
+  "asr": "Bean"
+ },
+ "begin": {
+  "verdict": "ok",
+  "asr": "Begin."
+ },
+ "beijing roast duck": {
+  "verdict": "ok",
+  "asr": "Beijing Roast Duck"
+ },
+ "bell and drum towers": {
+  "verdict": "ok",
+  "asr": "Bell and Drum Towers"
+ },
+ "bird s eye view": {
+  "verdict": "ok",
+  "asr": "bird's eye view"
+ },
+ "bird s nest": {
+  "verdict": "ok",
+  "asr": "Birds Nest"
+ },
+ "born": {
+  "verdict": "ok",
+  "asr": "Born."
+ },
+ "break": {
+  "verdict": "ok",
+  "asr": "Break."
+ },
+ "bring": {
+  "verdict": "ok",
+  "asr": "bring"
+ },
+ "cabbage": {
+  "verdict": "ok",
+  "asr": "cabbage"
+ },
+ "carry": {
+  "verdict": "ok",
+  "asr": "Carrie"
+ },
+ "central axis": {
+  "verdict": "ok",
+  "asr": "Central Axis"
+ },
+ "ceremony": {
+  "verdict": "ok",
+  "asr": "ceremony"
+ },
+ "chair": {
+  "verdict": "ok",
+  "asr": "Chair"
+ },
+ "check": {
+  "verdict": "ok",
+  "asr": "Check"
+ },
+ "choose": {
+  "verdict": "ok",
+  "asr": "Choose."
+ },
+ "close": {
+  "verdict": "ok",
+  "asr": "Close."
+ },
+ "colourful": {
+  "verdict": "ok",
+  "asr": "Colorful."
+ },
+ "come from": {
+  "verdict": "ok",
+  "asr": "come from"
+ },
+ "come out": {
+  "verdict": "ok",
+  "asr": "Come out."
+ },
+ "come true": {
+  "verdict": "ok",
+  "asr": "Come true."
+ },
+ "comfortable": {
+  "verdict": "ok",
+  "asr": "comfortable"
+ },
+ "computer": {
+  "verdict": "ok",
+  "asr": "computer"
+ },
+ "deal with": {
+  "verdict": "ok",
+  "asr": "Deal with."
+ },
+ "decide": {
+  "verdict": "ok",
+  "asr": "Decide."
+ },
+ "each": {
+  "verdict": "ok",
+  "asr": "each."
+ },
+ "else": {
+  "verdict": "ok",
+  "asr": "Else."
+ },
+ "end": {
+  "verdict": "ok",
+  "asr": "End"
+ },
+ "exercise": {
+  "verdict": "ok",
+  "asr": "Exercise."
+ },
+ "fall over": {
+  "verdict": "ok",
+  "asr": "Fall over."
+ },
+ "farmer": {
+  "verdict": "ok",
+  "asr": "Farmer"
+ },
+ "flea market": {
+  "verdict": "ok",
+  "asr": "flea market"
+ },
+ "foot": {
+  "verdict": "ok",
+  "asr": "Foot"
+ },
+ "forget": {
+  "verdict": "ok",
+  "asr": "Forget."
+ },
+ "free": {
+  "verdict": "ok",
+  "asr": "Free"
+ },
+ "from then on": {
+  "verdict": "ok",
+  "asr": "From then on"
+ },
+ "future": {
+  "verdict": "ok",
+  "asr": "future"
+ },
+ "gate": {
+  "verdict": "ok",
+  "asr": "Gate"
+ },
+ "give": {
+  "verdict": "ok",
+  "asr": "give"
+ },
+ "give up": {
+  "verdict": "ok",
+  "asr": "Give up."
+ },
+ "go over": {
+  "verdict": "ok",
+  "asr": "Go over."
+ },
+ "go well with": {
+  "verdict": "ok",
+  "asr": "Go well with."
+ },
+ "goods": {
+  "verdict": "ok",
+  "asr": "goods"
+ },
+ "grass": {
+  "verdict": "ok",
+  "asr": "grass"
+ },
+ "ground": {
+  "verdict": "ok",
+  "asr": "ground"
+ },
+ "growth": {
+  "verdict": "ok",
+  "asr": "growth"
+ },
+ "happen": {
+  "verdict": "ok",
+  "asr": "Happen."
+ },
+ "hold": {
+  "verdict": "ok",
+  "asr": "Hold."
+ },
+ "honour": {
+  "verdict": "ok",
+  "asr": "Honor"
+ },
+ "hot pot": {
+  "verdict": "ok",
+  "asr": "Hot Pot"
+ },
+ "house": {
+  "verdict": "ok",
+  "asr": "House."
+ },
+ "hybrid rice": {
+  "verdict": "ok",
+  "asr": "Hybrid Rice"
+ },
+ "in short": {
+  "verdict": "ok",
+  "asr": "In short"
+ },
+ "international": {
+  "verdict": "ok",
+  "asr": "International"
+ },
+ "invent": {
+  "verdict": "ok",
+  "asr": "invent"
+ },
+ "its": {
+  "verdict": "ok",
+  "asr": "It's"
+ },
+ "job": {
+  "verdict": "ok",
+  "asr": "job"
+ },
+ "launch": {
+  "verdict": "ok",
+  "asr": "Launch"
+ },
+ "line": {
+  "verdict": "ok",
+  "asr": "line"
+ },
+ "list": {
+  "verdict": "ok",
+  "asr": "list"
+ },
+ "little by little": {
+  "verdict": "ok",
+  "asr": "Little by little."
+ },
+ "living room": {
+  "verdict": "ok",
+  "asr": "living room"
+ },
+ "medicine": {
+  "verdict": "ok",
+  "asr": "Medicine"
+ },
+ "mess": {
+  "verdict": "ok",
+  "asr": "Mess"
+ },
+ "method": {
+  "verdict": "ok",
+  "asr": "Method"
+ },
+ "minute": {
+  "verdict": "ok",
+  "asr": "minute"
+ },
+ "modern": {
+  "verdict": "ok",
+  "asr": "Modern"
+ },
+ "mother s day": {
+  "verdict": "ok",
+  "asr": "Mother's Day."
+ },
+ "ms": {
+  "verdict": "ok",
+  "asr": "MS"
+ },
+ "northern": {
+  "verdict": "ok",
+  "asr": "Northern"
+ },
+ "notice": {
+  "verdict": "ok",
+  "asr": "Notice"
+ },
+ "off": {
+  "verdict": "ok",
+  "asr": "Off."
+ },
+ "once": {
+  "verdict": "ok",
+  "asr": "once"
+ },
+ "online": {
+  "verdict": "ok",
+  "asr": "online"
+ },
+ "output": {
+  "verdict": "ok",
+  "asr": "output."
+ },
+ "own": {
+  "verdict": "ok",
+  "asr": "Own."
+ },
+ "pair": {
+  "verdict": "ok",
+  "asr": "pair"
+ },
+ "palace": {
+  "verdict": "ok",
+  "asr": "Palace"
+ },
+ "paper": {
+  "verdict": "ok",
+  "asr": "paper"
+ },
+ "part": {
+  "verdict": "ok",
+  "asr": "part"
+ },
+ "pay": {
+  "verdict": "ok",
+  "asr": "Pay."
+ },
+ "peach": {
+  "verdict": "ok",
+  "asr": "Peach."
+ },
+ "pear": {
+  "verdict": "ok",
+  "asr": "pair"
+ },
+ "phone": {
+  "verdict": "ok",
+  "asr": "Phone"
+ },
+ "picture": {
+  "verdict": "ok",
+  "asr": "picture"
+ },
+ "pilot": {
+  "verdict": "ok",
+  "asr": "Pilot"
+ },
+ "pod": {
+  "verdict": "ok",
+  "asr": "Pod."
+ },
+ "print": {
+  "verdict": "ok",
+  "asr": "Print"
+ },
+ "protect": {
+  "verdict": "ok",
+  "asr": "Protect."
+ },
+ "put up": {
+  "verdict": "ok",
+  "asr": "Put up."
+ },
+ "quite a few": {
+  "verdict": "ok",
+  "asr": "Quite a few."
+ },
+ "recycle": {
+  "verdict": "ok",
+  "asr": "recycle"
+ },
+ "research": {
+  "verdict": "ok",
+  "asr": "Research"
+ },
+ "rocket": {
+  "verdict": "ok",
+  "asr": "Rocket"
+ },
+ "root": {
+  "verdict": "ok",
+  "asr": "root"
+ },
+ "scientist": {
+  "verdict": "ok",
+  "asr": "scientist"
+ },
+ "seed": {
+  "verdict": "ok",
+  "asr": "Seed"
+ },
+ "sell": {
+  "verdict": "ok",
+  "asr": "Cell"
+ },
+ "shape": {
+  "verdict": "ok",
+  "asr": "shape"
+ },
+ "shoe": {
+  "verdict": "ok",
+  "asr": "Shoe"
+ },
+ "sick": {
+  "verdict": "ok",
+  "asr": "Sick."
+ },
+ "size": {
+  "verdict": "ok",
+  "asr": "size"
+ },
+ "soil": {
+  "verdict": "ok",
+  "asr": "Soil"
+ },
+ "solve": {
+  "verdict": "ok",
+  "asr": "solve"
+ },
+ "song": {
+  "verdict": "ok",
+  "asr": "Song"
+ },
+ "southern": {
+  "verdict": "ok",
+  "asr": "Southern"
+ },
+ "spaceship": {
+  "verdict": "ok",
+  "asr": "Spaceship"
+ },
+ "square": {
+  "verdict": "ok",
+  "asr": "square"
+ },
+ "stem": {
+  "verdict": "ok",
+  "asr": "stem"
+ },
+ "step on": {
+  "verdict": "ok",
+  "asr": "Step on."
+ },
+ "stick": {
+  "verdict": "ok",
+  "asr": "Stick."
+ },
+ "subway": {
+  "verdict": "ok",
+  "asr": "Subway"
+ },
+ "sunlight": {
+  "verdict": "ok",
+  "asr": "sunlight"
+ },
+ "table": {
+  "verdict": "ok",
+  "asr": "Table."
+ },
+ "take away": {
+  "verdict": "ok",
+  "asr": "Take away."
+ },
+ "take in": {
+  "verdict": "ok",
+  "asr": "Take in."
+ },
+ "take lesson": {
+  "verdict": "ok",
+  "asr": "Take lesson."
+ },
+ "teachers day": {
+  "verdict": "ok",
+  "asr": "Teachers Day"
+ },
+ "the medal of the republic": {
+  "verdict": "ok",
+  "asr": "The Medal of the Republic"
+ },
+ "the palace museum": {
+  "verdict": "ok",
+  "asr": "The Palace Museum"
+ },
+ "the summer palace": {
+  "verdict": "ok",
+  "asr": "The Summer Palace"
+ },
+ "thick": {
+  "verdict": "ok",
+  "asr": "Thick."
+ },
+ "tian anmen square complex": {
+  "verdict": "ok",
+  "asr": "Tiananmen Square Complex"
+ },
+ "toy": {
+  "verdict": "ok",
+  "asr": "Toy"
+ },
+ "treasure": {
+  "verdict": "ok",
+  "asr": "Treasure"
+ },
+ "try on": {
+  "verdict": "ok",
+  "asr": "Try on."
+ },
+ "wash away": {
+  "verdict": "ok",
+  "asr": "Wash away."
+ },
+ "well kept": {
+  "verdict": "ok",
+  "asr": "Well kept."
+ },
+ "well known": {
+  "verdict": "ok",
+  "asr": "Well known."
+ },
+ "wet": {
+  "verdict": "ok",
+  "asr": "Wet"
+ },
+ "white": {
+  "verdict": "ok",
+  "asr": "White"
+ },
+ "whose": {
+  "verdict": "ok",
+  "asr": "Who's?"
+ },
+ "wind": {
+  "verdict": "ok",
+  "asr": "wind"
+ },
+ "window": {
+  "verdict": "ok",
+  "asr": "window"
+ },
+ "wood": {
+  "verdict": "ok",
+  "asr": "Wood"
+ },
+ "wooden": {
+  "verdict": "ok",
+  "asr": "Wooden"
+ },
+ "word": {
+  "verdict": "ok",
+  "asr": "Word"
+ },
+ "worker": {
+  "verdict": "ok",
+  "asr": "worker"
+ },
+ "writer": {
+  "verdict": "ok",
+  "asr": "writer"
+ },
+ "yesterday": {
+  "verdict": "ok",
+  "asr": "Yesterday."
+ },
+ "young": {
+  "verdict": "ok",
+  "asr": "Young"
+ },
+ "a pair of": {
+  "verdict": "ok",
+  "asr": "A pair of"
+ },
+ "advice": {
+  "verdict": "ok",
+  "asr": "Advice"
+ },
+ "anytime": {
+  "verdict": "ok",
+  "asr": "Anytime."
+ },
+ "anywhere": {
+  "verdict": "ok",
+  "asr": "Anywhere."
+ },
+ "as before": {
+  "verdict": "ok",
+  "asr": "as before."
+ },
+ "baby": {
+  "verdict": "ok",
+  "asr": "Baby"
+ },
+ "be named after": {
+  "verdict": "ok",
+  "asr": "Be named after."
+ },
+ "beach": {
+  "verdict": "ok",
+  "asr": "Beach"
+ },
+ "beidou navigation satellite system": {
+  "verdict": "suspect",
+  "asr": "Beto Navigation Satellite System"
+ },
+ "blow": {
+  "verdict": "suspect",
+  "asr": "Hello"
+ },
+ "body": {
+  "verdict": "ok",
+  "asr": "body"
+ },
+ "bowl": {
+  "verdict": "ok",
+  "asr": "Bowl."
+ },
+ "build": {
+  "verdict": "ok",
+  "asr": "build"
+ },
+ "candle": {
+  "verdict": "ok",
+  "asr": "Candle"
+ },
+ "change": {
+  "verdict": "ok",
+  "asr": "Change"
+ },
+ "chick": {
+  "verdict": "ok",
+  "asr": "Chick."
+ },
+ "china science and technology museum": {
+  "verdict": "ok",
+  "asr": "China Science and Technology Museum"
+ },
+ "collect": {
+  "verdict": "ok",
+  "asr": "Collect."
+ },
+ "collection": {
+  "verdict": "ok",
+  "asr": "Collection"
+ },
+ "communication": {
+  "verdict": "ok",
+  "asr": "Communication"
+ },
+ "connect": {
+  "verdict": "ok",
+  "asr": "Connect"
+ },
+ "cover": {
+  "verdict": "ok",
+  "asr": "cover"
+ },
+ "cup": {
+  "verdict": "ok",
+  "asr": "Cup"
+ },
+ "cut down on": {
+  "verdict": "ok",
+  "asr": "Cut down on."
+ },
+ "danger": {
+  "verdict": "ok",
+  "asr": "Danger"
+ },
+ "daytime": {
+  "verdict": "ok",
+  "asr": "Daytime"
+ },
+ "denmark": {
+  "verdict": "ok",
+  "asr": "Denmark"
+ },
+ "develop": {
+  "verdict": "ok",
+  "asr": "Develop"
+ },
+ "dragon": {
+  "verdict": "ok",
+  "asr": "Dragon"
+ },
+ "dress": {
+  "verdict": "ok",
+  "asr": "dress"
+ },
+ "during": {
+  "verdict": "ok",
+  "asr": "during"
+ },
+ "earth": {
+  "verdict": "ok",
+  "asr": "Earth"
+ },
+ "education": {
+  "verdict": "ok",
+  "asr": "Education"
+ },
+ "educator": {
+  "verdict": "ok",
+  "asr": "Educator"
+ },
+ "environment": {
+  "verdict": "ok",
+  "asr": "environment"
+ },
+ "even": {
+  "verdict": "ok",
+  "asr": "Even"
+ },
+ "exit": {
+  "verdict": "ok",
+  "asr": "Exit."
+ },
+ "experiment": {
+  "verdict": "ok",
+  "asr": "experiment"
+ },
+ "fall back": {
+  "verdict": "ok",
+  "asr": "Fall back."
+ },
+ "far from": {
+  "verdict": "ok",
+  "asr": "far from"
+ },
+ "finally": {
+  "verdict": "ok",
+  "asr": "Finally"
+ },
+ "find out": {
+  "verdict": "ok",
+  "asr": "Find out."
+ },
+ "finish": {
+  "verdict": "ok",
+  "asr": "Finish"
+ },
+ "finland": {
+  "verdict": "ok",
+  "asr": "Finland"
+ },
+ "fire": {
+  "verdict": "ok",
+  "asr": "Fire"
+ },
+ "firefighter": {
+  "verdict": "ok",
+  "asr": "Firefighter"
+ },
+ "follow": {
+  "verdict": "ok",
+  "asr": "Follow"
+ },
+ "for example": {
+  "verdict": "ok",
+  "asr": "For example"
+ },
+ "friendly": {
+  "verdict": "ok",
+  "asr": "friendly"
+ },
+ "friendship": {
+  "verdict": "ok",
+  "asr": "friendship"
+ },
+ "germany": {
+  "verdict": "ok",
+  "asr": "Germany"
+ },
+ "glow": {
+  "verdict": "ok",
+  "asr": "Glow"
+ },
+ "go fishing": {
+  "verdict": "ok",
+  "asr": "Go Fishing!"
+ },
+ "go into service": {
+  "verdict": "ok",
+  "asr": "Go into service."
+ },
+ "goat": {
+  "verdict": "suspect",
+  "asr": "Goate."
+ },
+ "head": {
+  "verdict": "ok",
+  "asr": "head"
+ },
+ "health": {
+  "verdict": "ok",
+  "asr": "Health"
+ },
+ "heat": {
+  "verdict": "ok",
+  "asr": "Heat."
+ },
+ "helmet": {
+  "verdict": "ok",
+  "asr": "helmet"
+ },
+ "hospital": {
+  "verdict": "ok",
+  "asr": "hospital"
+ },
+ "in need": {
+  "verdict": "ok",
+  "asr": "in need."
+ },
+ "in the past": {
+  "verdict": "ok",
+  "asr": "In the past"
+ },
+ "invention": {
+  "verdict": "ok",
+  "asr": "invention"
+ },
+ "inventor": {
+  "verdict": "ok",
+  "asr": "Inventor"
+ },
+ "keep away": {
+  "verdict": "ok",
+  "asr": "Keep away."
+ },
+ "keep in touch": {
+  "verdict": "ok",
+  "asr": "Keep in touch."
+ },
+ "knowledge": {
+  "verdict": "ok",
+  "asr": "knowledge"
+ },
+ "lift": {
+  "verdict": "ok",
+  "asr": "Lift"
+ },
+ "light bulb": {
+  "verdict": "ok",
+  "asr": "Light bulb"
+ },
+ "lose": {
+  "verdict": "ok",
+  "asr": "lose"
+ },
+ "machine": {
+  "verdict": "ok",
+  "asr": "machine"
+ },
+ "make use of": {
+  "verdict": "ok",
+  "asr": "Make use of"
+ },
+ "march of the volunteers": {
+  "verdict": "ok",
+  "asr": "March of the Volunteers"
+ },
+ "mask": {
+  "verdict": "ok",
+  "asr": "Mask"
+ },
+ "meaning": {
+  "verdict": "ok",
+  "asr": "meaning"
+ },
+ "meaningful": {
+  "verdict": "ok",
+  "asr": "Meaningful."
+ },
+ "million": {
+  "verdict": "ok",
+  "asr": "million"
+ },
+ "movable type printing": {
+  "verdict": "ok",
+  "asr": "Moveable type printing"
+ },
+ "move": {
+  "verdict": "ok",
+  "asr": "move"
+ },
+ "musician": {
+  "verdict": "ok",
+  "asr": "musician"
+ },
+ "national anthem": {
+  "verdict": "ok",
+  "asr": "National Anthem."
+ },
+ "national library of china": {
+  "verdict": "ok",
+  "asr": "National Library of China"
+ },
+ "northeast": {
+  "verdict": "ok",
+  "asr": "Northeast"
+ },
+ "on foot": {
+  "verdict": "ok",
+  "asr": "on foot."
+ },
+ "or": {
+  "verdict": "ok",
+  "asr": "or"
+ },
+ "ottawa": {
+  "verdict": "ok",
+  "asr": "Ottawa"
+ },
+ "outdoors": {
+  "verdict": "ok",
+  "asr": "Outdoors."
+ },
+ "ox": {
+  "verdict": "ok",
+  "asr": "Ox."
+ },
+ "paper cutting": {
+  "verdict": "ok",
+  "asr": "Paper cutting"
+ },
+ "person": {
+  "verdict": "ok",
+  "asr": "Person"
+ },
+ "platform": {
+  "verdict": "ok",
+  "asr": "Platform"
+ },
+ "poet": {
+  "verdict": "ok",
+  "asr": "Poet"
+ },
+ "police": {
+  "verdict": "ok",
+  "asr": "Police."
+ },
+ "polio": {
+  "verdict": "ok",
+  "asr": "Polio"
+ },
+ "put out": {
+  "verdict": "ok",
+  "asr": "Put out."
+ },
+ "race": {
+  "verdict": "ok",
+  "asr": "race"
+ },
+ "railway": {
+  "verdict": "ok",
+  "asr": "Railway"
+ },
+ "rat": {
+  "verdict": "ok",
+  "asr": "Rat."
+ },
+ "reach": {
+  "verdict": "ok",
+  "asr": "Reach."
+ },
+ "reader": {
+  "verdict": "ok",
+  "asr": "Reader"
+ },
+ "reason": {
+  "verdict": "ok",
+  "asr": "reason"
+ },
+ "recite": {
+  "verdict": "ok",
+  "asr": "Recite."
+ },
+ "reuse": {
+  "verdict": "ok",
+  "asr": "reuse"
+ },
+ "right after": {
+  "verdict": "ok",
+  "asr": "Right after."
+ },
+ "right away": {
+  "verdict": "ok",
+  "asr": "right away."
+ },
+ "role model": {
+  "verdict": "ok",
+  "asr": "Role model"
+ },
+ "rule": {
+  "verdict": "ok",
+  "asr": "Rule."
+ },
+ "safety": {
+  "verdict": "ok",
+  "asr": "Safety"
+ },
+ "satellite": {
+  "verdict": "ok",
+  "asr": "satellite"
+ },
+ "save from": {
+  "verdict": "ok",
+  "asr": "Save from"
+ },
+ "secret": {
+  "verdict": "ok",
+  "asr": "secret"
+ },
+ "smart education of china": {
+  "verdict": "ok",
+  "asr": "Smart education of China"
+ },
+ "snake": {
+  "verdict": "ok",
+  "asr": "Snake"
+ },
+ "someone": {
+  "verdict": "ok",
+  "asr": "Someone."
+ },
+ "sometimes": {
+  "verdict": "ok",
+  "asr": "Sometimes"
+ },
+ "spacesuit": {
+  "verdict": "ok",
+  "asr": "Space suit."
+ },
+ "speech": {
+  "verdict": "ok",
+  "asr": "Speech"
+ },
+ "spread": {
+  "verdict": "ok",
+  "asr": "Spread."
+ },
+ "stamp": {
+  "verdict": "ok",
+  "asr": "Stamp"
+ },
+ "stomachache": {
+  "verdict": "ok",
+  "asr": "stomachache"
+ },
+ "stone": {
+  "verdict": "ok",
+  "asr": "Stone"
+ },
+ "stranger": {
+  "verdict": "ok",
+  "asr": "Stranger"
+ },
+ "sugar pill": {
+  "verdict": "ok",
+  "asr": "sugar pill"
+ },
+ "talk": {
+  "verdict": "ok",
+  "asr": "Talk."
+ },
+ "technology": {
+  "verdict": "ok",
+  "asr": "technology"
+ },
+ "think": {
+  "verdict": "ok",
+  "asr": "Think."
+ },
+ "those": {
+  "verdict": "ok",
+  "asr": "those"
+ },
+ "too much": {
+  "verdict": "ok",
+  "asr": "Too much."
+ },
+ "toronto": {
+  "verdict": "ok",
+  "asr": "Toronto"
+ },
+ "touch": {
+  "verdict": "ok",
+  "asr": "Touch."
+ },
+ "tradition": {
+  "verdict": "ok",
+  "asr": "tradition"
+ },
+ "turn into": {
+  "verdict": "ok",
+  "asr": "Turning to"
+ },
+ "uncomfortable": {
+  "verdict": "ok",
+  "asr": "Uncomfortable."
+ },
+ "uniform": {
+  "verdict": "ok",
+  "asr": "Uniform"
+ },
+ "university": {
+  "verdict": "ok",
+  "asr": "University"
+ },
+ "up to": {
+  "verdict": "ok",
+  "asr": "Up to"
+ },
+ "useless": {
+  "verdict": "ok",
+  "asr": "Useless"
+ },
+ "vaccine": {
+  "verdict": "ok",
+  "asr": "vaccine."
+ },
+ "vr": {
+  "verdict": "ok",
+  "asr": "VR"
+ },
+ "winner": {
+  "verdict": "ok",
+  "asr": "winner"
+ },
+ "wonderful": {
+  "verdict": "ok",
+  "asr": "Wonderful."
+ },
+ "worth": {
+  "verdict": "ok",
+  "asr": "Worth"
+ },
+ "wrong": {
+  "verdict": "ok",
+  "asr": "Wrong"
+ },
+ "zodiac": {
+  "verdict": "ok",
+  "asr": "Zodiac"
+ },
+ "active": {
+  "verdict": "ok",
+  "asr": "Active"
+ },
+ "activity": {
+  "verdict": "ok",
+  "asr": "activity"
+ },
+ "africa": {
+  "verdict": "ok",
+  "asr": "Africa"
+ },
+ "after school": {
+  "verdict": "ok",
+  "asr": "After school."
+ },
+ "all kinds of": {
+  "verdict": "ok",
+  "asr": "All kinds of"
+ },
+ "all over": {
+  "verdict": "ok",
+  "asr": "All over."
+ },
+ "along": {
+  "verdict": "ok",
+  "asr": "along."
+ },
+ "application": {
+  "verdict": "ok",
+  "asr": "Application"
+ },
+ "apply": {
+  "verdict": "ok",
+  "asr": "Apply."
+ },
+ "argentina": {
+  "verdict": "ok",
+  "asr": "Argentina"
+ },
+ "artist": {
+  "verdict": "ok",
+  "asr": "Artist"
+ },
+ "as": {
+  "verdict": "ok",
+  "asr": "as"
+ },
+ "australia": {
+  "verdict": "ok",
+  "asr": "Australia"
+ },
+ "bathroom": {
+  "verdict": "ok",
+  "asr": "Bathroom"
+ },
+ "be crazy about": {
+  "verdict": "ok",
+  "asr": "Be crazy about."
+ },
+ "bedroom": {
+  "verdict": "ok",
+  "asr": "bedroom"
+ },
+ "biology": {
+  "verdict": "ok",
+  "asr": "Biology"
+ },
+ "biscuit": {
+  "verdict": "ok",
+  "asr": "Biscuit"
+ },
+ "block": {
+  "verdict": "ok",
+  "asr": "Lock."
+ },
+ "blog": {
+  "verdict": "ok",
+  "asr": "Blog"
+ },
+ "bookcase": {
+  "verdict": "ok",
+  "asr": "Bookcase"
+ },
+ "bookshelf": {
+  "verdict": "ok",
+  "asr": "Bookshelf"
+ },
+ "bookshop": {
+  "verdict": "ok",
+  "asr": "Bookshop"
+ },
+ "both": {
+  "verdict": "ok",
+  "asr": "Both."
+ },
+ "bottle": {
+  "verdict": "ok",
+  "asr": "bottle"
+ },
+ "brazil": {
+  "verdict": "ok",
+  "asr": "Brazil"
+ },
+ "burn": {
+  "verdict": "ok",
+  "asr": "burn"
+ },
+ "caring": {
+  "verdict": "ok",
+  "asr": "Caring"
+ },
+ "case": {
+  "verdict": "ok",
+  "asr": "Case."
+ },
+ "central": {
+  "verdict": "ok",
+  "asr": "Central"
+ },
+ "chat": {
+  "verdict": "ok",
+  "asr": "chat"
+ },
+ "chemistry": {
+  "verdict": "ok",
+  "asr": "Chemistry"
+ },
+ "classmate": {
+  "verdict": "ok",
+  "asr": "Classmate"
+ },
+ "cleaning": {
+  "verdict": "ok",
+  "asr": "Cleaning."
+ },
+ "cloud": {
+  "verdict": "ok",
+  "asr": "Cloud"
+ },
+ "consider": {
+  "verdict": "ok",
+  "asr": "Consider"
+ },
+ "cooker": {
+  "verdict": "ok",
+  "asr": "Cooker"
+ },
+ "country": {
+  "verdict": "ok",
+  "asr": "country"
+ },
+ "crazy": {
+  "verdict": "ok",
+  "asr": "Crazy"
+ },
+ "cream": {
+  "verdict": "ok",
+  "asr": "Cream"
+ },
+ "creative": {
+  "verdict": "ok",
+  "asr": "creative"
+ },
+ "curious": {
+  "verdict": "ok",
+  "asr": "Curious"
+ },
+ "daughter": {
+  "verdict": "ok",
+  "asr": "Daughter"
+ },
+ "describe": {
+  "verdict": "ok",
+  "asr": "Describe."
+ },
+ "dictionary": {
+  "verdict": "ok",
+  "asr": "Dictionary"
+ },
+ "dining": {
+  "verdict": "ok",
+  "asr": "Dining"
+ },
+ "dining hall": {
+  "verdict": "ok",
+  "asr": "dining hall"
+ },
+ "disability": {
+  "verdict": "ok",
+  "asr": "disability"
+ },
+ "do the cleaning": {
+  "verdict": "ok",
+  "asr": "Do the cleaning."
+ },
+ "drama": {
+  "verdict": "ok",
+  "asr": "drama"
+ },
+ "dream": {
+  "verdict": "ok",
+  "asr": "dream"
+ },
+ "dumpling": {
+  "verdict": "ok",
+  "asr": "Dumpling"
+ },
+ "e pal": {
+  "verdict": "suspect",
+  "asr": "e-POW"
+ },
+ "each other": {
+  "verdict": "ok",
+  "asr": "Each other."
+ },
+ "easily": {
+  "verdict": "ok",
+  "asr": "easily."
+ },
+ "effort": {
+  "verdict": "ok",
+  "asr": "effort."
+ },
+ "either": {
+  "verdict": "ok",
+  "asr": "Either."
+ },
+ "energetic": {
+  "verdict": "ok",
+  "asr": "Energetic"
+ },
+ "engineer": {
+  "verdict": "ok",
+  "asr": "Engineer"
+ },
+ "england": {
+  "verdict": "ok",
+  "asr": "England"
+ },
+ "equipment": {
+  "verdict": "ok",
+  "asr": "equipment"
+ },
+ "especially": {
+  "verdict": "ok",
+  "asr": "Especially"
+ },
+ "every day": {
+  "verdict": "ok",
+  "asr": "Every day."
+ },
+ "excuse": {
+  "verdict": "ok",
+  "asr": "Excuse."
+ },
+ "fantastic": {
+  "verdict": "ok",
+  "asr": "Fantastic."
+ },
+ "festival": {
+  "verdict": "ok",
+  "asr": "Festival"
+ },
+ "field": {
+  "verdict": "ok",
+  "asr": "field"
+ },
+ "flat": {
+  "verdict": "ok",
+  "asr": "Flat."
+ },
+ "florida": {
+  "verdict": "ok",
+  "asr": "Florida"
+ },
+ "forward": {
+  "verdict": "ok",
+  "asr": "Forward."
+ },
+ "fresh": {
+  "verdict": "ok",
+  "asr": "Fresh"
+ },
+ "fridge": {
+  "verdict": "ok",
+  "asr": "fridge"
+ },
+ "furniture": {
+  "verdict": "ok",
+  "asr": "furniture"
+ },
+ "geography": {
+  "verdict": "ok",
+  "asr": "Geography"
+ },
+ "glasgow": {
+  "verdict": "ok",
+  "asr": "Glasgow."
+ },
+ "grade": {
+  "verdict": "ok",
+  "asr": "Grade"
+ },
+ "grandparent": {
+  "verdict": "ok",
+  "asr": "Grandparent"
+ },
+ "guinness book of world records": {
+  "verdict": "ok",
+  "asr": "Guinness Book of World Records"
+ },
+ "guitar": {
+  "verdict": "ok",
+  "asr": "Guitar"
+ },
+ "gym": {
+  "verdict": "ok",
+  "asr": "Jim"
+ },
+ "gymnastics": {
+  "verdict": "ok",
+  "asr": "Gymnastics"
+ },
+ "hall": {
+  "verdict": "ok",
+  "asr": "Hall"
+ },
+ "handsome": {
+  "verdict": "ok",
+  "asr": "Handsome."
+ },
+ "have a good time": {
+  "verdict": "ok",
+  "asr": "Have a good time."
+ },
+ "head teacher": {
+  "verdict": "ok",
+  "asr": "Head teacher"
+ },
+ "hers": {
+  "verdict": "ok",
+  "asr": "hers"
+ },
+ "himself": {
+  "verdict": "ok",
+  "asr": "himself."
+ },
+ "hope": {
+  "verdict": "ok",
+  "asr": "Hope."
+ },
+ "housework": {
+  "verdict": "ok",
+  "asr": "Housework"
+ },
+ "how many": {
+  "verdict": "ok",
+  "asr": "How many?"
+ },
+ "husband": {
+  "verdict": "ok",
+  "asr": "husband"
+ },
+ "ice skate": {
+  "verdict": "ok",
+  "asr": "Ice skate."
+ },
+ "ict": {
+  "verdict": "ok",
+  "asr": "ICT"
+ },
+ "information": {
+  "verdict": "ok",
+  "asr": "information"
+ },
+ "inside": {
+  "verdict": "ok",
+  "asr": "inside."
+ },
+ "instrument": {
+  "verdict": "ok",
+  "asr": "instrument"
+ },
+ "interested": {
+  "verdict": "ok",
+  "asr": "Interested."
+ },
+ "introduce": {
+  "verdict": "ok",
+  "asr": "Introduce."
+ },
+ "italian": {
+  "verdict": "ok",
+  "asr": "Italian"
+ },
+ "kenya": {
+  "verdict": "ok",
+  "asr": "Kenya"
+ },
+ "key": {
+  "verdict": "suspect",
+  "asr": "He"
+ },
+ "lab": {
+  "verdict": "ok",
+  "asr": "lab"
+ },
+ "language": {
+  "verdict": "ok",
+  "asr": "language"
+ },
+ "look forward to": {
+  "verdict": "ok",
+  "asr": "Look forward to"
+ },
+ "lots of": {
+  "verdict": "ok",
+  "asr": "Lots of"
+ },
+ "luckily": {
+  "verdict": "ok",
+  "asr": "Luckily"
+ },
+ "malawi": {
+  "verdict": "ok",
+  "asr": "Malawi"
+ },
+ "mall": {
+  "verdict": "ok",
+  "asr": "mall"
+ },
+ "manage": {
+  "verdict": "ok",
+  "asr": "Manage"
+ },
+ "member": {
+  "verdict": "ok",
+  "asr": "member"
+ },
+ "messy": {
+  "verdict": "ok",
+  "asr": "Messy"
+ },
+ "mine": {
+  "verdict": "ok",
+  "asr": "mine"
+ },
+ "more": {
+  "verdict": "ok",
+  "asr": "More."
+ },
+ "neighbourhood": {
+  "verdict": "ok",
+  "asr": "Neighborhood"
+ },
+ "noisy": {
+  "verdict": "ok",
+  "asr": "noisy"
+ },
+ "noon": {
+  "verdict": "ok",
+  "asr": "Noon"
+ },
+ "notebook": {
+  "verdict": "ok",
+  "asr": "Notebook"
+ },
+ "number": {
+  "verdict": "ok",
+  "asr": "number"
+ },
+ "of course": {
+  "verdict": "ok",
+  "asr": "Of course."
+ },
+ "office": {
+  "verdict": "ok",
+  "asr": "Office."
+ },
+ "ohio": {
+  "verdict": "ok",
+  "asr": "Ohio."
+ },
+ "olympic": {
+  "verdict": "ok",
+  "asr": "Olympic"
+ },
+ "on one s own": {
+  "verdict": "ok",
+  "asr": "on one's own."
+ },
+ "onto": {
+  "verdict": "suspect",
+  "asr": "Until..."
+ },
+ "opposite": {
+  "verdict": "ok",
+  "asr": "Opposite."
+ },
+ "ours": {
+  "verdict": "ok",
+  "asr": "Ours"
+ },
+ "outside": {
+  "verdict": "ok",
+  "asr": "outside."
+ },
+ "over there": {
+  "verdict": "ok",
+  "asr": "over there"
+ },
+ "patient": {
+  "verdict": "ok",
+  "asr": "patient"
+ },
+ "pencil case": {
+  "verdict": "ok",
+  "asr": "Pencil case"
+ },
+ "personality": {
+  "verdict": "ok",
+  "asr": "Personality"
+ },
+ "physics": {
+  "verdict": "ok",
+  "asr": "Physics"
+ },
+ "play chess": {
+  "verdict": "ok",
+  "asr": "Play chess"
+ },
+ "playing field": {
+  "verdict": "ok",
+  "asr": "playing field"
+ },
+ "pleased": {
+  "verdict": "ok",
+  "asr": "Please."
+ },
+ "poland": {
+  "verdict": "ok",
+  "asr": "Poland"
+ },
+ "police station": {
+  "verdict": "ok",
+  "asr": "Police Station"
+ },
+ "policeman": {
+  "verdict": "ok",
+  "asr": "Police men."
+ },
+ "post": {
+  "verdict": "ok",
+  "asr": "post"
+ },
+ "post office": {
+  "verdict": "ok",
+  "asr": "Post Office"
+ },
+ "practise": {
+  "verdict": "ok",
+  "asr": "Practice."
+ },
+ "preparation": {
+  "verdict": "ok",
+  "asr": "Preparation"
+ },
+ "prepare": {
+  "verdict": "ok",
+  "asr": "Prepare."
+ },
+ "pretty": {
+  "verdict": "ok",
+  "asr": "Pretty."
+ },
+ "quite": {
+  "verdict": "ok",
+  "asr": "Quite."
+ },
+ "ready": {
+  "verdict": "ok",
+  "asr": "Ready"
+ },
+ "record": {
+  "verdict": "ok",
+  "asr": "Record."
+ },
+ "relaxed": {
+  "verdict": "ok",
+  "asr": "Relaxed."
+ },
+ "road": {
+  "verdict": "ok",
+  "asr": "road"
+ },
+ "same": {
+  "verdict": "ok",
+  "asr": "Same"
+ },
+ "scotland": {
+  "verdict": "ok",
+  "asr": "Scotland"
+ },
+ "shower": {
+  "verdict": "ok",
+  "asr": "Shower"
+ },
+ "ski": {
+  "verdict": "ok",
+  "asr": "Ski"
+ },
+ "skill": {
+  "verdict": "ok",
+  "asr": "skill"
+ },
+ "snack": {
+  "verdict": "ok",
+  "asr": "Snack."
+ },
+ "sofa": {
+  "verdict": "ok",
+  "asr": "sofa"
+ },
+ "son": {
+  "verdict": "ok",
+  "asr": "Son"
+ },
+ "songwriter": {
+  "verdict": "ok",
+  "asr": "Songwriter"
+ },
+ "spend": {
+  "verdict": "ok",
+  "asr": "spend"
+ },
+ "station": {
+  "verdict": "ok",
+  "asr": "station"
+ },
+ "still": {
+  "verdict": "ok",
+  "asr": "Still"
+ },
+ "sweet": {
+  "verdict": "ok",
+  "asr": "Sweet."
+ },
+ "swimmer": {
+  "verdict": "ok",
+  "asr": "Swimmer"
+ },
+ "talent": {
+  "verdict": "ok",
+  "asr": "Talent"
+ },
+ "tape": {
+  "verdict": "ok",
+  "asr": "tape"
+ },
+ "teach": {
+  "verdict": "ok",
+  "asr": "Teach."
+ },
+ "teamwork": {
+  "verdict": "ok",
+  "asr": "Teamwork."
+ },
+ "textbook": {
+  "verdict": "ok",
+  "asr": "textbook"
+ },
+ "the olympic games": {
+  "verdict": "ok",
+  "asr": "The Olympic Games"
+ },
+ "theirs": {
+  "verdict": "ok",
+  "asr": "theirs"
+ },
+ "traditional chinese medicine": {
+  "verdict": "ok",
+  "asr": "Traditional Chinese medicine"
+ },
+ "trait": {
+  "verdict": "ok",
+  "asr": "Trait"
+ },
+ "twin": {
+  "verdict": "ok",
+  "asr": "twin"
+ },
+ "type": {
+  "verdict": "ok",
+  "asr": "Type"
+ },
+ "until": {
+  "verdict": "ok",
+  "asr": "Until..."
+ },
+ "usa": {
+  "verdict": "ok",
+  "asr": "USA"
+ },
+ "violin": {
+  "verdict": "ok",
+  "asr": "violin"
+ },
+ "voice": {
+  "verdict": "ok",
+  "asr": "voice"
+ },
+ "volunteer": {
+  "verdict": "ok",
+  "asr": "Volunteer"
+ },
+ "washing machine": {
+  "verdict": "ok",
+  "asr": "washing machine"
+ },
+ "weekday": {
+  "verdict": "ok",
+  "asr": "weekday"
+ },
+ "wife": {
+  "verdict": "ok",
+  "asr": "WIFE"
+ },
+ "yard": {
+  "verdict": "ok",
+  "asr": "yard"
+ },
+ "yours": {
+  "verdict": "ok",
+  "asr": "yours"
+ }
+}
