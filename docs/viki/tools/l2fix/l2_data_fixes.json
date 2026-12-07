@@ -1,0 +1,20 @@
+{
+  "_note": "L2 闸门命中的手工处置表。只放『改数据』类修正：假词形、百词斩机器造的形近词、拼错的短语。真词/真变形一律进 lexicon-extra，不在这里删。",
+  "form_drop_tokens": [
+    "educations", "rugbies", "badmintons", "dinings", "attentions", "literatures",
+    "excitements", "polioes", "northeasts", "wills", "indigoes", "calligraphies",
+    "pongs", "pigsies", "teamworks", "jiaozis"
+  ],
+  "form_fix": {
+    "bookshelfs": "bookshelves",
+    "oxes": "oxen"
+  },
+  "confusable_drop": [
+    "kungfu", "entree", "Bosten", "dotcom", "aval", "Kungurian", "brighthead",
+    "brimhead", "Jerica", "Ghast", "Christophany", "emodin", "losable", "hardwiring"
+  ],
+  "collocation_drop": ["wh"],
+  "confusable_text_fix": {
+    "kungfu tea": "kung fu tea"
+  }
+}

@@ -2533,7 +2533,6 @@
           "audio_uk": "media/BJ-3A/audio/can-uk.mp3",
           "audio_us": "media/BJ-3A/audio/can-us.mp3",
           "image": "media/BJ-3A/images/can.jpg",
-          "form": "cans::三单\ncould::过去式\ncanning::现在分词",
           "collocation": "I can swim::我会游泳\ncan you dance::你会跳舞吗",
           "confusable": "may::可以（问别人行不行、请求允许）"
         },
@@ -3862,7 +3861,7 @@
           "audio_uk": "media/BJ-3A/audio/purple-uk.mp3",
           "audio_us": "media/BJ-3A/audio/purple-us.mp3",
           "image": "media/BJ-3A/images/purple.jpg",
-          "form": "purpler::比较级\npurplest::最高级",
+          "form": "purplest::最高级",
           "collocation": "a purple flower::一朵紫色的花\npurple and pink::紫色和粉色",
           "confusable": "people::人们（开头像）"
         },
@@ -4146,7 +4145,6 @@
           "audio_uk": "media/BJ-3A/audio/indigo-uk.mp3",
           "audio_us": "media/BJ-3A/audio/indigo-us.mp3",
           "image": "media/BJ-3A/images/indigo.jpg",
-          "form": "indigoes::复数",
           "collocation": "indigo is a deep blue::靛青是很深的蓝\nindigo in a rainbow::彩虹里的靛色",
           "confusable": "index::索引（开头像）"
         },

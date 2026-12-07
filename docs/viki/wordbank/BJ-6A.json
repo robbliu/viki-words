@@ -40,7 +40,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/northeast-uk.mp3",
           "audio_us": "media/BJ-6A/audio/northeast-us.mp3",
-          "form": "northeasts::复数",
           "collocation": "in the northeast::在东北部\nnortheast China::中国东北",
           "confusable": "northeast::是东北，northwest 是西北"
         },
@@ -837,7 +836,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/advice-uk.mp3",
           "audio_us": "media/BJ-6A/audio/advice-us.mp3",
-          "form": "advices::复数",
           "collocation": "a piece of advice::一条建议\nask for advice::征求意见",
           "confusable": "advise::建议（advice 是名词，advise 是动词）"
         },
@@ -1713,7 +1711,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/worth-uk.mp3",
           "audio_us": "media/BJ-6A/audio/worth-us.mp3",
-          "form": "worther::比较级\nworthest::最高级",
           "collocation": "be worth reading::值得一读\nworth a try::值得一试",
           "confusable": "worthy::值得的（更正式）"
         },
@@ -2655,7 +2652,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/education-uk.mp3",
           "audio_us": "media/BJ-6A/audio/education-us.mp3",
-          "form": "educations::复数",
           "collocation": "get an education::受教育\ngood education::良好的教育",
           "confusable": "educate::教育（education 是名词）"
         },
@@ -2834,7 +2830,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/polio-uk.mp3",
           "audio_us": "media/BJ-6A/audio/polio-us.mp3",
-          "form": "polioes::复数",
           "collocation": "a polio vaccine::小儿麻痹疫苗\nfight polio::抗击小儿麻痹",
           "confusable": "disease::疾病（polio 是具体的一种病）"
         },
@@ -3164,7 +3159,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/knowledge-uk.mp3",
           "audio_us": "media/BJ-6A/audio/knowledge-us.mp3",
-          "form": "knowledges::复数",
           "collocation": "a lot of knowledge::很多知识\nknowledge of science::科学知识",
           "confusable": "know::知道（knowledge 是名词，不可数）"
         },
@@ -4079,7 +4073,7 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-6A/audio/ox-uk.mp3",
           "audio_us": "media/BJ-6A/audio/ox-us.mp3",
-          "form": "oxes::复数",
+          "form": "oxen::复数",
           "collocation": "a strong ox::一头壮牛\nthe year of the ox::牛年",
           "confusable": "cow::奶牛（ox 是干活的公牛）"
         },

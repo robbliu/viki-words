@@ -191,7 +191,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/pigsy-uk.mp3",
           "audio_us": "media/BJ-5A/audio/pigsy-us.mp3",
-          "form": "pigsies::复数",
           "collocation": "Pigsy in the story::故事里的猪八戒",
           "confusable": "Pigsy::西游记里的人物猪八戒"
         },
@@ -310,7 +309,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/calligraphy-uk.mp3",
           "audio_us": "media/BJ-5A/audio/calligraphy-us.mp3",
-          "form": "calligraphies::复数",
           "collocation": "Chinese calligraphy::中国书法\npractise calligraphy::练书法",
           "confusable": "calligraphy::是书法，不是画画"
         },
@@ -1368,7 +1366,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/elder-uk.mp3",
           "audio_us": "media/BJ-5A/audio/elder-us.mp3",
-          "form": "elderer::比较级\nelderest::最高级",
           "collocation": "my elder brother::我哥哥\nelder people::长辈",
           "confusable": "older::年纪更大的（elder 多指家里的长辈、哥哥姐姐）"
         },
@@ -2282,7 +2279,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/rubbish-uk.mp3",
           "audio_us": "media/BJ-5A/audio/rubbish-us.mp3",
-          "form": "rubbishes::复数",
           "collocation": "throw away rubbish::扔垃圾\na rubbish bin::一个垃圾桶",
           "confusable": "garbage::垃圾（美式说法，意思一样）"
         },
@@ -2741,7 +2737,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/will-uk.mp3",
           "audio_us": "media/BJ-5A/audio/will-us.mp3",
-          "form": "wills::三单\nwould::过去式\nwilling::现在分词",
           "collocation": "I will go::我会去\nwill you come::你会来吗",
           "confusable": "would::将会（更客气）"
         },
@@ -3591,7 +3586,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/rugby-uk.mp3",
           "audio_us": "media/BJ-5A/audio/rugby-us.mp3",
-          "form": "rugbies::复数",
           "collocation": "play rugby::打橄榄球\na rugby ball::一个橄榄球",
           "confusable": "football::足球（rugby 是抱着球跑的橄榄球）"
         }
@@ -4645,7 +4639,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-5A/audio/badminton-uk.mp3",
           "audio_us": "media/BJ-5A/audio/badminton-us.mp3",
-          "form": "badmintons::复数",
           "collocation": "play badminton::打羽毛球\na badminton game::一场羽毛球赛",
           "confusable": "ball::球（badminton 用球拍）"
         },

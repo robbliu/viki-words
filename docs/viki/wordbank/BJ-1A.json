@@ -307,7 +307,6 @@
           "audio_uk": "media/BJ-1A/audio/pencil_box-uk.mp3",
           "audio_us": "media/BJ-1A/audio/pencil_box-us.mp3",
           "image": "media/BJ-1A/images/pencil_box.jpg",
-          "form": "pencil boxes::复数",
           "collocation": "a new pencil box::一个新文具盒\nin my pencil box::在我的文具盒里",
           "confusable": "pencil case::笔袋（软的袋子，pencil box 是硬盒子）"
         },
@@ -673,7 +672,6 @@
           "audio_uk": "media/BJ-1A/audio/jiaozi-uk.mp3",
           "audio_us": "media/BJ-1A/audio/jiaozi-us.mp3",
           "image": "media/BJ-1A/images/jiaozi.jpg",
-          "form": "jiaozis::复数",
           "collocation": "make jiaozi::包饺子\neat jiaozi::吃饺子",
           "confusable": "dumpling::饺子的英文说法"
         },

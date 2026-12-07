@@ -1340,7 +1340,6 @@
           "audio_uk": "media/BJ-4A/audio/may-uk.mp3",
           "audio_us": "media/BJ-4A/audio/may-us.mp3",
           "image": "media/BJ-4A/images/may.jpg",
-          "form": "mays::三单\nmight::过去式\nmaying::现在分词",
           "collocation": "may I come in::我可以进来吗\nit may rain::可能要下雨",
           "confusable": "can::能够（may 更客气，还说「可能」）"
         },
@@ -1528,7 +1527,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-4A/audio/should-uk.mp3",
           "audio_us": "media/BJ-4A/audio/should-us.mp3",
-          "form": "shoulds::三单\nshoulded::过去式\nshoulding::现在分词",
           "collocation": "you should rest::你应该休息\nshould I go::我该去吗",
           "confusable": "must::必须（should 是应该，must 是必须）"
         },
@@ -1889,7 +1887,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-4A/audio/would-uk.mp3",
           "audio_us": "media/BJ-4A/audio/would-us.mp3",
-          "form": "woulds::三单\nwoulded::过去式\nwoulding::现在分词",
           "collocation": "would you like tea::你想喝茶吗\nI would like a cake::我想要块蛋糕",
           "confusable": "will::将要（would 说得更客气）"
         },
@@ -2011,7 +2008,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-4A/audio/must-uk.mp3",
           "audio_us": "media/BJ-4A/audio/must-us.mp3",
-          "form": "musts::三单\nmust::过去式\nmusting::现在分词",
           "collocation": "you must go::你必须去\nmust be careful::一定要小心",
           "confusable": "should::应该（must 更强制）"
         },
@@ -2102,7 +2098,6 @@
           "unit_inferred": true,
           "audio_uk": "media/BJ-4A/audio/could-uk.mp3",
           "audio_us": "media/BJ-4A/audio/could-us.mp3",
-          "form": "coulds::三单\ncoulded::过去式\ncoulding::现在分词",
           "collocation": "could you help me::你能帮我吗\nI could swim then::那时我会游泳",
           "confusable": "can::能（could 说得更客气）"
         },

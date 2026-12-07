@@ -95,7 +95,10 @@ def run(root: str, lex_dir: str | None = None) -> dict:
     for code, word, fld, en in texts:
         for m in TOKEN.finditer(en):
             tok = m.group(0)
-            low = tok.lower()
+            # 所有格 / 缩写尾撇号不是词的一部分：others' 读的是 others，days' 读的是 days
+            low = tok.lower().strip("'’")
+            if not low:
+                continue
             tokens += 1
             base_tok = low[:-2] if low.endswith("'s") else low
             if base_tok in entries or low in entries:

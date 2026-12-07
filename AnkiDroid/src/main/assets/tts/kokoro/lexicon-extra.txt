@@ -1,3 +1,1545 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:a2823eb0edfa133746fdd9be4e51f781b117b2b8876fa601729d5c634387dbff
-size 27521
+abbr ˈ æ b ə ɹ
+abi ˈ æ b I
+ac ˌ A s ˈ i
+activ ˈ æ k t ɪ v
+activities æ k t ˈ ɪ v ə T i z
+adj ə ʤ
+advancements ə d v ˈ æ n s m ᵊ n t s
+af ˈ æ f
+afterschool ˈ æ f t ə ɹ s k ˌ u l
+aires ˈ ɛ ɹ z
+amaz ə m ˈ A z
+ame ˈ A m
+ance ˈ æ n s
+anced ˈ æ n s t
+ange ˈ æ n ʤ
+animal's ˈ æ n ə m ᵊ l z
+anist ˈ æ n ɪ s t
+anmen ˈ æ n m ɛ n
+ano ˈ ɑ n O
+anx ˈ æ ŋ k s
+ap ˈ æ p
+apo ə p ˈ O
+apps ˈ æ p s
+ar ˈ ɑ ɹ
+aren ˈ æ ɹ ə n
+artis ˈ ɑ ɹ T i z
+artworks ˈ ɑ ɹ t w ˌ ɜ ɹ k s
+ary ˈ ɑ ɹ ɹ i
+assistants ə s ˈ ɪ s t ᵊ n t s
+ast ˈ æ s t
+ath ˈ æ θ
+ation ˈ A ʃ ə n
+ative ˈ æ T ɪ v
+atre ˈ æ T ə ɹ
+au ˌ O
+aus ˌ O z
+aut ˈ W t
+automobiles ˈ ɔ T ə m O b ˌ i l z
+aux ˈ ɔ k s
+averaged ˈ æ v ə ɹ ɪ ʤ d
+awak ə w ˈ æ k
+babies b ˈ A b i z
+backpackers b ˈ æ k p ˌ æ k ə ɹ z
+bage b ˈ A ʤ
+baicizhan b ˈ A s ɪ ʒ ə n
+bak b ˈ æ k
+band's b ˈ æ n d z
+bce b ˌ i s ˌ i ˈ i
+bd b ˌ i d ˈ i
+bds b ˌ i d ˌ i ˈ ɛ s
+bedr b ˈ ɛ d ə ɹ
+bedru b ˈ ɛ d ɹ u
+bedta b ˈ ɛ d t ə
+beidou b ˈ A d u
+benefits b ˈ ɛ n ə f ɪ t s
+beri b ᵻ ɹ i
+biographies b I ˈ ɑ ɡ ɹ ə f i z
+biologists b I ˈ ɑ l ə ʤ ɪ s t s
+bird's b ˈ ɜ ɹ d z
+bju b j ˈ u
+bl b ˌ i ˈ ɛ l
+bla b l ˈ ɑ
+ble b l ˈ i
+bli b l ˈ I
+blos b l ˈ O z
+bls b ˌ i ˌ ɛ l ˈ ɛ s
+blu b l ˈ u
+blueberries b l ˈ u b ˌ ɛ ɹ i z
+bly b l ˈ I
+bol b ˈ ɑ l
+book's b ˈ ʊ k s
+bookshelves b ˈ ʊ k ʃ ɛ l v z
+bor b ˈ ɔ ɹ
+botanists b ˈ ɑ t ə n ɪ s t s
+bour b ˈ ɜ ɹ
+bourne b ˈ ɔ ɹ n
+bowed b ˈ O d
+boy's b ˈ Y z
+br b ˌ i ˈ ɑ ɹ
+brary b ɹ ˈ ɛ ɹ i
+brate b ɹ ˈ A t
+brav b ɹ ˈ æ v
+bre b ɹ ˈ i
+brekf b ɹ ˈ ɛ k f
+brel b ɹ ˈ ɛ l
+breri b ɹ ˈ ɛ ɹ i
+bri b ɹ ˈ I
+brother's b ɹ ˈ ʌ ð ə ɹ z
+bs b ˌ i ˈ ɛ s
+bu b ˈ u
+buenos b w ˈ A n ɑ s
+bul b ˈ ʌ l
+busi b j ˈ u s i
+bvi b ˌ i v ˌ i ˈ I
+bwe b ˌ i d ˌ ʌ b ᵊ l j ˌ u ˈ i
+bwen b ˈ i w ˈ ɛ n
+ca k ˈ ɑ
+cameras k ˈ æ m ə ɹ ə z
+candies k ˈ æ n d i z
+carries k ˈ ɛ ɹ i z
+cat's k ˈ æ t s
+catties k ˈ æ T i z
+cbd s ˌ i b ˌ i d ˈ i
+cd s ˌ i d ˈ i
+ce s ˈ i
+cean s ˈ i n
+ceed s ˈ i d
+ceive s ˈ i v
+celebri s ˈ ɛ l ɛ b ɹ i
+cellphone s ˈ ɛ l f O n
+cellphones s ˈ ɛ l f O n z
+cem s ˈ ɛ m
+cept s ˈ ɛ p t
+cer s ˈ ɜ ɹ
+cha ʧ ˈ ɑ
+che ʧ ˈ i
+chee ʧ ˈ i
+chem k ˈ ɛ m
+ches ʧ ˈ ɛ z
+chil ʧ ˈ ɪ l
+children's ʧ ˈ ɪ l d ɹ ᵊ n z
+chinatowns ʧ ˈ I n ə t ˌ W n z
+choco ʧ ˈ O k O
+cia s ˌ i ˌ I ˈ A
+cial s ˈ I ə l
+cially s ˈ I ə l i
+cian s ˈ I ə n
+cide s ˈ I d
+cient ʃ ə n t
+cil s ˈ ɪ l
+cious ʃ ə s
+cir s ˈ ɜ ɹ
+cise s ˈ I z
+cit s ˈ ɪ t
+cities s ˈ ɪ T i z
+citizens s ˈ ɪ T ə z ᵊ n z
+cius ʃ ə s
+clas k l ˈ ɑ z
+classmates k l ˈ æ s m ˌ A t s
+classrooms k l ˈ æ s ɹ ˌ u m z
+cle k l ˈ i
+cli k l ˈ I
+clude k l ˈ u d
+cof k ˈ ɑ f
+communicated k ə m j ˈ u n ə k ˌ A T ᵻ d
+companions k ə m p ˈ æ n j ə n z
+conclusions k ə n k l ˈ u ʒ ə n z
+congratulated k ə n ɡ ɹ ˈ æ ʧ ə l ˌ A T ᵻ d
+congratulations k ə n ɡ ɹ ˌ æ ʧ ə l ˈ A ʃ ə n z
+copies k ˈ ɑ p i z
+cosys k ˈ O z i z
+cou k ˈ u
+couldn k ˈ ʊ d ə n
+coun k ˈ W n
+countries k ˈ ʌ n t ɹ i z
+cour k ˈ ɜ ɹ
+cov k ˈ ɑ v
+coworkers k ˈ O w ˌ ɜ ɹ k ə ɹ z
+cra k ɹ ˈ ɑ
+crayons k ɹ ˈ A ˌ ɑ n z
+cre k ɹ ˈ i
+crea k ɹ ˈ i ə
+created k ɹ i ˈ A T ᵻ d
+cret k ɹ ˈ ɛ t
+cri k ɹ ˈ I
+cries k ɹ ˈ I z
+cro k ɹ ˈ O
+cu k ˈ u
+cuit k j ˈ u ɪ t
+cul k ˈ ʌ l
+curi k j ˈ ʊ ɹ ɹ i
+cus k ˈ ʌ s
+cuse k j ˈ u s
+cy s ˈ I
+dadu d ˈ ɑ d u
+dar d ˈ ɑ ɹ
+daugh d ˈ ɔ
+daughter's d ˈ ɔ T ə ɹ z
+de d ə
+decisions d ə s ˈ ɪ ʒ ᵊ n z
+ded d ˈ ɛ d
+dence d ˈ ɛ n s
+denm d ˈ ɛ n ə m
+dentist's d ˈ ɛ n t ɪ s t s
+dentl d ˈ ɛ n t ᵊ l
+der d ˈ ɛ ɹ
+deri d ˈ ɛ ɹ i
+des d ˈ ɛ s
+dest d ˈ ɛ s t
+det d ˈ ɛ t
+developments d ə v ˈ ɛ l ə p m ə n t s
+dez d ˈ ɛ z
+di d i
+dia d ˈ I ə
+dic d ˈ ɪ k
+dict d ˈ ɪ k t
+dictable d ˈ ɪ k t ə b ᵊ l
+diebian d ˈ i b i ə n
+dier d ˈ ɪ ɹ
+dif d ˈ ɪ f
+difficulties d ˈ ɪ f ə k ə l t i z
+dile d ˈ I l
+dio d ˈ i O
+directions d ə ɹ ˈ ɛ k ʃ ə n z
+discussions d ə s k ˈ ʌ ʃ ə n z
+dju ʤ ˈ u
+dk d ˌ i k ˈ A
+dl d ˌ i ˈ ɛ l
+dle d ˌ i ˌ ɛ l ˈ i
+dli d ˌ i ˌ ɛ l ˈ I
+dm d ˌ i ˈ ɛ m
+dn d ˌ i ˈ ɛ n
+dna d ˌ i ˌ ɛ n ˈ A
+dni d ˌ i ˌ ɛ n ˈ I
+dnli d ˌ i ˌ ɛ n ˌ ɛ l ˈ I
+dns d ˌ i ˌ ɛ n ˈ ɛ s
+dnt d ˌ i ˌ ɛ n t ˈ i
+dog's d ˈ ɔ ɡ z
+dol d ˈ ɑ l
+doraemon d ˈ ɔ ɹ i m ə n
+dou d ˈ u
+downs d ˌ W n z
+dra d ɹ ˈ ɑ
+dre d ɹ ˈ i
+dred d ɹ ˈ ɛ d
+dren d ɹ ˈ ɛ n
+dres d ɹ ˈ ɛ z
+dresme d ɹ ˈ ɛ s m i
+dri d ɹ ˈ I
+du d ˈ u
+duc d ˈ ʌ k
+dule d ˈ u l
+dus d ˈ ʌ s
+dv d ˌ i v ˈ i
+dw d ˌ i d ˈ ʌ b ᵊ l j ˌ u
+dy d ˈ I
+dynasties d ˈ I n ə s t i z
+dz d ˌ i z ˈ i
+ea ˈ i
+eas ˈ i z
+ed ˈ ɛ d
+edinb ˈ ɛ d ɪ n b
+editions ə d ˈ ɪ ʃ ə n z
+eer ˈ ɪ ɹ
+ef ˈ ɛ f
+ei ˈ I
+eiffel ˈ I f ᵊ l
+eigh ˈ A
+eign ˈ A n
+ek ˈ ɛ k
+eks ˈ ɛ k s
+eksp ˈ ɛ k s p
+ekspl ˈ ɛ k s p ᵊ l
+ekstr ˈ ɛ k s t ə ɹ
+ekt ˈ ɛ k t
+elbo ˈ ɛ l b O
+ele ᵻ l ˈ ɛ
+elec ᵻ l ˈ ɛ k
+eller ˈ ɛ l ə ɹ
+els ˌ ɛ l z
+elt ˈ ɛ l t
+emails ˈ i m ˌ A l z
+embraced ə m b ɹ ˈ A s t
+emotions ə m ˈ O ʃ ə n z
+empa ɛ m p ˈ æ
+employees ˌ ɛ m p l ˌ Y ˈ i z
+empti ˈ ɛ m p t i
+ence ɛ n s ˈ ɛ
+encouraged ɪ n k ˈ ɜ ɹ ɪ ʤ d
+enemies ˈ ɛ n ə m i z
+eng ˈ ɛ ŋ
+eni ɛ n i
+enib ɛ n ˈ ɪ b
+eniple ɛ n ˈ ɪ p ᵊ l
+eniw ɛ n ˈ ɪ w
+eniwe ɛ n ˈ ɪ w
+eniwer ɛ n ˈ ɪ w ə ɹ
+enjoyed ɪ n ʤ ˈ Y d
+enjoys ɪ n ʤ ˈ Y z
+enr ˈ ɛ n ə ɹ
+enst ˈ ɛ n s t
+ent ˈ ɛ n t
+enth ˈ ɛ n θ
+entl ˈ ɛ n t ᵊ l
+entlm ˈ ɛ n t l m
+entr ˈ ɛ n t ə ɹ
+entrepreneurs ˌ ɑ n t ɹ ə p ɹ ə n ˈ ʊ ɹ z
+entri ˈ ɛ n t ɹ i
+environments ə n v ˈ I ɹ ə n m ᵊ n t s
+eq ˈ ɛ k
+eri ɪ ɹ i
+erm ˈ ɜ ɹ m
+erp ˈ ɜ ɹ p
+erple ˈ ɜ ɹ p ᵊ l
+ery ˈ ɜ ɹ i
+erz ˈ ɜ ɹ z
+escapes ə s k ˈ A p s
+esta ˈ ɛ s t ə
+ested ˈ ɛ s t ᵻ d
+et ˈ ɛ t
+etable ˈ ɛ T ə b ᵊ l
+ety ˈ ɛ T i
+eu ˌ i j ˈ u
+ev ˈ ɛ v
+evaluated ə v ˈ æ l j ʊ ˌ A T ᵻ d
+everyone's ˈ ɛ v ɹ i w ə n z
+evri ˈ ɛ v ɹ i
+evrib ˈ ɛ v ɹ ɪ b
+evride ˈ ɛ v ɹ I d
+evriw ˈ ɛ v ɹ ɪ w
+evriwer ˈ ɛ v ɹ ɪ w ə ɹ
+examined ɪ ɡ z ˈ æ m ə n d
+exams ɪ ɡ z ˈ æ m z
+exchanged ɪ k s ʧ ˈ A n ʤ d
+excluded ɪ k s k l ˈ u d ᵻ d
+exhibited ɪ ɡ z ˈ ɪ b ə T ᵻ d
+experiments ɪ k s p ˈ ɛ ɹ ə m ə n t s
+experts ˈ ɛ k s p ˌ ɜ ɹ t s
+expressed ɪ k s p ɹ ˈ ɛ s t
+expresses ɪ k s p ɹ ˈ ɛ s ᵻ z
+ey ˈ I
+f' ˈ ɛ f ”
+fac f ˈ æ k
+families f ˈ æ m ᵊ l i z
+fas f ˈ ɑ z
+father's f ˈ ɑ ð ə ɹ z
+fe f ˈ i
+fea f ˈ i
+feath f ˈ ɛ θ
+feb f ˈ ɛ b
+febru f ˈ ɛ b ɹ u
+februeri f ˈ ɛ b ɹ u ɹ i
+fec f ˈ ɛ k
+fect f ˈ ɛ k t
+fekt f ˈ ɛ k t
+fel f ˈ ɛ l
+felo f ˈ i l O
+feri f ˈ ɛ ɹ i
+ferli f ˈ ɜ ɹ l i
+fes f ˈ ɛ s
+fi f ˌ I
+fif f ˈ ɪ f
+fil f ˈ ɪ l
+firefighters f ˈ I ə ɹ f ˌ I T ə ɹ z
+fireworks f ˈ I ə ɹ w ˌ ɜ ɹ k s
+fju ˌ ɛ f ʤ ˌ A j ˈ u
+fl ˌ ɛ f ˈ ɛ l
+fla f l ˈ ɑ
+flec f l ˈ ɛ k
+flect f l ˈ ɛ k t
+flek f l ˈ ɛ k
+flekt f l ˈ ɛ k t
+fli f l ˈ I
+flict f l ˈ ɪ k t
+flori f l ˈ ɔ ɹ i
+fn ˌ ɛ f ˈ ɛ n
+fo f ˈ O
+fok f ˈ ɑ k
+fol f ˈ ɑ l
+fr ˌ ɛ f ˈ ɑ ɹ
+fre f ɹ ˈ i
+freez f ɹ ˈ i z
+frend f ɹ ˈ ɛ n d
+frendli f ɹ ˈ ɛ n d l i
+frent f ɹ ˈ ɛ n t
+fri f ɹ ˈ I
+friend's f ɹ ˈ ɛ n d z
+fries f ɹ ˈ I z
+fru f ɹ ˈ u
+frutfl f ɹ ˈ ʌ t f ᵊ l
+fsta ˈ ɛ f s t ˈ ɑ
+ft ˌ ɛ f t ˈ i
+fta ˌ ɛ f t ˌ i ˈ A
+fti ˌ ɛ f t ˌ i ˈ I
+fts ˌ ɛ f t ˌ i ˈ ɛ s
+fu f ˈ u
+ful f ˈ ʌ l
+fy f ˈ I
+gaso ɡ ˈ ɑ s O
+gath ɡ ˈ æ θ
+ge ʤ ˈ i
+gency ʤ ˈ ɛ n s i
+geon ʤ ə n
+ges ʤ ˈ ɛ s
+gest ʤ ˈ ɛ s t
+geth ɡ ˈ ɛ θ
+getic ɡ ˈ ɛ T ɪ k
+gets ɡ ˈ ɛ t s
+gic ʤ ˈ ɪ k
+gina ʤ ˈ i n ə
+girl's ɡ ˈ ɜ ɹ l z
+gise ʤ ˈ I z
+giv ʤ ˈ ɪ v
+gl ʤ ˌ i ˈ ɛ l
+glas ɡ l ˈ ɑ z
+gle ɡ l ˈ i
+gogh's ɡ ˈ O z
+gon ɡ ˈ ɑ n
+gov ɡ ˈ ɑ v
+gow ɡ ˈ W
+gr ʤ ˌ i ˈ ɑ ɹ
+grandchildren ɡ ɹ ˈ æ n d ʧ ɪ l d ɹ ə n
+grandparents ɡ ɹ ˈ æ n d p ˌ ɛ ɹ ə n t s
+grasslands ɡ ɹ ˈ æ s l ˌ æ n d z
+gree ɡ ɹ ˈ i
+gry ɡ ɹ ˈ I
+gu ɡ ˈ u
+guage ɡ w ˈ ɑ ʤ
+gue ɡ
+guin ɡ ˈ ɪ n
+guinness ɡ ˈ ɪ n ɪ s
+gy ʤ ˈ I
+gypt ʤ ˈ ɪ p t
+hamburgers h ˈ æ m b ˌ ɜ ɹ ɡ ə ɹ z
+har h ˈ ɑ ɹ
+hea h ˈ i
+hed h i d ˈ i
+hedb h ˌ i d ˌ i b i
+hede h ˈ i d
+hedfo h ˈ ɛ d f O
+hel h ˈ ɛ l
+helpfl h ˈ ɛ l p f ᵊ l
+helpl h ˈ ɛ l p ᵊ l
+here's h ˈ ɪ ɹ z
+hero's h ˈ ɪ ɹ O z
+hev h ˈ ɛ v
+hevi h ˈ ɛ v i
+hik h ˈ ɪ k
+history's h ˈ ɪ s t ə ɹ i z
+hju ˌ A ʧ ʤ ˌ A j ˈ u
+hobbies h ˈ ɑ b i z
+hometown h ˈ O m t W n
+honeybees h ˈ ʌ n i b ˌ i z
+hong h ˈ ɑ ŋ
+horse's h ˈ ɔ ɹ s ᵻ z
+hos h ˈ O z
+hu h ˈ u
+hur h ˈ ɜ ɹ
+hurricanes h ˈ ɜ ɹ ə k ˌ A n z
+hus h ˈ u z
+hyde h ˈ I d
+ian ˈ i ə n
+iar ˈ I ə ɹ
+ic ˈ I k
+ical ˈ I k ᵊ l
+ics ˈ I k s
+ict ˈ I k t
+ie ˈ I i
+ig ˈ ɪ ɡ
+ii ɹ ˌ O m ə n t ˈ u
+il ˈ ɪ l
+ily w ˈ I l i
+im ˈ I ˌ ɛ m
+ima ˈ I m ˌ ɑ
+imag ɪ m ˈ æ ɡ
+includes ɪ n k l ˈ u d z
+ine ɪ n ˈ i
+ings ˈ ɪ ŋ z
+inhabitants ɪ n h ˈ æ b ə T ə n t s
+int ˈ ɪ n t
+ious ˈ I ə s
+iq ˈ ɪ k
+isn ˈ ɪ s ə n
+istry ˈ ɪ s t ɹ i
+itage ˈ ɪ T ɪ ʤ
+itali ɪ t ˈ ɑ l i
+ite ˈ I t
+ity ˈ I T i
+iv ɹ ˌ O m ə n f ˈ ɔ ɹ
+ive ˈ I v
+ize ˈ I z
+jan ʤ ˈ æ n
+janeiro ʒ ə n ˈ ɛ ɹ O
+jas ʤ ˈ æ s
+je ʤ ˈ i
+jec ʤ ˈ ɛ k
+ject ʤ ˈ ɛ k t
+jelo ʤ ˈ i l O
+jes ʤ ˈ ɛ s
+jiaozi ʤ ˌ I ə ˈ O z i
+jour ʒ ˈ ʊ ɹ
+jpg ʤ ˌ A p ˌ i ʤ ˈ i
+ju ʤ ˈ u
+junj ʤ ˈ ʌ n ʤ
+jure ʤ j ˈ ʊ ɹ
+k'skj k ˈ A s k ʤ
+kan k ˈ æ n
+kangaroos k ˌ æ ŋ ɡ ə ɹ ˈ u z
+kawhia k ˈ ɔ h i ə
+kb k ˌ A b ˈ i
+kde k ˌ A d ˌ i ˈ i
+ke k ˈ i
+keeper's k ˈ i p ə ɹ z
+keik k ˈ A k
+kem k ˈ ɛ m
+kenj k ˈ ɛ n ʤ
+kerfl k ˈ ɜ ɹ f ᵊ l
+keywords k ˈ i w ˌ ɜ ɹ d z
+kfl k ˌ A ˌ ɛ f ˈ ɛ l
+kg k ˌ A ʤ ˈ i
+ki k ˈ I
+kilometres k ə l ˈ ɑ m ə T ə ɹ z
+king's k ˈ ɪ ŋ z
+kinj k ˈ ɪ n ʤ
+kju k ˌ A ʤ ˌ A j ˈ u
+kke k ˌ A k ˌ A ˈ i
+kl k ˌ A ˈ ɛ l
+kla k l ˈ ɑ
+kld k ˌ A ˌ ɛ l d ˈ i
+kle k l ˈ i
+klev k l ˈ ɛ v
+kli k l ˈ I
+klo k l ˈ O
+klu k l ˈ u
+km k ˌ A ˈ ɛ m
+kn k ˌ A ˈ ɛ n
+kne n ˈ i
+knowl n ˈ O l
+ko k ˈ O
+kong k ˈ ɑ ŋ
+kot k ˈ ɑ t
+kp k ˌ A p ˈ i
+kr k ˌ A ˈ ɑ ɹ
+kre k ɹ ˈ i
+kred k ɹ ˈ ɛ d
+kri k ɹ ˈ I
+kro k ɹ ˈ O
+ksi k ˌ A ˌ ɛ s ˈ I
+kst k ˌ A ˌ ɛ s t ˈ i
+ksti k ˈ A s t ˈ I
+kswel k ˈ A s w ˈ ɛ l
+kt k ˌ A t ˈ i
+ktli k ˌ A t ˌ i ˌ ɛ l ˈ I
+ktr k ˌ A t ˌ i ˈ ɑ ɹ
+ktri k ˈ A t ɹ ˈ I
+ku k ˈ u
+kutsk k ˈ ʌ t s k
+kw k ˌ A d ˈ ʌ b ᵊ l j ˌ u
+kwe k w ˈ ɪ
+kwest k w ˈ ɛ s t
+kwi k w ˈ I
+ladybirds l ˈ A d i b ˌ ɜ ɹ d z
+ladybugs l ˈ A d i b ˌ ʌ ɡ z
+lage l ˈ A ʤ
+lang l ˈ æ ŋ
+lary l ˈ ɛ ɹ i
+laxed l ˈ æ k s t
+lazi l ˈ æ z i
+lb ˌ ɛ l b ˈ i
+ld ˌ ɛ l d ˈ i
+ldh ˌ ɛ l d ˌ i ˈ A ʧ
+ldla ˌ ɛ l d ˌ i ˌ ɛ l ˈ A
+ldr ˌ ɛ l d ˌ i ˈ ɑ ɹ
+ldz ˌ ɛ l d ˌ i z ˈ i
+le l ə
+lebr l ˈ ɛ b ə ɹ
+lec l ˈ ɛ k
+lect l ˈ ɛ k t
+lege l ˈ i ʤ
+lekt l ˈ ɛ k t
+lektr l ˈ ɛ k t ə ɹ
+lence l ˈ ɛ n s
+lenge l ˈ ɛ n ʤ
+leri l ˈ ɛ ɹ i
+les l ˈ ɛ s
+lesn l ˈ ɛ s ə n
+lete l ˈ i t
+levl l ˈ ɛ v ᵊ l
+levn l ˈ ɛ v ə n
+lf ˌ ɛ l ˈ ɛ f
+lic l ˈ ɪ k
+liev l ˈ i v
+lim l ˈ ɪ m
+lin l ˈ ɪ n
+lio l ˈ i O
+listened l ˈ ɪ s ᵊ n d
+listens l ˈ ɪ s ᵊ n z
+liu l ˈ ɪ u
+liv l ˈ ɪ v
+lived l ˈ ɪ v d
+lju l j ˈ u
+lk ˌ ɛ l k ˈ A
+lki ˌ ɛ l k ˌ A ˈ I
+lkw ˌ ɛ l k ˌ A d ˈ ʌ b ᵊ l j ˌ u
+ll ˌ ɛ l ˈ ɛ l
+lm ˌ ɛ l ˈ ɛ m
+lme ˌ ɛ l ˌ ɛ m ˈ i
+lmo ˌ ɛ l ˌ ɛ m ˈ O
+ln ˌ ɛ l ˈ ɛ n
+logue l ˈ ɑ ɡ
+lon l ˈ ɑ n
+longping l ˈ ɔ ŋ p ɪ ŋ
+loong l ˈ u ŋ
+lpe ˌ ɛ l p ˌ i ˈ i
+lro ˌ ɛ l ˌ ɑ ɹ ɹ ˈ O
+ls ˌ ɛ l ˈ ɛ s
+lso ˌ ɛ l ˌ ɛ s ˈ O
+lsto ˈ ɛ l s t ˈ O
+lt ˌ ɛ l t ˈ i
+lti ˌ ɛ l t ˌ i ˈ I
+lu l ˈ u
+luding l ˈ u d ɪ ŋ
+lun l ˈ ʌ n
+lut l ˈ ʌ t
+lv ˌ ɛ l v ˈ i
+lw ˌ ɛ l d ˈ ʌ b ᵊ l j ˌ u
+lwe ˌ ɛ l d ˌ ʌ b ᵊ l j ˌ u ˈ i
+ly l ˈ I
+lym l ˈ ɪ m
+lz ˌ ɛ l z ˈ i
+machu m ˈ æ ʧ u
+mak m ˈ æ k
+makes m ˌ A k s
+man's m ˈ æ n z
+mance m ˈ æ n s
+maz m ˈ æ z
+mb ˌ ɛ m b ˈ i
+md ˌ ɛ m d ˈ i
+medi m ˈ ɛ d i
+medl m ˈ ɛ d ᵊ l
+mek m ˈ ɛ k
+mel m ˈ ɛ l
+memb m ˈ ɛ m
+memories m ˈ ɛ m ə ɹ i z
+meni m ˈ ɛ n i
+menju m ˈ ɛ n ʤ u
+mentioned m ˈ ɛ n ʧ ᵊ n d
+mentl m ˈ ɛ n t ᵊ l
+mentri m ˈ ɛ n t ɹ i
+meri m ˈ ɛ ɹ i
+mes m ˌ i z
+mesi m ˈ ɛ s i
+mest m ˈ ɛ s t
+metl m ˈ ɛ T ᵊ l
+mf ˌ ɛ m ˈ ɛ f
+mfl ˌ ɛ m ˌ ɛ f ˈ ɛ l
+mft ˌ ɛ m ˌ ɛ f t ˈ i
+miaow m i ˈ W
+microbiologists m ˌ I k ɹ O b ˌ I ˈ ɑ l ə ʤ ɪ s t s
+mirable m ˈ ɪ ɹ ə b ᵊ l
+mis m ˈ i z
+mit m ˈ ɪ t
+mju ˌ ɛ m ʤ ˌ A j ˈ u
+mjun ˈ ɛ m ʤ ˈ ʌ n
+ml ˌ ɛ m ˈ ɛ l
+mli ˌ ɛ m ˌ ɛ l ˈ I
+mme ˌ ɛ m ˌ ɛ m ˈ i
+mn ˌ ɛ m ˈ ɛ n
+mooncake m ˈ u ŋ k A k
+mooncakes m ˈ u ŋ k A k s
+mos m ˈ O z
+mother's m ˈ ʌ ð ə ɹ z
+moun m ˈ W n
+mous m ˈ u z
+mov m ˈ ɑ v
+movies m ˈ u v i z
+mozart m ˈ O t s ɑ ɹ t
+mp ˌ ɛ m p ˈ i
+mpi ˌ ɛ m p ˌ i ˈ I
+mpl ˌ ɛ m p ˌ i ˈ ɛ l
+mple ˈ ɛ m p l ˈ i
+mpleks ˈ ɛ m p l ˈ ɛ k s
+mpli ˈ ɛ m p l ˈ I
+ms ˌ ɛ m ˈ ɛ s
+mst ˌ ɛ m ˌ ɛ s t ˈ i
+msu ˌ ɛ m ˌ ɛ s j ˈ u
+mta ˌ ɛ m t ˌ i ˈ A
+mte ˌ ɛ m t ˌ i ˈ i
+mus m j ˈ u z
+mw ˌ ɛ m d ˈ ʌ b ᵊ l j ˌ u
+mwer ˈ ɛ m w ˈ ɜ ɹ
+mys m ˈ I z
+mz ˌ ɛ m z ˈ i
+naadam n ˈ ɑ d ə m
+nal n ˈ æ l
+nar n ˈ ɑ ɹ
+nas n ˈ ʌ z
+nastics n ˈ æ s t ɪ k s
+nationalities n ˌ æ ʃ ə n ˈ æ l ə T i z
+naut n ˈ ɔ t
+nb ˌ ɛ n b ˈ i
+nba ˌ ɛ n b ˌ i ˈ A
+nbo ˌ ɛ n b ˌ i ˈ O
+nd ˌ ɛ n d ˈ i
+ndb ˌ ɛ n d ˌ i b ˈ i
+ndb'el ˌ ɛ n d ˌ i b ˈ i ˈ ɛ l
+nde ˌ ɛ n d ˌ i ˈ i
+ndf ˌ ɛ n d ˌ i ˈ ɛ f
+ndi ˌ ɛ n d ˌ i ˈ I
+ndl ˌ ɛ n d ˌ i ˈ ɛ l
+ndli ˌ ɛ n d ˌ i ˌ ɛ l ˈ I
+ndm ˌ ɛ n d ˌ i ˈ ɛ m
+ndn ˌ ɛ n d ˌ i ˈ ɛ n
+ndo ˌ ɛ n d ˌ i ˈ O
+ndr ˌ ɛ n d ˌ i ˈ ɑ ɹ
+ndra ˈ ɛ n d ɹ ˈ ɑ
+nds ˌ ɛ n d ˌ i ˈ ɛ s
+ndset ˌ ɛ n d ˈ i s ˈ ɛ t
+ndske ˌ ɛ n d ˈ i s k ˈ i
+ndz ˌ ɛ n d ˌ i z ˈ i
+ne n ˈ i
+nec n ˈ ɛ k
+nect n ˈ ɛ k t
+neer n ˈ ɪ ɹ
+nei n ˈ i
+nekl n ˈ ɛ k ᵊ l
+nekst n ˈ ɛ k s t
+nekt n ˈ ɛ k t
+nent n ˈ ɛ n t
+ner n ˈ ɜ ɹ
+neri n ˈ ɛ ɹ i
+nes n ˈ ɛ s
+nese n ˈ i z
+nev n ˈ ɛ v
+ney n ˈ A
+nf ˌ ɛ n ˈ ɛ f
+nfl ˌ ɛ n ˌ ɛ f ˈ ɛ l
+nfla ˈ ɛ n f l ˈ ɑ
+nflu ˈ ɛ n f l ˈ u
+ni n ˈ I
+nibi n ˈ ɪ b I
+nich n ˈ ɪ ʃ
+nience n ˈ i n s
+nient n ˈ i n t
+nik n ˈ ɪ k
+nion n ˈ i ə n
+nior n ɪ ˈ ɔ ɹ
+nis n ˈ ɪ s
+niture n ˈ ɪ ʧ ə ɹ
+nize n ˈ I z
+nju ˌ ɛ n ʤ ˌ A j ˈ u
+njueri ˈ ɛ n ʤ j ˈ u ɹ i
+nk ˌ ɛ ŋ k ˈ A
+nke ˌ ɛ ŋ k ˌ A ˈ i
+nko ˌ ɛ ŋ k ˌ A ˈ O
+nl ˌ ɛ n ˈ ɛ l
+nla ˌ ɛ n ˌ ɛ l ˈ A
+nli ˌ ɛ n ˌ ɛ l ˈ I
+nlin ˈ ɛ n l ˈ ɪ n
+nm ˌ ɛ n ˈ ɛ m
+noi n ˈ Y
+non n ˈ ɑ n
+noo n ˈ u
+nosaur n ˈ ɑ s ɔ ɹ
+noth n ˈ ɑ θ
+nough n ˈ ʌ f
+nounce n ˈ W n s
+nov n ˈ ɑ v
+nowa n ˈ O ə
+np ˌ ɛ n p ˈ i
+npe ˌ ɛ n p ˌ i ˈ i
+nper ˈ ɛ n p ˈ ɜ ɹ
+nra ˌ ɛ n ˌ ɑ ɹ ɹ ˈ A
+nri ˌ ɛ n ˌ ɑ ɹ ɹ ˈ I
+ns ˌ ɛ n ˈ ɛ s
+nsekt ˈ ɛ n s ˈ ɛ k t
+nses ˈ ɛ n s ˈ ɛ ᵻ z
+nsi ˌ ɛ n ˌ ɛ s ˈ I
+nsl ˌ ɛ n ˌ ɛ s ˈ ɛ l
+nsm ˌ ɛ n ˌ ɛ s ˈ ɛ m
+nsp ˌ ɛ n ˌ ɛ s p ˈ i
+nst ˌ ɛ n ˌ ɛ s t ˈ i
+nstr ˌ ɛ n ˌ ɛ s t ˌ i ˈ ɑ ɹ
+nt ˌ ɛ n t ˈ i
+nta ˌ ɛ n t ˌ i ˈ A
+ntda ˌ ɛ n t ˌ i d ˌ i ˈ A
+nteri ˈ ɛ n t ˈ ɛ ɹ i
+ntest ˈ ɛ n t ˈ ɛ s t
+nti ˌ ɛ n t ˌ i ˈ I
+ntli ˌ ɛ n t ˌ i ˌ ɛ l ˈ I
+ntm ˌ ɛ n t ˌ i ˈ ɛ m
+ntn ˌ ɛ n t ˌ i ˈ ɛ n
+nto ˌ ɛ n t ˌ i ˈ O
+ntr ˌ ɛ n t ˌ i ˈ ɑ ɹ
+ntri ˈ ɛ n t ɹ ˈ I
+ntrisa ˈ ɛ n t ɹ ˈ I s ə
+nts ˌ ɛ n t ˌ i ˈ ɛ s
+ntu ˌ ɛ n t ˌ i j ˈ u
+nurs n ˈ ɜ ɹ z
+nus n ˈ u z
+nv ˌ ɛ n v ˈ i
+nw ˌ ɛ n d ˈ ʌ b ᵊ l j ˌ u
+ny ˌ ɛ n w ˈ I
+nz ˌ ɛ n z ˈ i
+oc ˈ ɑ k
+og ˈ ɑ ɡ
+ogy ˈ ɑ ɡ i
+ol ˈ ɑ l
+omg ˌ O ˌ ɛ m ʤ ˈ i
+ond ˈ ɑ n d
+one's w ˈ ʌ n z
+onship ˈ ɔ n ʃ ɪ p
+oow ˈ u w
+opened ˈ O p ᵊ n d
+opens ˈ O p ᵊ n z
+opin ˈ ɑ p ɪ n
+opinions ə p ˈ ɪ n j ᵊ n z
+ot ˈ ɑ t
+oth ˈ ɑ θ
+other's ˈ ʌ ð ə ɹ z
+ous ˈ O z
+ov ˈ ɑ v
+pancakes p ˈ æ n k ˌ A k s
+pardoned p ˈ ɑ ɹ d ᵊ n d
+party's p ˈ ɑ ɹ T i z
+patterns p ˈ æ T ə ɹ n z
+pe p ˈ i
+pect p ˈ ɛ k t
+peni p ˈ ɛ n i
+pensl p ˈ ɛ n s ᵊ l
+peo p ˈ i O
+people's p ˈ i p ᵊ l z
+perd p ɜ ɹ d
+pfl p ˌ i ˌ ɛ f ˈ ɛ l
+ph p ˌ i ˈ A ʧ
+phant f ˈ æ n t
+phd p ˌ i ˌ A ʧ d ˈ i
+phin f ˈ ɪ n
+phr p ˌ i ˌ A ʧ ˈ ɑ ɹ
+phy f ˈ I
+phys f ˈ I z
+picchu p ˈ ɪ k u
+pigsy p ˈ ɪ ɡ s i
+pire p ˈ I ə ɹ
+pis p ˈ I z
+piti p ˈ i T i
+piz p ˈ ɪ z
+pju p ˌ i ʤ ˌ A j ˈ u
+pjut p ˈ i ʤ ˈ ʌ t
+pk p ˌ i k ˈ A
+pke p ˌ i k ˌ A ˈ i
+pki p ˌ i k ˌ A ˈ I
+pl p ˌ i ˈ ɛ l
+pla p l ˈ ɑ
+plas p l ˈ ɑ z
+ple p l ˈ i
+pleks p l ˈ ɛ k s
+plen p l ˈ ɛ n
+plenti p l ˈ ɛ n t i
+plete p l ˈ i t
+pleznt p l ˈ ɛ z n t
+pli p l ˈ I
+plic p l ˈ ɪ k
+plo p l ˈ O
+plor p l ˈ ɔ ɹ
+plore p l ˈ ɔ ɹ
+pn p ˌ i ˈ ɛ n
+populations p ˌ ɑ p j ə l ˈ A ʃ ə n z
+por p ˈ ɔ ɹ
+pos p ˈ O z
+posthouse p ˈ O s t h W s
+pota p ˈ O T ə
+pover p ˈ O v ə ɹ
+pr p ˌ i ˈ ɑ ɹ
+pra p ɹ ˈ ɑ
+prac p ɹ ˈ æ k
+prepa p ɹ ˈ ɛ p ə
+presidents p ɹ ˈ ɛ z ə d ˌ ɛ n t s
+preti p ɹ ˈ ɛ T i
+prezen p ɹ ɪ z ˈ ɛ n
+pri p ɹ ˈ I
+pris p ɹ ˈ ɪ s
+pru p ɹ ˈ u
+ps p ˌ i ˈ ɛ s
+pset s ˈ ɛ t
+pst p ˌ i ˌ ɛ s t ˈ i
+psul s ˈ ʌ l
+pt p ˌ i t ˈ i
+pu p ˈ u
+punc p ˈ ʌ ŋ k
+puppies p ˈ ʌ p i z
+puts p ˌ ʊ t s
+puz p ˈ ʌ z
+pw p ˌ i d ˈ ʌ b ᵊ l j ˌ u
+py p ˈ I
+pyra p ˈ ɪ ɹ ə
+qomolangma k ˈ ɑ m ə l ˌ æ ŋ m ə
+ques k w ˈ ɛ z
+questions k w ˈ ɛ s ʧ ᵊ n z
+qui k w i
+quot k w ˈ ɑ t
+raffe ɹ ˈ æ f
+ral ɹ ˈ æ l
+rassed ɹ ˈ æ s t
+rb ˌ ɑ ɹ b ˈ i
+rd ˌ ɑ ɹ d ˈ i
+rde ˌ ɑ ɹ d ˌ i ˈ i
+rdli ˌ ɑ ɹ d ˌ i ˌ ɛ l ˈ I
+rdn ˌ ɑ ɹ d ˌ i ˈ ɛ n
+rdz ˌ ɑ ɹ d ˌ i z ˈ i
+rea ɹ ˈ i ə
+recycled ɹ i s ˈ I k ᵊ l d
+redi ɹ ᵻ d i
+reer ɹ ˈ ɪ ɹ
+refju ɹ ᵻ f ʤ ˈ u
+regions ɹ ˈ i ʤ ᵊ n z
+rek ɹ ˈ ɛ k
+rekt ɹ ˈ ɛ k t
+rektli ɹ ᵻ k t l i
+rel ɹ ˈ ɛ l
+relationships ɹ ə l ˈ A ʃ ə n ʃ ˌ ɪ p s
+relatives ɹ ˈ ɛ l ə T ɪ v z
+rentl ɹ ˈ ɛ n t ᵊ l
+requirements ɹ ə k w ˈ I ə ɹ m ᵊ n t s
+reri ɹ ᵻ ɹ i
+rerli ɹ ᵻ ə l i
+reskju ɹ ᵻ s k ʤ ˈ u
+ress ɹ ˈ ɛ s
+restau ɹ ᵻ s t ˈ W
+restru ɹ ᵻ s t ɹ ˈ u
+rf ˌ ɑ ɹ ɹ ˈ ɛ f
+rfa ˌ ɑ ɹ ɹ ˌ ɛ f ˈ A
+rfl ˌ ɑ ɹ ɹ ˌ ɛ f ˈ ɛ l
+rfla ˈ ɑ ɹ f l ˈ ɑ
+ri ɹ ˈ I
+ried ɹ ˈ I d
+ril ɹ ˈ ɪ l
+rio ɹ ˈ i O
+riv ɹ ˈ ɪ v
+rize ɹ ˈ I z
+rk ˌ ɑ ɹ k ˈ A
+rkde ˌ ɑ ɹ k ˌ A d ˌ i ˈ i
+rki ˌ ɑ ɹ k ˌ A ˈ I
+rkl ˌ ɑ ɹ k ˌ A ˈ ɛ l
+rko ˌ ɑ ɹ k ˌ A ˈ O
+rkple ˌ ɑ ɹ k ˈ A p l ˈ i
+rkt ˌ ɑ ɹ k ˌ A t ˈ i
+rl ˌ ɑ ɹ ɹ ˈ ɛ l
+rld ˌ ɑ ɹ ɹ ˌ ɛ l d ˈ i
+rli ˌ ɑ ɹ ɹ ˌ ɛ l ˈ I
+rlj ˌ ɑ ɹ ɹ ˌ ɛ l ʤ ˈ A
+rm ˌ ɑ ɹ ɹ ˈ ɛ m
+rmel ˌ ɑ ɹ ɹ ɛ m ᵊ l
+rmfl ˌ ɑ ɹ ɹ ˌ ɛ m ˌ ɛ f ˈ ɛ l
+rmi ˌ ɑ ɹ ɹ ɪ m ˈ I
+rml ˌ ɑ ɹ ɹ ˌ ɛ m ˈ ɛ l
+rmli ˌ ɑ ɹ ɹ ˌ ɛ m ˌ ɛ l ˈ I
+rn ˌ ɑ ɹ ɹ ˈ ɛ n
+rnd ˌ ɑ ɹ ɹ ˌ ɛ n d ˈ i
+rnet ˈ ɑ ɹ n ˈ ɛ t
+rni ˌ ɑ ɹ ɹ ˌ ɛ n ˈ I
+rnl ˌ ɑ ɹ ɹ ˌ ɛ n ˈ ɛ l
+rnm ˌ ɑ ɹ ɹ ˌ ɛ n ˈ ɛ m
+ro ɹ ˈ O
+roos ɹ ˈ u z
+ror ɹ ˈ ɔ ɹ
+rou ɹ ˈ u
+rp ˌ ɑ ɹ p ˈ i
+rs ˌ ɑ ɹ ɹ ˈ ɛ s
+rsa ˌ ɑ ɹ ɹ ˌ ɛ s ˈ A
+rsn ˌ ɑ ɹ ɹ ˌ ɛ s ˈ ɛ n
+rst ˌ ɑ ɹ ɹ ˌ ɛ s t ˈ i
+rsti ˈ ɑ ɹ s t ˈ I
+rsvp ˌ ɑ ɹ ɹ ˌ ɛ s v ˌ i p ˈ i
+rt ˌ ɑ ɹ t ˈ i
+rta ˌ ɑ ɹ t ˌ i ˈ A
+rte ˌ ɑ ɹ t ˌ i ˈ i
+rtfo ˌ ɑ ɹ t ˌ i ˌ ɛ f ˈ O
+rti ˌ ɑ ɹ t ˌ i ˈ I
+rtj ˌ ɑ ɹ t ˌ i ʤ ˈ A
+rtk ˌ ɑ ɹ t ˌ i k ˈ A
+rtl ˌ ɑ ɹ t ˌ i ˈ ɛ l
+rtm ˌ ɑ ɹ t ˌ i ˈ ɛ m
+rtn ˌ ɑ ɹ t ˌ i ˈ ɛ n
+rtnli ˌ ɑ ɹ t ˌ i ˈ ɛ n ˌ ɛ l ˈ I
+rtns ˌ ɑ ɹ t ˌ i ˌ ɛ n ˈ ɛ s
+rtnt ˌ ɑ ɹ t ˌ i ˌ ɛ n t ˈ i
+rts ˌ ɑ ɹ t ˌ i ˈ ɛ s
+rtw ˌ ɑ ɹ t ˌ i d ˈ ʌ b ᵊ l j ˌ u
+ru ɹ ˈ u
+rus ɹ ˈ u z
+russ ɹ ˈ ʌ s
+rv ˌ ɑ ɹ v ˈ i
+rvju ˌ ɑ ɹ v ˌ i ʤ ˌ A j ˈ u
+rw ˌ ɑ ɹ d ˈ ʌ b ᵊ l j ˌ u
+ry ɹ ˈ I
+rz ˌ ɑ ɹ z ˈ i
+rzde ˌ ɑ ɹ z ˌ i d ˌ i ˈ i
+s'tepb'a ˈ ɛ s t ˈ ɛ p b ə
+sa s ˈ ɑ
+sacrificed s ˈ æ k ɹ ə f ˌ I s t
+saddened s ˈ æ d ᵊ n d
+samll s ˈ æ m l ᵊ l
+sapiens s ˈ æ p i ə n z
+sary s ˈ ɛ ɹ i
+satel s ˈ A T ᵊ l
+sb ˌ ɛ s b ˈ i
+sche ʃ ˈ i
+sci s ˈ I
+scis s k ˈ ɪ s
+se s ˈ i
+sea's s ˈ i z
+seasons s ˈ i z ᵊ n z
+sek s ˈ ɛ k
+sekr s ˈ ɛ k ə ɹ
+sel s ˈ ɛ l
+selfl s ˈ ɛ l f ᵊ l
+selsi s ˈ ɛ l s i
+selvz s ˈ ɛ l v z
+semb s ˈ ɛ m
+sens s ˈ ɛ n z
+sentr s ˈ ɛ n t ə ɹ
+sep s ˈ ɛ p
+sepr s ˈ ɛ p ə ɹ
+seri s ˈ ɛ ɹ i
+ses s ˈ ɛ ᵻ z
+sesf s ˈ ɛ s f
+sesfl s ˈ ɛ s f ᵊ l
+sevn s ˈ ɛ v ə n
+sevnti s ˈ ɛ v n t i
+sevr s ˈ ɛ v ə ɹ
+sf ˌ ɛ s ˈ ɛ f
+sfa ˌ ɛ s ˌ ɛ f ˈ A
+sfl ˌ ɛ s ˌ ɛ f ˈ ɛ l
+shal ʃ ˈ æ l
+shel ʃ ˈ ɛ l
+shoul ʃ ˈ W l
+sia ʒ ə
+sid s ˈ ɪ d
+sil s ˈ ɪ l
+similarities s ˌ ɪ m ə l ˈ ɛ ɹ ə T i z
+sion s ɪ ˈ ɑ n
+sius s ˈ i ə s
+sive s ˈ I v
+sk ˌ ɛ s k ˈ A
+ske s k ˈ i
+skerd s k ˈ ɜ ɹ d
+skeri s k ˈ ɛ ɹ i
+skju ˌ ɛ s k ˌ A ʤ ˌ A j ˈ u
+skjuz ˌ ɛ s k ˈ A ʤ ˈ ʌ z
+sklu s k l ˈ u
+sko s k ˈ O
+skr ˌ ɛ s k ˌ A ˈ ɑ ɹ
+skra s k ɹ ˈ ɑ
+skrin s k ɹ ˈ ɪ n
+sku s k ˈ u
+skul s k ˈ ʌ l
+skw ˌ ɛ s k ˌ A d ˈ ʌ b ᵊ l j ˌ u
+skwer ˈ ɛ s k w ˈ ɜ ɹ
+sl ˌ ɛ s ˈ ɛ l
+sli s l ˈ I
+slo s l ˈ O
+sm ˌ ɛ s ˈ ɛ m
+smartphone's s m ˈ ɑ ɹ t f ˌ O n z
+smartphones s m ˈ ɑ ɹ t f ˌ O n z
+sme s m ˈ i
+smel s m ˈ ɛ l
+smo s m ˈ O
+smok s m ˈ ɑ k
+smu s m ˈ u
+sn ˌ ɛ s ˈ ɛ n
+sne s n ˈ i
+sno s n ˈ O
+sns ˌ ɛ s ˌ ɛ n ˈ ɛ s
+snt ˌ ɛ s ˌ ɛ n t ˈ i
+sntli ˌ ɛ s ˌ ɛ n t ˈ i ˌ ɛ l ˈ I
+someone's s ˈ ʌ m w ˌ ʌ n z
+son's s ˈ ʌ n z
+sor s ˈ ɔ ɹ
+sors s ˈ ɔ ɹ z
+sp ˌ ɛ s p ˈ i
+spe s p ˈ i
+spekt s p ˈ ɛ k t
+spel s p ˈ ɛ l
+spens s p ˈ ɛ n z
+sper s p ˈ ɜ ɹ
+spes s p ˈ ɛ s
+spi s p ˈ I
+spik s p ˈ ɪ k
+spir s p ˈ ɜ ɹ
+spl ˌ ɛ s p ˌ i ˈ ɛ l
+sple s p l ˈ i
+spo s p ˈ O
+spon s p ˈ ɑ n
+spr ˌ ɛ s p ˌ i ˈ ɑ ɹ
+spre s p ɹ ˈ i
+spred s p ɹ ˈ ɛ d
+spres s p ɹ ˈ ɛ z
+spu s p ˈ u
+sru ˌ ɛ s ˌ ɑ ɹ j ˈ u
+st s ə n t
+st'ep ˌ ɛ s t ˈ i ˈ ɛ p
+st'fu ˌ ɛ s t ˈ i f ˈ u
+statehouse s t ˈ A t h W s
+stb ˌ ɛ s t ˌ i b ˈ i
+ste s t ˈ i
+sted s t ˈ ɛ d
+ster s t ˈ ɜ ɹ
+sth ˌ ɛ s t ˌ i ˈ A ʧ
+stha ˈ ɛ s θ ˈ ɑ
+sti s t ˈ I
+stk ˌ ɛ s t ˌ i k ˈ A
+stl ˌ ɛ s t ˌ i ˈ ɛ l
+stla ˌ ɛ s t ˌ i ˌ ɛ l ˈ A
+stli ˌ ɛ s t ˌ i ˌ ɛ l ˈ I
+stm ˌ ɛ s t ˌ i ˈ ɛ m
+sto s t ˈ O
+stom s t ˈ ɑ m
+str ˌ ɛ s t ˌ i ˈ ɑ ɹ
+stra s t ɹ ˈ ɑ
+strawberries s t ɹ ˈ ɔ b ˌ ɛ ɹ i z
+stre s t ɹ ˈ i
+streetlamp s t ɹ ˈ i t l æ m p
+stres s t ɹ ˈ ɛ z
+stresfl s t ɹ ˈ ɛ s f ᵊ l
+strest s t ɹ ˈ ɛ s t
+stri s t ɹ ˈ I
+stro s t ɹ ˈ O
+stroom s t ɹ ˈ u m
+stru s t ɹ ˈ u
+struc s t ɹ ˈ ʌ k
+struct s t ɹ ˈ ʌ k t
+strug s t ɹ ˈ ʌ ɡ
+stu s t ˈ u
+students s t ˈ u d ᵊ n t s
+stw ˌ ɛ s t ˌ i d ˈ ʌ b ᵊ l j ˌ u
+styl s t ˈ I l
+su s ˈ u
+sual ʒ ˈ u ᵊ l
+suc s ˈ ʌ k
+sud s ˈ ʌ d
+suf s ˈ ʌ f
+sult s ˈ ʌ l t
+sunflowers s ˈ ʌ n f l ˌ W ə ɹ z
+superheros s ˈ u p ə ɹ h ˌ ɪ ɹ O z
+sw ˌ ɛ s d ˈ ʌ b ᵊ l j ˌ u
+swer s w ˈ ɜ ɹ
+swet s w ˈ ɛ t
+swi s w ˈ I
+swimsuits s w ˈ ɪ m s ˌ u t s
+swu s w ˈ u
+sy s ˈ ɪ
+syd s ˈ ɪ d
+sym s ˈ ɪ m
+symbolises s ˈ ɪ m b ə l ˌ I z ᵻ z
+sys s ˈ ɪ z
+t'e t ˈ i ˈ ɛ
+tage t ˈ A ʤ
+tah t ˈ ɑ
+tain t ˈ A n
+tance t ˈ æ n s
+tant t ˈ æ n t
+tary t ˈ ɛ ɹ i
+tas t ˈ ɑ z
+tb t ˌ i b ˈ i
+td t ˌ i d ˈ i
+te t ˈ i
+teachers' t ˈ i ʧ ə ɹ z
+teammates t ˈ i m m ˌ A t s
+tect t ˈ ɛ k t
+teenag t ˈ i n æ ɡ
+teenagers t ˈ i n ˌ A ʤ ə ɹ z
+teenth t ˈ i n θ
+teer t ˈ ɪ ɹ
+tek t ˈ ɛ k
+tekn t ˈ ɛ k ə n
+tekst t ˈ ɛ k s t
+tekstb t ˈ ɛ k s t b
+tekt t ˈ ɛ k t
+tel t ˈ ɛ l
+temb t ˈ ɛ m
+templ t ˈ ɛ m p ᵊ l
+tempr t ˈ ɛ m p ə ɹ
+temz t ˈ ɛ m z
+tence t ˈ ɛ n s
+teri t ˈ ɛ ɹ i
+tery t ˈ ɜ ɹ i
+th t ˌ i ˈ A ʧ
+that's ð ˈ æ t s
+theater's θ ˈ i ə T ə ɹ z
+ther ð ə ɹ
+thern ð ˈ ɜ ɹ n
+thest ð ɪ s t
+thir θ ˈ ɜ ɹ
+thun θ ˈ ʌ n
+thurs θ ˈ ɜ ɹ z
+tian t j ˈ æ n
+tian'anmen t j ˈ æ n ə n m ˌ ɛ n
+tidied t ˈ I d i d
+tience t ˈ I n s
+tient t ˈ I n t
+tif t ˈ ɪ f
+til t ˈ ɪ l
+tio t ˈ i O
+tion t ɪ ˈ ɑ n
+tis t ˈ i z
+tise t ˈ I z
+tish t ˈ ɪ ʃ
+tist t ˈ ɪ s t
+tistry t ˈ ɪ s t ɹ i
+tive t ˈ I v
+tivoli t ˈ i v O l i
+tju t ˌ i ʤ ˌ A j ˈ u
+tl t ˌ i ˈ ɛ l
+tld t ˌ i ˌ ɛ l d ˈ i
+tle t ˌ i ˌ ɛ l ˈ i
+tli t ˌ i ˌ ɛ l ˈ I
+tm t ˌ i ˈ ɛ m
+tn t ˌ i ˈ ɛ n
+tnd t ˌ i ˌ ɛ n d ˈ i
+tock t ˈ ɑ k
+toi t ˈ Y
+toise t ˈ Y z
+toma t ˈ O m ə
+tomer t ˈ O m ə ɹ
+tp t ˌ i p ˈ i
+tpr t ˌ i p ˌ i ˈ ɑ ɹ
+tr t ˌ i ˈ ɑ ɹ
+trac t ɹ ˈ æ k
+traf t ɹ ˈ æ f
+tral t ɹ ˈ æ l
+tralia t ɹ ˈ A l i ə
+tralian t ɹ ˈ A l i ə n
+transmits t ɹ æ n z m ˈ ɪ t s
+trav t ɹ ˈ æ v
+travellers t ɹ ˈ æ v ᵊ l ə ɹ z
+tre t ɹ ˈ i
+trea t ɹ ˈ i ə
+treme t ɹ ˈ i m
+tri t ɹ ˈ I
+tric t ɹ ˈ ɪ k
+trich t ɹ ˈ ɪ ʧ
+tries t ɹ ˈ I z
+tro t ɹ ˈ O
+trol t ɹ ˈ ɑ l
+tru t ɹ ˈ u
+truli t ɹ ˈ u l i
+ts t ˌ i ˈ ɛ s
+tsinghua t s ˈ ɪ ŋ h j u ə
+tu t ˈ u
+tuce t ˈ u s
+tude t ˈ u d
+tues t ˈ u z
+tume t ˈ u m
+tumn t ˈ ʌ m
+ture t j ˈ ʊ ɹ
+turpan t ˈ ɜ ɹ p æ n
+tv t ˌ i v ˈ i
+tw t ˌ i d ˈ ʌ b ᵊ l j ˌ u
+twe t w ˈ ɪ
+twelf t w ˈ ɛ l f
+twelv t w ˈ ɛ l v
+twen t w ˈ ɛ n
+twenti t w ˈ ɛ n t i
+ty t ˈ I
+uct ˈ ʌ k t
+ue j ˈ u
+ufo j ˌ u ˌ ɛ f ˈ O
+ug ˈ ʌ ɡ
+uk j ˌ u k ˈ A
+ule j ˈ u l
+un ˈ ʌ n
+un'hend ʌ n h ˈ ɛ n d
+uniforms j ˈ u n ə f ˌ ɔ ɹ m z
+universities j ˌ u n ə v ˈ ɜ ɹ s ə T i z
+university's j ˌ u n ə v ˈ ɜ ɹ s ə T i z
+ups ˌ ʌ p s
+ure j ˈ ʊ ɹ
+urgh ˈ ɜ ɹ ɡ
+usa j ˌ u ˌ ɛ s ˈ A
+usu j ˈ u z u
+utilities j u t ˈ ɪ l ə T i z
+va v ˈ ɑ
+valentine's v ˈ æ l ə n t ˌ I n z
+valu v ˈ ɑ l j u
+vant v ˈ æ n t
+vate v ˈ A t
+vd v ˌ i d ˈ i
+ve v ˈ i
+ved v ˈ ɛ d
+vel v ˈ ɛ l
+vem v ˈ ɛ m
+vemb v ˈ ɛ m
+ven v ˈ ɛ n
+veri v ˈ ɛ ɹ i
+vey v ˈ A
+vi ɹ ˌ O m ə n s ˈ ɪ k s
+vic v ˈ ɪ k
+vil v ˈ ɪ l
+viour v j ə ɹ
+vip v ˈ ɪ p
+vis v ˈ ɪ s
+vite v ˈ I t
+vival v ˈ ɪ v ᵊ l
+vive v ˈ I v
+vivor v ˈ I v ə ɹ
+vju v ˌ i ʤ ˌ A j ˈ u
+vl v ˌ i ˈ ɛ l
+vli v ˌ i ˌ ɛ l ˈ I
+vlin v ˈ i l ˈ ɪ n
+vm v ˌ i ˈ ɛ m
+vn v ˌ i ˈ ɛ n
+vo v ˈ O
+vol v ˈ ɑ l
+volve v ˈ ɑ l v
+vous v ˈ u z
+vr v ˌ i ˈ ɑ ɹ
+vri v ɹ ˈ I
+vz v ˌ i z ˈ i
+wal w ˈ æ l
+wang w ˈ æ ŋ ɡ
+watche w ˈ ɑ ʧ
+wea w ˈ i
+webp w ˈ ɛ b p
+websa w ˈ ɛ b s ə
+wednes w ˈ ɛ d n ɪ z
+week's w ˈ i k s
+weekends w ˈ i k ˌ ɛ n d z
+wel w ˈ ɛ l
+wenzde w ˈ ɛ n z d
+wern w ˈ ɜ ɹ n
+westray w ˈ ɛ s t ɹ A
+westre w ˈ ɛ s t ə ɹ
+what's w ˌ ʌ t s
+whis w ˈ I z
+wi w ˈ I
+wich w ˈ ɪ ʧ
+wife's w ˈ I f s
+wifi w ˈ I f I
+wildflowers w ˈ I l d f l ˌ W ə ɹ z
+wom w ˈ ɑ m
+women's w ˈ ɪ m ə n z
+wor w ˈ ɜ ɹ
+world's w ˈ ɜ ɹ l d z
+xsc ˌ ɛ k s ˌ ɛ s s ˈ i
+xun z ˈ ʌ n
+year's j ˈ ɪ ɹ z
+yel j ˈ ɛ l
+yugong j ˈ u ɡ ɔ ŋ
+za z ˈ ɑ
+zb z ˌ i b ˈ i
+zbli z ˈ i b l ˈ I
+zd z ˌ i d ˈ i
+zde z ˌ i d ˌ i ˈ i
+zebr z ˈ ɛ b ə ɹ
+zent z ˈ ɛ n t
+zi z ˈ I
+zil z ˈ ɪ l
+zl z ˌ i ˈ ɛ l
+zle z ˌ i ˌ ɛ l ˈ i
+zli z ˌ i ˌ ɛ l ˈ I
+zm z ˌ i ˈ ɛ m
+zn z ˌ i ˈ ɛ n
+znd z ˌ i ˌ ɛ n d ˈ i
+zo z ˈ O
+zoologists z u ˈ ɑ l ə ʤ ɪ s t s
+zpe z ˌ i p ˌ i ˈ i
+zu z ˈ u
+zy z ˈ I
+accidents ˈæksɪdənts
+achievements əʧˈivmənts
+adjustments əʤˈʌstmənts
+andy ˈændi
+apologies əpˈɑləʤiz
+applications ˌæplɪkˈAʃənz
+armies ˈɑɹmiz
+attitudes ˈæTɪtˌudz
+autumns ˈɔTʌmz
+aval ˈævᵊl
+basins bˈAsənz
+basketballs bˈæskɪtbˌɔlz
+bathrooms bˈæθɹumz
+berries bˈɛɹiz
+blogs blˈɑɡz
+bodies bˈɑdiz
+cans kˈænz
+centuries sˈɛnʧəɹɹiz
+ceremonies sˈɛɹᵻməniz
+charities ʧˈæɹᵻTiz
+chocolates ʧˈɑkləts
+communicates kəmjˈunᵻkˌAts
+communications kəmjˌunɪkˈAʃənz
+communities kəmjˈunᵻTiz
+companies kˈʌmpəniz
+concluded kəŋklˈudᵻd
+concludes kəŋklˈudz
+consequences kˈɑnsɪkwənsᵻz
+conventions kənvˈɛnʃənz
+conversations kɑnvəɹsˈAʃənz
+copied kˈɑpɪd
+copying kˈɑpɪɪŋ
+corrections kəɹɹˈɛkʃənz
+corridors kˈɔɹɪdˌɔɹz
+cousins kˈʌzənz
+destinies dˈɛstɪniz
+diaries dˈIəɹɹiz
+differences dˈɪfɹənsᵻz
+directors dᵻɹˈɛktəɹz
+disabilities dˌɪsəbˈɪləTiz
+donut dˈOnʌt
+duties dˈuTiz
+educates ˈɛʤukˌAts
+educators ˈɛʤukˌATəɹz
+emojis ɪmˈOʤiz
+encouragements ɛŋkˈɜɹɪʤmənts
+encourages ɛŋkˈɜɹɪʤᵻz
+evaluates ɪvˈæljuˌAts
+examples ɛɡzˈæmpᵊlz
+exhibitions ɛksɪbˈɪʃənz
+exits ˈɛɡzɪts
+expects ɛkspˈɛkts
+expenses ɛkspˈɛnsᵻz
+explained ɛksplˈAnd
+explains ɛksplˈAnz
+explored ɛksplˈɔɹd
+explores ɛksplˈɔɹz
+failures fˈAlɪɹz
+financed fInˈænst
+garments ɡˈɑɹmənts
+graduations ɡɹˌæʤuˈAʃənz
+grande ɡɹˈænd
+headmasters hɛdmˈæstəɹz
+headwaiter hˈɛdwATəɹ
+histories hˈɪstəɹɹiz
+holidays hˈɑlɪdˌAz
+hometowns hˈOmtWnz
+husbands hˈʌsbəndz
+influenced ˈɪnfluənst
+invitations ɪnvɪtˈAʃənz
+ioc ˈIɑk
+januaries ʤˈænjuˌɛɹiz
+kitchens kˈɪʧənz
+kungfu kˈʌŋfu
+kungurian kʌŋɡjˈʊɹɹiən
+laba lˈɑbə
+laptops lˈæptɑps
+lingling lˈɪŋɡəlɪŋ
+liwei lˈɪwA
+lollipops lˈɑlɪpˌɑps
+magazines mˌæɡəzˈinz
+mapo mˈɑpO
+marinated mˈæɹᵻnˌATᵻd
+marries mˈæɹiz
+materials mətˈɪɹiᵊlz
+mba ˌɛmbˌiˈA
+medicines mˈɛdəsənz
+mentions mˈɛnʃənz
+moments mˈOmənts
+movements mˈuvmənts
+neighbourhoods nˈAbəɹhˌʊdz
+niagara nIˈæɡɹə
+norte nˈɔɹt
+onions ˈʌniənz
+opportunities ɑpəɹtˈunᵻTiz
+outputs ˈWtpˌʊts
+overtook ˌOvəɹtˈʊk
+passports pˈæspɔɹts
+passwords pˈæswɜɹdz
+personalities pˌɜɹsənˈælᵻTiz
+pigeons pˈɪʤənz
+pongs pˈɑŋz
+presentations pɹˌɛzəntˈAʃənz
+productivities pɹˌɑdəktˈɪvᵻTiz
+pronunciations pɹənˌʌnsɪˈAʃənz
+pulitzer pjˈʊlɪtsəɹ
+qualities kwˈɔlᵻTiz
+raincoats ɹˈAŋkOts
+reasons ɹˈizənz
+recycles ɹᵻsˈIkᵊlz
+responsibilities ɹᵻspˌɑnsəbˈɪlᵻTiz
+restaurants ɹˈɛstɹɑnts
+rmb ˌɑɹɹˌɛmbˈi
+safeties sˈAftiz
+satellites sˈæTəlˌIts
+schoolbags skˈulbæɡz
+sentences sˈɛntənsᵻz
+sirs sˈɜɹz
+situations sˌɪʧuˈAʃənz
+skies skˈIz
+societies səsˈIəTiz
+solidified səlˈɪdᵻfˌId
+songwriters sˈɔŋɹITəɹz
+spacesuits spˈAssuts
+spacewomen spˈAswɪmˌɪn
+strategies stɹˈæTəʤiz
+technologies tɛknˈɑləʤiz
+timetables tˈImtAbᵊlz
+translated tɹænslˈATᵻd
+translates tɹænslˈAts
+translations tɹænslˈAʃənz
+unbuttoned ʌnbˈʌtnd
+valleys vˈælɪz
+violinists vˈIəlɪnˌɪsts
+violins vIəlˈɪnz
+vocabularies vOkˈæbjʊlˌɛɹiz
+websites wˈɛbsIts
+wechat wˈɛʧæt
+welcomed wˈɛlkʌmd
+welcomes wˈɛlkʌmz
+wh dˌʌbᵊljˌuˈAʧ
+workplaces wˈɜɹkplAsᵻz
+worries wˈʌɹiz
+yuanxiao jˌuəŋksˈɪW
+zhang ʒˈæŋ
+anyone's ˈɛnɪwˌʌnz
+artist's ˈɑɹTɪsts
+beijing's bAʤˈɪŋz
+body's bˈɑdiz
+butterfly's bˈʌTəɹflˌIz
+buyer's bˈIəɹz
+canada's kˈænədəz
+child's ʧˈIldz
+city's sˈɪTiz
+country's kˈʌntɹiz
+court's kˈɔɹts
+dad's dˈædz
+death's dˈɛθz
+doctor's dˈɑktəɹz
+eagle's ˈiɡᵊlz
+editor's ˈɛdɪTəɹz
+educator's ˈɛʤukˌATəɹz
+elephant's ˈɛlɪfənts
+everybody's ˈɛvɹɪbˌɑdiz
+fisherman's fˈɪʃəɹmənz
+germany's ʤˈɜɹməniz
+giraffe's ʤᵻɹˈæfs
+grandma's ɡɹˈændmɑz
+harm's hˈɑɹmz
+headmaster's hɛdmˈæstəɹz
+idol's ˈIdᵊlz
+jamaica's ʤəmˈAkəz
+kitten's kˈɪtnz
+learner's lˈɜɹnəɹz
+lily's lˈɪliz
+more's mˈɔɹz
+owner's ˈOnəɹz
+person's pˈɜɹsənz
+peru's pəɹɹˈuz
+rabbit's ɹˈæbɪts
+rain's ɹˈAnz
+season's sˈizənz
+sky's skˈIz
+speaker's spˈikəɹz
+spider's spˈIdəɹz
+stone's stˈOnz
+sun's sˈʌnz
+teacher's tˈiʧəɹz
+there'll ðɛɹl
+tiger's tˈIɡəɹz
+today's tədˈAz
+tonight's tənˈIts
+toronto's təɹɹˈɑntOz
+tree's tɹˈiz
+worker's wˈɜɹkəɹz
+zealand's zˈiləndz
