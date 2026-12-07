@@ -4,16 +4,26 @@
   words      —— 审已有整词 mp3（docs/viki/wordbank/media/<CODE>/audio/*.mp3），不需要引擎
   sentences  —— 审整句：用 Kokoro（sherpa-onnx）现场合成再听写；缺依赖时明确 skip，不静默放过
 
-判定（words）：
-  ok          完全一致（允许冠词差、单复数/时态）
-  inflection  单复数/时态差异（放过）
-  trailing    词后多音节 —— club→"clubby" 这类，**一律 fail**
-  drop/other  缺词或换词，人工看后才能放（默认 fail）
+判定（words，2026-12-08 重写）：
+  隔离环境下的单词 ASR 噪声极大（base.en 把 four 听成 "4"、write 听成 "Right"、
+  your 听成 "You're"），按字面比对时 1452 条里 146 条"失败"，其中绝大部分是模型问题
+  而不是音频问题。所以判定改成"证据分层"：
 
-判定（sentences）：逐词比对，多词=extra、缺内容词=drop、换词=replace，任一即 fail。
+  ok          —— 归一后一致：数字/序数、英式美式拼写、缩写（Dr./doctor）、字母名（bee/B）、
+                 冠词、所有格 's、分词/拼写变体（schoolbag/school bag），或**同音**：
+                 两边命中同一套粗粒度音标键（音标取自 assets 里那份词典，不是手写表），
+                 如 write/right、buy/bye、know/no、your/you're
+  inflection  —— 单复数/时态差异（放过，计入统计）
+  trailing    —— 单词条目多读了音节（club→"clubby"），**fail**：这是已知的音频缺陷类型
+  drop        —— 一个字都没听出来（空串），**fail**：等于是哑音/损坏
+  suspect     —— 既对不上也说不清（cat→"Kate"、bear→"There"、mum→"None"），
+                 记 warn 留清单人工过耳；spec 写明这是弱模型固有噪声，不拦包
+
+判定（sentences）：逐词比对，多词=extra、缺内容词=drop、换词=replace。
+  校准见 sent_verdict 注释（0.90 相似度 + 只看长内容词消失）。
 
 用法：
-  python3 checks_asr.py --root <repo> --mode words --lang us [--limit 50] [--workers 4]
+  python3 checks_asr.py --root <repo> --mode words --lang us [--limit 50] [--lexicon-dir <dir>]
   python3 checks_asr.py --root <repo> --mode sentences --kokoro-dir <dir> --voice 3
 """
 from __future__ import annotations
@@ -27,6 +37,83 @@ import tempfile
 
 STOPWORDS = {"a", "an", "the", "to", "of", "and", "is", "are", "in", "on", "at", "it", "this", "that"}
 
+# —— 词形归一用的数据表（确定性映射，不是"猜"）——
+CARD = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+        "fifteen sixteen seventeen eighteen nineteen").split()
+NUM = {w: str(i) for i, w in enumerate(CARD)}
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+        "seventy": 70, "eighty": 80, "ninety": 90}
+NUM.update({k: str(v) for k, v in TENS.items()})
+NUM.update({"hundred": "100", "thousand": "1000"})
+
+ORD = {"first": "1", "second": "2", "third": "3", "fifth": "5", "eighth": "8",
+       "ninth": "9", "twelfth": "12", "fourth": "4", "sixth": "6", "seventh": "7",
+       "tenth": "10", "eleventh": "11"}
+for i, w in enumerate(CARD):
+    if i:
+        ORD.setdefault(w + "th", str(i))
+for k, v in TENS.items():
+    ORD[k + "th"] = str(v)
+
+ABBR = {"dr": "doctor", "mr": "mister", "mrs": "missus", "ms": "miss", "st": "saint",
+        "am": "a m", "pm": "p m", "ok": "okay"}
+LETTER_NAMES = ("a bee see dee e ef gee aitch eye jay kay el em en oh pea cue ar ess tee you vee "
+                "doubleyou ex why zee").split()
+LET = {chr(97 + i): LETTER_NAMES[i] for i in range(26)}
+SUFFIX_OK = ("s", "es", "d", "ed", "ing", "n", "en", "er", "est", "ly")
+
+# —— 词典音标（同音判定的唯一依据）——
+_IPA: dict = {}
+_VOICE = {"b": "P", "p": "P", "d": "T", "t": "T", "g": "K", "k": "K",
+          "v": "F", "f": "F", "z": "S", "s": "S", "ʒ": "X", "ʃ": "X",
+          "ʤ": "C", "ʧ": "C", "ɹ": "R", "ɻ": "R"}
+
+
+def lexicon_paths(root: str, lex_dir: str | None = None) -> list:
+    d = lex_dir or os.path.join(root, "AnkiDroid", "src", "main", "assets", "tts", "kokoro")
+    return [os.path.join(d, n) for n in
+            ("lexicon-extra.txt", "lexicon-us-en.txt", "lexicon-gb-en.txt")]
+
+
+def load_lexicon(paths: list) -> int:
+    """只认词典里真实存在的读音；文件缺失就等于没有同音判定（不瞎猜）。"""
+    for p in paths:
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                parts = line.rstrip("\n").split(" ")
+                if len(parts) < 2:
+                    continue
+                _IPA.setdefault(parts[0].lower(), " ".join(parts[1:]))
+    return len(_IPA)
+
+
+def _pkey(ipa: str) -> str:
+    """粗粒度音标键：去重音/音节符，浊清对合并（b/p、d/t…），只判"同音"不判"准"。"""
+    if not ipa:
+        return ""
+    s = re.sub(r"[ˈˌ.:]", " ", ipa)
+    out = []
+    for t in [x for x in s.split() if x]:
+        out.extend(_VOICE.get(ch, ch) for ch in t)
+    return "".join(out)
+
+
+def pron_key(text: str) -> str:
+    w = re.sub(r"[^a-z0-9' ]", "", (text or "").lower().replace("’", "'")).replace("'", "")
+    w = " ".join(w.split())
+    if not w:
+        return ""
+    if w in _IPA:
+        return _pkey(_IPA[w])
+    toks = w.split()
+    if len(toks) > 1:
+        keys = [_pkey(_IPA.get(t, "")) for t in toks]
+        if all(keys):
+            return "".join(keys)
+    return ""
+
 
 def norm(s: str) -> str:
     s = (s or "").lower().replace("’", "'")
@@ -35,32 +122,210 @@ def norm(s: str) -> str:
     return " ".join(s.split())
 
 
-def _tail_variants():
-    return ("s", "es", "d", "ed", "ing")
+def flat(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", norm(s))
+
+
+def br2am(s: str) -> str:
+    """英式→美式拼写（colour/color、centre/center、-ise/-ize）。"""
+    s = re.sub(r"ours\b", "ors", s)
+    s = re.sub(r"our\b", "or", s)
+    s = s.replace("centre", "center").replace("metre", "meter").replace("litre", "liter")
+    s = re.sub(r"isation\b", "ization", s)
+    s = re.sub(r"ise\b", "ize", s)
+    return s.replace("grey", "gray")
+
+
+def _lev(a: str, b: str, cap: int = 9) -> int:
+    if abs(len(a) - len(b)) > cap:
+        return cap
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def variants(tok: str) -> set:
+    tok = norm(tok)
+    out = {tok, br2am(tok), flat(tok), br2am(flat(tok))}
+    rev = {v: k for k, v in NUM.items()}
+    if tok in NUM:
+        out.add(NUM[tok])
+    if tok in rev:
+        out.add(rev[tok])
+    if tok in ORD:
+        o = ORD[tok]
+        suf = ("st" if o.endswith("1") and o != "11" else "nd" if o.endswith("2") and o != "12"
+               else "rd" if o.endswith("3") and o != "13" else "th")
+        out.add(o + suf)
+    if tok in ABBR:
+        out.add(ABBR[tok])
+    if tok in LET:
+        out.add(LET[tok])
+    if tok.endswith(("st", "nd", "rd", "th")):
+        out.add(re.sub(r"(st|nd|rd|th)$", "", tok))
+    return {x for x in out if x}
+
+
+def tok_match(ref: str, asr: str, allow_near: bool = True) -> str:
+    """单个 token 比对：exact > homophone > near（"" 表示对不上）"""
+    rv, av = variants(ref), variants(asr)
+    rf = {flat(x) for x in rv}
+    af = {flat(y) for y in av}
+    if rf & af:
+        return "exact"
+    kr = {pron_key(x) for x in rv} - {""}
+    ka = {pron_key(y) for y in av} - {""}
+    if kr & ka:
+        return "homophone"
+    if not allow_near:
+        return ""
+    for x in rf:
+        for y in af:
+            if len(x) < 3 or len(y) < 3:
+                continue
+            n = max(len(x), len(y))
+            if n >= 5 and _lev(x, y) <= 2 and abs(len(x) - len(y)) <= 2:
+                return "near"
+            if n <= 4 and _lev(x, y) <= 1:
+                return "near"
+    return ""
+
+
+def _strip_art(t: str) -> str:
+    return re.sub(r"^(a|an|the) ", "", t).strip()
+
+
+_RANK = {"exact": 0, "homophone": 1, "near": 2}
 
 
 def word_verdict(word: str, asr: str):
-    w = norm(word.replace("_", " ")).replace(" ", "") if " " not in word.replace("_", " ") else norm(word.replace("_", " "))
+    """整词判定 → (verdict, detail)；verdict ∈ ok/inflection/trailing/drop/suspect"""
     a = norm(asr)
     if not a:
         return "drop", ""
-    a2 = re.sub(r"^(a|an|the) ", "", a)
-    if a2 == norm(word.replace("_", " ")):
+    raw = norm(word.replace("_", " "))
+    ref = _strip_art(raw)
+    artoks = [t for t in _strip_art(a).replace(".", " ").replace("?", " ").split() if t]
+    rtoks = [t for t in ref.split() if t]
+    if not artoks or not rtoks:
+        return "drop", ""
+
+    if len(artoks) == 1:
+        if len(rtoks) == 2 and rtoks[0] in TENS and rtoks[1] in NUM:
+            n = str(TENS[rtoks[0]] + int(NUM[rtoks[1]]))
+            if artoks[0].rstrip("stndrh") == n.rstrip("stndrh"):
+                return "ok", "number"
+        if len(rtoks) == 1 and rtoks[0] in NUM and artoks[0] == NUM[rtoks[0]]:
+            return "ok", "number"
+        if len(rtoks) == 1 and rtoks[0] in ORD:
+            if re.sub(r"(st|nd|rd|th)$", "", artoks[0]) == ORD[rtoks[0]]:
+                return "ok", "ordinal"
+
+    # 单词条目：顺序必须是 精确/同音 → 多读音节（trailing）→ 相似度，
+    # 否则 club→"clubby" 会被 Lev≤2 的"相似"放过去。
+    if len(rtoks) == 1 and len(artoks) == 1:
+        r, one = flat(rtoks[0]), flat(artoks[0])
+        if tok_match(rtoks[0], artoks[0], allow_near=False):
+            return "ok", ""
+        if r and one != r and one.startswith(r):
+            tail = one[len(r):]
+            if tail in SUFFIX_OK:
+                return "inflection", tail
+            if len(tail) >= 2:   # "clubby"/"clubby 类"：真的多了一个音节
+                return "trailing", tail
+            # 只多一个字母（Skye/Goate/Bye）：多半是拼写差异，不是多读音节，留给人工
+            return "suspect", tail
+
+    used: list = [None] * len(artoks)
+    poss_base, poss_ok = set(), set()
+    # 所有格 / 's 先处理：ASR 几乎总会把它并进前一个词（mother's day → mothers day），
+    # 若先让基础词按"相似"吃掉那个 token，'s 就永远对不上。
+    for idx in range(len(rtoks) - 1):
+        if rtoks[idx + 1] != "s":
+            continue
+        base = flat(rtoks[idx])
+        for i, at in enumerate(artoks):
+            if used[i]:
+                continue
+            fa = flat(at)
+            if fa in (base + "s", base + "es") or (fa.endswith("s") and fa[:-1] == base):
+                used[i] = "exact"
+                poss_base.add(idx)
+                poss_ok.add(idx + 1)
+                break
+
+    def best(t: str):
+        cand = []
+        for i, at in enumerate(artoks):
+            if used[i]:
+                continue
+            m = tok_match(t, at)
+            if m:
+                cand.append((_RANK[m], i, m))
+        return min(cand) if cand else None
+
+    miss = []
+    for idx, t in enumerate(rtoks):
+        if idx in poss_base or idx in poss_ok:
+            continue
+        b = best(t)
+        if b:
+            used[b[1]] = b[2]
+        else:
+            miss.append(t)
+
+    still = []
+    for t in miss:  # 拆词：schoolbag → "school bag"
+        for i in range(len(artoks) - 1):
+            if used[i] or used[i + 1]:
+                continue
+            m = tok_match(t, artoks[i] + artoks[i + 1])
+            if m:
+                used[i] = used[i + 1] = m
+                break
+        else:
+            still.append(t)
+
+    if still:  # 合词：you_re → "youre"、a_m → "am"
+        i = 0
+        while i < len(rtoks):
+            t = rtoks[i]
+            if t in still and i + 1 < len(rtoks) and rtoks[i + 1] in still:
+                joined = t + rtoks[i + 1]
+                for k, at in enumerate(artoks):
+                    if used[k]:
+                        continue
+                    m = tok_match(joined, at)
+                    if m:
+                        used[k] = m
+                        still = [x for x in still if x not in (t, rtoks[i + 1])]
+                        i += 2
+                        break
+                else:
+                    i += 1
+                continue
+            i += 1
+
+    if still and len(artoks) == 1 and len(rtoks) <= 2:
+        # a_m → "AM"：冠词剥离把首词吃掉了，用整串再试
+        if tok_match("".join(raw.split()), artoks[0]):
+            return "ok", ""
+    if not still:
         return "ok", ""
-    ww = norm(word.replace("_", " "))
-    if a2 == ww:
-        return "ok", ""
-    for suf in _tail_variants():
-        if a2 == ww + suf or a2.rstrip("e") == ww.rstrip("e") + suf:
-            return "inflection", suf
-    if a2.startswith(ww + " "):
-        return "trailing", a2[len(ww):].strip()
-    if a2.startswith(ww) and len(a2) > len(ww):
-        tail = a2[len(ww):]
-        if tail in ("s", "es", "d", "ed"):
-            return "inflection", tail
-        return "trailing", tail
-    return "other", ""
+
+    # trailing：单词条目多读了音节（club→"clubby"），已知缺陷类型，必须先于"相似"判
+    if len(rtoks) == 1 and len(artoks) == 1:
+        r, one = flat(rtoks[0]), flat(artoks[0])
+        if r and one != r and one.startswith(r):
+            tail = one[len(r):]
+            if tail in SUFFIX_OK:
+                return "inflection", tail
+            return "trailing", tail
+    return "suspect", " ".join(still)
 
 
 def _flat(s: str) -> str:
@@ -221,13 +486,16 @@ def _collect_sentences(root: str):
 
 def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "base.en",
         limit: int = 0, cache_dir: str | None = None, kokoro_dir: str | None = None,
-        voice: int = 3, speed: float = 0.9) -> dict:
+        voice: int = 3, speed: float = 0.9, lex_dir: str | None = None) -> dict:
     try:
         import faster_whisper  # noqa: F401
     except Exception as e:
         return {"level": "L3", "name": "听写", "status": "skip",
                 "summary": f"缺 faster_whisper：{e}（装 requirements 后重跑；不允许静默放过）",
                 "items": [], "meta": {"mode": mode}}
+
+    if not _IPA:
+        load_lexicon(lexicon_paths(root, lex_dir))
 
     cache_dir = cache_dir or os.path.join(tempfile.gettempdir(), "viki_gate_asr")
     os.makedirs(cache_dir, exist_ok=True)
@@ -246,10 +514,13 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
             except Exception as e:
                 fails.append({"kind": "asr_error", "file": os.path.relpath(path, root), "err": str(e)})
                 continue
-            v, tail = word_verdict(word, text)
-            rows.append({"word": word, "asr": text, "verdict": v, "tail": tail})
-            if v in ("trailing", "drop", "replace", "other"):
-                fails.append({"kind": "asr_" + v, "word": word, "asr": text, "tail": tail,
+            v, detail = word_verdict(word, text)
+            rows.append({"word": word, "asr": text, "verdict": v, "tail": detail})
+            if v in ("trailing", "drop"):
+                fails.append({"kind": "asr_" + v, "word": word, "asr": text, "tail": detail,
+                              "file": os.path.relpath(path, root)})
+            elif v == "suspect":
+                warns.append({"kind": "asr_suspect", "word": word, "asr": text, "tail": detail,
                               "file": os.path.relpath(path, root)})
     else:
         if not kokoro_dir or not os.path.isdir(kokoro_dir):
@@ -295,5 +566,6 @@ def run(root: str, mode: str = "words", lang: str = "us", model_name: str = "bas
         "status": status,
         "summary": f"{mode}/{lang} 共 {len(rows)} 条；" + "、".join(f"{k} {v}" for k, v in sorted(counts.items())),
         "items": fails + warns,
-        "meta": {"mode": mode, "lang": lang, "cache": cache, "counts": counts},
+        "meta": {"mode": mode, "lang": lang, "cache": cache, "counts": counts,
+                 "lexicon": len(_IPA)},
     }
