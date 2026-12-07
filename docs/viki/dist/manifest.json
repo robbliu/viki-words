@@ -13,7 +13,7 @@
       "words": 28,
       "media": 84,
       "apkg": "BJ-1A.apkg",
-      "sha256_16": "7dbc0598bf24367a",
+      "sha256_16": "e5abd1750022c898",
       "sample": false
     },
     {
@@ -27,7 +27,7 @@
       "words": 38,
       "media": 114,
       "apkg": "BJ-1B.apkg",
-      "sha256_16": "50c700ff3464e4e9",
+      "sha256_16": "ba99db3e4af09c78",
       "sample": false
     },
     {
@@ -41,7 +41,7 @@
       "words": 36,
       "media": 108,
       "apkg": "BJ-2A.apkg",
-      "sha256_16": "4000ac7e16d837d3",
+      "sha256_16": "6ef8ab2fff9e4ba2",
       "sample": false
     },
     {
@@ -59,7 +59,7 @@
       "words": 44,
       "media": 132,
       "apkg": "BJ-2B.apkg",
-      "sha256_16": "6f7352f394faa42f",
+      "sha256_16": "51c881259459ca51",
       "sample": false
     },
     {
@@ -78,7 +78,7 @@
       "words": 157,
       "media": 471,
       "apkg": "BJ-3A.apkg",
-      "sha256_16": "701f85f0f2c9672e",
+      "sha256_16": "aba50d6896cf6a87",
       "sample": false
     },
     {
@@ -97,7 +97,7 @@
       "words": 144,
       "media": 432,
       "apkg": "BJ-3B.apkg",
-      "sha256_16": "668489f975e72abb",
+      "sha256_16": "8a6a45d574f2794a",
       "sample": false
     },
     {
@@ -116,7 +116,7 @@
       "words": 134,
       "media": 289,
       "apkg": "BJ-4A.apkg",
-      "sha256_16": "6bcabb69cecff666",
+      "sha256_16": "56311143e16afe65",
       "sample": false
     },
     {
@@ -135,7 +135,7 @@
       "words": 126,
       "media": 277,
       "apkg": "BJ-4B.apkg",
-      "sha256_16": "c58f7be988c09808",
+      "sha256_16": "b2e85723bba4d436",
       "sample": false
     },
     {
@@ -154,7 +154,7 @@
       "words": 169,
       "media": 347,
       "apkg": "BJ-5A.apkg",
-      "sha256_16": "39498fe2c2a0c4b3",
+      "sha256_16": "184a255ddac48542",
       "sample": false
     },
     {
@@ -173,7 +173,7 @@
       "words": 154,
       "media": 317,
       "apkg": "BJ-5B.apkg",
-      "sha256_16": "f0ebc57f84e1d01b",
+      "sha256_16": "16bad59840f7255a",
       "sample": false
     },
     {
@@ -192,7 +192,7 @@
       "words": 148,
       "media": 302,
       "apkg": "BJ-6A.apkg",
-      "sha256_16": "55256cd84e27cd35",
+      "sha256_16": "36ba5744b2d21ea5",
       "sample": false
     },
     {
@@ -206,7 +206,7 @@
       "words": 0,
       "media": 0,
       "apkg": "BJ-6B.apkg",
-      "sha256_16": "6f881d3a236f0c0c",
+      "sha256_16": "0f13ffc844d1cb31",
       "sample": false
     },
     {
@@ -221,9 +221,65 @@
         "4": "Unit 4"
       },
       "words": 274,
-      "media": 564,
+      "media": 822,
       "apkg": "BS-7A.apkg",
-      "sha256_16": "ea8c6c1c45bb4c90",
+      "sha256_16": "21301d5d8c676fbd",
+      "sample": false
+    },
+    {
+      "code": "BS-7B",
+      "deck": "Viki Words::北师大版::七年级下",
+      "deck_id": 2041414759,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 428,
+      "media": 428,
+      "apkg": "BS-7B.apkg",
+      "sha256_16": "dacd50e252896c7d",
+      "sample": false
+    },
+    {
+      "code": "BS-8A",
+      "deck": "Viki Words::北师大版::八年级上",
+      "deck_id": 1545519378,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 513,
+      "media": 513,
+      "apkg": "BS-8A.apkg",
+      "sha256_16": "55a0c72c49468a8d",
+      "sample": false
+    },
+    {
+      "code": "BS-8B",
+      "deck": "Viki Words::北师大版::八年级下",
+      "deck_id": 1965387944,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 296,
+      "media": 296,
+      "apkg": "BS-8B.apkg",
+      "sha256_16": "5c67724aa673e955",
+      "sample": false
+    },
+    {
+      "code": "BS-9A",
+      "deck": "Viki Words::北师大版::九年级上",
+      "deck_id": 1966313555,
+      "units": 1,
+      "unit_titles": {
+        "1": "全册"
+      },
+      "words": 231,
+      "media": 231,
+      "apkg": "BS-9A.apkg",
+      "sha256_16": "61baec8f2f2d1acd",
       "sample": false
     }
   ]
