@@ -23,7 +23,7 @@
 | **L0** | 资产完整性 | 必填字段齐；`audio_us/audio_uk` 文件存在；24000 Hz 单声道；时长超限即失败；`syllable` 去连字符后与 `word` 一致；两个音频字段皆空 = 运行时 TTS 词条，豁免音频检查 | ffprobe（缺则回落 mutagen 读 mp3 头） | 全量 ~5 分钟（`--probe N` 可抽查） |
 | **L1** | 音素字符 | 音素串字符必须在白名单内（禁 ASCII `g` / `'` / `:`）；音标展示字段同类问题记 warn；不得把展示音标直接喂合成 | 无 | 秒级 |
 | **L2** | 词典覆盖（丢词闸门） | 库里所有朗读文本逐词查 `lexicon-extra → us → gb`，查不到就是运行时必然丢词；分 `oov` / `inflection_missing` / `bad_morphology` | 三份词典（Git LFS，需 `git lfs pull`） | 10 秒 |
-| **L3** | 听写 | 整词 mp3 全量 ASR：`drop`（一个字没听到）/`trailing`（多读音节，club→"clubby"）即失败；`suspect`（对不上但说不清，如 cat→"Kate"、bear→"There"）记 warn 不拦包，详见 §4 末。整句现场合成再听写：丢词即失败，多词/换词记 warn | faster-whisper + ffmpeg（句子级另需 sherpa-onnx + 模型） | 整词全量 ~40 分钟（单进程）；调判定可用 `--from-cache` 秒级重判 |
+| **L3** | 听写 | 整词 mp3 全量 ASR：`drop`（一个字没听到）/`trailing`（多读音节，club→"clubby"）即失败；`suspect`（对不上但说不清，如 cat→"Kate"、bear→"There"）记 warn 不拦包，详见 §4 末。整句现场合成再听写：丢词即失败，多词/换词记 warn | faster-whisper + ffmpeg（句子级另需 sherpa-onnx + 模型） | 首次全量 ~40 分钟（单进程）；之后 `--from-cache --incremental` 只重听新增/重录音频，通常秒级 |
 | **L4** | 黄金集回归 | `golden.json` 30 条逐条与 `golden_baseline.json` 比对，任何一条从 ok 变坏即失败 | 同 L3 | 分钟级 |
 | **L5** | 运行时变异检测（待实现） | 合成结果「时长 / 字符数」比偏离基线区间 → 判疑似丢词，自动重合成一次并记日志 | App 内 | 实时 |
 
@@ -75,15 +75,15 @@ python3 gate.py --update-golden            # 全过之后才允许刷新 L4 基�
 产物 `gate_out/gate_report.md` + `gate_result.json`。退出码：`0` 全过 / `1` 有层失败 / `2` 有层 skip（缺依赖，按 fail-closed 视为未通关）。
 
 ## 5. 失败处理纪律
-
 1. **不许"先合并后修"**：失败时改数据或改规则二选一，不许绕过。
 2. **运行时 TTS 词条不许借豁免逃审**：音频字段空 ⇒ 该词读音唯一来源是现场合成，所以它的词头必须过 L2（词典可读）、例句必须过 L3 句子级；两项任一缺失即视为未覆盖。
 3. **L3 的 `trailing`/`drop` 一律当缺陷**，按《SOP》音色纪律逐个试音色并复核；全音色都不干净 → 回滚原音，写进 `4.1 个案定稿`。
-7. **`suspect` 不是缺陷证据**：弱模型（base.en）对**孤立短词**的噪声极大——`four` 听成 "4"、`write` 听成 "Right"、`your` 听成 "You're"。所以整词判定先做证据归一层（数字/序数、英美拼写、缩写、字母名、冠词、所有格 `'s`、拆合词），再按**词典音标**判同音（音标取自 `lexicon-*.txt`，没有手写同音表），剩下仍对不上的才记 `suspect`，进 warn 清单人工过耳。2026-12-08 全库实测：1452 条 → ok 1426 / suspect 26 / fail 0。
-8. **改判定不许重跑 ASR**：`gate.py --from-cache <l2_words_us.jsonl>` 复用上次听写文本、只按新口径重判，用来校准判据；真实出包仍走全量听写。
 4. **豁免必须留痕**：`waivers.json` 登记 `{项, 层, 理由, 登记人, 到期日}`，报告单列「已豁免 N 项」。口头豁免无效。
 5. **L4 基线只在全过之后刷新**：`--update-golden` 是"承认现状"，不是"消除失败"。
 6. **官方 TTS 词典只读**（`lexicon-us-en.txt` / `lexicon-gb-en.txt`），补丁只写 `lexicon-extra.txt`——它是上游产物且走 Git LFS，改了既会随模型升级蒸发、也无法评审；extra 加载顺序在最前，先命中先生效。`bad_morphology`（`coulds`、`informations`）不许靠补词典过关，那是数据错。
+7. **`suspect` 不是缺陷证据**：弱模型（base.en）对**孤立短词**的噪声极大——`four` 听成 "4"、`write` 听成 "Right"、`your` 听成 "You're"。所以整词判定先做证据归一层（数字/序数、英美拼写、缩写、字母名、冠词、所有格 `'s`、拆合词），再按**词典音标**判同音（音标取自 `lexicon-*.txt`，没有手写同音表），剩下仍对不上的才记 `suspect`，进 warn 清单人工过耳。2026-12-08 全库实测：1452 条 → ok 1426 / suspect 26 / fail 0。
+8. **出包闸门默认 L0~L4 全跑，靠增量听写撑住时间**：`build-pc.ps1` 的 `-GateLevels` 默认 `"L0,L1,L2,L3,L4"`，`-GateFromCache` 指向整词听写缓存并带 `--incremental`。增量判据是**音频字节数**而不是 mtime——`git reset` / 重新勾出会整体刷新 mtime，用它判断等于每次全量。缓存里每条记 `file` + `size`，size 变了或出现词表里没有的新词才重听，其余复用；跑完把带 size 的结果回写缓存。实测：无变更时全四层 33 秒（L0/L1/L2 占绝大部分）、0 条重听；改坏一条 size 后只重听那 1 条。
+9. **改判定不许重跑 ASR**：`gate.py --from-cache <l2_words_us.jsonl>` 复用上次听写文本、只按新口径重判，用来校准判据；真实出包仍走全量听写。
 
 ## 6. 首次全量标定（2026-12-07，云端 L0/L1/L2）
 
