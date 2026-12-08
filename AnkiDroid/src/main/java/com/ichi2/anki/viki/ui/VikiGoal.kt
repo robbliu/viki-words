@@ -12,7 +12,10 @@ import androidx.preference.PreferenceManager
 const val VIKI_GOAL_NEW_KEY = "viki_goal_new"
 const val VIKI_GOAL_NEW_DEFAULT = 7
 
-/** 每天复习上限（个），0 = 不限；默认 20 */
+/**
+ * 每天复习目标（个）——语义是「至少做到这么多」，不是「到此为止」。
+ * 达成后继续学是加分项（孩子主动要继续，鼓励）；0 = 不限。
+ */
 const val VIKI_GOAL_REVIEW_KEY = "viki_goal_review"
 const val VIKI_GOAL_REVIEW_DEFAULT = 20
 
@@ -27,6 +30,52 @@ fun vikiGoalReview(ctx: Context): Int =
     runCatching {
         PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_GOAL_REVIEW_KEY, VIKI_GOAL_REVIEW_DEFAULT)
     }.getOrDefault(VIKI_GOAL_REVIEW_DEFAULT).coerceAtLeast(0)
+
+/**
+ * 一组里给新词留的名额（默认 2）：到期卡再多，只要还有新词，一组里至少留这么多给新词，
+ * 防止「复习永远清不完，结果一个新词也学不到」。0 = 不保底。
+ */
+const val VIKI_MIX_NEW_QUOTA_KEY = "viki_mix_new_quota"
+const val VIKI_MIX_NEW_QUOTA_DEFAULT = 2
+
+/**
+ * 答错后原地补答几次（默认 2，0 = 不补）。只对复习词的产出题（拼写 / 听写）生效：
+ * 一次没拼出来不等于不认识，补答时提示递进，补对了不降掌握档。
+ */
+const val VIKI_ANSWER_RETRY_KEY = "viki_answer_retry"
+const val VIKI_ANSWER_RETRY_DEFAULT = 2
+
+fun vikiMixNewQuota(ctx: Context): Int =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_MIX_NEW_QUOTA_KEY, VIKI_MIX_NEW_QUOTA_DEFAULT)
+    }.getOrDefault(VIKI_MIX_NEW_QUOTA_DEFAULT).coerceIn(0, 3)
+
+fun vikiAnswerRetry(ctx: Context): Int =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_ANSWER_RETRY_KEY, VIKI_ANSWER_RETRY_DEFAULT)
+    }.getOrDefault(VIKI_ANSWER_RETRY_DEFAULT).coerceIn(0, 3)
+
+fun setVikiMixNewQuota(
+    ctx: Context,
+    value: Int,
+) {
+    PreferenceManager
+        .getDefaultSharedPreferences(ctx)
+        .edit()
+        .putInt(VIKI_MIX_NEW_QUOTA_KEY, value.coerceIn(0, 3))
+        .apply()
+}
+
+fun setVikiAnswerRetry(
+    ctx: Context,
+    value: Int,
+) {
+    PreferenceManager
+        .getDefaultSharedPreferences(ctx)
+        .edit()
+        .putInt(VIKI_ANSWER_RETRY_KEY, value.coerceIn(0, 3))
+        .apply()
+}
 
 /**
  * 时长估算的统一口径（首页两格「约 N 分钟」与学习卡「今天还剩 N 分钟」共用）：
@@ -68,6 +117,8 @@ data class VikiGoalPlan(
     val revDone: Int,
     val revTarget: Int,
     val netLearned: Int,
+    /** 今天实际到期的总数（不受目标封顶）。> revTarget 时说明「目标之外还有想练就能练的」 */
+    val dueTotal: Int = 0,
 ) {
     val total: Int get() = newTarget + revTarget
 
@@ -99,6 +150,9 @@ fun vikiGoalPlan(
         revDone = minOf(stats.todayRev, revTarget),
         revTarget = revTarget,
         netLearned = stats.todayNetLearned,
+        // 到期总数只算「还没过」的（dueLrn + dueRev），不含今天已复习过的，
+        // 否则「达标后还剩 X 张」会把已经做完的也算进去
+        dueTotal = stats.dueLrn + stats.dueRev,
     )
 }
 

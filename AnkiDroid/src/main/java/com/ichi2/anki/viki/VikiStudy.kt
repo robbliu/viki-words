@@ -124,6 +124,8 @@ object VikiStudy {
         size: Int = BATCH_SIZE,
         onlyNew: Boolean = false,
         onlyDue: Boolean = false,
+        /** DUE_FIRST 下给新词留的名额（默认 0 = 不保底）：到期再多也至少留这么多位置给新词 */
+        newQuota: Int = 0,
     ): List<StudyWord> =
         runCatching {
             withCol {
@@ -146,9 +148,24 @@ object VikiStudy {
                         // 到期卡（含学习中）排前，新卡垫底：一组里先把该复习的还掉，名额不够才补新词
                         BatchOrder.DUE_FIRST -> filtered.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 1 else 0 }
                     }
+                // 新词配额：新旧都有时，到期卡最多占 size-newQuota，其余位置让给新词。
+                // 目的只有一个——复习堆得再高，也别让孩子一天一个新词都学不到。
+                val picked =
+                    if (order == BatchOrder.DUE_FIRST && newQuota > 0) {
+                        val newPool = ordered.filter { it.queue == QueuedCards.Queue.NEW }
+                        val duePool = ordered.filter { it.queue != QueuedCards.Queue.NEW }
+                        if (newPool.isNotEmpty() && duePool.isNotEmpty()) {
+                            duePool.take((size - newQuota).coerceAtLeast(0)) + newPool.take(newQuota)
+                        } else {
+                            ordered
+                        }
+                    } else {
+                        ordered
+                    }
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()
-                for (qc in ordered) {
+                // 先按配额挑，不够再按原顺序补齐（noteId 去重，重复的会被跳过）
+                for (qc in picked + ordered) {
                     if (out.size >= size) break
                     if (!seenNotes.add(qc.card.noteId)) continue
                     val card = Card(qc.card)

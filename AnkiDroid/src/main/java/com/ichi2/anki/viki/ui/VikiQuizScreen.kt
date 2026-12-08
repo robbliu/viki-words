@@ -319,6 +319,15 @@ internal suspend fun loadQuizTables(): QuizTables = QuizTables(loadSyllables(), 
  * 答错回炉的现场状态：看卡 + 随后那道降档重考题。
  * asked=false 表示还停在看卡；true 表示正在重考。
  */
+/**
+ * 复习词产出题答错后的原地补答：同一道题、同一题型重出，只把提示加一级。
+ * 和 [LookBackState] 的区别：不弹看卡、不降题型、不换题——孩子只需要再拼一次。
+ */
+internal data class InPlaceRetry(
+    val item: StudyQuizItem,
+    val attempt: Int,
+)
+
 internal data class LookBackState(
     val word: String,
     val cn: String,
@@ -362,6 +371,30 @@ internal fun buildLookBackRetry(
         if (q != null) return m to q
     }
     return null
+}
+
+/**
+ * 补答提示，两级递进：
+ * - level 1：每个音节只给首字母，其余用下划线（`h__ · l_`），能拼但要自己补；
+ * - level 2：音节块全给、空格隔开（`hel · lo`），等于把答案拆开摆在眼前。
+ * 没有音节数据时按整词处理（首字母 + 下划线 / 整词）。
+ */
+internal fun retryHintOf(
+    word: String,
+    syllable: String,
+    level: Int,
+): String {
+    val chunks = syllable.split("-", "·").map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { listOf(word) }
+    val joined = chunks.joinToString("")
+    val usable = joined.equals(word, ignoreCase = true) && chunks.size <= word.length
+    val parts = if (usable) chunks else listOf(word)
+    val text =
+        if (level <= 1) {
+            parts.joinToString(" · ") { c -> c.take(1) + "_".repeat((c.length - 1).coerceAtLeast(0)) }
+        } else {
+            parts.joinToString(" · ")
+        }
+    return "提示：$text"
 }
 
 /**
@@ -1485,6 +1518,8 @@ internal fun QuizRunner(
     showProgress: Boolean = true,
     /** 回炉重考那一次没有再「看一遍」可走：答错就是收工，按钮文案退回「下一题」 */
     lookBackOnWrong: Boolean = true,
+    /** 补答提示（第 1 次给音节骨架、第 2 次给完整音节块），空字符串就是不提示 */
+    hint: String = "",
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -1671,6 +1706,19 @@ internal fun QuizRunner(
                         .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
             ) {
+                if (hint.isNotBlank()) {
+                    Text(
+                        hint,
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.primaryDark,
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))
+                                .padding(horizontal = dims.space12, vertical = dims.space8),
+                        textAlign = TextAlign.Center,
+                    )
+                }
                 VikiCard {
                     when (mode) {
                         QuizMode.CHOICE -> {
