@@ -102,18 +102,14 @@ fun VikiReportScreen(
                         .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(d.cardGap),
             ) {
-                // —— 页头 + 日期胶囊
+                // —— 页头（日期胶囊已移入成果卡，页头不再挂切换器）
                 Column(Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 6.dp)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            "学习记录",
-                            style = MaterialTheme.vikiType.h1.copy(fontSize = if (wide) 34.sp else 40.sp),
-                            color = c.textPrimary,
-                            maxLines = 1,
-                            modifier = Modifier.weight(1f),
-                        )
-                        DayPill(daysAgo = dayAgo, onChange = { dayAgo = it })
-                    }
+                    Text(
+                        "学习记录",
+                        style = MaterialTheme.vikiType.h1.copy(fontSize = if (wide) 34.sp else 40.sp),
+                        color = c.textPrimary,
+                        maxLines = 1,
+                    )
                     Text(
                         "可看最近 14 天（含今天）",
                         style = MaterialTheme.vikiType.b2,
@@ -122,9 +118,19 @@ fun VikiReportScreen(
                     )
                 }
 
-                // —— 成果卡
+                // —— 成果卡（日期胶囊在卡内右上：2026-12-08 用户要求，避免误解为整页日期切换）
                 Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
                     VikiCard(contentPaddingH = 18.dp, contentPaddingV = 22.dp) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "学习数据",
+                                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+                                color = c.textSecondary,
+                                modifier = Modifier.weight(1f),
+                            )
+                            DayPill(daysAgo = dayAgo, onChange = { dayAgo = it })
+                        }
+                        VikiHairLine(Modifier.padding(top = 12.dp, bottom = 12.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             VikiRing(progress = accuracy, size = 146.dp, stroke = 15.dp) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -152,7 +158,8 @@ fun VikiReportScreen(
                             BandCell("学了 $groups 组", "$answered 张卡", c.textPrimary, Modifier.weight(1f))
                             BandCell("平均每张", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
                             BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个", c.coral, Modifier.weight(1f))
-                            BandCell("新点亮", "${unlockedBadges.size} 枚", c.primaryDark, Modifier.weight(1f))
+                            // 2026-12-08：原「新点亮 N 枚」是终身累计、与日期无关，改为当日「答对 N 个」
+                            BandCell("答对", "$correct 个", c.green, Modifier.weight(1f))
                         }
                     }
                 }
