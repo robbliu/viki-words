@@ -2239,7 +2239,7 @@
      "id": "BS-7A-u2-a.m.",
      "word": "a.m.",
      "ipa": "/ˌeɪ ˈem/",
-     "ipa_us": "/ə; eɪ em/",
+     "ipa_us": "/ˌeɪ ˈem/",
      "pos": "adv.",
      "cn": [
       "上午"
@@ -2255,7 +2255,7 @@
       "L3"
      ],
      "syllable_source": "machine",
-     "ipa_us_source": "composed",
+     "ipa_us_source": "manual",
      "collocation": "at eight a.m.::上午八点\nan eight a.m. class::上午八点的课",
      "confusable": "p.m.::下午（a.m. 指上午）",
      "example_source": "manual"

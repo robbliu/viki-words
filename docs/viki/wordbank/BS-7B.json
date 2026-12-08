@@ -5601,8 +5601,8 @@
     {
      "id": "BS-7B-u1-wind",
      "word": "wind",
-     "ipa": "/wɪnd/, /waɪnd/",
-     "ipa_us": "/wɪnd/, /waɪnd/",
+     "ipa": "/wɪnd/",
+     "ipa_us": "/wɪnd/",
      "pos": "n.",
      "cn": [
       "风",
@@ -5622,7 +5622,7 @@
      ],
      "source": "baicizhan",
      "collocation": "wind down::逐渐减弱；平息；放松下来\nget wind of the news::得到消息的风声",
-     "confusable": "mind::头脑\nwound::伤害\nwine::葡萄酒",
+     "confusable": "mind::头脑\nwind（缠绕/蜿蜒）::作此义读 /waɪnd/，本词表音频只读「风」\nwine::葡萄酒",
      "example_source": "baicizhan+manual"
     },
     {

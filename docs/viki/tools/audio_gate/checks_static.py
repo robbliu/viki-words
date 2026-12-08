@@ -29,6 +29,10 @@ PHRASE_SOFT_MAX_SEC = 3.5
 PHRASE_HARD_MAX_SEC = 4.5
 PHRASE_SEC_PER_WORD = 0.34  # 三词以上短语每词最短 0.34s（2026-12-08：be interested in 曾 0.98s 丢 in = 0.33s/词）
 EXPECT_SAMPLE_RATE = 24000
+# 历史遗留的孤儿音频：词库里已没有该词条、manifest 仍留键。
+# wound.mp3 是 2026-12-08 唯一一条（旧版词库里的 wound，现只剩 confusable 文本提到），
+# 留着是为了老 collection 里仍有 wound 卡的用户不至于掉到系统 TTS；已重新合成成 /wuːnd/。
+LEGACY_ORPHANS = {"wound"}
 
 
 def load_books(root: str):
@@ -218,6 +222,36 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
         notes.extend(oov["notes"])
     except Exception as e:  # noqa: BLE001
         warns.append({"kind": "oov_check_failed", "detail": f"{type(e).__name__}: {e}"})
+
+    # 孤儿音频自查（2026-12-08）：unify_audio.py 只遍历「有 media 路径的词条」，
+    # assets 里多出来的 slug 没任何词条指向 → 永远没人听、也没人修。
+    # 判据：assets/audio/<lang>/*.mp3 的 slug 必须出现在 manifest.items 的某个 slug 上。
+    # 不查「键级孤儿」——manifest 的键集是「全库词表」超集（含 base_words 与未导入册），
+    # 与 L0 读到的 books 子集本就不等，按它判会误报上千条。
+    # LEGACY_ORPHANS 里的 slug 只记 note，不 fail。
+    try:
+        man_path = os.path.join(root, "AnkiDroid", "src", "main", "assets", "audio", "manifest.json")
+        man_slugs = set()
+        if os.path.exists(man_path):
+            man = json.load(open(man_path, encoding="utf-8"))
+            for k, v in (man.get("items") or {}).items():
+                if isinstance(v, dict) and v.get("slug"):
+                    man_slugs.add(str(v["slug"]))
+        else:
+            warns.append({"kind": "manifest_missing", "path": "assets/audio/manifest.json"})
+        aud_dir = os.path.join(root, "AnkiDroid", "src", "main", "assets", "audio")
+        for lang in ("us", "uk"):
+            for p in glob.glob(os.path.join(aud_dir, lang, "*.mp3")):
+                slug = os.path.splitext(os.path.basename(p))[0]
+                if slug in man_slugs:
+                    continue
+                item = {"kind": "audio_orphan_file", "lang": lang, "slug": slug,
+                        "detail": "assets 里有这份音频，但没有任何 manifest 键指向它（App 播不到）"}
+                (notes if slug in LEGACY_ORPHANS else fails).append(item)
+        # 注意：manifest 的键集是「全库词表」的超集（含 base_words 与未导入册的词），
+        # 不等于 L0 读到的 books 子集，所以只查「文件级孤儿」，不查「键级孤儿」。
+    except Exception as e:  # noqa: BLE001
+        warns.append({"kind": "orphan_check_failed", "detail": f"{type(e).__name__}: {e}"})
 
     if runtime_tts:
         notes.append({"kind": "runtime_tts", "books": runtime_tts,
