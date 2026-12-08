@@ -32,7 +32,8 @@ fun vikiGoalReview(ctx: Context): Int =
  * 时长估算的统一口径（首页两格「约 N 分钟」与学习卡「今天还剩 N 分钟」共用）：
  * 新词 45 秒、复习 30 秒。两处若各写一套常量，同一天同一批词会给出两个数。
  */
-const val VIKI_ETA_SEC_NEW = 45
+// 新词 55 秒：卡面 + 两道题（识别 + 轻量输出）；原来 45 秒是按「1 道题」估的，加一道点块拼词约 +10s
+const val VIKI_ETA_SEC_NEW = 55
 const val VIKI_ETA_SEC_REVIEW = 30
 
 /**

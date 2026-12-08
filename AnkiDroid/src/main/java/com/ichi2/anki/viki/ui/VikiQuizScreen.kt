@@ -445,9 +445,11 @@ internal data class StudyQuizItem(
 )
 
 /**
- * 把一组学习词排成一组检测题：一个词一道题，题型按难度池随机抽、尽量不连着重复。
+ * 把一组学习词排成检测题：复习词**一个词一道题**；新词**两道题**（1 道纯识别 + 1 道轻量输出）。
+ * 题型按难度池随机抽、尽量不连着重复。
  * 规则：
- * - 新词第一次见也参与随机抽，但只从「入门」档的池子里抽；
+ * - 新词第一次见也参与随机抽，但只从「入门」档的池子里抽；第一题固定是纯识别（看图 / 听音 / 选意思 / 中文找英文）；
+ * - 新词第二题固定从轻量输出（乱序拼词 / 音节拼词）里抽，紧跟同词第一题；词组整句没有这种题就只出 1 道；
  * - 词组/整句只出认知类（选择题 / 听音辨义）；
  * - 音效关掉时不抽「听音辨义 / 听写」这两种靠耳朵的题（否则题面一片空白、点喇叭也没声）；
  * - 某题型对某个词出不来（没图、例句里没这个词）就换下一种，全都不行才退回选择题。
@@ -466,6 +468,33 @@ internal suspend fun buildStudyQuizPlan(
     val full = library?.words.orEmpty()
     val out = mutableListOf<StudyQuizItem>()
     var last: QuizMode? = null
+
+    /** 从给定池子里抽一道「能出得来」的题（出不来就换下一种）；全都不行返回 null */
+    suspend fun pickOne(
+        vw: VikiWord,
+        pool: List<QuizMode>,
+        avoidLast: QuizMode?,
+    ): Pair<QuizMode, QuizQuestion>? {
+        var picked: Pair<QuizMode, QuizQuestion>? = null
+        VikiQuizLevel.pick(pool, avoidLast).forEach { m ->
+            if (picked == null) {
+                val q =
+                    buildQuestions(
+                        listOf(vw),
+                        m,
+                        tables.syllables,
+                        tables.images,
+                        tables.examples,
+                        1,
+                        options,
+                        full,
+                    ).firstOrNull()
+                if (q != null) picked = m to q
+            }
+        }
+        return picked
+    }
+
     words.forEach { w ->
         val vw =
             full.firstOrNull { it.word.equals(w.word, ignoreCase = true) }
@@ -482,7 +511,9 @@ internal suspend fun buildStudyQuizPlan(
         // 「难度即上限」在这里自洽：难度池里没有产出题型（EASY），产出子池就是空的，自动退回识别池。
         val tier = levels[w.word.lowercase()] ?: 0
         val production = basePool.filter { it.countsForWeakProgress() }
-        val recognition = basePool.filter { !it.countsForWeakProgress() }
+        val light = basePool.filter { it.isLightOutput() }
+        // 纯识别 = 既不算「写得出」，也不属于轻量输出（乱序 / 音节另有位置）
+        val recognition = basePool.filter { !it.countsForWeakProgress() && !it.isLightOutput() }
         val tierPool =
             when {
                 tier >= 2 -> production.ifEmpty { basePool }
@@ -494,25 +525,8 @@ internal suspend fun buildStudyQuizPlan(
             } else {
                 tierPool.filter { it != QuizMode.LISTEN && it != QuizMode.DICTATION }.ifEmpty { listOf(QuizMode.CHOICE) }
             }
-        var picked: Pair<QuizMode, QuizQuestion>? = null
-        VikiQuizLevel.pick(pool, last).forEach { m ->
-            if (picked == null) {
-                val q =
-                    buildQuestions(
-                        listOf(vw),
-                        m,
-                        tables.syllables,
-                        tables.images,
-                        tables.examples,
-                        1,
-                        options,
-                        full,
-                    ).firstOrNull()
-                if (q != null) picked = m to q
-            }
-        }
-        val finalPair =
-            picked ?: (
+        val first =
+            pickOne(vw, pool, last) ?: (
                 QuizMode.CHOICE to
                     (
                         buildQuestions(listOf(vw), QuizMode.CHOICE, tables.syllables, tables.images, tables.examples, 1, options, full)
@@ -520,8 +534,20 @@ internal suspend fun buildStudyQuizPlan(
                             ?: QuizQuestion(vw.word, vw.cn, vw.pos, listOf(vw.cn))
                     )
             )
-        last = finalPair.first
-        out += StudyQuizItem(w, finalPair.first, finalPair.second)
+        last = first.first
+        out += StudyQuizItem(w, first.first, first.second)
+
+        // —— 新词第二题：轻量输出（点块拼词），紧跟在同词的第一题后面 ——
+        // 依据：新词只做 1 道识别题时，一节课下来对拼写零接触，第二天到期等于没见过字形。
+        // 这里不给键盘（不用拼写 / 听写），也不计「会写」进度，只把「看一遍」升级成「动手拼一遍」。
+        // 词组/整句没有轻量输出题（light 为空），自动跳过；题型出不来时 pickOne 返回 null 也跳过。
+        if (w.isNew && light.isNotEmpty()) {
+            val second = pickOne(vw, light, last)
+            if (second != null) {
+                last = second.first
+                out += StudyQuizItem(w, second.first, second.second)
+            }
+        }
     }
     return out
 }
@@ -660,10 +686,21 @@ internal fun quizModeIcon(mode: QuizMode): ImageVector =
 internal fun QuizMode.countsForWeakProgress(): Boolean = this == QuizMode.SPELL || this == QuizMode.DICTATION
 
 /**
+ * 轻量输出：点块拼词——乱序拼词（UNSCRAMBLE）与音节拼词（SYLLABLE）。
+ *
+ * 口径（2026-12-08 定）：**要动手拼，但不用键盘**。字母块 / 音节块都是摊开给的，
+ * 靠的是「顺序」而不是「字形记忆」，所以不算「会写」（不进错题本毕业计数），
+ * 但足以让新词在第一遍学的时候就把词的构成过一遍。
+ * 新词学习固定配一道轻量输出题；复习词的题型仍按掌握档抽。
+ */
+internal fun QuizMode.isLightOutput(): Boolean = this == QuizMode.UNSCRAMBLE || this == QuizMode.SYLLABLE
+
+/**
  * 产出型题的集合（写得出才算掌握）：拼写 / 听写。
  *
- * 乱序拼词（UNSCRAMBLE）**不在此列**：字母块是摊开给的，照着摆一遍不构成「写得出来」，
- * 只算识别。代价是错题本毕业会慢一点，这是有意的。
+ * 乱序拼词（UNSCRAMBLE）与音节拼词（SYLLABLE）**不在此列**，它们属于「轻量输出」
+ * （见 [isLightOutput]）：字母块是摊开给的，照着摆一遍不构成「写得出来」，
+ * 因此只算识别。代价是错题本毕业会慢一点，这是有意的。
  */
 internal fun QuizMode.countsAsProduction(): Boolean = countsForWeakProgress()
 

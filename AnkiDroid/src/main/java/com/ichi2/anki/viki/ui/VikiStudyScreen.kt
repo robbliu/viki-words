@@ -391,6 +391,12 @@ fun VikiStudyScreen(
                                 onAnswer =
                                     { ok ->
                                         val word = item.word
+                                        // 新词有两道题（识别 + 轻量输出）：同一张卡只结账一次，
+                                        // 且按「两题全对」结账——否则一道答错、一道答对，第二次会把 AGAIN 覆盖成 GOOD。
+                                        val failedBefore =
+                                            !ok || wrongWords.any { it.equals(word.word, ignoreCase = true) }
+                                        val isLastOfWord =
+                                            quizPlan.getOrNull(index + 1)?.word?.word?.equals(word.word, ignoreCase = true) != true
                                         WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
                                         if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                         scope.launch {
@@ -407,7 +413,10 @@ fun VikiStudyScreen(
                                                     // 识别类答对：跨天计 1 次 → 升到「认得出」
                                                     VikiMastery.markRecognizeRight(ctx, word.word)
                                                 }
-                                                VikiStudy.settle(ctx, word, ok, produced = produced)
+                                                // 结算点：这个词的最后一道题（复习词就是它唯一那道）
+                                                if (isLastOfWord) {
+                                                    VikiStudy.settle(ctx, word, ok && !failedBefore, produced = produced)
+                                                }
                                             }
                                             // 答错先回炉：看一遍这个词，再换一档考一次
                                             var retried = false
@@ -584,7 +593,7 @@ private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 
 /**
  * 「今天还剩几分钟」＝ 今日目标时长 − 今天已学分钟。
- * 目标时长与首页两格同一口径（新词 45 秒 / 复习 30 秒，见 etaMinutesFor），
+ * 目标时长与首页两格同一口径（新词 55 秒 / 复习 30 秒，见 etaMinutesFor），
  * 不再用 15 秒/词的旧算法，否则首页说「约 15 分钟」、学习卡说「还剩 5 分钟」。
  * 复习上限为 0（不限）时按新词上限同量兜底，不把 ETA 算成无穷。
  */
