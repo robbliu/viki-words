@@ -218,11 +218,36 @@ val VikiDarkColors =
 val LocalVikiColors = staticCompositionLocalOf { VikiLightColors }
 
 /**
- * 字体阶梯（§4）。只有这几档，禁止 17/18/22/26 这类中间值。
+ * 字体阶梯（§4，2026-12-08 收敛为 9 档 + 3 字重）。
+ *
+ * **新代码只用下面 t56…t12 这 9 个基础 token 与 nav / pill / tag / button 四个派生**；
+ * 下半部分是旧命名（`wordLarge / h1…h5 / b1…b3 …`），值已冻结，只等第 3 步逐页替换后删除。
  * 单位用 sp，但数值直接取设计稿 dp 值（1080 宽画布按 1:1 映射）。
  */
 @Immutable
 data class VikiType(
+    /** T0 单词主字 56 / 800 */
+    val t56: TextStyle = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 60.sp),
+    /** T1 页面大标题 40 / 800 */
+    val t40: TextStyle = TextStyle(fontSize = 40.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 44.sp),
+    /** T2 二级大字 30 / 800 */
+    val t30: TextStyle = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp),
+    /** T3 释义强调 24 / 800 */
+    val t24: TextStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 32.sp),
+    /** T4 卡标题 20 / 800 */
+    val t20: TextStyle = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp),
+    /** T5 强调正文 18 / 800 */
+    val t18: TextStyle = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 25.sp),
+    /** T6 正文 16 / 400（标题用 copy(fontWeight = ExtraBold)） */
+    val t16: TextStyle = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal, lineHeight = 23.sp),
+    /** T7 辅助 13.5 / 400 */
+    val t135: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
+    /** T8 微字 12 / 400 */
+    val t12: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 17.sp),
+    /** 底部导航：T6 16 / 700（选中再叠 800） */
+    val nav: TextStyle = t16.copy(fontWeight = FontWeight.Bold),
+
+    // —— 旧命名（2026-12-08 冻结：值不再改动，逐页替换后删除）
     /** H0 单词主字 52–62 / 800 */
     val wordLarge: TextStyle = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 60.sp),
     /** H1 页面大标题 40 / 800 */
