@@ -253,7 +253,7 @@ fun VikiSummaryScreen(
                         .size(76.dp)
                         .clip(CircleShape)
                         .background(c.exampleBg),
-            ) { Text("★", fontSize = 40.sp, color = c.primary) }
+            ) { Text("★", style = t.t40, color = c.primary) }
         }
         Text(
             data.title,
@@ -394,8 +394,8 @@ private fun Metric(
     val c = MaterialTheme.vikiColors
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(main, style = t.t24.copy(fontSize = 23.sp), color = c.primary)
-            if (unit.isNotEmpty()) Text(unit, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = c.primary)
+            Text(main, style = t.t24, color = c.primary)
+            if (unit.isNotEmpty()) Text(unit, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.primary)
         }
         Text(label, style = t.t12, color = c.textSecondary)
     }
@@ -446,7 +446,7 @@ private fun WordRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     w.word,
-                    style = t.t18.copy(fontWeight = FontWeight.ExtraBold, fontSize = 19.sp),
+                    style = t.t20.copy(fontWeight = FontWeight.ExtraBold),
                     color = c.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

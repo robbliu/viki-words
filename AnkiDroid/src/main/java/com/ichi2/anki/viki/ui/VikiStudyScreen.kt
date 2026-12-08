@@ -138,8 +138,6 @@ fun VikiStudyScreen(
 
     /** 本组净学习秒数：每秒 +1，弹空闲浮层时停走 */
     var studySec by remember { mutableIntStateOf(0) }
-    val phaseNow by rememberUpdatedState(phase)
-    val idleNow by rememberUpdatedState(idleDialog)
     LaunchedEffect(phase) {
         if (phase == StudyPhase.DONE) {
             if (batch.isEmpty()) {
@@ -152,13 +150,6 @@ fun VikiStudyScreen(
             }
         } else {
             summary = null
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(1000)
-            if (phaseNow != StudyPhase.LOADING && phaseNow != StudyPhase.DONE && !idleNow) studySec++
         }
     }
     var loadedOnce by remember { mutableStateOf(false) }
@@ -174,6 +165,14 @@ fun VikiStudyScreen(
     /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停；触控本身也同步给计时器 */
     val idleTracker = rememberVikiIdleTracker(onTouch = { WordReport.touch() })
     var idleDialog by remember { mutableStateOf(false) }
+    val phaseNow = rememberUpdatedState(phase)
+    val idleNow = rememberUpdatedState(idleDialog)
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1000)
+            if (phaseNow.value != StudyPhase.LOADING && phaseNow.value != StudyPhase.DONE && !idleNow.value) studySec++
+        }
+    }
     // 只有新词走「看卡」阶段；复习词直接进检测，避免开卷
     var learnIndex by remember { mutableStateOf(0) }
     // 退出要确认：小孩很容易蹭到左上角，别一碰就把学了一半的一组丢掉
