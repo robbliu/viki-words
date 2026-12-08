@@ -66,6 +66,9 @@ fun VikiHomeScreen(
     onOpenReport: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenQuiz: () -> Unit = {},
+    // 错题本 2026-12-08 从学习记录页搬到首页（挂在随手练一练下面）
+    weakCount: Int = 0,
+    onOpenWeak: () -> Unit = {},
     newBadges: List<VikiBadge> = emptyList(),
     onDismissNewBadges: () -> Unit = {},
 ) {
@@ -105,7 +108,7 @@ fun VikiHomeScreen(
                     verticalArrangement = Arrangement.spacedBy(d.cardGap),
                 ) {
                     WeekCard(stats = stats)
-                    EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz)
+                    EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz, weakCount = weakCount, onOpenWeak = onOpenWeak)
                     Spacer(Modifier.height(10.dp))
                 }
             }
@@ -121,7 +124,7 @@ fun VikiHomeScreen(
                 HomeLogo(stats = stats)
                 GoalCard(plan = plan, stats = stats, onStartStudy = onStartStudy)
                 WeekCard(stats = stats)
-                EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz)
+                EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz, weakCount = weakCount, onOpenWeak = onOpenWeak)
                 Spacer(Modifier.height(8.dp))
             }
         }
@@ -214,7 +217,7 @@ private fun HomeEntryTile(
                 }
                 Text(
                     title,
-                    style = MaterialTheme.vikiType.h5.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
                     color = tone.fg(),
                     maxLines = 1,
                     modifier = Modifier.padding(start = 9.dp),
@@ -382,7 +385,7 @@ private fun WeekCard(stats: VikiStats?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
         VikiCard(contentPaddingV = 12.5.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text("最近 7 天", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.textPrimary, modifier = Modifier.weight(1f))
                 Text(
                     "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
                     style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
@@ -399,6 +402,8 @@ private fun EntryTiles(
     stats: VikiStats?,
     onStartStudy: (StudyMode) -> Unit,
     onOpenQuiz: () -> Unit,
+    weakCount: Int,
+    onOpenWeak: () -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
     val d = MaterialTheme.vikiDimens
@@ -452,6 +457,28 @@ private fun EntryTiles(
                     VikiIcons.chevron,
                     contentDescription = null,
                     tint = c.purple.copy(alpha = 0.55f),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+        }
+    }
+    // 错题本（2026-12-08 从学习记录页搬到首页，接在随手练一练下面）
+    Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+        VikiCard(tone = VikiTone.Coral, contentPaddingH = 16.dp, contentPaddingV = 0.dp, onClick = onOpenWeak) {
+            Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
+                VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 44.dp, iconSize = 30.dp)
+                Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
+                    Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
+                    Text(
+                        if (weakCount > 0) "$weakCount 个词还在排队" else "还没有错题，继续保持",
+                        style = MaterialTheme.vikiType.b3,
+                        color = c.coral.copy(alpha = 0.8f),
+                    )
+                }
+                Icon(
+                    VikiIcons.chevron,
+                    contentDescription = null,
+                    tint = c.coral.copy(alpha = 0.55f),
                     modifier = Modifier.size(24.dp),
                 )
             }

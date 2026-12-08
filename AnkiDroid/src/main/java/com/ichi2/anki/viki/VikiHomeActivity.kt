@@ -268,10 +268,8 @@ class VikiHomeActivity : AnkiActivity() {
                                 VikiTab.REPORT ->
                                     VikiReportScreen(
                                         stats = stats.value,
-                                        weakCount = weakCount.value,
                                         unlockedBadges = unlockedBadges.value,
                                         onOpenBadges = { badgesOpen.value = true },
-                                        onOpenWeak = { weakOpen.value = true },
                                         onOpenHome = { tab.value = VikiTab.HOME },
                                         onOpenDecks = { tab.value = VikiTab.DECKS },
                                         onOpenSettings = ::openSettings,
@@ -327,6 +325,8 @@ class VikiHomeActivity : AnkiActivity() {
                                         onOpenReport = { tab.value = VikiTab.REPORT },
                                         onOpenSettings = ::openSettings,
                                         onOpenQuiz = { quizOpen.value = true },
+                                        weakCount = weakCount.value,
+                                        onOpenWeak = { weakOpen.value = true },
                                         newBadges = newBadges.value,
                                         onDismissNewBadges = { newBadges.value = emptyList() },
                                     )

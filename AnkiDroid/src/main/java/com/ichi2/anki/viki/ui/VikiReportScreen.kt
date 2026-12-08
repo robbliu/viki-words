@@ -51,10 +51,8 @@ private const val REPORT_HISTORY_DAYS = 13
 @Composable
 fun VikiReportScreen(
     stats: VikiStats?,
-    weakCount: Int = 0,
     unlockedBadges: Set<String> = emptySet(),
     onOpenBadges: () -> Unit = {},
-    onOpenWeak: () -> Unit = {},
     onOpenHome: () -> Unit,
     onOpenDecks: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -102,7 +100,7 @@ fun VikiReportScreen(
                         .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(d.cardGap),
             ) {
-                // —— 页头（日期胶囊已移入成果卡，页头不再挂切换器）
+                // —— 页头（日期胶囊已移入成果卡，页头不再挂切换器；「可看最近 14 天」随日期胶囊进卡内）
                 Column(Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 6.dp)) {
                     Text(
                         "学习记录",
@@ -110,24 +108,26 @@ fun VikiReportScreen(
                         color = c.textPrimary,
                         maxLines = 1,
                     )
-                    Text(
-                        "可看最近 14 天（含今天）",
-                        style = MaterialTheme.vikiType.b2,
-                        color = c.textTertiary,
-                        modifier = Modifier.padding(top = 6.dp),
-                    )
                 }
 
                 // —— 成果卡（日期胶囊在卡内右上：2026-12-08 用户要求，避免误解为整页日期切换）
                 Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
                     VikiCard(contentPaddingH = 18.dp, contentPaddingV = 22.dp) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                "学习数据",
-                                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
-                                color = c.textSecondary,
-                                modifier = Modifier.weight(1f),
-                            )
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "学习数据",
+                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                                    color = c.textPrimary,
+                                )
+                                // 说明的是日期胶囊的作用范围，所以贴在这张卡里，不再挂在页头
+                                Text(
+                                    "可看最近 14 天（含今天）",
+                                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                                    color = c.textQuaternary,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                )
+                            }
                             DayPill(daysAgo = dayAgo, onChange = { dayAgo = it })
                         }
                         VikiHairLine(Modifier.padding(top = 12.dp, bottom = 12.dp))
@@ -181,24 +181,7 @@ fun VikiReportScreen(
                     }
                 }
 
-                // —— 错题本
-                Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-                    VikiCard(tone = VikiTone.Coral, contentPaddingH = 17.dp, contentPaddingV = 14.dp, onClick = onOpenWeak) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 44.dp, iconSize = 30.dp)
-                            Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                                Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
-                                Text(
-                                    if (weakCount > 0) "$weakCount 个词还在排队" else "还没有错题，继续保持",
-                                    style = MaterialTheme.vikiType.b3,
-                                    color = c.coral.copy(alpha = 0.8f),
-                                )
-                            }
-                            Text("去看看", style = MaterialTheme.vikiType.pill.copy(fontSize = 13.5.sp), color = c.coral)
-                            Icon(VikiIcons.chevron, contentDescription = null, tint = c.coral, modifier = Modifier.size(20.dp))
-                        }
-                    }
-                }
+                // —— 错题本 2026-12-08 已搬到首页（挂在随手练一练下面），报告页不再出这张卡
 
                 // —— 本周柱状（宽屏时搬到右栏）
                 if (!wide) {
@@ -270,7 +253,7 @@ private fun WeekReportCard(
     Row(modifier) {
         VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.h5, color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text("最近 7 天", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.textPrimary, modifier = Modifier.weight(1f))
                 Text(
                     "共 ${week.sum()} 分钟",
                     style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
