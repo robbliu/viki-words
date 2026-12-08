@@ -322,12 +322,12 @@ private val VikiTypeTokens = VikiType()
 val VikiTypography: Typography =
     Typography().let { base ->
         base.copy(
-            displayLarge = VikiTypeTokens.wordLarge,
-            headlineLarge = VikiTypeTokens.h1,
-            titleLarge = VikiTypeTokens.h3,
-            bodyLarge = VikiTypeTokens.definition,
+            displayLarge = VikiTypeTokens.t56,
+            headlineLarge = VikiTypeTokens.t40,
+            titleLarge = VikiTypeTokens.t30,
+            bodyLarge = VikiTypeTokens.t18,
             labelLarge = VikiTypeTokens.button,
-            bodySmall = VikiTypeTokens.b2,
+            bodySmall = VikiTypeTokens.t135,
         )
     }
 

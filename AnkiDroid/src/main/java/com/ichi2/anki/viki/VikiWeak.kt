@@ -9,6 +9,7 @@ import android.content.Context
 import androidx.preference.PreferenceManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.sched.SetDueDateDays
+import com.ichi2.anki.viki.ui.vikiForceRetry
 
 /** 错题本列表的一行：单词 + 释义 + 进度（0/1）+ 是否已认出 */
 data class WeakEntry(
