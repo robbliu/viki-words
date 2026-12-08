@@ -405,11 +405,16 @@ fun VikiStudyScreen(
                                                 // 学习会话里出了拼写 / 听写且拼对，
                                                 // 和在小测里一样推进「跨天写对几次算掌握」（同天只算一次在 VikiWeak 里管）
                                                 if (ok && produced) {
+                                                    // 产出（拼写 / 听写）+1.0 分
+                                                    VikiMastery.markWriteScore(ctx, word.word, 2)
                                                     if (VikiWeak.markOutputRight(ctx, word.word)) {
                                                         graduatedWords = graduatedWords + word.word
                                                     }
-                                                }
-                                                if (ok && !produced) {
+                                                } else if (ok && item.mode.isLightOutput()) {
+                                                    // 轻量输出（乱序 / 音节）+0.5 分：算写作进度，但不算「写得出」
+                                                    VikiMastery.markWriteScore(ctx, word.word, 1)
+                                                    VikiMastery.markRecognizeRight(ctx, word.word)
+                                                } else if (ok) {
                                                     // 识别类答对：跨天计 1 次 → 升到「认得出」
                                                     VikiMastery.markRecognizeRight(ctx, word.word)
                                                 }

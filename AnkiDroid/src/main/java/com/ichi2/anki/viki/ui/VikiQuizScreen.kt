@@ -1076,11 +1076,15 @@ fun VikiQuizScreen(
                             withContext(Dispatchers.IO) {
                                 if (ok) {
                                     if (produced) {
+                                        // 产出（拼写 / 听写）+1.0 分
+                                        VikiMastery.markWriteScore(ctx, word, 2)
                                         if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
                                     } else {
                                         // 识别类答对：跨天计 1 次（升到「认得出」）＋ 错题本侧的「认出✓」标记
                                         VikiMastery.markRecognizeRight(ctx, word)
                                         VikiWeak.markRecognized(ctx, word)
+                                        // 轻量输出（乱序 / 音节）另算半级写作分
+                                        if (qm.isLightOutput()) VikiMastery.markWriteScore(ctx, word, 1)
                                     }
                                 }
                                 // 小测也写调度：以前只动错题本标记，没学过的词听写对了等于答了白答

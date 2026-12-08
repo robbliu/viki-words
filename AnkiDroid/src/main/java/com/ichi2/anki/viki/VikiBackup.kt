@@ -115,6 +115,13 @@ object VikiBackup {
 
     private const val RECDAY = "viki_m_recday_"
 
+    /** 写作分（半次单位，2026-12-08 加）与它配套的「当天最高 / 当天是哪天」 */
+    private const val WSCORE = "viki_m_wscore_"
+
+    private const val WSCOREDAY = "viki_m_wscoreday_"
+
+    private const val WSCOREMAX = "viki_m_wscoremax_"
+
     private const val STREAK = "viki_weak_streak_"
 
     private const val LASTDAY = "viki_weak_lastday_"
@@ -125,9 +132,12 @@ object VikiBackup {
 
     /**
      * 进度类 key：合并时逐字段取「更好」，其余 key 一律以备份为准。
-     * 必须按长度从长到短匹配：`viki_m_recday_` 也以 `viki_m_rec_` 开头，短前缀先命中会把词名截错。
+     * 必须按长度从长到短匹配：`viki_m_recday_` 也以 `viki_m_rec_` 开头，`viki_m_wscore` 系列同理，
+ * 短前缀先命中会把词名截错。
      */
-    private val PROGRESS_PREFIXES = listOf(SEEN, REC, RECDAY, STREAK, LASTDAY, RECOG, FIRSTDAY).sortedByDescending { it.length }
+    private val PROGRESS_PREFIXES =
+        listOf(SEEN, REC, RECDAY, WSCORE, WSCOREDAY, WSCOREMAX, STREAK, LASTDAY, RECOG, FIRSTDAY)
+            .sortedByDescending { it.length }
 
     /**
      * 不备份：家长密码（本机门禁）、设备 id、集合路径（跨机无效）。
@@ -498,15 +508,16 @@ object VikiBackup {
         }
     }
 
-    /** 一个词的进度分：写对次数 * 100 + 认出 * 10 + 看过，只用于「谁更高」的计数 */
+    /** 一个词的进度分：写对次数 * 1000 + 写作分（半次单位）* 100 + 认出 * 10 + 看过，只用于「谁更高」的计数 */
     private fun scoreOf(
         map: Map<String, Any?>,
         word: String,
     ): Int {
         val streak = asInt(map["$STREAK$word"]) ?: 0
+        val wscore = asInt(map["$WSCORE$word"]) ?: 0
         val rec = asInt(map["$REC$word"]) ?: 0
         val seen = (asInt(map["$SEEN$word"]) ?: 0) > 0
-        return streak * 100 + rec * 10 + if (seen) 1 else 0
+        return streak * 1000 + wscore * 100 + rec * 10 + if (seen) 1 else 0
     }
 
     private fun booksJson(ctx: Context): JSONArray? =
