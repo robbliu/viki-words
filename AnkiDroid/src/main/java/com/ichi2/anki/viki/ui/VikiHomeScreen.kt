@@ -364,6 +364,8 @@ private fun GoalCard(
                 text = "开始学习",
                 onClick = { onStartStudy(StudyMode.NORMAL) },
                 modifier = Modifier.padding(top = 11.dp),
+                // 2026-12-09 用户反馈：76dp 放在目标卡里太压秤，收到 64dp（与选项卡/次按钮同档，见 UI_SPEC §6.2）
+                height = 64.dp,
             )
             Text(
                 "新词先记一遍卡，复习直接检查",
