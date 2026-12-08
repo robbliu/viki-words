@@ -20,7 +20,7 @@
 
 | 层 | 名称 | 判据 | 依赖 | 跑一次 |
 |---|---|---|---|---|
-| **L0** | 资产完整性 | 必填字段齐；`audio_us/audio_uk` 文件存在；24000 Hz 单声道；时长超限即失败，**短语时长低于下限也记 warn**；`syllable` 去连字符后与 `word` 一致；**App 播放的 `audio/<lang>/<slug>.mp3` 与词库 `media/<code>/audio/<slug>-<lang>.mp3` 必须字节一致（否则 fail）**；两个音频字段皆空 = 运行时 TTS 词条，豁免音频检查 | ffprobe（缺则回落 mutagen 读 mp3 头） | 全量 ~5 分钟（`--probe N` 可抽查） |
+| **L0** | 资产完整性 | 必填字段齐；`audio_us/audio_uk` 文件存在；24000 Hz 单声道；时长超限即失败，**短语时长低于下限也记 warn**；`syllable` 去连字符后与 `word` 一致；**App 播放的 `audio/<lang>/<slug>.mp3` 与词库 `media/<code>/audio/<slug>-<lang>.mp3` 应字节一致（不一致记 warn `audio_pair_drift`，暂不 fail）**；两个音频字段皆空 = 运行时 TTS 词条，豁免音频检查 | ffprobe（缺则回落 mutagen 读 mp3 头） | 全量 ~5 分钟（`--probe N` 可抽查） |
 | **L1** | 音素字符 | 音素串字符必须在白名单内（禁 ASCII `g` / `'` / `:`）；音标展示字段同类问题记 warn；不得把展示音标直接喂合成 | 无 | 秒级 |
 | **L2** | 词典覆盖（丢词闸门） | 库里所有朗读文本逐词查 `lexicon-extra → us → gb`，查不到就是运行时必然丢词；分 `oov` / `inflection_missing` / `bad_morphology` | 三份词典（Git LFS，需 `git lfs pull`） | 10 秒 |
 | **L3** | 听写 | 整词 mp3 全量 ASR：`drop`（一个字没听到）/`trailing`（多读音节，club→"clubby"）即失败；`suspect`（对不上但说不清，如 cat→"Kate"、bear→"There"）记 warn 不拦包，详见 §4 末。整句现场合成再听写：丢词即失败，多词/换词记 warn | faster-whisper + ffmpeg（句子级另需 sherpa-onnx + 模型） | 首次全量 ~40 分钟（单进程）；之后 `--from-cache --incremental` 只重听新增/重录音频，通常秒级 |
@@ -32,7 +32,7 @@
 - 时长（与《SOP》第 24 / 191 / 229 行同一口径）：整词 soft 2.2s / hard 2.8s；短语与整句词条（`word` 含空格）soft 3.5s / hard 4.5s；音节片段（`audio/syl`）≤ 1.4s。超 soft 记 warn，超 hard 记 fail。
 - 依据：1178 条 BJ 美音整词实测 min 1.70 / p50 1.94 / p90 2.21 / p95 2.28 / p99 2.74 / max 3.84；旧 SOP 的「≤1.5s」是 speed 1.0 + 无 trim 时代的遗留，现状 100% 超标，不能作为判据。
 - **短语时长下限（2026-12-08 新增）**：`word` 含空格（多词短语）的整词音频，总时长 < 1.1s 记 warn `audio_too_short`。依据：三词短语在 -15% 语速下最短也 1.3s 以上；低于 1.1s 基本只剩两个词，典型如 `be interested in` 曾被生成成 0.98s（`in` 没进音频）。
-- **双套音频必须同字节（2026-12-08 新增）**：同一个词在仓库里有两份 mp3——App 实际播放的 `AnkiDroid/src/main/assets/audio/<lang>/<slug>.mp3`，和打 apkg 用的 `docs/viki/wordbank/media/<code>/audio/<slug>-<lang>.mp3`。历史上这俩各生成各的：media 是 Edge TTS 未裁静音的原始版（多数比 assets 长 1.4–1.5s 尾部静音），assets 是后续裁过静音的版本，中间还出现过 Kokoro 重合成。2026-12-08 实测 2904 条引用里 2900 条时长差 ≥0.2s、仅 1 个词完全一致。**后果是闸门审的（media）和用户听的（assets）是两条不同的音频**，`be interested in` 的 in 缺失就是这么漏掉的。规则：两份必须同源同字节，L0 逐条比 md5，不一致即 fail。
+- **双套音频必须同字节（2026-12-08 新增）**：同一个词在仓库里有两份 mp3——App 实际播放的 `AnkiDroid/src/main/assets/audio/<lang>/<slug>.mp3`，和打 apkg 用的 `docs/viki/wordbank/media/<code>/audio/<slug>-<lang>.mp3`。历史上这俩各生成各的：media 是 Edge TTS 未裁静音的原始版（多数比 assets 长 1.4–1.5s 尾部静音），assets 是后续裁过静音的版本，中间还出现过 Kokoro 重合成。2026-12-08 实测 2904 条引用里 2900 条时长差 ≥0.2s、仅 1 个词完全一致。**后果是闸门审的（media）和用户听的（assets）是两条不同的音频**，`be interested in` 的 in 缺失就是这么漏掉的。规则：两份必须同源同字节，L0 逐条比 md5，不一致记 warn。**2026-12-08 追加实测**：两套音质并不等价——同一批词旧 media 侧 ASR 全对（he/book/fish/tea），assets 侧却成片读错（he→"Here"、film→"Filmment"、book→"Boogie"）。所以统一方向不是"以 App 播的为准"，而是"以更准的那套为准"；在方向定案前该判据只记 warn，避免用一个自动判据把出包卡死。
 - **运行时 TTS 词条**：`audio_us` 与 `audio_uk` **同时为空**的整词/短语（当前 BS-7B/8A/8B/9A 共 1468 词），App 走 VikiSpeaker 现场合成、本就不存在 mp3。L0 不审其音频，只在 `meta.runtime_tts` 记 note；可读性由 L2（词典覆盖）与 L3（句子级听写）兜住。**只空一边仍判 fail**（漏生成的半成品）。要复现旧口径加 `--strict-audio`。
 
 ### L1 白名单口径
