@@ -35,6 +35,7 @@
 - **双套音频必须同字节（2026-12-08 新增，当日完成统一）**：同一个词在仓库里有两份 mp3——App 实际播放的 `AnkiDroid/src/main/assets/audio/<lang>/<slug>.mp3`，和打 apkg 用的 `docs/viki/wordbank/media/<code>/audio/<slug>-<lang>.mp3`。历史上这俩各生成各的：media 是 Edge TTS 未裁静音的原始版（多数比 assets 长 1.4–1.5s 尾部静音），assets 是后续裁过静音的版本，中间还出现过 Kokoro 重合成。2026-12-08 实测 2904 条引用里 2900 条时长差 ≥0.2s、仅 1 个词完全一致。**后果是闸门审的（media）和用户听的（assets）是两条不同的音频**，`be interested in` 的 in 缺失就是这么漏掉的。规则：两份必须同源同字节，L0 逐条比 md5。
   方向定案（2026-12-08）：ASR 对照证明 **media 侧明显更准**——同一批词 he/book/fish/call 在 media 读对，assets 侧却成片读错（he→"Here"、film→"Filmment"、book→"Boogie"、call→"Callie"）。所以统一方向是 `media → assets`（不是「以 App 播的为准」）：`tools/unify_audio.py` 逐词取 media 源、裁首尾静音、压 96k/24k/单声道，写回 assets 并覆盖 media 源，两侧字节一致后再把本判据恢复为 **fail**。
 - **Kokoro OOV 自查（2026-12-08 新增，代码化）**：`checks_oov.py` 按 Kokoro 的加载顺序（`lexicon-extra → us → gb`，先命中先用）把「词 → 音素串」走一遍，再逐 token 对 `tokens.txt`。任何 token 不在表里＝合成时整词被静默跳过（音频照常生成、大小正常），直接 fail。同时扫 `lexicon-extra.txt` 里音素字段没有空格的长串（如 `Lingling lˈɪŋɡəlɪŋ`，Kokoro 眼里是**一个** token，同样必 OOV），一并判 fail；本次已把 196 条粘连条目按 `tokens.txt` 最长匹配重新加空格修好。
+- **音标口径以词库为唯一权威（2026-12-08 新增）**：卡面音标（`viki_library.json` 的 `ipa`）与 note 的 `ipa/ipa_us`、以及整词音频必须是同一个读音。历史上 `sync_library.py` 明确"不动 ipa"，资产沿用词典口径（美音），而词库/note 早就按教材改过（英音为主），于是 `wind` 卡面显示 `/wɪnd/, /waɪnd/` 双音位、音频却只读「风」。规则：① `sync_library.py` 现按 `e["ipa"] = w["ipa"] or w["ipa_us"]` 回灌，任何改过音标的词条必须重跑一次同步脚本再出包（一次实测改写 1210 条）；② 一个词形只给**一个**音位，先按"本词表要教的义项"定，其余读音降级写入「易混」并注明"本词表音频只读 X"（`a.m.`→`/ˌeɪ ˈem/`、`wind`→`/wɪnd/`）；③ 卡面、note、音频三者不一致时，音标永远跟随词库，不许反过来改词库迁就资产。
 - **词表可发音的边界（实测）**：`tools/build_audio.py` 的 `slugify` 把大小写拉到小写，`assets/audio/<lang>/<slug>.mp3` 因此是**大小写合一的键空间**——`who`（三年级，pron. 谁，/huː/）与 `WHO`（六年级，世界卫生组织，字母 W-H-O）会撞同一份文件，`manifest.json` 的 `items` 里也只剩一条 `who`。这就是「三年级 who 被读成 W-H-O」的根因。修法：撞名词单独给 slug（`who` → `who_abbr`），manifest 用**原词大小写**做键（`who` / `WHO` 各一条），Kotlin 侧先精确匹配、再忽略大小写兜底，无需改代码。以后新增缩写词条要按同一套路检查。
 - **运行时 TTS 词条**：`audio_us` 与 `audio_uk` **同时为空**的整词/短语（当前 BS-7B/8A/8B/9A 共 1468 词），App 走 VikiSpeaker 现场合成、本就不存在 mp3。L0 不审其音频，只在 `meta.runtime_tts` 记 note；可读性由 L2（词典覆盖）与 L3（句子级听写）兜住。**只空一边仍判 fail**（漏生成的半成品）。要复现旧口径加 `--strict-audio`。
 
@@ -59,6 +60,7 @@
 |---|---|---|---|---|---|---|
 | 新增/修改词条、例句 | ✅ | ✅ | ✅ | 新增词全量 | 相关句子全量 | ✅ |
 | 改词形/常搭配/易混字段 | ✅ | ✅ | ✅ | — | 涉及句子 | — |
+| 改音标 `ipa/ipa_us` | — | ✅ | — | — | — | — |
 | 换音色 / 换模型版本 | ✅ | ✅ | ✅ | 全量 | 全量 | ✅ |
 | 换词典 / 改 `lexicon-extra` | ✅ | ✅ | ✅ | — | 全量 | ✅ |
 | 改音节切分逻辑 | ✅ | ✅ | — | 全量 | — | ✅ |
@@ -93,6 +95,8 @@ python3 gate.py --update-golden            # 全过之后才允许刷新 L4 基�
 11. **改判定不许重跑 ASR**：`gate.py --from-cache <l2_words_us.jsonl>` 复用上次听写文本、只按新口径重判，用来校准判据；真实出包仍走全量听写。
 12. **OOV 自查必须跑在闸门里，不许只在文档里（2026-12-08）**：`checks_oov.py` 已挂到 L0，包含「词→音素 token 全链路」与「extra 粘连 lint」两条 fail。纪律 9 的三步就此具备可执行版本；新增/修改 `lexicon-extra.txt` 后必须先过这条，再谈合成。
 13. **slug 是大小写合一的键空间，撞名必须先查（2026-12-08）**：`assets/audio/<lang>/<slug>.mp3` 由 `slugify(word)` 生成，`who` 与 `WHO` 必然撞同一文件（历史上 WHO 的字母版覆盖了 who 的单词版，三年级「谁」被读成 W-H-O）。新增词条时先跑一次 slug 撞名检查（同 slug、不同词形/词义/读音才算撞），撞了就单独给 slug（如 `who_abbr`）并在 `manifest.json` 里用**原词大小写**建档；L0 的 `audio_pair_drift` 会兜住「改了一侧忘另一侧」。
+14. **音标改完必须回灌卡面并真机校验（2026-12-08）**：改 `wordbank` 的 `ipa/ipa_us` 只改了 note 和 apkg，`viki_library.json`（搜索/只读卡）不会自动跟随。流程固定为：改词库 → `sync_library.py`（现在回灌 ipa）→ 出包装机 → 在词书页搜该词打开卡面，确认音标行只剩一个音位。`a.m.`、`wind` 是首批按此闭环修好的词条。
+15. **导入/更新音频后必须核验设备上的媒体字节（2026-12-08）**：AnkiDroid 导入 apkg 时对**同名已存在的媒体直接跳过**，词条字段换新了、声音还是旧的（实测 4612 个媒体里 788 个是 12-06 的旧音频）。所以"导入成功"不等于"音频更新"：`adb shell "cd /sdcard/AnkiDroid/collection.media && md5sum *"` 与 apkg 内 `media` 映射逐条比，不一致就 `adb push` 覆盖，必须做到 mismatch 0 才能交付。
 
 ## 6. 首次全量标定（2026-12-07，云端 L0/L1/L2）
 
