@@ -45,6 +45,15 @@ const val VIKI_MIX_NEW_QUOTA_DEFAULT = 2
 const val VIKI_ANSWER_RETRY_KEY = "viki_answer_retry"
 const val VIKI_ANSWER_RETRY_DEFAULT = 2
 
+/**
+ * 当天「额外强制重来」次数（默认 1，0 = 不额外拉回）：答错时除了调度器自己的重学步长
+ * （`lapse.delays`）之外，还能把卡强行改到今天到期、再被 7 词组抽到几次。
+ * **语义是「额外」，不是「当天总共被考几次」**——孩子当天挨的遍数 =
+ * 首答 1 + 补答（最多 2）+ 重学步长自动次数 + 这里的额外次数。
+ */
+const val VIKI_FORCE_RETRY_KEY = "viki_force_retry"
+const val VIKI_FORCE_RETRY_DEFAULT = 1
+
 fun vikiMixNewQuota(ctx: Context): Int =
     runCatching {
         PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_MIX_NEW_QUOTA_KEY, VIKI_MIX_NEW_QUOTA_DEFAULT)
@@ -54,6 +63,22 @@ fun vikiAnswerRetry(ctx: Context): Int =
     runCatching {
         PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_ANSWER_RETRY_KEY, VIKI_ANSWER_RETRY_DEFAULT)
     }.getOrDefault(VIKI_ANSWER_RETRY_DEFAULT).coerceIn(0, 3)
+
+fun vikiForceRetry(ctx: Context): Int =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_FORCE_RETRY_KEY, VIKI_FORCE_RETRY_DEFAULT)
+    }.getOrDefault(VIKI_FORCE_RETRY_DEFAULT).coerceIn(0, 3)
+
+fun setVikiForceRetry(
+    ctx: Context,
+    value: Int,
+) {
+    PreferenceManager
+        .getDefaultSharedPreferences(ctx)
+        .edit()
+        .putInt(VIKI_FORCE_RETRY_KEY, value.coerceIn(0, 3))
+        .apply()
+}
 
 fun setVikiMixNewQuota(
     ctx: Context,

@@ -35,6 +35,12 @@ object VikiWeak {
     /** 识别型答对计数，只做展示 */
     private const val RECOG_PREFIX = "viki_weak_recognized_"
 
+    /** 当天额外强制重来的计数日（Anki day），与 [RETRYCNT_PREFIX] 配对使用 */
+    private const val RETRYDAY_PREFIX = "viki_weak_retryday_"
+
+    /** 当天已经额外强制重来了几次（到达上限就不再拉回，交给重学步长自己排） */
+    private const val RETRYCNT_PREFIX = "viki_weak_retrycnt_"
+
     /** 首次进错题本的那天（Anki day），用于页头统计卡的「本周新进」 */
     private const val FIRSTDAY_PREFIX = "viki_weak_firstday_"
 
@@ -242,7 +248,7 @@ object VikiWeak {
         setLastDay(ctx, word, -1)
         VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
-        dueNow(word)
+        dueNow(ctx, word)
     }
 
     /**
@@ -297,7 +303,7 @@ object VikiWeak {
         setLastDay(ctx, word, -1)
         VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
-        dueNow(word)
+        dueNow(ctx, word)
     }
 
     /** 家长手动把词从错题本移除：摘标 + 清进度与识别状态 */
@@ -314,9 +320,26 @@ object VikiWeak {
     }
 
     /** 把该词已经在按记忆曲线走的卡（复习/重学）改到今天到期；新卡和学卡本来就在今天队列里 */
-    private suspend fun dueNow(word: String) {
+    /**
+     * 把卡强行改到今天到期，让后面的 7 词组还能抽到它。
+     *
+     * 受「当天额外强制重来次数」约束（[vikiForceRetry]，默认 1）：这个次数是
+     * **在调度器自己的重学步长（`lapse.delays`）之外**额外拉回的次数，不是当天总次数。
+     * 到达上限就不再改到期日，让卡按 lapse 步长自己排——否则一个错词能被无限次拉回来。
+     */
+    private suspend fun dueNow(
+        ctx: Context,
+        word: String,
+    ) {
+        val cap = vikiForceRetry(ctx)
+        if (cap <= 0) return
         val nids = noteIdsOf(word)
         if (nids.isEmpty()) return
+        val day = today()
+        val p = prefs(ctx)
+        val countedDay = p.getInt(keyOf(RETRYDAY_PREFIX, word), Int.MIN_VALUE)
+        val used = if (countedDay == day) p.getInt(keyOf(RETRYCNT_PREFIX, word), 0) else 0
+        if (used >= cap) return
         runCatching {
             withCol {
                 val cids = mutableListOf<Long>()
@@ -332,6 +355,11 @@ object VikiWeak {
                 }
                 android.util.Log.i("VikiWeak", "改到今天到期 word=$word cards=${cids.size}")
             }
+            prefs(ctx)
+                .edit()
+                .putInt(keyOf(RETRYDAY_PREFIX, word), day)
+                .putInt(keyOf(RETRYCNT_PREFIX, word), used + 1)
+                .apply()
         }.onFailure { android.util.Log.w("VikiWeak", "改到期失败 word=$word", it) }
     }
 

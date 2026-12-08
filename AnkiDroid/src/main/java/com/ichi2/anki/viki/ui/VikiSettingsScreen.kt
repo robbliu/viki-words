@@ -312,6 +312,24 @@ fun VikiSettingsScreen(
                         }
                     },
                     RowSpec(
+                        title = "当天额外强制重来几次",
+                        summary = "答错除了按「复习节奏」自动回来，还会被强行拉回今天再考的额外次数（不含自动那次）",
+                        value = if (vikiForceRetry(ctx) <= 0) "不额外拉回" else "额外 ${vikiForceRetry(ctx)} 次",
+                    ) {
+                        withParentPin {
+                            openOptionsRaw(
+                                "当天额外强制重来几次",
+                                listOf("0", "1", "2", "3"),
+                                listOf("不额外拉回", "额外 1 次", "额外 2 次", "额外 3 次"),
+                                vikiForceRetry(ctx).toString(),
+                                summary = "答错除了按「复习节奏」自动回来，还会被强行拉回今天再考的额外次数（不含自动那次）",
+                            ) { picked ->
+                                setVikiForceRetry(ctx, picked.toIntOrNull() ?: VIKI_FORCE_RETRY_DEFAULT)
+                                revision++
+                            }
+                        }
+                    },
+                    RowSpec(
                         title = ctx.getString(R.string.viki_batch_size_title),
                         summary = ctx.getString(R.string.viki_batch_size_summary),
                         value =
