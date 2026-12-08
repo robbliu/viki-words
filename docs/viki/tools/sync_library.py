@@ -7,7 +7,8 @@
 同步口径：
 - st / sc：三条例句按 \\n 拼接（与 note ExampleEn/ExampleCn 同构，parseSheetExamples 直接能切）
 - fo / co / cf：新增字段，分别对应 note 的 词形 / 常搭配 / 易混（同样 \\n 分隔、英文::中文）
-- 只改这些字段，w / ipa / cn / en / syl / img 一律不动（ipa 资产是词典口径，和 UK 音库不是一套）
+- 只改这些字段 + ipa：w / cn / en / syl / img 一律不动（ipa 以词库为准，2026-12-08 起覆盖，
+  否则 a.m. / wind 这类人工改过音标的词条，卡面还显示旧词典口径，和音频不一致）
 
 用法：
     py -3 tools/sync_library.py --dry-run
@@ -53,6 +54,7 @@ def main() -> int:
 
     ex_changed = 0
     field_added = 0
+    ipa_changed = 0
     skipped = []
     for e in lib["entries"]:
         key = (e.get("w") or "").strip().lower()
@@ -79,9 +81,14 @@ def main() -> int:
                     field_added += 1
                 e[dst] = val
 
+        ipa = (w.get("ipa") or w.get("ipa_us") or "").strip()
+        if ipa and e.get("ipa") != ipa:
+            ipa_changed += 1
+            e["ipa"] = ipa
+
     print(
         f"[{'dry-run' if args.dry_run else 'write'}] 资产词条 {len(lib['entries'])} ｜ "
-        f"例句改写 {ex_changed} ｜ 三字段新写 {field_added} ｜ 跳过 {len(skipped)}"
+        f"例句改写 {ex_changed} ｜ 音标改写 {ipa_changed} ｜ 三字段新写 {field_added} ｜ 跳过 {len(skipped)}"
     )
     if skipped:
         print("跳过明细：", skipped[:10])
