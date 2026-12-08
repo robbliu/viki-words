@@ -167,7 +167,10 @@ object VikiMastery {
             .apply()
     }
 
-    /** 答错：识别计数清零（产出计数由 [VikiWeak] 那边一起清） */
+    /**
+     * 答错：识别计数与写作分一起清零（产出次数由 [VikiWeak] 那边清）。
+     * 写作分不清零会让「答错过的词」留着旧分，下次随便拼对一个就跳到会写，等于白答错。
+     */
     fun clearRecognize(
         ctx: Context,
         word: String,
@@ -176,6 +179,9 @@ object VikiMastery {
             .edit()
             .remove(keyOf(REC_PREFIX, word))
             .remove(keyOf(RECDAY_PREFIX, word))
+            .remove(keyOf(SCORE_PREFIX, word))
+            .remove(keyOf(SCOREDAY_PREFIX, word))
+            .remove(keyOf(DAYMAX_PREFIX, word))
             .apply()
     }
 
