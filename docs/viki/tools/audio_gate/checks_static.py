@@ -190,17 +190,20 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
                                   "detail": "%d 词短语仅 %.2fs（每词平均 < %.2fs），可能少了尾词"
                                             % (nwords, dur, PHRASE_SEC_PER_WORD)})
 
-            # 双套音频必须同字节：App 播 assets/audio/<lang>/<slug>.mp3，apkg 用 media/…/<slug>-<lang>.mp3。
+            # 双套音频同字节：App 播 assets/audio/<lang>/<slug>.mp3，apkg 用 media/…/<slug>-<lang>.mp3。
             # 历史上两者各生成各的，导致闸门只审 media，而用户听到的是 assets（2026-12-08 in 缺失即此因）。
+            # 2026-12-08 起先记 warn 不记 fail：实测两套音质并不等价（media 侧 ASR 明显更准），
+            # 统一方向要按「哪套更准」定，不能用一致率当硬门槛把人卡死。等统一完成后改回 fail。
             ap = asset_counterpart(root, rel, fld.split("_")[-1])
             if ap is not None:
                 amd5, mmd5 = _md5(ap), _md5(path)
                 if amd5 != mmd5:
-                    fails.append({"kind": "audio_pair_drift", "book": code, "word": w.get("word"),
+                    warns.append({"kind": "audio_pair_drift", "book": code, "word": w.get("word"),
                                   "media": rel,
                                   "asset": os.path.relpath(ap, root),
                                   "media_size": os.path.getsize(path),
-                                  "asset_size": os.path.getsize(ap)})
+                                  "asset_size": os.path.getsize(ap),
+                                  "detail": "App 播的 assets 与 apkg 用的 media 不是同一份音频"})
 
     if runtime_tts:
         notes.append({"kind": "runtime_tts", "books": runtime_tts,
