@@ -493,7 +493,7 @@ object VikiStudy {
                     // 第二项是卡 type：0 = 新卡，其余都算复习词
                     target.second
                 }
-            if (answered == null || answered < 0) return@runCatching false
+            if (answered < 0) return@runCatching false
             if (answered != 0) markWordDone(ctx, word)
             if (!correct) {
                 if (produced) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
