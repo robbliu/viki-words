@@ -3,6 +3,7 @@
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -425,7 +427,7 @@ private fun BookCard(
     VikiCard(
         selected = inPlan,
         contentPaddingH = 17.dp,
-        contentPaddingV = 15.dp,
+        contentPaddingV = 11.dp,
         onClick = clickable,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -433,7 +435,7 @@ private fun BookCard(
                 Modifier
                     .padding(top = 2.dp)
                     .width(11.dp)
-                    .height(66.dp)
+                    .height(54.dp)
                     .clip(RoundedCornerShape(99.dp))
                     .background(
                         if (inPlan) {
@@ -443,7 +445,7 @@ private fun BookCard(
                         },
                     ),
             )
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.5.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         book.title,
@@ -472,9 +474,9 @@ private fun BookCard(
                 BookProgress(
                     progress = if (book.imported) book.progress else 0f,
                     highlight = inPlan,
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = 1.dp),
                 )
-                Row(Modifier.fillMaxWidth().padding(top = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         when {
                             !book.imported -> "点一下看怎么导入"
@@ -486,26 +488,41 @@ private fun BookCard(
                         modifier = Modifier.weight(1f),
                     )
                     if (book.imported) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
+                        // 附录 D.1：外层 56dp 可点，内层 34dp 视觉胶囊，避免单行文字被 56dp 撑出空白
+                        Box(
+                            contentAlignment = Alignment.Center,
                             modifier =
                                 Modifier
+                                    .offset(x = 9.dp)
                                     .heightIn(min = 56.dp)
-                                    .clip(RoundedCornerShape(99.dp))
-                                    .clickable(onClick = onOpenWords)
-                                    .padding(horizontal = 8.dp),
+                                    .widthIn(min = 56.dp)
+                                    .clickable(onClick = onOpenWords),
                         ) {
-                            Text(
-                                "查词",
-                                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
-                                color = if (inPlan) c.primaryDark else c.textQuaternary,
-                            )
-                            Icon(
-                                VikiIcons.chevron,
-                                contentDescription = null,
-                                tint = if (inPlan) c.primaryDark else c.textQuaternary,
-                                modifier = Modifier.size(20.dp),
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier =
+                                    Modifier
+                                        .height(34.dp)
+                                        .clip(RoundedCornerShape(99.dp))
+                                        .border(
+                                            width = 1.4.dp,
+                                            color = if (inPlan) c.primary.copy(alpha = 0.55f) else c.outline,
+                                            shape = RoundedCornerShape(99.dp),
+                                        )
+                                        .padding(horizontal = 12.dp),
+                            ) {
+                                Text(
+                                    "查词",
+                                    style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                                    color = if (inPlan) c.primaryDark else c.textSecondary,
+                                )
+                                Icon(
+                                    VikiIcons.chevron,
+                                    contentDescription = null,
+                                    tint = if (inPlan) c.primaryDark else c.textSecondary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
                         }
                     }
                 }

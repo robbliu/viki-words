@@ -280,7 +280,7 @@ private fun BookRow(
                 .clip(RoundedCornerShape(dims.innerCorner))
                 .background(colors.surface)
                 .combinedClickable(onClick = onClick, onLongClick = onLongPress)
-                .padding(horizontal = dims.space12, vertical = dims.space12),
+                .padding(horizontal = dims.space12, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -590,7 +590,7 @@ private fun WordRow(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
                 .clickable(onClick = onToggle)
-                .padding(horizontal = 6.dp, vertical = 14.dp),
+                .padding(horizontal = 4.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -620,7 +620,7 @@ private fun WordRow(
                 color = colors.textSecondary,
             )
             if (bookTitle.isNotBlank()) {
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(6.dp))
                 Box(
                     modifier =
                         Modifier
