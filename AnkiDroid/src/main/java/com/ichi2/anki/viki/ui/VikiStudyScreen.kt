@@ -571,10 +571,10 @@ fun VikiStudyScreen(
                                             when {
                                                 scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
                                                 plan != null && plan.met && remaining > 0 ->
-                                                    "今日目标已达成 · 还有 $remaining 张到期卡，想多练就继续"
+                                                    "今日目标已达成 · 还有 $remaining 个词没练，想多练就继续"
                                                 plan != null && !plan.met && remaining > 0 ->
-                                                    "今日目标还差 ${plan.remaining} 个，另有 $remaining 张到期卡"
-                                                remaining > 0 -> "还有 $remaining 张到期卡"
+                                                    "今日目标还差 ${plan.remaining} 个，队列里还有 $remaining 个词"
+                                                remaining > 0 -> "队列里还有 $remaining 个词"
                                                 else -> "今天的队列清空了"
                                             }
                                         }

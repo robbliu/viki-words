@@ -45,13 +45,40 @@ object VikiDeckPreset {
         val revPerDay: Int,
         val stepsSec: List<Int>,
         val intervalFactor: Double,
+        /**
+         * 复习卡答错（按 AGAIN）后的「重学步长」（后端 `lapse.delays`）。
+         * 这是「错词当天还会不会被拉回来、隔多久回来」的真正开关——
+         * 之前没写，三档节奏在错词处理上是完全一样的（走后端默认 10 分钟）。
+         */
+        val lapseStepsSec: List<Int>,
     )
 
     fun spec(preset: String): Spec? =
         when (preset) {
-            PRESET_LIGHT -> Spec(revPerDay = 100, stepsSec = listOf(60, 600), intervalFactor = 0.85)
-            PRESET_STANDARD -> Spec(revPerDay = 200, stepsSec = listOf(60, 600, 86_400), intervalFactor = 1.0)
-            PRESET_STRICT -> Spec(revPerDay = 300, stepsSec = listOf(600, 3600, 86_400), intervalFactor = 1.1)
+            // 轻：错词 10 分钟后再来一次，就按正常间隔走（不额外拖到明天）
+            PRESET_LIGHT ->
+                Spec(
+                    revPerDay = 100,
+                    stepsSec = listOf(60, 600),
+                    intervalFactor = 0.85,
+                    lapseStepsSec = listOf(600),
+                )
+            // 标准：10 分钟 → 明天，错词当天一次 + 次日一次
+            PRESET_STANDARD ->
+                Spec(
+                    revPerDay = 200,
+                    stepsSec = listOf(60, 600, 86_400),
+                    intervalFactor = 1.0,
+                    lapseStepsSec = listOf(600, 86_400),
+                )
+            // 严：1 分钟 → 10 分钟 → 明天，错词当天两次 + 次日一次
+            PRESET_STRICT ->
+                Spec(
+                    revPerDay = 300,
+                    stepsSec = listOf(600, 3600, 86_400),
+                    intervalFactor = 1.1,
+                    lapseStepsSec = listOf(60, 600, 86_400),
+                )
             else -> null
         }
 
@@ -65,7 +92,7 @@ object VikiDeckPreset {
         val target = spec(preset) ?: return
         // 新卡/天只跟「每天学几个新词」走，节奏预设不再提供这一项
         val newLimit = newPerDay(ctx)
-        val marker = "$preset|$newLimit|${target.revPerDay}|${target.stepsSec}|${target.intervalFactor}"
+        val marker = "$preset|$newLimit|${target.revPerDay}|${target.stepsSec}|${target.intervalFactor}|${target.lapseStepsSec}"
 
         if (prefs.getString(PREF_APPLIED, null) == marker) return
 
@@ -79,6 +106,11 @@ object VikiDeckPreset {
                 revObj.put("perDay", target.revPerDay)
                 // 间隔系数（后端 rev.ivlFct，默认 1.0）：0.85 更密、1.1 更疏
                 revObj.put("ivlFct", target.intervalFactor)
+
+                // 复习卡答错后的重学步长（后端 lapse.delays，字段见 libanki/DeckConfig.Lapse）
+                // 只写 delays，不碰 lapse.mult：重置比例保持后端默认，不另开没人验证过的旋钮
+                val lapseObj = config.jsonObject.optJSONObject("lapse") ?: JSONObject().also { config.jsonObject.put("lapse", it) }
+                lapseObj.put("delays", JSONArray(target.lapseStepsSec))
 
                 decks.save(config)
             }

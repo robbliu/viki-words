@@ -7,6 +7,9 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import androidx.preference.PreferenceManager
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /** 每天新词目标（个），默认 1 组 = 7 */
 const val VIKI_GOAL_NEW_KEY = "viki_goal_new"
@@ -20,6 +23,55 @@ const val VIKI_GOAL_REVIEW_KEY = "viki_goal_review"
 const val VIKI_GOAL_REVIEW_DEFAULT = 20
 
 private const val GOAL_MET_PREFIX = "goalmet_"
+
+/**
+ * 今天「过过」的词（去重）。目标进度的**唯一口径**，不再从 revlog 行数反推。
+ *
+ * 为什么换：revlog 一行是「一次作答」，不是「一个词」。新词第二题落的是 learning 行、
+ * 补答/回炉也落 learning，全被算成「复习」，结果目标提前达成（详见 UI_SPEC §9.17）。
+ * 这里按词记 dayKey，同一个词一天只算一个，跨天自动失效。
+ */
+private const val DONE_PREFIX = "viki_gdone_"
+
+/** 今天（按设备本地日历日）的键，与达标日记账 `goalmet_` 同构 */
+fun todayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+/** 记「这个词今天过了」；同一个词重复调只保留一条 */
+fun markWordDone(
+    ctx: Context,
+    word: String,
+) {
+    val w = word.trim().lowercase()
+    if (w.isEmpty()) return
+    runCatching {
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .edit()
+            .putString(DONE_PREFIX + w, todayKey())
+            .apply()
+    }
+}
+
+/** 今天过了多少个**不同的**词（目标进度） */
+fun wordsDoneToday(
+    ctx: Context,
+    dayKey: String = todayKey(),
+): Int =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).all.entries.count { (k, v) ->
+            k.startsWith(DONE_PREFIX) && v == dayKey
+        }
+    }.getOrDefault(0)
+
+/** 这个词今天是不是已经算过了（页面判重、避免重复记账用） */
+fun isWordDoneToday(
+    ctx: Context,
+    word: String,
+    dayKey: String = todayKey(),
+): Boolean =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).getString(DONE_PREFIX + word.trim().lowercase(), null) == dayKey
+    }.getOrDefault(false)
 
 fun vikiGoalNew(ctx: Context): Int =
     runCatching {
@@ -45,6 +97,15 @@ const val VIKI_MIX_NEW_QUOTA_DEFAULT = 2
 const val VIKI_ANSWER_RETRY_KEY = "viki_answer_retry"
 const val VIKI_ANSWER_RETRY_DEFAULT = 2
 
+/**
+ * 当天「额外强制重来」次数（默认 1，0 = 不额外拉回）：答错时除了调度器自己的重学步长
+ * （`lapse.delays`）之外，还能把卡强行改到今天到期、再被 7 词组抽到几次。
+ * **语义是「额外」，不是「当天总共被考几次」**——孩子当天挨的遍数 =
+ * 首答 1 + 补答（最多 2）+ 重学步长自动次数 + 这里的额外次数。
+ */
+const val VIKI_FORCE_RETRY_KEY = "viki_force_retry"
+const val VIKI_FORCE_RETRY_DEFAULT = 1
+
 fun vikiMixNewQuota(ctx: Context): Int =
     runCatching {
         PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_MIX_NEW_QUOTA_KEY, VIKI_MIX_NEW_QUOTA_DEFAULT)
@@ -54,6 +115,22 @@ fun vikiAnswerRetry(ctx: Context): Int =
     runCatching {
         PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_ANSWER_RETRY_KEY, VIKI_ANSWER_RETRY_DEFAULT)
     }.getOrDefault(VIKI_ANSWER_RETRY_DEFAULT).coerceIn(0, 3)
+
+fun vikiForceRetry(ctx: Context): Int =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_FORCE_RETRY_KEY, VIKI_FORCE_RETRY_DEFAULT)
+    }.getOrDefault(VIKI_FORCE_RETRY_DEFAULT).coerceIn(0, 3)
+
+fun setVikiForceRetry(
+    ctx: Context,
+    value: Int,
+) {
+    PreferenceManager
+        .getDefaultSharedPreferences(ctx)
+        .edit()
+        .putInt(VIKI_FORCE_RETRY_KEY, value.coerceIn(0, 3))
+        .apply()
+}
 
 fun setVikiMixNewQuota(
     ctx: Context,
@@ -142,17 +219,21 @@ fun vikiGoalPlan(
     if (stats == null) return null
     val newTarget = vikiGoalNew(ctx)
     val revCap = vikiGoalReview(ctx)
-    val revAll = stats.dueLrn + stats.dueRev + stats.todayRev
-    val revTarget = if (revCap <= 0) revAll else minOf(revCap, revAll)
+    // 到期数按「张」来自后端（同一词多册会多卡），已过数按「词」来自自己的账本；
+    // 两者相加是「今天总共要碰多少个词」，再用目标封顶。
+    val dueNow = stats.dueLrn + stats.dueRev
+    val doneToday = wordsDoneToday(ctx)
+    val want = dueNow + doneToday
+    val revTarget = if (revCap <= 0) want else minOf(revCap, want)
     return VikiGoalPlan(
         newDone = stats.todayNew,
         newTarget = newTarget,
-        revDone = minOf(stats.todayRev, revTarget),
+        revDone = minOf(doneToday, revTarget),
         revTarget = revTarget,
         netLearned = stats.todayNetLearned,
         // 到期总数只算「还没过」的（dueLrn + dueRev），不含今天已复习过的，
         // 否则「达标后还剩 X 张」会把已经做完的也算进去
-        dueTotal = stats.dueLrn + stats.dueRev,
+        dueTotal = dueNow,
     )
 }
 
