@@ -99,9 +99,10 @@
 ### 4.1 收敛进度（2026-12-08）
 - 第 1 步 规范落地：本表 + 映射表（已完成）。
 - 第 2 步 token 落地：`VikiType` 新增 `t56 / t40 / t30 / t24 / t20 / t18 / t16 / t135 / t12` 与 `nav`，旧 token 保留但冻结（已完成，视觉零变化）。
-- 第 3 步 逐页替换（待做）：首页 → 报告 → 词书/词表 → 学习页 → 小测 → 设置/徽章/错题本，一页一 commit 一验收。
-- 第 4 步 守门：`build-pc.ps1` 增加 `fontSize = N.sp` 检查（白名单只放 `VikiTheme.kt`）。
-- 第 5 步 清理：删旧 token（`wordLarge / h1~h5 / b1~b3 / wordMedium / pageTitle / definition / exampleEn / exampleCn / ipa / caption / ratingHint`）。
+- 第 3 步 逐页替换（代码已改，编译待验）：209 处 `.copy(fontSize=…)` 脚本改写 + 9 处条件表达式人工归并；字面值在 `ui/*.kt` 已归零。
+- 第 4 步 守门（已完成）：`docs/viki/tools/font_lint/font_lint.py` 接入 `build-pc.ps1`，查三类违规——字号字面值（白名单只放 `VikiTheme.kt`）、第四种字重（Medium/SemiBold/Light/W*nn*）、旧 token 残留。
+- 第 5 步 清理（代码已改，编译待验）：旧 token 已从 `VikiType` 删除，仅留 `pill / tag / button` 三个派生；103 处裸旧 token 调用点换成新档位。
+- 终验（待做）：真机截图对比「收敛前 vs 收敛后」，重点看例句中文（15→13.5）与主按钮字（24→20）是否掉档感。
 
 ---
 
