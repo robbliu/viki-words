@@ -403,6 +403,14 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
   - 计数按词按天（`viki_weak_retryday_` / `viki_weak_retrycnt_`），换天自动清零。
 - **Easy 档暂不引入**：不做自评，也不做「按秒数判掌握」（题型耗时差异过大，且会奖励乱点）；方向是用「跨天连对」做判据，具体待定。
 
+**目标进度记账口径（2026-12-08 改，§9.17）**
+
+- **背景**：原来 `todayRev` 是从 `revlog` 数行数，一行 = 一次作答 ≠ 一个词。三处灌水：①新词第二题答完卡已是 learning（type=1），被记成复习；②补答/回炉同样落 learning；③重来落 review 行但重复计同一个词。结果是「学 7 个新词 + 错几个词」就能把复习目标刷满。
+- **新口径**：结算时按词记账 `viki_gdone_<word> = yyyy-MM-dd`（`VikiGoal.markWordDone`），目标进度 = 今天标过当天 dayKey 的词数（`wordsDoneToday`）。同一个词一天只算一个，跨天自动失效。只记**非新词**（`settle` 判 `word.isNew`、`settleByWord` 判卡 type≠0）。
+- **分母**：`revTarget = min(R, dueLrn + dueRev + 今天已过词数)`；`revDone = min(已过词数, revTarget)`。
+- **队列剩余按词去重**（C）：`VikiStudy.remaining` 不再用 `sched.counts()`（那是「张」），改为 `getQueuedCards` 按 `noteId` 去重后计数；新词侧仍与 `newPerDay - 今天已学` 取小，`newAnsweredToday` 从 `count(*)` 改为 `count(distinct cid)`。
+- **仍未做**：报告页的「今天复习 N 个」仍读 revlog（B 未做）。目标账与统计账暂时是两套，展示层要分层（词数 / 答题次数），别互相顶替。
+
 **半级记分（2026-12-08）**
 
 - 写作分按半次为单位（内部 ×2 整数，不存小数）：产出跨天答对 **+2**（= 1 次），轻量输出跨天答对 **+1**（= 0.5 次）。

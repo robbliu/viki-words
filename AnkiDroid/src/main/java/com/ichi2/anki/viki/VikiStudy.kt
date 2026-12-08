@@ -10,6 +10,7 @@ import anki.scheduler.CardAnswer.Rating
 import anki.scheduler.QueuedCards
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
+import com.ichi2.anki.viki.ui.markWordDone
 
 /** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
 data class StudyWord(
@@ -380,25 +381,35 @@ object VikiStudy {
     ): StudyPhrases = detailOf(word, deckHint).phrases
 
     /**
-     * 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」。
+     * 今日队列还剩多少个**词**（去重，不含卡重），用于「本组学完，还剩 N 个」。
      *
-     * 筛牌组会按每日上限重新收卡（1429 张新卡永远能收满 20），所以 `counts().new` 不反映
-     * 「今天还能学几个新词」。这里按 daily.new 减去今天已答过的新卡数（revlog type=0）再封顶。
+     * 为什么按词不按张（2026-12-08 改）：
+     * - 同一词在多册各有一张卡，`counts()` 给的是「张」，会把 48 个词说成 60 张；
+     * - 目标 R 的口径是「词」，队列也要同单位，否则「目标 20 个 / 还剩 60 张」根本不是一套账。
+     *
+     * 新词侧仍受「每天学几个新词」封顶：按 note 去重后，再和 `newPerDay - 今天已学` 取小。
      */
     suspend fun remaining(ctx: android.content.Context): Int =
         runCatching {
             withCol {
-                val c = sched.counts()
                 val learned = newAnsweredToday()
-                val left = (VikiPlan.newPerDay(ctx) - learned).coerceAtLeast(0)
-                left.coerceAtMost(c.new) + c.lrn + c.rev
+                val newCap = (VikiPlan.newPerDay(ctx) - learned).coerceAtLeast(0)
+                val queued = backend.getQueuedCards(fetchLimit = 800, intradayLearningOnly = false).cardsList
+                val seen = HashSet<Long>()
+                var newLeft = 0
+                var revLeft = 0
+                for (q in queued) {
+                    if (!seen.add(q.card.noteId)) continue
+                    if (q.queue == QueuedCards.Queue.NEW) newLeft++ else revLeft++
+                }
+                minOf(newCap, newLeft) + revLeft
             }
         }.getOrDefault(0)
 
-    /** 今天已经答过的新卡数：revlog 里 type=0 的行，一行就是一次新卡作答 */
+    /** 今天已学过几个新词：按卡去重（`count(distinct cid)`），不是行数 */
     private fun com.ichi2.anki.libanki.Collection.newAnsweredToday(): Int {
         val start = (sched.dayCutoff - 86_400L) * 1000L
-        return db.queryScalar("select count(*) from revlog where id > ? and type = 0", start)
+        return db.queryScalar("select count(distinct cid) from revlog where id > ? and type = 0", start)
     }
 
     /**
@@ -425,6 +436,8 @@ object VikiStudy {
                 val card = Card(this, word.cardId)
                 sched.answerCard(card, ratingOf(correct, produced, afterFail))
             }
+            // 目标进度按「词」记账：复习词答完就记一个，同一个词一天只算一次（见 VikiGoal）
+            if (!word.isNew) markWordDone(ctx, word.word)
             if (!correct) {
                 // 答错统一进错题本；产出型与识别型走的打标口径不同（产出型额外清计数，见 VikiWeak）
                 if (produced) VikiWeak.markOutputWrong(ctx, word.word) else VikiWeak.markRecognizedWrong(ctx, word.word)
@@ -473,12 +486,15 @@ object VikiStudy {
                             while (cur.moveToNext()) cids.add(cur.getLong(0) to cur.getInt(1))
                         }
                     }
-                    if (cids.isEmpty()) return@withCol false
+                    // -1 = 没有卡可答（withCol 的返回类型要 Int，不能用 false 占位）
+                    if (cids.isEmpty()) return@withCol -1
                     val target = cids.firstOrNull { it.second != 0 } ?: cids.first()
                     sched.answerCard(Card(this, target.first), ratingOf(correct, produced))
-                    true
+                    // 第二项是卡 type：0 = 新卡，其余都算复习词
+                    target.second
                 }
-            if (!answered) return@runCatching false
+            if (answered == null || answered < 0) return@runCatching false
+            if (answered != 0) markWordDone(ctx, word)
             if (!correct) {
                 if (produced) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
             }
