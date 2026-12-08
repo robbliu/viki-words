@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -200,7 +201,9 @@ fun VikiWeakScreen(
                                 .align(Alignment.End)
                                 .combinedClickable(
                                     onClick = { onStartPractice(picked) },
-                                ).padding(top = 10.dp, bottom = 4.dp),
+                                // 版式自检 L0（23.2dp）：这行 t12 小字的点击区只包住文字本身。
+                                // 撑到 44dp 硬线；视觉仍是一行小字，只是手指更容易点中
+                                ).heightIn(min = 44.dp).padding(top = 10.dp, bottom = 4.dp),
                     )
                 } else {
                     Spacer(Modifier.height(4.dp))
