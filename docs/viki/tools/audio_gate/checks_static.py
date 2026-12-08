@@ -18,6 +18,10 @@ import shutil
 import subprocess
 import glob
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import checks_oov  # noqa: E402
 
 WORD_SOFT_MAX_SEC = 2.2
 WORD_HARD_MAX_SEC = 2.8
@@ -192,18 +196,28 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
 
             # 双套音频同字节：App 播 assets/audio/<lang>/<slug>.mp3，apkg 用 media/…/<slug>-<lang>.mp3。
             # 历史上两者各生成各的，导致闸门只审 media，而用户听到的是 assets（2026-12-08 in 缺失即此因）。
-            # 2026-12-08 起先记 warn 不记 fail：实测两套音质并不等价（media 侧 ASR 明显更准），
-            # 统一方向要按「哪套更准」定，不能用一致率当硬门槛把人卡死。等统一完成后改回 fail。
+            # 2026-12-08 起方向已定：media 更准，已用 unify_audio.py 整库统一（裁尾静音后双向同字节），
+            # 所以这条恢复为 fail —— 以后再出现分叉就是回退，必须挡住。
             ap = asset_counterpart(root, rel, fld.split("_")[-1])
             if ap is not None:
                 amd5, mmd5 = _md5(ap), _md5(path)
                 if amd5 != mmd5:
-                    warns.append({"kind": "audio_pair_drift", "book": code, "word": w.get("word"),
+                    fails.append({"kind": "audio_pair_drift", "book": code, "word": w.get("word"),
                                   "media": rel,
                                   "asset": os.path.relpath(ap, root),
                                   "media_size": os.path.getsize(path),
                                   "asset_size": os.path.getsize(ap),
-                                  "detail": "App 播的 assets 与 apkg 用的 media 不是同一份音频"})
+                                  "detail": "App 播的 assets 与 apkg 用的 media 不是同一份音频（统一后不应再发生）"})
+
+
+    # Kokoro OOV 自查（2026-12-08 事故后落地）：词→音素 token 全链路走一遍，
+    # 任何 token 不在 tokens.txt 就等于「这个词会被静默丢掉」，直接 fail。
+    try:
+        oov = checks_oov.run(root, real)
+        fails.extend(oov["fails"])
+        notes.extend(oov["notes"])
+    except Exception as e:  # noqa: BLE001
+        warns.append({"kind": "oov_check_failed", "detail": f"{type(e).__name__}: {e}"})
 
     if runtime_tts:
         notes.append({"kind": "runtime_tts", "books": runtime_tts,

@@ -266,6 +266,8 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 
 - **Kokoro 会静默跳过带重音符号的单词 token，整段短语少一个词也照常出文件（2026-12-08 实证）**：`be interested in` 的音素串是 `biː ˈɪntɹɛstᵻd ˈɪn`，其中 `ˈɪn` 这种「主重音 + 单词」的写法不在 Kokoro lexicon 的键里，合成日志只打一行 `OOV word skipped: 'ˈɪn'`，输出音频照常写出，结果只剩 "be interested"（0.98s，ASR 听成 "The Interested In"）。同一音素串的未裁版（media 2.47s）是完整的，说明**这个残次品是重合成阶段产生的，不是裁剪切掉的**（把 2.47s 版过一遍 `trim_audio_silence` 的滤波得到 1.32s，in 完好）。规矩：① 合成前用 lexicon 自查每个空格分隔 token，查不到直接报错；② 合成后校验「输入词数 ↔ 输出语音段数」；③ 不许把"文件生成成功"当"合成成功"。
 - **整词音频在仓库里有两套，必须同字节（2026-12-08 扫描）**：App 播 `AnkiDroid/src/main/assets/audio/<lang>/<slug>.mp3`，打 apkg 用 `docs/viki/wordbank/media/<code>/audio/<slug>-<lang>.mp3`。历史上两者各生成各的：media 是未裁静音的 Edge TTS 原始版（普遍比 assets 长 1.4–1.5s 静音），assets 是裁过静音的版本，中间还夹着 Kokoro 重合成。全库 2904 条引用里 2900 条时长差 ≥0.2s、只有 1 个词完全一致。**闸门一直只审 media，而用户听的是 assets**，`be interested in` 的 in 缺失就是这么漏掉的。改动任一侧后另一侧必须同源覆盖，L0 会逐条比 md5。
+- **`assets/audio` 的 slug 是大小写合一的，缩写会撞掉单词（2026-12-08 实证）**：`slugify` 把小写拉平，三年级 `who`（pron. 谁，/huː/）和六年级 `WHO`（n. 世界卫生组织，字母 W-H-O）落到同一个 `who.mp3`，后生成的字母版把单词版覆盖了——用户听到的"who 读成三个字母"就是这个，不是模型读不准。修法：撞名词单独给 slug（`who` / `who_abbr`），`manifest.json` 的 `items` 用**原词大小写**各建一条（Kotlin 先精确匹配、再忽略大小写兜底），media 侧同步改成 `who_abbr-<lang>.mp3` 并更新该词条的 `audio_us/audio_uk`。新增缩写词条前，先跑一次「同 slug 不同词形/词义」撞名检查。
+- **`lexicon-extra.txt` 的音素字段必须用空格分开**：写成一坨（`Lingling lˈɪŋɡəlɪŋ`）时 Kokoro 会把它当成**一个** token，查不到就整词丢掉。2026-12-08 用 `tokens.txt` 最长匹配给 196 条粘连条目补了空格，`checks_oov.py` 的 `lexicon_lint` 已把这类写法设成 fail。
 
 ### 4.1 个案定稿（音频已听检通过，**勿回退**）
 
@@ -291,3 +293,4 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - 2026-12-07（同日三补）：已知坑补 2 条——云端克隆 checkout 失败会把整个索引标成 deleted（git add 单个文件就会提交两万多条删除）、云主机无 push 权限（文档必须在 PC 上提交，或云端用 format-patch 导出、PC 上 am --3way 落地）。
 - 2026-12-07（同日四补）：UK 15 词尾音重修完成——`bcz\uk15_fix.py` 重建 15 个整词 + 5 个音节并写回 assets，旧文件备份在 `bcz\uk15_out\backup`；关键发现：音素 `a→æ` 能收干净短词（`hand` 由 "Handing" 变 "Hand." 0.62s）、孤立短词 ASR 有强先验会误报（切到 0.26s 仍听成 "Thank you."）。已知坑补 2 条（ASR 判据需配合声学核对、`a` vs `æ`）。
 - 2026-12-08：**整词音频双套分裂专项**。人工试听 22 条 suspect，发现 `be interested in` 尾部 in 无发音；定位为 Kokoro 重合成时 `ˈɪn` 被判 OOV 静默跳过（0.98s），而闸门只审 media 未裁版，用户听的 assets 从未被审。修复：改用 Edge TTS 分段念（2.23s）并同步 assets + 两册 media 三处；全库扫描确认两套音频普遍不同源（2904 条引用 2900 条时长差 ≥0.2s）；SPEC 新增 L0「短语时长下限」与「双套音频同字节」两条判据，SOP 补两条已知坑。
+- 2026-12-08（同日二补）：**统一方向定案 + 代码化**。ASR 对照证明 media 侧更准（he/book/fish/call 只有 media 读对），方向定为 `media → assets`；新增 `tools/unify_audio.py` 一次处理 2501 对（每条 media 裁首尾静音、96k/24k/单声道，写回两侧同字节），此后 L0 的 `audio_pair_drift` 恢复 fail。同日把 OOV 从纪律文字变成代码：新增 `audio_gate/checks_oov.py`（词→音素 token 全链路 fail + `lexicon-extra` 粘连 lint fail），挂进 L0；顺手修好 `Lingling` 等 196 条粘连音素。另修 `who`/`WHO` 撞名：三年级 `who` 用 `h ˈ u` 单独合成（不改官方词典，改走 extra 替身词条 `qwho`）、六年级 `WHO` 用 `W H O` 念字母，manifest 按原词大小写建档。
