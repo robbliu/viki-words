@@ -1709,7 +1709,7 @@ internal fun QuizRunner(
                 if (hint.isNotBlank()) {
                     Text(
                         hint,
-                        style = MaterialTheme.vikiType.caption,
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.primaryDark,
                         modifier =
                             Modifier

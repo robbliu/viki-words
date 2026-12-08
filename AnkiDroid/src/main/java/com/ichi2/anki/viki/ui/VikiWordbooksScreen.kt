@@ -286,7 +286,7 @@ private fun BookRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 book.name,
-                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
                 color = colors.textPrimary,
                 maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
