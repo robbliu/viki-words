@@ -420,7 +420,13 @@ fun VikiStudyScreen(
                                                 }
                                                 // 结算点：这个词的最后一道题（复习词就是它唯一那道）
                                                 if (isLastOfWord) {
-                                                    VikiStudy.settle(ctx, word, ok && !failedBefore, produced = produced)
+                                                    VikiStudy.settle(
+                                                        ctx,
+                                                        word,
+                                                        ok && !failedBefore,
+                                                        produced = produced,
+                                                        afterFail = failedBefore,
+                                                    )
                                                 }
                                             }
                                             // 答错先回炉：看一遍这个词，再换一档考一次

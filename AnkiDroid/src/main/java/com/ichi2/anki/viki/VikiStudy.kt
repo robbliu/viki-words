@@ -388,22 +388,25 @@ object VikiStudy {
      * 结账一张卡。
      *
      * 评级按「题型给出的证据强度」给（2026-12-05 定稿）：
-     * - 识别类答对 → HARD：只证明认得，FSRS 保守地缩短间隔；
+     * - 识别类答对 → GOOD（2026-12 口径调整：原先给 HARD，导致复习间隔涨不动、到期雪球）；
      * - 产出类（拼写 / 听写）答对 → GOOD：写得出，才配拉长间隔；
+     * - 回炉后才答对 → HARD：错过一次，间隔别猛拉；
      * - 答错 → AGAIN（今天会再来一次）＋ 进错题本。
      *
      * @param produced 这道题是不是产出型（拼写 / 听写）
+     * @param afterFail 这个词本轮已经答错过（回炉重考才对）
      */
     suspend fun settle(
         ctx: android.content.Context,
         word: StudyWord,
         correct: Boolean,
         produced: Boolean = false,
+        afterFail: Boolean = false,
     ): Boolean =
         runCatching {
             withCol {
                 val card = Card(this, word.cardId)
-                sched.answerCard(card, ratingOf(correct, produced))
+                sched.answerCard(card, ratingOf(correct, produced, afterFail))
             }
             if (!correct) {
                 // 答错统一进错题本；产出型与识别型走的打标口径不同（产出型额外清计数，见 VikiWeak）
@@ -416,13 +419,18 @@ object VikiStudy {
     internal fun ratingOf(
         correct: Boolean,
         produced: Boolean,
+        afterFail: Boolean = false,
     ): Rating =
         if (!correct) {
             Rating.AGAIN
         } else if (produced) {
             Rating.GOOD
-        } else {
+        } else if (afterFail) {
+            // 回炉重考才对：给 HARD，间隔小幅增长
             Rating.HARD
+        } else {
+            // 识别类一次答对：给 GOOD，间隔正常增长（不再像以前那样永远只涨一点）
+            Rating.GOOD
         }
 
     /**
