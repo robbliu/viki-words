@@ -11,6 +11,7 @@ import anki.scheduler.QueuedCards
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.viki.ui.markWordDone
+import timber.log.Timber
 
 /** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
 data class StudyWord(
@@ -432,11 +433,22 @@ object VikiStudy {
         afterFail: Boolean = false,
     ): Boolean =
         runCatching {
-            withCol {
-                val card = Card(this, word.cardId)
-                sched.answerCard(card, ratingOf(correct, produced, afterFail))
-            }
+            // 调度与记账分开兜（2026-12-08 真机回归）：
+            // 原来两步挤在同一个 runCatching 里，answerCard 一抛异常（卡不在队列 / 已答过 / 卡 id 失效）
+            // 记账就整段被跳过——表现是「题答了、进度没涨」。真机上 through 就是这么漏掉的：
+            // 它的 revlog 里没有今天的行，gdone 也没有它，只剩界面上的 4/5。
+            val scheduled =
+                runCatching {
+                    withCol {
+                        val card = Card(this, word.cardId)
+                        sched.answerCard(card, ratingOf(correct, produced, afterFail))
+                    }
+                    true
+                }.onFailure {
+                    Timber.w(it, "VikiStudy: 结账时调度失败 cardId=${word.cardId} word=${word.word}")
+                }.getOrDefault(false)
             // 目标进度按「词」记账：复习词答完就记一个，同一个词一天只算一次（见 VikiGoal）
+            // 调度失败也照记：孩子确实过了这个词，进度不该因为一次写入失败倒退
             if (!word.isNew) markWordDone(ctx, word.word)
             if (!correct) {
                 // 答错统一进错题本；产出型与识别型走的打标口径不同（产出型额外清计数，见 VikiWeak）
@@ -489,7 +501,9 @@ object VikiStudy {
                     // -1 = 没有卡可答（withCol 的返回类型要 Int，不能用 false 占位）
                     if (cids.isEmpty()) return@withCol -1
                     val target = cids.firstOrNull { it.second != 0 } ?: cids.first()
-                    sched.answerCard(Card(this, target.first), ratingOf(correct, produced))
+                    // 调度单兜一层：答不进去也要把「这个词今天过了」记下来（同 settle）
+                    runCatching { sched.answerCard(Card(this, target.first), ratingOf(correct, produced)) }
+                        .onFailure { Timber.w(it, "VikiStudy: 小测结账调度失败 word=$word cardId=${target.first}") }
                     // 第二项是卡 type：0 = 新卡，其余都算复习词
                     target.second
                 }

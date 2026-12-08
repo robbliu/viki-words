@@ -139,29 +139,34 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             var answered = 0
             var correct = 0
             var newToday = 0
-            var revToday = 0
             // 净学会：今天的新卡里答对 ≥2 次的张数（"真的记住了"，只展示、不设目标）
             val newCardHits = HashMap<Long, IntArray>() // cid -> [作答次数, 答对次数]
 
             db
                 // type = 4 是「手动改到期」的流水（ease 恒为 0），不是一次作答：
                 // 错题逻辑把卡改到今天到期时会补写一条，算进分母会把正确率腰斩。
+                //
+                // 列序由 select 决定：0 = cid、1 = type、2 = ease（revlog 表里 ease 在 cid 右边，
+                // type 在最后一列）。2026-12-08 修：原来把下标 1（type）当 ease 判「答对」、
+                // 又把 cid 跟 CardType.New.code 比，导致「今日新词」恒为 0、正确率口径也错。
                 .query("select cid, type, ease from revlog where id > ? and type <> 4", todayStartMs)
                 .use { cur ->
                     while (cur.moveToNext()) {
                         answered++
-                        val hit = cur.getInt(1) > 1
+                        val hit = cur.getInt(2) > 1
                         if (hit) correct++
-                        if (cur.getInt(1) == 0 && cur.getInt(0) == CardType.New.code) {
+                        // type = 0 表示这条作答发生在「新卡」上，一张卡一行
+                        if (cur.getInt(1) == 0) {
                             val cell = newCardHits.getOrPut(cur.getLong(0)) { IntArray(2) }
                             cell[0]++
                             if (hit) cell[1]++
                             newToday++
-                        } else {
-                            revToday++
                         }
                     }
                 }
+            // 复习进度与目标同一本账（按词、同一天只算一次），不再数 revlog 行：
+            // 行数会把补答、回炉重考、同日重来重复计进去（2026-12-08 口径）
+            val revToday = wordsDoneToday(ctx)
             val netLearned = newCardHits.values.count { it[1] >= 2 }
 
             // 最近 7 天（含今天）：一根柱子一天，按 dayCutoff 的日界切
