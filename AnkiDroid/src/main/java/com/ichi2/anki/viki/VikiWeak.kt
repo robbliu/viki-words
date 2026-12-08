@@ -93,6 +93,12 @@ object VikiWeak {
      * 2026-12-05 起这里同时是「掌握程度」的 P 计数器：不再只服务错题本，
      * 全库的词都会累加，所以对外暴露给 [VikiMastery] 读。
      */
+    /** 这个单词当前是不是挂在错题本里（结算页判「还差几次」用，不在本里就别提次数） */
+    suspend fun contains(
+        ctx: Context,
+        word: String,
+    ): Boolean = runCatching { isTagged(word) }.getOrDefault(false)
+
     fun progressOf(
         ctx: Context,
         word: String,

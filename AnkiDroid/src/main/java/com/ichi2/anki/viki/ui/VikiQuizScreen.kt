@@ -834,6 +834,9 @@ fun VikiQuizScreen(
     /** 本轮答错的词，结果页给「再练这几个」用 */
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
 
+    /** 本轮开始时间，结算页算「用时」用（重开一轮就重置） */
+    var sessionStartAt by remember { mutableStateOf(System.currentTimeMillis()) }
+
     /** 刚毕业的词：拼一拼里跨天拼对第 2 次时轻提示一次 */
     var graduatedWord by remember { mutableStateOf<String?>(null) }
 
@@ -909,6 +912,7 @@ fun VikiQuizScreen(
         questions = qs
         index = 0
         correct = 0
+        sessionStartAt = System.currentTimeMillis()
         finished = qs.isEmpty()
     }
 
@@ -967,6 +971,7 @@ fun VikiQuizScreen(
         questions = qs
         index = 0
         correct = 0
+        sessionStartAt = System.currentTimeMillis()
         finished = qs.isEmpty()
     }
 
@@ -995,6 +1000,7 @@ fun VikiQuizScreen(
         questions = qs
         index = 0
         correct = 0
+        sessionStartAt = System.currentTimeMillis()
         wrongWords = emptyList()
         finished = qs.isEmpty()
     }
@@ -1078,9 +1084,11 @@ fun VikiQuizScreen(
                 )
             finished ->
                 QuizResult(
+                    ctx = ctx,
+                    questions = questions,
                     correct = correct,
-                    total = questions.size,
                     wrongWords = wrongWords,
+                    usedSec = ((System.currentTimeMillis() - sessionStartAt) / 1000).toInt(),
                     onRetry = {
                         if (pickedModes.isEmpty()) mode?.let { start(it) } else startMixed(pickedModes)
                     },
@@ -2508,75 +2516,82 @@ private fun RowScope.KeyCap(
 
 @Composable
 private fun QuizResult(
+    ctx: android.content.Context,
+    questions: List<QuizQuestion>,
     correct: Int,
-    total: Int,
-    wrongWords: List<String> = emptyList(),
+    wrongWords: List<String>,
+    usedSec: Int,
     onRetry: () -> Unit,
     onRetryWrong: () -> Unit,
     onExit: () -> Unit,
 ) {
-    val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-    ) {
-        Spacer(Modifier.height(dims.space24))
-        VikiCard {
-            Text("小测完成", style = MaterialTheme.vikiType.t30, color = colors.textPrimary)
-            Text(
-                "答对 $correct / $total",
-                style = MaterialTheme.vikiType.t40,
-                color = colors.primary,
-                modifier = Modifier.padding(top = dims.space8),
-            )
-            Text(
-                when {
-                    total == 0 -> "还没有可以练的词"
-                    correct == total -> "全对，太棒了"
-                    correct * 2 >= total -> "不错，再练一遍会更熟"
-                    else -> "慢慢来，多练几次就好"
-                },
-                style = MaterialTheme.vikiType.t135,
-                color = colors.textSecondary,
-                modifier = Modifier.padding(top = dims.space8),
-            )
-        }
-        if (wrongWords.isNotEmpty()) {
-            VikiCard {
-                Text(
-                    "这几题错了：",
-                    style = MaterialTheme.vikiType.t135,
-                    color = colors.textSecondary,
-                )
-                Text(
-                    wrongWords.joinToString("、"),
-                    style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
-                    color = colors.textPrimary,
-                    modifier = Modifier.padding(top = dims.space8),
-                )
-                Text(
-                    "已经记进错题本，下次学习会复习；拼写、听写或乱序拼词答对 2 次就自动移出",
-                    style = MaterialTheme.vikiType.t135,
-                    color = colors.textTertiary,
-                    modifier = Modifier.padding(top = dims.space8),
-                )
+    var data by remember { mutableStateOf<SummaryData?>(null) }
+    LaunchedEffect(questions, correct, wrongWords) {
+        data =
+            withContext(Dispatchers.IO) {
+                buildQuizSummary(ctx, questions, correct, wrongWords, usedSec)
             }
-        }
-        if (wrongWords.isNotEmpty()) {
-            VikiPrimaryButton(text = "只练这几个", onClick = onRetryWrong)
-        }
-        Text(
-            "小测也写复习计划：答对算复习过一次，答错的词会提前再考",
-            style = MaterialTheme.vikiType.t135,
-            color = colors.textTertiary,
-        )
-        VikiSecondaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)
-        VikiSecondaryButton(text = "返回首页", onClick = onExit)
-        Spacer(Modifier.height(dims.space24))
     }
-
+    val d = data
+    if (d == null) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text("正在批改…", style = MaterialTheme.vikiType.t135, color = MaterialTheme.vikiColors.textTertiary)
+        }
+        return
+    }
+    VikiSummaryScreen(
+        data = d,
+        onPrimary = if (wrongWords.isNotEmpty()) onRetryWrong else onRetry,
+        onClose = onExit,
+        onSecondary = onRetry,
+        onTertiary = onExit,
+    )
 }
+
+/** 小测结算：答对的记一次复习、答错的进错题本，指标取「用时 / 答对 / 进错题本」 */
+private suspend fun buildQuizSummary(
+    ctx: android.content.Context,
+    questions: List<QuizQuestion>,
+    correct: Int,
+    wrongWords: List<String>,
+    usedSec: Int,
+): SummaryData {
+    val wrong = wrongWords.toSet()
+    val inputs =
+        questions.distinctBy { it.word.lowercase() }.map { q ->
+            SummaryWord(
+                word = q.word,
+                meaning = if (q.pos.isBlank()) q.cn else "${q.pos.trim()} ${q.cn.trim()}",
+                ok = q.word !in wrong,
+                fail = if (q.word in wrong) "答错" else null,
+            )
+        }
+    val words = VikiSummary.enrich(ctx, inputs)
+    val allRight = questions.isNotEmpty() && correct == questions.size
+    val primary =
+        if (wrongWords.isNotEmpty()) {
+            "只练这 ${wrongWords.size} 个"
+        } else {
+            "再测一次"
+        }
+    return SummaryData(
+        pill = "随手练一练 · ${questions.size} 题",
+        title = if (allRight) "小测全对！" else "小测完成",
+        usedSec = usedSec,
+        correct = correct,
+        asked = questions.size,
+        thirdValue = "${wrongWords.size}",
+        thirdLabel = "进错题本",
+        words = words,
+        headerRight = if (wrongWords.isEmpty()) "全对" else "已进错题本",
+        dist = VikiSummary.distOf(words),
+        note = "答对的也记了一次复习：会写的 5 天后再见，只认得的 1 天后再见。",
+        primary = primary,
+        secondary = if (wrongWords.isNotEmpty()) "再测一次" else "回首页",
+        tertiary = if (wrongWords.isNotEmpty()) "回首页" else null,
+    )
+}
+
 
 
 /** 复读时长估算：内置音频约 0.6~1.2s，按字符数给一个够用的窗口，读完再起倒计时 */

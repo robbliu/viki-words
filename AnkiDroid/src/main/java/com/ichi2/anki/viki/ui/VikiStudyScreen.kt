@@ -45,9 +45,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,6 +84,7 @@ import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -129,6 +132,35 @@ fun VikiStudyScreen(
     var graduatedWords by remember { mutableStateOf<List<String>>(emptyList()) }
     var remaining by remember { mutableStateOf(0) }
     var doneLine by remember { mutableStateOf("") }
+
+    /** 结算页数据（DONE 阶段算一次，翻到别的阶段就清掉） */
+    var summary by remember { mutableStateOf<SummaryData?>(null) }
+
+    /** 本组净学习秒数：每秒 +1，弹空闲浮层时停走 */
+    var studySec by remember { mutableIntStateOf(0) }
+    val phaseNow by rememberUpdatedState(phase)
+    val idleNow by rememberUpdatedState(idleDialog)
+    LaunchedEffect(phase) {
+        if (phase == StudyPhase.DONE) {
+            if (batch.isEmpty()) {
+                summary = null
+            } else {
+                summary =
+                    withContext(Dispatchers.IO) {
+                        buildStudySummary(ctx, batch, wrongWords, graduatedWords, correct, studySec, remaining, scopeLabel)
+                    }
+            }
+        } else {
+            summary = null
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1000)
+            if (phaseNow != StudyPhase.LOADING && phaseNow != StudyPhase.DONE && !idleNow) studySec++
+        }
+    }
     var loadedOnce by remember { mutableStateOf(false) }
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
 
@@ -552,102 +584,29 @@ fun VikiStudyScreen(
                     }
 
                     StudyPhase.DONE -> {
-                        Column(
-                            modifier = Modifier.fillMaxSize(),
-                            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-                        ) {
-                            Column(
-                                modifier =
-                                    Modifier
-                                        .weight(1f)
-                                        .fillMaxWidth()
-                                        .verticalScroll(rememberScrollState()),
-                                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-                            ) {
-                                LaunchedEffect(Unit) {
-                                    doneLine =
-                                        withContext(Dispatchers.IO) {
-                                            val plan = loadVikiStats(ctx)?.let { vikiGoalPlan(ctx, it) }
-                                            when {
-                                                scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
-                                                plan != null && plan.met && remaining > 0 ->
-                                                    "今日目标已达成 · 还有 $remaining 个词没练，想多练就继续"
-                                                plan != null && !plan.met && remaining > 0 ->
-                                                    "今日目标还差 ${plan.remaining} 个，队列里还有 $remaining 个词"
-                                                remaining > 0 -> "队列里还有 $remaining 个词"
-                                                else -> "今天的队列清空了"
-                                            }
-                                        }
-                                }
+                        val s = summary
+                        if (s == null) {
+                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 Text(
-                                    when {
-                                        batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有可练的"
-                                        batch.isEmpty() -> "今天没有要学的词了"
-                                        else -> "这一组过完啦"
-                                    },
-                                    style = MaterialTheme.vikiType.t30,
-                                    color = colors.textPrimary,
-                                )
-                                if (batch.isNotEmpty()) {
-                                    Text(
-                                        "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），刚才检查对了 $correct 个" +
-                                            if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
-                                        style = MaterialTheme.vikiType.t135,
-                                        color = colors.textSecondary,
-                                    )
-                                    if (wrongWords.isNotEmpty()) {
-                                        VikiCard {
-                                            Text(
-                                                "错的已进错题本",
-                                                style = MaterialTheme.vikiType.t135,
-                                                color = colors.textTertiary,
-                                            )
-                                            Text(
-                                                wrongWords.joinToString(" · "),
-                                                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
-                                                color = colors.textPrimary,
-                                            )
-                                        }
-                                    }
-                                    if (graduatedWords.isNotEmpty()) {
-                                        VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
-                                            Text(
-                                                "拼对够了，已移出错题本",
-                                                style = MaterialTheme.vikiType.t135,
-                                                color = colors.primaryDark,
-                                            )
-                                            Text(
-                                                graduatedWords.joinToString(" · "),
-                                                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
-                                                color = colors.textPrimary,
-                                            )
-                                        }
-                                    }
-                                    Text(
-                                        doneLine.ifBlank {
-                                            when {
-                                                scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
-                                                remaining > 0 -> "还有 $remaining 张到期卡"
-                                                else -> "今天的队列清空了"
-                                            }
-                                        },
-                                        style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
-                                        color = colors.textTertiary,
-                                    )
-                                }
-                            }
-                            if (batch.isNotEmpty()) {
-                                VikiPrimaryButton(
-                                    text = if (scopeLabel != null || remaining > 0) "再来一组" else "回首页",
-                                    onClick = {
-                                        if (scopeLabel != null || remaining > 0) {
-                                            scope.launch { load() }
-                                        } else {
-                                            onExit()
-                                        }
-                                    },
+                                    "正在整理这一组…",
+                                    style = MaterialTheme.vikiType.t135,
+                                    color = colors.textTertiary,
                                 )
                             }
+                        } else {
+                            VikiSummaryScreen(
+                                data = s,
+                                onPrimary = {
+                                    summary = null
+                                    if (remaining > 0 || scopeLabel != null) {
+                                        scope.launch { load() }
+                                    } else {
+                                        onExit()
+                                    }
+                                },
+                                onClose = { onExit() },
+                                onSecondary = { onExit() },
+                            )
                         }
                     }
                 }
@@ -688,6 +647,91 @@ fun VikiStudyScreen(
             },
         )
     }
+}
+
+/** 结算页数据：把学习组的结果装成 SummaryData（档位 / 到期 / 错题本余次交给 VikiSummary.enrich） */
+private suspend fun buildStudySummary(
+    ctx: android.content.Context,
+    batch: List<StudyWord>,
+    wrongWords: List<String>,
+    graduatedWords: List<String>,
+    correct: Int,
+    usedSec: Int,
+    remaining: Int,
+    scopeLabel: String?,
+): SummaryData {
+    val wrongSet = wrongWords.toSet()
+    val gradSet = graduatedWords.toSet()
+    val inputs =
+        batch.map { w ->
+            SummaryWord(
+                word = w.word,
+                ipa = w.ipa,
+                meaning = defLine(w.pos, w.cn),
+                ok = w.word !in wrongSet,
+                fail = if (w.word in wrongSet) "答错" else null,
+                graduated = w.word in gradSet,
+                cardId = w.cardId,
+            )
+        }
+    val words = VikiSummary.enrich(ctx, inputs)
+    val newNames = batch.filter { it.isNew }.map { it.word.lowercase() }.toSet()
+    val newKnown = words.count { it.level >= 2 && it.word.lowercase() in newNames }
+    val plan = loadVikiStats(ctx)?.let { vikiGoalPlan(ctx, it) }
+    val allRight = batch.isNotEmpty() && correct == batch.size
+    val pureReview = batch.none { it.isNew }
+    val title =
+        when {
+            allRight -> "这一组全对，漂亮！"
+            pureReview -> "到期词清完啦"
+            else -> "这一组过完啦"
+        }
+    val pill =
+        when {
+            scopeLabel != null -> "「$scopeLabel」· 完成 1 / 1 组"
+            pureReview -> "复习 · 完成 1 / 1 组"
+            else -> "完成 1 / 1 组"
+        }
+    val primary =
+        when {
+            scopeLabel != null -> "再来一组"
+            remaining > 0 -> "继续下一组 · 还剩 $remaining 个"
+            else -> "回首页"
+        }
+    return SummaryData(
+        pill = pill,
+        title = title,
+        usedSec = usedSec,
+        correct = correct,
+        asked = batch.size,
+        thirdValue = "+$newKnown",
+        thirdLabel = "新认出",
+        words = words,
+        headerRight = if (wrongWords.isEmpty()) "全对" else "错 ${wrongWords.size} 个",
+        today = plan?.let {
+            SummaryToday(
+                done = it.done,
+                total = it.total,
+                newDone = it.newDone,
+                newTarget = it.newTarget,
+                revDone = it.revDone,
+                revTarget = it.revTarget,
+                left = it.remaining,
+                met = it.met,
+            )
+        },
+        primary = primary,
+        secondary = if (primary == "回首页") null else "今天先到这",
+    )
+}
+
+/** 释义行：词性带点就用空格接，没词性直接给中文 */
+private fun defLine(pos: String, cn: String): String {
+    val p = pos.trim()
+    val z = cn.trim()
+    if (z.isEmpty()) return p
+    if (p.isEmpty()) return z
+    return if (p.endsWith(".")) "$p $z" else "$p. $z"
 }
 
 private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
