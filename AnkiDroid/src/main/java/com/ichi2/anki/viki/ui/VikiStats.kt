@@ -7,6 +7,7 @@ import androidx.preference.PreferenceManager
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.libanki.CardType
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiPlan
 import timber.log.Timber
 import java.text.SimpleDateFormat
@@ -24,6 +25,7 @@ private const val DAY_SEC = 86_400L
  * - 周柱今天及已上报过的日子取 [WordReport.usedSecOn] 的真实累计，更早的日子回落到 revlog 估算；
  * - 正确率 = ease > 1 的作答 / 总作答；
  * - 新词 = 今天首次作答且 `type = New` 的卡；复习 = 今天其余作答。
+ * - 新词的「认出 / 会写」直接读掌握档（VikiMastery），跟词卡角标、选题型同一口径。
  */
 data class VikiStats(
     val todaySeconds: Long,
@@ -54,8 +56,10 @@ data class VikiStats(
     val totalMinutes: Int = 0,
     /** 今天答对攒的星数（纯本地计数，见 VikiStars） */
     val todayStars: Int = 0,
-    /** 今天真正学会的新词数（新卡今天答对 ≥2 次），只展示、不设目标 */
-    val todayNetLearned: Int = 0,
+    /** 今天的新词里升到「认得出」及以上的个数（掌握档口径，只展示、不设目标） */
+    val todayNewKnown: Int = 0,
+    /** 今天的新词里升到「会写」的个数（掌握档口径） */
+    val todayNewWritten: Int = 0,
 ) {
     val accuracy: Float
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
@@ -167,7 +171,26 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 复习进度与目标同一本账（按词、同一天只算一次），不再数 revlog 行：
             // 行数会把补答、回炉重考、同日重来重复计进去（2026-12-08 口径）
             val revToday = wordsDoneToday(ctx)
-            val netLearned = newCardHits.values.count { it[1] >= 2 }
+
+            // 今天的新词里「认出 / 会写」各几个：口径直接用掌握档（VikiMastery），
+            // 不再自己数「答对 ≥2 次」——新词两题只结算一次，一个词一天只会落一条 revlog，
+            // 那个条件永远凑不满（2026-12-09 起作废）
+            val newWordOfCid = HashMap<Long, String>()
+            if (newCardHits.isNotEmpty()) {
+                db.query(
+                    "select c.id, n.flds from cards c join notes n on n.id = c.nid " +
+                        "where c.id in (${newCardHits.keys.joinToString(",")})",
+                ).use { cur ->
+                    while (cur.moveToNext()) {
+                        val head = (cur.getString(1) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
+                        if (head.isNotEmpty()) newWordOfCid[cur.getLong(0)] = head
+                    }
+                }
+            }
+            val newWordsToday = newWordOfCid.values.toSet()
+            val newLevels = VikiMastery.levels(ctx, newWordsToday)
+            val newKnown = newWordsToday.count { (newLevels[it.lowercase()] ?: 0) >= VikiMastery.KNOWN }
+            val newWritten = newWordsToday.count { (newLevels[it.lowercase()] ?: 0) >= VikiMastery.WRITTEN }
 
             // 最近 7 天（含今天）：一根柱子一天，按 dayCutoff 的日界切
             val bars = IntArray(7)
@@ -304,7 +327,8 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 fastestGroupSec = fastestGroupSec,
                 totalMinutes = (totalSec / 60).toInt(),
                 todayStars = VikiStars.today(ctx),
-                todayNetLearned = netLearned,
+                todayNewKnown = newKnown,
+                todayNewWritten = newWritten,
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()

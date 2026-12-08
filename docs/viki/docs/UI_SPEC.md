@@ -410,9 +410,10 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
 - **分母**：`revTarget = min(R, dueLrn + dueRev + 今天已过词数)`；`revDone = min(已过词数, revTarget)`。
 - **队列剩余按词去重**（C）：`VikiStudy.remaining` 不再用 `sched.counts()`（那是「张」），改为 `getQueuedCards` 按 `noteId` 去重后计数；新词侧仍与 `newPerDay - 今天已学` 取小，`newAnsweredToday` 从 `count(*)` 改为 `count(distinct cid)`。
 - **仍未做**：报告页的「今天复习 N 个」仍读 revlog（B 未做）。目标账与统计账暂时是两套，展示层要分层（词数 / 答题次数），别互相顶替。
-- **2026-12-08 真机回归补丁（两处）**：
+- **2026-12-08 真机回归补丁（三处）**：
   1. **revlog 列序**：`VikiStats` 首页统计的 SQL 是 `select cid, type, ease`，列序就是 0=cid / 1=type / 2=ease。原来把下标 1（type）当 ease 判「答对」、又拿 cid 与 `CardType.New.code` 比，导致首页「今日新词」恒为 0（真机学完 2 个新词仍显示 0/7，报告页却是 2）。现在判对用 `ease > 1`、判新词用 `type = 0`；首页 `todayRev` 也改成读 `wordsDoneToday`，与目标账同一本。
   2. **结算的调度与记账解耦**：`VikiStudy.settle` 里 `answerCard` 单包一层 `runCatching` 并打 `Timber.w`，记账（`markWordDone` / 进错题本）无条件执行。原来两步共用一个 `runCatching`，调度一抛异常记账全被吞，真机上 `through`（reviewlog 无行、`viki_gdone_through` 缺失）就是这个症状，界面表现为「复习 4/5」。
+  3. **「净学会」作废，改用掌握档**（2026-12-09）：`netLearned`（当天新卡答对 ≥2 次）在新词两题口径下恒为 0（一个词一天只结算一次，只有一条 revlog），已删除。首页改成「今天新词里认出 N 个」、报告页成果卡加一行「今日新词里：认出 N 个 · 会写 M 个」，两处都直接读 `VikiMastery.levels`（`VikiStats.todayNewKnown / todayNewWritten`），与词卡角标、选题型同口径。报告页这行只在「今天」显示——往前翻的日子没有当日档位快照。
 
 **半级记分（2026-12-08）**
 

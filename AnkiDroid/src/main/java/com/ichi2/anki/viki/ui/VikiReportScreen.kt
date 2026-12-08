@@ -153,6 +153,17 @@ fun VikiReportScreen(
                                 ReportMetric("复习单词", "$revWords", " 个", c.yellow)
                             }
                         }
+                        // 新词「认出 / 会写」：掌握档口径，只对「今天」有意义（往前翻的日子没有当日档位快照）
+                        if (dayAgo == 0 && newWords > 0) {
+                            val known = stats?.todayNewKnown ?: 0
+                            val written = stats?.todayNewWritten ?: 0
+                            Text(
+                                "今日新词里：认出 $known 个 · 会写 $written 个",
+                                style = MaterialTheme.vikiType.t12,
+                                color = c.textQuaternary,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
+                        }
                         VikiHairLine(Modifier.padding(top = 12.dp, bottom = 10.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             BandCell("学了 $groups 组", "$answered 张卡", c.textPrimary, Modifier.weight(1f))

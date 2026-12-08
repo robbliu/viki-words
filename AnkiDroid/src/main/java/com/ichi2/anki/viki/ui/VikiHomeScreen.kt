@@ -351,7 +351,7 @@ private fun GoalCard(
                                 plan.empty -> "想多学几个，可以在设置里调目标"
                                 plan.met && plan.dueTotal > plan.revTarget ->
                                     "今日已达标 · 还有 ${plan.dueTotal - plan.revTarget} 张到期卡，想多练就继续"
-                                plan.netLearned > 0 -> "净学会 ${plan.netLearned} 个 · 还差 ${plan.remaining} 个"
+                                plan.newKnown > 0 -> "今天新词里认出 ${plan.newKnown} 个 · 还差 ${plan.remaining} 个"
                                 else -> "还差 ${plan.remaining} 个"
                             },
                             style = MaterialTheme.vikiType.t12,

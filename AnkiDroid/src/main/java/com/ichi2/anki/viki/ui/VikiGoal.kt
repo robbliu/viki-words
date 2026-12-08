@@ -186,14 +186,14 @@ private fun ceilMinutes(sec: Int): Int = if (sec <= 0) 0 else (sec + 59) / 60
  * - [newTarget] 今天该学的新词数，[newDone] 今天实际答过的新卡数（可能超额，显示 8 / 7 没关系）
  * - [revTarget] 今天要复习的词数（到期数封顶到设置里的上限），[revDone] 今天已复习数
  * - [total] = newTarget + revTarget：今天要"过完"的词总量
- * - [netLearned] 今天真正学会的新词数（新卡今天答对 ≥2 次），只作展示、不设目标
+ * - [newKnown] 今天的新词里升到「认得出」及以上的个数（掌握档口径），只作展示、不设目标
  */
 data class VikiGoalPlan(
     val newDone: Int,
     val newTarget: Int,
     val revDone: Int,
     val revTarget: Int,
-    val netLearned: Int,
+    val newKnown: Int,
     /** 今天实际到期的总数（不受目标封顶）。> revTarget 时说明「目标之外还有想练就能练的」 */
     val dueTotal: Int = 0,
 ) {
@@ -230,7 +230,7 @@ fun vikiGoalPlan(
         newTarget = newTarget,
         revDone = minOf(doneToday, revTarget),
         revTarget = revTarget,
-        netLearned = stats.todayNetLearned,
+        newKnown = stats.todayNewKnown,
         // 到期总数只算「还没过」的（dueLrn + dueRev），不含今天已复习过的，
         // 否则「达标后还剩 X 张」会把已经做完的也算进去
         dueTotal = dueNow,
