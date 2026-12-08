@@ -128,12 +128,16 @@ fun VikiStudyScreen(
     /** 这一组里当场「学会啦」移出错题本的词（拼写类答对凑够次数时才有） */
     var graduatedWords by remember { mutableStateOf<List<String>>(emptyList()) }
     var remaining by remember { mutableStateOf(0) }
+    var doneLine by remember { mutableStateOf("") }
     var loadedOnce by remember { mutableStateOf(false) }
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
 
     /** 答错回炉：先看一遍这个词的卡，再换一档考一次（一组里每个词只回炉一次） */
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
+
+    /** 复习词产出题答错的原地补答（同一道题带提示重出，不换题型、不弹回炉卡） */
+    var inPlace by remember { mutableStateOf<InPlaceRetry?>(null) }
 
     /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停；触控本身也同步给计时器 */
     val idleTracker = rememberVikiIdleTracker(onTouch = { WordReport.touch() })
@@ -175,7 +179,14 @@ fun VikiStudyScreen(
                 if (scope != null) {
                     VikiStudy.nextBatchInWords(scope, order, size, ctx)
                 } else {
-                    VikiStudy.nextBatch(order, size, onlyNew = onlyNew, onlyDue = onlyDue)
+                    VikiStudy.nextBatch(
+                        order,
+                        size,
+                        onlyNew = onlyNew,
+                        onlyDue = onlyDue,
+                        // 一组里给新词留名额：复习堆再高也至少留几个位置给新词
+                        newQuota = if (order == BatchOrder.DUE_FIRST) vikiMixNewQuota(ctx) else 0,
+                    )
                 }
             }
         batch = next
@@ -185,8 +196,10 @@ fun VikiStudyScreen(
         graduatedWords = emptyList()
         lookBack = null
         retriedWords = emptySet()
+        inPlace = null
         remaining = if (scopeWords != null) 0 else withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
         quizPlan = emptyList()
+        doneLine = ""
         learnIndex = 0
         // 一组里没有新词（纯复习）就直接进检测，不给看卡
         phase =
@@ -341,8 +354,60 @@ fun VikiStudyScreen(
 
                     StudyPhase.QUIZ -> {
                         val lb = lookBack
+                        val ip = inPlace
                         val item = quizPlan.getOrNull(index)
-                        if (lb != null && !lb.asked) {
+                        if (ip != null) {
+                            // 原地补答：同一道题重出，提示递进（第 1 次音节骨架、第 2 次完整音节块）
+                            QuizRunner(
+                                question = ip.item.question,
+                                mode = ip.item.mode,
+                                index = index,
+                                total = quizPlan.size,
+                                speaker = speaker,
+                                showProgress = false,
+                                lookBackOnWrong = false,
+                                hint = retryHintOf(ip.item.word.word, ip.item.question.syllable, ip.attempt),
+                                onAnswer = { ok ->
+                                    val word = ip.item.word
+                                    if (ok) {
+                                        WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = true)
+                                        // 补答成功：不降掌握档、不加写作分（被提示着拼对 ≠ 写得出），
+                                        // Anki 只按「错过一次」结账
+                                        scope.launch {
+                                            withContext(Dispatchers.IO) {
+                                                VikiStudy.settle(ctx, word, true, produced = true, afterFail = true)
+                                            }
+                                        }
+                                        inPlace = null
+                                        index += 1
+                                        if (index >= quizPlan.size) {
+                                            scope.launch {
+                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                                                phase = StudyPhase.DONE
+                                            }
+                                        }
+                                    } else if (ip.attempt < vikiAnswerRetry(ctx)) {
+                                        inPlace = ip.copy(attempt = ip.attempt + 1)
+                                    } else {
+                                        // 补答全错：按失败收口（进错题本、清计数、今天再来一次）
+                                        inPlace = null
+                                        wrongWords = wrongWords + word.word
+                                        WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = false)
+                                        scope.launch {
+                                            withContext(Dispatchers.IO) { VikiWeak.markOutputWrong(ctx, word.word) }
+                                        }
+                                        index += 1
+                                        if (index >= quizPlan.size) {
+                                            scope.launch {
+                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                                                phase = StudyPhase.DONE
+                                            }
+                                        }
+                                    }
+                                },
+                                onQuit = { confirmExit = true },
+                            )
+                        } else if (lb != null && !lb.asked) {
                             VikiLookBackCard(
                                 word = lb.word,
                                 cn = lb.cn,
@@ -389,8 +454,24 @@ fun VikiStudyScreen(
                                 speaker = speaker,
                                 showProgress = false,
                                 onAnswer =
-                                    { ok ->
+                                    answer@{ ok ->
                                         val word = item.word
+                                        // 复习词的产出题（拼写 / 听写）答错：先原地补答，不弹回炉卡、不当场降档——
+                                        // 一次没拼出来不等于不认识（2026-12 口径）
+                                        if (!ok &&
+                                            item.mode.countsForWeakProgress() &&
+                                            !word.isNew &&
+                                            vikiAnswerRetry(ctx) > 0
+                                        ) {
+                                            inPlace = InPlaceRetry(item, attempt = 1)
+                                            return@answer
+                                        }
+                                        // 新词有两道题（识别 + 轻量输出）：同一张卡只结账一次，
+                                        // 且按「两题全对」结账——否则一道答错、一道答对，第二次会把 AGAIN 覆盖成 GOOD。
+                                        val failedBefore =
+                                            !ok || wrongWords.any { it.equals(word.word, ignoreCase = true) }
+                                        val isLastOfWord =
+                                            quizPlan.getOrNull(index + 1)?.word?.word?.equals(word.word, ignoreCase = true) != true
                                         WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
                                         if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                         scope.launch {
@@ -399,15 +480,29 @@ fun VikiStudyScreen(
                                                 // 学习会话里出了拼写 / 听写且拼对，
                                                 // 和在小测里一样推进「跨天写对几次算掌握」（同天只算一次在 VikiWeak 里管）
                                                 if (ok && produced) {
+                                                    // 产出（拼写 / 听写）+1.0 分
+                                                    VikiMastery.markWriteScore(ctx, word.word, 2)
                                                     if (VikiWeak.markOutputRight(ctx, word.word)) {
                                                         graduatedWords = graduatedWords + word.word
                                                     }
-                                                }
-                                                if (ok && !produced) {
+                                                } else if (ok && item.mode.isLightOutput()) {
+                                                    // 轻量输出（乱序 / 音节）+0.5 分：算写作进度，但不算「写得出」
+                                                    VikiMastery.markWriteScore(ctx, word.word, 1)
+                                                    VikiMastery.markRecognizeRight(ctx, word.word)
+                                                } else if (ok) {
                                                     // 识别类答对：跨天计 1 次 → 升到「认得出」
                                                     VikiMastery.markRecognizeRight(ctx, word.word)
                                                 }
-                                                VikiStudy.settle(ctx, word, ok, produced = produced)
+                                                // 结算点：这个词的最后一道题（复习词就是它唯一那道）
+                                                if (isLastOfWord) {
+                                                    VikiStudy.settle(
+                                                        ctx,
+                                                        word,
+                                                        ok && !failedBefore,
+                                                        produced = produced,
+                                                        afterFail = failedBefore,
+                                                    )
+                                                }
                                             }
                                             // 答错先回炉：看一遍这个词，再换一档考一次
                                             var retried = false
@@ -469,6 +564,21 @@ fun VikiStudyScreen(
                                         .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
                             ) {
+                                LaunchedEffect(Unit) {
+                                    doneLine =
+                                        withContext(Dispatchers.IO) {
+                                            val plan = loadVikiStats(ctx)?.let { vikiGoalPlan(ctx, it) }
+                                            when {
+                                                scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
+                                                plan != null && plan.met && remaining > 0 ->
+                                                    "今日目标已达成 · 还有 $remaining 张到期卡，想多练就继续"
+                                                plan != null && !plan.met && remaining > 0 ->
+                                                    "今日目标还差 ${plan.remaining} 个，另有 $remaining 张到期卡"
+                                                remaining > 0 -> "还有 $remaining 张到期卡"
+                                                else -> "今天的队列清空了"
+                                            }
+                                        }
+                                }
                                 Text(
                                     when {
                                         batch.isEmpty() && scopeLabel != null -> "「$scopeLabel」这批词暂时没有可练的"
@@ -514,10 +624,12 @@ fun VikiStudyScreen(
                                         }
                                     }
                                     Text(
-                                        when {
-                                            scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
-                                            remaining > 0 -> "今天还剩 $remaining 个"
-                                            else -> "今天的队列清空了"
+                                        doneLine.ifBlank {
+                                            when {
+                                                scopeLabel != null -> "「$scopeLabel」这批过完了，想再练一遍点下面"
+                                                remaining > 0 -> "还有 $remaining 张到期卡"
+                                                else -> "今天的队列清空了"
+                                            }
                                         },
                                         style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                         color = colors.textTertiary,
@@ -584,7 +696,7 @@ private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 
 /**
  * 「今天还剩几分钟」＝ 今日目标时长 − 今天已学分钟。
- * 目标时长与首页两格同一口径（新词 45 秒 / 复习 30 秒，见 etaMinutesFor），
+ * 目标时长与首页两格同一口径（新词 55 秒 / 复习 30 秒，见 etaMinutesFor），
  * 不再用 15 秒/词的旧算法，否则首页说「约 15 分钟」、学习卡说「还剩 5 分钟」。
  * 复习上限为 0（不限）时按新词上限同量兜底，不把 ETA 算成无穷。
  */

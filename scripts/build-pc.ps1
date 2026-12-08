@@ -78,6 +78,15 @@ if (-not $SkipGate) {
     }
 }
 
+# —— 字体守门：UI_SPEC §4 硬约束（页面禁写字号字面值 / 只允许 400·700·800 / 旧 token 已删）——
+# 纯 stdlib、毫秒级，所以不跟 -SkipGate 联动：它永远跑。
+$lint = Join-Path $repo "docs\viki\tools\font_lint\font_lint.py"
+if (-not (Test-Path $lint)) { throw "缺字体守门脚本：$lint" }
+$lintPy = if (Test-Path $GatePython) { $GatePython } else { "python" }
+Write-Host "[font] 字体阶梯守门 ..." -ForegroundColor Cyan
+& $lintPy $lint --root $repo
+if ($LASTEXITCODE -ne 0) { throw "字体守门未通过（见上方行号；口径 docs/viki/docs/UI_SPEC.md §4）" }
+
 Push-Location $repo
 try {
     & $GradleBat :AnkiDroid:assembleFullDebug "-PabiFilter=$Abi" --console=plain

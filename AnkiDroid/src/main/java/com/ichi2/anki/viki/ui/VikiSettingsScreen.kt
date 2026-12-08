@@ -258,19 +258,55 @@ fun VikiSettingsScreen(
                         }
                     },
                     RowSpec(
-                        title = "每天复习上限",
-                        summary = "按词数算：到期太多只清这么多个",
+                        title = "每天复习目标（至少）",
+                        summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个",
                     ) {
                         withParentPin {
                             openOptionsRaw(
-                                "每天复习上限",
+                                "每天复习目标（至少）",
                                 listOf("10", "20", "30", "40", "0"),
                                 listOf("10 个", "20 个", "30 个", "40 个", "不限"),
                                 vikiGoalReview(ctx).toString(),
-                                summary = "按词数算：到期太多只清这么多个",
+                                summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限",
                             ) { picked ->
                                 setVikiGoalReview(ctx, picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT)
+                                revision++
+                            }
+                        }
+                    },
+                    RowSpec(
+                        title = "一组里给新词留几个位置",
+                        summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学",
+                        value = "${vikiMixNewQuota(ctx)} 个",
+                    ) {
+                        withParentPin {
+                            openOptionsRaw(
+                                "一组里给新词留几个位置",
+                                listOf("0", "1", "2", "3"),
+                                listOf("0 个（不保底）", "1 个", "2 个", "3 个"),
+                                vikiMixNewQuota(ctx).toString(),
+                                summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学",
+                            ) { picked ->
+                                setVikiMixNewQuota(ctx, picked.toIntOrNull() ?: VIKI_MIX_NEW_QUOTA_DEFAULT)
+                                revision++
+                            }
+                        }
+                    },
+                    RowSpec(
+                        title = "拼写答错后补答几次",
+                        summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
+                        value = if (vikiAnswerRetry(ctx) <= 0) "不补" else "补 ${vikiAnswerRetry(ctx)} 次",
+                    ) {
+                        withParentPin {
+                            openOptionsRaw(
+                                "拼写答错后补答几次",
+                                listOf("0", "1", "2", "3"),
+                                listOf("不补", "补 1 次", "补 2 次", "补 3 次"),
+                                vikiAnswerRetry(ctx).toString(),
+                                summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
+                            ) { picked ->
+                                setVikiAnswerRetry(ctx, picked.toIntOrNull() ?: VIKI_ANSWER_RETRY_DEFAULT)
                                 revision++
                             }
                         }
