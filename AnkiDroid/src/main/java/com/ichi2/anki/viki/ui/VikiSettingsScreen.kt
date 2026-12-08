@@ -552,10 +552,10 @@ fun VikiSettingsScreen(
                             .padding(horizontal = 28.dp),
                 ) {
                     Spacer(Modifier.height(8.dp))
-                    Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
+                    Text("设置", style = MaterialTheme.vikiType.t40, color = colors.textPrimary)
                     Text(
                         "改完立刻生效，孩子的词不会丢",
-                        style = MaterialTheme.vikiType.b2,
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                     )
                     if (streak >= 3) {
@@ -602,10 +602,10 @@ fun VikiSettingsScreen(
                     verticalArrangement = Arrangement.spacedBy(dims.cardGap),
                 ) {
                     Spacer(Modifier.height(8.dp))
-                    Text("设置", style = MaterialTheme.vikiType.h1, color = colors.textPrimary)
+                    Text("设置", style = MaterialTheme.vikiType.t40, color = colors.textPrimary)
                     Text(
                         "改完立刻生效，孩子的词不会丢",
-                        style = MaterialTheme.vikiType.b2,
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                     )
 
@@ -625,7 +625,7 @@ fun VikiSettingsScreen(
 
                     Text(
                         "新卡/复习上限、学习步骤由「复习节奏」统一写入，不单独暴露数值。",
-                        style = MaterialTheme.vikiType.b3,
+                        style = MaterialTheme.vikiType.t12,
                         color = colors.textTertiary,
                         modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),
                     )
@@ -638,13 +638,13 @@ fun VikiSettingsScreen(
             VikiDialogCard(onDismissRequest = onPromptDismiss, alignStart = true) {
                 Text(
                     p.title,
-                    style = MaterialTheme.vikiType.h5.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
                     p.message,
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, lineHeight = 22.sp),
+                    style = MaterialTheme.vikiType.t135.copy(lineHeight = 22.sp),
                     color = colors.textSecondary,
                 )
                 Spacer(Modifier.height(18.dp))
@@ -707,7 +707,7 @@ private fun SettingsGroup(
     Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         Text(
             title,
-            style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.4.sp),
+            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 0.4.sp),
             color = Color(0xFFA08573),
             modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
         )
@@ -738,11 +738,11 @@ private fun SettingRow(
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                Text(title, style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold), color = c.textPrimary)
                 if (summary.isNotEmpty()) {
                     Text(
                         summary,
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                        style = MaterialTheme.vikiType.t12,
                         color = c.textTertiary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -751,7 +751,7 @@ private fun SettingRow(
                 if (longValue) {
                     Text(
                         value.orEmpty(),
-                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                        style = MaterialTheme.vikiType.t135,
                         color = c.textTertiary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -761,7 +761,7 @@ private fun SettingRow(
             if (value != null && !longValue) {
                 Text(
                     value,
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.t135,
                     color = c.textTertiary,
                     maxLines = 1,
                     modifier = Modifier.padding(start = 8.dp),
@@ -794,11 +794,11 @@ private fun SwitchSettingRow(
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                Text(title, style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold), color = c.textPrimary)
                 if (summary.isNotEmpty()) {
                     Text(
                         summary,
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                        style = MaterialTheme.vikiType.t12,
                         color = c.textTertiary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -871,7 +871,7 @@ private fun WideSettingsCard(
     VikiCard(modifier = Modifier.fillMaxWidth(), contentPaddingH = 22.dp, contentPaddingV = 18.dp) {
         Text(
             title,
-            style = MaterialTheme.vikiType.h5.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
             color = c.textPrimary,
         )
         Spacer(Modifier.height(4.dp))
@@ -880,7 +880,7 @@ private fun WideSettingsCard(
             Spacer(Modifier.height(6.dp))
             Text(
                 footnote,
-                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                style = MaterialTheme.vikiType.t12,
                 color = c.textTertiary,
             )
         }
@@ -908,7 +908,7 @@ private fun WideSettingRow(
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 row.title,
-                style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
                 color = c.textPrimary,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
@@ -916,7 +916,7 @@ private fun WideSettingRow(
             if (valueText != null) {
                 Text(
                     valueText,
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
                     color = if (row.clickable) c.primary else c.textPrimary,
                     maxLines = 1,
                     modifier = Modifier.padding(start = 8.dp),
@@ -955,26 +955,26 @@ private fun WidePinCard(pinStored: Boolean) {
             Spacer(Modifier.width(7.dp))
             Text(
                 "家长密码",
-                style = MaterialTheme.vikiType.h5.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                 color = c.coralDark,
             )
         }
         Spacer(Modifier.height(8.dp))
         Text(
             if (pinStored) "已设置：改「学习量」这一组要先输密码" else "还没设置：第一次改「学习量」时自动让你设一个",
-            style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
             color = c.coralDark,
         )
         Spacer(Modifier.height(6.dp))
         Text(
             "只拦「学习量」这一组，其它项孩子可以自己改。目标改小，今天没学完的部分不补到明天，第二天按新目标算。",
-            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, lineHeight = 19.sp),
+            style = MaterialTheme.vikiType.t12.copy(lineHeight = 19.sp),
             color = c.coral,
         )
         Spacer(Modifier.height(10.dp))
         Text(
             "想改回去？点开任意一项选回默认值就行，不用重置。",
-            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+            style = MaterialTheme.vikiType.t12,
             color = c.coralDark,
         )
     }
@@ -997,12 +997,12 @@ private fun SyncIssueCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     "同步异常，数据已本地留存",
-                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = c.textPrimary,
                 )
                 Text(
                     "待续传 $pendingReports 条 · 连续 $streak 次未收到回执",
-                    style = MaterialTheme.vikiType.b3,
+                    style = MaterialTheme.vikiType.t12,
                     color = c.textSecondary,
                 )
             }
@@ -1052,14 +1052,14 @@ private fun ParentPinDialog(
         title = {
             Text(
                 text = if (isSetup) "设置家长密码" else "请输入家长密码",
-                style = MaterialTheme.vikiType.h5,
+                style = MaterialTheme.vikiType.t18,
             )
         },
         text = {
             Column {
                 Text(
                     text = if (isSetup) "首次使用需要设 4 位数字密码，之后改学习设置都要验证。" else "4 位数字密码，用于保护学习设置。",
-                    style = MaterialTheme.vikiType.b2,
+                    style = MaterialTheme.vikiType.t135,
                     color = MaterialTheme.vikiColors.textSecondary,
                 )
                 OutlinedTextField(
@@ -1077,7 +1077,7 @@ private fun ParentPinDialog(
                 if (error) {
                     Text(
                         text = "密码不对，再试一次",
-                        style = MaterialTheme.vikiType.b3,
+                        style = MaterialTheme.vikiType.t12,
                         color = MaterialTheme.vikiColors.coral,
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -1114,14 +1114,14 @@ private fun OptionDialog(
     VikiBottomSheet(onDismissRequest = onDismiss) {
         Text(
             request.title,
-            style = MaterialTheme.vikiType.h5.copy(fontSize = 20.5.sp, fontWeight = FontWeight.ExtraBold),
+            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
             color = c.textPrimary,
         )
         if (request.summary.isNotEmpty()) {
             Spacer(Modifier.height(5.dp))
             Text(
                 request.summary,
-                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = c.textSecondary,
             )
         }
@@ -1168,17 +1168,14 @@ private fun OptionDialog(
                     Text(
                         request.labels[index],
                         style =
-                            MaterialTheme.vikiType.b1.copy(
-                                fontSize = 16.sp,
-                                fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold,
-                            ),
+                            MaterialTheme.vikiType.t16.copy(fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold),
                         color = if (checked) c.primary else c.textPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).padding(vertical = 8.dp),
                     )
                     if (value == request.current) {
-                        Text("现在用的", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = c.primary)
+                        Text("现在用的", style = MaterialTheme.vikiType.t12, color = c.primary)
                     }
                 }
                 // 选中行自带底与描边，不再压线；其余行之间一条细线

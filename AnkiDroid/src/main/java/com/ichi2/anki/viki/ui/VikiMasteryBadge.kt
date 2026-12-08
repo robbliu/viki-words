@@ -117,13 +117,13 @@ fun VikiMasteryRamp(
                     Spacer(Modifier.width(5.dp))
                     Text(
                         masteryLabel(level),
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.Bold),
                         color = c.textTertiary,
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
                         "$n",
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold),
+                        style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
                         color = if (level == VikiMastery.NONE) c.textTertiary else masteryTone(level).fgDark(),
                     )
                 }
@@ -133,7 +133,7 @@ fun VikiMasteryRamp(
             Spacer(Modifier.height(6.dp))
             Text(
                 "会写 ${segments[3].second} / 学过 ${total - segments[0].second} 个词（只看拼写或听写跨天答对）",
-                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
             )
         }

@@ -192,10 +192,10 @@ fun VikiBookWordsScreen(
                         unit != null -> "${unitLabel(unit!!, unitBase)} · ${hits.size} 个词"
                         else -> "全书 ${all.size} 个词"
                     },
-                    style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                 )
-                Text("点词看释义", style = MaterialTheme.vikiType.b3, color = colors.textTertiary, maxLines = 1)
+                Text("点词看释义", style = MaterialTheme.vikiType.t12, color = colors.textTertiary, maxLines = 1)
             }
             Box(Modifier.weight(1f).height(58.dp)) {
                 VikiCompactButton(
@@ -258,14 +258,14 @@ fun VikiBookWordsScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
                                             word.word,
-                                            style = MaterialTheme.vikiType.h4.copy(fontSize = 20.sp),
+                                            style = MaterialTheme.vikiType.t20,
                                             color = colors.textPrimary,
                                         )
                                         val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
                                         if (rowIpa.isNotBlank()) {
                                             Text(
                                                 rowIpa,
-                                                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                                style = MaterialTheme.vikiType.t135,
                                                 color = colors.textTertiary,
                                                 maxLines = 1,
                                                 modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
@@ -275,7 +275,7 @@ fun VikiBookWordsScreen(
                                     Spacer(Modifier.height(3.dp))
                                     Text(
                                         listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString(" "),
-                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                                        style = MaterialTheme.vikiType.t135,
                                         color = colors.textSecondary,
                                         // 词库里有超长释义（through / decide），单行会硬切，按规范整词折行
                                         maxLines = 2,
@@ -377,7 +377,7 @@ private fun UnitChip(
     ) {
         Text(
             label,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+            style = MaterialTheme.vikiType.t16,
             color = if (selected) Color.White else colors.textPrimary,
         )
     }
@@ -445,7 +445,7 @@ internal fun WordDetailSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     word,
-                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f),
                 )
@@ -464,7 +464,7 @@ internal fun WordDetailSheet(
 
             val ipa = entry?.ipa.orEmpty()
             if (ipa.isNotBlank()) {
-                Text(ipa, style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.textSecondary)
+                Text(ipa, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal), color = colors.textSecondary)
             }
             // 只有包里真的有该词的分片音频、且分片数与库里的拼写段数一致时才显示胶囊；
             // 短语/缩写/单音节词只做整词，这里保持隐形，避免点了没声音。
@@ -478,13 +478,13 @@ internal fun WordDetailSheet(
                 ) {
                     Text(
                         "音节",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        style = MaterialTheme.vikiType.t16,
                         color = colors.textSecondary,
                     )
                     chunks.forEachIndexed { idx, chunk ->
                         Text(
                             chunk,
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                             color = colors.yellowDark,
                             modifier =
                                 Modifier
@@ -521,7 +521,7 @@ internal fun WordDetailSheet(
                         Row(verticalAlignment = Alignment.Top) {
                             Text(
                                 label,
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                style = MaterialTheme.vikiType.t135,
                                 color = colors.textTertiary,
                                 modifier = Modifier.width(56.dp).padding(top = 9.dp),
                             )
@@ -546,11 +546,7 @@ internal fun WordDetailSheet(
                                             Text(
                                                 item.en,
                                                 style =
-                                                    MaterialTheme.vikiType.caption.copy(
-                                                        fontSize = 16.sp,
-                                                        lineHeight = 21.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                    ),
+                                                    MaterialTheme.vikiType.t16.copy(lineHeight = 21.sp, fontWeight = FontWeight.Bold),
                                                 color = colors.textPrimary,
                                             )
                                             // 和学习卡背面一致：每条英文后面带小喇叭，点哪条读哪条
@@ -573,10 +569,7 @@ internal fun WordDetailSheet(
                                             Text(
                                                 item.cn,
                                                 style =
-                                                    MaterialTheme.vikiType.caption.copy(
-                                                        fontSize = 12.5.sp,
-                                                        lineHeight = 17.sp,
-                                                    ),
+                                                    MaterialTheme.vikiType.t12.copy(lineHeight = 17.sp),
                                                 color = colors.textSecondary,
                                             )
                                         }
@@ -612,13 +605,13 @@ internal fun WordDetailSheet(
                         append("收录于《$bookTitle》")
                         unit?.let { append(" · ${unitLabel(it, unitBase)}") }
                     },
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.t135,
                     color = colors.textTertiary,
                 )
             }
             Text(
                 "只读预览，不改变学习进度",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textTertiary,
             )
         }
@@ -673,18 +666,18 @@ internal fun WordbookPickerSheet(
         ) {
             Text(
                 word.word,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
                 color = colors.textPrimary,
             )
             Spacer(Modifier.height(dims.space4))
             Text(
                 "可同时收进多本词本，点一下切换；只影响收藏，不影响学习进度",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textTertiary,
             )
             Spacer(Modifier.height(dims.space12))
             if (books.isEmpty()) {
-                Text("还没有词本", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                Text("还没有词本", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
             }
             books.forEach { b ->
                 val inBook = b.words.any { it.word.trim().equals(word.word.trim(), ignoreCase = true) }
@@ -698,12 +691,12 @@ internal fun WordbookPickerSheet(
                             .padding(horizontal = dims.space8, vertical = 14.dp),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(b.name, style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp), color = colors.textPrimary)
-                        Text("${b.words.size} 个词", style = MaterialTheme.vikiType.ratingHint, color = colors.textTertiary)
+                        Text(b.name, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal), color = colors.textPrimary)
+                        Text("${b.words.size} 个词", style = MaterialTheme.vikiType.t12, color = colors.textTertiary)
                     }
                     Text(
                         if (inBook) "✓ 已收" else "＋ 收进这",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                        style = MaterialTheme.vikiType.t16,
                         color = if (inBook) colors.primary else colors.textTertiary,
                     )
                 }
@@ -711,7 +704,7 @@ internal fun WordbookPickerSheet(
             Spacer(Modifier.height(dims.space8))
             Text(
                 "完成",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                style = MaterialTheme.vikiType.t16,
                 color = colors.primary,
                 modifier =
                     Modifier

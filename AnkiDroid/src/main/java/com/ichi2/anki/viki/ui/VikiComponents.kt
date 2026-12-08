@@ -292,7 +292,7 @@ fun VikiSecondaryButton(
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.vikiType.pill.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                 color = if (enabled) c.textSecondary else c.textQuaternary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -341,7 +341,7 @@ fun VikiCompactButton(
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.vikiType.pill.copy(fontSize = 15.sp),
+                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
                 color =
                     when {
                         !enabled -> c.textQuaternary
@@ -422,7 +422,7 @@ fun VikiChip(
     ) {
         Text(
             text,
-            style = MaterialTheme.vikiType.pill.copy(fontSize = 15.sp),
+            style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
             color = if (selected) Color.White else c.textSecondary,
             maxLines = 1,
         )
@@ -548,7 +548,7 @@ fun VikiSearchField(
                         keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
                         imeAction = androidx.compose.ui.text.input.ImeAction.Search,
                     ),
-                textStyle = MaterialTheme.vikiType.b1.copy(color = c.textPrimary),
+                textStyle = MaterialTheme.vikiType.t16.copy(color = c.textPrimary),
                 cursorBrush =
                     androidx.compose.ui.graphics
                         .SolidColor(c.primary),
@@ -560,7 +560,7 @@ fun VikiSearchField(
                 decorationBox = { inner ->
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
                         if (value.isEmpty()) {
-                            Text(placeholder, style = MaterialTheme.vikiType.b1, color = c.textQuaternary, maxLines = 1)
+                            Text(placeholder, style = MaterialTheme.vikiType.t16, color = c.textQuaternary, maxLines = 1)
                         }
                         inner()
                     }
@@ -621,7 +621,7 @@ fun VikiPageHeader(
             Spacer(Modifier.width(14.dp))
             Text(
                 title,
-                style = MaterialTheme.vikiType.h3.copy(fontSize = 22.sp),
+                style = MaterialTheme.vikiType.t24,
                 color = c.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -633,7 +633,7 @@ fun VikiPageHeader(
         if (!subtitle.isNullOrBlank()) {
             Text(
                 subtitle,
-                style = MaterialTheme.vikiType.b2,
+                style = MaterialTheme.vikiType.t135,
                 color = c.textSecondary,
                 modifier = Modifier.padding(top = 2.dp),
             )
@@ -650,8 +650,8 @@ fun VikiSectionTitle(
 ) {
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.vikiType.h4, color = c.textPrimary, modifier = Modifier.weight(1f))
-        if (trailing != null) Text(trailing, style = MaterialTheme.vikiType.b2, color = c.textTertiary)
+        Text(text, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f))
+        if (trailing != null) Text(trailing, style = MaterialTheme.vikiType.t135, color = c.textTertiary)
     }
 }
 
@@ -683,7 +683,7 @@ fun VikiPillProgress(
                     .background(Brush.horizontalGradient(listOf(c.primaryLight, c.primary))),
             )
         }
-        if (countLabel != null) Text(countLabel, style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+        if (countLabel != null) Text(countLabel, style = MaterialTheme.vikiType.t12, color = c.textTertiary)
     }
 }
 
@@ -817,10 +817,7 @@ fun VikiBottomBar(
                     Text(
                         tab.label,
                         style =
-                            MaterialTheme.vikiType.pill.copy(
-                                fontSize = 15.sp,
-                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
-                            ),
+                            MaterialTheme.vikiType.t16.copy(fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal),
                         color = tint,
                     )
                 }
@@ -871,10 +868,7 @@ fun VikiSideRail(
                 Text(
                     tab.label,
                     style =
-                        MaterialTheme.vikiType.pill.copy(
-                            fontSize = 12.5.sp,
-                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
-                        ),
+                        MaterialTheme.vikiType.t12.copy(fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal),
                     color = tint,
                 )
             }
@@ -937,8 +931,8 @@ fun VikiEmptyState(
         ) {
             Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(56.dp))
         }
-        Text(title, style = MaterialTheme.vikiType.h5, color = c.textPrimary, textAlign = TextAlign.Center)
-        Text(desc, style = MaterialTheme.vikiType.b2, color = c.textTertiary, textAlign = TextAlign.Center)
+        Text(title, style = MaterialTheme.vikiType.t18, color = c.textPrimary, textAlign = TextAlign.Center)
+        Text(desc, style = MaterialTheme.vikiType.t135, color = c.textTertiary, textAlign = TextAlign.Center)
         if (action != null) {
             Spacer(Modifier.height(4.dp))
             action()
@@ -971,10 +965,10 @@ fun VikiSearchEmpty(
             Icon(VikiIcons.search, contentDescription = null, tint = c.primary, modifier = Modifier.size(56.dp))
         }
         // v15：空态只留一段主文案 + 一个次级操作，不再堆三行提示
-        Text("没找到「$query」", style = MaterialTheme.vikiType.h4, color = c.textPrimary, textAlign = TextAlign.Center)
+        Text("没找到「$query」", style = MaterialTheme.vikiType.t20, color = c.textPrimary, textAlign = TextAlign.Center)
         Text(
             "换个写法试试，或者只搜中文",
-            style = MaterialTheme.vikiType.b2,
+            style = MaterialTheme.vikiType.t135,
             color = c.textTertiary,
             textAlign = TextAlign.Center,
         )
@@ -1096,7 +1090,7 @@ fun VikiDialogButton(
         ) {
             Text(
                 text,
-                style = MaterialTheme.vikiType.button.copy(fontSize = 19.sp),
+                style = MaterialTheme.vikiType.t18,
                 color = if (primary) Color.White else c.textPrimary,
             )
         }
@@ -1175,8 +1169,8 @@ fun VikiStatColumn(
 ) {
     val c = MaterialTheme.vikiColors
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(value, style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp), color = tone.fgDark())
-        Text(label, style = MaterialTheme.vikiType.b3, color = c.textSecondary)
+        Text(value, style = MaterialTheme.vikiType.t24, color = tone.fgDark())
+        Text(label, style = MaterialTheme.vikiType.t12, color = c.textSecondary)
     }
 }
 
@@ -1205,10 +1199,10 @@ fun VikiRatingBar(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(label, style = MaterialTheme.vikiType.h5, color = c.textPrimary, textAlign = TextAlign.Center, maxLines = 1)
+                Text(label, style = MaterialTheme.vikiType.t18, color = c.textPrimary, textAlign = TextAlign.Center, maxLines = 1)
                 Text(
                     intervals[index],
-                    style = MaterialTheme.vikiType.b3,
+                    style = MaterialTheme.vikiType.t12,
                     color = c.textSecondary,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
@@ -1280,11 +1274,11 @@ fun VikiIdleDialog(
 ) {
     val c = MaterialTheme.vikiColors
     VikiDialogCard(dismissible = false, widthFraction = 0.84f) {
-        Text("还在学习吗？", style = MaterialTheme.vikiType.h3, color = c.textPrimary)
+        Text("还在学习吗？", style = MaterialTheme.vikiType.t20, color = c.textPrimary)
         Spacer(Modifier.height(8.dp))
         Text(
             "已经有 $idleSeconds 秒没动了。接着${verb}就点「继续」，不想${verb}了就点「退出」。",
-            style = MaterialTheme.vikiType.b1,
+            style = MaterialTheme.vikiType.t16,
             color = c.textSecondary,
             textAlign = TextAlign.Center,
         )
@@ -1309,9 +1303,9 @@ fun VikiConfirmDialog(
 ) {
     val c = MaterialTheme.vikiColors
     VikiDialogCard(onDismissRequest = onDismiss, dismissible = dismissible, widthFraction = 0.8f) {
-        Text(title, style = MaterialTheme.vikiType.h3, color = c.textPrimary, textAlign = TextAlign.Center)
+        Text(title, style = MaterialTheme.vikiType.t20, color = c.textPrimary, textAlign = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
-        Text(message, style = MaterialTheme.vikiType.b1, color = c.textSecondary, textAlign = TextAlign.Center)
+        Text(message, style = MaterialTheme.vikiType.t16, color = c.textSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
         VikiDialogButton(primaryText, onPrimary)
         Spacer(Modifier.height(10.dp))
@@ -1334,8 +1328,8 @@ fun VikiMiniField(
 ) {
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary, modifier = Modifier.width(44.dp))
-        Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = Color(0xFF7A5F4C))
+        Text(label, style = MaterialTheme.vikiType.t12, color = c.textQuaternary, modifier = Modifier.width(44.dp))
+        Text(value, style = MaterialTheme.vikiType.t135, color = Color(0xFF7A5F4C))
     }
 }
 
@@ -1361,7 +1355,7 @@ fun VikiDialogPrimaryButton(
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 19.sp), color = Color.White)
+        Text(text, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold), color = Color.White)
     }
 }
 
@@ -1384,7 +1378,7 @@ fun VikiDialogSecondaryButton(
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 19.sp), color = tint)
+        Text(text, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold), color = tint)
     }
 }
 
@@ -1434,11 +1428,11 @@ fun VikiQuitConfirmDialog(
 ) {
     val c = MaterialTheme.vikiColors
     VikiDialogCard(onDismissRequest = onStay, widthFraction = 0.74f, alignStart = true) {
-        Text(title, style = MaterialTheme.vikiType.h3, color = c.textPrimary)
+        Text(title, style = MaterialTheme.vikiType.t20, color = c.textPrimary)
         Spacer(Modifier.height(10.dp))
         Text(
             body,
-            style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, lineHeight = 23.sp),
+            style = MaterialTheme.vikiType.t16.copy(lineHeight = 23.sp),
             color = c.textSecondary,
         )
         Spacer(Modifier.height(20.dp))
@@ -1470,7 +1464,7 @@ fun VikiSpeakChip(
                 .padding(horizontal = 18.dp),
     ) {
         Icon(icon, contentDescription = null, tint = c.primaryDark, modifier = Modifier.size(20.dp))
-        Text(text, style = MaterialTheme.vikiType.pill.copy(fontSize = 16.sp), color = c.primaryDark)
+        Text(text, style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold), color = c.primaryDark)
     }
 }
 
@@ -1522,7 +1516,7 @@ fun VikiWeekBars(
                         if (m > 0) {
                             Text(
                                 "$m",
-                                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold),
+                                style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
                                 color = c.primaryDark,
                                 maxLines = 1,
                             )
@@ -1555,10 +1549,10 @@ fun VikiWeekBars(
                 }
                 Text(
                     labels[index],
-                    style = MaterialTheme.vikiType.b3.copy(
-                        fontSize = if (showValues) 13.sp else 12.5.sp,
-                        fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
-                    ),
+                    style =
+                        MaterialTheme.vikiType.t12.copy(
+                            fontWeight = if (today) FontWeight.ExtraBold else FontWeight.Normal,
+                        ),
                     color = if (today) c.primaryDark else c.textTertiary,
                     modifier = Modifier.padding(top = if (showValues) 7.dp else 5.dp),
                 )
@@ -1691,7 +1685,7 @@ internal fun VikiSyllableChip(
     ) {
         Text(
             text,
-            style = MaterialTheme.vikiType.b1.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
             color = colors.yellowDark,
             maxLines = 1,
         )
@@ -1727,7 +1721,7 @@ internal fun VikiWordHead(
             Text(
                 word,
                 style =
-                    MaterialTheme.vikiType.wordMedium.copy(
+                    MaterialTheme.vikiType.t30.copy(
                         fontSize = size,
                         fontWeight = FontWeight.ExtraBold,
                         lineHeight = 54.sp,
@@ -1740,7 +1734,7 @@ internal fun VikiWordHead(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     ipa,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                    style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                     color = colors.textSecondary,
                 )
             }
@@ -1813,8 +1807,7 @@ internal fun VikiSenseBlock(
                         Text(
                             posCn(sense.pos),
                             style =
-                                MaterialTheme.vikiType.pill.copy(
-                                    fontSize = if (compact) 12.5.sp else 14.sp,
+                                MaterialTheme.vikiType.t135.copy(
                                     fontWeight = FontWeight.ExtraBold,
                                 ),
                             color = colors.yellowDark,
@@ -1825,10 +1818,9 @@ internal fun VikiSenseBlock(
                 Text(
                     sense.cn,
                     style =
-                        MaterialTheme.vikiType.definition.copy(
-                            fontSize = if (compact) 20.sp else 21.sp,
+                        MaterialTheme.vikiType.t20.copy(
                             fontWeight = FontWeight.ExtraBold,
-                            lineHeight = if (compact) 28.sp else 31.sp,
+                            lineHeight = if (compact) 26.sp else 31.sp,
                         ),
                     color = colors.textPrimary,
                 )
@@ -1872,7 +1864,7 @@ internal fun VikiExampleCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 vikiHighlight(en, word),
-                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = if (compact) 17.sp else 18.sp, lineHeight = 26.sp),
+                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal, lineHeight = 26.sp),
                 color = colors.textPrimary,
                 modifier = Modifier.weight(1f),
             )
@@ -1899,7 +1891,7 @@ internal fun VikiExampleCard(
             Spacer(Modifier.height(4.dp))
             Text(
                 cn,
-                style = MaterialTheme.vikiType.exampleCn.copy(fontSize = if (compact) 14.sp else 15.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textSecondary,
             )
         }
@@ -1948,14 +1940,14 @@ internal fun VikiAnswerFeedback(
         Column(Modifier.weight(1f)) {
             Text(
                 main,
-                style = MaterialTheme.vikiType.b1.copy(fontSize = 15.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                 color = fg,
             )
             if (sub.isNotBlank()) {
                 Spacer(Modifier.height(2.dp))
                 Text(
                     sub,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.t135,
                     color = colors.textSecondary,
                 )
             }
@@ -2094,7 +2086,7 @@ internal fun VikiCountdownButton(
                         }
                         Text(
                             "$secs",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold),
+                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                             color = Color.White,
                         )
                     }
@@ -2128,6 +2120,6 @@ internal fun VikiAutoJudgeHint(
                 .background(c.neutralSoft)
                 .border(BorderStroke(1.4.dp, c.outline), shape),
     ) {
-        Text(text, style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp), color = c.textSecondary)
+        Text(text, style = MaterialTheme.vikiType.t16, color = c.textSecondary)
     }
 }

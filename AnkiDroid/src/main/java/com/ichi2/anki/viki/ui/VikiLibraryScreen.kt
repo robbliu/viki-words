@@ -109,7 +109,7 @@ fun VikiLibraryScreen(
                         // —— 页头
                         Column(Modifier.padding(horizontal = d.screenEdge, vertical = 6.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Text("词书", style = MaterialTheme.vikiType.h1, color = c.textPrimary, modifier = Modifier.weight(1f))
+                                Text("词书", style = MaterialTheme.vikiType.t40, color = c.textPrimary, modifier = Modifier.weight(1f))
                                 VikiPill(
                                     text = "在学 ${planCodes.size} 本",
                                     icon = VikiIcons.book,
@@ -118,7 +118,7 @@ fun VikiLibraryScreen(
                             }
                             Text(
                                 "新词只从勾选的词书出，复习会带上以前学过的",
-                                style = MaterialTheme.vikiType.b2,
+                                style = MaterialTheme.vikiType.t135,
                                 color = c.textTertiary,
                                 modifier = Modifier.padding(top = 6.dp),
                             )
@@ -166,10 +166,10 @@ fun VikiLibraryScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
                                         VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 26.dp)
                                         Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                                            Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
+                                            Text("错题本", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.coralDark)
                                             Text(
                                                 if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
-                                                style = MaterialTheme.vikiType.b3,
+                                                style = MaterialTheme.vikiType.t12,
                                                 color = c.coral.copy(alpha = 0.8f),
                                                 maxLines = 1,
                                             )
@@ -200,7 +200,7 @@ fun VikiLibraryScreen(
                                         ) {
                                             Text(
                                                 "我的词本",
-                                                style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                                                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                                                 color = c.blueDark,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
@@ -212,7 +212,7 @@ fun VikiLibraryScreen(
                                                     wordbookCount > 0 -> "$wordbookCount 个词"
                                                     else -> "还没收藏过词"
                                                 },
-                                                style = MaterialTheme.vikiType.b3,
+                                                style = MaterialTheme.vikiType.t12,
                                                 color = c.blue.copy(alpha = 0.85f),
                                                 maxLines = 1,
                                             )
@@ -248,7 +248,7 @@ fun VikiLibraryScreen(
                             if (stageBooks.isEmpty()) {
                                 Text(
                                     if (library == null) "正在读取词库…" else "这个学段还没有词书",
-                                    style = MaterialTheme.vikiType.b2,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = c.textSecondary,
                                     modifier = Modifier.padding(horizontal = d.screenEdge, vertical = 12.dp),
                                 )
@@ -260,13 +260,13 @@ fun VikiLibraryScreen(
                                 ) {
                                     Text(
                                         seriesNames[seriesId] ?: seriesId,
-                                        style = MaterialTheme.vikiType.h4,
+                                        style = MaterialTheme.vikiType.t20,
                                         color = c.textPrimary,
                                         modifier = Modifier.weight(1f),
                                     )
                                     Text(
                                         "${booksInSeries.size} 册",
-                                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                                        style = MaterialTheme.vikiType.t135,
                                         color = c.textTertiary,
                                     )
                                 }
@@ -293,7 +293,7 @@ fun VikiLibraryScreen(
                             } else {
                                 Text(
                                     "找到 ${hits.size} 个词",
-                                    style = MaterialTheme.vikiType.b2,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = c.textTertiary,
                                     modifier = Modifier.padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
                                 )
@@ -447,7 +447,7 @@ private fun BookCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         book.title,
-                        style = MaterialTheme.vikiType.h3.copy(fontSize = 20.5.sp),
+                        style = MaterialTheme.vikiType.t20,
                         color = c.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -466,7 +466,7 @@ private fun BookCard(
                         !book.imported -> "这个词书还没录词"
                         else -> "${book.total} 个词 · 已学 ${book.learned} 个"
                     },
-                    style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.t135,
                     color = c.textTertiary,
                 )
                 BookProgress(
@@ -481,7 +481,7 @@ private fun BookCard(
                             inPlan -> "再点一下取消勾选"
                             else -> "点一下加入计划"
                         },
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                        style = MaterialTheme.vikiType.t12,
                         color = if (inPlan) c.primaryDark else c.textQuaternary,
                         modifier = Modifier.weight(1f),
                     )
@@ -497,7 +497,7 @@ private fun BookCard(
                         ) {
                             Text(
                                 "查词",
-                                style = MaterialTheme.vikiType.pill.copy(fontSize = 13.5.sp),
+                                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
                                 color = if (inPlan) c.primaryDark else c.textQuaternary,
                             )
                             Icon(
@@ -531,14 +531,14 @@ private fun WordHitRow(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(word.word, style = MaterialTheme.vikiType.h3, color = c.textPrimary)
+                    Text(word.word, style = MaterialTheme.vikiType.t20, color = c.textPrimary)
                     if (word.pos.isNotEmpty()) {
                         Spacer(Modifier.width(8.dp))
                         VikiTag(word.pos, VikiTone.Yellow)
                     }
                 }
-                Text(word.cn, style = MaterialTheme.vikiType.b2, color = c.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (bookLabel.isNotBlank()) Text(bookLabel, style = MaterialTheme.vikiType.b3, color = c.textQuaternary)
+                Text(word.cn, style = MaterialTheme.vikiType.t135, color = c.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (bookLabel.isNotBlank()) Text(bookLabel, style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
             }
             Box(
                 Modifier
@@ -616,10 +616,10 @@ private fun WeakFavSideColumn(
                 Modifier.weight(1f).padding(start = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.coralDark)
+                Text("错题本", style = MaterialTheme.vikiType.t18, color = c.coralDark)
                 Text(
                     if (weakCount > 0) "$weakCount 个词等着练" else "还没有错题",
-                    style = MaterialTheme.vikiType.b3,
+                    style = MaterialTheme.vikiType.t12,
                     color = c.coral.copy(alpha = 0.85f),
                     maxLines = 1,
                 )
@@ -639,7 +639,7 @@ private fun WeakFavSideColumn(
                 Modifier.weight(1f).padding(start = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text("我的词本", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.blueDark)
+                Text("我的词本", style = MaterialTheme.vikiType.t18, color = c.blueDark)
                 Text(
                     when {
                         currentBook != null -> "${currentBook.words.size} 个词"
@@ -647,7 +647,7 @@ private fun WeakFavSideColumn(
                         wordbookCount > 0 -> "$wordbookCount 个词"
                         else -> "还没收藏过词"
                     },
-                    style = MaterialTheme.vikiType.b3,
+                    style = MaterialTheme.vikiType.t12,
                     color = c.blue.copy(alpha = 0.85f),
                     maxLines = 1,
                 )
@@ -669,12 +669,12 @@ private fun PlanSideCard(
     val learnedTotal = remember(library) { library?.books?.sumOf { it.learned } ?: 0 }
     VikiCard(contentPaddingH = 17.dp, contentPaddingV = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("当前计划", style = MaterialTheme.vikiType.h4, color = c.textPrimary, modifier = Modifier.weight(1f))
-            Text("${planCodes.size} 本在学", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+            Text("当前计划", style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f))
+            Text("${planCodes.size} 本在学", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
         }
         Text(
             "今天的新词按顺序从这几本里出",
-            style = MaterialTheme.vikiType.b3,
+            style = MaterialTheme.vikiType.t12,
             color = c.textTertiary,
             modifier = Modifier.padding(top = 4.dp),
         )
@@ -683,7 +683,7 @@ private fun PlanSideCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         book.title,
-                        style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
                         color = c.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -691,7 +691,7 @@ private fun PlanSideCard(
                     )
                     Text(
                         "${book.learned} / ${book.total}",
-                        style = MaterialTheme.vikiType.b3,
+                        style = MaterialTheme.vikiType.t12,
                         color = c.textTertiary,
                     )
                 }
@@ -718,7 +718,7 @@ private fun PlanSideCard(
         ) {
             Text(
                 "想先停一本书？取消勾选就行，已经学过的词不会丢，复习照常。",
-                style = MaterialTheme.vikiType.b3,
+                style = MaterialTheme.vikiType.t12,
                 color = c.textSecondary,
             )
         }
@@ -730,9 +730,9 @@ private fun PlanSideCard(
                 .background(c.outline),
         )
         Row(Modifier.padding(top = 11.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("已学单词", style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
-            Text("$learnedTotal", style = MaterialTheme.vikiType.h3.copy(fontSize = 24.sp), color = c.textPrimary)
-            Text(" 个", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+            Text("已学单词", style = MaterialTheme.vikiType.t135, color = c.textSecondary, modifier = Modifier.weight(1f))
+            Text("$learnedTotal", style = MaterialTheme.vikiType.t24, color = c.textPrimary)
+            Text(" 个", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
         }
     }
 }
@@ -746,8 +746,8 @@ private fun PlanLine(
 ) {
     val c = MaterialTheme.vikiColors
     Row(Modifier.fillMaxWidth().padding(top = top), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp), color = c.textSecondary, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold), color = valueColor)
+        Text(label, style = MaterialTheme.vikiType.t135, color = c.textSecondary, modifier = Modifier.weight(1f))
+        Text(value, style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.ExtraBold), color = valueColor)
     }
 }
 

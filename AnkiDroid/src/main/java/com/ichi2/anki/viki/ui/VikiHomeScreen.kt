@@ -134,7 +134,7 @@ fun VikiHomeScreen(
         VikiDialogCard(onDismissRequest = onDismissNewBadges) {
             Text(
                 "新徽章",
-                style = MaterialTheme.vikiType.b3.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.ExtraBold),
                 color = c.primary,
             )
             Spacer(Modifier.height(12.dp))
@@ -160,14 +160,14 @@ fun VikiHomeScreen(
             Spacer(Modifier.height(14.dp))
             Text(
                 if (newBadges.size == 1) newBadges.first().title else "一次点亮 ${newBadges.size} 枚徽章",
-                style = MaterialTheme.vikiType.h3.copy(fontSize = 22.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.ExtraBold),
                 color = c.textPrimary,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(8.dp))
             Text(
                 newBadges.joinToString("、") { it.desc },
-                style = MaterialTheme.vikiType.b2.copy(fontSize = 15.sp),
+                style = MaterialTheme.vikiType.t16,
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,
             )
@@ -213,7 +213,7 @@ private fun HomeEntryTile(
                 VikiGlyphIcon(glyph, tone, size = 40.dp)
                 Text(
                     title,
-                    style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = tone.fg(),
                     maxLines = 1,
                     modifier = Modifier.padding(start = 9.dp),
@@ -222,19 +222,19 @@ private fun HomeEntryTile(
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     "$count",
-                    style = MaterialTheme.vikiType.h2.copy(fontSize = 40.sp, letterSpacing = (-1.4).sp),
+                    style = MaterialTheme.vikiType.t40.copy(letterSpacing = (-1.4).sp),
                     color = tone.fgDark(),
                 )
                 Text(
                     unit,
-                    style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.t135,
                     color = tone.fg(),
                     modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
                     hint,
-                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                    style = MaterialTheme.vikiType.t12,
                     color = tone.fg().copy(alpha = 0.85f),
                     maxLines = 1,
                     modifier = Modifier.padding(bottom = 7.dp),
@@ -297,7 +297,7 @@ private fun GoalCard(
             borderOverride = if (c.isLight) Color(0xFFF7D3B8) else c.outlineStrong,
         ) {
             if (plan == null) {
-                Text("集合还没准备好，稍后再试", style = MaterialTheme.vikiType.b2, color = c.textSecondary)
+                Text("集合还没准备好，稍后再试", style = MaterialTheme.vikiType.t135, color = c.textSecondary)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     // ref-01：环里写的是「7/20 已完成」，不是百分比
@@ -306,23 +306,23 @@ private fun GoalCard(
                             Row(verticalAlignment = Alignment.Bottom) {
                                 Text(
                                     "${plan.done}",
-                                    style = MaterialTheme.vikiType.h3.copy(fontSize = 30.sp),
+                                    style = MaterialTheme.vikiType.t30,
                                     color = c.primary,
                                 )
                                 Text(
                                     "/${plan.total}",
-                                    style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                                    style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                                     color = c.textSecondary,
                                     modifier = Modifier.padding(bottom = 4.dp),
                                 )
                             }
-                            Text("已完成", style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp), color = c.textQuaternary)
+                            Text("已完成", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
                         }
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             if (plan.empty) "今天没有待学的词" else "今日目标",
-                            style = MaterialTheme.vikiType.h5.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+                            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
                             color = c.textPrimary,
                         )
                         Text(
@@ -331,7 +331,7 @@ private fun GoalCard(
                             } else {
                                 "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
                             },
-                            style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                            style = MaterialTheme.vikiType.t135,
                             color = c.textSecondary,
                         )
                         // ref-01 的小字行：已学时长（图标 16dp，附录 I 极小档）
@@ -340,7 +340,7 @@ private fun GoalCard(
                             Icon(VikiIcons.clock, contentDescription = null, tint = c.primary, modifier = Modifier.size(16.dp))
                             Text(
                                 "已学 $minutes 分钟",
-                                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                                style = MaterialTheme.vikiType.t12,
                                 color = c.textSecondary,
                                 modifier = Modifier.padding(start = 4.dp),
                             )
@@ -352,7 +352,7 @@ private fun GoalCard(
                                 plan.netLearned > 0 -> "净学会 ${plan.netLearned} 个 · 还差 ${plan.remaining} 个"
                                 else -> "还差 ${plan.remaining} 个"
                             },
-                            style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                            style = MaterialTheme.vikiType.t12,
                             color = c.textQuaternary,
                         )
                     }
@@ -365,7 +365,7 @@ private fun GoalCard(
             )
             Text(
                 "新词先记一遍卡，复习直接检查",
-                style = MaterialTheme.vikiType.b3,
+                style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 7.dp),
@@ -381,10 +381,10 @@ private fun WeekCard(stats: VikiStats?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
         VikiCard(contentPaddingV = 12.5.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f))
                 Text(
                     "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
-                    style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp),
+                    style = MaterialTheme.vikiType.t12,
                     color = c.textTertiary,
                 )
             }

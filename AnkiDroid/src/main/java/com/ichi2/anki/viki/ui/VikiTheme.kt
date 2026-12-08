@@ -247,40 +247,13 @@ data class VikiType(
     /** 底部导航：T6 16 / 700（选中再叠 800） */
     val nav: TextStyle = t16.copy(fontWeight = FontWeight.Bold),
 
-    // —— 旧命名（2026-12-08 冻结：值不再改动，逐页替换后删除）
-    /** H0 单词主字 52–62 / 800 */
-    val wordLarge: TextStyle = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 60.sp),
-    /** H1 页面大标题 40 / 800 */
-    val h1: TextStyle = TextStyle(fontSize = 40.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 44.sp),
-    /** H2 大数字 54 / 800 */
-    val h2: TextStyle = TextStyle(fontSize = 54.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 50.sp),
-    /** H3 卡标题 20.5 / 800 */
-    val h3: TextStyle = TextStyle(fontSize = 20.5.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 27.sp),
-    /** H4 分组标题 20 / 800 */
-    val h4: TextStyle = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp),
-    /** H5 正文强调 19 / 800 */
-    val h5: TextStyle = TextStyle(fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 27.sp),
-    /** B1 正文 16 */
-    val b1: TextStyle = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal, lineHeight = 23.sp),
-    /** B2 辅助 13.5 */
-    val b2: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
-    /** B3 微字 12 */
-    val b3: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 17.sp),
-    /** 按钮字 24 / 800 */
-    val button: TextStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp),
-    /** 胶囊字 13.5 / 700 */
-    val pill: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Bold, lineHeight = 18.sp),
-    /** 标签字 12 / 800 */
-    val tag: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 16.sp),
-    // —— 旧命名（其余页面仍在用）
-    val wordMedium: TextStyle = TextStyle(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp),
-    val pageTitle: TextStyle = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 34.sp),
-    val definition: TextStyle = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Medium, lineHeight = 30.sp),
-    val exampleEn: TextStyle = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Normal, lineHeight = 25.sp),
-    val exampleCn: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
-    val ipa: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal, fontFamily = FontFamily.Serif),
-    val caption: TextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Normal, lineHeight = 20.sp),
-    val ratingHint: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 16.sp),
+    // —— 派生（不是独立档位，只改字重 / 行高 / 字距）
+    /** 胶囊字：T7 13.5 / 700 */
+    val pill: TextStyle = t135.copy(fontWeight = FontWeight.Bold, lineHeight = 18.sp),
+    /** 标签字：T8 12 / 800 */
+    val tag: TextStyle = t12.copy(fontWeight = FontWeight.ExtraBold, lineHeight = 16.sp),
+    /** 主按钮字：T4 20 / 800，字距 .06rem */
+    val button: TextStyle = t20.copy(letterSpacing = 0.6.sp),
 )
 
 /** 间距与尺寸（§2 / §5）。1rem = 10dp。 */

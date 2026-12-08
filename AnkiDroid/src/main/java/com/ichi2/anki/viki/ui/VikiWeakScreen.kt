@@ -114,17 +114,17 @@ fun VikiWeakScreen(
 
         when {
             entries == null ->
-                Text("正在读取错题本…", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                Text("正在读取错题本…", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
             list.isEmpty() ->
                 VikiCard {
                     Text(
                         "错题本是空的",
-                        style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                         color = colors.textPrimary,
                     )
                     Text(
                         "小测里答错的词会自动到这里。拼写类题拼对 $gradLimit 次（每天算一次）就自动移出错题本。",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        style = MaterialTheme.vikiType.t16,
                         color = colors.textSecondary,
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -193,7 +193,7 @@ fun VikiWeakScreen(
                 if (picked.isNotEmpty()) {
                     Text(
                         "选择题型再练 ›",
-                        style = MaterialTheme.vikiType.b3,
+                        style = MaterialTheme.vikiType.t12,
                         color = colors.primary,
                         modifier =
                             Modifier
@@ -281,14 +281,14 @@ private fun WeakStatCell(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             value,
-            style = MaterialTheme.vikiType.h1.copy(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold),
+            style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.ExtraBold),
             color = colors.coralDark,
             maxLines = 1,
         )
         Spacer(Modifier.height(3.dp))
         Text(
             label,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+            style = MaterialTheme.vikiType.t16,
             color = colors.coral,
             maxLines = 1,
         )
@@ -320,7 +320,7 @@ private fun WeakRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.h4.copy(fontSize = 20.sp),
+                    style = MaterialTheme.vikiType.t20,
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -328,7 +328,7 @@ private fun WeakRow(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         entry.ipa,
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.textTertiary,
                         maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false),
@@ -338,7 +338,7 @@ private fun WeakRow(
             Spacer(Modifier.height(3.dp))
             Text(
                 listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textSecondary,
             )
         }
@@ -354,7 +354,7 @@ private fun WeakRow(
         ) {
             Text(
                 "还差 ${(gradLimit - entry.progress).coerceAtLeast(1)} 次",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
                 color = colors.coral,
                 maxLines = 1,
             )

@@ -401,7 +401,7 @@ internal fun VikiLookBackCard(
                 VikiQuitChip(onClick = onQuit)
             }
             Spacer(Modifier.weight(1f))
-            Text(progressLabel, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+            Text(progressLabel, style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
         }
         Column(
             modifier =
@@ -411,7 +411,7 @@ internal fun VikiLookBackCard(
                     .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(dims.space8),
         ) {
-            Text("刚才这题答错了，先看一遍再考一次", style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp), color = colors.textTertiary)
+            Text("刚才这题答错了，先看一遍再考一次", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
             VikiWordHead(
                 word = word,
                 ipa = "",
@@ -1119,7 +1119,7 @@ fun VikiQuizScreen(
                         .background(colors.accentGreen)
                         .padding(horizontal = dims.space16, vertical = dims.space8),
             ) {
-                Text("「$word」学会啦", style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = Color.White)
+                Text("「$word」学会啦", style = MaterialTheme.vikiType.t16, color = Color.White)
             }
         }
     }
@@ -1230,19 +1230,19 @@ private fun QuizChooser(
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
                         "共 $poolSize 个词",
-                        style = MaterialTheme.vikiType.h4,
+                        style = MaterialTheme.vikiType.t20,
                         color = colors.textPrimary,
                     )
                     Text(
                         " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 道题",
-                        style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                         modifier = Modifier.padding(bottom = 3.dp),
                     )
                 }
                 Text(
                     "抽到哪题算哪题，答对不涨星、答错会进错题本",
-                    style = MaterialTheme.vikiType.b3,
+                    style = MaterialTheme.vikiType.t12,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = 3.dp),
                 )
@@ -1259,7 +1259,7 @@ private fun QuizChooser(
                         QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
                         else -> "词书还没导入，先去词书页看看"
                     },
-                    style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
+                    style = MaterialTheme.vikiType.t135,
                     color = colors.textSecondary,
                 )
             }
@@ -1269,13 +1269,13 @@ private fun QuizChooser(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
                 "选题型",
-                style = MaterialTheme.vikiType.h4,
+                style = MaterialTheme.vikiType.t20,
                 color = colors.textPrimary,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 "已选 ${selected.size} 种",
-                style = MaterialTheme.vikiType.b2,
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textTertiary,
             )
         }
@@ -1305,14 +1305,14 @@ private fun QuizChooser(
                             Spacer(Modifier.height(7.dp))
                             Text(
                                 m.label,
-                                style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.ExtraBold),
+                                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                                 color = if (on) colors.primaryDark else colors.textPrimary,
                                 maxLines = 1,
                             )
                             Spacer(Modifier.height(2.dp))
                             Text(
                                 m.hintShort,
-                                style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp),
+                                style = MaterialTheme.vikiType.t12,
                                 color = colors.textTertiary,
                                 maxLines = 1,
                             )
@@ -1332,7 +1332,7 @@ private fun QuizChooser(
             } else {
                 "已选 ${selected.size} 种 · $quizCount 道 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
             },
-            style = MaterialTheme.vikiType.caption,
+            style = MaterialTheme.vikiType.t135,
             color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
@@ -1367,7 +1367,7 @@ private fun ScopeChip(
     ) {
         Text(
             label,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+            style = MaterialTheme.vikiType.t135,
             color = if (selected) Color.White else colors.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1407,7 +1407,7 @@ private fun WordbookScopeChip(
         ) {
             Text(
                 label,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = if (selected) Color.White else colors.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1424,7 +1424,7 @@ private fun WordbookScopeChip(
         ) {
             Text(
                 "▾",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                style = MaterialTheme.vikiType.t16,
                 color = if (selected) Color.White else colors.primary,
             )
         }
@@ -1617,7 +1617,7 @@ internal fun QuizRunner(
                         modifier = Modifier.weight(1f),
                     )
                     Spacer(Modifier.width(dims.space12))
-                    Text("${index + 1}/$total", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+                    Text("${index + 1}/$total", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
                 }
             }
 
@@ -1636,21 +1636,21 @@ internal fun QuizRunner(
                             QuizPane(speak = { speaker.speak(question.word, force = true) }) {
                                 Text(
                                     question.word,
-                                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
+                                    style = MaterialTheme.vikiType.t40,
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textTertiary,
                                     modifier = Modifier.fillMaxWidth(),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     "选出正确的中文意思",
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textSecondary,
                                     modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                     textAlign = TextAlign.Center,
@@ -1667,7 +1667,12 @@ internal fun QuizRunner(
                             }
                             Text(
                                 if (revealed) question.word else "点喇叭再听一遍",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
+                                style =
+                                if (revealed) {
+                                    MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
+                                } else {
+                                    MaterialTheme.vikiType.t135
+                                },
                                 color = if (revealed) colors.primary else colors.textSecondary,
                                 modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                 textAlign = TextAlign.Center,
@@ -1696,13 +1701,13 @@ internal fun QuizRunner(
                                                     .clip(RoundedCornerShape(dims.innerCorner))
                                                     .background(colors.primarySoft),
                                         ) {
-                                            Text("图片加载中…", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                                            Text("图片加载中…", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
                                         }
                                     }
                                 }
                                 Text(
                                     "看图，选出对应的英文单词",
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textSecondary,
                                     modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                     textAlign = TextAlign.Center,
@@ -1713,21 +1718,21 @@ internal fun QuizRunner(
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
                                 Text(
                                     question.cn,
-                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 30.sp),
+                                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 40.dp),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textTertiary,
                                     modifier = Modifier.fillMaxWidth(),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     "选出对应的英文单词",
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textSecondary,
                                     modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                     textAlign = TextAlign.Center,
@@ -1744,7 +1749,12 @@ internal fun QuizRunner(
                             }
                             Text(
                                 if (revealed) question.word else "点喇叭，把听到的单词写出来",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
+                                style =
+                                if (revealed) {
+                                    MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
+                                } else {
+                                    MaterialTheme.vikiType.t135
+                                },
                                 color = if (revealed) colors.primary else colors.textSecondary,
                                 modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                 textAlign = TextAlign.Center,
@@ -1754,14 +1764,14 @@ internal fun QuizRunner(
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
                                 Text(
                                     question.cn,
-                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
+                                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textTertiary,
                                     modifier = Modifier.fillMaxWidth(),
                                     textAlign = TextAlign.Center,
@@ -1772,7 +1782,7 @@ internal fun QuizRunner(
                                             .takeIf { it.size > 1 }
                                             ?.let { " · ${it.size} 个音节" }
                                             .orEmpty(),
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textSecondary,
                                     modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                     textAlign = TextAlign.Center,
@@ -1784,7 +1794,7 @@ internal fun QuizRunner(
                             QuizPane(speak = if (revealed) ({ speaker.speak(question.exampleFull.ifBlank { question.word }, force = true) }) else null) {
                                 Text(
                                     question.exampleBlank,
-                                    style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 24.sp),
+                                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
                                     textAlign = TextAlign.Center,
@@ -1792,14 +1802,14 @@ internal fun QuizRunner(
                                 if (revealed) {
                                     Text(
                                         question.exampleFull,
-                                        style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 19.sp),
+                                        style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                         color = colors.textSecondary,
                                         modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                         textAlign = TextAlign.Center,
                                     )
                                     Text(
                                         question.exampleCn,
-                                        style = MaterialTheme.vikiType.exampleCn,
+                                        style = MaterialTheme.vikiType.t135,
                                         color = colors.textTertiary,
                                         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                                         textAlign = TextAlign.Center,
@@ -1811,14 +1821,14 @@ internal fun QuizRunner(
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
                                 Text(
                                     question.cn,
-                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
+                                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     "听读音，按顺序点音节",
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textSecondary,
                                     modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                     textAlign = TextAlign.Center,
@@ -1829,21 +1839,21 @@ internal fun QuizRunner(
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
                                 Text(
                                     question.cn,
-                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
+                                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
                                     color = colors.textPrimary,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textTertiary,
                                     modifier = Modifier.fillMaxWidth(),
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
                                     "把打乱的字母点成正确的单词",
-                                    style = MaterialTheme.vikiType.caption,
+                                    style = MaterialTheme.vikiType.t135,
                                     color = colors.textSecondary,
                                     modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                     textAlign = TextAlign.Center,
@@ -1903,10 +1913,7 @@ internal fun QuizRunner(
                                     Text(
                                         letter,
                                         style =
-                                            MaterialTheme.vikiType.definition.copy(
-                                                fontSize = 24.sp,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
+                                            MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
                                         color = colors.textPrimary,
                                     )
                                 }
@@ -1936,10 +1943,7 @@ internal fun QuizRunner(
                                             Text(
                                                 letters[idx].toString(),
                                                 style =
-                                                    MaterialTheme.vikiType.definition.copy(
-                                                        fontSize = 24.sp,
-                                                        fontWeight = FontWeight.Bold,
-                                                    ),
+                                                    MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
                                                 color = if (used) colors.textTertiary else colors.textPrimary,
                                             )
                                         }
@@ -1960,7 +1964,7 @@ internal fun QuizRunner(
                                     diameter = 44.dp,
                                 )
                                 Spacer(Modifier.width(dims.space8))
-                                Text("听单词", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
+                                Text("听单词", style = MaterialTheme.vikiType.t135, color = colors.primary)
                             }
                             // 答案槽：一个音节一格，按顺序填
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
@@ -1984,10 +1988,7 @@ internal fun QuizRunner(
                                         Text(
                                             filledBlock,
                                             style =
-                                                MaterialTheme.vikiType.definition.copy(
-                                                    fontSize = 24.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                ),
+                                                MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
                                             color = colors.textPrimary,
                                         )
                                     }
@@ -2016,10 +2017,7 @@ internal fun QuizRunner(
                                                 Text(
                                                     choices[idx],
                                                     style =
-                                                        MaterialTheme.vikiType.definition.copy(
-                                                            fontSize = 20.sp,
-                                                            fontWeight = FontWeight.Bold,
-                                                        ),
+                                                        MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Bold),
                                                     color = if (used) colors.textTertiary else colors.textPrimary,
                                                 )
                                             }
@@ -2074,16 +2072,16 @@ internal fun QuizRunner(
                                             .clip(CircleShape)
                                             .background(colors.primarySoft),
                                 ) {
-                                    Text("${i + 1}", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
+                                    Text("${i + 1}", style = MaterialTheme.vikiType.t135, color = colors.primaryDark)
                                 }
                                 Spacer(Modifier.width(dims.space12))
                                 Text(
                                     option,
                                     style =
                                         if (isEnglishOptions) {
-                                            MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
+                                            MaterialTheme.vikiType.t24
                                         } else {
-                                            MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
+                                            MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
                                         },
                                     color = colors.textPrimary,
                                     modifier = Modifier.weight(1f),
@@ -2093,7 +2091,7 @@ internal fun QuizRunner(
                                     Spacer(Modifier.width(dims.space8))
                                     Text(
                                         if (isRight) "✓" else "✗",
-                                        style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
+                                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                         color = if (isRight) colors.accentGreen else colors.errorSoft,
                                     )
                                 }
@@ -2152,7 +2150,7 @@ internal fun QuizRunner(
                     if (right) {
                         Text(
                             if (held) "已停住 · 点按钮去下一题" else "点屏幕任意处停住",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                            style = MaterialTheme.vikiType.t135,
                             color = colors.textTertiary,
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = TextAlign.Center,
@@ -2302,10 +2300,7 @@ private fun SpellBoxes(
                                         Text(
                                             letter,
                                             style =
-                                                MaterialTheme.vikiType.definition.copy(
-                                                    fontSize = 28.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                ),
+                                                MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
                                             color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
                                         )
                                     }
@@ -2339,7 +2334,7 @@ private fun SpellBoxes(
                         } else {
                             Text(
                                 letter,
-                                style = MaterialTheme.vikiType.definition.copy(fontSize = 30.sp, fontWeight = FontWeight.Bold),
+                                style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
                                 color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
                             )
                         }
@@ -2416,7 +2411,7 @@ private fun RowScope.KeyCap(
     ) {
         Text(
             label,
-            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Bold),
             color = if (enabled) colors.textPrimary else colors.textTertiary,
         )
     }
@@ -2439,10 +2434,10 @@ private fun QuizResult(
     ) {
         Spacer(Modifier.height(dims.space24))
         VikiCard {
-            Text("小测完成", style = MaterialTheme.vikiType.pageTitle, color = colors.textPrimary)
+            Text("小测完成", style = MaterialTheme.vikiType.t30, color = colors.textPrimary)
             Text(
                 "答对 $correct / $total",
-                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
+                style = MaterialTheme.vikiType.t40,
                 color = colors.primary,
                 modifier = Modifier.padding(top = dims.space8),
             )
@@ -2453,7 +2448,7 @@ private fun QuizResult(
                     correct * 2 >= total -> "不错，再练一遍会更熟"
                     else -> "慢慢来，多练几次就好"
                 },
-                style = MaterialTheme.vikiType.exampleCn,
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textSecondary,
                 modifier = Modifier.padding(top = dims.space8),
             )
@@ -2462,18 +2457,18 @@ private fun QuizResult(
             VikiCard {
                 Text(
                     "这几题错了：",
-                    style = MaterialTheme.vikiType.exampleCn,
+                    style = MaterialTheme.vikiType.t135,
                     color = colors.textSecondary,
                 )
                 Text(
                     wrongWords.joinToString("、"),
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                    style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
                     color = colors.textPrimary,
                     modifier = Modifier.padding(top = dims.space8),
                 )
                 Text(
                     "已经记进错题本，下次学习会复习；拼写、听写或乱序拼词答对 2 次就自动移出",
-                    style = MaterialTheme.vikiType.caption,
+                    style = MaterialTheme.vikiType.t135,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = dims.space8),
                 )
@@ -2484,7 +2479,7 @@ private fun QuizResult(
         }
         Text(
             "小测也写复习计划：答对算复习过一次，答错的词会提前再考",
-            style = MaterialTheme.vikiType.caption,
+            style = MaterialTheme.vikiType.t135,
             color = colors.textTertiary,
         )
         VikiSecondaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)

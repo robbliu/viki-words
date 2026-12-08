@@ -140,12 +140,12 @@ fun VikiWordbooksScreen(
                 VikiCard {
                     Text(
                         "还没有词本",
-                        style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                         color = colors.textPrimary,
                     )
                     Text(
                         "先建一本（比如「我的词本」「易错形容词」）；以后学习卡上点 ☆ 就能选一本收进去，也能整批粘贴导入。",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        style = MaterialTheme.vikiType.t16,
                         color = colors.textSecondary,
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -286,18 +286,18 @@ private fun BookRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 book.name,
-                style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.SemiBold),
                 color = colors.textPrimary,
                 maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
             Text(
                 listOf(bookCountLabel(book.words.size), dayLabel(book.updatedAt)).filter { it.isNotBlank() }.joinToString(" · "),
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textTertiary,
             )
         }
-        Text("›", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp), color = colors.primary)
+        Text("›", style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal), color = colors.primary)
     }
 }
 
@@ -407,7 +407,7 @@ fun VikiWordbookDetailScreen(
         Spacer(Modifier.height(10.dp))
         Text(
             "粘贴导入：一行一个词，支持「单词 空格 中文」，导入后自动查音标与释义",
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+            style = MaterialTheme.vikiType.t135,
             color = colors.textTertiary,
             modifier = Modifier.padding(bottom = 12.dp),
         )
@@ -416,12 +416,12 @@ fun VikiWordbookDetailScreen(
             VikiCard {
                 Text(
                     "这本还是空的",
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                     color = colors.textPrimary,
                 )
                 Text(
                     "学习卡右上角点 ☆ 选这一本收词；或者点上面的「粘贴导入」，一行一个单词。",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.t16,
                     color = colors.textSecondary,
                     modifier = Modifier.padding(top = 4.dp),
                 )
@@ -502,7 +502,7 @@ fun VikiWordbookDetailScreen(
                 Column {
                     Text(
                         "一行一个。只收基础词库里的词，其它的会让你看到是哪几个没导进来。",
-                        style = MaterialTheme.vikiType.caption,
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                     )
                     OutlinedTextField(
@@ -541,26 +541,26 @@ fun VikiWordbookDetailScreen(
                 Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                     Text(
                         "成功 ${r.added} 个词" + if (r.already > 0) "，已经有 ${r.already} 个在这本里" else "",
-                        style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                        style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
                         color = colors.textPrimary,
                     )
                     if (r.failed.isEmpty()) {
                         Text(
                             "没有一个失败，全都在基础词库里。",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                            style = MaterialTheme.vikiType.t16,
                             color = colors.textSecondary,
                             modifier = Modifier.padding(top = dims.space8),
                         )
                     } else {
                         Text(
                             "失败 ${r.failed.size} 个，这些词不在基础词库里，没有导入：",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                            style = MaterialTheme.vikiType.t16,
                             color = colors.textSecondary,
                             modifier = Modifier.padding(top = dims.space8),
                         )
                         Text(
                             r.failed.joinToString("\n"),
-                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 19.sp),
+                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                             color = colors.textPrimary,
                             modifier = Modifier.padding(top = dims.space8),
                         )
@@ -598,7 +598,7 @@ private fun WordRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.word,
-                    style = MaterialTheme.vikiType.h4.copy(fontSize = 20.sp),
+                    style = MaterialTheme.vikiType.t20,
                     color = colors.textPrimary,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -606,7 +606,7 @@ private fun WordRow(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         ipa,
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                        style = MaterialTheme.vikiType.t135,
                         color = colors.textTertiary,
                         maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false),
@@ -616,7 +616,7 @@ private fun WordRow(
             Spacer(Modifier.height(3.dp))
             Text(
                 listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp),
+                style = MaterialTheme.vikiType.t135,
                 color = colors.textSecondary,
             )
             if (bookTitle.isNotBlank()) {
@@ -630,7 +630,7 @@ private fun WordRow(
                 ) {
                     Text(
                         if (imported) bookTitle else "$bookTitle · 未导入",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 12.5.sp),
+                        style = MaterialTheme.vikiType.t12,
                         color = if (imported) Color(0xFF3F6FA8) else colors.yellowDark,
                         maxLines = 1,
                     )
@@ -684,7 +684,7 @@ private fun WbActionPill(
         ) {
             Text(
                 text,
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Bold),
+                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
                 color =
                     when {
                         !enabled -> colors.textQuaternary
@@ -718,14 +718,14 @@ fun VikiWordbookPickDialog(
             Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 Text(
                     "「$word」",
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                    style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
                     color = colors.textPrimary,
                 )
                 Spacer(Modifier.height(dims.space8))
                 if (books.isEmpty()) {
                     Text(
                         "还没有词本。先去「词书 → 我的词本」建一本。",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        style = MaterialTheme.vikiType.t16,
                         color = colors.textSecondary,
                     )
                 } else {
@@ -742,7 +742,7 @@ fun VikiWordbookPickDialog(
                         ) {
                             Text(
                                 b.name,
-                                style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                                style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
                                 color = colors.textPrimary,
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -750,7 +750,7 @@ fun VikiWordbookPickDialog(
                             )
                             Text(
                                 if (inBook) "已收 · 点一下取消" else "${b.words.size} 词",
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                style = MaterialTheme.vikiType.t135,
                                 color = if (inBook) colors.primary else colors.textTertiary,
                             )
                         }
@@ -786,7 +786,7 @@ fun VikiWordbookPickerSheet(
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "选一本词本",
-                style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold),
+                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.ExtraBold),
                 color = colors.textPrimary,
                 modifier = Modifier.weight(1f),
             )
@@ -830,7 +830,7 @@ fun VikiWordbookPickerSheet(
             books.isEmpty() -> {
                 Text(
                     "还没有词本。先去「词书 → 我的词本」建一本。",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.t16,
                     color = colors.textSecondary,
                     modifier = Modifier.padding(vertical = 18.dp),
                 )
@@ -838,7 +838,7 @@ fun VikiWordbookPickerSheet(
             shown.isEmpty() -> {
                 Text(
                     "没找到「${query.trim()}」这个词本",
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.t16,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(vertical = 18.dp),
                 )
@@ -874,7 +874,7 @@ fun VikiWordbookPickerSheet(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     b.name,
-                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 19.sp),
+                                    style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                     color = colors.textPrimary,
                                     maxLines = 1,
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -882,7 +882,7 @@ fun VikiWordbookPickerSheet(
                                 Spacer(Modifier.height(2.dp))
                                 Text(
                                     if (isCurrent) "${bookCountLabel(b.words.size)} · 当前在用" else bookCountLabel(b.words.size),
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                    style = MaterialTheme.vikiType.t135,
                                     color = if (isCurrent) colors.primary else colors.textTertiary,
                                 )
                             }
@@ -938,7 +938,7 @@ private fun SheetPillButton(
                     .clickable(onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text, style = MaterialTheme.vikiType.button.copy(fontSize = 19.sp), color = textColor)
+            Text(text, style = MaterialTheme.vikiType.t18, color = textColor)
         }
     }
 }

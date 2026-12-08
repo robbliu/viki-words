@@ -272,7 +272,7 @@ fun VikiStudyScreen(
                         StudyPhase.QUIZ -> "${index + 1}/${quizPlan.size.coerceAtLeast(1)}"
                         else -> "${index + 1}/${batch.size.coerceAtLeast(1)}"
                     },
-                    style = MaterialTheme.vikiType.pill.copy(fontSize = 16.sp, fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                 )
             }
@@ -283,7 +283,7 @@ fun VikiStudyScreen(
                     StudyPhase.LOADING ->
                         Text(
                             "正在取今天的词…",
-                            style = MaterialTheme.vikiType.exampleCn,
+                            style = MaterialTheme.vikiType.t135,
                             color = colors.textSecondary,
                         )
 
@@ -334,7 +334,7 @@ fun VikiStudyScreen(
                         LaunchedEffect(Unit) { beginQuiz() }
                         Text(
                             "准备检查…",
-                            style = MaterialTheme.vikiType.exampleCn,
+                            style = MaterialTheme.vikiType.t135,
                             color = colors.textSecondary,
                         )
                     }
@@ -475,26 +475,26 @@ fun VikiStudyScreen(
                                         batch.isEmpty() -> "今天没有要学的词了"
                                         else -> "这一组过完啦"
                                     },
-                                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 30.sp),
+                                    style = MaterialTheme.vikiType.t30,
                                     color = colors.textPrimary,
                                 )
                                 if (batch.isNotEmpty()) {
                                     Text(
                                         "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），刚才检查对了 $correct 个" +
                                             if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
-                                        style = MaterialTheme.vikiType.exampleCn,
+                                        style = MaterialTheme.vikiType.t135,
                                         color = colors.textSecondary,
                                     )
                                     if (wrongWords.isNotEmpty()) {
                                         VikiCard {
                                             Text(
                                                 "错的已进错题本",
-                                                style = MaterialTheme.vikiType.caption,
+                                                style = MaterialTheme.vikiType.t135,
                                                 color = colors.textTertiary,
                                             )
                                             Text(
                                                 wrongWords.joinToString(" · "),
-                                                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                                                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                                 color = colors.textPrimary,
                                             )
                                         }
@@ -503,12 +503,12 @@ fun VikiStudyScreen(
                                         VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
                                             Text(
                                                 "拼对够了，已移出错题本",
-                                                style = MaterialTheme.vikiType.caption,
+                                                style = MaterialTheme.vikiType.t135,
                                                 color = colors.primaryDark,
                                             )
                                             Text(
                                                 graduatedWords.joinToString(" · "),
-                                                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                                                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                                 color = colors.textPrimary,
                                             )
                                         }
@@ -519,7 +519,7 @@ fun VikiStudyScreen(
                                             remaining > 0 -> "今天还剩 $remaining 个"
                                             else -> "今天的队列清空了"
                                         },
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp),
+                                        style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                         color = colors.textTertiary,
                                     )
                                 }
@@ -698,7 +698,7 @@ private fun LearnPanelV15(
                     ) {
                         Text(
                             "新词",
-                            style = MaterialTheme.vikiType.pill.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                             color = colors.green,
                         )
                     }
@@ -706,7 +706,7 @@ private fun LearnPanelV15(
                 }
                 Text(
                     "先看一遍卡，再检查",
-                    style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
+                    style = MaterialTheme.vikiType.t16,
                     color = colors.textSecondary,
                     modifier = Modifier.weight(1f),
                 )
@@ -758,7 +758,7 @@ private fun LearnPanelV15(
                                 // ---------------- 正面 ----------------
                                 Text(
                                     word.word,
-                                    style = MaterialTheme.vikiType.wordLarge.copy(fontSize = 56.sp, lineHeight = 62.sp),
+                                    style = MaterialTheme.vikiType.t56.copy(lineHeight = 62.sp),
                                     color = colors.textPrimary,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.fillMaxWidth(),
@@ -767,7 +767,7 @@ private fun LearnPanelV15(
                                     Spacer(Modifier.height(8.dp))
                                     Text(
                                         ipaText,
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp),
+                                        style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                         color = colors.textSecondary,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.fillMaxWidth(),
@@ -817,14 +817,14 @@ private fun LearnPanelV15(
                                     Spacer(Modifier.width(15.dp))
                                     Text(
                                         "听一听",
-                                        style = MaterialTheme.vikiType.b1.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+                                        style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
                                         color = colors.primary,
                                     )
                                 }
                                 Spacer(Modifier.height(26.dp))
                                 Text(
                                     "先自己想一想意思，再翻面",
-                                    style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
+                                    style = MaterialTheme.vikiType.t16,
                                     color = colors.textTertiary,
                                 )
                             } else {
@@ -856,7 +856,7 @@ private fun LearnPanelV15(
                                             Row(verticalAlignment = Alignment.Top) {
                                                 Text(
                                                     label,
-                                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                                                    style = MaterialTheme.vikiType.t16,
                                                     color = colors.textTertiary,
                                                     modifier = Modifier.width(50.dp).padding(top = 8.dp),
                                                 )
@@ -882,10 +882,7 @@ private fun LearnPanelV15(
                                                                 Text(
                                                                     item.en,
                                                                     style =
-                                                                        MaterialTheme.vikiType.caption.copy(
-                                                                            fontSize = 16.sp,
-                                                                            fontWeight = FontWeight.Bold,
-                                                                        ),
+                                                                        MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
                                                                     color = if (inLibrary) colors.primaryDark else colors.textPrimary,
                                                                     modifier =
                                                                         if (inLibrary) {
@@ -915,7 +912,7 @@ private fun LearnPanelV15(
                                                             if (item.cn.isNotBlank()) {
                                                                 Text(
                                                                     item.cn,
-                                                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 12.5.sp),
+                                                                    style = MaterialTheme.vikiType.t12,
                                                                     color = colors.textSecondary,
                                                                 )
                                                             }
@@ -934,18 +931,18 @@ private fun LearnPanelV15(
                                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                         Text(
                                             "例句",
-                                            style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp, fontWeight = FontWeight.ExtraBold),
+                                            style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                                             color = colors.textPrimary,
                                         )
                                         Text(
                                             " ${examples.size} 条 · 上下滑动",
-                                            style = MaterialTheme.vikiType.b1.copy(fontSize = 16.sp),
+                                            style = MaterialTheme.vikiType.t16,
                                             color = colors.textTertiary,
                                             modifier = Modifier.weight(1f),
                                         )
                                         Text(
                                             "点小喇叭读整句",
-                                            style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                            style = MaterialTheme.vikiType.t135,
                                             color = colors.textQuaternary,
                                         )
                                     }
@@ -970,7 +967,7 @@ private fun LearnPanelV15(
                                 Spacer(Modifier.height(14.dp))
                                 Text(
                                     "这一组还剩 $remainingInBatch 张 · 今天还剩 $remainingMinutes 分钟",
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                                    style = MaterialTheme.vikiType.t16,
                                     color = colors.textTertiary,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.fillMaxWidth(),
@@ -978,7 +975,7 @@ private fun LearnPanelV15(
                                 Spacer(Modifier.height(4.dp))
                                 Text(
                                     "记住了就点下面按钮",
-                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                                    style = MaterialTheme.vikiType.t16,
                                     color = colors.textQuaternary,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.fillMaxWidth(),
@@ -1150,7 +1147,7 @@ private fun LearnPanelLegacy(
             VikiCard {
                 var pickOpen by remember(word) { mutableStateOf(false) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                    Text(title, style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
                     Spacer(Modifier.weight(1f))
                     if (word.isNew) {
                         VikiTag("新词", VikiTone.Orange)
@@ -1185,7 +1182,7 @@ private fun LearnPanelLegacy(
                 Spacer(Modifier.height(dims.space12))
                 Text(
                     word.word,
-                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 52.sp, fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.vikiType.t56.copy(fontWeight = FontWeight.Bold),
                     color = colors.textPrimary,
                 )
                 val ipaText =
@@ -1194,7 +1191,7 @@ private fun LearnPanelLegacy(
                         word.ipaUs.takeIf { it.isNotBlank() }?.let { "美 $it" },
                     ).joinToString("  ")
                 if (ipaText.isNotBlank()) {
-                    Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp), color = colors.textSecondary)
+                    Text(ipaText, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal), color = colors.textSecondary)
                 }
                 // 音节：能拆才显示（Mon · day）；且包里必须有对应分片音频，缺音频就整行不显示
                 val chunkList = splitSyllableChunks(word.word, word.syllable)
@@ -1207,13 +1204,13 @@ private fun LearnPanelLegacy(
                     ) {
                         Text(
                             "音节",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                            style = MaterialTheme.vikiType.t16,
                             color = colors.textSecondary,
                         )
                         chunkList.forEachIndexed { idx, chunk ->
                             Text(
                                 chunk,
-                                style = MaterialTheme.vikiType.caption.copy(fontSize = 19.sp),
+                                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                 color = colors.primaryDark,
                                 modifier =
                                     Modifier
@@ -1239,7 +1236,7 @@ private fun LearnPanelLegacy(
                         Icon(VikiIcons.speaker, contentDescription = "读这个词", tint = colors.primaryDark, modifier = Modifier.size(24.dp))
                     }
                     if (!revealed) {
-                        Text("点下面按钮看意思", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                        Text("点下面按钮看意思", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
                     }
                 }
                 if (revealed) {
@@ -1247,7 +1244,7 @@ private fun LearnPanelLegacy(
                     if (word.pos.isNotBlank() || word.cn.isNotBlank()) {
                         Text(
                             listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString("  "),
-                            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 24.sp),
+                            style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                             color = colors.textPrimary,
                         )
                     }
@@ -1265,7 +1262,7 @@ private fun LearnPanelLegacy(
                                 Row(verticalAlignment = Alignment.Top) {
                                     Text(
                                         label,
-                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                                        style = MaterialTheme.vikiType.t16,
                                         color = colors.textSecondary,
                                         modifier = Modifier.width(52.dp).padding(top = 6.dp),
                                     )
@@ -1289,10 +1286,7 @@ private fun LearnPanelLegacy(
                                                     Text(
                                                         item.en,
                                                         style =
-                                                            MaterialTheme.vikiType.caption.copy(
-                                                                fontSize = 17.sp,
-                                                                fontWeight = FontWeight.Bold,
-                                                            ),
+                                                            MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold),
                                                         color = if (inLibrary) colors.primaryDark else colors.textPrimary,
                                                         modifier =
                                                             if (inLibrary) {
@@ -1322,7 +1316,7 @@ private fun LearnPanelLegacy(
                                                 if (item.cn.isNotBlank()) {
                                                     Text(
                                                         item.cn,
-                                                        style = MaterialTheme.vikiType.caption.copy(fontSize = 13.5.sp),
+                                                        style = MaterialTheme.vikiType.t135,
                                                         color = colors.textSecondary,
                                                     )
                                                 }
@@ -1361,13 +1355,13 @@ private fun LearnPanelLegacy(
                                     Column(Modifier.weight(1f)) {
                                         Text(
                                             en,
-                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 19.sp),
+                                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                                             color = colors.textPrimary,
                                         )
                                         if (cn.isNotBlank()) {
                                             Text(
                                                 cn,
-                                                style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 16.sp),
+                                                style = MaterialTheme.vikiType.t16,
                                                 color = colors.textSecondary,
                                             )
                                         }
@@ -1453,8 +1447,8 @@ private fun StudyBatchSideCard(
     val total = batchSize.coerceAtLeast(1)
     VikiCard(contentPaddingH = 16.dp, contentPaddingV = 14.dp) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("这一组", style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp), color = c.textPrimary, modifier = Modifier.weight(1f))
-            Text("$batchIndex / $total", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+            Text("这一组", style = MaterialTheme.vikiType.t18, color = c.textPrimary, modifier = Modifier.weight(1f))
+            Text("$batchIndex / $total", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
         }
         Box(
             Modifier
@@ -1473,8 +1467,8 @@ private fun StudyBatchSideCard(
             )
         }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("还剩 $remaining 张", style = MaterialTheme.vikiType.b3, color = c.textSecondary, modifier = Modifier.weight(1f))
-            Text("今天还剩 $remainingMinutes 分钟", style = MaterialTheme.vikiType.b3, color = c.textQuaternary)
+            Text("还剩 $remaining 张", style = MaterialTheme.vikiType.t12, color = c.textSecondary, modifier = Modifier.weight(1f))
+            Text("今天还剩 $remainingMinutes 分钟", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
         }
     }
 }
@@ -1496,12 +1490,12 @@ private fun StudyHowToSideCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(VikiIcons.pencil, contentDescription = null, tint = c.primaryDark, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(7.dp))
-            Text("新词怎么记", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.textPrimary)
+            Text("新词怎么记", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary)
         }
         Box(Modifier.fillMaxWidth().heightIn(min = 96.dp), contentAlignment = Alignment.Center) {
             Text(
                 "先自己想一想意思，再翻面",
-                style = MaterialTheme.vikiType.b1.copy(fontSize = 17.sp),
+                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,
             )
@@ -1527,6 +1521,6 @@ private fun MiniInfoChip(text: String) {
             .border(BorderStroke(MaterialTheme.vikiDimens.borderThin, c.outline), RoundedCornerShape(99.dp))
             .padding(horizontal = 11.dp, vertical = 5.dp),
     ) {
-        Text(text, style = MaterialTheme.vikiType.b3.copy(fontSize = 12.5.sp), color = c.textSecondary, maxLines = 1)
+        Text(text, style = MaterialTheme.vikiType.t12, color = c.textSecondary, maxLines = 1)
     }
 }

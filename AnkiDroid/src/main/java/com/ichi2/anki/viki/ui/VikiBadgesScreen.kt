@@ -87,8 +87,8 @@ fun VikiBadgesScreen(
                     Modifier.fillMaxWidth().padding(top = d.sectionGap),
                     verticalAlignment = Alignment.Bottom,
                 ) {
-                    Text(group, style = MaterialTheme.vikiType.h4, color = c.textPrimary, modifier = Modifier.weight(1f))
-                    Text("$got / ${badges.size}", style = MaterialTheme.vikiType.b3, color = c.textTertiary)
+                    Text(group, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f))
+                    Text("$got / ${badges.size}", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
                 }
                 badges.forEach { badge ->
                     BadgeRow(badge = badge, unlocked = badge.id in unlocked, stats = stats)
@@ -146,7 +146,7 @@ private fun BadgeRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         badge.title,
-                        style = MaterialTheme.vikiType.h5.copy(fontSize = 17.sp),
+                        style = MaterialTheme.vikiType.t18,
                         color = c.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -154,7 +154,7 @@ private fun BadgeRow(
                     )
                     Text(
                         TIER_LABEL[(badge.tier - 1).coerceIn(0, 2)],
-                        style = MaterialTheme.vikiType.b3.copy(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.8.sp),
+                        style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 0.8.sp),
                         color = Color(0xFFC9B4A2),
                         modifier = Modifier.padding(start = 6.dp),
                     )
@@ -171,7 +171,7 @@ private fun BadgeRow(
                     } else {
                         "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}"
                     },
-                    style = MaterialTheme.vikiType.b3,
+                    style = MaterialTheme.vikiType.t12,
                     color = c.textTertiary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -213,7 +213,7 @@ private fun BadgeRow(
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("已点亮", style = MaterialTheme.vikiType.tag.copy(fontSize = 12.sp), color = c.primaryDark)
+                    Text("已点亮", style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold), color = c.primaryDark)
                 }
             } else {
                 Text(
@@ -222,7 +222,7 @@ private fun BadgeRow(
                     } else {
                         "${current.coerceAtMost(badge.target)} / ${badge.target}"
                     },
-                    style = MaterialTheme.vikiType.pill.copy(fontSize = 12.5.sp),
+                    style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.Bold),
                     color = c.textQuaternary,
                 )
             }
