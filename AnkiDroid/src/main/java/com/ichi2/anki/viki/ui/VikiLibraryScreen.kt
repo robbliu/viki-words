@@ -193,7 +193,7 @@ fun VikiLibraryScreen(
                                                     if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
                                                 },
                                     ) {
-                                        VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 40.dp, iconSize = 26.dp)
+                                        VikiGlyphIcon(VikiEntryIcons.library, VikiTone.Blue, size = 40.dp)
                                         Column(
                                             Modifier.weight(1f).padding(start = 8.dp),
                                             verticalArrangement = Arrangement.spacedBy(1.5.dp),
@@ -634,7 +634,7 @@ private fun WeakFavSideColumn(
         onClick = { if (currentBook != null) onOpenWordbookDetail(currentBook.id) else onPickBook() },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            VikiStickerIcon(VikiIcons.fav, VikiTone.Blue, size = 44.dp, iconSize = 26.dp)
+            VikiGlyphIcon(VikiEntryIcons.library, VikiTone.Blue, size = 44.dp)
             Column(
                 Modifier.weight(1f).padding(start = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -750,4 +750,5 @@ private fun PlanLine(
         Text(value, style = MaterialTheme.vikiType.b2.copy(fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold), color = valueColor)
     }
 }
+
 

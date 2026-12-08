@@ -185,15 +185,15 @@ private val ENTRY_QUIZ_BG = Color(0xFFDCE0F9)
 private fun entryFill(c: VikiColors, light: Color): Color =
     if (c.background.luminance() < 0.5f) lerp(c.surface, light, 0.16f) else light
 
-/** 首页两格：贴纸圆图标 + 标题 + 54/800 大数字 + 约 N 分钟。 */
+/** 首页入口格：双色图标 + 标题 + 40/800 大数字 + 右下小字（2×2 四格共用一套规格）。 */
 @Composable
 private fun HomeEntryTile(
-    icon: ImageVector,
-    artRes: Int? = null,
+    glyph: VikiTabGlyph,
     tone: VikiTone,
     fill: Color? = null,
     title: String,
     count: Int,
+    unit: String = "个",
     hint: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
@@ -210,11 +210,7 @@ private fun HomeEntryTile(
         Column(Modifier.height(104.dp), verticalArrangement = Arrangement.SpaceBetween) {
             // 标题挪到图标右侧、与图标垂直居中，省掉一整行高度
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (artRes != null) {
-                    VikiArtIcon(artRes, size = 40.dp)
-                } else {
-                    VikiStickerIcon(icon, tone, size = 40.dp, iconSize = 26.dp)
-                }
+                VikiGlyphIcon(glyph, tone, size = 40.dp)
                 Text(
                     title,
                     style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp),
@@ -230,7 +226,7 @@ private fun HomeEntryTile(
                     color = tone.fgDark(),
                 )
                 Text(
-                    "个",
+                    unit,
                     style = MaterialTheme.vikiType.b1.copy(fontSize = 13.5.sp),
                     color = tone.fg(),
                     modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
@@ -408,80 +404,52 @@ private fun EntryTiles(
     val c = MaterialTheme.vikiColors
     val d = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = d.screenEdge),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        HomeEntryTile(
-            icon = VikiIcons.bookClosed,
-            artRes = R.drawable.viki_art_new_word,
-            tone = VikiTone.Green,
-            fill = entryFill(MaterialTheme.vikiColors, ENTRY_NEW_BG),
-            title = "只看新词",
-            count = stats?.dueNew ?: 0,
-            hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分钟",
-            modifier = Modifier.weight(1f),
-            onClick = { onStartStudy(StudyMode.NEW_FIRST) },
-        )
-        HomeEntryTile(
-            icon = VikiIcons.refresh,
-            artRes = R.drawable.viki_art_review,
-            tone = VikiTone.Yellow,
-            fill = entryFill(MaterialTheme.vikiColors, ENTRY_REVIEW_BG),
-            title = "今天到期",
-            count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
-            hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
-            modifier = Modifier.weight(1f),
-            onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
-        )
-    }
-    Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-        VikiCard(
-            tone = VikiTone.Purple,
-            fillOverride = entryFill(c, ENTRY_QUIZ_BG),
-            contentPaddingH = 16.dp,
-            contentPaddingV = 0.dp,
-            onClick = onOpenQuiz,
-        ) {
-            Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
-                VikiArtIcon(R.drawable.viki_art_quiz, size = 44.dp)
-                Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                    Text("随手练一练", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.purpleDark)
-                    Text(
-                        "${VikiQuizLevel.quizCount(ctx)} 道 · 不计时长",
-                        style = MaterialTheme.vikiType.b3,
-                        color = c.purple.copy(alpha = 0.8f),
-                    )
-                }
-                Icon(
-                    VikiIcons.chevron,
-                    contentDescription = null,
-                    tint = c.purple.copy(alpha = 0.55f),
-                    modifier = Modifier.size(24.dp),
-                )
-            }
+    val gap = 10.dp
+    Column(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            HomeEntryTile(
+                glyph = VikiEntryIcons.newWord,
+                tone = VikiTone.Green,
+                fill = entryFill(c, ENTRY_NEW_BG),
+                title = "只看新词",
+                count = stats?.dueNew ?: 0,
+                hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分钟",
+                modifier = Modifier.weight(1f),
+                onClick = { onStartStudy(StudyMode.NEW_FIRST) },
+            )
+            HomeEntryTile(
+                glyph = VikiEntryIcons.due,
+                tone = VikiTone.Orange,
+                fill = entryFill(c, ENTRY_REVIEW_BG),
+                title = "今天到期",
+                count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
+                hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
+                modifier = Modifier.weight(1f),
+                onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
+            )
         }
-    }
-    // 错题本（2026-12-08 从学习记录页搬到首页，接在随手练一练下面）
-    Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
-        VikiCard(tone = VikiTone.Coral, contentPaddingH = 16.dp, contentPaddingV = 0.dp, onClick = onOpenWeak) {
-            Row(Modifier.fillMaxWidth().height(72.dp), verticalAlignment = Alignment.CenterVertically) {
-                VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 44.dp, iconSize = 30.dp)
-                Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                    Text("错题本", style = MaterialTheme.vikiType.h5.copy(fontSize = 16.sp), color = c.coralDark)
-                    Text(
-                        if (weakCount > 0) "$weakCount 个词还在排队" else "还没有错题，继续保持",
-                        style = MaterialTheme.vikiType.b3,
-                        color = c.coral.copy(alpha = 0.8f),
-                    )
-                }
-                Icon(
-                    VikiIcons.chevron,
-                    contentDescription = null,
-                    tint = c.coral.copy(alpha = 0.55f),
-                    modifier = Modifier.size(24.dp),
-                )
-            }
+        Spacer(Modifier.height(gap))
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            HomeEntryTile(
+                glyph = VikiEntryIcons.quiz,
+                tone = VikiTone.Purple,
+                fill = entryFill(c, ENTRY_QUIZ_BG),
+                title = "随手练一练",
+                count = VikiQuizLevel.quizCount(ctx),
+                unit = "道",
+                hint = "不计时长",
+                modifier = Modifier.weight(1f),
+                onClick = onOpenQuiz,
+            )
+            HomeEntryTile(
+                glyph = VikiEntryIcons.wrong,
+                tone = VikiTone.Coral,
+                title = "错题本",
+                count = weakCount,
+                hint = if (weakCount > 0) "去看看 ›" else "继续保持",
+                modifier = Modifier.weight(1f),
+                onClick = onOpenWeak,
+            )
         }
     }
 }

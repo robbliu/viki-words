@@ -755,8 +755,32 @@ fun VikiTabIcon(
     }
 }
 
-/** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
+/**
+ * 首页入口 / 词本入口的双色图标（2026-12-08 用户选定「实心 + 深描边」）。
+ * 叠画顺序：fill 主色 → detail 白细节 → line 深描边。白细节必须在描边之下，否则边缘会被描边切掉。
+ */
 @Composable
+fun VikiGlyphIcon(
+    glyph: VikiTabGlyph,
+    tone: VikiTone,
+    modifier: Modifier = Modifier,
+    size: Dp = 40.dp,
+) {
+    val c = MaterialTheme.vikiColors
+    val fillColor = if (tone == VikiTone.Orange) c.primary else tone.fg()
+    val lineColor = if (tone == VikiTone.Orange) c.primaryDark else tone.fgDark()
+    Box(modifier.size(size)) {
+        Icon(glyph.fill, contentDescription = null, tint = fillColor, modifier = Modifier.fillMaxSize())
+        glyph.detail?.let {
+            Icon(it, contentDescription = null, tint = c.surface, modifier = Modifier.fillMaxSize())
+        }
+        glyph.line?.let {
+            Icon(it, contentDescription = null, tint = lineColor, modifier = Modifier.fillMaxSize())
+        }
+    }
+}
+
+/** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */@Composable
 fun VikiBottomBar(
     selected: VikiTab,
     onSelect: (VikiTab) -> Unit,

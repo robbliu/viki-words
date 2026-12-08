@@ -21,14 +21,14 @@ class VikiTabGlyph(
     val detail: ImageVector? = null,
 )
 
-private class TabPath(
+internal class TabPath(
     val d: String,
     val filled: Boolean = false,
     val stroke: Float = 0f,
     val evenOdd: Boolean = false,
 )
 
-private fun tabGlyph(name: String, paths: List<TabPath>): ImageVector {
+internal fun tabGlyph(name: String, paths: List<TabPath>): ImageVector {
     val builder =
         ImageVector.Builder(
             name = name,
@@ -150,3 +150,4 @@ object VikiTabIcons {
         )
     }
 }
+
