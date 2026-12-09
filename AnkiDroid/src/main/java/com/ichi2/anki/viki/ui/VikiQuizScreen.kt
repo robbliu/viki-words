@@ -174,7 +174,7 @@ internal fun spellPlainOf(word: String): String =
     word.filter { it.isLetter() }.lowercase()
 
 /**
- * 拼写题面掩码：逐位生成，字母是 `_`，撇号 / 连字符原样亮出来，空格留空位，
+ * 拼写题面掩码：逐位生成，字母是 `_`，撇号 / 连字符原样亮出来，空格渲染成一段明显空档，
  * 句点、逗号这类多余标点直接不出现在题面（用户只敲字母）。
  * `I'm fine.` → `_'_ ____`。
  */
@@ -2495,7 +2495,7 @@ private fun SpellBoxes(
                 }
             }
         } else {
-            // 掩码逐位：字母位给方框（用户敲的字母落在这几格），空格留一段空档，
+            // 掩码逐位：字母位给方框（用户敲的字母落在这几格），空格位留一段明显空档，
             // `-` / `'` 这类标点直接印在题面上——用户只敲字母（2026-12-09 用户定）
             var slot = 0
             Row(
@@ -2534,7 +2534,8 @@ private fun SpellBoxes(
                                 }
                             }
                         }
-                        ch == ' ' -> Spacer(Modifier.width(10.dp))
+                        // 空格位直接亮出来：留一段明显空档当词间隔，但不成格、不参与输入
+                        ch == ' ' -> Spacer(Modifier.width(22.dp))
                         else ->
                             Text(
                                 ch.toString(),
@@ -2552,7 +2553,7 @@ private fun SpellBoxes(
 /**
  * 自绘 QWERTY 键盘（FEATURE_SPEC §8.5）：拼写/听写一律不用系统输入法——
  * 系统联想、候选词、语音输入都由输入法 App 控制，应用层关不掉，换机即失效。
- * 只做小写字母，不给 Shift；底行只有退格（标点在题面预置，不用敲）。
+ * 只做小写字母，不给 Shift；退格挂在最后一行字母的末位（空格与标点都在题面预置，不用敲）。
  */
 @Composable
 private fun VikiKeyboard(
@@ -2569,10 +2570,16 @@ private fun VikiKeyboard(
             action()
         }
     }
+    // 三段行里只有字母，退格挂在最后一行字母的末位（不再单独占一整行）：
+    // 空格、- / ' 这类字符都由题面预置显示，用户只敲字母（2026-12-09 用户定）
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        listOf("qwertyuiop", "asdfghjkl", "zxcvbnm").forEach { row ->
+        val rows = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
+        rows.forEachIndexed { index, row ->
+            val last = index == rows.lastIndex
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                val pad = (10 - row.length) / 2f
+                // 末尾多一个退格后，左右留白都按「行里实际键数」重算，整行才不歪
+                val keys = row.length + if (last) 1 else 0
+                val pad = (10 - keys) / 2f
                 if (pad > 0f) Spacer(Modifier.weight(pad))
                 row.forEach { c ->
                     KeyCap(c.toString(), enabled) {
@@ -2583,12 +2590,9 @@ private fun VikiKeyboard(
                         }
                     }
                 }
+                if (last) KeyCap("⌫", enabled) { tap { onBackspace() } }
                 if (pad > 0f) Spacer(Modifier.weight(pad))
             }
-        }
-        // 底行只留退格：- / ' 这类标点由题面预置显示，用户只敲字母（2026-12-09 用户定）
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-            KeyCap("⌫", enabled, Modifier.weight(1f)) { tap { onBackspace() } }
         }
     }
 }
