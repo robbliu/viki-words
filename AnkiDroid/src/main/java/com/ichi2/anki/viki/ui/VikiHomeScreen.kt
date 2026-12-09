@@ -52,7 +52,8 @@ enum class VikiTab(
 ) {
     HOME("首页", VikiTabIcons.home),
     DECKS("词书", VikiTabIcons.book),
-    REPORT("报告", VikiTabIcons.chart),
+    // 2026-12-09 批 3（P1-4）：导航标签与页标题统一叫「记录」（页标题仍是「学习记录」），不再叫「报告」
+    REPORT("记录", VikiTabIcons.chart),
     SETTINGS("设置", VikiTabIcons.gear),
 }
 

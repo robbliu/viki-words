@@ -472,8 +472,10 @@ private fun BookCard(
                     )
                     Spacer(Modifier.width(8.dp))
                     when {
-                        inPlan -> VikiTag("当前", VikiTone.Orange)
-                        book.learned > 0 -> VikiTag("在学", VikiTone.Neutral)
+                        // 状态词只有两档（2026-12-09 批 3，P1-2）：「在学」= 勾进计划的；不在计划但学过 = 「学过」。
+                        // 旧稿「当前 / 在学」两套词会在一本书先后变两次，和页头「在学 N 本」也对不上。
+                        inPlan -> VikiTag("在学", VikiTone.Orange)
+                        book.learned > 0 -> VikiTag("学过", VikiTone.Neutral)
                         else -> VikiTag("未选", VikiTone.Neutral)
                     }
                 }
@@ -516,7 +518,9 @@ private fun BookCard(
                     modifier =
                         Modifier
                             .align(Alignment.BottomEnd)
-                            .offset(y = 8.dp)
+                            // 2026-12-09 批 3（P1-9）：往下压 20dp，让胶囊中心落在「点一下加入计划」那行，
+                            // 不再骑在进度条右端（原来 y = 8 时看着像进度条的一部分）
+                            .offset(y = 20.dp)
                             .requiredSize(56.dp)
                             .clickable(onClick = onOpenWords),
                 ) {

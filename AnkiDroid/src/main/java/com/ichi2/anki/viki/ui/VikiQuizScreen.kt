@@ -1243,8 +1243,9 @@ private fun QuizChooser(
     val ctx = LocalContext.current
     // 「我的词本」换本浮层（点 ▾ 或还没选过词本时点文本）
     var pickerOpen by remember { mutableStateOf(false) }
+    Column(modifier = Modifier.fillMaxSize()) {
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),
     ) {
         Spacer(Modifier.height(dims.space8))
@@ -1406,27 +1407,29 @@ private fun QuizChooser(
             }
         }
 
-        // 「约 M 分钟」走 VikiGoal 的统一口径（单题 20 秒，见 VIKI_ETA_SEC_QUIZ_Q），不再在本页另写常量
-        val quizCount = VikiQuizLevel.quizCount(ctx)
-        Text(
-            if (selected.isEmpty()) {
-                "至少选一种题型"
-            } else {
-                "已选 ${selected.size} 种 · $quizCount 道 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
-            },
-            style = MaterialTheme.vikiType.t135,
-            color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
+        Spacer(Modifier.height(dims.space16))
+    }
+    // 动作条贴底（2026-12-09 批 3，P1-5）：有底部动作条的页一律贴底，不跟着内容浮在半屏
+    val quizCount = VikiQuizLevel.quizCount(ctx)
+    Text(
+        if (selected.isEmpty()) {
+            "至少选一种题型"
+        } else {
+            "已选 ${selected.size} 种 · $quizCount 道 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
+        },
+        style = MaterialTheme.vikiType.t135,
+        color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 8.dp),
+        textAlign = TextAlign.Center,
+    )
+    Box(Modifier.fillMaxWidth()) {
+        VikiPrimaryButton(
+            text = "开始小测",
+            onClick = onStart,
+            enabled = poolSize > 0 && selected.isNotEmpty(),
         )
-        Box(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-            VikiPrimaryButton(
-                text = "开始小测",
-                onClick = onStart,
-                enabled = poolSize > 0 && selected.isNotEmpty(),
-            )
-        }
-        Spacer(Modifier.height(dims.space24))
+    }
+    Spacer(Modifier.height(dims.space8))
     }
 }
 

@@ -468,7 +468,8 @@ fun VikiWordbookDetailScreen(
                                 Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
                             }
                         }
-                        item { Spacer(Modifier.height(12.dp)) }
+                        // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
+                        item { Spacer(Modifier.height(26.dp)) }
                     }
                 }
             }

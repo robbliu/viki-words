@@ -794,11 +794,12 @@ private fun SettingRow(
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold), color = c.textPrimary)
                 if (summary.isNotEmpty()) {
+                    // 2026-12-09 批 3（P1-8）：说明允许折两行，不再单行截成「到期更多可以继续学，超额…」
                     Text(
                         summary,
                         style = MaterialTheme.vikiType.t12,
                         color = c.textTertiary,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -850,11 +851,12 @@ private fun SwitchSettingRow(
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold), color = c.textPrimary)
                 if (summary.isNotEmpty()) {
+                    // 2026-12-09 批 3（P1-8）：说明允许折两行，不再单行截成「到期更多可以继续学，超额…」
                     Text(
                         summary,
                         style = MaterialTheme.vikiType.t12,
                         color = c.textTertiary,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

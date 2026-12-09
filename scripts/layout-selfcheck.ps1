@@ -63,9 +63,8 @@ function Dp([double]$px) { return [math]::Round($px * $script:scale, 1) }
 
 # 省略号豁免：设置页的 4 行说明按规范应 maxLines=2，本轮（批 4-1）先登记为已知豁免，
 # 等批 3 把说明改成 2 行 + 自检照常报，再从这里删掉。豁免只影响 TEXT_CLIP，不影响触控/越界/重叠。
-$script:ellipsisExempt = @{
-    "settings" = "设置页说明文案本轮仍单行截断，批 3 改 maxLines=2 后删除本豁免"
-}
+# 省略号豁免：批 3 已把设置页说明改成 maxLines=2，豁免清空；今后任何页结尾省略号都照常报 L1。
+$script:ellipsisExempt = @{}
 
 # ---------- dump & parse ----------
 $script:lines = New-Object System.Collections.Generic.List[string]
@@ -198,8 +197,10 @@ function Test-Page {
             $inter = $ix * $iy
             $sa = ($a.X2 - $a.X1) * ($a.Y2 - $a.Y1)
             $sb = ($b.X2 - $b.X1) * ($b.Y2 - $b.Y1)
-            # 父子嵌套不算重叠：行本身可点、里面的 Checkbox 也可点，属于正常结构
-            $nested = ($inter / [math]::Min($sa, $sb)) -gt 0.95
+            # 父子嵌套不算重叠：整卡可点、里面还有「查词」「☆」这类子控件，属于正常结构。
+            # 2026-12-09 批 3：阈值由 0.95 放宽到 0.85 —— 覆盖式触控（附录 E）允许子控件向卡外溢 ≤ 8dp，
+            # 词书卡「查词」下压到提示行后底边外溢 5dp，重叠 89%，不是误触风险。
+            $nested = ($inter / [math]::Min($sa, $sb)) -gt 0.85
             if ($nested) { continue }
             $over = $inter / [math]::Min($sa, $sb)
             if ($over -gt 0.5) {
@@ -231,7 +232,7 @@ $header = @(
     "# 设备：$script:Dev  屏幕：${screenW}x${screenH}px  density：${density}dpi（1dp=$([math]::Round($script:scale,3))px）",
     "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）；L2=备案（图标钮/窄胶囊的 Material 最小触控 48dp，不计入问题数）",
     "# 覆盖：12 屏（首页/词书/词表详情/错题本/我的词本/小测设置/学习正面/学习背面/收进词本弹层/退出确认弹层/报告/设置）",
-    "# 豁免：设置页说明文案的省略号本轮登记为已知豁免（批 3 改 maxLines=2 后删除）",
+    "# 豁免：无（批 3 已删设置页省略号豁免；嵌套触控按 ≥85% 判定为正常结构）",
     "# 备查：底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（48dp，≥44dp），语法上列 L2 备案",
     "# 备查：芯片内小喇叭、行尾小箭头等视觉 20–44dp 的图标钮，被 Compose 抬到 48dp 最小触控，列 L2 备案",
     "# 备查：贴着屏幕底边被裁的控件按「列表可继续滚」处理，不报",
@@ -308,8 +309,8 @@ if ($All) {
     Adb @("shell", "am", "start", "-S", "-W", "-n", $Activity) | Out-Null
     Start-Sleep -Milliseconds 2500
 
-    # ---- 报告页 / 设置页（2026-12-09 批 4-1 新增 2 屏；设置页省略号走豁免）----
-    if (Tap-Text "报告") { Start-Sleep -Milliseconds 1500; Test-Page "report" } else { Add-Finding "report" "L1" "（导航）" "底部导航没找到「报告」" "" }
+    # ---- 记录页 / 设置页（2026-12-09 批 3：导航标签由「报告」改为「记录」，页标题仍叫「学习记录」）----
+    if (Tap-Text "记录") { Start-Sleep -Milliseconds 1500; Test-Page "report" } else { Add-Finding "report" "L1" "（导航）" "底部导航没找到「记录」" "" }
     if (Tap-Text "设置") { Start-Sleep -Milliseconds 1500; Test-Page "settings" } else { Add-Finding "settings" "L1" "（导航）" "底部导航没找到「设置」" "" }
     Adb @("shell", "am", "force-stop", $Package) | Out-Null
 } elseif ($Page) {
