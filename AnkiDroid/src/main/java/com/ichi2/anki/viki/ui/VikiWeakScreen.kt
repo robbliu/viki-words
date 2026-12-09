@@ -184,30 +184,15 @@ fun VikiWeakScreen(
                     }
                 }
 
-                // 设计稿：底部只留一个满宽主按钮；「选择题型」收成下面一行小字次入口
-                VikiPrimaryButton(
-                    text = "练这 ${picked.size} 个",
+                // §6.2.1：与「我的词本」同一组练习入口，共用 VikiPracticeActionBar（主次同高并排），
+                // 不再用「满宽主按钮 + 右下 t12 文字链」这一套自拼布局
+                VikiPracticeActionBar(
+                    primaryText = "练这 ${picked.size} 个",
+                    onPrimary = { onStartStudy(picked) },
+                    secondaryText = "选择题型再练",
+                    onSecondary = { onStartPractice(picked) },
                     enabled = picked.isNotEmpty(),
-                    onClick = { onStartStudy(picked) },
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                 )
-                if (picked.isNotEmpty()) {
-                    Text(
-                        "选择题型再练 ›",
-                        style = MaterialTheme.vikiType.t12,
-                        color = colors.primary,
-                        modifier =
-                            Modifier
-                                .align(Alignment.End)
-                                .combinedClickable(
-                                    onClick = { onStartPractice(picked) },
-                                // 版式自检 L0（23.2dp）：这行 t12 小字的点击区只包住文字本身。
-                                // 撑到 44dp 硬线；视觉仍是一行小字，只是手指更容易点中
-                                ).heightIn(min = 44.dp).padding(top = 10.dp, bottom = 4.dp),
-                    )
-                } else {
-                    Spacer(Modifier.height(4.dp))
-                }
             }
         }
     }

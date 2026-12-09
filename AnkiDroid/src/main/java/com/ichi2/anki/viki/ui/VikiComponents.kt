@@ -301,7 +301,46 @@ fun VikiSecondaryButton(
     }
 }
 
-/** 工具条里的小按钮（高 54）：一行要塞「练这 N 个」+「选择题型再练」。 */
+/**
+ * 页面底部的「练习入口条」（§6.2.1）：主按钮 + 次按钮并排，**两枚同高**（都取 primaryButtonHeight，
+ * 次按钮不再用 64dp 的默认档，否则底边会差 12dp 形成「长短腿」）。
+ *
+ * 错题本、我的词本这类「同一批词、两条练法」的页面必须用它，禁止各页自己拼「满宽主按钮 + 文字链」或
+ * 「主次按钮 weight 组合」——同一组操作只允许一种呈现（§10 第 14 条）。
+ */
+@Composable
+fun VikiPracticeActionBar(
+    primaryText: String,
+    onPrimary: () -> Unit,
+    secondaryText: String,
+    onSecondary: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
+    Row(
+        modifier.fillMaxWidth().padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        VikiPrimaryButton(
+            text = primaryText,
+            onClick = onPrimary,
+            enabled = enabled,
+            height = buttonHeight,
+            modifier = Modifier.weight(1.15f),
+        )
+        VikiSecondaryButton(
+            text = secondaryText,
+            onClick = onSecondary,
+            enabled = enabled,
+            height = buttonHeight,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+/** 工具条里的小按钮（高 54）：只许用在「页内工具条」场景（如词书详情的两格），不要当页面底部动作条用。 */
 @Composable
 fun VikiCompactButton(
     text: String,

@@ -473,24 +473,14 @@ fun VikiWordbookDetailScreen(
                 }
             }
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp),
-            ) {
-                VikiPrimaryButton(
-                    text = "练这 ${picked.size} 个",
-                    enabled = picked.isNotEmpty(),
-                    onClick = { onStartStudy(picked) },
-                    modifier = Modifier.weight(1.15f),
-                )
-                VikiSecondaryButton(
-                    text = "选择题型再练",
-                    enabled = picked.isNotEmpty(),
-                    onClick = { onStartPractice(picked) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            // §6.2.1：与「错题本」同一组练习入口，共用 VikiPracticeActionBar（主次同高 76dp 并排）
+            VikiPracticeActionBar(
+                primaryText = "练这 ${picked.size} 个",
+                onPrimary = { onStartStudy(picked) },
+                secondaryText = "选择题型再练",
+                onSecondary = { onStartPractice(picked) },
+                enabled = picked.isNotEmpty(),
+            )
         }
     }
 

@@ -91,6 +91,7 @@ function Get-UiNodes {
                 Desc     = [string]$n.'content-desc'
                 Cls      = [string]$n.class
                 Clickable= [string]$n.clickable -eq "true"
+                Scrollable = [string]$n.scrollable -eq "true"
                 X1       = [int]$Matches[1]; Y1 = [int]$Matches[2]
                 X2       = [int]$Matches[3]; Y2 = [int]$Matches[4]
             }
@@ -116,6 +117,9 @@ function Test-Page {
     }
     $script:pageCount++
     $clickables = @($nodes | Where-Object { $_.Clickable -and ($_.X2 - $_.X1) -gt 0 -and ($_.Y2 - $_.Y1) -gt 0 })
+    # 滚动容器（LazyColumn / RecyclerView）的底边才是「列表可视区」的真正边界；
+    # 底部动作条会被算进屏幕底边之内，只看 screenH 会把「被列表裁掉一半的卡片」误报成触控缺陷。
+    $scrollers = @($nodes | Where-Object { $_.Scrollable -and ($_.Y2 - $_.Y1) -gt 0 })
 
     # 1/2. 触控尺寸 & 越界
     foreach ($n in $nodes) {
@@ -130,6 +134,12 @@ function Test-Page {
             # 贴着「可视区底边」被裁的控件是「列表还能继续滚」，不是触控缺陷，跳过。
             # 可视区底边 = 屏幕底 - 底部导航（含系统手势条，约 84dp）
             if ($n.Y2 -ge ($screenH - 220)) { continue }
+            # 挂在滚动容器底边、下半截被裁掉的卡片同理：是「列表还能继续滚」，不是触控缺陷（留 8px 容差）。
+            $clipped = $false
+            foreach ($s in $scrollers) {
+                if ($n.X1 -ge ($s.X1 - 2) -and $n.X2 -le ($s.X2 + 2) -and $n.Y1 -ge ($s.Y1 - 2) -and $n.Y1 -lt $s.Y2 -and $n.Y2 -ge ($s.Y2 - 24)) { $clipped = $true; break }
+            }
+            if ($clipped) { continue }
             $minSide = [math]::Min((Dp $w), (Dp $h))
             if ($minSide -lt $TouchFailDp) {
                 Add-Finding $PageName "L0" $label ("触控区仅 {0}dp（硬失败线 {1}dp / 规范 {2}dp）" -f $minSide, $TouchFailDp, $TouchMinDp) $bounds
