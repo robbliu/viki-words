@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -88,22 +89,29 @@ internal fun VikiPinPad(
     }
 
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(horizontalArrangement = Arrangement.spacedBy(18.dp), modifier = Modifier.heightIn(min = 40.dp)) {
+        // 每个位固定成同宽同高的盒子并居中：圆点和数字共用一个中心，
+        // 否则圆点按 18dp 顶对齐、数字按 text 行高顶对齐，混排时高低差肉眼可见。
+        Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             repeat(length) { i ->
-                val typed = input.getOrNull(i)
-                if (typed == null) {
-                    Box(
-                        Modifier
-                            .size(dotSize)
-                            .clip(CircleShape)
-                            .background(colors.outline),
-                    )
-                } else {
-                    Text(
-                        typed.toString(),
-                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
-                        color = colors.textPrimary,
-                    )
+                Box(
+                    modifier = Modifier.width(30.dp).height(44.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val typed = input.getOrNull(i)
+                    if (typed == null) {
+                        Box(
+                            Modifier
+                                .size(dotSize)
+                                .clip(CircleShape)
+                                .background(colors.outline),
+                        )
+                    } else {
+                        Text(
+                            typed.toString(),
+                            style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold, lineHeight = 30.sp),
+                            color = colors.textPrimary,
+                        )
+                    }
                 }
             }
         }

@@ -69,6 +69,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -1637,6 +1638,23 @@ private val POS_CN =
 /** 把 `adj.` 这类缩写翻成「形容词」；认不出的原样返回 */
 internal fun posCn(pos: String): String = POS_CN[pos.trim().lowercase()] ?: pos
 
+/**
+ * 把「名词 银行」这类题面/选项拆成（词性徽标, 正文）。
+ * 选项文本是 meaningZh 拼出来的，词性在前；选项行里要用和卡片一致的黄徽标，
+ * 所以这里按已知中文词性前缀切一刀。切不出来返回 null（整段当正文）。
+ */
+internal fun splitPosBody(s: String): Pair<String, String>? {
+    val t = s.trim()
+    val pos =
+        POS_CN.values
+            .filter { t.startsWith("$it ") || t.startsWith("$it\u3000") }
+            .maxByOrNull { it.length }
+            ?: return null
+    val body = t.removePrefix(pos).trimStart(' ', '\u3000').trim()
+    if (body.isEmpty()) return null
+    return pos to body
+}
+
 /** `n.` / `vt.` 这类词性标记，出现在释义中间也要认 */
 private val POS_MARK_RE =
     Regex("(?i)(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|aux|phr)\\.\\s*")
@@ -1858,6 +1876,94 @@ internal fun VikiWordHead(
     }
 }
 
+/** 词性中文小徽标（浅黄底）。卡片里的释义、题目里的题面词性都用它，保证同一个样式 */
+@Composable
+internal fun VikiPosChip(
+    text: String,
+    compact: Boolean = true,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            Modifier
+                .heightIn(min = if (compact) 26.dp else 30.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(colors.yellowBg)
+                .padding(horizontal = if (compact) 7.dp else 8.dp, vertical = 2.dp),
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.ExtraBold),
+            color = colors.yellowDark,
+        )
+    }
+}
+
+/**
+ * 释义按「；」切段，每段各自带中文词性。
+ * 数据里一个词可能有好几种词性（farm = 「名词 农场，饲养场；动词 种田，经营农牧业」），
+ * 卡片背面是每种词性一个徽标一行正文，题目里也照这个来。
+ * 段落不以词性开头时（bank 的「；岸」）并回上一段。
+ */
+internal fun posSegments(s: String): List<Pair<String?, String>> {
+    val t = s.trim()
+    if (t.isEmpty()) return listOf(null to s)
+    val out = mutableListOf<Pair<String?, String>>()
+    for (raw in t.split('；', ';')) {
+        val seg = raw.trim()
+        if (seg.isEmpty()) continue
+        val sp = splitPosBody(seg)
+        if (sp == null && out.isNotEmpty()) {
+            val prev = out.removeAt(out.size - 1)
+            out += prev.first to "${prev.second}；$seg"
+        } else {
+            out += sp?.let { it.first to it.second } ?: (null to seg)
+        }
+    }
+    return out.ifEmpty { listOf(null to s) }
+}
+
+/** 各段正文用「；」拼回去（词性已经单独做徽标了） */
+internal fun cnJoinBody(segs: List<Pair<String?, String>>): String = segs.joinToString("；") { it.second }
+
+/**
+ * 一行「词性徽标（可多个）+ 释义正文」，和卡片背面的排法一致。
+ * 中文词性原来直接混在释义文本里，看着不像卡片那块色块，这里统一收口。
+ */
+@Composable
+internal fun VikiPosText(
+    text: String,
+    style: TextStyle,
+    color: Color = MaterialTheme.vikiColors.textPrimary,
+    centered: Boolean = false,
+    maxLines: Int = Int.MAX_VALUE,
+    modifier: Modifier = Modifier,
+) {
+    val segs = posSegments(text)
+    val chips = segs.mapNotNull { it.first }
+    Row(
+        modifier = modifier,
+        horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (chips.isNotEmpty()) {
+            chips.forEach { chip ->
+                VikiPosChip(chip)
+                Spacer(Modifier.width(6.dp))
+            }
+            Spacer(Modifier.width(2.dp))
+        }
+        Text(
+            cnJoinBody(segs),
+            style = style,
+            color = color,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
 /** 释义：按词性分行，词性做浅黄方徽标 */
 @Composable
 internal fun VikiSenseBlock(
@@ -1873,24 +1979,7 @@ internal fun VikiSenseBlock(
                 if (sense.pos.isNotBlank()) {
                     // 词性用中文显示（n. -> 名词）。原来是 26/30dp 的方徽标，中文词性有 2–4 个字，
                     // 改成固定高度 + 左右内边距，宽度跟着字数走，别把字挤出框（UI_SPEC 附录 P.7）
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .heightIn(min = if (compact) 26.dp else 30.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(colors.yellowBg)
-                                .padding(horizontal = if (compact) 7.dp else 8.dp, vertical = 2.dp),
-                    ) {
-                        Text(
-                            posCn(sense.pos),
-                            style =
-                                MaterialTheme.vikiType.t135.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                ),
-                            color = colors.yellowDark,
-                        )
-                    }
+                    VikiPosChip(posCn(sense.pos), compact)
                     Spacer(Modifier.width(if (compact) 8.dp else 10.dp))
                 }
                 Text(
@@ -2204,3 +2293,4 @@ internal fun VikiAutoJudgeHint(
         Text(text, style = MaterialTheme.vikiType.t16, color = c.textSecondary)
     }
 }
+

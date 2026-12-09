@@ -178,7 +178,7 @@ fun VikiWordbooksScreen(
             },
             confirmButton = {
                 VikiDialogPrimaryButton(
-                    text = "建",
+                    text = "确定",
                     onClick = {
                         VikiWordbook.create(ctx, nameInput)
                         creating = false

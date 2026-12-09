@@ -62,9 +62,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
@@ -167,8 +169,54 @@ internal data class QuizQuestion(
      * 例：`I'm fine.` → `_'_ ____`
      */
     val spellMask: String = "",
-)
+) {
+    /**
+     * 题面正文：把 `cn` 开头重复的词性摘掉。
+     * `cn` 走的是 meaningZh（「名词 星期一」），题面已单独给词性徽标，
+     * 不摘就会出现「徽标 名词 + 正文又写一遍名词」。
+     */
+    val cnBody: String
+        get() {
+            // 数据里 pos 可能空着、词性写在 cn 里（「v.加入…」），所以统一按中文词性前缀切
+            splitPosBody(cn)?.let { return it.second }
+            if (pos.isBlank() || !cn.startsWith(pos)) return cn
+            return cn.removePrefix(pos).trimStart(' ', '\u3000', '；', ';', '，', ',', '、').trim()
+        }
+}
 
+/**
+ * 题面中文：词性做成黄徽标（和学习卡背面同一套 VikiPosChip），正文不再重复写「名词」。
+ * 词性可能藏在 cn 里（数据里 `pos` 空、`cn` 写成「v.加入…」），也可能一词多词性。
+ * 题面是多行大字号，徽标单独一行居中放在正文上方，避免徽标浮在两行中间。
+ */
+@Composable
+private fun QuizCnTitle(
+    cn: String,
+    horizontalPad: Dp = 40.dp,
+    style: TextStyle = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
+) {
+    val segs = posSegments(cn)
+    val chips = segs.mapNotNull { it.first }
+    if (chips.isNotEmpty()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            chips.forEachIndexed { i, c ->
+                if (i > 0) Spacer(Modifier.width(6.dp))
+                VikiPosChip(c)
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+    }
+    Text(
+        cnJoinBody(segs),
+        style = style,
+        color = MaterialTheme.vikiColors.textPrimary,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPad),
+        textAlign = TextAlign.Center,
+    )
+}
 /** 拼写目标：只留字母、转小写（撇号 / 连字符 / 空格 / 句点都不参与比对） */
 internal fun spellPlainOf(word: String): String =
     word.filter { it.isLetter() }.lowercase()
@@ -1822,13 +1870,21 @@ internal fun QuizRunner(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
                                     textAlign = TextAlign.Center,
                                 )
-                                Text(
-                                    question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.t135,
-                                    color = colors.textTertiary,
-                                    modifier = Modifier.fillMaxWidth(),
-                                    textAlign = TextAlign.Center,
-                                )
+                                // 词性徽标：pos 字段可能空着、词性藏在 cn 里（「v.加入…」），一词多性也照切
+                                val posChips =
+                                    posSegments(question.cn).mapNotNull { it.first }
+                                        .ifEmpty { listOf(question.pos).filter { it.isNotBlank() } }
+                                if (posChips.isNotEmpty()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.Center,
+                                    ) {
+                                        posChips.forEachIndexed { i, c ->
+                                            if (i > 0) Spacer(Modifier.width(6.dp))
+                                            VikiPosChip(c)
+                                        }
+                                    }
+                                }
                                 Text(
                                     "选出正确的中文意思",
                                     style = MaterialTheme.vikiType.t135,
@@ -1897,20 +1953,7 @@ internal fun QuizRunner(
                         }
                         QuizMode.CN_EN -> {
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                Text(
-                                    question.cn,
-                                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
-                                    color = colors.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 40.dp),
-                                    textAlign = TextAlign.Center,
-                                )
-                                Text(
-                                    question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.t135,
-                                    color = colors.textTertiary,
-                                    modifier = Modifier.fillMaxWidth(),
-                                    textAlign = TextAlign.Center,
-                                )
+                                QuizCnTitle(question.cn, 40.dp)
                                 Text(
                                     "选出对应的英文单词",
                                     style = MaterialTheme.vikiType.t135,
@@ -1943,20 +1986,7 @@ internal fun QuizRunner(
                         }
                         QuizMode.SPELL -> {
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                Text(
-                                    question.cn,
-                                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
-                                    color = colors.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
-                                    textAlign = TextAlign.Center,
-                                )
-                                Text(
-                                    question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.t135,
-                                    color = colors.textTertiary,
-                                    modifier = Modifier.fillMaxWidth(),
-                                    textAlign = TextAlign.Center,
-                                )
+                                QuizCnTitle(question.cn, 44.dp)
                                 Text(
                                     // 只报字母位（标点已印在题面上，不算「要敲的字数」）
                                     "首字母 ${spellTarget.first()} · ${spellTarget.length} 个字母" +
@@ -2001,13 +2031,7 @@ internal fun QuizRunner(
                         }
                         QuizMode.SYLLABLE -> {
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                Text(
-                                    question.cn,
-                                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
-                                    color = colors.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
-                                    textAlign = TextAlign.Center,
-                                )
+                                QuizCnTitle(question.cn, 44.dp, MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal))
                                 Text(
                                     "听读音，按顺序点音节",
                                     style = MaterialTheme.vikiType.t135,
@@ -2019,20 +2043,7 @@ internal fun QuizRunner(
                         }
                         QuizMode.UNSCRAMBLE -> {
                             QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                Text(
-                                    question.cn,
-                                    style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
-                                    color = colors.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp),
-                                    textAlign = TextAlign.Center,
-                                )
-                                Text(
-                                    question.pos.ifBlank { " " },
-                                    style = MaterialTheme.vikiType.t135,
-                                    color = colors.textTertiary,
-                                    modifier = Modifier.fillMaxWidth(),
-                                    textAlign = TextAlign.Center,
-                                )
+                                QuizCnTitle(question.cn, 44.dp)
                                 Text(
                                     "把打乱的字母点成正确的单词",
                                     style = MaterialTheme.vikiType.t135,
@@ -2259,15 +2270,17 @@ internal fun QuizRunner(
                                     Text("${i + 1}", style = MaterialTheme.vikiType.t135, color = colors.primaryDark)
                                 }
                                 Spacer(Modifier.width(dims.space12))
-                                Text(
-                                    option,
-                                    style =
-                                        if (isEnglishOptions) {
-                                            MaterialTheme.vikiType.t24
-                                        } else {
-                                            MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
-                                        },
-                                    color = colors.textPrimary,
+                                // 中文选项沿用卡片那套黄徽标：把「名词 银行」拆成徽标 + 正文
+                                val optStyle =
+                                    if (isEnglishOptions) {
+                                        MaterialTheme.vikiType.t24
+                                    } else {
+                                        MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
+                                    }
+                                VikiPosText(
+                                    text = option,
+                                    style = optStyle,
+                                    maxLines = 3,
                                     modifier = Modifier.weight(1f),
                                 )
                                 // 不写提示语，直接把对错打在选项右侧（勾/叉）
@@ -2716,3 +2729,7 @@ private suspend fun buildQuizSummary(
 
 /** 复读时长估算：内置音频约 0.6~1.2s，按字符数给一个够用的窗口，读完再起倒计时 */
 private fun estimateSpeechMs(text: String): Long = (520L + text.length * 78L).coerceIn(600L, 3000L)
+
+
+
+

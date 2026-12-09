@@ -9,6 +9,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -83,6 +85,7 @@ private fun unitLabel(
  *
  * @param onStartStudy 带上本册（或当前单元 / 搜索命中的）词进学习会话
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VikiBookWordsScreen(
     book: VikiBook,
@@ -290,16 +293,21 @@ fun VikiBookWordsScreen(
                                         Modifier
                                             .size(56.dp)
                                             .clip(CircleShape)
-                                            .clickable {
-                                                if (saved) {
-                                                    pickFor = word
-                                                } else {
-                                                    scope.launch {
-                                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
-                                                        reloadWordbooks()
+                                            // 点＝快速收藏（进默认词本）；长按＝选词本（没收藏也能长按，
+                                            // 不用先点亮星标才能切本 —— 2026-12-10 用户反馈）
+                                            .combinedClickable(
+                                                onClick = {
+                                                    if (saved) {
+                                                        pickFor = word
+                                                    } else {
+                                                        scope.launch {
+                                                            withContext(Dispatchers.IO) { quickCollect(ctx, word) }
+                                                            reloadWordbooks()
+                                                        }
                                                     }
-                                                }
-                                            },
+                                                },
+                                                onLongClick = { pickFor = word },
+                                            ),
                                 ) {
                                     Icon(
                                         if (saved) VikiIcons.starFilled else VikiIcons.star,
