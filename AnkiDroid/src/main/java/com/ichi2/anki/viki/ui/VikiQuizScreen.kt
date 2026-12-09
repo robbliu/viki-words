@@ -1646,6 +1646,8 @@ internal fun QuizRunner(
     // 2026-12-09 用户定：键盘只留字母，- / ' 这类标点由题面预置展示，用户只敲字母、不分大小写。
     // spellPlain = 只含字母的小写目标串（判对用）；spellMask = 题面逐位掩码（字母位 '_'，空格与标点原样）。
     val spellTarget = question.spellPlain.ifBlank { spellPlainOf(question.word) }
+    // 题面大小写：判对不分大小写，但格子里要按原词的写法显示（输入小写、答案是大写就自动抬高）
+    val spellUpper = question.word.filter { it.isLetter() }.map { it.isUpperCase() }
     val spellMask = question.spellMask.ifBlank { spellMaskOf(question.word) }
     val spellTypedTarget = if (spellHintFirst) spellTarget.drop(1) else spellTarget
 
@@ -2048,6 +2050,7 @@ internal fun QuizRunner(
                         SpellBoxes(
                             target = spellTarget,
                             mask = spellMask,
+                            upperAt = spellUpper,
                             syllable = question.syllable,
                             value = spelled,
                             enabled = !judged,
@@ -2401,6 +2404,8 @@ private fun SpellBoxes(
     target: String,
     /** 题面逐位掩码：字母位 '_'，空格留空位，- / ' 等标点原样展示（用户不用敲） */
     mask: String,
+    /** 逐位「答案这一格是不是大写」（判对不分大小写，显示跟原词走） */
+    upperAt: List<Boolean> = emptyList(),
     syllable: String,
     value: String,
     enabled: Boolean,
@@ -2421,6 +2426,12 @@ private fun SpellBoxes(
         if (givenFirst && slot == 0) return false
         return slot == value.length + (if (givenFirst) 1 else 0)
     }
+
+    /** 小写输入在「答案是大写」的格子里自动抬高显示 */
+    fun shownAt(
+        slot: Int,
+        raw: String,
+    ): String = if (raw.isNotEmpty() && upperAt.getOrElse(slot) { false }) raw.uppercase() else raw
 
     val colors = MaterialTheme.vikiColors
     val chunks = syllableChunks(target, syllable)
@@ -2461,7 +2472,7 @@ private fun SpellBoxes(
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                             chunk.indices.forEach { j ->
                                 val i = start + j
-                                val letter = letterAt(i)
+                                val letter = shownAt(i, letterAt(i))
                                 val isCurrent = isCurrentAt(i)
                                 Box(
                                     contentAlignment = Alignment.Center,
@@ -2507,7 +2518,7 @@ private fun SpellBoxes(
                     when {
                         ch == '_' -> {
                             val s = slot++
-                            val letter = letterAt(s)
+                            val letter = shownAt(s, letterAt(s))
                             val isCurrent = isCurrentAt(s)
                             Box(
                                 contentAlignment = Alignment.Center,
