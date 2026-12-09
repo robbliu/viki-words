@@ -166,7 +166,8 @@ fun VikiLibraryScreen(
                                 ) {
                                     // 两卡必须同高：左卡内层也钉 min 56，右卡要为 56dp 换本触控留高
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
-                                        VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 40.dp, iconSize = 26.dp)
+                                        // 与首页「错题本」入口同一套新图标（VikiEntryIcons），不再用旧的 VikiIcons.wrong
+                                        VikiGlyphIcon(VikiEntryIcons.wrong, VikiTone.Coral, size = 40.dp)
                                         Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
                                             Text("错题本", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.coralDark)
                                             Text(
@@ -427,25 +428,31 @@ private fun BookCard(
     VikiCard(
         selected = inPlan,
         contentPaddingH = 17.dp,
-        contentPaddingV = 11.dp,
+        contentPaddingV = 7.dp,
         onClick = clickable,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(
-                Modifier
-                    .padding(top = 2.dp)
-                    .width(11.dp)
-                    .height(54.dp)
-                    .clip(RoundedCornerShape(99.dp))
-                    .background(
-                        if (inPlan) {
-                            Brush.verticalGradient(listOf(c.primaryLight, c.primary))
-                        } else {
-                            Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
-                        },
-                    ),
-            )
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // 书脊作为覆盖层：高度 = 卡片内容区高度，上下各留 contentPaddingV，视觉上通到底
+        Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.matchParentSize()) {
+                Box(
+                    Modifier
+                        .align(Alignment.CenterStart)
+                        .width(11.dp)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(99.dp))
+                        .background(
+                            if (inPlan) {
+                                Brush.verticalGradient(listOf(c.primaryLight, c.primary))
+                            } else {
+                                Brush.verticalGradient(listOf(c.neutralMid, c.neutralMid))
+                            },
+                        ),
+                )
+            }
+            Column(
+                Modifier.fillMaxWidth().padding(start = 23.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         book.title,
@@ -471,59 +478,64 @@ private fun BookCard(
                     style = MaterialTheme.vikiType.t135,
                     color = c.textTertiary,
                 )
-                BookProgress(
-                    progress = if (book.imported) book.progress else 0f,
-                    highlight = inPlan,
-                    modifier = Modifier.padding(top = 1.dp),
-                )
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        when {
-                            !book.imported -> "点一下看怎么导入"
-                            inPlan -> "再点一下取消勾选"
-                            else -> "点一下加入计划"
-                        },
-                        style = MaterialTheme.vikiType.t12,
-                        color = if (inPlan) c.primaryDark else c.textQuaternary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    if (book.imported) {
-                        // 附录 D.1：外层 56dp 可点，内层 34dp 视觉胶囊，避免单行文字被 56dp 撑出空白
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier =
-                                Modifier
-                                    .offset(x = 9.dp)
-                                    .heightIn(min = 56.dp)
-                                    .widthIn(min = 56.dp)
-                                    .clickable(onClick = onOpenWords),
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier =
-                                    Modifier
-                                        .height(34.dp)
-                                        .clip(RoundedCornerShape(99.dp))
-                                        .border(
-                                            width = 1.4.dp,
-                                            color = if (inPlan) c.primary.copy(alpha = 0.55f) else c.outline,
-                                            shape = RoundedCornerShape(99.dp),
-                                        )
-                                        .padding(horizontal = 12.dp),
-                            ) {
-                                Text(
-                                    "查词",
-                                    style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
-                                    color = if (inPlan) c.primaryDark else c.textSecondary,
+                // 进度条 + 提示文字 两行；「查词」做成右下悬浮层，56dp 触控不吃布局高度
+                Row(Modifier.fillMaxWidth()) {
+                    Column(
+                        Modifier.weight(1f).padding(end = if (book.imported) 52.dp else 0.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        BookProgress(
+                            progress = if (book.imported) book.progress else 0f,
+                            highlight = inPlan,
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                        Text(
+                            when {
+                                !book.imported -> "点一下看怎么导入"
+                                inPlan -> "再点一下取消勾选"
+                                else -> "点一下加入计划"
+                            },
+                            style = MaterialTheme.vikiType.t12,
+                            color = if (inPlan) c.primaryDark else c.textQuaternary,
+                        )
+                    }
+                }
+            }
+            if (book.imported) {
+                // 附录 D.1：外层 56dp 可点，内层 32dp 视觉胶囊，垂直压住「进度条 + 提示」两行中心
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(y = 8.dp)
+                            .requiredSize(56.dp)
+                            .clickable(onClick = onOpenWords),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier =
+                            Modifier
+                                .height(32.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                                .border(
+                                    width = 1.4.dp,
+                                    color = if (inPlan) c.primary.copy(alpha = 0.55f) else c.outline,
+                                    shape = RoundedCornerShape(99.dp),
                                 )
-                                Icon(
-                                    VikiIcons.chevron,
-                                    contentDescription = null,
-                                    tint = if (inPlan) c.primaryDark else c.textSecondary,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                            }
-                        }
+                                .padding(horizontal = 11.dp),
+                    ) {
+                        Text(
+                            "查词",
+                            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                            color = if (inPlan) c.primaryDark else c.textSecondary,
+                        )
+                        Icon(
+                            VikiIcons.chevron,
+                            contentDescription = null,
+                            tint = if (inPlan) c.primaryDark else c.textSecondary,
+                            modifier = Modifier.size(15.dp),
+                        )
                     }
                 }
             }
@@ -628,7 +640,7 @@ private fun WeakFavSideColumn(
     val currentBook = wordbooks.firstOrNull { it.id == currentBookId }
     VikiCard(tone = VikiTone.Coral, contentPaddingH = 16.dp, contentPaddingV = 15.dp, onClick = onOpenWeak) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            VikiStickerIcon(VikiIcons.wrong, VikiTone.Coral, size = 44.dp, iconSize = 26.dp)
+            VikiGlyphIcon(VikiEntryIcons.wrong, VikiTone.Coral, size = 44.dp)
             Column(
                 Modifier.weight(1f).padding(start = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),

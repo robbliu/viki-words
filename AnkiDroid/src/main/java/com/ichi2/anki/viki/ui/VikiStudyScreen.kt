@@ -865,22 +865,27 @@ private fun LearnPanelV15(
                     color = colors.textSecondary,
                     modifier = Modifier.weight(1f),
                 )
+                // 附录 D.1：外层 56dp 兜点击区，内层 46dp 视觉圆不动（规范 §9.3 的星标钮尺寸）
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier =
-                        Modifier
-                            .size(46.dp)
-                            .clip(CircleShape)
-                            .background(colors.surface)
-                            .border(BorderStroke(dims.borderThin, colors.outline), CircleShape)
-                            .clickable { pickOpen = true },
+                    modifier = Modifier.size(56.dp).clickable { pickOpen = true },
                 ) {
-                    Icon(
-                        if (inBook) VikiIcons.starFilled else VikiIcons.star,
-                        contentDescription = if (inBook) "已收进词本" else "收进词本",
-                        tint = if (inBook) colors.primary else colors.textTertiary,
-                        modifier = Modifier.size(22.dp),
-                    )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(46.dp)
+                                .clip(CircleShape)
+                                .background(colors.surface)
+                                .border(BorderStroke(dims.borderThin, colors.outline), CircleShape),
+                    ) {
+                        Icon(
+                            if (inBook) VikiIcons.starFilled else VikiIcons.star,
+                            contentDescription = if (inBook) "已收进词本" else "收进词本",
+                            tint = if (inBook) colors.primary else colors.textTertiary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
                 }
             }
             if (pickOpen) {
@@ -944,29 +949,35 @@ private fun LearnPanelV15(
                                 Spacer(Modifier.height(40.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）
-                                    Box(Modifier.size(53.dp + 4.dp)) {
-                                        Box(
-                                            Modifier
-                                                .size(53.dp)
-                                                .offset(y = 4.dp)
-                                                .clip(CircleShape)
-                                                .background(colors.primaryDark.copy(alpha = 0.55f)),
-                                        )
-                                        Box(
-                                            contentAlignment = Alignment.Center,
-                                            modifier =
+                                    // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）；
+                                    // 附录 D.1：外层 56dp 兜点击区，内层视觉 53dp + 4dp 厚底不动
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier.size(57.dp).clickable(onClick = onSpeak),
+                                    ) {
+                                        Box(Modifier.size(53.dp + 4.dp)) {
+                                            Box(
                                                 Modifier
                                                     .size(53.dp)
+                                                    .offset(y = 4.dp)
                                                     .clip(CircleShape)
-                                                    .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)))
-                                                    .clickable(onClick = onSpeak),
-                                        ) {
-                                            Icon(
-                                                VikiIcons.speaker,
-                                                contentDescription = "读这个词",
-                                                tint = Color.White,
-                                                modifier = Modifier.size(26.dp),
+                                                    .background(colors.primaryDark.copy(alpha = 0.55f)),
                                             )
+                                            Box(
+                                                contentAlignment = Alignment.Center,
+                                                modifier =
+                                                    Modifier
+                                                        .size(53.dp)
+                                                        .clip(CircleShape)
+                                                        .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary))),
+                                            ) {
+                                                Icon(
+                                                    VikiIcons.speaker,
+                                                    contentDescription = "读这个词",
+                                                    tint = Color.White,
+                                                    modifier = Modifier.size(26.dp),
+                                                )
+                                            }
                                         }
                                     }
                                     Spacer(Modifier.width(15.dp))
