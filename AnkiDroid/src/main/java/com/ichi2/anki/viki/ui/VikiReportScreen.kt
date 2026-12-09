@@ -158,7 +158,7 @@ fun VikiReportScreen(
                             val known = stats?.todayNewKnown ?: 0
                             val written = stats?.todayNewWritten ?: 0
                             Text(
-                                "今日新词里：认出 $known 个 · 会写 $written 个",
+                                "今日新词里：认出 $known 个词 · 会写 $written 个词",
                                 style = MaterialTheme.vikiType.t12,
                                 color = c.textQuaternary,
                                 modifier = Modifier.padding(top = 8.dp),
@@ -166,11 +166,11 @@ fun VikiReportScreen(
                         }
                         VikiHairLine(Modifier.padding(top = 12.dp, bottom = 10.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            BandCell("学了 $groups 组", "$answered 张卡", c.textPrimary, Modifier.weight(1f))
-                            BandCell("平均每张", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
-                            BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个", c.coral, Modifier.weight(1f))
-                            // 2026-12-08：原「新点亮 N 枚」是终身累计、与日期无关，改为当日「答对 N 个」
-                            BandCell("答对", "$correct 个", c.green, Modifier.weight(1f))
+                            BandCell("学了 $groups 组", "答了 $answered 题", c.textPrimary, Modifier.weight(1f))
+                            BandCell("平均每题", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
+                            BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个词", c.coral, Modifier.weight(1f))
+                            // 2026-12-08：原「新点亮 N 枚」是终身累计、与日期无关，改为当日「答对 N 个词」
+                            BandCell("答对", "$correct 个词", c.green, Modifier.weight(1f))
                         }
                     }
                 }

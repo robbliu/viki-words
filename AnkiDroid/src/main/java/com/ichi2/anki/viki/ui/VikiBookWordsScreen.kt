@@ -148,7 +148,7 @@ fun VikiBookWordsScreen(
             title = book.title,
             onBack = onBack,
             // 2026-12-07 统一：副标统一走页头的 B2 13.5 + text-2（原来单独一行 15sp，档位表里没有 15）
-            subtitle = "${all.size} 个词 · 已学 ${book.learned} 个",
+            subtitle = "${all.size} 个词 · 已学 ${book.learned} 个词",
         )
         Spacer(Modifier.height(dims.cardGap))
         VikiSearchField(
@@ -199,7 +199,7 @@ fun VikiBookWordsScreen(
             }
             Box(Modifier.weight(1f).height(58.dp)) {
                 VikiCompactButton(
-                    text = if (query.isBlank() && unit == null) "练这本 ${all.size} 个" else "练这 ${hits.size} 个",
+                    text = if (query.isBlank() && unit == null) "练这本 ${all.size} 个词" else "练这 ${hits.size} 个词",
                     onClick = { onStartStudy(hits.map { it.word }) },
                     enabled = hits.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),

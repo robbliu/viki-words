@@ -63,7 +63,7 @@
         <item>20 个</item>
     </string-array>
     <string name="viki_quiz_count_title">小测一次几题</string>
-    <string name="viki_quiz_count_summary">小测从词库里抽多少道题，5–30 题</string>
+    <string name="viki_quiz_count_summary">小测从词库里抽多少题，5–30 题</string>
     <string-array name="viki_quiz_count_entries">
         <item>5 题</item>
         <item>10 题</item>

@@ -328,7 +328,7 @@ private fun GoalCard(
                         )
                         Text(
                             if (plan.empty) {
-                                "去小测练 10 道，或者看看错题本"
+                                "去小测练 10 题，或者看看错题本"
                             } else {
                                 "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
                             },
@@ -351,9 +351,9 @@ private fun GoalCard(
                             when {
                                 plan.empty -> "想多学几个，可以在设置里调目标"
                                 plan.met && plan.dueTotal > plan.revTarget ->
-                                    "今日已达标 · 还有 ${plan.dueTotal - plan.revTarget} 张到期卡，想多练就继续"
-                                plan.newKnown > 0 -> "今天新词里认出 ${plan.newKnown} 个 · 还差 ${plan.remaining} 个"
-                                else -> "还差 ${plan.remaining} 个"
+                                    "今日已达标 · 还有 ${plan.dueTotal - plan.revTarget} 个到期词，想多练就继续"
+                                plan.newKnown > 0 -> "今天新词里认出 ${plan.newKnown} 个词 · 还差 ${plan.remaining} 个词"
+                                else -> "还差 ${plan.remaining} 个词"
                             },
                             style = MaterialTheme.vikiType.t12,
                             color = c.textQuaternary,
@@ -441,7 +441,7 @@ private fun EntryTiles(
                 fill = entryFill(c, ENTRY_QUIZ_BG),
                 title = "随手练一练",
                 count = VikiQuizLevel.quizCount(ctx),
-                unit = "道",
+                unit = "题",
                 hint = "不计时长",
                 modifier = Modifier.weight(1f),
                 onClick = onOpenQuiz,

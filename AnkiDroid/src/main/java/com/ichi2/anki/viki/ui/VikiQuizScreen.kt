@@ -1246,7 +1246,7 @@ fun VikiQuizScreen(
         if (confirmQuit) {
             VikiQuitConfirmDialog(
                 title = "还没做完，要走吗？",
-                body = if (index > 0) "已经做了 $index 道题，走了这次成绩就不算。" else "走了这次就不算了。",
+                body = if (index > 0) "已经做了 $index 题，走了这次成绩就不算。" else "走了这次就不算了。",
                 stayLabel = "继续",
                 onStay = { confirmQuit = false },
                 onQuit = {
@@ -1377,7 +1377,7 @@ private fun QuizChooser(
                 onDismiss = { pickerOpen = false },
             )
         }
-        // 规模信息（设计稿是一张浅橙卡：大字报"共 N 个词"，后面跟"可以练，一次 10 道题"）
+        // 规模信息（设计稿是一张浅橙卡：大字报"共 N 个词"，后面跟"可以练，一次 10 题"）
         VikiCard(tone = VikiTone.Orange, contentPaddingH = 17.dp, contentPaddingV = 14.dp) {
             if (poolSize > 0) {
                 Row(verticalAlignment = Alignment.Bottom) {
@@ -1387,7 +1387,7 @@ private fun QuizChooser(
                         color = colors.textPrimary,
                     )
                     Text(
-                        " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 道题",
+                        " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                         modifier = Modifier.padding(bottom = 3.dp),
@@ -1485,7 +1485,7 @@ private fun QuizChooser(
         if (selected.isEmpty()) {
             "至少选一种题型"
         } else {
-            "已选 ${selected.size} 种 · $quizCount 道 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
+            "已选 ${selected.size} 种 · $quizCount 题 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
         },
         style = MaterialTheme.vikiType.t135,
         color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
@@ -2676,7 +2676,7 @@ private suspend fun buildQuizSummary(
     val allRight = questions.isNotEmpty() && correct == questions.size
     val primary =
         if (wrongWords.isNotEmpty()) {
-            "只练这 ${wrongWords.size} 个"
+            "只练这 ${wrongWords.size} 个词"
         } else {
             "再测一次"
         }

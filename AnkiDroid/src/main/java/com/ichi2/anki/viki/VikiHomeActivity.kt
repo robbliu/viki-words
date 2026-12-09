@@ -565,7 +565,7 @@ class VikiHomeActivity : AnkiActivity() {
                 when (val error = VikiImport.importApkg(this@VikiHomeActivity, uri)) {
                     null -> done++
                     VikiImport.ALREADY_IMPORTED -> skipped++
-                    else -> failures.add("第 ${index + 1} 个：$error")
+                    else -> failures.add("第 ${index + 1} 本：$error")
                 }
             }
             // 导入会建新牌组、改卡片计数，词书页的 已学/总数 得重算

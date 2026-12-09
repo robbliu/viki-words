@@ -372,7 +372,7 @@ fun VikiWordbookDetailScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             WbActionPill(
-                text = "已选 ${picked.size} 个",
+                text = "已选 ${picked.size} 个词",
                 highlight = true,
                 onClick = {
                     touched = true
@@ -531,7 +531,7 @@ fun VikiWordbookDetailScreen(
             text = {
                 Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                     Text(
-                        "成功 ${r.added} 个词" + if (r.already > 0) "，已经有 ${r.already} 个在这本里" else "",
+                        "成功 ${r.added} 个词" + if (r.already > 0) "，已经有 ${r.already} 个词在这本里" else "",
                         style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
                         color = colors.textPrimary,
                     )

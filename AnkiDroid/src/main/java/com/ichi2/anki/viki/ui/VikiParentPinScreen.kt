@@ -429,7 +429,7 @@ private fun SecQuestionFields(
             val pick = picks.getOrElse(i) { 0 }
             Column {
                 Text(
-                    "第 ${i + 1} 题 · 点一下换下一道",
+                    "第 ${i + 1} 题 · 点一下换下一题",
                     style = MaterialTheme.vikiType.t12,
                     color = colors.textTertiary,
                 )

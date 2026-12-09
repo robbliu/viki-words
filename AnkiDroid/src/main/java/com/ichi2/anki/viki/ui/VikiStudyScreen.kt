@@ -641,9 +641,9 @@ fun VikiStudyScreen(
         val bodyText =
             when {
                 phase == StudyPhase.QUIZ && batch.isNotEmpty() ->
-                    "这组 ${batch.size} 个词，你已经答了 $index 个。\n学过的都记着，下次接着来。"
+                    "这组 ${batch.size} 个词，你已经答了 $index 个词。\n学过的都记着，下次接着来。"
                 learnWords.isNotEmpty() ->
-                    "这组新词 ${learnWords.size} 张，你在看第 ${learnIndex + 1} 张。\n学过的都记着，下次接着来。"
+                    "这组新词 ${learnWords.size} 个，你在看第 ${learnIndex + 1} 个。\n学过的都记着，下次接着来。"
                 else -> "走了下次接着来。"
             }
         VikiQuitConfirmDialog(
@@ -719,7 +719,7 @@ private suspend fun buildStudySummary(
     val primary =
         when {
             scopeLabel != null -> "再来一组"
-            remaining > 0 -> "继续下一组 · 还剩 $remaining 个"
+            remaining > 0 -> "继续下一组 · 还剩 $remaining 个词"
             else -> "回首页"
         }
     return SummaryData(
@@ -731,7 +731,7 @@ private suspend fun buildStudySummary(
         thirdValue = "+$newKnown",
         thirdLabel = "新认出",
         words = words,
-        headerRight = if (wrongWords.isEmpty()) "全对" else "错 ${wrongWords.size} 个",
+        headerRight = if (wrongWords.isEmpty()) "全对" else "错 ${wrongWords.size} 个词",
         today = plan?.let {
             SummaryToday(
                 done = it.done,
@@ -1157,7 +1157,7 @@ private fun LearnPanelV15(
                                 // 卡内底部两行提示（设计稿）：进度 + 下一步指引
                                 Spacer(Modifier.height(14.dp))
                                 Text(
-                                    "这一组还剩 $remainingInBatch 张 · 今天还剩 $remainingMinutes 分钟",
+                                    "这一组还剩 $remainingInBatch 个词 · 今天还剩 $remainingMinutes 分钟",
                                     style = MaterialTheme.vikiType.t16,
                                     color = colors.textTertiary,
                                     textAlign = TextAlign.Center,
@@ -1658,7 +1658,7 @@ private fun StudyBatchSideCard(
             )
         }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("还剩 $remaining 张", style = MaterialTheme.vikiType.t12, color = c.textSecondary, modifier = Modifier.weight(1f))
+            Text("还剩 $remaining 个词", style = MaterialTheme.vikiType.t12, color = c.textSecondary, modifier = Modifier.weight(1f))
             Text("今天还剩 $remainingMinutes 分钟", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
         }
     }

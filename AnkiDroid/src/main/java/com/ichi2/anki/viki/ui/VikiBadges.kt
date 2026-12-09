@@ -52,9 +52,9 @@ val VIKI_BADGES: List<VikiBadge> =
         add(VikiBadge("master2", "掌握词量", 2, "五十词", "掌握 50 个词", 50) { it.masteredCards })
         add(VikiBadge("master3", "掌握词量", 3, "两百词库", "掌握 200 个词", 200) { it.masteredCards })
         // 4. 答题总量：累计作答次数
-        add(VikiBadge("total1", "答题总量", 1, "三十题起步", "累计答题 30 次", 30) { it.totalAnswered })
-        add(VikiBadge("total2", "答题总量", 2, "五百题", "累计答题 500 次", 500) { it.totalAnswered })
-        add(VikiBadge("total3", "答题总量", 3, "两千题", "累计答题 2000 次", 2000) { it.totalAnswered })
+        add(VikiBadge("total1", "答题总量", 1, "三十题起步", "累计答题 30 题", 30) { it.totalAnswered })
+        add(VikiBadge("total2", "答题总量", 2, "五百题", "累计答题 500 题", 500) { it.totalAnswered })
+        add(VikiBadge("total3", "答题总量", 3, "两千题", "累计答题 2000 题", 2000) { it.totalAnswered })
         // 5. 学习时长：累计计分分钟（WordReport 的 daysec_ 汇总）
         add(VikiBadge("time1", "学习时长", 1, "十分钟", "累计学习 10 分钟", 10) { it.totalMinutes })
         add(VikiBadge("time2", "学习时长", 2, "一小时", "累计学习 60 分钟", 60) { it.totalMinutes })

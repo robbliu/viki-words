@@ -146,7 +146,7 @@ class VikiSettingsActivity : AnkiActivity() {
                     "包含：${info.wordCount} 个词的学习状态 / ${info.settingCount} 项设置 / ${pv.booksInPackage} 本我的词本",
                 )
                 appendLine(
-                    "对比：新增 ${pv.newWords} 个，进度更高 ${pv.improvedWords} 个，本机更高 ${pv.weakerWords} 个",
+                    "对比：新增 ${pv.newWords} 个词，进度更高 ${pv.improvedWords} 个词，本机更高 ${pv.weakerWords} 个词",
                 )
                 if (pv.bookWordAdds > 0) appendLine("我的词本：会并进 ${pv.bookWordAdds} 个新词")
                 if (pv.changedSettings > 0) {
@@ -272,7 +272,7 @@ class VikiSettingsActivity : AnkiActivity() {
                 actions =
                     listOf(
                         VikiPromptAction(
-                            label = if (count > 0) "从 Download/viki 导入（$count 个）" else "从 Download/viki 导入",
+                            label = if (count > 0) "从 Download/viki 导入（$count 本）" else "从 Download/viki 导入",
                             primary = true,
                         ) { importFolder(folder) },
                         VikiPromptAction(label = "从系统文件选择器挑选") { importApkgLauncher.launch(arrayOf("*/*")) },
@@ -307,7 +307,7 @@ class VikiSettingsActivity : AnkiActivity() {
                 when {
                     error == null -> done++
                     error == VikiImport.ALREADY_IMPORTED -> skipped++
-                    else -> failures.add("第 ${index + 1} 个：$error")
+                    else -> failures.add("第 ${index + 1} 本：$error")
                 }
             }
             Toast

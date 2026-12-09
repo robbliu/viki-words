@@ -242,13 +242,13 @@ fun VikiSettingsScreen(
                     RowSpec(
                         title = "每天学几个新词",
                         summary = "每天先学这么多，学完这组就等明天",
-                        value = "${vikiGoalNew(ctx)} 个",
+                        value = "${vikiGoalNew(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "每天学几个新词",
                                 listOf("3", "5", "7", "10", "14", "21"),
-                                listOf("3 个", "5 个", "7 个（1 组）", "10 个", "14 个（2 组）", "21 个（3 组）"),
+                                listOf("3 个词", "5 个词", "7 个词（1 组）", "10 个词", "14 个词（2 组）", "21 个词（3 组）"),
                                 vikiGoalNew(ctx).toString(),
                                 summary = "每天先学这么多，学完这组就等明天",
                             ) { picked ->
@@ -263,13 +263,13 @@ fun VikiSettingsScreen(
                     RowSpec(
                         title = "每天复习目标（至少）",
                         summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限",
-                        value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个",
+                        value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "每天复习目标（至少）",
                                 listOf("10", "20", "30", "40", "0"),
-                                listOf("10 个", "20 个", "30 个", "40 个", "不限"),
+                                listOf("10 个词", "20 个词", "30 个词", "40 个词", "不限"),
                                 vikiGoalReview(ctx).toString(),
                                 summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限",
                             ) { picked ->
@@ -281,13 +281,13 @@ fun VikiSettingsScreen(
                     RowSpec(
                         title = "一组里给新词留几个位置",
                         summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学",
-                        value = "${vikiMixNewQuota(ctx)} 个",
+                        value = "${vikiMixNewQuota(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "一组里给新词留几个位置",
                                 listOf("0", "1", "2", "3"),
-                                listOf("0 个（不保底）", "1 个", "2 个", "3 个"),
+                                listOf("0 个词（不保底）", "1 个词", "2 个词", "3 个词"),
                                 vikiMixNewQuota(ctx).toString(),
                                 summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学",
                             ) { picked ->

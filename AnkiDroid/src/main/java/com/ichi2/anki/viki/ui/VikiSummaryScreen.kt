@@ -321,10 +321,10 @@ fun VikiSummaryScreen(
         data.today?.let { g ->
             VikiCard(contentPaddingH = 14.dp, contentPaddingV = 10.dp) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("今天 ${g.done} / ${g.total} 个", style = t.t135, color = c.textSecondary)
+                    Text("今天 ${g.done} / ${g.total} 个词", style = t.t135, color = c.textSecondary)
                     Text(
                         "新词 ${g.newDone}/${g.newTarget} · 复习 ${g.revDone}/${g.revTarget}" +
-                            if (g.left > 0) " · 还差 ${g.left} 个" else " · 目标已达成",
+                            if (g.left > 0) " · 还差 ${g.left} 个词" else " · 目标已达成",
                         style = t.t12,
                         color = c.textQuaternary,
                     )
@@ -353,7 +353,7 @@ fun VikiSummaryScreen(
             VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
                 Text("这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
                 Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DistBox("${d.in5} 个", "5 天后再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
+                    DistBox("${d.in5} 个词", "5 天后再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
                     DistBox("${d.in1} 个", "1 天后再见", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
                     DistBox("${d.tomorrow} 个", "明天重考", c.coralBg, c.coralBorder, c.coral, Modifier.weight(1f))
                 }

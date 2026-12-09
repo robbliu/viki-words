@@ -137,7 +137,7 @@ fun VikiMasteryRamp(
         if (total > 0) {
             Spacer(Modifier.height(6.dp))
             Text(
-                "会写 ${segments[3].second} · 条形只算学过的 $learned 个词；全库 $total 个，未学 ${segments[0].second} 个",
+                "会写 ${segments[3].second} · 条形只算学过的 $learned 个词；全库 $total 个词，未学 ${segments[0].second} 个词",
                 style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
             )

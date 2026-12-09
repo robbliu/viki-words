@@ -487,7 +487,7 @@ private fun BookCard(
                     when {
                         !book.imported && book.total > 0 -> "共 ${book.total} 个词 · 点开导入"
                         !book.imported -> "这个词书还没录词"
-                        else -> "${book.total} 个词 · 已学 ${book.learned} 个"
+                        else -> "${book.total} 个词 · 已学 ${book.learned} 个词"
                     },
                     style = MaterialTheme.vikiType.t135,
                     color = c.textTertiary,
