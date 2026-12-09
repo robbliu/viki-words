@@ -2546,8 +2546,8 @@ private fun QuizResult(
         data = d,
         onPrimary = if (wrongWords.isNotEmpty()) onRetryWrong else onRetry,
         onClose = onExit,
-        onSecondary = onRetry,
-        onTertiary = onExit,
+        // 拍板方案 B（再练优先）后结算页只有两枚：主位永远是「练」，次位是另一条练法或出口。
+        onSecondary = if (wrongWords.isNotEmpty()) onRetry else onExit,
     )
 }
 
@@ -2591,7 +2591,6 @@ private suspend fun buildQuizSummary(
         note = "答对的也记了一次复习：会写的 5 天后再见，只认得的 1 天后再见。",
         primary = primary,
         secondary = if (wrongWords.isNotEmpty()) "再测一次" else "回首页",
-        tertiary = if (wrongWords.isNotEmpty()) "回首页" else null,
     )
 }
 

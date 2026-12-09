@@ -103,8 +103,6 @@ data class SummaryData(
     val note: String? = null,
     val primary: String,
     val secondary: String? = null,
-    /** 小测那种三按钮：次按钮两个并排 */
-    val tertiary: String? = null,
 )
 
 object VikiSummary {
@@ -205,16 +203,22 @@ fun VikiSummaryScreen(
     onPrimary: () -> Unit,
     onClose: () -> Unit,
     onSecondary: (() -> Unit)? = null,
-    onTertiary: (() -> Unit)? = null,
 ) {
     val c = MaterialTheme.vikiColors
     val t = MaterialTheme.vikiType
     val (usedMain, usedUnit) = VikiSummary.usedText(data.usedSec)
+    // 2026-12-09 批 3 补：结算页也有动作条，按 §6.11-1 也要贴底——外层 fillMaxSize 只负责排版，
+    // 内容区 weight(1f) 自己滚，动作条留在最下面贴手势条，内容短的时候不再浮在半屏。
     Column(
         modifier =
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 16.dp),
+    ) {
+    Column(
+        modifier =
+            Modifier
+                .weight(1f)
                 .verticalScroll(rememberScrollState()),
     ) {
         Spacer(Modifier.height(8.dp))
@@ -356,28 +360,23 @@ fun VikiSummaryScreen(
             }
         }
 
-        Spacer(Modifier.height(14.dp))
-        VikiPrimaryButton(text = data.primary, onClick = onPrimary)
-        data.secondary?.let {
-            Spacer(Modifier.height(8.dp))
-            if (data.tertiary != null) {
-                // 2026-12-09 批 2：并排的两枚次按钮原来 height = 52.dp（全站唯一的第三种高度），
-                // 违反 §6.2「并排必须同高、次按钮 64」。这里回到 VikiSecondaryButton 的默认 64dp。
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    VikiSecondaryButton(
-                        text = it,
-                        onClick = { onSecondary?.invoke() },
-                        modifier = Modifier.weight(1f),
-                    )
-                    VikiSecondaryButton(
-                        text = data.tertiary,
-                        onClick = { onTertiary?.invoke() },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            } else {
-                VikiSecondaryButton(text = it, onClick = { onSecondary?.invoke() })
-            }
+    }
+
+        // 2026-12-09 批 3 补：结算页不再「主按钮全宽 + 次按钮全宽（或两枚次按钮并排）」地堆叠，
+        // 统一换成错题本 / 我的词本同款 VikiPracticeActionBar：两枚同高 76、间距 12、主位 1.15。
+        // 语义＝再练优先（用户拍板方案 B）：primary 是「再练 / 再测 / 再来一组」，secondary 是出口。
+        // 出口本来就另有顶栏 ✕，所以三按钮那种「主 + 再测 + 回首页」的第三枚已删除。
+        Spacer(Modifier.height(2.dp))
+        if (data.secondary != null) {
+            VikiPracticeActionBar(
+                primaryText = data.primary,
+                onPrimary = onPrimary,
+                secondaryText = data.secondary,
+                onSecondary = { onSecondary?.invoke() },
+            )
+        } else {
+            Spacer(Modifier.height(12.dp))
+            VikiPrimaryButton(text = data.primary, onClick = onPrimary)
         }
         Spacer(Modifier.height(18.dp))
     }

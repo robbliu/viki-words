@@ -725,7 +725,7 @@ private suspend fun buildStudySummary(
             )
         },
         primary = primary,
-        secondary = if (primary == "回首页") null else "今天先到这",
+        secondary = if (primary == "回首页") null else "回首页",
     )
 }
 
