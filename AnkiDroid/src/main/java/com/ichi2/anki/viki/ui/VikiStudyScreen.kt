@@ -1613,7 +1613,7 @@ private fun parseVikiPhrases(raw: String): List<VikiPhrase> =
     }
 
 /** 例句：ExampleEn / ExampleCn 两个字段按行一一对应，最多取 3 条；老的单行数据天然兼容 */
-private fun parseVikiExamples(
+internal fun parseVikiExamples(
     en: String,
     cn: String,
 ): List<Pair<String, String>> {

@@ -326,8 +326,12 @@ internal fun buildQuestions(
                 )
             QuizMode.EXAMPLE -> {
                 val (fullRaw, cnEx) = examples[w.word] ?: ("" to "")
-                // 只留含目标词的第一句：3 句一起摊出来，句子里明摆着答案词
-                val full = firstExampleSentence(w.word, fullRaw)
+                // 只留含目标词的第一句：3 句一起摊出来，句子里明摆着答案词。
+                // 中文同理——取同一行的译文，别把三句译文都留下（英文一句 / 中文三句会对不上）。
+                val pairs = parseVikiExamples(fullRaw, cnEx)
+                val hit = pairs.indexOfFirst { containsWord(it.first, w.word) }
+                val full = if (hit >= 0) pairs[hit].first else firstExampleSentence(w.word, fullRaw)
+                val cnLine = if (hit >= 0) pairs[hit].second else cnEx
                 QuizQuestion(
                     w.word,
                     meaning,
@@ -336,7 +340,7 @@ internal fun buildQuestions(
                     syllable,
                     exampleBlank = blankExample(w.word, full).orEmpty(),
                     exampleFull = full,
-                    exampleCn = cnEx,
+                    exampleCn = cnLine,
                 )
             }
             else -> {
@@ -553,14 +557,24 @@ internal fun VikiLookBackCard(
                 bigInLookBack = true,
             )
             VikiSenseBlock(pos = pos, cn = cn, compact = true)
-            if (exampleEn.isNotBlank()) {
-                VikiExampleCard(
-                    en = exampleEn,
-                    cn = exampleCn,
-                    word = word,
-                    onSpeak = { speaker.speak(exampleEn, force = true) },
-                    compact = true,
-                )
+            // 例句与词卡背面同口径：ExampleEn / ExampleCn 按行一一对应，一句话一张卡（最多 3 条），
+            // 每条右侧喇叭读这一句。原来整段丢进一张卡里 = 三句英文叠一起 + 三句中文叠一起。
+            val examples = parseVikiExamples(exampleEn, exampleCn)
+            if (examples.isNotEmpty()) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(dims.space8),
+                ) {
+                    examples.forEach { example ->
+                        VikiExampleCard(
+                            en = example.first,
+                            cn = example.second,
+                            word = word,
+                            onSpeak = { speaker.speak(example.first, force = true) },
+                            compact = true,
+                        )
+                    }
+                }
             }
             VikiSpeakChip(text = "再听一遍", onClick = { speaker.speak(word, force = true) })
         }
@@ -764,6 +778,12 @@ private fun firstExampleSentence(
         .firstOrNull { it.isNotEmpty() && re.containsMatchIn(it) }
         ?: example.trim()
 }
+
+/** 这句英文里有没有这个词（整词、不分大小写） */
+private fun containsWord(
+    text: String,
+    word: String,
+): Boolean = Regex("\\b" + Regex.escape(word) + "\\b", RegexOption.IGNORE_CASE).containsMatchIn(text)
 
 /** T4 例句填空：把例句里第一次出现的这个词挖成空；句子没出现该词返回 null（这类词不出题） */
 private fun blankExample(
