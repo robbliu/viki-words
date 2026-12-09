@@ -1688,16 +1688,15 @@ internal fun QuizRunner(
         }
     }
 
-    // 拼写提示：入门/标准给「首字母已填」，挑战不给（听写本来也不给）
-    val spellHintFirst =
-        mode == QuizMode.SPELL && VikiQuizLevel.current(beepCtx) != QuizLevel.HARD
+    // 2026-12-10 用户定：首字母只在题面文字里提示，输入格里不预填 —— 让孩子从第一个字母
+    // 开始亲手敲，整词字母都过一遍手，不靠「首字母已给」捡便宜（听写本来也不给提示）。
     // 2026-12-09 用户定：键盘只留字母，- / ' 这类标点由题面预置展示，用户只敲字母、不分大小写。
     // spellPlain = 只含字母的小写目标串（判对用）；spellMask = 题面逐位掩码（字母位 '_'，空格与标点原样）。
     val spellTarget = question.spellPlain.ifBlank { spellPlainOf(question.word) }
     // 题面大小写：判对不分大小写，但格子里要按原词的写法显示（输入小写、答案是大写就自动抬高）
     val spellUpper = question.word.filter { it.isLetter() }.map { it.isUpperCase() }
     val spellMask = question.spellMask.ifBlank { spellMaskOf(question.word) }
-    val spellTypedTarget = if (spellHintFirst) spellTarget.drop(1) else spellTarget
+    val spellTypedTarget = spellTarget
 
     val typing =
         mode == QuizMode.SPELL ||
@@ -1738,10 +1737,7 @@ internal fun QuizRunner(
     val right =
         when (mode) {
             QuizMode.SPELL, QuizMode.DICTATION ->
-                judged &&
-                    (if (spellHintFirst) spellTarget.take(1) + spelled else spelled)
-                        .trim()
-                        .equals(spellTarget, ignoreCase = true)
+                judged && spelled.trim().equals(spellTarget, ignoreCase = true)
             QuizMode.UNSCRAMBLE -> judged && scrambleBuilt.equals(question.word, ignoreCase = true)
             QuizMode.SYLLABLE -> judged && syllableBuilt.equals(syllableTarget, ignoreCase = true)
             else -> revealed && chosen >= 0 && question.options.getOrNull(chosen) == rightAnswer
@@ -2053,7 +2049,6 @@ internal fun QuizRunner(
                             value = spelled,
                             enabled = !judged,
                             speaker = speaker,
-                            givenFirst = spellHintFirst,
                         )
                         if (!judged) {
                             // 自绘键盘：只有字母 + 退格（- / ' 已由题面预置显示，不用敲）；点字母念字母音
@@ -2427,7 +2422,7 @@ private fun syllableChunks(
 /** 字母格：每位 48×56dp，当前格描边主色，已填字 32sp（UI_SPEC §5.5） */
 @Composable
 private fun SpellBoxes(
-    /** 只要字母的小写目标串（判对用，也是「首字母已给」取字的地方） */
+    /** 只要字母的小写目标串（判对用） */
     target: String,
     /** 题面逐位掩码：字母位 '_'，空格留空位，- / ' 等标点原样展示（用户不用敲） */
     mask: String,
@@ -2437,21 +2432,13 @@ private fun SpellBoxes(
     value: String,
     enabled: Boolean,
     speaker: VikiSpeaker,
-    /** 首字母已给（只读，灰字），输入从第 2 位开始 */
-    givenFirst: Boolean = false,
 ) {
-    // 输入位与「第几个字母位」错开一位
-    fun letterAt(slot: Int): String =
-        if (givenFirst && slot == 0) {
-            target.getOrNull(0)?.toString().orEmpty()
-        } else {
-            value.getOrNull(if (givenFirst) slot - 1 else slot)?.toString().orEmpty()
-        }
+    // 一格对一位，从 0 开始（首字母也要用户自己敲，见 2026-12-10 的口径）
+    fun letterAt(slot: Int): String = value.getOrNull(slot)?.toString().orEmpty()
 
     fun isCurrentAt(slot: Int): Boolean {
         if (!enabled) return false
-        if (givenFirst && slot == 0) return false
-        return slot == value.length + (if (givenFirst) 1 else 0)
+        return slot == value.length
     }
 
     /** 小写输入在「答案是大写」的格子里自动抬高显示 */
@@ -2523,7 +2510,7 @@ private fun SpellBoxes(
                                             letter,
                                             style =
                                                 MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
-                                            color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
+                                            color = colors.textPrimary,
                                         )
                                     }
                                 }
@@ -2567,7 +2554,7 @@ private fun SpellBoxes(
                                     Text(
                                         letter,
                                         style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
-                                        color = if (givenFirst && s == 0) colors.textTertiary else colors.textPrimary,
+                                        color = colors.textPrimary,
                                     )
                                 }
                             }
