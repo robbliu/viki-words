@@ -321,8 +321,19 @@ class VikiSpeaker(
         runCatching { engine.language = zh }
         // 中文语速单独收一点：系统中文引擎 1.0 偏快，一年级听不清
         runCatching { engine.setSpeechRate((rate() * baseRate * 0.9f).coerceIn(0.4f, 1.4f)) }
-        val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-zh-${text.hashCode()}")
-        Log.i(TAG, "speak zh '$text' result=$result locale=$zh")
+        // 2026-12-10：百度 TTS 念「名词 银行；岸」会在全角分号处收尾，后半截「岸」被吞掉
+        // （logcat: speak zh '名词 银行；岸' result=0 locale=zh_CN，文本是完整的，丢在引擎里）。
+        // 改成按「；」切成几句、用 QUEUE_ADD 顺次排进队列，最后一段才一定念得出来。
+        val clauses =
+            text.split('；', ';')
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .ifEmpty { listOf(text.trim()) }
+        clauses.forEachIndexed { i, c ->
+            val queue = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            val result = engine.speak(c, queue, null, "viki-zh-${c.hashCode()}")
+            Log.i(TAG, "speak zh [$i/${clauses.size}] '$c' result=$result locale=$zh")
+        }
     }
 
     /**

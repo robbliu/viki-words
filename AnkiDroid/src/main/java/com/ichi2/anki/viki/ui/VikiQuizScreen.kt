@@ -325,7 +325,9 @@ internal fun buildQuestions(
                     syllable,
                 )
             QuizMode.EXAMPLE -> {
-                val (full, cnEx) = examples[w.word] ?: ("" to "")
+                val (fullRaw, cnEx) = examples[w.word] ?: ("" to "")
+                // 只留含目标词的第一句：3 句一起摊出来，句子里明摆着答案词
+                val full = firstExampleSentence(w.word, fullRaw)
                 QuizQuestion(
                     w.word,
                     meaning,
@@ -739,6 +741,28 @@ private fun scrambleLetters(word: String): List<Char> {
         it[0] = it[1]
         it[1] = t
     }
+}
+
+/**
+ * 例句字段里常常是 3 句串在一起（每词 3 条例句，换行/空格分隔）。
+ * 例句填空只留「含这个词的第一句」：其余句子原样带着答案词，摊在题面上等于把答案送出去，
+ * 题面喇叭一读更是直接念出来（2026-12-10 真机发现）。
+ */
+private fun firstExampleSentence(
+    word: String,
+    example: String,
+): String {
+    if (example.isBlank()) return ""
+    val re = Regex("\\b" + Regex.escape(word) + "\\b", RegexOption.IGNORE_CASE)
+    val parts = example.split(Regex("[\\r\\n]+")).map { it.trim() }.filter { it.isNotEmpty() }
+    val found = parts.firstOrNull { re.containsMatchIn(it) }
+    if (found != null) return found
+    // 没换行就按句末标点切
+    return example
+        .split(Regex("(?<=[.!?])\\s+"))
+        .map { it.trim() }
+        .firstOrNull { it.isNotEmpty() && re.containsMatchIn(it) }
+        ?: example.trim()
 }
 
 /** T4 例句填空：把例句里第一次出现的这个词挖成空；句子没出现该词返回 null（这类词不出题） */
@@ -2015,8 +2039,17 @@ internal fun QuizRunner(
                             }
                         }
                         QuizMode.EXAMPLE -> {
-                            // 例句填空：填的空就是答案，题面不读；答完才出现喇叭读整句
-                            QuizPane(speak = if (revealed) ({ speaker.speak(question.exampleFull.ifBlank { question.word }, force = true) }) else null) {
+                            // 例句填空：2026-12-10 用户定，题面也给喇叭——
+                            // 答前只读挖空句（空位换成停顿，不念答案），答完改成读整句
+                            QuizPane(
+                                speak = {
+                                    if (revealed) {
+                                        speaker.speak(question.exampleFull.ifBlank { question.word }, force = true)
+                                    } else {
+                                        speaker.speak(question.exampleBlank.replace("____", "..."), force = true)
+                                    }
+                                },
+                            ) {
                                 Text(
                                     question.exampleBlank,
                                     style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
@@ -2306,7 +2339,14 @@ internal fun QuizRunner(
                                                     style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                                     color = if (isRight) colors.accentGreen else colors.errorSoft,
                                                 )
+                                                Spacer(Modifier.width(6.dp))
                                             }
+                                            // 2026-12-10 用户定：看图 / 看中文 / 例句这三类英文选项也要喇叭，
+                                            // 点了读这个选项自己的单词（只读读音，不透露哪个才是答案）
+                                            VikiSpeakButton(
+                                                onClick = { speaker.speak(option, force = true) },
+                                                diameter = 40.dp,
+                                            )
                                         }
                                     } else {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2421,7 +2461,9 @@ private fun QuizPane(
 ) {
     Box(Modifier.fillMaxWidth()) {
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            // 右上角喇叭是覆盖层：长句换行会钻到它下面（例句填空题面实测被压掉半行），
+            // 有喇叭时右侧留出它的宽度
+            modifier = Modifier.fillMaxWidth().padding(end = if (speak != null) 56.dp else 0.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             content = content,
         )
