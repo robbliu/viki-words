@@ -354,13 +354,16 @@ internal fun buildQuestions(
                         if (picked.size >= want) {
                             picked
                         } else {
+                            // 2026-12-10：全库兜底改成惰性序列，凑够就停；原来把 3600+ 词
+                            // 全量 meaningZh 解析一遍，主线程上要好几秒（点开始小测直接 ANR）
                             val extra =
                                 fallbackPool
                                     .filter { it.word != w.word && it.cn != w.cn }
                                     .shuffled()
+                                    .asSequence()
                                     .map { meaningZh(it.pos, it.cn) }
                                     .distinct()
-                            (picked + extra).distinct().take(want)
+                            (picked.asSequence() + extra).distinct().take(want).toList()
                         }
                     }
                 QuizQuestion(
@@ -952,6 +955,8 @@ fun VikiQuizScreen(
     /** 答错回炉：先看一遍这个词的卡，再换一档考一次（每个词每轮只回炉一次） */
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
+    /** 后台建题中：挡住重复点击，按钮显成「正在出题…」 */
+    var building by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val fullPool =
         remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks) {
@@ -1033,21 +1038,17 @@ fun VikiQuizScreen(
      * 某个题型对这个词出不了题（比如没配图、词组不能拼写），就地降级成选择题，
      * 不因为一种题型抽不出来就少一道题。
      */
-    fun startMixed(
+    fun buildMixed(
         picks: Set<QuizMode>,
         only: List<String>? = null,
-    ) {
+    ): Pair<List<QuizQuestion>, List<QuizMode>>? {
         val source =
             if (only.isNullOrEmpty()) {
                 pool
             } else {
                 only.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
             }
-        if (source.isEmpty() || picks.isEmpty()) {
-            questions = emptyList()
-            finished = true
-            return
-        }
+        if (source.isEmpty() || picks.isEmpty()) return null
         val count = VikiQuizLevel.quizCount(ctx)
         val options = VikiQuizLevel.optionCount(ctx)
         val fallbackPool = library?.words.orEmpty()
@@ -1080,16 +1081,42 @@ fun VikiQuizScreen(
             )
             used.add(m)
         }
-        wrongWords = emptyList()
-        lookBack = null
-        retriedWords = emptySet()
-        mode = picksList.first()
-        itemModes = used
-        questions = qs
-        index = 0
-        correct = 0
-        sessionStartAt = System.currentTimeMillis()
-        finished = qs.isEmpty()
+        return qs to used
+    }
+
+    fun startMixed(
+        picks: Set<QuizMode>,
+        only: List<String>? = null,
+    ) {
+        // 2026-12-10：建题整段挪到后台线程，主线程只负责落状态。
+        // 原来在点击回调里同步跑，冷启动时叠加 JIT 编译要 5s+，直接把系统拖成 ANR。
+        if (building) return
+        building = true
+        scope.launch {
+            val built =
+                try {
+                    withContext(Dispatchers.Default) { buildMixed(picks, only) }
+                } catch (e: Exception) {
+                    null
+                }
+            building = false
+            if (built == null) {
+                questions = emptyList()
+                finished = true
+                return@launch
+            }
+            val (qs, used) = built
+            wrongWords = emptyList()
+            lookBack = null
+            retriedWords = emptySet()
+            mode = picks.firstOrNull() ?: QuizMode.CHOICE
+            itemModes = used
+            questions = qs
+            index = 0
+            correct = 0
+            sessionStartAt = System.currentTimeMillis()
+            finished = qs.isEmpty()
+        }
     }
 
     // 错题本「拼一拼」上来就开考，不必先选题型；library 还没加载好时等它
@@ -1169,6 +1196,7 @@ fun VikiQuizScreen(
                         savePickedModes(ctx, pickedModes)
                     },
                     onStart = { startMixed(pickedModes) },
+                    starting = building,
                     onBack = onExit,
                 )
             lb != null && !lb.asked ->
@@ -1354,6 +1382,8 @@ private fun QuizChooser(
     selected: Set<QuizMode>,
     onToggle: (QuizMode) -> Unit,
     onStart: () -> Unit,
+    /** 后台建题中（按钮变成「正在出题…」并且不可点） */
+    starting: Boolean = false,
     onBack: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -1542,9 +1572,9 @@ private fun QuizChooser(
     )
     Box(Modifier.fillMaxWidth()) {
         VikiPrimaryButton(
-            text = "开始小测",
+            text = if (starting) "正在出题…" else "开始小测",
             onClick = onStart,
-            enabled = poolSize > 0 && selected.isNotEmpty(),
+            enabled = poolSize > 0 && selected.isNotEmpty() && !starting,
         )
     }
     Spacer(Modifier.height(dims.space8))
