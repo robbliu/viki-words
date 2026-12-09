@@ -101,8 +101,13 @@ fun VikiMasteryRamp(
             }
         }
         Spacer(Modifier.height(9.dp))
+        // 2026-12-09 巡检 P0-3：条形只按「已学」归一化，但图例原来把「未学 3613」也列在同一行，
+        // 造成"看过 6 + 认出 8 就填满整条"和"未学三千多"同时出现的自相矛盾。
+        // 现在：条形口径 = 已学内部三档；未学不进图例，单独一行说明全库数，
+        // 图例数字与条形段一一对应，谁都能对上账。
+        val learned = (total - segments[0].second).coerceAtLeast(0)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            segments.forEach { (level, n) ->
+            segments.drop(1).forEach { (level, n) ->
                 if (!showZero && n <= 0) return@forEach
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -112,7 +117,7 @@ fun VikiMasteryRamp(
                         Modifier
                             .size(9.dp)
                             .clip(CircleShape)
-                            .background(if (level == VikiMastery.NONE) c.track else masteryTone(level).fg()),
+                            .background(masteryTone(level).fg()),
                     )
                     Spacer(Modifier.width(5.dp))
                     Text(
@@ -124,7 +129,7 @@ fun VikiMasteryRamp(
                     Text(
                         "$n",
                         style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
-                        color = if (level == VikiMastery.NONE) c.textTertiary else masteryTone(level).fgDark(),
+                        color = masteryTone(level).fgDark(),
                     )
                 }
             }
@@ -132,7 +137,13 @@ fun VikiMasteryRamp(
         if (total > 0) {
             Spacer(Modifier.height(6.dp))
             Text(
-                "会写 ${segments[3].second} / 学过 ${total - segments[0].second} 个词（只看拼写或听写跨天答对）",
+                "会写 ${segments[3].second} · 条形只算学过的 $learned 个词；全库 $total 个，未学 ${segments[0].second} 个",
+                style = MaterialTheme.vikiType.t12,
+                color = c.textQuaternary,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "会写 = 只看拼写或听写、跨天答对",
                 style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
             )

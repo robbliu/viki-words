@@ -1887,19 +1887,9 @@ internal fun VikiExampleCard(
                 .background(colors.exampleBg)
                 .padding(if (compact) 12.dp else 14.dp),
     ) {
-        image?.let { bmp ->
-            Image(
-                bitmap = bmp,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 104.dp)
-                        .clip(RoundedCornerShape(12.dp)),
-            )
-            Spacer(Modifier.height(10.dp))
-        }
+        // 2026-12-09 版式巡检 P0-1：原来配图在句子之上、且最高 104dp，实测把整句挤到卡片折叠之下，
+        // 首屏只看得到图（用户以为"例句丢了"）。改成语 → 译文 → 配图，图压到 88dp 只当插图，
+        // 保证整句一定在首屏可见。
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 vikiHighlight(en, word),
@@ -1932,6 +1922,19 @@ internal fun VikiExampleCard(
                 cn,
                 style = MaterialTheme.vikiType.t135,
                 color = colors.textSecondary,
+            )
+        }
+        image?.let { bmp ->
+            Spacer(Modifier.height(8.dp))
+            Image(
+                bitmap = bmp,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 88.dp)
+                        .clip(RoundedCornerShape(12.dp)),
             )
         }
     }

@@ -614,16 +614,21 @@ fun VikiStudyScreen(
     }
 
     // 退出确认：与所有做题页共用 VikiQuitConfirmDialog（白卡左对齐 + 两个全宽胶囊）
+    // 2026-12-09 巡检 P0-2：原来用 batch.size（整组词数）+ learnIndex 拼句子，实测出现
+    // 「这一组 7 个词，你已经学了 0 个」而同屏进度是 1/2 —— 两个分母不一致。
+    // 改为按当前阶段取数，跟顶部进度条同源，一句话只有一个分母。
     if (confirmExit) {
-        val doneWords = if (phase == StudyPhase.QUIZ) index else learnIndex
+        val bodyText =
+            when {
+                phase == StudyPhase.QUIZ && batch.isNotEmpty() ->
+                    "这组 ${batch.size} 个词，你已经答了 $index 个。\n学过的都记着，下次接着来。"
+                learnWords.isNotEmpty() ->
+                    "这组新词 ${learnWords.size} 张，你在看第 ${learnIndex + 1} 张。\n学过的都记着，下次接着来。"
+                else -> "走了下次接着来。"
+            }
         VikiQuitConfirmDialog(
             title = "还没学完，要走吗？",
-            body =
-                if (batch.isNotEmpty()) {
-                    "这一组 ${batch.size} 个词，你已经学了 $doneWords 个。\n学过的都记着，下次接着来。"
-                } else {
-                    "走了下次接着来。"
-                },
+            body = bodyText,
             stayLabel = "接着学",
             onStay = { confirmExit = false },
             onQuit = {
