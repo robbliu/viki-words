@@ -15,7 +15,7 @@ from pathlib import Path
 
 import edge_tts
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "AnkiDroid" / "src" / "main" / "assets" / "audio" / "letters"
 VOICE = "en-US-AriaNeural"
 RATE = "-10%"
