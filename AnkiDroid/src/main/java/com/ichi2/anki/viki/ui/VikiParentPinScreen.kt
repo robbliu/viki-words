@@ -76,6 +76,17 @@ internal fun VikiPinPad(
     var input by remember(length) { mutableStateOf("") }
     val dotSize = 18.dp
 
+    // 输满就回调整段密码，但不立刻清空 —— 让用户看见自己刚敲的 4 位（清了会像「没反应」）。
+    // 之后再按任意数字键，等于从头重输一位；⌫ 从末位退。
+    fun push(c: String) {
+        if (input.length >= length) {
+            input = c
+        } else {
+            input += c
+        }
+        if (input.length == length) onComplete(input)
+    }
+
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(horizontalArrangement = Arrangement.spacedBy(18.dp), modifier = Modifier.heightIn(min = 40.dp)) {
             repeat(length) { i ->
@@ -102,31 +113,13 @@ internal fun VikiPinPad(
             rows.forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     row.forEach { key ->
-                        PinKey(key, Modifier.weight(1f)) {
-                            if (input.length < length) {
-                                input += key
-                                if (input.length == length) {
-                                    val done = input
-                                    input = ""
-                                    onComplete(done)
-                                }
-                            }
-                        }
+                        PinKey(key, Modifier.weight(1f)) { push(key) }
                     }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Spacer(Modifier.weight(1f))
-                PinKey("0", Modifier.weight(1f)) {
-                    if (input.length < length) {
-                        input += "0"
-                        if (input.length == length) {
-                            val done = input
-                            input = ""
-                            onComplete(done)
-                        }
-                    }
-                }
+                PinKey("0", Modifier.weight(1f)) { push("0") }
                 PinKey("⌫", Modifier.weight(1f), secondary = true) {
                     if (input.isNotEmpty()) input = input.dropLast(1)
                 }
@@ -180,13 +173,17 @@ fun VikiParentPinScreen(
     var length by remember { mutableStateOf(if (hasPin) VikiParentPin.length(ctx) else 4) }
     var pending by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    // 设置密保：3 个问题和 3 个答案
-    var picks by remember { mutableStateOf(List(3) { 0 }) }
+    var ok by remember { mutableStateOf<String?>(null) }
+    // 设置密保：3 个问题和 3 个答案（三题默认错开，别三行都是同一道题）
+    var picks by remember { mutableStateOf(listOf(0, 1, 2)) }
     var answers by remember { mutableStateOf(List(3) { "" }) }
 
+    // 只切步骤、清提示：**不要清 pending**。
+    // pending 是「第一遍输入」跨到「再输一遍」唯一的手递变量，这里清掉就等于两遍永远不一致
+    // （2026-12-09 真机踩到：明明两遍一样，却一直判「两遍不一样」并弹回输第一遍的屏）。
     fun restart(stepTo: PinStep) {
         error = null
-        pending = ""
+        ok = null
         step = stepTo
     }
 
@@ -216,23 +213,24 @@ fun VikiParentPinScreen(
                 PinStep.SET_LEN -> {
                     SectionCard("设置家长密码", "先选密码位数。以后改设置要输这个密码，忘了可以答密保问题重设。") {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                            VikiSecondaryButton("4 位", onClick = { length = 4; restart(PinStep.SET_NEW) }, modifier = Modifier.weight(1f))
-                            VikiSecondaryButton("6 位", onClick = { length = 6; restart(PinStep.SET_NEW) }, modifier = Modifier.weight(1f))
+                            VikiSecondaryButton("4 位", onClick = { pending = ""; length = 4; restart(PinStep.SET_NEW) }, modifier = Modifier.weight(1f))
+                            VikiSecondaryButton("6 位", onClick = { pending = ""; length = 6; restart(PinStep.SET_NEW) }, modifier = Modifier.weight(1f))
                         }
                     }
                 }
 
                 PinStep.SET_NEW -> {
-                    SectionCard("设置 ${length} 位数字密码", "输满 ${length} 位自动提交。") {
+                    SectionCard("设置 ${length} 位数字密码", "输满 ${length} 位自动提交，下一屏再输一遍核对。") {
                         VikiPinPad(length) { pin ->
                             pending = pin
                             restart(PinStep.SET_NEW_AGAIN)
                         }
+                        error?.let { ErrorLine(it) }
                     }
                 }
 
                 PinStep.SET_NEW_AGAIN -> {
-                    SectionCard("再输一遍确认", "两遍要一致才算设置成功。") {
+                    SectionCard("再输一遍确认", "和刚才那遍一致就算设好。") {
                         VikiPinPad(length) { again ->
                             if (again != pending) {
                                 error = "两遍不一样，重新设一次"
@@ -263,6 +261,7 @@ fun VikiParentPinScreen(
                                     VikiParentPin.setSecurity(ctx, picks.map { VikiParentPin.QUESTION_BANK[it] }, answers)
                                     hasPin = true
                                     restart(PinStep.HUB)
+                                    ok = "密码和 3 个密保问题都存好了"
                                 }
                             },
                         )
@@ -271,6 +270,7 @@ fun VikiParentPinScreen(
 
                 PinStep.HUB -> {
                     SectionCard("密码已设置", "当前是 ${VikiParentPin.length(ctx)} 位数字密码。") {
+                        ok?.let { OkLine(it) }
                         VikiPrimaryButton("修改密码", onClick = { restart(PinStep.CHANGE_OLD) })
                         Spacer(Modifier.height(8.dp))
                         VikiSecondaryButton("找回密码（答密保问题）", onClick = {
@@ -298,11 +298,12 @@ fun VikiParentPinScreen(
                 }
 
                 PinStep.CHANGE_NEW -> {
-                    SectionCard("设置新密码", "还是 ${length} 位数字。") {
+                    SectionCard("设置新密码", "还是 ${length} 位数字，下一屏再输一遍核对。") {
                         VikiPinPad(length) { pin ->
                             pending = pin
                             restart(PinStep.CHANGE_NEW_AGAIN)
                         }
+                        error?.let { ErrorLine(it) }
                     }
                 }
 
@@ -316,6 +317,7 @@ fun VikiParentPinScreen(
                                 VikiParentPin.setPin(ctx, again)
                                 hasPin = true
                                 restart(PinStep.HUB)
+                                ok = "新密码已生效"
                             }
                         }
                         error?.let { ErrorLine(it) }
@@ -352,11 +354,12 @@ fun VikiParentPinScreen(
                 }
 
                 PinStep.RECOVER_NEW -> {
-                    SectionCard("设置新密码", "还是 ${length} 位数字。") {
+                    SectionCard("设置新密码", "还是 ${length} 位数字，下一屏再输一遍核对。") {
                         VikiPinPad(length) { pin ->
                             pending = pin
                             restart(PinStep.RECOVER_NEW_AGAIN)
                         }
+                        error?.let { ErrorLine(it) }
                     }
                 }
 
@@ -370,6 +373,7 @@ fun VikiParentPinScreen(
                                 VikiParentPin.setPin(ctx, again)
                                 hasPin = true
                                 restart(PinStep.HUB)
+                                ok = "新密码已生效"
                             }
                         }
                         error?.let { ErrorLine(it) }
@@ -415,6 +419,18 @@ private fun ErrorLine(text: String) {
     )
 }
 
+/** 成功提示：绿色一行（设置好 / 改密成功后回 hub 用） */
+@Composable
+private fun OkLine(text: String) {
+    val colors = MaterialTheme.vikiColors
+    Text(
+        text,
+        style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+        color = colors.green,
+        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+    )
+}
+
 /** 三道密保问题：问题用可点行循环换题（点一次换下一道），答案各给一个输入框 */
 @Composable
 private fun SecQuestionFields(
@@ -439,7 +455,19 @@ private fun SecQuestionFields(
                     color = colors.textPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.clickable { onPick(i, (pick + 1) % VikiParentPin.QUESTION_BANK.size) },
+                    modifier =
+                        Modifier.clickable {
+                            // 换题时跳过其它两行已占用的题，保证三行不会重题
+                            val bank = VikiParentPin.QUESTION_BANK.size
+                            val taken = picks.filterIndexed { idx, _ -> idx != i }.toSet()
+                            var n = (pick + 1) % bank
+                            var guard = 0
+                            while (n in taken && guard < bank) {
+                                n = (n + 1) % bank
+                                guard++
+                            }
+                            onPick(i, n)
+                        },
                 )
                 OutlinedTextField(
                     value = answers.getOrElse(i) { "" },
