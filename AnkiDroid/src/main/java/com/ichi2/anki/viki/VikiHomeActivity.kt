@@ -248,6 +248,9 @@ class VikiHomeActivity : AnkiActivity() {
                                     quizStartScope.value = QuizScope.WORDBOOK
                                     quizStartBookId.value = bookId
                                     openBookId.value = null
+                                    // 2026-12-09 修：wordbooksOpen 不关掉的话，下面 when 先命中
+                                    // 词本列表分支，小测页根本出不来（点「选择题型再练」弹回列表）
+                                    wordbooksOpen.value = false
                                     quizOpen.value = true
                                 },
                             )

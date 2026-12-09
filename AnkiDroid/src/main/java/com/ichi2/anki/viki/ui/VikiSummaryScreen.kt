@@ -354,8 +354,8 @@ fun VikiSummaryScreen(
                 Text("这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
                 Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     DistBox("${d.in5} 个词", "5 天后再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
-                    DistBox("${d.in1} 个", "1 天后再见", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
-                    DistBox("${d.tomorrow} 个", "明天重考", c.coralBg, c.coralBorder, c.coral, Modifier.weight(1f))
+                    DistBox("${d.in1} 个词", "1 天后再见", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
+                    DistBox("${d.tomorrow} 个词", "明天重考", c.coralBg, c.coralBorder, c.coral, Modifier.weight(1f))
                 }
             }
         }

@@ -148,9 +148,9 @@ fun VikiReportScreen(
                             Column(Modifier.weight(1f).padding(start = 19.dp)) {
                                 ReportMetric("学习时长", "$minutes", " 分钟", c.textPrimary)
                                 VikiHairLine(Modifier.padding(vertical = 4.dp))
-                                ReportMetric("新学单词", "$newWords", " 个", c.green)
+                                ReportMetric("新学单词", "$newWords", " 个词", c.green)
                                 VikiHairLine(Modifier.padding(vertical = 4.dp))
-                                ReportMetric("复习单词", "$revWords", " 个", c.yellow)
+                                ReportMetric("复习单词", "$revWords", " 个词", c.yellow)
                             }
                         }
                         // 新词「认出 / 会写」：掌握档口径，只对「今天」有意义（往前翻的日子没有当日档位快照）

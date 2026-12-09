@@ -476,7 +476,7 @@ fun VikiWordbookDetailScreen(
 
             // §6.2.1：与「错题本」同一组练习入口，共用 VikiPracticeActionBar（主次同高 76dp 并排）
             VikiPracticeActionBar(
-                primaryText = "练这 ${picked.size} 个",
+                primaryText = "练这 ${picked.size} 个词",
                 onPrimary = { onStartStudy(picked) },
                 secondaryText = "选择题型再练",
                 onSecondary = { onStartPractice(picked) },

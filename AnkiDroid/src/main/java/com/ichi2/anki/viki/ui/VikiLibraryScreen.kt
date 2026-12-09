@@ -752,8 +752,8 @@ private fun PlanSideCard(
                 .height(1.2.dp)
                 .background(c.outline),
         )
-        PlanLine("今天的新词", "${plan?.newTarget ?: 0} 个", c.green, top = 10.dp)
-        PlanLine("今天要复习", "${plan?.revTarget ?: 0} 个", c.primaryDark, top = 7.dp)
+        PlanLine("今天的新词", "${plan?.newTarget ?: 0} 个词", c.green, top = 10.dp)
+        PlanLine("今天要复习", "${plan?.revTarget ?: 0} 个词", c.primaryDark, top = 7.dp)
         PlanLine("今日目标", "${plan?.total ?: 0} 个词", c.textPrimary, top = 7.dp)
         Box(
             Modifier
@@ -779,7 +779,7 @@ private fun PlanSideCard(
         Row(Modifier.padding(top = 11.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("已学单词", style = MaterialTheme.vikiType.t135, color = c.textSecondary, modifier = Modifier.weight(1f))
             Text("$learnedTotal", style = MaterialTheme.vikiType.t24, color = c.textPrimary)
-            Text(" 个", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
+            Text(" 个词", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
         }
     }
 }

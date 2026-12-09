@@ -188,7 +188,7 @@ fun VikiWeakScreen(
                 // §6.2.1：与「我的词本」同一组练习入口，共用 VikiPracticeActionBar（主次同高并排），
                 // 不再用「满宽主按钮 + 右下 t12 文字链」这一套自拼布局
                 VikiPracticeActionBar(
-                    primaryText = "练这 ${picked.size} 个",
+                    primaryText = "练这 ${picked.size} 个词",
                     onPrimary = { onStartStudy(picked) },
                     secondaryText = "选择题型再练",
                     onSecondary = { onStartPractice(picked) },

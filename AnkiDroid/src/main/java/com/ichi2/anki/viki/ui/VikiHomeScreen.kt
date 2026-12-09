@@ -194,7 +194,7 @@ private fun HomeEntryTile(
     fill: Color? = null,
     title: String,
     count: Int,
-    unit: String = "个",
+    unit: String = "个词",
     hint: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
