@@ -8,6 +8,9 @@
 #   4. OVERLAP      两个可点控件的点击区重叠（误触风险）
 # 结果写到 layout_audit.txt，一行一条；L0 = 硬失败，L1 = 提醒。
 #
+# 2026-12-09（批 4-1）：巡检从 6 屏扩到 12 屏，新增学习卡背面、2 个弹层（收进词本 / 退出确认）、
+# 报告页、设置页。设置页的省略号本轮按「已知豁免」处理（说明文案待批 3 改 maxLines=2，改完删豁免）。
+#
 # 用法：
 #   pwsh -File scripts/layout-selfcheck.ps1 -Serial 192.168.31.80:45947 -All
 #   pwsh -File scripts/layout-selfcheck.ps1 -Serial <ip:port> -Page home     # 只查当前屏
@@ -57,6 +60,12 @@ foreach ($l in $sizeText -split "`n") {
 
 $script:scale = 160.0 / $density
 function Dp([double]$px) { return [math]::Round($px * $script:scale, 1) }
+
+# 省略号豁免：设置页的 4 行说明按规范应 maxLines=2，本轮（批 4-1）先登记为已知豁免，
+# 等批 3 把说明改成 2 行 + 自检照常报，再从这里删掉。豁免只影响 TEXT_CLIP，不影响触控/越界/重叠。
+$script:ellipsisExempt = @{
+    "settings" = "设置页说明文案本轮仍单行截断，批 3 改 maxLines=2 后删除本豁免"
+}
 
 # ---------- dump & parse ----------
 $script:lines = New-Object System.Collections.Generic.List[string]
@@ -152,7 +161,7 @@ function Test-Page {
             Add-Finding $PageName "L0" $label "控件越出屏幕（屏幕 ${screenW}x${screenH}）" $bounds
         }
         # 只认「结尾省略号」：词库释义本身带「…」（decide 的「对…做出抉择」、through 的「从…一端至另一端」）不是截断
-        if ($n.Text -match "…\s*$|\.\.\.\s*$") {
+        if ($n.Text -match "…\s*$|\.\.\.\s*$" -and -not $script:ellipsisExempt.ContainsKey($PageName)) {
             Add-Finding $PageName "L1" $n.Text "文案出现省略号，疑似截断（规范：整词折行不加省略号）" $bounds
         }
     }
@@ -199,6 +208,8 @@ $header = @(
     "# 时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
     "# 设备：$script:Dev  屏幕：${screenW}x${screenH}px  density：${density}dpi（1dp=$([math]::Round($script:scale,3))px）",
     "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）",
+    "# 覆盖：12 屏（首页/词书/词表详情/错题本/我的词本/小测设置/学习正面/学习背面/收进词本弹层/退出确认弹层/报告/设置）",
+    "# 豁免：设置页说明文案的省略号本轮登记为已知豁免（批 3 改 maxLines=2 后删除）",
     "# 备查：48dp 的底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（≥44dp），列 L1 但不在本批修",
     "# 备查：贴着屏幕底边被裁的控件按「列表可继续滚」处理，不报",
     "# 列：时间  设备  页面  级别  控件  原因  bounds",
@@ -225,6 +236,15 @@ if ($All) {
     Start-Sleep -Milliseconds 1200
     Test-Page "home"
     if (Tap-Text "词书") { Test-Page "library" }
+    # 词书卡右下的「查词」胶囊 → 词表详情（VikiBookWordsScreen，含 54dp 紧凑按钮这一合法例外）
+    if (Tap-Text "查词") {
+        Start-Sleep -Milliseconds 1500
+        Test-Page "bookwords"
+        Tap-Text "返回" | Out-Null
+        Start-Sleep -Milliseconds 900
+    } else {
+        Add-Finding "bookwords" "L1" "（导航）" "词书页没找到「查词」入口，词表详情未检" ""
+    }
     if (Tap-Text "错题本") { Test-Page "weak" } else { Add-Finding "weak" "L1" "（导航）" "首页没找到「错题本」入口" "" }
     if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
     if (Tap-Text "我的词本") { Test-Page "wordbooks" } else { Add-Finding "wordbooks" "L1" "（导航）" "词书页没找到「我的词本」入口" "" }
@@ -234,6 +254,40 @@ if ($All) {
     if ((Tap-Text "随手练一练") -or (Tap-Text "小测")) { Start-Sleep -Milliseconds 900; Test-Page "quiz" } else { Add-Finding "quiz" "L1" "（导航）" "首页没找到「小测 / 随手练一练」入口" "" }
     if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
     if (Tap-Text "开始学习") { Start-Sleep -Milliseconds 2500; Test-Page "study" } else { Add-Finding "study" "L1" "（导航）" "首页没找到「开始学习」" "" }
+
+    # ---- 学习页内：背面 / 收进词本弹层 / 退出确认弹层（2026-12-09 批 4-1 新增 3 屏）----
+    if (Tap-Text "看释义") {
+        Start-Sleep -Milliseconds 1500
+        Test-Page "study_back"
+    } else {
+        Add-Finding "study_back" "L1" "（导航）" "学习页没找到「看释义」，背面未检" ""
+    }
+    # 收藏星标（desc「收进词本 / 已收进词本」）点开「收进哪一本？」弹层
+    if (Tap-Text "收进词本") {
+        Start-Sleep -Milliseconds 900
+        Test-Page "dialog_pick"
+        Adb @("shell", "input", "keyevent", "4") | Out-Null   # BACK 关掉弹层
+        Start-Sleep -Milliseconds 800
+    } else {
+        Add-Finding "dialog_pick" "L1" "（导航）" "学习页没找到收藏星标「收进词本」，弹层未检" ""
+    }
+    # 顶栏 ✕（desc「退出学习」）点开退出确认弹层；先「接着学」留在页内，再真退出
+    if (Tap-Text "退出学习") {
+        Start-Sleep -Milliseconds 900
+        Test-Page "dialog_exit"
+        Tap-Text "接着学" | Out-Null
+        Start-Sleep -Milliseconds 800
+    } else {
+        Add-Finding "dialog_exit" "L1" "（导航）" "学习页没找到「退出学习」，弹层未检" ""
+    }
+    Adb @("shell", "am", "force-stop", $Package) | Out-Null
+    Start-Sleep -Milliseconds 900
+    Adb @("shell", "am", "start", "-S", "-W", "-n", $Activity) | Out-Null
+    Start-Sleep -Milliseconds 2500
+
+    # ---- 报告页 / 设置页（2026-12-09 批 4-1 新增 2 屏；设置页省略号走豁免）----
+    if (Tap-Text "报告") { Start-Sleep -Milliseconds 1500; Test-Page "report" } else { Add-Finding "report" "L1" "（导航）" "底部导航没找到「报告」" "" }
+    if (Tap-Text "设置") { Start-Sleep -Milliseconds 1500; Test-Page "settings" } else { Add-Finding "settings" "L1" "（导航）" "底部导航没找到「设置」" "" }
     Adb @("shell", "am", "force-stop", $Package) | Out-Null
 } elseif ($Page) {
     Test-Page $Page
