@@ -1870,21 +1870,8 @@ internal fun QuizRunner(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
                                     textAlign = TextAlign.Center,
                                 )
-                                // 词性徽标：pos 字段可能空着、词性藏在 cn 里（「v.加入…」），一词多性也照切
-                                val posChips =
-                                    posSegments(question.cn).mapNotNull { it.first }
-                                        .ifEmpty { listOf(question.pos).filter { it.isNotBlank() } }
-                                if (posChips.isNotEmpty()) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.Center,
-                                    ) {
-                                        posChips.forEachIndexed { i, c ->
-                                            if (i > 0) Spacer(Modifier.width(6.dp))
-                                            VikiPosChip(c)
-                                        }
-                                    }
-                                }
+                                // 这里不显示词性：英→中选择题的四个选项都是中文释义，题面一给「名词/动词」
+                                // 就等于先替孩子排掉一半选项（名词只可能在名词义项里挑），成了送分题（2026-12-10）
                                 Text(
                                     "选出正确的中文意思",
                                     style = MaterialTheme.vikiType.t135,
@@ -2270,35 +2257,62 @@ internal fun QuizRunner(
                                     Text("${i + 1}", style = MaterialTheme.vikiType.t135, color = colors.primaryDark)
                                 }
                                 Spacer(Modifier.width(dims.space12))
-                                // 中文选项沿用卡片那套黄徽标：把「名词 银行」拆成徽标 + 正文
-                                val optStyle =
+                                // 中文选项沿用卡片那套黄徽标（「名词 银行」= 徽标 + 正文）。
+                                // 释义一长，徽标、喇叭、勾叉一起挤在同一行，正文只剩七八个字宽，
+                                // 就会断在词中间（「（一次）经历，感 / 受，体验」）。所以中文选项把徽标、
+                                // 喇叭、勾叉收进上一行，释义独占整行宽度（20sp）：12 字以内能一行放下，
+                                // 更长的按 13 字/行整除（2026-12-10）
+                                val optBody = if (isEnglishOptions) option else cnJoinBody(posSegments(option))
+                                Column(modifier = Modifier.weight(1f)) {
                                     if (isEnglishOptions) {
-                                        MaterialTheme.vikiType.t24
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Text(
+                                                option,
+                                                style = MaterialTheme.vikiType.t24,
+                                                color = colors.textPrimary,
+                                                maxLines = 3,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            // 不写提示语，直接把对错打在选项右侧（勾/叉）
+                                            if (marked) {
+                                                Text(
+                                                    if (isRight) "✓" else "✗",
+                                                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
+                                                    color = if (isRight) colors.accentGreen else colors.errorSoft,
+                                                )
+                                            }
+                                        }
                                     } else {
-                                        MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            posSegments(option).mapNotNull { it.first }.forEach { chip ->
+                                                VikiPosChip(chip)
+                                                Spacer(Modifier.width(6.dp))
+                                            }
+                                            Spacer(Modifier.weight(1f))
+                                            if (marked) {
+                                                Text(
+                                                    if (isRight) "✓" else "✗",
+                                                    style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal),
+                                                    color = if (isRight) colors.accentGreen else colors.errorSoft,
+                                                )
+                                                Spacer(Modifier.width(6.dp))
+                                            }
+                                            // 中文选项配 40dp 内嵌喇叭：一年级不认字也能听；英文选项不读，念出来等于送读音
+                                            VikiSpeakButton(
+                                                onClick = { speaker.speak(option, force = true) },
+                                                diameter = 40.dp,
+                                            )
+                                        }
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            optBody,
+                                            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal, lineHeight = 28.sp),
+                                            color = colors.textPrimary,
+                                            maxLines = 3,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
                                     }
-                                VikiPosText(
-                                    text = option,
-                                    style = optStyle,
-                                    maxLines = 3,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                // 不写提示语，直接把对错打在选项右侧（勾/叉）
-                                if (marked) {
-                                    Spacer(Modifier.width(dims.space8))
-                                    Text(
-                                        if (isRight) "✓" else "✗",
-                                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
-                                        color = if (isRight) colors.accentGreen else colors.errorSoft,
-                                    )
-                                }
-                                // 中文选项配 44dp 内嵌喇叭：一年级不认字也能听；英文选项不读，念出来等于送读音
-                                if (!isEnglishOptions) {
-                                    Spacer(Modifier.width(dims.space8))
-                                    VikiSpeakButton(
-                                        onClick = { speaker.speak(option, force = true) },
-                                        diameter = 44.dp,
-                                    )
                                 }
                             }
                         }
