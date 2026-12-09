@@ -192,6 +192,9 @@ fun VikiParentPinScreen(
     fun restart(stepTo: PinStep) {
         error = null
         ok = null
+        // 进「答密保」屏前清空输入框：刚设完密码就点「找回」，三格会留着上一步写的答案，
+        // 等于把答案直接亮出来、点提交就过（2026-12-10 真机踩到）
+        if (stepTo == PinStep.RECOVER_QA) answers = List(3) { "" }
         step = stepTo
     }
 
