@@ -87,6 +87,16 @@ Write-Host "[font] 字体阶梯守门 ..." -ForegroundColor Cyan
 & $lintPy $lint --root $repo
 if ($LASTEXITCODE -ne 0) { throw "字体守门未通过（见上方行号；口径 docs/viki/docs/UI_SPEC.md §4）" }
 
+# —— UI 结构守门（批 4-2 三条，纯 stdlib）——
+#   1) 按钮高度写死成非令牌数字（如 height = 52.dp）；只允许 56 / 64 / 76
+#   2) 手拼「主 + 次」两枚按钮的 Row；应走 VikiPracticeActionBar
+#   3) 中文文案里挂 › 文字链（「去看看 ›」）；状态要写状态词
+$uilint = Join-Path $repo "docs\viki\tools\ui_lint\ui_lint.py"
+if (-not (Test-Path $uilint)) { throw "缺 UI 结构守门脚本：$uilint" }
+Write-Host "[ui] 结构守门 ..." -ForegroundColor Cyan
+& $lintPy $uilint --root $repo
+if ($LASTEXITCODE -ne 0) { throw "UI 结构守门未通过（见上方行号；口径 docs/viki/docs/UI_SPEC.md §6.2 / §6.2.1 / §10）" }
+
 Push-Location $repo
 try {
     & $GradleBat :AnkiDroid:assembleFullDebug "-PabiFilter=$Abi" --console=plain
