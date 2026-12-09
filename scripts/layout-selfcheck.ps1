@@ -197,17 +197,65 @@ function Test-Page {
             $inter = $ix * $iy
             $sa = ($a.X2 - $a.X1) * ($a.Y2 - $a.Y1)
             $sb = ($b.X2 - $b.X1) * ($b.Y2 - $b.Y1)
-            # 父子嵌套不算重叠：整卡可点、里面还有「查词」「☆」这类子控件，属于正常结构。
-            # 2026-12-09 批 3：阈值由 0.95 放宽到 0.85 —— 覆盖式触控（附录 E）允许子控件向卡外溢 ≤ 8dp，
-            # 词书卡「查词」下压到提示行后底边外溢 5dp，重叠 89%，不是误触风险。
-            $nested = ($inter / [math]::Min($sa, $sb)) -gt 0.85
-            if ($nested) { continue }
-            $over = $inter / [math]::Min($sa, $sb)
+            # 父子关系：整卡可点 + 里面还有「查词」「☆」这类子控件，是正常结构，不算「压在一起」。
+            # 但父子关系 ≠ 可以溢出卡框：2026-12-09 批 3 曾把阈值放宽到 0.85 放过「查词」盒底边压出卡框，
+            # 结果被用户一眼看出胶囊骑在卡片描边上。批 5 改为双向判定：
+            #   ① 子控件（面积小的那个）四边只要超出父容器 > 2dp，就报「触控盒溢出父卡」；
+            #   ② 子控件完全落在父容器内（容差 2dp），才算正常嵌套，直接跳过。
+            $small = if ($sa -le $sb) { $a } else { $b }
+            $big = if ($sa -le $sb) { $b } else { $a }
+            $contain = $inter / [math]::Min($sa, $sb)
+            if ($contain -gt 0.5) {
+                $tol = 6   # px，约 2.3dp，只吸收 px→dp 取整
+                $outL = [math]::Max(0, $big.X1 - $small.X1)
+                $outT = [math]::Max(0, $big.Y1 - $small.Y1)
+                $outR = [math]::Max(0, $small.X2 - $big.X2)
+                $outB = [math]::Max(0, $small.Y2 - $big.Y2)
+                $worst = [math]::Max([math]::Max($outL, $outR), [math]::Max($outT, $outB))
+                if ($worst -gt $tol) {
+                    $ls = if ($small.Text) { $small.Text } elseif ($small.Desc) { "[$($small.Desc)]" } else { $small.Cls.Split(".")[-1] }
+                    $lb2 = if ($big.Text) { $big.Text } elseif ($big.Desc) { "[$($big.Desc)]" } else { $big.Cls.Split(".")[-1] }
+                    $side = if ($worst -eq $outB) { "下边" } elseif ($worst -eq $outT) { "上边" } elseif ($worst -eq $outR) { "右边" } else { "左边" }
+                    $dpOver = [math]::Round($worst / $script:scale, 1)
+                    Add-Finding $PageName "L1" ("「{0}」触控盒溢出「{1}」卡框 {2} {3}dp" -f $ls, $lb2, $side, $dpOver) "悬浮/覆盖式触控必须落在父卡内（§6.11-5）：盒不占布局高度，卡就会被压到装不下它" ""
+                }
+                continue
+            }
+            $over = $contain
             if ($over -gt 0.5) {
                 $la = if ($a.Text) { $a.Text } elseif ($a.Desc) { "[$($a.Desc)]" } else { $a.Cls.Split(".")[-1] }
                 $lb = if ($b.Text) { $b.Text } elseif ($b.Desc) { "[$($b.Desc)]" } else { $b.Cls.Split(".")[-1] }
                 Add-Finding $PageName "L1" ("「{0}」与「{1}」点击区重叠 {2:P0}" -f $la, $lb, $over) "两个可点控件压在同一个位置" ""
             }
+        }
+    }
+
+    # 5. 可点控件 vs 它所在的最内层容器（卡片/行的底板，通常自己不可点）
+    #    批 5 新增：只比可点节点会漏掉「卡片本身不可点、里面塞个 56dp 悬浮按钮」的情形
+    #    （小测题面右上角喇叭、词表行尾星标都属于这类）。判定与第 4 步同口径：四边超出容器 > 2dp 报 L1。
+    foreach ($k in $clickables) {
+        $ka = ($k.X2 - $k.X1) * ($k.Y2 - $k.Y1)
+        $best = $null; $bestArea = [double]::MaxValue
+        foreach ($p in $nodes) {
+            if ($p -eq $k) { continue }
+            if (($p.X2 - $p.X1) -lt 1 -or ($p.Y2 - $p.Y1) -lt 1) { continue }
+            $pa = ($p.X2 - $p.X1) * ($p.Y2 - $p.Y1)
+            if ($pa -lt $ka * 1.6) { continue }
+            $px = [math]::Min($k.X2, $p.X2) - [math]::Max($k.X1, $p.X1)
+            $py = [math]::Min($k.Y2, $p.Y2) - [math]::Max($k.Y1, $p.Y1)
+            if ($px -le 0 -or $py -le 0) { continue }
+            if (($px * $py) / $ka -lt 0.6) { continue }
+            if ($pa -lt $bestArea) { $bestArea = $pa; $best = $p }
+        }
+        if (-not $best) { continue }
+        $tol5 = 6
+        $o5 = [math]::Max(
+            [math]::Max([math]::Max(0, $best.X1 - $k.X1), [math]::Max(0, $k.X2 - $best.X2)),
+            [math]::Max([math]::Max(0, $best.Y1 - $k.Y1), [math]::Max(0, $k.Y2 - $best.Y2)))
+        if ($o5 -gt $tol5) {
+            $lb5 = if ($k.Text) { $k.Text } elseif ($k.Desc) { "[$($k.Desc)]" } else { $k.Cls.Split(".")[-1] }
+            $dp5 = [math]::Round($o5 / $script:scale, 1)
+            Add-Finding $PageName "L1" $lb5 ("触控盒溢出其容器 {0}dp（容器 [{1},{2}][{3},{4}]）" -f $dp5, $best.X1, $best.Y1, $best.X2, $best.Y2) "[$($k.X1),$($k.Y1)][$($k.X2),$($k.Y2)]"
         }
     }
 }
@@ -232,7 +280,7 @@ $header = @(
     "# 设备：$script:Dev  屏幕：${screenW}x${screenH}px  density：${density}dpi（1dp=$([math]::Round($script:scale,3))px）",
     "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）；L2=备案（图标钮/窄胶囊的 Material 最小触控 48dp，不计入问题数）",
     "# 覆盖：12 屏（首页/词书/词表详情/错题本/我的词本/小测设置/学习正面/学习背面/收进词本弹层/退出确认弹层/报告/设置）",
-    "# 豁免：无（批 3 已删设置页省略号豁免；嵌套触控按 ≥85% 判定为正常结构）",
+    "# 豁免：无（批 3 已删设置页省略号豁免；批 5 起父子嵌套要求子控件四边落在父容器内，溢出 >2dp 报 L1）",
     "# 备查：底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（48dp，≥44dp），语法上列 L2 备案",
     "# 备查：芯片内小喇叭、行尾小箭头等视觉 20–44dp 的图标钮，被 Compose 抬到 48dp 最小触控，列 L2 备案",
     "# 备查：贴着屏幕底边被裁的控件按「列表可继续滚」处理，不报",

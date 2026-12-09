@@ -488,10 +488,16 @@ private fun BookCard(
                     style = MaterialTheme.vikiType.t135,
                     color = c.textTertiary,
                 )
-                // 进度条 + 提示文字 两行；「查词」做成右下悬浮层，56dp 触控不吃布局高度
-                Row(Modifier.fillMaxWidth()) {
+                // 进度条 + 提示 两行；「查词」跟这一行**并排**，56dp 触控盒参与布局。
+                // 2026-12-09 批 3 返工：原来把它做右下角悬浮层 + offset(y = 20dp)（还叠加一次 y = 8→20 的下压），
+                // 触控盒直接压出卡底、32dp 胶囊视觉上骑在卡片描边上——卡高 90dp 是靠「触控盒不占位」硬压出来的，
+                // 属于欠账。现在触控盒占位（行高 56dp），胶囊完整落在卡内，卡高回到 ~120dp（一屏仍放得下 3 本）。
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(
-                        Modifier.weight(1f).padding(end = if (book.imported) 52.dp else 0.dp),
+                        Modifier.weight(1f).padding(end = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         BookProgress(
@@ -509,45 +515,41 @@ private fun BookCard(
                             color = if (inPlan) c.primaryDark else c.textQuaternary,
                         )
                     }
-                }
-            }
-            if (book.imported) {
-                // 附录 D.1：外层 56dp 可点，内层 32dp 视觉胶囊，垂直压住「进度条 + 提示」两行中心
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
-                        Modifier
-                            .align(Alignment.BottomEnd)
-                            // 2026-12-09 批 3（P1-9）：往下压 20dp，让胶囊中心落在「点一下加入计划」那行，
-                            // 不再骑在进度条右端（原来 y = 8 时看着像进度条的一部分）
-                            .offset(y = 20.dp)
-                            .requiredSize(56.dp)
-                            .clickable(onClick = onOpenWords),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier =
-                            Modifier
-                                .height(32.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                                .border(
-                                    width = 1.4.dp,
-                                    color = if (inPlan) c.primary.copy(alpha = 0.55f) else c.outline,
-                                    shape = RoundedCornerShape(99.dp),
+                    if (book.imported) {
+                        // 附录 D.1：56dp 可点盒，内层 32dp 视觉胶囊；盒子在行内占位，不再溢出卡框
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .requiredSize(56.dp)
+                                    .clickable(onClick = onOpenWords),
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier =
+                                    Modifier
+                                        .height(32.dp)
+                                        .clip(RoundedCornerShape(99.dp))
+                                        .border(
+                                            width = 1.4.dp,
+                                            color = if (inPlan) c.primary.copy(alpha = 0.55f) else c.outline,
+                                            shape = RoundedCornerShape(99.dp),
+                                        )
+                                        .padding(horizontal = 11.dp),
+                            ) {
+                                Text(
+                                    "查词",
+                                    style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                                    color = if (inPlan) c.primaryDark else c.textSecondary,
                                 )
-                                .padding(horizontal = 11.dp),
-                    ) {
-                        Text(
-                            "查词",
-                            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
-                            color = if (inPlan) c.primaryDark else c.textSecondary,
-                        )
-                        Icon(
-                            VikiIcons.chevron,
-                            contentDescription = null,
-                            tint = if (inPlan) c.primaryDark else c.textSecondary,
-                            modifier = Modifier.size(15.dp),
-                        )
+                                Icon(
+                                    VikiIcons.chevron,
+                                    contentDescription = null,
+                                    tint = if (inPlan) c.primaryDark else c.textSecondary,
+                                    modifier = Modifier.size(15.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }
