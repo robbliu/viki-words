@@ -193,7 +193,10 @@ fun VikiLibraryScreen(
                                             Modifier
                                                 .heightIn(min = 56.dp)
                                                 .clickable {
-                                                    if (currentBook != null) onOpenWordbookDetail(currentBook.id) else pickerOpen = true
+                                                    // 2026-12-09 用户提：这张卡叫「我的词本」，点进去应该是**词本列表**
+                                                    // （那里才有「＋ 新建词本」）。以前直接跳当前这本的详情，等于把
+                                                    // 多词本的能力藏起来了——找不到新建入口。
+                                                    onOpenWordbook()
                                                 },
                                     ) {
                                         VikiGlyphIcon(VikiEntryIcons.library, VikiTone.Blue, size = 40.dp)
@@ -210,6 +213,7 @@ fun VikiLibraryScreen(
                                             )
                                             Text(
                                                 when {
+                                                    wordbooks.size > 1 -> "${wordbooks.size} 本 · $wordbookCount 个词"
                                                     currentBook != null -> "${currentBook.words.size} 个词"
                                                     wordbooks.isNotEmpty() -> "${wordbooks.size} 本已建"
                                                     wordbookCount > 0 -> "$wordbookCount 个词"

@@ -1637,6 +1637,39 @@ private val POS_CN =
 /** 把 `adj.` 这类缩写翻成「形容词」；认不出的原样返回 */
 internal fun posCn(pos: String): String = POS_CN[pos.trim().lowercase()] ?: pos
 
+/** `n.` / `vt.` 这类词性标记，出现在释义中间也要认 */
+private val POS_MARK_RE =
+    Regex("(?i)(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|aux|phr)\\.\\s*")
+
+/** 只留中文：把释义里残留的「n.」「v.」这类标记去掉（数据里 `cn` 常自带词性前缀） */
+internal fun cnOnly(cn: String): String =
+    POS_MARK_RE
+        .replace(cn, " ")
+        .trim()
+        .trimStart('；', ';', '，', ',', '、')
+        .split(' ', '　')
+        .filter { it.isNotBlank() }
+        .joinToString(" ")
+        .trim()
+
+/**
+ * 题面/选项/朗读统一用的中文释义：词性先说中文，再接释义，如「名词 游泳」。
+ * 一词多词性时按「；」分句（「形容词 南方的；名词 南」），TTS 逐句读也是这个顺序。
+ */
+internal fun meaningZh(
+    pos: String,
+    cn: String,
+): String {
+    val senses = vikiSenses(pos, cn)
+    val parts =
+        senses
+            .map { s ->
+                listOf(posCn(s.pos), s.cn.trim()).filter { it.isNotBlank() }.joinToString(" ")
+            }
+            .filter { it.isNotBlank() }
+    return parts.joinToString("；").ifBlank { cnOnly(cn) }
+}
+
 /**
  * 把 POS / CN 合并成「一词性一行」。
  *

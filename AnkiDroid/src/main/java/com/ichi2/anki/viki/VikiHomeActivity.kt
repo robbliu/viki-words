@@ -22,6 +22,7 @@ import com.ichi2.anki.common.storage.grantedStoragePermissions
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.QuizMode
+import com.ichi2.anki.viki.ui.QuizScope
 import com.ichi2.anki.viki.ui.VikiBadge
 import com.ichi2.anki.viki.ui.VikiBadgesScreen
 import com.ichi2.anki.viki.ui.VikiBook
@@ -81,6 +82,10 @@ class VikiHomeActivity : AnkiActivity() {
     /** 错题本「拼一拼」带出来的词与题型：进小测后直接开考 */
     private val drillWords = mutableStateOf<List<String>>(emptyList())
     private val drillMode = mutableStateOf<QuizMode?>(null)
+
+    /** 进小测时范围胶囊默认选中哪一段（错题本 / 我的词本带词进来时点明来源，2026-12-09 用户定） */
+    private val quizStartScope = mutableStateOf<QuizScope?>(null)
+    private val quizStartBookId = mutableStateOf<String?>(null)
 
     /** 错题本词数（词库页胶囊 / 报告页格子都要显示） */
     private val weakCount = mutableStateOf(0)
@@ -197,9 +202,12 @@ class VikiHomeActivity : AnkiActivity() {
                                     studyOpen.value = true
                                 },
                                 onStartPractice = { words ->
-                                    // 不预设题型：进选型页，池子只有这几个词
+                                    // 不预设题型：进选型页，池子只有这几个词；
+                                    // 顶部范围胶囊默认选中来源「错题本」（2026-12-09 用户定）
                                     drillWords.value = words
                                     drillMode.value = null
+                                    quizStartScope.value = QuizScope.WEAK
+                                    quizStartBookId.value = null
                                     weakOpen.value = false
                                     quizOpen.value = true
                                 },
@@ -236,6 +244,9 @@ class VikiHomeActivity : AnkiActivity() {
                                 onStartPractice = { words ->
                                     drillWords.value = words
                                     drillMode.value = null
+                                    // 范围胶囊默认选中「我的词本」并点名这一本（2026-12-09 用户定）
+                                    quizStartScope.value = QuizScope.WORDBOOK
+                                    quizStartBookId.value = bookId
                                     openBookId.value = null
                                     quizOpen.value = true
                                 },
@@ -262,6 +273,8 @@ class VikiHomeActivity : AnkiActivity() {
                                 startWords = drillWords.value,
                                 startMode = drillMode.value,
                                 wordbooks = wordbooks.value,
+                                startScope = quizStartScope.value,
+                                startBookId = quizStartBookId.value,
                             )
                         } else {
                             when (tab.value) {
@@ -405,6 +418,8 @@ class VikiHomeActivity : AnkiActivity() {
         quizOpen.value = false
         drillWords.value = emptyList()
         drillMode.value = null
+        quizStartScope.value = null
+        quizStartBookId.value = null
         refreshStats()
         refreshLibrary()
     }

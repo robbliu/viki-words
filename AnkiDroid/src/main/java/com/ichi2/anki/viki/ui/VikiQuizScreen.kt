@@ -87,7 +87,7 @@ import kotlin.random.Random
  * 前两个按「已经学过」筛（小测只练熟词，不拿没学过的词考人）；
  * 后两个是用户显式指定的集合，**不再按学过筛**——词本里可能还有没学过的词，用户就是要练它们。
  */
-internal enum class QuizScope(
+enum class QuizScope(
     val label: String,
 ) {
     PLAN("当前计划"),
@@ -159,7 +159,38 @@ internal data class QuizQuestion(
     val syllableBlocks: List<String> = emptyList(),
     /** T12：混淆用的音节候选 */
     val syllableChoices: List<String> = emptyList(),
+    /** 拼写/听写：只含字母的目标串（小写），比对与计数都用它 */
+    val spellPlain: String = "",
+    /**
+     * 拼写/听写：逐位显示的题面掩码。字母位是 `_`，撇号 / 连字符原样露出，
+     * 空格留空位、句点这类多余标点直接不显示——用户只输入字母（2026-12-09 用户定）。
+     * 例：`I'm fine.` → `_'_ ____`
+     */
+    val spellMask: String = "",
 )
+
+/** 拼写目标：只留字母、转小写（撇号 / 连字符 / 空格 / 句点都不参与比对） */
+internal fun spellPlainOf(word: String): String =
+    word.filter { it.isLetter() }.lowercase()
+
+/**
+ * 拼写题面掩码：逐位生成，字母是 `_`，撇号 / 连字符原样亮出来，空格留空位，
+ * 句点、逗号这类多余标点直接不出现在题面（用户只敲字母）。
+ * `I'm fine.` → `_'_ ____`。
+ */
+internal fun spellMaskOf(word: String): String =
+    word
+        .trim()
+        .mapNotNull { c ->
+            when {
+                c.isLetter() -> '_'
+                c == ' ' || c == '\u00A0' -> ' '
+                c == '\'' || c == '\u2019' -> '\''
+                c == '-' || c == '\u2013' || c == '\u2014' -> '-'
+                else -> null
+            }
+        }
+        .joinToString("")
 
 internal fun buildQuestions(
     pool: List<VikiWord>,
@@ -174,11 +205,17 @@ internal fun buildQuestions(
     fallbackPool: List<VikiWord> = emptyList(),
 ): List<QuizQuestion> {
     if (pool.isEmpty()) return emptyList()
-    // 拼写/乱序只出「纯字母单词」：短语、句子、带连字符的词塞不进字母格
-    // 看图只出有图的词
+    // 拼写/听写只出「字母 + 空格 + 撇号 + 连字符」的词：撇号/连字符在题面直接亮出来、不用用户敲
+    // （2026-12-09 用户定：全键盘去掉 - 和 ' 两键，答案里的这两个字符预先展示）；
+    // 乱序只出「纯字母单词」：字母块塞不下标点。看图只出有图的词。
+    val spellable = { w: VikiWord ->
+        w.word.any { it.isLetter() } &&
+            w.word.all { c -> c.isLetter() || c == ' ' || c == '\'' || c == '\u2019' || c == '-' }
+    }
     val source =
         when (mode) {
-            QuizMode.SPELL, QuizMode.UNSCRAMBLE, QuizMode.DICTATION -> pool.filter { w -> w.word.all { it.isLetter() } }
+            QuizMode.SPELL, QuizMode.DICTATION -> pool.filter { w -> spellable(w) }
+            QuizMode.UNSCRAMBLE -> pool.filter { w -> w.word.all { it.isLetter() } }
             // 音节拼词只出「真能拆成两个以上音节」的词
             QuizMode.SYLLABLE ->
                 pool.filter { w ->
@@ -193,13 +230,19 @@ internal fun buildQuestions(
     val picked = source.shuffled(Random(System.currentTimeMillis())).take(count)
     return picked.map { w ->
         val syllable = syllables[w.word].orEmpty()
+        // 题面 / 选项 / 朗读统一走中文词性口径（n. → 名词），别再让「n.」跑进题目和选项
+        val meaning = meaningZh(w.pos, w.cn)
+        val posZh = posCn(w.pos)
+        val plain = spellPlainOf(w.word)
+        val mask = spellMaskOf(w.word)
         when (mode) {
-            QuizMode.SPELL -> QuizQuestion(w.word, w.cn, w.pos, syllable = syllable)
+            QuizMode.SPELL ->
+                QuizQuestion(w.word, meaning, posZh, syllable = syllable, spellPlain = plain, spellMask = mask)
             QuizMode.UNSCRAMBLE ->
                 QuizQuestion(
                     w.word,
-                    w.cn,
-                    w.pos,
+                    meaning,
+                    posZh,
                     syllable = syllable,
                     letters = scrambleLetters(w.word),
                 )
@@ -207,8 +250,8 @@ internal fun buildQuestions(
                 val blocks = splitSyllableChunks(w.word, syllable)
                 QuizQuestion(
                     w.word,
-                    w.cn,
-                    w.pos,
+                    meaning,
+                    posZh,
                     syllable = syllable,
                     syllableBlocks = blocks,
                     syllableChoices = buildSyllableChoices(blocks, syllableBank(syllables)),
@@ -217,18 +260,19 @@ internal fun buildQuestions(
             QuizMode.IMAGE ->
                 QuizQuestion(
                     w.word,
-                    w.cn,
-                    w.pos,
+                    meaning,
+                    posZh,
                     (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                     image = images[w.word.lowercase()].orEmpty(),
                 )
-            QuizMode.DICTATION -> QuizQuestion(w.word, w.cn, w.pos, syllable = syllable)
+            QuizMode.DICTATION ->
+                QuizQuestion(w.word, meaning, posZh, syllable = syllable, spellPlain = plain, spellMask = mask)
             QuizMode.CN_EN ->
                 QuizQuestion(
                     w.word,
-                    w.cn,
-                    w.pos,
+                    meaning,
+                    posZh,
                     (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                 )
@@ -236,8 +280,8 @@ internal fun buildQuestions(
                 val (full, cnEx) = examples[w.word] ?: ("" to "")
                 QuizQuestion(
                     w.word,
-                    w.cn,
-                    w.pos,
+                    meaning,
+                    posZh,
                     (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                     exampleBlank = blankExample(w.word, full).orEmpty(),
@@ -258,7 +302,7 @@ internal fun buildQuestions(
                     }
                 val want = (options - 1).coerceAtLeast(2)
                 val distractors =
-                    candidates.shuffled().map { it.cn }.distinct().take(want).let { picked ->
+                    candidates.shuffled().map { meaningZh(it.pos, it.cn) }.distinct().take(want).let { picked ->
                         if (picked.size >= want) {
                             picked
                         } else {
@@ -266,16 +310,16 @@ internal fun buildQuestions(
                                 fallbackPool
                                     .filter { it.word != w.word && it.cn != w.cn }
                                     .shuffled()
-                                    .map { it.cn }
+                                    .map { meaningZh(it.pos, it.cn) }
                                     .distinct()
                             (picked + extra).distinct().take(want)
                         }
                     }
                 QuizQuestion(
                     w.word,
-                    w.cn,
-                    w.pos,
-                    (distractors + w.cn).distinct().shuffled(),
+                    meaning,
+                    posZh,
+                    (distractors + meaning).distinct().shuffled(),
                     syllable,
                 )
             }
@@ -564,7 +608,12 @@ internal suspend fun buildStudyQuizPlan(
                     (
                         buildQuestions(listOf(vw), QuizMode.CHOICE, tables.syllables, tables.images, tables.examples, 1, options, full)
                             .firstOrNull()
-                            ?: QuizQuestion(vw.word, vw.cn, vw.pos, listOf(vw.cn))
+                            ?: QuizQuestion(
+                                vw.word,
+                                meaningZh(vw.pos, vw.cn),
+                                posCn(vw.pos),
+                                listOf(meaningZh(vw.pos, vw.cn)),
+                            )
                     )
             )
         last = first.first
@@ -800,6 +849,13 @@ fun VikiQuizScreen(
     startMode: QuizMode? = null,
     /** 我的词本：范围选择器里可以点名哪一本 */
     wordbooks: List<Wordbook> = emptyList(),
+    /**
+     * 从哪条路径进来的：错题本 / 我的词本带词进来时，顶部范围胶囊默认就选中来源，
+     * 不用再从「当前计划」手动切一次（2026-12-09 用户定）。
+     */
+    startScope: QuizScope? = null,
+    /** 随 startScope = WORDBOOK 一起点名哪一本 */
+    startBookId: String? = null,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -825,9 +881,12 @@ fun VikiQuizScreen(
     var examples by remember { mutableStateOf<Map<String, Pair<String, String>>>(emptyMap()) }
     // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学。
     // 错题本 / 我的词本两个范围是用户显式点名要练的集合。
-    var quizScope by remember { mutableStateOf(if (planCodes.isEmpty()) QuizScope.ALL else QuizScope.PLAN) }
-    // 没选过词本（null）时，点「我的词本」先弹浮层挑一本，而不是默认拿第一本
-    var scopeBookId by remember { mutableStateOf<String?>(null) }
+    var quizScope by remember {
+        mutableStateOf(startScope ?: if (planCodes.isEmpty()) QuizScope.ALL else QuizScope.PLAN)
+    }
+    // 没选过词本（null）时，点「我的词本」先弹浮层挑一本，而不是默认拿第一本；
+    // 从「我的词本」详情的「选题型再练」进来时，直接点名那本
+    var scopeBookId by remember { mutableStateOf(startBookId) }
     var weakWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
 
@@ -960,7 +1019,15 @@ fun VikiQuizScreen(
                 m = QuizMode.CHOICE
                 q = buildQuestions(listOf(w), m, syllables, images, examples, 1, options, fallbackPool).firstOrNull()
             }
-            qs.add(q ?: QuizQuestion(w.word, w.cn, w.pos, listOf(w.cn)))
+            qs.add(
+                q
+                    ?: QuizQuestion(
+                        w.word,
+                        meaningZh(w.pos, w.cn),
+                        posCn(w.pos),
+                        listOf(meaningZh(w.pos, w.cn)),
+                    ),
+            )
             used.add(m)
         }
         wrongWords = emptyList()
@@ -1568,7 +1635,11 @@ internal fun QuizRunner(
     // 拼写提示：入门/标准给「首字母已填」，挑战不给（听写本来也不给）
     val spellHintFirst =
         mode == QuizMode.SPELL && VikiQuizLevel.current(beepCtx) != QuizLevel.HARD
-    val spellTypedTarget = if (spellHintFirst) question.word.drop(1) else question.word
+    // 2026-12-09 用户定：键盘只留字母，- / ' 这类标点由题面预置展示，用户只敲字母、不分大小写。
+    // spellPlain = 只含字母的小写目标串（判对用）；spellMask = 题面逐位掩码（字母位 '_'，空格与标点原样）。
+    val spellTarget = question.spellPlain.ifBlank { spellPlainOf(question.word) }
+    val spellMask = question.spellMask.ifBlank { spellMaskOf(question.word) }
+    val spellTypedTarget = if (spellHintFirst) spellTarget.drop(1) else spellTarget
 
     val typing =
         mode == QuizMode.SPELL ||
@@ -1610,9 +1681,9 @@ internal fun QuizRunner(
         when (mode) {
             QuizMode.SPELL, QuizMode.DICTATION ->
                 judged &&
-                    (if (spellHintFirst) question.word.take(1) + spelled else spelled)
+                    (if (spellHintFirst) spellTarget.take(1) + spelled else spelled)
                         .trim()
-                        .equals(question.word, ignoreCase = true)
+                        .equals(spellTarget, ignoreCase = true)
             QuizMode.UNSCRAMBLE -> judged && scrambleBuilt.equals(question.word, ignoreCase = true)
             QuizMode.SYLLABLE -> judged && syllableBuilt.equals(syllableTarget, ignoreCase = true)
             else -> revealed && chosen >= 0 && question.options.getOrNull(chosen) == rightAnswer
@@ -1877,8 +1948,9 @@ internal fun QuizRunner(
                                     textAlign = TextAlign.Center,
                                 )
                                 Text(
-                                    "首字母 ${question.word.first()} · ${question.word.length} 个字母" +
-                                        syllableChunks(question.word, question.syllable)
+                                    // 只报字母位（标点已印在题面上，不算「要敲的字数」）
+                                    "首字母 ${spellTarget.first()} · ${spellTarget.length} 个字母" +
+                                        syllableChunks(spellTarget, question.syllable)
                                             .takeIf { it.size > 1 }
                                             ?.let { " · ${it.size} 个音节" }
                                             .orEmpty(),
@@ -1966,7 +2038,8 @@ internal fun QuizRunner(
                 when (mode) {
                     QuizMode.SPELL, QuizMode.DICTATION -> {
                         SpellBoxes(
-                            word = question.word,
+                            target = spellTarget,
+                            mask = spellMask,
                             syllable = question.syllable,
                             value = spelled,
                             enabled = !judged,
@@ -1974,7 +2047,7 @@ internal fun QuizRunner(
                             givenFirst = spellHintFirst,
                         )
                         if (!judged) {
-                            // 自绘键盘：只收单词里可能出现的字符，长度不超过待填位数；点字母念字母音
+                            // 自绘键盘：只有字母 + 退格（- / ' 已由题面预置显示，不用敲）；点字母念字母音
                             VikiKeyboard(
                                 enabled = true,
                                 onKey = { key ->
@@ -2316,7 +2389,10 @@ private fun syllableChunks(
 /** 字母格：每位 48×56dp，当前格描边主色，已填字 32sp（UI_SPEC §5.5） */
 @Composable
 private fun SpellBoxes(
-    word: String,
+    /** 只要字母的小写目标串（判对用，也是「首字母已给」取字的地方） */
+    target: String,
+    /** 题面逐位掩码：字母位 '_'，空格留空位，- / ' 等标点原样展示（用户不用敲） */
+    mask: String,
     syllable: String,
     value: String,
     enabled: Boolean,
@@ -2324,26 +2400,26 @@ private fun SpellBoxes(
     /** 首字母已给（只读，灰字），输入从第 2 位开始 */
     givenFirst: Boolean = false,
 ) {
-    // 输入位与「词里的第几个字母」错开一位
-    fun letterAt(i: Int): String =
-        if (givenFirst && i == 0) {
-            word.getOrNull(0)?.toString().orEmpty()
+    // 输入位与「第几个字母位」错开一位
+    fun letterAt(slot: Int): String =
+        if (givenFirst && slot == 0) {
+            target.getOrNull(0)?.toString().orEmpty()
         } else {
-            value.getOrNull(if (givenFirst) i - 1 else i)?.toString().orEmpty()
+            value.getOrNull(if (givenFirst) slot - 1 else slot)?.toString().orEmpty()
         }
 
-    fun isCurrentAt(i: Int): Boolean {
+    fun isCurrentAt(slot: Int): Boolean {
         if (!enabled) return false
-        if (givenFirst && i == 0) return false
-        return i == value.length + (if (givenFirst) 1 else 0)
+        if (givenFirst && slot == 0) return false
+        return slot == value.length + (if (givenFirst) 1 else 0)
     }
 
     val colors = MaterialTheme.vikiColors
-    val chunks = syllableChunks(word, syllable)
+    val chunks = syllableChunks(target, syllable)
     // 只有包里真有分片音频（且块数与音频数一致）才给分块喇叭，避免点了没声
-    val hasChunkAudio = remember(word) { chunks.isNotEmpty() && speaker.syllableCount(word) == chunks.size }
+    val hasChunkAudio = remember(target) { chunks.isNotEmpty() && speaker.syllableCount(target) == chunks.size }
     Box {
-        if (chunks.size >= 2) {
+        if (chunks.size >= 2 && target.all { it.isLetter() }) {
             // 多音节：按音节分区，一块一块拼；每块上方一个小喇叭只读这个音节
             Row(
                 horizontalArrangement = Arrangement.spacedBy(26.dp),
@@ -2363,12 +2439,12 @@ private fun SpellBoxes(
                                         .fillMaxWidth()
                                         .heightIn(min = 48.dp)
                                         .clip(CircleShape)
-                                        .clickable(enabled = enabled) { speaker.speakSyllable(chunk, word, idx) }
+                                        .clickable(enabled = enabled) { speaker.speakSyllable(chunk, target, idx) }
                                         .padding(vertical = 4.dp),
                             ) {
                                 // 音节块上的小喇叭：36dp 钮，靠外层的整行热区（≥44dp）够到 48dp 下限
                                 VikiSpeakButton(
-                                    onClick = { speaker.speakSyllable(chunk, word, idx) },
+                                    onClick = { speaker.speakSyllable(chunk, target, idx) },
                                     diameter = 36.dp,
                                 )
                             }
@@ -2411,33 +2487,53 @@ private fun SpellBoxes(
                 }
             }
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                word.indices.forEach { i ->
-                    val letter = letterAt(i)
-                    val isCurrent = isCurrentAt(i)
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .heightIn(min = 56.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(colors.surface)
-                                .border(
-                                    width = if (isCurrent) 2.dp else 1.dp,
-                                    color = if (isCurrent) colors.primary else colors.outline,
-                                    shape = RoundedCornerShape(12.dp),
-                                ),
-                    ) {
-                        if (letter.isEmpty()) {
-                            Box(Modifier.width(20.dp).height(2.dp).background(colors.outline))
-                        } else {
-                            Text(
-                                letter,
-                                style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
-                                color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
-                            )
+            // 掩码逐位：字母位给方框（用户敲的字母落在这几格），空格留一段空档，
+            // `-` / `'` 这类标点直接印在题面上——用户只敲字母（2026-12-09 用户定）
+            var slot = 0
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                mask.forEach { ch ->
+                    when {
+                        ch == '_' -> {
+                            val s = slot++
+                            val letter = letterAt(s)
+                            val isCurrent = isCurrentAt(s)
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 56.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(colors.surface)
+                                        .border(
+                                            width = if (isCurrent) 2.dp else 1.dp,
+                                            color = if (isCurrent) colors.primary else colors.outline,
+                                            shape = RoundedCornerShape(12.dp),
+                                        ),
+                            ) {
+                                if (letter.isEmpty()) {
+                                    Box(Modifier.width(20.dp).height(2.dp).background(colors.outline))
+                                } else {
+                                    Text(
+                                        letter,
+                                        style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
+                                        color = if (givenFirst && s == 0) colors.textTertiary else colors.textPrimary,
+                                    )
+                                }
+                            }
                         }
+                        ch == ' ' -> Spacer(Modifier.width(10.dp))
+                        else ->
+                            Text(
+                                ch.toString(),
+                                style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
+                                color = colors.textPrimary,
+                                modifier = Modifier.padding(horizontal = 1.dp),
+                            )
                     }
                 }
             }
@@ -2448,7 +2544,7 @@ private fun SpellBoxes(
 /**
  * 自绘 QWERTY 键盘（FEATURE_SPEC §8.5）：拼写/听写一律不用系统输入法——
  * 系统联想、候选词、语音输入都由输入法 App 控制，应用层关不掉，换机即失效。
- * 只做小写字母，不给 Shift；退格 / 空格 / - / ' 同层。
+ * 只做小写字母，不给 Shift；底行只有退格（标点在题面预置，不用敲）。
  */
 @Composable
 private fun VikiKeyboard(
@@ -2481,12 +2577,9 @@ private fun VikiKeyboard(
                 if (pad > 0f) Spacer(Modifier.weight(pad))
             }
         }
-        // 底行顺序：- ' 空格 ⌫（空格紧挨退格，标点退到最左）
+        // 底行只留退格：- / ' 这类标点由题面预置显示，用户只敲字母（2026-12-09 用户定）
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-            KeyCap("-", enabled) { tap { onKey("-") } }
-            KeyCap("'", enabled) { tap { onKey("'") } }
-            KeyCap("空格", enabled, Modifier.weight(3f)) { tap { onKey(" ") } }
-            KeyCap("⌫", enabled, Modifier.weight(1.4f)) { tap { onBackspace() } }
+            KeyCap("⌫", enabled, Modifier.weight(1f)) { tap { onBackspace() } }
         }
     }
 }
@@ -2564,7 +2657,8 @@ private suspend fun buildQuizSummary(
         questions.distinctBy { it.word.lowercase() }.map { q ->
             SummaryWord(
                 word = q.word,
-                meaning = if (q.pos.isBlank()) q.cn else "${q.pos.trim()} ${q.cn.trim()}",
+                // q.cn 已带中文词性（「名词 游泳」），别再拼一遍 q.pos
+                meaning = q.cn,
                 ok = q.word !in wrong,
                 fail = if (q.word in wrong) "答错" else null,
             )
