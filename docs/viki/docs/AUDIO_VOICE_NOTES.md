@@ -133,3 +133,36 @@ sixtieth(-34) eighth(-33) strength(-31) twentieth(-30)
 **south 本次结果**：`us/south.mp3` θ 从 -38.8dB / 10ms → **-22.1dB / 80ms**，时长 0.683s（<1.5s 闸门），音节切片 `syl/south_0.mp3` 同步重做（0.747s / -21.6dB）。对比图见 `C:\Users\robb\viki-build\south_fix\theta_compare.png`。
 
 **为什么不做成全库自动扫一遍就批量刷**：θ 太轻是「按词偶发」（bath -18 / cloth -17 / truth -21 都正常），批量重合成会把本来正常的 1000+ 条一起动了；正确姿势是先扫出低于阈值的那批，再逐条重合成 + 补强，和 §2 的「按词混用音色」同一原则。
+
+### 9.1 批量修（2026-12-10，用户拍板「批量修」）
+
+17 个词 + 4 条短语一次性重做，入口仍是 `tools/tts/fix_wordfinal_theta.py`（新增 `--batch`，逗号分隔，一个词里的空格不会被拆开）：
+
+```
+...\kokoro\venv\Scripts\python.exe tools\tts\fix_wordfinal_theta.py --batch --out . ^
+  --word "south,mouth,...,seventieth,sixtieth,eighth,strength,twentieth,go well with,deal with,to begin with,catch up with"
+```
+
+批量时踩到的三个坑，已写进脚本：
+
+1. **增益只许抬不许压**。原版 `gain = target/cur` 在合成出来本来就够响（≥ target）的词上会变成衰减，mouth 从 -21dB 被压成更闷的尾音；现在 `gain = max(1.0, ...)`。
+2. **音节分片不能整组重建**。分片是「一个音节一条」合成出来的，重合成会把重音标记一起换掉（`sˈɛvəntˌiəθ` → 切片 `sˈɛ / vən / tˌi / əθ`），seventieth 的 `_0/_1` 因此变声。现在**只重建含 θ/ð 的那个分片**，其余原样保留。
+3. **重合成是确定性的**。同一音素、同一音色、同一 speed 出来的字节完全一致，所以「修完看 git status」能直接当验收：没变化的分片/整词，说明它本来就不缺血。
+
+`tools/tts/syllabify.py` 一并收进仓库（脚本要用它算分片，原来只存在于 viki-build 的临时目录）。
+
+结果（尾段 4–8kHz 高频能量，dBFS；旧=git HEAD，新=工作区）：
+
+| 词 | 旧 | 新 | 词 | 旧 | 新 |
+|---|---|---|---|---|---|
+| south | -9.0 | -8.6 | fifteenth | -34.0 | -10.2 |
+| mouth | -34.0 | 0.0 | growth | -22.2 | 4.0 |
+| earth | -26.1 | 1.6 | seventieth | -22.1 | -22.1 |
+| with | -21.6 | 1.0 | sixtieth | -22.8 | -20.0 |
+| worth | -21.1 | 0.3 | eighth | -27.7 | -17.9 |
+| north | -21.8 | 2.2 | strength | -16.3 | -14.2 |
+| health | -30.5 | 2.6 | twentieth | -11.2 | -8.6 |
+| both | -27.4 | 0.1 | 四条短语 | -17.6~-22.6 | -16.6~-20.9 |
+| month | -26.7 | 0.2 | ninth | -32.9 | -2.2 |
+
+绝对 dBFS 只用来横向比（同一次导出、同样的 64k/24k 编码）；听感以真机为准，south 已被用户确认「听起来还可以」。

@@ -2133,18 +2133,8 @@ internal fun QuizRunner(
                             enabled = !judged,
                             speaker = speaker,
                         )
-                        if (!judged) {
-                            // 自绘键盘：只有字母 + 退格（- / ' 已由题面预置显示，不用敲）；点字母念字母音
-                            VikiKeyboard(
-                                enabled = true,
-                                onKey = { key ->
-                                    val next = spelled + key
-                                    if (next.length <= spellTypedTarget.length) spelled = next
-                                },
-                                onBackspace = { spelled = spelled.dropLast(1) },
-                                speaker = speaker,
-                            )
-                        }
+                        // 键盘不在这里：2026-12-10 用户定，键盘固定吸底、不随音节块上下移动，
+                        // 见下方底部固定操作区里的 VikiKeyboard
                     }
                     QuizMode.UNSCRAMBLE -> {
                         val letters = question.letters
@@ -2412,6 +2402,19 @@ internal fun QuizRunner(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(dims.space8),
             ) {
+                // 自绘键盘钉在底部：题面、答案格、音节喇叭无论多高，键盘位置都不动
+                // （2026-12-10 用户定：音节块会把键盘顶下去，手指要重新找位置）
+                if (!judged && (mode == QuizMode.SPELL || mode == QuizMode.DICTATION)) {
+                    VikiKeyboard(
+                        enabled = true,
+                        onKey = { key ->
+                            val next = spelled + key
+                            if (next.length <= spellTypedTarget.length) spelled = next
+                        },
+                        onBackspace = { spelled = spelled.dropLast(1) },
+                        speaker = speaker,
+                    )
+                }
                 if (answered) {
                     VikiAnswerFeedback(
                         ok = right,
