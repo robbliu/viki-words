@@ -282,13 +282,13 @@ fun VikiBookWordsScreen(
                                     )
                                 }
                                 // 设计稿这一页不放掌握档角标（会把释义行挤到截断），掌握程度统一去报告页看
-                                // 右侧：快速收词，独立 52dp 点击区
+                                // 右侧：快速收词，独立 56dp 点击区（2026-12-09 批 2：52 → 56，回复 §附录 D）
                                 val saved = favWords.contains(word.word.trim().lowercase())
                                 Box(
                                     contentAlignment = Alignment.CenterEnd,
                                     modifier =
                                         Modifier
-                                            .size(52.dp)
+                                            .size(56.dp)
                                             .clip(CircleShape)
                                             .clickable {
                                                 if (saved) {

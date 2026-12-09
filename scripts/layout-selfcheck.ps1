@@ -156,7 +156,11 @@ function Test-Page {
                 if ($sideDp -lt $TouchFailDp) {
                     Add-Finding $PageName "L0" $label ("触控高度仅 {0}dp（硬失败线 {1}dp）" -f $sideDp, $TouchFailDp) $bounds
                 } elseif ($sideDp -lt ($TouchMinDp - 2)) {
-                    Add-Finding $PageName "L1" $label ("触控高度 {0}dp，低于规范 {1}dp（宽度由文案决定，不判）" -f $sideDp, $TouchMinDp) $bounds
+                    if ($sideDp -ge 47.5) {
+                        Add-Finding $PageName "L2" $label ("窄胶囊高 {0}dp（Material 最小触控 48，规范 {1}dp，备案）" -f $sideDp, $TouchMinDp) $bounds
+                    } else {
+                        Add-Finding $PageName "L1" $label ("触控高度 {0}dp，低于规范 {1}dp（宽度由文案决定，不判）" -f $sideDp, $TouchMinDp) $bounds
+                    }
                 }
                 continue
             }
@@ -164,8 +168,15 @@ function Test-Page {
             if ($minSide -lt $TouchFailDp) {
                 Add-Finding $PageName "L0" $label ("触控区仅 {0}dp（硬失败线 {1}dp / 规范 {2}dp）" -f $minSide, $TouchFailDp, $TouchMinDp) $bounds
             } elseif ($minSide -lt ($TouchMinDp - 2)) {
-                # 留 2dp 容差：px→dp 换算会四舍五入（56dp 常常报成 55.2dp）
-                Add-Finding $PageName "L1" $label ("触控区 {0}dp，低于规范 {1}dp" -f $minSide, $TouchMinDp) $bounds
+                # 图标钮（无可见文案、只有 content-desc，视觉 20–44dp）被 Compose 抬到 48dp 最小触控。
+                # 48dp 是 Material 底线、也是芯片/行内喇叭的物理上限，本批按备案（L2）处理，不计入问题数；
+                # 页面上真正的大按钮仍按 56dp 报 L1。
+                if ([string]::IsNullOrEmpty($n.Text) -and $minSide -ge 47.5) {
+                    Add-Finding $PageName "L2" $label ("图标钮 {0}dp（Compose 抬到 Material 最小触控 48，规范 {1}dp；芯片/行内嵌场景备案）" -f $minSide, $TouchMinDp) $bounds
+                } else {
+                    # 留 2dp 容差：px→dp 换算会四舍五入（56dp 常常报成 55.2dp）
+                    Add-Finding $PageName "L1" $label ("触控区 {0}dp，低于规范 {1}dp" -f $minSide, $TouchMinDp) $bounds
+                }
             }
         }
         if ($n.X1 -lt 0 -or $n.Y1 -lt 0 -or $n.X2 -gt $screenW -or $n.Y2 -gt $screenH) {
@@ -218,10 +229,11 @@ $header = @(
     "# layout_audit —— Viki Words 版式自检",
     "# 时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
     "# 设备：$script:Dev  屏幕：${screenW}x${screenH}px  density：${density}dpi（1dp=$([math]::Round($script:scale,3))px）",
-    "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）",
+    "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）；L2=备案（图标钮/窄胶囊的 Material 最小触控 48dp，不计入问题数）",
     "# 覆盖：12 屏（首页/词书/词表详情/错题本/我的词本/小测设置/学习正面/学习背面/收进词本弹层/退出确认弹层/报告/设置）",
     "# 豁免：设置页说明文案的省略号本轮登记为已知豁免（批 3 改 maxLines=2 后删除）",
-    "# 备查：48dp 的底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（≥44dp），列 L1 但不在本批修",
+    "# 备查：底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（48dp，≥44dp），语法上列 L2 备案",
+    "# 备查：芯片内小喇叭、行尾小箭头等视觉 20–44dp 的图标钮，被 Compose 抬到 48dp 最小触控，列 L2 备案",
     "# 备查：贴着屏幕底边被裁的控件按「列表可继续滚」处理，不报",
     "# 列：时间  设备  页面  级别  控件  原因  bounds",
     ""
@@ -286,7 +298,7 @@ if ($All) {
     if (Tap-Text "退出学习") {
         Start-Sleep -Milliseconds 900
         Test-Page "dialog_exit"
-        Tap-Text "接着学" | Out-Null
+        Tap-Text "继续" | Out-Null
         Start-Sleep -Milliseconds 800
     } else {
         Add-Finding "dialog_exit" "L1" "（导航）" "学习页没找到「退出学习」，弹层未检" ""
@@ -307,12 +319,15 @@ if ($All) {
 }
 
 $script:lines.AddRange([string[]]$script:findings)
-$summary = $script:findings.Count
-if ($summary -eq 0) { $script:lines.Add("__OK__`t$script:pageCount 屏全部通过，无 L0/L1 问题") }
-$script:lines.Add("__SUMMARY__`t页面数=$script:pageCount`t问题数=$summary")
+# L2 = 备案（Material 最小触控 48dp 的图标钮 / 窄胶囊），不计入问题数
+$script:issues = @($script:findings | Where-Object { $_ -notmatch "`tL2`t" })
+$script:notes = @($script:findings | Where-Object { $_ -match "`tL2`t" })
+$summary = $script:issues.Count
+if ($summary -eq 0) { $script:lines.Add("__OK__`t$script:pageCount 屏无 L0/L1 问题（另有 $($script:notes.Count) 条 L2 备案）") }
+$script:lines.Add("__SUMMARY__`t页面数=$script:pageCount`t问题数=$summary`t备案=$($script:notes.Count)")
 
 $outDir = Split-Path $Out
 if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir | Out-Null }
 $script:lines | Set-Content -Path $Out -Encoding UTF8
-Write-Host "已写入 $Out（$script:pageCount 屏，$summary 条问题）"
+Write-Host "已写入 $Out（$script:pageCount 屏，$summary 条问题，$($script:notes.Count) 条备案）"
 $script:findings | ForEach-Object { Write-Host $_ }

@@ -315,16 +315,18 @@ private fun DayPill(
         }
     Row(
         Modifier
-            .height(44.dp)
+            // 2026-12-09 批 2：日期胶囊 44 → 56dp，两个箭头各自的点击区也放到 56dp
+            //（原来 32dp 靠 Compose 的 48dp 最小触控兜底，仍是规范外的 48）
+            .height(56.dp)
             .clip(RoundedCornerShape(99.dp))
             .background(c.surface)
             .border(BorderStroke(1.4.dp, c.outline), RoundedCornerShape(99.dp))
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Box(
-            Modifier.size(32.dp).clip(RoundedCornerShape(99.dp)).clickable(enabled = daysAgo < REPORT_HISTORY_DAYS) {
+            Modifier.size(56.dp).clip(RoundedCornerShape(99.dp)).clickable(enabled = daysAgo < REPORT_HISTORY_DAYS) {
                 onChange((daysAgo + 1).coerceAtMost(REPORT_HISTORY_DAYS))
             },
             contentAlignment = Alignment.Center,
@@ -333,7 +335,7 @@ private fun DayPill(
         }
         Text(label, style = MaterialTheme.vikiType.pill, color = c.textPrimary, maxLines = 1)
         Box(
-            Modifier.size(32.dp).clip(RoundedCornerShape(99.dp)).clickable(enabled = daysAgo > 0) {
+            Modifier.size(56.dp).clip(RoundedCornerShape(99.dp)).clickable(enabled = daysAgo > 0) {
                 onChange((daysAgo - 1).coerceAtLeast(0))
             },
             contentAlignment = Alignment.Center,

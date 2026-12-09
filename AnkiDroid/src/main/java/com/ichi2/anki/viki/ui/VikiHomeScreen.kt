@@ -450,7 +450,9 @@ private fun EntryTiles(
                 tone = VikiTone.Coral,
                 title = "错题本",
                 count = weakCount,
-                hint = if (weakCount > 0) "去看看 ›" else "继续保持",
+                // 2026-12-09 批 2（P1-3）：尾部只放灰字说明，不再用「去看看 ›」这类文字链
+                //（另外三格都是「约 x 分钟 / 不计时长」这种说明口径）
+                hint = if (weakCount > 0) "待复习" else "继续保持",
                 modifier = Modifier.weight(1f),
                 onClick = onOpenWeak,
             )

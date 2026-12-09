@@ -1088,8 +1088,11 @@ fun VikiDialogCard(
 }
 
 /**
- * 弹层里的全宽按钮（v15）：高 52dp 胶囊，下沿一层实色厚边。
+ * 弹层里的全宽按钮（v15）：高 56dp 胶囊，下沿一层实色厚边。
  * [primary] = true 橙渐变白字；false 白底细橙边深字。弹层里一律全宽、上下排列。
+ *
+ * 2026-12-09 批 2：高度 52dp → 56dp。52 是规范外的高度（§附录 D 触控短边 ≥56），
+ * 而弹层按钮全宽、高度是唯一短边，12 屏自检里 dialog_pick / dialog_exit 报的就是它。
  */
 @Composable
 fun VikiDialogButton(
@@ -1101,11 +1104,11 @@ fun VikiDialogButton(
     val c = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
     val edge = if (primary) c.primaryDark.copy(alpha = 0.55f) else c.outline
-    Box(Modifier.fillMaxWidth().then(modifier).height(52.dp + 4.5.dp)) {
+    Box(Modifier.fillMaxWidth().then(modifier).height(56.dp + 4.5.dp)) {
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(52.dp)
+                .height(56.dp)
                 .offset(y = 4.5.dp)
                 .clip(shape)
                 .background(edge),
@@ -1113,7 +1116,7 @@ fun VikiDialogButton(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(52.dp)
+                .height(56.dp)
                 .clip(shape)
                 .background(
                     if (primary) {
@@ -1312,7 +1315,7 @@ fun VikiIdleDialog(
     verb: String = "学",
 ) {
     val c = MaterialTheme.vikiColors
-    VikiDialogCard(dismissible = false, widthFraction = 0.84f) {
+    VikiDialogCard(dismissible = false, widthFraction = 0.82f) {
         Text("还在学习吗？", style = MaterialTheme.vikiType.t20, color = c.textPrimary)
         Spacer(Modifier.height(8.dp))
         Text(
@@ -1341,7 +1344,7 @@ fun VikiConfirmDialog(
     onDismiss: () -> Unit = {},
 ) {
     val c = MaterialTheme.vikiColors
-    VikiDialogCard(onDismissRequest = onDismiss, dismissible = dismissible, widthFraction = 0.8f) {
+    VikiDialogCard(onDismissRequest = onDismiss, dismissible = dismissible, widthFraction = 0.82f) {
         Text(title, style = MaterialTheme.vikiType.t20, color = c.textPrimary, textAlign = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
         Text(message, style = MaterialTheme.vikiType.t16, color = c.textSecondary, textAlign = TextAlign.Center)
@@ -1387,7 +1390,7 @@ fun VikiDialogPrimaryButton(
     val shape = RoundedCornerShape(99.dp)
     Box(
         Modifier
-            .heightIn(min = 52.dp)
+            .heightIn(min = 56.dp)
             .clip(shape)
             .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
             .clickable(onClick = onClick)
@@ -1410,7 +1413,7 @@ fun VikiDialogSecondaryButton(
     val tint = if (danger) c.coral else c.textSecondary
     Box(
         Modifier
-            .heightIn(min = 52.dp)
+            .heightIn(min = 56.dp)
             .clip(shape)
             .border(BorderStroke(1.6.dp, if (danger) c.coralBorder else c.outline), shape)
             .clickable(onClick = onClick)
@@ -1455,6 +1458,9 @@ fun VikiQuitChip(
 /**
  * 退出确认弹层（全 App 唯一一套）：白卡左对齐 + 两个全宽胶囊按钮。
  * 学习、小测、回炉都走这里，别再用系统 AlertDialog 或各写一份。
+ *
+ * 2026-12-09 批 2：宽度统一到 0.82（原来学习 0.74 / 闲置 0.84 / 确认 0.80 三种宽窄），
+ * 按钮文案统一「继续 / 退出」（原来还有「接着做」「接着学」几种说法）。
  */
 @Composable
 fun VikiQuitConfirmDialog(
@@ -1462,11 +1468,11 @@ fun VikiQuitConfirmDialog(
     onStay: () -> Unit,
     onQuit: () -> Unit,
     title: String = "还没做完，要走吗？",
-    stayLabel: String = "接着做",
+    stayLabel: String = "继续",
     quitLabel: String = "退出",
 ) {
     val c = MaterialTheme.vikiColors
-    VikiDialogCard(onDismissRequest = onStay, widthFraction = 0.74f, alignStart = true) {
+    VikiDialogCard(onDismissRequest = onStay, widthFraction = 0.82f, alignStart = true) {
         Text(title, style = MaterialTheme.vikiType.t20, color = c.textPrimary)
         Spacer(Modifier.height(10.dp))
         Text(

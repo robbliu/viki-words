@@ -629,7 +629,7 @@ fun VikiStudyScreen(
         VikiQuitConfirmDialog(
             title = "还没学完，要走吗？",
             body = bodyText,
-            stayLabel = "接着学",
+            stayLabel = "继续",
             onStay = { confirmExit = false },
             onQuit = {
                 confirmExit = false

@@ -361,18 +361,18 @@ fun VikiSummaryScreen(
         data.secondary?.let {
             Spacer(Modifier.height(8.dp))
             if (data.tertiary != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                // 2026-12-09 批 2：并排的两枚次按钮原来 height = 52.dp（全站唯一的第三种高度），
+                // 违反 §6.2「并排必须同高、次按钮 64」。这里回到 VikiSecondaryButton 的默认 64dp。
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     VikiSecondaryButton(
                         text = it,
                         onClick = { onSecondary?.invoke() },
                         modifier = Modifier.weight(1f),
-                        height = 52.dp,
                     )
                     VikiSecondaryButton(
                         text = data.tertiary,
                         onClick = { onTertiary?.invoke() },
                         modifier = Modifier.weight(1f),
-                        height = 52.dp,
                     )
                 }
             } else {

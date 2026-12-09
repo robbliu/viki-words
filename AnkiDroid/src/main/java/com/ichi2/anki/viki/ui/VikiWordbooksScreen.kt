@@ -727,6 +727,8 @@ fun VikiWordbookPickDialog(
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(dims.innerCorner))
                                     .clickable { onPick(b.id) }
+                                    // 2026-12-09 批 2：行高原来靠 padding 撑到 51dp，明确给 56dp 下限
+                                    .heightIn(min = 56.dp)
                                     .padding(horizontal = dims.space8, vertical = dims.space12),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
