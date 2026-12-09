@@ -370,6 +370,8 @@ internal suspend fun loadQuizTables(): QuizTables = QuizTables(loadSyllables(), 
 internal data class InPlaceRetry(
     val item: StudyQuizItem,
     val attempt: Int,
+    /** 先看一遍这张卡的背面再重拼（第一次答错给；之后直接重出题） */
+    val card: Boolean = true,
 )
 
 internal data class LookBackState(
@@ -1148,6 +1150,7 @@ fun VikiQuizScreen(
                     },
                     onQuit = { confirmQuit = true },
                     lookBackOnWrong = false,
+                    attemptKey = lb,
                 )
             finished ->
                 QuizResult(
@@ -1598,25 +1601,30 @@ internal fun QuizRunner(
     lookBackOnWrong: Boolean = true,
     /** 补答提示（第 1 次给音节骨架、第 2 次给完整音节块），空字符串就是不提示 */
     hint: String = "",
+    /**
+     * 同一道题重出时用来重置作答状态（原地补答 / 回炉重考会复用同一个 question 对象，
+     * 只按 question 做 key 会让 submitted 一直挂着，按钮点不动）。换一次重答就换一个 key。
+     */
+    attemptKey: Any = question,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val beepCtx = LocalContext.current
-    var chosen by remember(question) { mutableStateOf(-1) }
-    var revealed by remember(question) { mutableStateOf(false) }
-    val shake = remember(question) { Animatable(0f) }
-    var spelled by remember(question) { mutableStateOf("") }
+    var chosen by remember(attemptKey) { mutableStateOf(-1) }
+    var revealed by remember(attemptKey) { mutableStateOf(false) }
+    val shake = remember(attemptKey) { Animatable(0f) }
+    var spelled by remember(attemptKey) { mutableStateOf("") }
     // 填写类：填满后再等 300ms 才落判，给手滑留一个回神窗口
-    var judged by remember(question) { mutableStateOf(false) }
+    var judged by remember(attemptKey) { mutableStateOf(false) }
     // 乱序拼词：已点选的字母块下标（按点选顺序）；音节拼词复用同一个
-    var picked by remember(question) { mutableStateOf<List<Int>>(emptyList()) }
+    var picked by remember(attemptKey) { mutableStateOf<List<Int>>(emptyList()) }
     // 看图选词：图片解码结果
-    var bitmap by remember(question) { mutableStateOf<ImageBitmap?>(null) }
+    var bitmap by remember(attemptKey) { mutableStateOf<ImageBitmap?>(null) }
     // 答对后的 3 秒倒计时：held = 用户点了屏幕别处停住
-    var held by remember(question) { mutableStateOf(false) }
-    var remaining by remember(question) { mutableLongStateOf(NEXT_COUNTDOWN_MS) }
+    var held by remember(attemptKey) { mutableStateOf(false) }
+    var remaining by remember(attemptKey) { mutableLongStateOf(NEXT_COUNTDOWN_MS) }
     // 一题只交一次：倒计时到点与点按钮可能撞在同一帧
-    var submitted by remember(question) { mutableStateOf(false) }
+    var submitted by remember(attemptKey) { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
     // 答对/答错给一声短音效（音效开关关掉就不响）
@@ -1666,7 +1674,7 @@ internal fun QuizRunner(
                 "点满 ${question.syllableBlocks.size} 个音节自动判 · ${picked.size}/${question.syllableBlocks.size}"
             else -> ""
         }
-    LaunchedEffect(question, filled) {
+    LaunchedEffect(attemptKey, filled) {
         if (filled && !judged) {
             delay(300)
             judged = true
@@ -1690,7 +1698,7 @@ internal fun QuizRunner(
         }
 
     // 答对后先复读一遍，读完再起 3 秒倒计时；点屏幕别处就停住，停住后手动点
-    LaunchedEffect(question, answered, right, held) {
+    LaunchedEffect(attemptKey, answered, right, held) {
         if (!answered || !right || held) return@LaunchedEffect
         // 复读内容：单词题复读单词，例句题复读整句（题面已经把答案念出来的题型不再重复）
         val replay =
@@ -1728,12 +1736,12 @@ internal fun QuizRunner(
     // 进题自动读：只读题面。拼写/乱序读中文释义（读英文等于把答案念出来），音节拼词读单词
     val autoText: String? =
         if (mode == QuizMode.SYLLABLE) question.word else speakText
-    LaunchedEffect(question) {
+    LaunchedEffect(attemptKey) {
         autoText?.takeIf { it.isNotBlank() }?.let { speaker.speak(it) }
     }
 
     // 看图选词：只解一次图，失败保持空图不崩溃
-    LaunchedEffect(question, mode) {
+    LaunchedEffect(attemptKey, mode) {
         if (mode == QuizMode.IMAGE && question.image.isNotBlank()) {
             bitmap =
                 runCatching {
@@ -2569,7 +2577,8 @@ private fun VikiKeyboard(
                 row.forEach { c ->
                     KeyCap(c.toString(), enabled) {
                         tap {
-                            speaker?.speak(c.toString(), force = true)
+                            // 字母念名走内置 mp3 + SoundPool（连按不排队），没有音频才退 TTS
+                            speaker?.speakLetter(c.toString())
                             onKey(c.toString())
                         }
                     }

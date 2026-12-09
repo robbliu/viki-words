@@ -58,6 +58,7 @@ import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.R
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.VikiBackup
+import com.ichi2.anki.viki.VikiParentPin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -115,6 +116,8 @@ fun VikiSettingsScreen(
     onOpenDecks: () -> Unit = onBack,
     onOpenReport: () -> Unit = onBack,
     onOpenAdmin: (() -> Unit)? = null,
+    /** 家长密码独立入口：设置 / 修改 / 找回都在那一页里做 */
+    onOpenParentPin: (() -> Unit)? = null,
     onImportBooks: (() -> Unit)? = null,
     onExportBackup: (() -> Unit)? = null,
     onRestoreBackup: (() -> Unit)? = null,
@@ -294,42 +297,6 @@ fun VikiSettingsScreen(
                         }
                     },
                     RowSpec(
-                        title = "拼写答错后补答几次",
-                        summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
-                        value = if (vikiAnswerRetry(ctx) <= 0) "不补" else "补 ${vikiAnswerRetry(ctx)} 次",
-                    ) {
-                        withParentPin {
-                            openOptionsRaw(
-                                "拼写答错后补答几次",
-                                listOf("0", "1", "2", "3"),
-                                listOf("不补", "补 1 次", "补 2 次", "补 3 次"),
-                                vikiAnswerRetry(ctx).toString(),
-                                summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
-                            ) { picked ->
-                                setVikiAnswerRetry(ctx, picked.toIntOrNull() ?: VIKI_ANSWER_RETRY_DEFAULT)
-                                revision++
-                            }
-                        }
-                    },
-                    RowSpec(
-                        title = "当天额外强制重来几次",
-                        summary = "答错除了按「复习节奏」自动回来，还会被强行拉回今天再考的额外次数（不含自动那次）",
-                        value = if (vikiForceRetry(ctx) <= 0) "不额外拉回" else "额外 ${vikiForceRetry(ctx)} 次",
-                    ) {
-                        withParentPin {
-                            openOptionsRaw(
-                                "当天额外强制重来几次",
-                                listOf("0", "1", "2", "3"),
-                                listOf("不额外拉回", "额外 1 次", "额外 2 次", "额外 3 次"),
-                                vikiForceRetry(ctx).toString(),
-                                summary = "答错除了按「复习节奏」自动回来，还会被强行拉回今天再考的额外次数（不含自动那次）",
-                            ) { picked ->
-                                setVikiForceRetry(ctx, picked.toIntOrNull() ?: VIKI_FORCE_RETRY_DEFAULT)
-                                revision++
-                            }
-                        }
-                    },
-                    RowSpec(
                         title = ctx.getString(R.string.viki_batch_size_title),
                         summary = ctx.getString(R.string.viki_batch_size_summary),
                         value =
@@ -402,6 +369,43 @@ fun VikiSettingsScreen(
                             gated = false,
                             summary = ctx.getString(R.string.viki_option_count_summary),
                         )
+                    },
+                    // 答题行为两项从「学习量」挪到「题型与难度」：和题量 / 选项数 / 难度是同一类事
+                    RowSpec(
+                        title = "拼写答错后补答几次",
+                        summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
+                        value = if (vikiAnswerRetry(ctx) <= 0) "不补" else "补 ${vikiAnswerRetry(ctx)} 次",
+                    ) {
+                        withParentPin {
+                            openOptionsRaw(
+                                "拼写答错后补答几次",
+                                listOf("0", "1", "2", "3"),
+                                listOf("不补", "补 1 次", "补 2 次", "补 3 次"),
+                                vikiAnswerRetry(ctx).toString(),
+                                summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
+                            ) { picked ->
+                                setVikiAnswerRetry(ctx, picked.toIntOrNull() ?: VIKI_ANSWER_RETRY_DEFAULT)
+                                revision++
+                            }
+                        }
+                    },
+                    RowSpec(
+                        title = "当天额外强制重来几次",
+                        summary = "答错除了按「复习节奏」自动回来，还会被强行拉回今天再考的额外次数（不含自动那次）",
+                        value = if (vikiForceRetry(ctx) <= 0) "不额外拉回" else "额外 ${vikiForceRetry(ctx)} 次",
+                    ) {
+                        withParentPin {
+                            openOptionsRaw(
+                                "当天额外强制重来几次",
+                                listOf("0", "1", "2", "3"),
+                                listOf("不额外拉回", "额外 1 次", "额外 2 次", "额外 3 次"),
+                                vikiForceRetry(ctx).toString(),
+                                summary = "答错除了按「复习节奏」自动回来，还会被强行拉回今天再考的额外次数（不含自动那次）",
+                            ) { picked ->
+                                setVikiForceRetry(ctx, picked.toIntOrNull() ?: VIKI_FORCE_RETRY_DEFAULT)
+                                revision++
+                            }
+                        }
                     },
                     RowSpec(
                         title = ctx.getString(R.string.viki_weak_limit_title),
@@ -591,6 +595,18 @@ fun VikiSettingsScreen(
                     },
                 )
 
+            // 家长密码：单独一组一行，点进去设置 / 修改 / 找回（2026-12-09 用户要求独立入口）
+            val pinRows =
+                listOf(
+                    RowSpec(
+                        title = "家长密码",
+                        summary = "改「学习量」这一组要先输密码；忘了可以答密保问题重设",
+                        value = if (VikiParentPin.hasPin(ctx)) "${VikiParentPin.length(ctx)} 位 · 已设置" else "未设置",
+                    ) {
+                        onOpenParentPin?.invoke()
+                    },
+                )
+
             val deviceFoot =
                 goalDone?.let { "今日已学 ${it.first} / ${it.second} 个词" } ?: "正在统计今天的学习进度…"
 
@@ -608,7 +624,7 @@ fun VikiSettingsScreen(
                     Spacer(Modifier.height(8.dp))
                     Text("设置", style = MaterialTheme.vikiType.t40, color = colors.textPrimary)
                     Text(
-                        "改完立刻生效，孩子的词不会丢",
+                        "改完立刻生效，学习记录不会丢",
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                     )
@@ -640,7 +656,11 @@ fun VikiSettingsScreen(
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             WideSettingsCard("声音与显示", voiceRows)
-                            WidePinCard(pinStored = !prefs.getString(PIN_KEY, null).isNullOrEmpty())
+                            WideSettingsCard(
+                                "家长",
+                                pinRows,
+                                footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
+                            )
                         }
                     }
                     Spacer(Modifier.height(20.dp))
@@ -658,7 +678,7 @@ fun VikiSettingsScreen(
                     Spacer(Modifier.height(8.dp))
                     Text("设置", style = MaterialTheme.vikiType.t40, color = colors.textPrimary)
                     Text(
-                        "改完立刻生效，孩子的词不会丢",
+                        "改完立刻生效，学习记录不会丢",
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                     )
@@ -675,6 +695,7 @@ fun VikiSettingsScreen(
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_voice), voiceRows)
                     SettingsGroupSpec("词书导入", importRows)
                     SettingsGroupSpec("数据与备份", backupRows)
+                    SettingsGroupSpec("家长", pinRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)
 
                     Text(
@@ -728,25 +749,25 @@ fun VikiSettingsScreen(
         }
 
         pinState?.let { req ->
-            val stored = prefs.getString(PIN_KEY, null)
-            ParentPinDialog(
-                isSetup = stored.isNullOrEmpty(),
-                onDismiss = { pinState = null },
-                onConfirm = { entered ->
-                    if (stored.isNullOrEmpty()) {
-                        prefs.edit().putString(PIN_KEY, entered).apply()
-                        pinState = null
-                        req.action()
-                        true
-                    } else if (entered == stored) {
-                        pinState = null
-                        req.action()
-                        true
-                    } else {
-                        false
-                    }
-                },
-            )
+            // 还没设过密码：不在这弹「设置」，直接带去独立入口，那边能同时选位数和密保问题
+            if (!VikiParentPin.hasPin(ctx)) {
+                pinState = null
+                onOpenParentPin?.invoke()
+            } else {
+                ParentPinDialog(
+                    length = VikiParentPin.length(ctx),
+                    onDismiss = { pinState = null },
+                    onConfirm = { entered ->
+                        if (VikiParentPin.check(ctx, entered)) {
+                            pinState = null
+                            req.action()
+                            true
+                        } else {
+                            false
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -991,51 +1012,6 @@ private fun WideSettingRow(
     }
 }
 
-/** 家长密码卡（珊瑚色）：只说明「学习量」这一组受密码保护，不谎称别的也能锁。 */
-@Composable
-private fun WidePinCard(pinStored: Boolean) {
-    val c = MaterialTheme.vikiColors
-    VikiCard(
-        modifier = Modifier.fillMaxWidth(),
-        tone = VikiTone.Coral,
-        contentPaddingH = 22.dp,
-        contentPaddingV = 18.dp,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                VikiIcons.lock,
-                contentDescription = null,
-                tint = c.coralDark,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.width(7.dp))
-            Text(
-                "家长密码",
-                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
-                color = c.coralDark,
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            if (pinStored) "已设置：改「学习量」这一组要先输密码" else "还没设置：第一次改「学习量」时自动让你设一个",
-            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
-            color = c.coralDark,
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            "只拦「学习量」这一组，其它项孩子可以自己改。目标改小，今天没学完的部分不补到明天，第二天按新目标算。",
-            style = MaterialTheme.vikiType.t12.copy(lineHeight = 19.sp),
-            color = c.coral,
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            "想改回去？点开任意一项选回默认值就行，不用重置。",
-            style = MaterialTheme.vikiType.t12,
-            color = c.coralDark,
-        )
-    }
-}
-
 /** 「同步异常」横条，窄屏和宽屏共用一份。 */
 @Composable
 private fun SyncIssueCard(
@@ -1097,65 +1073,40 @@ private class PinRequest(
 
 @Composable
 private fun ParentPinDialog(
-    isSetup: Boolean,
+    length: Int,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Boolean,
 ) {
-    var text by remember { mutableStateOf("") }
+    val c = MaterialTheme.vikiColors
     var error by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
+    // 弹层里的验证：iOS 风格圆点 + 数字键盘，输满自动验证（不再按「确定」）
+    VikiDialogCard(onDismissRequest = onDismiss) {
+        Text(
+            "请输入家长密码",
+            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
+            color = c.textPrimary,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "$length 位数字，输满自动验证",
+            style = MaterialTheme.vikiType.t135,
+            color = c.textSecondary,
+        )
+        Spacer(Modifier.height(14.dp))
+        VikiPinPad(length) { entered ->
+            if (!onConfirm(entered)) error = true
+        }
+        if (error) {
             Text(
-                text = if (isSetup) "设置家长密码" else "请输入家长密码",
-                style = MaterialTheme.vikiType.t18,
+                "密码不对，再试一次",
+                style = MaterialTheme.vikiType.t12,
+                color = c.coral,
+                modifier = Modifier.padding(top = 8.dp),
             )
-        },
-        text = {
-            Column {
-                Text(
-                    text = if (isSetup) "首次使用需要设 4 位数字密码，之后改学习设置都要验证。" else "4 位数字密码，用于保护学习设置。",
-                    style = MaterialTheme.vikiType.t135,
-                    color = MaterialTheme.vikiColors.textSecondary,
-                )
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { input ->
-                        text = input.filter { it.isDigit() }.take(4)
-                        error = false
-                    },
-                    singleLine = true,
-                    isError = error,
-                    label = { Text("4 位数字") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    modifier = Modifier.padding(top = 12.dp),
-                )
-                if (error) {
-                    Text(
-                        text = "密码不对，再试一次",
-                        style = MaterialTheme.vikiType.t12,
-                        color = MaterialTheme.vikiColors.coral,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = text.length == 4,
-                onClick = {
-                    if (!onConfirm(text)) {
-                        error = true
-                        text = ""
-                    }
-                },
-            ) { Text(if (isSetup) "保存" else "确认", color = MaterialTheme.vikiColors.primary, fontWeight = FontWeight.Bold) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消", color = MaterialTheme.vikiColors.textSecondary) }
-        },
-        containerColor = MaterialTheme.vikiColors.surface,
-    )
+        }
+        Spacer(Modifier.height(12.dp))
+        VikiDialogButton("取消", primary = false, onClick = onDismiss)
+    }
 }
 
 @Composable

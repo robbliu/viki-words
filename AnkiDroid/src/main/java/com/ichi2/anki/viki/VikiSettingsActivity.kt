@@ -16,6 +16,7 @@ import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
+import com.ichi2.anki.viki.ui.VikiParentPinScreen
 import com.ichi2.anki.viki.ui.VikiPrompt
 import com.ichi2.anki.viki.ui.VikiPromptAction
 import com.ichi2.anki.viki.ui.VikiSettingsScreen
@@ -34,6 +35,9 @@ import java.io.File
 class VikiSettingsActivity : AnkiActivity() {
     /** 站内统一样式的提示弹层（导入来源 / 恢复预览 / 覆盖确认 / 撤销） */
     private val prompt = mutableStateOf<VikiPrompt?>(null)
+
+    /** 家长密码独立页：true 时盖在设置页之上，返回即回设置 */
+    private val pinOpen = mutableStateOf(false)
 
     /** 系统文件选择器：可一次多选 .apkg。用通配 MIME 是因为各家 apkg 报的 type 不一致。 */
     private val importApkgLauncher =
@@ -67,23 +71,28 @@ class VikiSettingsActivity : AnkiActivity() {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     // VikiSettingsScreen 自己会套 VikiTheme，这里不再重复套一层
-                    VikiSettingsScreen(
-                        onBack = { finish() },
-                        onOpenHome = { openTab("HOME") },
-                        onOpenDecks = { openTab("DECKS") },
-                        onOpenReport = { openTab("REPORT") },
-                        onOpenAdmin = {
-                            // 暗门：换成 Anki 管理界面（DeckPicker），给导入 apkg / 备份 / 模板调试用
-                            startActivity(Intent(this@VikiSettingsActivity, DeckPicker::class.java))
-                        },
-                        onImportBooks = ::askImportSource,
-                        onExportBackup = ::exportBackup,
-                        onRestoreBackup = { restoreLauncher.launch(arrayOf("*/*")) },
-                        onRestoreSnapshot = ::restoreLatestSnapshot,
-                        onUndoRestore = ::askUndoRestore,
-                        prompt = prompt.value,
-                        onPromptDismiss = { prompt.value = null },
-                    )
+                    if (pinOpen.value) {
+                        VikiParentPinScreen(onBack = { pinOpen.value = false })
+                    } else {
+                        VikiSettingsScreen(
+                            onBack = { finish() },
+                            onOpenHome = { openTab("HOME") },
+                            onOpenDecks = { openTab("DECKS") },
+                            onOpenReport = { openTab("REPORT") },
+                            onOpenAdmin = {
+                                // 暗门：换成 Anki 管理界面（DeckPicker），给导入 apkg / 备份 / 模板调试用
+                                startActivity(Intent(this@VikiSettingsActivity, DeckPicker::class.java))
+                            },
+                            onOpenParentPin = { pinOpen.value = true },
+                            onImportBooks = ::askImportSource,
+                            onExportBackup = ::exportBackup,
+                            onRestoreBackup = { restoreLauncher.launch(arrayOf("*/*")) },
+                            onRestoreSnapshot = ::restoreLatestSnapshot,
+                            onUndoRestore = ::askUndoRestore,
+                            prompt = prompt.value,
+                            onPromptDismiss = { prompt.value = null },
+                        )
+                    }
                 }
             },
         )

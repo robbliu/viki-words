@@ -143,7 +143,16 @@ object VikiBackup {
      * 不备份：家长密码（本机门禁）、设备 id、集合路径（跨机无效）。
      * 其余设置一律进包——「设置整组以备份为准」必须真的整组。
      */
-    private val SKIP_KEYS = setOf("viki_parent_pin", KEY_DEVICE_ID, "deckPath")
+    private val SKIP_KEYS =
+        setOf(
+            "viki_parent_pin",
+            // 家长密码的位数与密保问答同样属于本机门禁，别跟着备份跑到别的设备
+            "viki_parent_pin_len",
+            "viki_parent_q",
+            "viki_parent_a",
+            KEY_DEVICE_ID,
+            "deckPath",
+        )
 
     /** 不备份：备份自身的记账项 */
     private val SKIP_PREFIXES = listOf("viki_backup_")

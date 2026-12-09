@@ -9,6 +9,7 @@ import android.content.res.AssetFileDescriptor
 import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.media.PlaybackParams
+import android.media.SoundPool
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -230,6 +231,60 @@ class VikiSpeaker(
         val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
         Log.i(TAG, "speak '$text' result=$result rate=$effective")
     }
+
+    /**
+     * 拼写键盘的字母念名。
+     *
+     * 以前这里直接走 TTS（一次一个字母，QUEUE_FLUSH），手一快就排不上队——用户反馈「按快了发音跟不上」。
+     * 现在 26 个字母的念名音频随包内置（assets/audio/letters/a..z.mp3），用 SoundPool 预载并发播放：
+     * 连按不同字母可以叠着出声，不再等上一句念完。音频缺失 / 加载失败才退回 TTS。
+     */
+    fun speakLetter(letter: String, force: Boolean = true) {
+        val key = letter.trim().lowercase()
+        if (key.isEmpty()) return
+        if (!force && !autoSoundEnabled()) return
+        val pool = letterPool
+        val id = letterIds[key]
+        if (pool != null && id != null && id > 0) {
+            pool.play(id, 1f, 1f, 1, 0, 1f)
+            Log.i(TAG, "letter '$key' pooled")
+            return
+        }
+        speak(key, force = true)
+    }
+
+    /** 字母念名音频池：首次用时才建，26 个 mp3 一次预载（每个约 10KB） */
+    private val letterPool: SoundPool? by lazy {
+        runCatching {
+            val pool =
+                SoundPool
+                    .Builder()
+                    .setMaxStreams(4)
+                    .setAudioAttributes(
+                        android.media.AudioAttributes
+                            .Builder()
+                            .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build(),
+                    ).build()
+            val ids = HashMap<String, Int>(32)
+            ('a'..'z').forEach { c ->
+                runCatching {
+                    appContext.assets.openFd("audio/letters/$c.mp3").use { fd ->
+                        ids[c.toString()] = pool.load(fd, 1)
+                    }
+                }
+            }
+            letterIds = ids
+            Log.i(TAG, "letter pool loaded ${ids.size}/26")
+            pool
+        }.getOrElse {
+            Log.w(TAG, "letter pool failed: ${it.message}")
+            null
+        }
+    }
+
+    private var letterIds: Map<String, Int> = emptyMap()
 
     /**
      * 读中文（释义 / 中文选项 / 中文题面）。

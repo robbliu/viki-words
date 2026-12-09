@@ -387,7 +387,22 @@ fun VikiStudyScreen(
                         val lb = lookBack
                         val ip = inPlace
                         val item = quizPlan.getOrNull(index)
-                        if (ip != null) {
+                        if (ip != null && ip.card) {
+                            // 答错先看卡背面，再重出同一道题
+                            VikiLookBackCard(
+                                word = ip.item.word.word,
+                                cn = ip.item.word.cn,
+                                pos = ip.item.word.pos,
+                                syllable = ip.item.word.syllable.ifBlank { ip.item.question.syllable },
+                                exampleEn = ip.item.word.exampleEn,
+                                exampleCn = ip.item.word.exampleCn,
+                                progressLabel = "第 ${index + 1} / ${quizPlan.size} 题 · 先看一遍",
+                                speaker = speaker,
+                                onContinue = { inPlace = ip.copy(card = false, attempt = 1) },
+                                onQuit = { confirmExit = true },
+                                showQuit = false,
+                            )
+                        } else if (ip != null) {
                             // 原地补答：同一道题重出，提示递进（第 1 次音节骨架、第 2 次完整音节块）
                             QuizRunner(
                                 question = ip.item.question,
@@ -397,6 +412,8 @@ fun VikiStudyScreen(
                                 speaker = speaker,
                                 showProgress = false,
                                 lookBackOnWrong = false,
+                                // 同一道题重出：换 attempt 就重置输入/判定/submitted，否则按钮点不动
+                                attemptKey = ip.attempt,
                                 hint = retryHintOf(ip.item.word.word, ip.item.question.syllable, ip.attempt),
                                 onAnswer = { ok ->
                                     val word = ip.item.word
@@ -472,6 +489,7 @@ fun VikiStudyScreen(
                                     }
                                 },
                                 lookBackOnWrong = false,
+                                attemptKey = lb,
                                 onQuit = { confirmExit = true },
                             )
                         } else if (item == null) {
@@ -494,7 +512,9 @@ fun VikiStudyScreen(
                                             !word.isNew &&
                                             vikiAnswerRetry(ctx) > 0
                                         ) {
-                                            inPlace = InPlaceRetry(item, attempt = 1)
+                                            // 先给一张词卡背面（用户以为「再看一次」会把卡背面翻回来），
+                                            // 点「看完了，再拼一次」才重出同一道题
+                                            inPlace = InPlaceRetry(item, attempt = 0, card = true)
                                             return@answer
                                         }
                                         // 新词有两道题（识别 + 轻量输出）：同一张卡只结账一次，
