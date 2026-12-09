@@ -245,7 +245,15 @@ fun VikiLibraryScreen(
                         // —— 分组词书
                         val stageBooks = library?.booksOfStage(stageId).orEmpty()
                         val seriesNames = remember(library) { library?.series.orEmpty().associate { it.id to it.name } }
-                        val groups = remember(stageBooks, seriesNames) { stageBooks.groupBy { it.seriesId } }
+                        // 体系顺序：词书/考试词表（百词斩）排在教材体系前面，同一类里按 seriesId 稳定排序
+                        val groups = remember(stageBooks) {
+                            stageBooks.groupBy { it.seriesId }.entries.sortedWith(
+                                compareBy(
+                                    { entry -> if (entry.value.any { it.kind == "wordlist" }) 0 else 1 },
+                                    { entry -> entry.key },
+                                ),
+                            )
+                        }
 
                         if (query.isBlank()) {
                             if (stageBooks.isEmpty()) {

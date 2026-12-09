@@ -263,6 +263,7 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
 3. 尺寸口径：`contentPaddingV` **7dp**（横向 17dp 不动）；列间距 `spacedBy(2.dp)`；进度条与提示行间距 4dp；提示「再点一下取消勾选」`t12`。
 4. 结果：真机卡高 116dp → **90dp**（304px → 235px @420dpi），一屏内第三本书整卡可见、第四本标题露出。同批「举一反三」：`VikiWordbooksScreen` 的 `BookRow` 竖内边距 `space12` → **10dp**；`WordRow` 竖内边距 14 → **10dp**、释义到来源 chip 的间距 8 → **6dp**。设置页每行是「标题 + 说明」两行的自然高（57dp 最小值），报告页三卡留白属呼吸感，均**不动**。
 5. 同批补两处 **56dp 触控**（附录 D.1 口径，视觉不动）：学习页**右上角星标钮**（内层 46dp 圆不变，外套 56dp `clickable`）、词卡页**大喇叭**（内层 53dp + 4dp 厚底不变，外套 57dp `clickable`，让命中盒到 56dp 以上）。`layout-selfcheck -All` 六屏由 2 条问题降为 **0 条**。词书页「错题本」小卡与宽屏右栏卡改用首页同款 `VikiEntryIcons.wrong`（`VikiGlyphIcon(..., VikiTone.Coral)`），不再用旧 `VikiIcons.wrong`。
+6. **体系分组顺序（2026-12-09 定稿）**：分组头不是按 JSON 里 `books` 的先后顺序排，而是**词书/考试词表（`kind == "wordlist"`，即百词斩词书）排在教材体系（北京版 / 北师大版）前面**，同类内按 `seriesId` 字典序稳定排序（`VikiLibraryScreen` 里对 `groupBy` 后的 entries 做 `compareBy`）。这样初中学段是「百词斩词书（2026 蝶变初中词汇）」在上、「北师大版 6 册」在下；小学学段本来就已是百词斩在前，改动后顺序不变。
 
 ### 9.3 学习页 v15（五态）
 
