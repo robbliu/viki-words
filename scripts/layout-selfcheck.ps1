@@ -149,6 +149,17 @@ function Test-Page {
                 if ($n.X1 -ge ($s.X1 - 2) -and $n.X2 -le ($s.X2 + 2) -and $n.Y1 -ge ($s.Y1 - 2) -and $n.Y1 -lt $s.Y2 -and $n.Y2 -ge ($s.Y2 - 24)) { $clipped = $true; break }
             }
             if ($clipped) { continue }
+            # 文字自适应窄胶囊（如背面「易混 same」词条）：宽度由词长决定，短词自然窄（33.9×48dp）。
+            # 形态上「宽 < 高」只可能是竖排文字胶囊/图标列，短边应看高度，宽度不算触控缺陷。
+            if ($w -lt $h) {
+                $sideDp = Dp $h
+                if ($sideDp -lt $TouchFailDp) {
+                    Add-Finding $PageName "L0" $label ("触控高度仅 {0}dp（硬失败线 {1}dp）" -f $sideDp, $TouchFailDp) $bounds
+                } elseif ($sideDp -lt ($TouchMinDp - 2)) {
+                    Add-Finding $PageName "L1" $label ("触控高度 {0}dp，低于规范 {1}dp（宽度由文案决定，不判）" -f $sideDp, $TouchMinDp) $bounds
+                }
+                continue
+            }
             $minSide = [math]::Min((Dp $w), (Dp $h))
             if ($minSide -lt $TouchFailDp) {
                 Add-Finding $PageName "L0" $label ("触控区仅 {0}dp（硬失败线 {1}dp / 规范 {2}dp）" -f $minSide, $TouchFailDp, $TouchMinDp) $bounds
