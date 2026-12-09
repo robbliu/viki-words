@@ -102,3 +102,34 @@ python3 audit_asr.py --lang uk --workers 2   # 全库（2 核云机约 1.5~2 分
 - 自检方法：抓设备实际合成的 PCM（debug 包把每次合成落到 `files/tts/last_sentence.wav`），
   再跑一次 ASR；**别只靠人耳判断"少了某个词"**，也别只看时长——丢词前后时长只差几十毫秒。
 - 加词库后要重跑：`make_lexicon_extra.py` → 重出包。App 侧是增量补文件，不会整包重解压。
+## 9. 词尾 /θ/ 被压得太低（2026-12-10）
+
+用户报「south 的 th 太轻」，量化后确认是**音色级、成类**的缺陷，不是播放问题。
+
+| 项 | 事实 |
+|---|---|
+| 度量口径 | 词尾摩擦段 RMS / 元音峰值 RMS（dB），摩擦段按「元音后 zcr>0.22 且 rms>0.8% 峰值」取 |
+| `us/south.mp3`（改前） | **-38.8dB**，只剩 10ms 可见，4–8kHz 几乎空白 → 听着像 "sou" |
+| `uk/south.mp3` | -29dB（英音明显好一些） |
+| 全库 -th 结尾美音 46 条 | 中位约 -25dB；**17 条低于 -31dB**（见下） |
+| 参照 | 同库词末 /s/ 约 -10dB；自然英语词末 /θ/ 约 -20~-25dB |
+
+低于 -31dB 的 17 个词（越低越听不见）：
+
+```
+south(-41) mouth(-40) earth(-39) with(-39) worth(-39) north(-38) health(-38)
+both(-38) month(-38) ninth(-37) fifteenth(-37) growth(-36) seventieth(-35)
+sixtieth(-34) eighth(-33) strength(-31) twentieth(-30)
+```
+
+四条多词短语也有同样问题（未处理，留待批量时一起）：`go_well_with` `deal_with` `to_begin_with` `catch_up_with`。
+
+**修法**（`tools/tts/fix_wordfinal_theta.py`，用 kokoro venv 跑）：
+
+1. 重新合成（af_heart / phonemize en-us / speed 1.0，音节切片 0.92）——注意**重新合成本身就比旧资产好 12dB**（旧资产可能是更早批次），south 从 -38.8 直接到 -26.8；
+2. 对「元音结束后的摩擦尾段」做平滑增益（30ms 渐入 / 20ms 渐出，最多 +12dB），把 θ 抬到 -20dB 左右；
+3. 落盘 64k/24k/mono，同步 `docs/viki/wordbank/media/*/audio/<slug>-us.mp3`（闸门 L0 的 `audio_pair_drift` 会拦）。
+
+**south 本次结果**：`us/south.mp3` θ 从 -38.8dB / 10ms → **-22.1dB / 80ms**，时长 0.683s（<1.5s 闸门），音节切片 `syl/south_0.mp3` 同步重做（0.747s / -21.6dB）。对比图见 `C:\Users\robb\viki-build\south_fix\theta_compare.png`。
+
+**为什么不做成全库自动扫一遍就批量刷**：θ 太轻是「按词偶发」（bath -18 / cloth -17 / truth -21 都正常），批量重合成会把本来正常的 1000+ 条一起动了；正确姿势是先扫出低于阈值的那批，再逐条重合成 + 补强，和 §2 的「按词混用音色」同一原则。
