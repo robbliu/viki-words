@@ -34,8 +34,14 @@ private const val TAG = "VikiSpeech"
 /** 音节朗读序列的 TTS 语句 id：念完音节后回读整词 */
 private const val SEQ_UTTERANCE = "viki-syllable-seq"
 
-/** 音节片段之间的静默间隔（毫秒），太紧凑会糊成一串 */
-private const val SYLLABLE_GAP_MS = 90L
+/** 音节片段之间的静默间隔（毫秒），太紧凑会糊成一串；2026-12-10 用户要求间隔翻倍：90 -> 180 */
+private const val SYLLABLE_GAP_MS = 180L
+
+/**
+ * 「整词 → 音节」「音节 → 回读整词」两个接缝的静默（毫秒）。
+ * 2026-12-10 用户要求三遍之间留气口，取和音节间隔同档的 180ms。
+ */
+private const val SEQUENCE_GAP_MS = 180L
 
 /**
  * 把 `Mon-day` 拆成 [Mon, day]。
@@ -59,8 +65,9 @@ internal const val DEFAULT_RATE = "1.0"
  * 整句（例句）在读时的基准速度：长句比单词更容易听不清，压到 0.85。
  * 最终速度 = 这个基准 x 设置页「播放速度」，设置页仍然是唯一的总开关。
  * 2026-12-07：用户反馈句子比单词快、也比单词小声，基准 0.9 -> 0.85，并在 Kokoro 侧做峰值归一化。
+ * 2026-12-10：用户再压一档，整句（含回退系统 TTS）统一 rate() x 0.80。
  */
-internal const val SENTENCE_BASE_RATE = 0.85f
+internal const val SENTENCE_BASE_RATE = 0.80f
 
 /** 依次尝试的引擎：小米语音（自带英文）→ 其他已装引擎 → 系统默认。null = 系统默认 */
 private val ENGINES = listOf("com.xiaomi.mibrain.speech", "com.google.android.tts", null)
@@ -145,8 +152,8 @@ class VikiSpeaker(
                                         val word = seqReplayWord ?: return
                                         seqReplayWord = null
                                         Log.i(TAG, "syllable seq done, replay '$word'")
-                                        // 音节念完再回读一遍整词（用内置音频，没音频走 TTS）
-                                        speak(word, force = true)
+                                        // 音节念完再回读一遍整词（用内置音频，没音频走 TTS）；先留一口气
+                                        mainHandler.postDelayed({ speak(word, force = true) }, SEQUENCE_GAP_MS)
                                     }
 
                                     @Deprecated("Deprecated in Java")
@@ -524,7 +531,11 @@ class VikiSpeaker(
         val r = rate()
         val sayChunks = {
             // 优先：音节片段也有内置神经音色音频，逐块串起来播，末尾回读整词
-            if (playSyllableChain(word, chunks, 0, r) { speak(word, force = true) }) {
+            if (playSyllableChain(word, chunks, 0, r) {
+                    // 音节念完先留一口气，再回读整词
+                    mainHandler.postDelayed({ speak(word, force = true) }, SEQUENCE_GAP_MS)
+                }
+            ) {
                 Log.i(TAG, "say syllables bundled '${chunks.joinToString("-")}' x$r")
             } else {
                 val engine = tts
@@ -579,7 +590,8 @@ class VikiSpeaker(
         val mp = player
         val duration = mp?.duration?.takeIf { it > 0 }
         if (duration != null) {
-            mainHandler.postDelayed(onDone, duration.toLong())
+            // 整词播完留 SEQUENCE_GAP_MS 再接音节（2026-12-10 用户要求三遍之间留气口）
+            mainHandler.postDelayed(onDone, duration.toLong() + SEQUENCE_GAP_MS)
         } else {
             mp?.setOnCompletionListener { onDone() }
         }

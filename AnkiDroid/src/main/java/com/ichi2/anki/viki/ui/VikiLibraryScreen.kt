@@ -443,14 +443,14 @@ private fun BookCard(
         contentPaddingV = 7.dp,
         onClick = clickable,
     ) {
-        // 书脊作为覆盖层：高度 = 卡片内容区高度，上下各留 contentPaddingV，视觉上通到底
+        // 书脊作为覆盖层：高度 = 卡内高 76%（上下居中留白），2026-12-10 用户拍板「竖柱太满，缩一缩、仍居中」
         Box(Modifier.fillMaxWidth()) {
             Box(Modifier.matchParentSize()) {
                 Box(
                     Modifier
                         .align(Alignment.CenterStart)
                         .width(11.dp)
-                        .fillMaxHeight()
+                        .fillMaxHeight(0.76f)
                         .clip(RoundedCornerShape(99.dp))
                         .background(
                             if (inPlan) {

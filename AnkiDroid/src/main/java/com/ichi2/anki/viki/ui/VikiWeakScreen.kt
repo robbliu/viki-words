@@ -13,10 +13,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,12 +26,15 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,8 +48,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.viki.VikiWeak
@@ -164,6 +173,7 @@ fun VikiWeakScreen(
                                 WeakRow(
                                     entry = e,
                                     gradLimit = gradLimit,
+                                    selected = e.word in selected,
                                     onToggle = {
                                         touched = true
                                         selected =
@@ -289,64 +299,142 @@ private fun WeakStatCell(
 private fun WeakRow(
     entry: WeakEntry,
     gradLimit: Int,
+    selected: Boolean,
     onToggle: () -> Unit,
     onLongPress: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val pillShape = RoundedCornerShape(99.dp)
-    Row(
+    // 选中态（2026-12-10 用户拍板方案 A）：整行浅橙底 + 左侧 6dp 橙条 + 右端 28dp 实心勾；
+    // 未选 = 无底色 + 空心描边圈。之前只切 selected 不画任何东西，点了看不出选没选上。
+    Box(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .combinedClickable(onClick = onToggle, onLongClick = onLongPress)
-                .padding(horizontal = 6.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+                .background(if (selected) colors.highlight else Color.Transparent)
+                .combinedClickable(onClick = onToggle, onLongClick = onLongPress),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            // 第一行：单词 + 音标
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    entry.word,
-                    style = MaterialTheme.vikiType.t20,
-                    color = colors.textPrimary,
-                    modifier = Modifier.weight(1f, fill = false),
+        if (selected) {
+            // 左橙条必须先进一层 matchParentSize 的空 Box：外层 Box 是 wrap-content，
+            // 直接把 fillMaxHeight(0.72f) 挂在它上面会拿到无界高度、量出 0 高（真机第一版就是看不见）。
+            Box(Modifier.matchParentSize()) {
+                Box(
+                    Modifier
+                        .align(Alignment.CenterStart)
+                        .width(6.dp)
+                        .fillMaxHeight(0.72f)
+                        .clip(pillShape)
+                        .background(colors.primary),
                 )
-                if (entry.ipa.isNotBlank()) {
-                    Spacer(Modifier.width(8.dp))
+            }
+        }
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 6.dp, top = 14.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BoxWithConstraints(modifier = Modifier.weight(1f)) {
+            val colMaxWidth = constraints.maxWidth
+            Column {
+                // 第一行：单词 + 音标。单词按自然宽度量（`maxLines=1`），音标吃剩余宽度。
+                // 但「experience」+「/ɪkˈspɪriəns/」这类长词组整行放不下——两边都 weight 会把单词
+                // 挤成「experien/ce」两行，单词自然宽 + 音标吃剩下又会把音标截成「/ɪkˈspriə…」。
+                // 这里先用 TextMeasurer 量一下：放得下就同行，放不下就把音标挪到释义行开头。
+                val textMeasurer = rememberTextMeasurer()
+                val wordStyle = MaterialTheme.vikiType.t20
+                val ipaStyle = MaterialTheme.vikiType.t135
+                val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
+                val ipaInline =
+                    entry.ipa.isBlank() ||
+                        run {
+                            val need =
+                                textMeasurer.measure(entry.word, wordStyle, maxLines = 1).size.width +
+                                    gapPx +
+                                    textMeasurer.measure(entry.ipa, ipaStyle, maxLines = 1).size.width
+                            need <= colMaxWidth
+                        }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        entry.word,
+                        style = wordStyle,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (entry.ipa.isNotBlank() && ipaInline) {
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            entry.ipa,
+                            style = ipaStyle,
+                            color = colors.textTertiary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+                if (entry.ipa.isNotBlank() && !ipaInline) {
+                    Spacer(Modifier.height(2.dp))
                     Text(
                         entry.ipa,
-                        style = MaterialTheme.vikiType.t135,
+                        style = ipaStyle,
                         color = colors.textTertiary,
                         maxLines = 1,
-                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
+                Spacer(Modifier.height(3.dp))
+                Text(
+                    listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
+                    style = ipaStyle,
+                    color = colors.textSecondary,
+                )
+            }
+            }
+            Spacer(Modifier.width(dims.space8))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .clip(pillShape)
+                        .background(colors.coralBg)
+                        .border(androidx.compose.foundation.BorderStroke(1.2.dp, colors.coralBorder), pillShape)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+            ) {
+                Text(
+                    "还差 ${(gradLimit - entry.progress).coerceAtLeast(1)} 次",
+                    style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                    color = colors.coral,
+                    maxLines = 1,
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(28.dp)
+                        .clip(CircleShape)
+                        .then(
+                            if (selected) {
+                                Modifier.background(colors.primary)
+                            } else {
+                                Modifier.border(androidx.compose.foundation.BorderStroke(1.6.dp, colors.outline), CircleShape)
+                            },
+                        ),
+            ) {
+                if (selected) {
+                    Icon(
+                        VikiIcons.check,
+                        contentDescription = "已选",
+                        tint = Color.White,
+                        modifier = Modifier.size(17.dp),
                     )
                 }
             }
-            Spacer(Modifier.height(3.dp))
-            Text(
-                listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                style = MaterialTheme.vikiType.t135,
-                color = colors.textSecondary,
-            )
-        }
-        Spacer(Modifier.width(dims.space8))
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier =
-                Modifier
-                    .clip(pillShape)
-                    .background(colors.coralBg)
-                    .border(androidx.compose.foundation.BorderStroke(1.2.dp, colors.coralBorder), pillShape)
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-        ) {
-            Text(
-                "还差 ${(gradLimit - entry.progress).coerceAtLeast(1)} 次",
-                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
-                color = colors.coral,
-                maxLines = 1,
-            )
         }
     }
 }

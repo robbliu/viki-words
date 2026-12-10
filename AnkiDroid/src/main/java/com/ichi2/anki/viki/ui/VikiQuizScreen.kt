@@ -2474,10 +2474,12 @@ internal fun QuizRunner(
  * 例句题面 + 右上角浮动的喇叭，文字按「四周型环绕」绕开它（2026-12-10 用户点名要 WPS 的四周型环绕）。
  *
  * 不是「右侧留一条空白把整段压窄」，而是只让**喇叭旁边的那几行**变短：
- * 1) 先按「窄列宽 = 整幅宽 − 喇叭槽位 − 8dp」把句子排一遍，拿到每一行的底边；
- * 2) 数出完全落在喇叭纵向区间（48dp + 2dp 间隙）里的行数 k；
- * 3) 前 k 行按窄列宽排版、居中；第 k 行之后的文字回到整幅宽度——所以下面几行是通栏的。
- * 一句话只占一行且短到不撞喇叭时（k ≥ 行数）整段仍走窄列，观感旧版一致。
+ * 1) 先按「窄列宽 = 整幅宽 − 喇叭宽度 − 边距」把句子排一遍，拿到每一行的底边；
+ * 2) 数出完全落在喇叭纵向区间（40dp + 2dp 间隙）里的行数 k；
+ * 3) 前 k 行按窄列宽排版、左边缘与整幅对齐（只是在右侧绕开喇叭）；第 k 行之后的文字回到整幅宽度——所以下面几行是通栏的。
+ * 一句话只在喇叭区间内排完（k ≥ 行数）时整段走窄列，和旧版观感一致。
+ * 注意：测量用的宽度必须与渲染宽度严格相等（这里统一 reserve = 40 + 8 + 2），
+ * 否则测量多让出几 dp，头段重排时会多折出一行，出现「一个 to 单独占一行」。
  */
 @Composable
 private fun SentenceAroundSpeaker(
@@ -2488,12 +2490,14 @@ private fun SentenceAroundSpeaker(
 ) {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val slot = 48.dp
+    val icon = 40.dp
     val gapX = 8.dp
     val gapY = 2.dp
+    // 环绕留白：文字右边离喇叭 10dp（gapX 再留 2dp 给测量/渲染的取整误差，两处必须同宽）
+    val reserve = icon + gapX + 2.dp
     Box(Modifier.fillMaxWidth()) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val narrow = (maxWidth - slot - gapX).coerceAtLeast(96.dp)
+            val narrow = (maxWidth - reserve).coerceAtLeast(96.dp)
             val laid = remember(sentence, narrow, style) {
                 measurer.measure(
                     AnnotatedString(sentence),
@@ -2504,7 +2508,7 @@ private fun SentenceAroundSpeaker(
             // 只有「喇叭区间内刚好排完几行、后面还有文字」时才拆两段
             val splitAt = remember(laid, narrow, density) {
                 var k = 0
-                while (k < laid.lineCount && with(density) { laid.getLineBottom(k).toDp() } <= slot + gapY) {
+                while (k < laid.lineCount && with(density) { laid.getLineBottom(k).toDp() } <= icon + gapY) {
                     k++
                 }
                 if (k <= 0 || k >= laid.lineCount) -1 else laid.getLineStart(k)
@@ -2512,8 +2516,16 @@ private fun SentenceAroundSpeaker(
             val head = if (splitAt > 0) sentence.substring(0, splitAt).trimEnd() else sentence
             val tail = if (splitAt > 0) sentence.substring(splitAt).trimStart() else ""
             Column(Modifier.fillMaxWidth()) {
-                Box(Modifier.width(narrow).align(Alignment.CenterHorizontally)) {
-                    Text(head, style = style, color = color, textAlign = TextAlign.Center)
+                // 环绕的关键：左侧不缩进、只把右边让给喇叭——这样头部几行的左边缘与下方通栏行对齐，
+                // 视觉上才是「文字绕开喇叭」，而不是「整段被推到右边」
+                Box(Modifier.fillMaxWidth().padding(end = reserve)) {
+                    Text(
+                        head,
+                        style = style,
+                        color = color,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
                 }
                 if (tail.isNotEmpty()) {
                     Text(
