@@ -1014,7 +1014,9 @@ private fun LearnPanelV15(
                                 }
                                 Spacer(Modifier.height(26.dp))
                                 Text(
-                                    "先自己想一想意思，再翻面",
+                                    // 2026-12-10：提示与按钮统一动词——提示直接点名按钮「看释义」，
+                                    // 不再写「翻面」（黑盒测试里孩子到处找「翻面」那个按钮）
+                                    "先自己想一想意思，再点「看释义」",
                                     style = MaterialTheme.vikiType.t16,
                                     color = colors.textTertiary,
                                 )
@@ -1685,7 +1687,7 @@ private fun StudyHowToSideCard(
         }
         Box(Modifier.fillMaxWidth().heightIn(min = 96.dp), contentAlignment = Alignment.Center) {
             Text(
-                "先自己想一想意思，再翻面",
+                "先自己想一想意思，再点「看释义」",
                 style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,

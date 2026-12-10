@@ -175,7 +175,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 title =
                                     studyScopeLabel.value ?: when (studyMode.value) {
                                         StudyMode.NEW_FIRST -> "先学新词"
-                                        StudyMode.REVIEW_FIRST -> "先清今天到期的复习"
+                                        StudyMode.REVIEW_FIRST -> "先复习学过的词"
                                         StudyMode.NORMAL -> "先清复习，再学新词"
                                     },
                                 onExit = ::exitStudy,

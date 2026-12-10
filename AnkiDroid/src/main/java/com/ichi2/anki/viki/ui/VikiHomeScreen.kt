@@ -426,7 +426,8 @@ private fun EntryTiles(
                 glyph = VikiEntryIcons.due,
                 tone = VikiTone.Orange,
                 fill = entryFill(c, ENTRY_REVIEW_BG),
-                title = "今天到期",
+                // 2026-12-10 黑盒测试：孩子把「今天到期」读成「牛奶过期」，改成直白的「该复习啦」
+                title = "该复习啦",
                 count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
                 hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
                 modifier = Modifier.weight(1f),

@@ -341,10 +341,13 @@ fun VikiParentPinScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                             qs.take(3).forEachIndexed { i, q ->
                                 Text(q, style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
+                                // 2026-12-10 黑盒测试：答案框原来没占位提示，家长不知道能写中文；
+                                // 不切英文键盘（题目答案是中文自由文本，强切 ASCII 反而打不出字）。
                                 OutlinedTextField(
                                     value = answers.getOrElse(i) { "" },
                                     onValueChange = { v -> answers = answers.toMutableList().also { it[i] = v } },
                                     singleLine = true,
+                                    placeholder = { Text("答案，写中文也可以", style = MaterialTheme.vikiType.t135) },
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                             }
@@ -484,7 +487,7 @@ private fun SecQuestionFields(
                     value = answers.getOrElse(i) { "" },
                     onValueChange = { onAnswer(i, it) },
                     singleLine = true,
-                    placeholder = { Text("答案") },
+                    placeholder = { Text("答案，写中文也可以", style = MaterialTheme.vikiType.t135) },
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                 )
             }

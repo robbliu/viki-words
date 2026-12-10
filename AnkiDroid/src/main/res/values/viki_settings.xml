@@ -38,7 +38,8 @@
          预设只管「忘掉的词多久回来、以后隔多久再考、每天最多复习多少」，不管每天学几个新词 -->
     <string name="viki_deck_preset_key">viki_deck_preset</string>
     <string name="viki_deck_preset_title">忘词当天回来几次</string>
-    <string name="viki_deck_preset_summary">决定忘掉的词当天回来几次、隔多久回来</string>
+    <!-- 2026-12-10 黑盒测试：原「决定忘掉的词当天回来几次、隔多久回来」孩子读不懂，改成一句大白话 -->
+    <string name="viki_deck_preset_summary">忘掉的词，多久回来考你一次</string>
     <string-array name="viki_preset_entries">
         <item>练到熟：忘了 1 分钟就回来，当天反复练到记住</item>
         <item>两次：忘了 1 分钟、10 分钟各回来一次，隔天再复习</item>

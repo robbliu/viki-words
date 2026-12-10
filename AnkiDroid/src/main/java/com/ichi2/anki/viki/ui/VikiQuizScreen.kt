@@ -2529,7 +2529,8 @@ internal fun QuizRunner(
                     )
                     if (right) {
                         Text(
-                            if (held) "已停住 · 点按钮去下一题" else "点屏幕任意处停住",
+                            // 2026-12-10：说清「停住的是什么」，别让孩子猜「停住」是什么意思
+                            if (held) "已停住 · 想好了点「下一题」" else "想自己安排下一题？点一下屏幕就停住",
                             style = MaterialTheme.vikiType.t135,
                             color = colors.textTertiary,
                             modifier = Modifier.fillMaxWidth(),

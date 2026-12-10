@@ -136,14 +136,22 @@ fun VikiMasteryRamp(
         }
         if (total > 0) {
             Spacer(Modifier.height(6.dp))
+            // 2026-12-10 黑盒测试：「条形只算学过的 N 个词；全库 3627 个词，未学 3612」概念堆太多，
+            // 拆成三句短的：先讲正面（认识多少、会写多少），口径与全库数各占一行小字。
             Text(
-                "会写 ${segments[3].second} · 条形只算学过的 $learned 个词；全库 $total 个词，未学 ${segments[0].second} 个词",
+                "已经认识 $learned 个词 · 会写 ${segments[3].second} 个",
                 style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                "会写 = 只看拼写或听写、跨天答对",
+                "会写 = 能默写出来（拼写或听写，隔天还答对）",
+                style = MaterialTheme.vikiType.t12,
+                color = c.textQuaternary,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "全库共 $total 个词",
                 style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
             )
