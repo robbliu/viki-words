@@ -61,6 +61,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -220,6 +221,34 @@ private fun QuizCnTitle(
         color = MaterialTheme.vikiColors.textPrimary,
         modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPad),
         textAlign = TextAlign.Center,
+    )
+}
+/** [QuizCnTitle] 的「四周型环绕」版：词性徽标在上，正文按喇叭环绕排，喇叭浮右上角 */
+@Composable
+private fun QuizCnTitleAround(
+    cn: String,
+    onSpeak: () -> Unit,
+    style: TextStyle = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Normal),
+) {
+    val segs = posSegments(cn)
+    val chips = segs.mapNotNull { it.first }
+    if (chips.isNotEmpty()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            chips.forEachIndexed { i, c ->
+                if (i > 0) Spacer(Modifier.width(6.dp))
+                VikiPosChip(c)
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+    }
+    AroundSpeakerText(
+        text = cnJoinBody(segs),
+        style = style,
+        color = MaterialTheme.vikiColors.textPrimary,
+        onSpeak = onSpeak,
     )
 }
 /** 拼写目标：只留字母、转小写（撇号 / 连字符 / 空格 / 句点都不参与比对） */
@@ -1440,12 +1469,17 @@ private fun QuizChooser(
     val ctx = LocalContext.current
     // 「我的词本」换本浮层（点 ▾ 或还没选过词本时点文本）
     var pickerOpen by remember { mutableStateOf(false) }
+    // 横屏只有 ~490dp 高：页头 + 范围 + 规模卡就吃满了整屏，3×3 九宫格会被推到滚动区外
+    // （2026-12-10 横屏实测：题面全看不见）。故横屏改成左右双栏——左「页头/范围/规模」，
+    // 右「选题型九宫格」，两栏各自可滚；竖屏仍是原来的单列滚动。
+    val landscape =
+        LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    // 九宫格列数：竖屏 3×3「一屏看全」；横屏右栏较窄，还是 3 列（靠双栏腾出高度）
+    val cols = 3
     Column(modifier = Modifier.fillMaxSize()) {
-    Column(
-        modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-    ) {
-        Spacer(Modifier.height(dims.space8))
+    @Composable
+    fun ChooserInfo() {
+        Spacer(Modifier.height(if (landscape) 2.dp else dims.space8))
         // 页头：返回固定在左上角（全 App 二级页统一）
         // 2026-12-07 统一：副标并回页头（B2 13.5 + text-2），原来单独一行 caption/text-3、且顶部空 24dp
         VikiPageHeader(
@@ -1505,7 +1539,11 @@ private fun QuizChooser(
             )
         }
         // 规模信息（设计稿是一张浅橙卡：大字报"共 N 个词"，后面跟"可以练，一次 10 题"）
-        VikiCard(tone = VikiTone.Orange, contentPaddingH = 17.dp, contentPaddingV = 14.dp) {
+        VikiCard(
+            tone = VikiTone.Orange,
+            contentPaddingH = 17.dp,
+            contentPaddingV = if (landscape) 9.dp else 14.dp,
+        ) {
             if (poolSize > 0) {
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
@@ -1520,12 +1558,15 @@ private fun QuizChooser(
                         modifier = Modifier.padding(bottom = 3.dp),
                     )
                 }
-                Text(
-                    "抽到哪题算哪题，答对不涨星、答错会进错题本",
-                    style = MaterialTheme.vikiType.t12,
-                    color = colors.textTertiary,
-                    modifier = Modifier.padding(top = 3.dp),
-                )
+                // 横屏左栏高度紧，这行小字省掉（页头副标已交代「答对答错会写进复习计划」）
+                if (!landscape) {
+                    Text(
+                        "抽到哪题算哪题，答对不涨星、答错会进错题本",
+                        style = MaterialTheme.vikiType.t12,
+                        color = colors.textTertiary,
+                        modifier = Modifier.padding(top = 3.dp),
+                    )
+                }
             } else {
                 Text(
                     // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
@@ -1545,22 +1586,29 @@ private fun QuizChooser(
             }
         }
 
+    }
+    @Composable
+    fun ChooserGrid() {
         // 选题型：可多选，右上角报"已选 N 种"
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                "选题型",
-                style = MaterialTheme.vikiType.t20,
-                color = colors.textPrimary,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                "已选 ${selected.size} 种",
-                style = MaterialTheme.vikiType.t135,
-                color = colors.textTertiary,
-            )
+        // 横屏右栏高度吃紧，这行标题省掉（底部动作条上方本来就写着「已选 N 种」）
+        if (!landscape) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    "选题型",
+                    style = MaterialTheme.vikiType.t20,
+                    color = colors.textPrimary,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    "已选 ${selected.size} 种",
+                    style = MaterialTheme.vikiType.t135,
+                    color = colors.textTertiary,
+                )
+            }
         }
-        // 三列九宫格：一屏看全九种，不用滚（设计稿 3×3）
-        QuizMode.entries.chunked(3).forEach { row ->
+        // 三列九宫格：竖屏 3×3 一屏看全（设计稿）；横屏右栏垂直空间只有 ~260dp，
+        // 卡片压紧（图标 22 / 上下内边距 8 / 不吃 hint 行），保证 3×3 也一屏看全
+        QuizMode.entries.chunked(cols).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.fillMaxWidth()) {
                 row.forEach { m ->
                     val on = m in selected
@@ -1569,7 +1617,7 @@ private fun QuizChooser(
                         selected = on,
                         fillOverride = if (on) colors.highlight else colors.surface,
                         contentPaddingH = 6.dp,
-                        contentPaddingV = 12.dp,
+                        contentPaddingV = if (landscape) 8.dp else 12.dp,
                         onClick = { onToggle(m) },
                     ) {
                         Column(
@@ -1580,31 +1628,62 @@ private fun QuizChooser(
                                 quizModeIcon(m),
                                 contentDescription = null,
                                 tint = if (on) colors.primaryDark else colors.textSecondary,
-                                modifier = Modifier.size(26.dp),
+                                modifier = Modifier.size(if (landscape) 22.dp else 26.dp),
                             )
-                            Spacer(Modifier.height(7.dp))
+                            Spacer(Modifier.height(if (landscape) 4.dp else 7.dp))
                             Text(
                                 m.label,
                                 style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                                 color = if (on) colors.primaryDark else colors.textPrimary,
                                 maxLines = 1,
                             )
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                m.hintShort,
-                                style = MaterialTheme.vikiType.t12,
-                                color = colors.textTertiary,
-                                maxLines = 1,
-                            )
+                            if (!landscape) {
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    m.hintShort,
+                                    style = MaterialTheme.vikiType.t12,
+                                    color = colors.textTertiary,
+                                    maxLines = 1,
+                                )
+                            }
                         }
                     }
                 }
-                // 行不满三列时补空位，保持卡片等宽（9 种正好 3×3，这里只是兜底）
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                // 行不满 cols 列时补空位，保持卡片等宽（竖屏 9 种正好 3×3，横屏 5+4）
+                repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
 
         Spacer(Modifier.height(dims.space16))
+    }
+    if (landscape) {
+        Row(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(dims.cardGap),
+        ) {
+            Column(
+                modifier = Modifier.weight(1f).fillMaxHeight()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+            ) {
+                ChooserInfo()
+            }
+            Column(
+                modifier = Modifier.weight(1f).fillMaxHeight()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+            ) {
+                ChooserGrid()
+            }
+        }
+    } else {
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+        ) {
+            ChooserInfo()
+            ChooserGrid()
+        }
     }
     // 动作条贴底（2026-12-09 批 3，P1-5）：有底部动作条的页一律贴底，不跟着内容浮在半屏
     val quizCount = VikiQuizLevel.quizCount(ctx)
@@ -1937,13 +2016,12 @@ internal fun QuizRunner(
                 VikiCard {
                     when (mode) {
                         QuizMode.CHOICE -> {
-                            QuizPane(speak = { speaker.speak(question.word, force = true) }) {
-                                Text(
-                                    question.word,
+                            QuizPane {
+                                AroundSpeakerText(
+                                    text = question.word,
                                     style = MaterialTheme.vikiType.t40,
                                     color = colors.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
-                                    textAlign = TextAlign.Center,
+                                    onSpeak = { speaker.speak(question.word, force = true) },
                                 )
                                 // 这里不显示词性：英→中选择题的四个选项都是中文释义，题面一给「名词/动词」
                                 // 就等于先替孩子排掉一半选项（名词只可能在名词义项里挑），成了送分题（2026-12-10）
@@ -2014,8 +2092,8 @@ internal fun QuizRunner(
                             }
                         }
                         QuizMode.CN_EN -> {
-                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                QuizCnTitle(question.cn, 40.dp)
+                            QuizPane {
+                                QuizCnTitleAround(question.cn, onSpeak = { speaker.speak(question.cn, force = true) })
                                 Text(
                                     "选出对应的英文单词",
                                     style = MaterialTheme.vikiType.t135,
@@ -2047,8 +2125,8 @@ internal fun QuizRunner(
                             )
                         }
                         QuizMode.SPELL -> {
-                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                QuizCnTitle(question.cn, 44.dp)
+                            QuizPane {
+                                QuizCnTitleAround(question.cn, onSpeak = { speaker.speak(question.cn, force = true) })
                                 Text(
                                     // 只报字母位（标点已印在题面上，不算「要敲的字数」）
                                     "首字母 ${spellTarget.first()} · ${spellTarget.length} 个字母" +
@@ -2067,8 +2145,8 @@ internal fun QuizRunner(
                             // 例句填空：2026-12-10 用户定，题面也给喇叭——
                             // 答前只读挖空句（空位换成停顿，不念答案），答完改成读整句；
                             // 喇叭不再是「右侧留一条空白」，而是按 WPS「四周型环绕」绕开
-                            SentenceAroundSpeaker(
-                                sentence = if (revealed) question.exampleFull.ifBlank { question.word } else question.exampleBlank,
+                            AroundSpeakerText(
+                                text = if (revealed) question.exampleFull.ifBlank { question.word } else question.exampleBlank,
                                 style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
                                 color = colors.textPrimary,
                                 onSpeak = {
@@ -2090,8 +2168,12 @@ internal fun QuizRunner(
                             }
                         }
                         QuizMode.SYLLABLE -> {
-                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                QuizCnTitle(question.cn, 44.dp, MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal))
+                            QuizPane {
+                                QuizCnTitleAround(
+                                    question.cn,
+                                    onSpeak = { speaker.speak(question.cn, force = true) },
+                                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
+                                )
                                 Text(
                                     "听读音，按顺序点音节",
                                     style = MaterialTheme.vikiType.t135,
@@ -2102,8 +2184,8 @@ internal fun QuizRunner(
                             }
                         }
                         QuizMode.UNSCRAMBLE -> {
-                            QuizPane(speak = { speaker.speak(question.cn, force = true) }) {
-                                QuizCnTitle(question.cn, 44.dp)
+                            QuizPane {
+                                QuizCnTitleAround(question.cn, onSpeak = { speaker.speak(question.cn, force = true) })
                                 Text(
                                     "把打乱的字母点成正确的单词",
                                     style = MaterialTheme.vikiType.t135,
@@ -2471,19 +2553,20 @@ internal fun QuizRunner(
 }
 
 /**
- * 例句题面 + 右上角浮动的喇叭，文字按「四周型环绕」绕开它（2026-12-10 用户点名要 WPS 的四周型环绕）。
+ * 题面文字 + 右上角浮动的喇叭，文字按「四周型环绕」绕开它（2026-12-10 用户点名要 WPS 的四周型环绕，
+ * 当天再扩到全部带喇叭的题型）。
  *
  * 不是「右侧留一条空白把整段压窄」，而是只让**喇叭旁边的那几行**变短：
- * 1) 先按「窄列宽 = 整幅宽 − 喇叭宽度 − 边距」把句子排一遍，拿到每一行的底边；
- * 2) 数出完全落在喇叭纵向区间（40dp + 2dp 间隙）里的行数 k；
- * 3) 前 k 行按窄列宽排版、左边缘与整幅对齐（只是在右侧绕开喇叭）；第 k 行之后的文字回到整幅宽度——所以下面几行是通栏的。
- * 一句话只在喇叭区间内排完（k ≥ 行数）时整段走窄列，和旧版观感一致。
+ * 1) 先按整幅宽度把文字排一遍，算出「居中排版时喇叭纵向区间内每行的右端」；
+ * 2) 如果没有任何一行伸进喇叭区（短标题都属于这类），整段照常整幅居中、喇叭只是浮在右上角留白里；
+ * 3) 有行会撞上，就改用窄列宽（= 整幅 − 喇叭宽度 − 边距）重排，数出完全落在喇叭区间内的行数 k，
+ *    前 k 行只在右侧让位、左边缘与下方通栏行对齐；第 k 行之后回到整幅宽度。
  * 注意：测量用的宽度必须与渲染宽度严格相等（这里统一 reserve = 40 + 8 + 2），
  * 否则测量多让出几 dp，头段重排时会多折出一行，出现「一个 to 单独占一行」。
  */
 @Composable
-private fun SentenceAroundSpeaker(
-    sentence: String,
+private fun AroundSpeakerText(
+    text: String,
     style: TextStyle,
     color: Color,
     onSpeak: () -> Unit,
@@ -2497,12 +2580,33 @@ private fun SentenceAroundSpeaker(
     val reserve = icon + gapX + 2.dp
     Box(Modifier.fillMaxWidth()) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val fullPx = constraints.maxWidth
             val narrow = (maxWidth - reserve).coerceAtLeast(96.dp)
-            val laid = remember(sentence, narrow, style) {
+            val narrowPx = with(density) { narrow.roundToPx() }
+            val iconBottomPx = with(density) { (icon + gapY).roundToPx() }
+            val laidFull = remember(text, fullPx, style) {
                 measurer.measure(
-                    AnnotatedString(sentence),
+                    AnnotatedString(text),
                     style = style,
-                    constraints = Constraints(maxWidth = with(density) { narrow.roundToPx() }),
+                    constraints = Constraints(maxWidth = fullPx),
+                )
+            }
+            // 居中排版时，喇叭区间内的行会不会顶到喇叭？不会就没必要缩窄（短标题、单行单词都属于这种）
+            val collides = remember(laidFull, fullPx, style) {
+                (0 until laidFull.lineCount).any { i ->
+                    if (laidFull.getLineBottom(i) > iconBottomPx) {
+                        false
+                    } else {
+                        val lineW = laidFull.getLineRight(i) - laidFull.getLineLeft(i)
+                        (fullPx + lineW) / 2 > fullPx - with(density) { reserve.roundToPx() }
+                    }
+                }
+            }
+            val laid = remember(text, narrow, style) {
+                measurer.measure(
+                    AnnotatedString(text),
+                    style = style,
+                    constraints = Constraints(maxWidth = narrowPx),
                 )
             }
             // 只有「喇叭区间内刚好排完几行、后面还有文字」时才拆两段
@@ -2513,28 +2617,38 @@ private fun SentenceAroundSpeaker(
                 }
                 if (k <= 0 || k >= laid.lineCount) -1 else laid.getLineStart(k)
             }
-            val head = if (splitAt > 0) sentence.substring(0, splitAt).trimEnd() else sentence
-            val tail = if (splitAt > 0) sentence.substring(splitAt).trimStart() else ""
-            Column(Modifier.fillMaxWidth()) {
-                // 环绕的关键：左侧不缩进、只把右边让给喇叭——这样头部几行的左边缘与下方通栏行对齐，
-                // 视觉上才是「文字绕开喇叭」，而不是「整段被推到右边」
-                Box(Modifier.fillMaxWidth().padding(end = reserve)) {
-                    Text(
-                        head,
-                        style = style,
-                        color = color,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                    )
-                }
-                if (tail.isNotEmpty()) {
-                    Text(
-                        tail,
-                        style = style,
-                        color = color,
-                        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-                        textAlign = TextAlign.Center,
-                    )
+            val head = if (splitAt > 0) text.substring(0, splitAt).trimEnd() else text
+            val tail = if (splitAt > 0) text.substring(splitAt).trimStart() else ""
+            if (!collides) {
+                Text(
+                    text,
+                    style = style,
+                    color = color,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+            } else {
+                Column(Modifier.fillMaxWidth()) {
+                    // 环绕的关键：左侧不缩进、只把右边让给喇叭——这样头部几行的左边缘与下方通栏行对齐，
+                    // 视觉上才是「文字绕开喇叭」，而不是「整段被推到右边」
+                    Box(Modifier.fillMaxWidth().padding(end = reserve)) {
+                        Text(
+                            head,
+                            style = style,
+                            color = color,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                    if (tail.isNotEmpty()) {
+                        Text(
+                            tail,
+                            style = style,
+                            color = color,
+                            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
             }
         }
@@ -2547,32 +2661,20 @@ private fun SentenceAroundSpeaker(
 }
 
 /**
- * 题面卡内容 + 右上角 56dp 喇叭。
- * [speak] 传 null 时不画喇叭（看图 / 例句这种念出来就把答案送了的题）。
+ * 题面卡内容区。
+ * 2026-12-10 用户定：所有带喇叭的题型统一走「四周型环绕」，喇叭浮在题面右上角（由
+ * [AroundSpeakerText] 自己画），不再为它留一条 48dp 专用槽——槽位会把正文整段压到下面，
+ * 和喇叭毫无咬合，已被否决。这里只负责把内容整幅居中铺开。
  */
 @Composable
 private fun QuizPane(
-    speak: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // 2026-12-10 用户定：右上角给喇叭留一条「专用槽位」（48dp 高、占满卡宽的最右侧），
-    // 正文整幅铺开、按自己的宽度换行，不再为喇叭让出右边距，长句也就不会被喇叭压掉半行；
-    // 同时喇叭的触控盒完全落在题面卡内（版式自检的「触控盒溢出父卡」这条归零）
-    Column(Modifier.fillMaxWidth()) {
-        if (speak != null) {
-            Box(
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-                contentAlignment = Alignment.TopEnd,
-            ) {
-                VikiSpeakButton(onClick = speak, diameter = 40.dp)
-            }
-        }
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            content = content,
-        )
-    }
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content,
+    )
 }
 
 /**
