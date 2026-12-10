@@ -2402,6 +2402,11 @@ internal fun QuizRunner(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(dims.space8),
             ) {
+                // 2026-12-10 用户定：进度提示条挪到键盘上方——「写满 N 个字母自动判 · x/N」
+                // 是输入进度，贴在键盘下面像页脚，反而离眼睛远；放上面也与按钮出现时的位置一致
+                if (typing && !answered) {
+                    VikiAutoJudgeHint(filledHint)
+                }
                 // 自绘键盘钉在底部：题面、答案格、音节喇叭无论多高，键盘位置都不动
                 // （2026-12-10 用户定：音节块会把键盘顶下去，手指要重新找位置）
                 if (!judged && (mode == QuizMode.SPELL || mode == QuizMode.DICTATION)) {
@@ -2465,8 +2470,6 @@ internal fun QuizRunner(
                             onClick = { finish(false) },
                         )
                     }
-                } else if (typing) {
-                    VikiAutoJudgeHint(filledHint)
                 }
             }
         }
@@ -2482,20 +2485,23 @@ private fun QuizPane(
     speak: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box(Modifier.fillMaxWidth()) {
+    // 2026-12-10 用户定：右上角给喇叭留一条「专用槽位」（48dp 高、占满卡宽的最右侧），
+    // 正文整幅铺开、按自己的宽度换行，不再为喇叭让出右边距，长句也就不会被喇叭压掉半行；
+    // 同时喇叭的触控盒完全落在题面卡内（版式自检的「触控盒溢出父卡」这条归零）
+    Column(Modifier.fillMaxWidth()) {
+        if (speak != null) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                contentAlignment = Alignment.TopEnd,
+            ) {
+                VikiSpeakButton(onClick = speak, diameter = 40.dp)
+            }
+        }
         Column(
-            // 右上角喇叭是覆盖层：长句换行会钻到它下面（例句填空题面实测被压掉半行），
-            // 有喇叭时右侧留出它的宽度
-            modifier = Modifier.fillMaxWidth().padding(end = if (speak != null) 56.dp else 0.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             content = content,
         )
-        if (speak != null) {
-            VikiSpeakButton(
-                onClick = speak,
-                modifier = Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-6).dp),
-            )
-        }
     }
 }
 

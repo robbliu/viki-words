@@ -134,13 +134,21 @@ fun VikiReportScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             VikiRing(progress = accuracy, size = 146.dp, stroke = 15.dp) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Row(verticalAlignment = Alignment.Bottom) {
+                                    // 2026-12-10 用户指出「%」与数字底部没对齐：改成按基线对齐
+                                    // （alignByBaseline 只对基线，不再受两侧字号行高上下留白影响）
+                                    Row {
                                         Text(
                                             "${(accuracy * 100).toInt()}",
                                             style = MaterialTheme.vikiType.t30,
                                             color = c.primaryDark,
+                                            modifier = Modifier.alignByBaseline(),
                                         )
-                                        Text("%", style = MaterialTheme.vikiType.t135, color = c.primaryDark)
+                                        Text(
+                                            "%",
+                                            style = MaterialTheme.vikiType.t135,
+                                            color = c.primaryDark,
+                                            modifier = Modifier.alignByBaseline(),
+                                        )
                                     }
                                     Text("正确率", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
                                 }
