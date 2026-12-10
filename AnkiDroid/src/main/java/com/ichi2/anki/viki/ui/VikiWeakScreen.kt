@@ -26,15 +26,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -306,8 +303,9 @@ private fun WeakRow(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val pillShape = RoundedCornerShape(99.dp)
-    // 选中态（2026-12-10 用户拍板方案 A）：整行浅橙底 + 左侧 6dp 橙条 + 右端 28dp 实心勾；
-    // 未选 = 无底色 + 空心描边圈。之前只切 selected 不画任何东西，点了看不出选没选上。
+    // 选中态（2026-12-10 用户第二次拍板）：**只有**左侧 6dp 橙条 + 整行浅橙底，右侧不放勾。
+    // 理由：勾会被读成「已完成/已掌握」，而这里表达的是「选中待练」；用户要求把勾去掉，
+    // 只靠左边的橙柱和行底色区分。未选 = 白底、无柱、无描边，点整行即切换。
     Box(
         modifier =
             Modifier
@@ -334,7 +332,7 @@ private fun WeakRow(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 6.dp, top = 14.dp, bottom = 14.dp),
+                    .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BoxWithConstraints(modifier = Modifier.weight(1f)) {
@@ -410,30 +408,6 @@ private fun WeakRow(
                     color = colors.coral,
                     maxLines = 1,
                 )
-            }
-            Spacer(Modifier.width(10.dp))
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .then(
-                            if (selected) {
-                                Modifier.background(colors.primary)
-                            } else {
-                                Modifier.border(androidx.compose.foundation.BorderStroke(1.6.dp, colors.outline), CircleShape)
-                            },
-                        ),
-            ) {
-                if (selected) {
-                    Icon(
-                        VikiIcons.check,
-                        contentDescription = "已选",
-                        tint = Color.White,
-                        modifier = Modifier.size(17.dp),
-                    )
-                }
             }
         }
     }
