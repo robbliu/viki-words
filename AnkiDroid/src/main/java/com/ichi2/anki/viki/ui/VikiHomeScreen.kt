@@ -352,7 +352,7 @@ private fun GoalCard(
                                 plan.empty -> "想多学几个，可以在设置里调目标"
                                 plan.met && plan.dueTotal > plan.revTarget ->
                                     "今日已达标 · 还有 ${plan.dueTotal - plan.revTarget} 个到期词，想多练就继续"
-                                plan.newKnown > 0 -> "今天新词里认出 ${plan.newKnown} 个词 · 还差 ${plan.remaining} 个词"
+                                plan.newKnown > 0 -> "今天新词里认得 ${plan.newKnown} 个词 · 还差 ${plan.remaining} 个词"
                                 else -> "还差 ${plan.remaining} 个词"
                             },
                             style = MaterialTheme.vikiType.t12,
@@ -461,3 +461,4 @@ private fun EntryTiles(
         }
     }
 }
+

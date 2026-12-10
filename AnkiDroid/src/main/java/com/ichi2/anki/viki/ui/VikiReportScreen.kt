@@ -166,7 +166,7 @@ fun VikiReportScreen(
                             val known = stats?.todayNewKnown ?: 0
                             val written = stats?.todayNewWritten ?: 0
                             Text(
-                                "今日新词里：认出 $known 个词 · 会写 $written 个词",
+                                "今日新词里：认得 $known 个词 · 会写 $written 个词",
                                 style = MaterialTheme.vikiType.t12,
                                 color = c.textQuaternary,
                                 modifier = Modifier.padding(top = 8.dp),
@@ -395,4 +395,5 @@ private fun BandCell(
         Text(value, style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold), color = valueColor, maxLines = 1)
     }
 }
+
 

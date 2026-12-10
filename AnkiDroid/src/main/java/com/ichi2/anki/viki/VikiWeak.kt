@@ -42,6 +42,9 @@ object VikiWeak {
     /** 当天已经额外强制重来了几次（到达上限就不再拉回，交给重学步长自己排） */
     private const val RETRYCNT_PREFIX = "viki_weak_retrycnt_"
 
+    /** 累计答错次数（每词一个 key），结算页用「第 N 次错」区分「又错」 */
+    private const val WRONG_PREFIX = "viki_weak_wrong_"
+
     /** 首次进错题本的那天（Anki day），用于页头统计卡的「本周新进」 */
     private const val FIRSTDAY_PREFIX = "viki_weak_firstday_"
 
@@ -76,6 +79,21 @@ object VikiWeak {
             ?: BATCH_LIMIT
 
     private fun prefs(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx)
+
+    /** 这个词累计答错过几次（小测结算页的「第 N 次错」口径） */
+    fun wrongCount(
+        ctx: Context,
+        word: String,
+    ): Int = prefs(ctx).getInt(WRONG_PREFIX + word.lowercase(), 0)
+
+    private fun bumpWrong(
+        ctx: Context,
+        word: String,
+    ) {
+        val p = prefs(ctx)
+        val k = WRONG_PREFIX + word.lowercase()
+        p.edit().putInt(k, p.getInt(k, 0) + 1).apply()
+    }
 
     private fun keyOf(
         prefix: String,
@@ -255,6 +273,7 @@ object VikiWeak {
         setLastDay(ctx, word, -1)
         VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
+        bumpWrong(ctx, word)
         dueNow(ctx, word)
     }
 
@@ -310,6 +329,7 @@ object VikiWeak {
         setLastDay(ctx, word, -1)
         VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
+        bumpWrong(ctx, word)
         dueNow(ctx, word)
     }
 
@@ -436,3 +456,5 @@ object VikiWeak {
             words.size
         }.getOrDefault(0)
 }
+
+

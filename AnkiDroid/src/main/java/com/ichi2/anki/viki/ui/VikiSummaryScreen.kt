@@ -57,6 +57,8 @@ data class SummaryWord(
     val ok: Boolean = true,
     /** 右列第一行的失败说明：拼错 1 次 / 答错 / 选错释义 */
     val fail: String? = null,
+    /** 这个词累计答错几次（≥2 才在右列补「第 N 次错」，体现「又错」） */
+    val wrongTimes: Int = 0,
     /** 你写的（拼写类） */
     val typed: String? = null,
     /** 你选的（选择类） */
@@ -481,11 +483,16 @@ private fun WordRow(
             }
         }
         Column(
-            Modifier.width(112.dp),
+            Modifier.width(128.dp),
             horizontalAlignment = Alignment.End,
         ) {
             Text(
-                if (w.ok) "✓ 答对" else "✕ ${w.fail ?: "答错"}",
+                when {
+                    w.ok -> "✓ 答对"
+                    // 第 2 次及以上答错才带「又」语义：这词以前就错过
+                    w.wrongTimes >= 2 -> "✕ 又错 · 第${w.wrongTimes}次"
+                    else -> "✕ ${w.fail ?: "答错"}"
+                },
                 style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
                 color = if (w.ok) c.green else c.coral,
                 maxLines = 1,
@@ -511,7 +518,7 @@ private fun LevelBadge(w: SummaryWord) {
         when {
             w.graduated -> Quad("毕业", c.yellow, c.yellowBg, c.yellowBorder)
             w.level >= 3 -> Quad("会写", c.purple, c.purpleBg, c.purpleBorder)
-            w.level == 2 -> Quad("认出", c.green, c.greenBg, c.greenBorder)
+            w.level == 2 -> Quad("认得", c.green, c.greenBg, c.greenBorder)
             else -> return
         }
     Box(
@@ -525,3 +532,5 @@ private fun LevelBadge(w: SummaryWord) {
 }
 
 private data class Quad(val a: String, val b: Color, val c: Color, val d: Color)
+
+

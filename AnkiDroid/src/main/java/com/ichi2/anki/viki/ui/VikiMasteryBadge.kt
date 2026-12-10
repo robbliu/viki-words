@@ -36,7 +36,7 @@ import com.ichi2.anki.viki.VikiMastery
 internal fun masteryLabel(level: Int): String =
     when (level) {
         VikiMastery.SEEN -> "看过"
-        VikiMastery.KNOWN -> "认出"
+        VikiMastery.KNOWN -> "认得"
         VikiMastery.WRITTEN -> "会写"
         else -> "未学"
     }
@@ -178,3 +178,4 @@ suspend fun loadMasteryCounts(ctx: Context): IntArray =
             }
         if (words.isEmpty()) IntArray(4) else VikiMastery.counts(ctx, words)
     }.getOrDefault(IntArray(4))
+

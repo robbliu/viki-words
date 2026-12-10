@@ -2976,6 +2976,7 @@ private suspend fun buildQuizSummary(
                 meaning = q.cn,
                 ok = q.word !in wrong,
                 fail = if (q.word in wrong) "答错" else null,
+                wrongTimes = if (q.word in wrong) VikiWeak.wrongCount(ctx, q.word) else 0,
             )
         }
     val words = VikiSummary.enrich(ctx, inputs)
@@ -3007,6 +3008,7 @@ private suspend fun buildQuizSummary(
 
 /** 复读时长估算：内置音频约 0.6~1.2s，按字符数给一个够用的窗口，读完再起倒计时 */
 private fun estimateSpeechMs(text: String): Long = (520L + text.length * 78L).coerceIn(600L, 3000L)
+
 
 
 

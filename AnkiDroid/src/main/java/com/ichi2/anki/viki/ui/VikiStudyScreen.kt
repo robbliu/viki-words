@@ -694,6 +694,7 @@ private suspend fun buildStudySummary(
                 meaning = defLine(w.pos, w.cn),
                 ok = w.word !in wrongSet,
                 fail = if (w.word in wrongSet) "答错" else null,
+                wrongTimes = if (w.word in wrongSet) VikiWeak.wrongCount(ctx, w.word) else 0,
                 graduated = w.word in gradSet,
                 cardId = w.cardId,
             )
@@ -729,7 +730,7 @@ private suspend fun buildStudySummary(
         correct = correct,
         asked = batch.size,
         thirdValue = "+$newKnown",
-        thirdLabel = "新认出",
+        thirdLabel = "新认得",
         words = words,
         headerRight = if (wrongWords.isEmpty()) "全对" else "错 ${wrongWords.size} 个词",
         today = plan?.let {
@@ -1717,3 +1718,5 @@ private fun MiniInfoChip(text: String) {
         Text(text, style = MaterialTheme.vikiType.t12, color = c.textSecondary, maxLines = 1)
     }
 }
+
+
