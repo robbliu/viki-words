@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -444,7 +445,9 @@ private fun BookCard(
         onClick = clickable,
     ) {
         // 书脊作为覆盖层：高度 = 卡内高 76%（上下居中留白），2026-12-10 用户拍板「竖柱太满，缩一缩、仍居中」
-        Box(Modifier.fillMaxWidth()) {
+        // 2026-12-11 触控盒收口：「查词」是 48/56dp 的 Material 最小触控盒，在窄卡里会顶出卡右边界；
+        // 这里把可点区域裁到卡框内，胶囊视觉一动不动，只是卡片外沿不再响应点击。
+        Box(Modifier.fillMaxWidth().clipToBounds()) {
             Box(Modifier.matchParentSize()) {
                 Box(
                     Modifier

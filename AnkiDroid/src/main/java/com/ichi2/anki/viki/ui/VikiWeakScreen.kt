@@ -115,7 +115,7 @@ fun VikiWeakScreen(
         VikiPageHeader(
             title = "错题本",
             onBack = onBack,
-            subtitle = "做错的词会自动进来，连着答对 $gradLimit 次就毕业",
+            subtitle = "做错的词会自动进来，点一行就是选中；连着答对 $gradLimit 次就毕业",
         )
         Spacer(Modifier.height(dims.cardGap))
 

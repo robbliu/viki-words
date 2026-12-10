@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -2579,7 +2580,9 @@ private fun AroundSpeakerText(
     val gapY = 2.dp
     // 环绕留白：文字右边离喇叭 10dp（gapX 再留 2dp 给测量/渲染的取整误差，两处必须同宽）
     val reserve = icon + gapX + 2.dp
-    Box(Modifier.fillMaxWidth()) {
+    // 2026-12-11 触控盒收口：喇叭的 Material 最小触控（48dp）会顶出题面卡右边界，
+    // 这里把整块可点区域**裁到卡内**——视觉一动不动，只是卡外不再响应点击。
+    Box(Modifier.fillMaxWidth().clipToBounds()) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val fullPx = constraints.maxWidth
             val narrow = (maxWidth - reserve).coerceAtLeast(96.dp)
