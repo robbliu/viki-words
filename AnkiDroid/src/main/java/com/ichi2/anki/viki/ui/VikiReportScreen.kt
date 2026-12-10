@@ -283,13 +283,13 @@ private fun WeekReportCard(
             if (showFoot) {
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "每天学满 20 分钟算达标",
+                        "学满 20 分钟算一天达标（固定口径）",
                         style = MaterialTheme.vikiType.t12,
                         color = c.textQuaternary,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        "这 7 天达标 ${week.count { it >= 20 }} 天",
+                        "这 7 天里有 ${week.count { it >= 20 }} 天学满 20 分钟",
                         style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
                         color = c.primaryDark,
                     )

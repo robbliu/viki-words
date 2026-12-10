@@ -173,7 +173,7 @@ object VikiSummary {
 
     /** 右列第二行：统一句式「M 天后 · 还差 K 次」，毕业单独一句。 */
     fun nextText(w: SummaryWord): String {
-        if (w.graduated) return "已毕业 · 不再考"
+        if (w.graduated) return "毕业了 · 照常复习"
         val when_ =
             when {
                 w.dueDays <= 0 -> "今天"
@@ -355,8 +355,8 @@ fun VikiSummaryScreen(
             VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
                 Text("这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
                 Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DistBox("${d.in5} 个词", "5 天后再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
-                    DistBox("${d.in1} 个词", "1 天后再见", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
+                    DistBox("${d.in5} 个词", "2~5 天内再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
+                    DistBox("${d.in1} 个词", "今天或明天", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
                     DistBox("${d.tomorrow} 个词", "明天重考", c.coralBg, c.coralBorder, c.coral, Modifier.weight(1f))
                 }
             }

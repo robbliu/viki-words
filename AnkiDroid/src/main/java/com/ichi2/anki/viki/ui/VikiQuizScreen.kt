@@ -2998,7 +2998,7 @@ private suspend fun buildQuizSummary(
         words = words,
         headerRight = if (wrongWords.isEmpty()) "全对" else "已进错题本",
         dist = VikiSummary.distOf(words),
-        note = "答对的也记了一次复习：会写的 5 天后再见，只认得的 1 天后再见。",
+        note = "答对的也记了一次复习；哪天再见，看下面每个词右边那一行。",
         primary = primary,
         secondary = if (wrongWords.isNotEmpty()) "再测一次" else "回首页",
     )

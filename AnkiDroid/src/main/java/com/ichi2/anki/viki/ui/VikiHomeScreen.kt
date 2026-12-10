@@ -328,7 +328,7 @@ private fun GoalCard(
                         )
                         Text(
                             if (plan.empty) {
-                                "去小测练 10 题，或者看看错题本"
+                                "去小测练几题，或者看看错题本"
                             } else {
                                 "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
                             },
