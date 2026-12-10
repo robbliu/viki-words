@@ -15,6 +15,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -61,11 +62,15 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -2060,39 +2065,28 @@ internal fun QuizRunner(
                         }
                         QuizMode.EXAMPLE -> {
                             // 例句填空：2026-12-10 用户定，题面也给喇叭——
-                            // 答前只读挖空句（空位换成停顿，不念答案），答完改成读整句
-                            QuizPane(
-                                speak = {
+                            // 答前只读挖空句（空位换成停顿，不念答案），答完改成读整句；
+                            // 喇叭不再是「右侧留一条空白」，而是按 WPS「四周型环绕」绕开
+                            SentenceAroundSpeaker(
+                                sentence = if (revealed) question.exampleFull.ifBlank { question.word } else question.exampleBlank,
+                                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
+                                color = colors.textPrimary,
+                                onSpeak = {
                                     if (revealed) {
                                         speaker.speak(question.exampleFull.ifBlank { question.word }, force = true)
                                     } else {
                                         speaker.speak(question.exampleBlank.replace("____", "..."), force = true)
                                     }
                                 },
-                            ) {
+                            )
+                            if (revealed) {
                                 Text(
-                                    question.exampleBlank,
-                                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal),
-                                    color = colors.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                                    question.exampleCn,
+                                    style = MaterialTheme.vikiType.t135,
+                                    color = colors.textTertiary,
+                                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                                     textAlign = TextAlign.Center,
                                 )
-                                if (revealed) {
-                                    Text(
-                                        question.exampleFull,
-                                        style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
-                                        color = colors.textSecondary,
-                                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                                        textAlign = TextAlign.Center,
-                                    )
-                                    Text(
-                                        question.exampleCn,
-                                        style = MaterialTheme.vikiType.t135,
-                                        color = colors.textTertiary,
-                                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                                        textAlign = TextAlign.Center,
-                                    )
-                                }
                             }
                         }
                         QuizMode.SYLLABLE -> {
@@ -2473,6 +2467,70 @@ internal fun QuizRunner(
                 }
             }
         }
+    }
+}
+
+/**
+ * 例句题面 + 右上角浮动的喇叭，文字按「四周型环绕」绕开它（2026-12-10 用户点名要 WPS 的四周型环绕）。
+ *
+ * 不是「右侧留一条空白把整段压窄」，而是只让**喇叭旁边的那几行**变短：
+ * 1) 先按「窄列宽 = 整幅宽 − 喇叭槽位 − 8dp」把句子排一遍，拿到每一行的底边；
+ * 2) 数出完全落在喇叭纵向区间（48dp + 2dp 间隙）里的行数 k；
+ * 3) 前 k 行按窄列宽排版、居中；第 k 行之后的文字回到整幅宽度——所以下面几行是通栏的。
+ * 一句话只占一行且短到不撞喇叭时（k ≥ 行数）整段仍走窄列，观感旧版一致。
+ */
+@Composable
+private fun SentenceAroundSpeaker(
+    sentence: String,
+    style: TextStyle,
+    color: Color,
+    onSpeak: () -> Unit,
+) {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val slot = 48.dp
+    val gapX = 8.dp
+    val gapY = 2.dp
+    Box(Modifier.fillMaxWidth()) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val narrow = (maxWidth - slot - gapX).coerceAtLeast(96.dp)
+            val laid = remember(sentence, narrow, style) {
+                measurer.measure(
+                    AnnotatedString(sentence),
+                    style = style,
+                    constraints = Constraints(maxWidth = with(density) { narrow.roundToPx() }),
+                )
+            }
+            // 只有「喇叭区间内刚好排完几行、后面还有文字」时才拆两段
+            val splitAt = remember(laid, narrow, density) {
+                var k = 0
+                while (k < laid.lineCount && with(density) { laid.getLineBottom(k).toDp() } <= slot + gapY) {
+                    k++
+                }
+                if (k <= 0 || k >= laid.lineCount) -1 else laid.getLineStart(k)
+            }
+            val head = if (splitAt > 0) sentence.substring(0, splitAt).trimEnd() else sentence
+            val tail = if (splitAt > 0) sentence.substring(splitAt).trimStart() else ""
+            Column(Modifier.fillMaxWidth()) {
+                Box(Modifier.width(narrow).align(Alignment.CenterHorizontally)) {
+                    Text(head, style = style, color = color, textAlign = TextAlign.Center)
+                }
+                if (tail.isNotEmpty()) {
+                    Text(
+                        tail,
+                        style = style,
+                        color = color,
+                        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+        VikiSpeakButton(
+            onClick = onSpeak,
+            diameter = 40.dp,
+            modifier = Modifier.align(Alignment.TopEnd),
+        )
     }
 }
 
