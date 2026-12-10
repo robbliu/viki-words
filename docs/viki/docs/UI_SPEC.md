@@ -542,8 +542,11 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
 | `BTN_HEIGHT` | `height = NN.dp` 不是 56 / 64 / 76 | §6.2（主 76 / 次 64 / 弹层按钮 56）；`height = 52.dp` 这类第三种高度直接挡 |
 | `PRACTICE_ROW` | 同一个 `Row { }` 里同时出现 `VikiPrimaryButton` 与 `VikiSecondaryButton` | §6.2.1「同一操作，同一呈现」；并排两枚只能走 `VikiPracticeActionBar`（组件本体按 `weight(1.15f)` 认豁免） |
 | `TEXT_LINK` | 字符串里中文与 `›` 同时出现 | 「去看看 ›」这类文字链一律改状态词（`待复习` / `在学`）；单独一枚 `"›"` 作行尾 chevron 允许 |
+| `QUIZ_PANE_SPEAK` | `QuizPane(...)` 被传两个及以上参数（2026-12-10 新增） | 题面卡只收 `content` 一个参数，喇叭由 `AroundSpeakerText` 自己画（§9.13）；两参形式等于回到「48dp 专用槽位」 |
 
-守卫只扫 `AnkiDroid/src/main/java/com/ichi2/anki/viki` 下的 .kt，37 个文件；首次全量跑 **0 条违规**（清理干净后才开的闸，不是放了再说）。
+守卫只扫 `AnkiDroid/src/main/java/com/ichi2/anki/viki` 下的 .kt，39 个文件；首次全量跑 **0 条违规**（清理干净后才开的闸，不是放了再说）。
+
+「四周型环绕」另有**运行时**兜底：`scripts/layout-selfcheck.ps1` 第 6 步 `TEXT_UNDER_SPEAKER` —— 在真机 dump 里取 `content-desc` 为 `朗读 / 读这个词 / 朗读例句` 的可点圆钮，与任一 `TextView` 的矩形相交（宽、高均 > 4px）即报 L1「文字压进喇叭钮」。正确环排下文字右缘最多贴到喇叭左缘（碰撞行缩窄列、非碰撞行本来就短），实测 0 命中；它挡的是「改回贴字」或「整段预留再盖圆钮」这类回归。
 
 ---
 

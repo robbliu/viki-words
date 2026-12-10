@@ -15,6 +15,10 @@
               状态要写状态词（待复习 / 在学），不要让人猜箭头能不能点。
               单独一枚 `"›"` 作行尾 chevron 是允许的。
 
+  QUIZ_PANE_SPEAK   `QuizPane(...)` 又被传两个参数（speak, content）。
+              2026-12-10 起 QuizPane 只收一个 content，题面喇叭走 AroundSpeakerText
+              的「四周型环绕」；两参形式就是回到「48dp 专用槽位」旧口径（§9.13、附录 E.5）。
+
 用法：
     python ui_lint.py --root <repo 根>
 退出码 0 = 全过；1 = 有违规（有 --no-color 时输出不染色）。
@@ -78,7 +82,8 @@ def find_row_blocks(lines):
 def lint_file(path, rel):
     problems = []
     with open(path, encoding="utf-8", errors="replace") as fh:
-        lines = fh.read().splitlines()
+        raw_text = fh.read()
+        lines = raw_text.splitlines()
 
     for i, raw in enumerate(lines):
         n = i + 1
@@ -107,6 +112,52 @@ def lint_file(path, rel):
                         (rel, n, "TEXT_LINK", "文案里挂 › 文字链：%s（改写成状态词）" % body)
                     )
                     break
+
+    # QUIZ_PANE_SPEAK：QuizPane 调用里出现顶层逗号（= 又传了 speak 参数）
+    for m in re.finditer(r"QuizPane\s*\(", raw_text):
+        start = m.end()
+        depth = 1
+        i = start
+        while i < len(raw_text) and depth > 0:
+            ch = raw_text[i]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            i += 1
+        args = raw_text[start : i - 1].strip().rstrip(",")
+        if not args.strip():
+            continue
+        # 顶层逗号判定：跳过嵌套括号/字符串里的逗号
+        depth2 = 0
+        top_commas = 0
+        in_str = False
+        for ch in args:
+            if ch == '"':
+                in_str = not in_str
+            if in_str:
+                continue
+            if ch in "([{":
+                depth2 += 1
+            elif ch in ")]}":
+                depth2 -= 1
+            elif ch == "," and depth2 == 0:
+                top_commas += 1
+        if top_commas == 0:
+            continue
+        # 函数声明本身（`fun QuizPane(`，允许签名跨行）不是调用
+        if re.search(r"\bfun\s+$", raw_text[max(0, m.start() - 80) : m.start()]):
+            continue
+        n = raw_text.count("\n", 0, m.start()) + 1
+        problems.append(
+            (
+                rel,
+                n,
+                "QUIZ_PANE_SPEAK",
+                "QuizPane 被传了 %d 个参数：2026-12-10 起只收 content，题面喇叭走 AroundSpeakerText（§9.13）"
+                % (top_commas + 1),
+            )
+        )
 
     # PRACTICE_ROW：一个 Row 块里同时出现主按钮与次按钮
     for (s, e) in find_row_blocks(lines):

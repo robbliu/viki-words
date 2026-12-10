@@ -6,6 +6,8 @@
 #   2. OUT_OF_SCREEN 控件超出屏幕可视区
 #   3. TEXT_CLIP    文案里出现 … / ... （疑似被截断）
 #   4. OVERLAP      两个可点控件的点击区重叠（误触风险）
+#   5. CONTAIN      可点控件的触控盒越出它所在的最内层容器（悬浮盒不占布局高度）
+#   6. TEXT_UNDER_SPEAKER  文字压进喇叭圆钮（2026-12-10 新增：守「四周型环绕」§9.13）
 # 结果写到 layout_audit.txt，一行一条；L0 = 硬失败，L1 = 提醒。
 #
 # 2026-12-09（批 4-1）：巡检从 6 屏扩到 12 屏，新增学习卡背面、2 个弹层（收进词本 / 退出确认）、
@@ -258,6 +260,24 @@ function Test-Page {
             Add-Finding $PageName "L1" $lb5 ("触控盒溢出其容器 {0}dp（容器 [{1},{2}][{3},{4}]）" -f $dp5, $best.X1, $best.Y1, $best.X2, $best.Y2) "[$($k.X1),$($k.Y1)][$($k.X2),$($k.Y2)]"
         }
     }
+
+    # 6. 文字压进喇叭钮（2026-12-10 新增，守「四周型环绕」：§9.13 / 附录 E.5）
+    #    正确的环排下，题面文字节点的右缘最多贴到喇叭左缘（碰撞行缩窄列、非碰撞行本来就短），
+    #    不会伸进圆钮里；一旦有人改回「贴字」或「整段预留 + 覆盖盒」，文字就会压进喇叭。
+    $speakers = @($nodes | Where-Object { $_.Clickable -and ($_.Desc -match "朗读|读这个词|朗读例句") })
+    foreach ($sp in $speakers) {
+        foreach ($t in $nodes) {
+            if ($t.Cls -notmatch "TextView") { continue }
+            if ([string]::IsNullOrWhiteSpace($t.Text)) { continue }
+            if ($t.X1 -eq $sp.X1 -and $t.Y1 -eq $sp.Y1 -and $t.X2 -eq $sp.X2 -and $t.Y2 -eq $sp.Y2) { continue }
+            $ox = [math]::Min($sp.X2, $t.X2) - [math]::Max($sp.X1, $t.X1)
+            $oy = [math]::Min($sp.Y2, $t.Y2) - [math]::Max($sp.Y1, $t.Y1)
+            if ($ox -le 4 -or $oy -le 4) { continue }
+            $spDp = [math]::Round((Dp ($sp.X2 - $sp.X1)), 1)
+            $oxDp = [math]::Round((Dp $ox), 1)
+            Add-Finding $PageName "L1" ("「{0}」" -f $t.Text) "文字压进 ${spDp}dp 喇叭钮 ${oxDp}dp（题面喇叭必须走四周型环绕：整句量一遍再按碰撞行缩窄，§9.13）" "[$($t.X1),$($t.Y1)][$($t.X2),$($t.Y2)] vs 喇叭 [$($sp.X1),$($sp.Y1)][$($sp.X2),$($sp.Y2)]"
+        }
+    }
 }
 
 function Tap-Text {
@@ -278,7 +298,7 @@ $header = @(
     "# layout_audit —— Viki Words 版式自检",
     "# 时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
     "# 设备：$script:Dev  屏幕：${screenW}x${screenH}px  density：${density}dpi（1dp=$([math]::Round($script:scale,3))px）",
-    "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠）；L2=备案（图标钮/窄胶囊的 Material 最小触控 48dp，不计入问题数）",
+    "# 规则：L0=硬失败（触控<${TouchFailDp}dp / 越界 / dump失败）；L1=提醒（触控<${TouchMinDp}dp / 省略号 / 点击区重叠 / 文字压进喇叭钮）；L2=备案（图标钮/窄胶囊的 Material 最小触控 48dp，不计入问题数）",
     "# 覆盖：12 屏（首页/词书/词表详情/错题本/我的词本/小测设置/学习正面/学习背面/收进词本弹层/退出确认弹层/报告/设置）",
     "# 豁免：无（批 3 已删设置页省略号豁免；批 5 起父子嵌套要求子控件四边落在父容器内，溢出 >2dp 报 L1）",
     "# 备查：底部导航、Checkbox、词本 ▾ 是 Material 标准尺寸（48dp，≥44dp），语法上列 L2 备案",
