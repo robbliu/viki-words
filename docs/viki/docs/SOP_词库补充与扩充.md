@@ -200,6 +200,25 @@
 - App 侧衔接：`VikiSpeech` 用 `wordSyllables` 查「词 + 序号」，`SYLLABLE_GAP_MS = 90`，按每段 `MediaPlayer.duration` 排下一段，不依赖 completion 回调。
 - 工具链：`ffmpeg` 用 `C:\Users\robb\opt\ffmpeg\ffmpeg.exe`。
 
+### 第 7.1 步：词尾摩擦音（θ / ð）太轻——判定与批量重修（2026-12-10 定稿）
+
+用户嘴上说的「th 太轻 / th 没了」（`south` 首次报障）属于**音色级缺陷**，不是播放问题。纯听感报障一律**先量化再动手**，禁止凭感觉把全库重刷一遍。
+
+1. **量化口径**：取「元音结束后的摩擦尾段」（10ms 帧，最后一帧 rms ≥ 25% 峰值之后，直到 rms 掉到 0.5% 峰值），算 `摩擦段 RMS / 元音峰值 RMS`（dB）。尾段 4–8kHz 的高频能量也可以直观看（θ 的能量就集中在这一带）。
+2. **阈值**：同库词末 /s/ ≈ -10dB，自然英语词末 θ ≈ -20~-25dB。**低于 -31dB 判缺陷**（表现为只剩 10ms 可见、频谱 4–8k 空白）；-20~-31dB 只登记不重修。
+3. **修法**（`tools/tts/fix_wordfinal_theta.py`，用 kokoro venv 跑）：
+   - 重新合成（`af_heart` / `phonemize en-us` / 整词 speed 1.0 / 音节分片 0.92 / `is_phonemes=True, trim=True`）。**重新合成本身就能好 12dB**（旧资产是更早批次），θ 先回来一大截；
+   - 再对摩擦尾段做平滑增益（30ms 渐入 / 20ms 渐出，最多 +12dB），把 θ 抬到 **-20dB 左右**——听得见，又不会糊成 /s/；
+   - 落盘 64k/24k/mono，同时覆盖 `assets/audio/us/<slug>.mp3` 与 `docs/viki/wordbank/media/*/audio/<slug>-us.mp3`（L0 `audio_pair_drift` 逐条比 md5）。
+   - 批量入口：`--batch --word "south,mouth,...,go well with,deal with"`（逗号分隔，短语里的空格不会被拆开）。
+4. **三条纪律**（批量时都踩过）：
+   - **增益只抬不压**：`gain = max(1.0, target/cur)`。写成纯 `target/cur` 时，合成出来本来就够响的词会被衰减成更闷的尾音（`mouth` 实测被压）。
+   - **音节分片只重建含 θ/ð 的那一条**：分片是「一个音节一条」单独合成的，整组重做会顺带换掉重音标记（`sˈɛvəntˌiəθ` → `sˈɛ / vən / tˌi / əθ`），`seventieth_0/_1` 因此变声。其余分片原样保留。
+   - **重合成是确定性的**：同一音素 + 同一音色 + 同一 speed 出来的字节完全一致。所以改完看 `git status` 就是验收——没变化的整词/分片说明它本来不缺血，别硬改。
+5. **验收**：`scripts/build-pc.ps1` 的音频闸门（L0–L4）通过；整词时长 ≤1.5s（短语 ≤3.5s）；真机抽 3 条点读，人耳确认 θ 清楚、不发成 /s/。
+6. **已修清单（2026-12-10，用户拍板「批量修」）**：17 词 `south mouth earth with worth north health both month ninth fifteenth growth seventieth sixtieth eighth strength twentieth` + 4 条短语 `go well with / deal with / to begin with / catch up with`。数值与频谱对照见 `AUDIO_VOICE_NOTES.md` §9 / §9.1。
+7. **不做的**：不按音系规则全库扫一遍批量刷——θ 过轻是按词偶发（`bath -18 / cloth -17.8 / truth -20.8` 本来就正常），只修低于阈值的这一批，与 §4「严禁把全库刷成单一音色」同一条纪律。
+
 ### 第 8 步：整句朗读词典补丁（**新增或改词后强制，2026-12-07 起**）
 
 App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（sherpa-onnx + Kokoro int8），走词典分词，**不是**第 7 步那套预生成 mp3。这条链路查不到的词会**直接跳过、不回落 espeak-ng**，表现就是句子读出来少一个词（`She wants to become a doctor.` 听成 `She to become a doctor.`），而且时长只短几十毫秒，人耳极易当成"读太快"。
@@ -237,6 +256,7 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 
 ## 4. 已知坑（踩过一次就别再踩）
 
+- **词尾 θ/ð 补强只能抬不能压**：`gain = target/cur` 在「合成出来本来就 ≥ target」的词上会衰减，`mouth` 就被压得更闷；改成 `max(1.0, ...)`。另：音节分片**只重建含 θ/ð 的那一条**，整组重建会换掉重音标记导致变声（`seventieth_0/_1` 实证）。详见第 7.1 步。
 - **官方 TTS 词典只读**：`lexicon-us-en.txt` / `lexicon-gb-en.txt` 不许改（上游产物 + Git LFS 看不出 diff），补丁一律进 `lexicon-extra.txt`（加载顺序最前，先命中先生效）。
 - **补丁词典语料会过期**：`lexicon-extra.txt` 是按"生成那一刻的词库"抽的。词形/常搭配/易混字段每补一批，必须重抽语料重跑 `make_lexicon_extra.py`，并用 `gate.py --levels L2` 验零。2026-12-07 就是因为漏了这一步，47 个变形在朗读里被静默吞掉。
 - **本机「删除」一律进回收站**：`os.remove`、`shutil.rmtree`、`Remove-Item` 实测都走回收站（不是删掉即消失）。所以合并音频**禁止 `rmtree` + `copytree` 整目录**——`us/uk/syl` 全量重拷一次就是 13,039 个文件进回收站，跑几轮就能堆出十几万文件、2 GB+。合并只走增量同步（`bcz\kk_sync.py`，`kk_merge2.py` 已改为只拷差异），删旧分片用 `os.remove` 且只删确定要删的那几个。
