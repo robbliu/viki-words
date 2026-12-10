@@ -9,6 +9,7 @@ import com.ichi2.anki.libanki.CardType
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiPlan
+import com.ichi2.anki.viki.VikiStudy
 import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -50,7 +51,10 @@ data class VikiStats(
     val peakDayAnswered: Int = 0,
     /** 累计答对数（ease > 1，排除手动改到期）——「准确」徽章用 */
     val totalCorrect: Int = 0,
-    /** 最快一组：连续 10 次作答的答题用时之和（秒），0 = 还没凑够一组——「速度」徽章用 */
+    /**
+     * 最快一组里「平均每题」用了多少秒（窗口长度 = 当前设置的一组几个词），
+     * 0 = 还没凑够一组——「速度」徽章用。存每题秒而不是整组秒，组大小改了也不会失真。
+     */
     val fastestGroupSec: Int = 0,
     /** 累计计分学习分钟（daysec_ 汇总） */
     val totalMinutes: Int = 0,
@@ -265,13 +269,15 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             var totalAnswered = 0
             var totalCorrect = 0
             var fastestGroupSec = 0
-            var fastestSec = 0
             var peakDay = 0
             run {
                 val perDay = HashMap<Int, Int>()
-                // 速度徽章：连续 10 次作答的「答题用时之和」滑动窗口取最小（time 列单位毫秒）
+                // 速度徽章：窗口取「当前一组几个词」那么多次连续作答（组大小是设置项，3~30），
+                // 算这一组里平均每题的用时，再取最快的那一组（time 列单位毫秒）
+                val speedWindow = VikiStudy.batchSize(ctx).coerceAtLeast(1)
                 val window = ArrayDeque<Int>()
                 var winMs = 0L
+                var bestAvgMs = 0L
                 db.query("select id, ease, time from revlog where type <> 4 order by id").use { cur ->
                     while (cur.moveToNext()) {
                         totalAnswered++
@@ -281,15 +287,16 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                         val ms = cur.getLong(2)
                         window.addLast(ms.toInt())
                         winMs += ms
-                        if (window.size > 10) winMs -= window.removeFirst()
-                        if (window.size == 10 && winMs > 0) {
-                            val sec = (winMs / 1000).toInt()
-                            if (fastestSec == 0 || sec < fastestSec) fastestSec = sec
+                        if (window.size > speedWindow) winMs -= window.removeFirst()
+                        if (window.size == speedWindow && winMs > 0) {
+                            val avgMs = winMs / speedWindow
+                            if (bestAvgMs == 0L || avgMs < bestAvgMs) bestAvgMs = avgMs
                         }
                     }
                 }
                 peakDay = perDay.values.maxOrNull() ?: 0
-                fastestGroupSec = fastestSec
+                // 平均每题秒数；不足 1 秒按 1 秒记（0 是「还没数据」的哨兵，不能拿来当成绩）
+                fastestGroupSec = if (bestAvgMs <= 0L) 0 else (bestAvgMs / 1000L).toInt().coerceAtLeast(1)
             }
             var totalSec = 0L
             var hasToday = false

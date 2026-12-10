@@ -63,19 +63,21 @@ val VIKI_BADGES: List<VikiBadge> =
         add(VikiBadge("right1", "准确", 1, "答对 50 题", "累计答对 50 题", 50) { it.totalCorrect })
         add(VikiBadge("right2", "准确", 2, "答对 200 题", "累计答对 200 题", 200) { it.totalCorrect })
         add(VikiBadge("right3", "准确", 3, "答对 500 题", "累计答对 500 题", 500) { it.totalCorrect })
-        // 7. 速度：最快的一组（连续 10 次作答的答题用时之和，秒）越小越好
+        // 7. 速度：最快的一组里「平均每题」的秒数，越小越好。
+        //    组大小是设置项（默认 7，可改 3~30），所以阈值按「每题」给，不写死整组多少题：
+        //    原来写「6 分钟内学完一组 10 题」在设成 7 词一组时根本不成立。
         add(
-            VikiBadge("fast1", "速度", 1, "六分钟一组", "6 分钟内学完一组 10 题", 360, lowerIsBetter = true) {
+            VikiBadge("fast1", "速度", 1, "一题半分钟", "学完一组，平均每题 36 秒内", 36, lowerIsBetter = true) {
                 it.fastestGroupSec
             },
         )
         add(
-            VikiBadge("fast2", "速度", 2, "四分半一组", "4 分 30 秒内学完一组 10 题", 270, lowerIsBetter = true) {
+            VikiBadge("fast2", "速度", 2, "一题二十七秒", "学完一组，平均每题 27 秒内", 27, lowerIsBetter = true) {
                 it.fastestGroupSec
             },
         )
         add(
-            VikiBadge("fast3", "速度", 3, "三分钟一组", "3 分钟内学完一组 10 题", 180, lowerIsBetter = true) {
+            VikiBadge("fast3", "速度", 3, "一题十八秒", "学完一组，平均每题 18 秒内", 18, lowerIsBetter = true) {
                 it.fastestGroupSec
             },
         )

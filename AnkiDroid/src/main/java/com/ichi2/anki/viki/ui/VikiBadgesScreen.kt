@@ -166,8 +166,12 @@ private fun BadgeRow(
                         // 「现在第 0」读着别扭；连续天数直接说「现在 N 天」
                         "${badge.desc}，现在 ${current.coerceAtMost(badge.target)} 天"
                     } else if (badge.lowerIsBetter) {
-                        // 速度类：显示「现在最快 M 分 S 秒」，还没凑够一组就说还差一组
-                        if (current <= 0) "${badge.desc}，还没凑够一组" else "${badge.desc}，现在最快 ${mmss(current)}"
+                        // 速度类：显示「现在平均每题 M 分 S 秒」，还没凑够一组就说还差一组
+                        if (current <= 0) {
+                            "${badge.desc}，还没凑够一组"
+                        } else {
+                            "${badge.desc}，现在平均每题 ${mmss(current)}"
+                        }
                     } else {
                         "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}"
                     },
