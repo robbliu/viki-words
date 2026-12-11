@@ -166,12 +166,8 @@ private fun BadgeRow(
                         // 「现在第 0」读着别扭；连续天数直接说「现在 N 天」
                         "${badge.desc}，现在 ${current.coerceAtMost(badge.target)} 天"
                     } else if (badge.lowerIsBetter) {
-                        // 速度类：显示「现在平均每题 M 分 S 秒」，还没凑够一组就说还差一组
-                        if (current <= 0) {
-                            "${badge.desc}，还没凑够一组"
-                        } else {
-                            "${badge.desc}，现在平均每题 ${mmss(current)}"
-                        }
+                        // 速度类：条件本身就是「平均每题 N 秒内」，当前值放在右边数字栏（单行放不下两句）
+                        badge.desc
                     } else {
                         "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}"
                     },
@@ -222,7 +218,8 @@ private fun BadgeRow(
             } else {
                 Text(
                     if (badge.lowerIsBetter) {
-                        if (current <= 0) "— / ${mmss(badge.target)}" else "${mmss(current)} / ${mmss(badge.target)}"
+                        // 每题秒数单位统一写成「秒」，两边都带单位才好比（避免「1 分 / 36 秒」这种混着来）
+                        if (current <= 0) "— / ${badge.target} 秒" else "$current 秒 / ${badge.target} 秒"
                     } else {
                         "${current.coerceAtMost(badge.target)} / ${badge.target}"
                     },
@@ -241,13 +238,9 @@ internal fun nextBadgeHint(
 ): String {
     val next = VIKI_BADGES.firstOrNull { it.id !in unlocked } ?: return "全部 21 枚已点亮，厉害了！"
     val current = stats?.let { next.current(it) } ?: 0
+    // 速度类的目标值是「每题秒数」，带上单位，别跟天数/题数混着读
+    if (next.lowerIsBetter) {
+        return "下一枚：${next.desc}（现在 $current 秒 / ${next.target} 秒）"
+    }
     return "下一枚：${next.desc}（${current.coerceAtMost(next.target)} / ${next.target}）"
-}
-
-/** 秒 → 「M 分 S 秒」；不足 1 分钟只写秒 */
-private fun mmss(sec: Int): String {
-    if (sec <= 0) return "0 秒"
-    val m = sec / 60
-    val r = sec % 60
-    return if (m <= 0) "$r 秒" else if (r == 0) "$m 分" else "$m 分 $r 秒"
 }
