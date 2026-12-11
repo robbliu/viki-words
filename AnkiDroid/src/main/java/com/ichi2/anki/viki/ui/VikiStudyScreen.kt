@@ -862,7 +862,14 @@ private fun LearnPanelV15(
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
-        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(dims.space12)) {
+        // 手机横屏是「宽但矮」（实测 914 x 411dp）：宽度过了 wide 阈值，但高度只有平板的 2/3，
+        // 原来的双栏 + 大间距把学卡压到 ~150dp，卡里除了单词什么都露不出来（2026-12-12 手机横屏实测）。
+        // 这里单独给「宽但矮」一套更紧的间距与字号，保证正面一屏看得全。
+        val shortLand = wide && maxHeight < 560.dp
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(if (shortLand) dims.space8 else dims.space12),
+        ) {
             // —— 卡片外一行：新词徽标 + 提示 + 收藏
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 if (word.isNew) {
@@ -871,7 +878,7 @@ private fun LearnPanelV15(
                         contentAlignment = Alignment.Center,
                         modifier =
                             Modifier
-                                .height(38.dp)
+                                .height(if (shortLand) 32.dp else 38.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(colors.greenBg)
                                 .border(BorderStroke(dims.borderThin, colors.greenBorder), RoundedCornerShape(10.dp))
@@ -879,7 +886,12 @@ private fun LearnPanelV15(
                     ) {
                         Text(
                             "新词",
-                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
+                            style =
+                                if (shortLand) {
+                                    MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold)
+                                } else {
+                                    MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
+                                },
                             color = colors.green,
                         )
                     }
@@ -894,13 +906,13 @@ private fun LearnPanelV15(
                 // 附录 D.1：外层 56dp 兜点击区，内层 46dp 视觉圆不动（规范 §9.3 的星标钮尺寸）
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(56.dp).clickable { pickOpen = true },
+                    modifier = Modifier.size(if (shortLand) 46.dp else 56.dp).clickable { pickOpen = true },
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier =
                             Modifier
-                                .size(46.dp)
+                                .size(if (shortLand) 40.dp else 46.dp)
                                 .clip(CircleShape)
                                 .background(colors.surface)
                                 .border(BorderStroke(dims.borderThin, colors.outline), CircleShape),
@@ -909,7 +921,7 @@ private fun LearnPanelV15(
                             if (inBook) VikiIcons.starFilled else VikiIcons.star,
                             contentDescription = if (inBook) "已收进词本" else "收进词本",
                             tint = if (inBook) colors.primary else colors.textTertiary,
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(if (shortLand) 20.dp else 22.dp),
                         )
                     }
                 }
@@ -929,8 +941,11 @@ private fun LearnPanelV15(
             // —— 卡片：占满剩余高度，内容居中
             val cardBlock: @Composable (Modifier) -> Unit = { cardModifier ->
                 BoxWithConstraints(modifier = cardModifier) {
-                    val innerMinHeight = maxHeight - 40.dp
-                    VikiStudyCard(modifier = Modifier.fillMaxSize()) {
+                    val innerMinHeight = maxHeight - if (shortLand) 18.dp else 40.dp
+                    VikiStudyCard(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPaddingV = if (shortLand) 12.dp else 20.dp,
+                    ) {
                         Column(
                             modifier =
                                 Modifier
@@ -944,23 +959,33 @@ private fun LearnPanelV15(
                                 // ---------------- 正面 ----------------
                                 Text(
                                     word.word,
-                                    style = MaterialTheme.vikiType.t56.copy(lineHeight = 62.sp),
+                                    style =
+                                        if (shortLand) {
+                                            MaterialTheme.vikiType.t40.copy(lineHeight = 46.sp)
+                                        } else {
+                                            MaterialTheme.vikiType.t56.copy(lineHeight = 62.sp)
+                                        },
                                     color = colors.textPrimary,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                                 if (ipaText.isNotBlank()) {
-                                    Spacer(Modifier.height(8.dp))
+                                    Spacer(Modifier.height(if (shortLand) 4.dp else 8.dp))
                                     Text(
                                         ipaText,
-                                        style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
+                                        style =
+                                            if (shortLand) {
+                                                MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Normal)
+                                            } else {
+                                                MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal)
+                                            },
                                         color = colors.textSecondary,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
                                 if (chunks.isNotEmpty()) {
-                                    Spacer(Modifier.height(18.dp))
+                                    Spacer(Modifier.height(if (shortLand) 6.dp else 18.dp))
                                     FlowRow(
                                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                                         verticalArrangement = Arrangement.spacedBy(dims.space4),
@@ -972,19 +997,20 @@ private fun LearnPanelV15(
                                         }
                                     }
                                 }
-                                Spacer(Modifier.height(40.dp))
+                                Spacer(Modifier.height(if (shortLand) 6.dp else 40.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）
                                     // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）；
                                     // 附录 D.1：外层 56dp 兜点击区，内层视觉 53dp + 4dp 厚底不动
+                                    val speakSize = if (shortLand) 44.dp else 53.dp
                                     Box(
                                         contentAlignment = Alignment.Center,
-                                        modifier = Modifier.size(57.dp).clickable(onClick = onSpeak),
+                                        modifier = Modifier.size(speakSize + 4.dp).clickable(onClick = onSpeak),
                                     ) {
-                                        Box(Modifier.size(53.dp + 4.dp)) {
+                                        Box(Modifier.size(speakSize + 4.dp)) {
                                             Box(
                                                 Modifier
-                                                    .size(53.dp)
+                                                    .size(speakSize)
                                                     .offset(y = 4.dp)
                                                     .clip(CircleShape)
                                                     .background(colors.primaryDark.copy(alpha = 0.55f)),
@@ -993,7 +1019,7 @@ private fun LearnPanelV15(
                                                 contentAlignment = Alignment.Center,
                                                 modifier =
                                                     Modifier
-                                                        .size(53.dp)
+                                                        .size(speakSize)
                                                         .clip(CircleShape)
                                                         .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary))),
                                             ) {
@@ -1001,7 +1027,7 @@ private fun LearnPanelV15(
                                                     VikiIcons.speaker,
                                                     contentDescription = "读这个词",
                                                     tint = Color.White,
-                                                    modifier = Modifier.size(26.dp),
+                                                    modifier = Modifier.size(if (shortLand) 22.dp else 26.dp),
                                                 )
                                             }
                                         }
@@ -1009,11 +1035,16 @@ private fun LearnPanelV15(
                                     Spacer(Modifier.width(15.dp))
                                     Text(
                                         "听一听",
-                                        style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
+                                        style =
+                                            if (shortLand) {
+                                                MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
+                                            } else {
+                                                MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold)
+                                            },
                                         color = colors.primary,
                                     )
                                 }
-                                Spacer(Modifier.height(26.dp))
+                                Spacer(Modifier.height(if (shortLand) 6.dp else 26.dp))
                                 Text(
                                     // 2026-12-10：提示与按钮统一动词——提示直接点名按钮「看释义」，
                                     // 不再写「翻面」（黑盒测试里孩子到处找「翻面」那个按钮）
@@ -1029,10 +1060,11 @@ private fun LearnPanelV15(
                                     chunks = chunks,
                                     onSpeak = onSpeak,
                                     onSpeakChunk = onSpeakChunk,
+                                    compact = shortLand,
                                 )
-                                Spacer(Modifier.height(20.dp))
+                                Spacer(Modifier.height(if (shortLand) 6.dp else 20.dp))
                                 VikiDashedLine()
-                                Spacer(Modifier.height(22.dp))
+                                Spacer(Modifier.height(if (shortLand) 8.dp else 22.dp))
 
                                 VikiSenseBlock(pos = word.pos, cn = word.cn)
 
@@ -1044,7 +1076,7 @@ private fun LearnPanelV15(
                                         "易混" to parseVikiPhrases(word.confusable),
                                     ).filter { it.second.isNotEmpty() }
                                 if (phraseRows.isNotEmpty()) {
-                                    Spacer(Modifier.height(16.dp))
+                                    Spacer(Modifier.height(if (shortLand) 8.dp else 16.dp))
                                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         phraseRows.forEach { (label, items) ->
                                             Row(verticalAlignment = Alignment.Top) {
@@ -1197,7 +1229,7 @@ private fun LearnPanelV15(
                 ) {
                     cardBlock(Modifier.weight(1f).fillMaxHeight())
                     Column(
-                        Modifier.width(330.dp).fillMaxHeight(),
+                        Modifier.width(if (shortLand) 240.dp else 330.dp).fillMaxHeight(),
                     ) {
                         Column(
                             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),

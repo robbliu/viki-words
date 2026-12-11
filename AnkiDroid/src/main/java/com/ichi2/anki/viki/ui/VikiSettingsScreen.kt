@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -636,7 +637,37 @@ fun VikiSettingsScreen(
                         })
                     }
                     Spacer(Modifier.height(20.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
+                    // 手机横屏（914 x 411dp）三列会把每列压到 ~270dp：行标题「每天学几个新词」被截成
+                    // 「每天学几个新」，值又占掉一半宽度（2026-12-12 手机横屏实测）。矮屏横屏退成两列。
+                    val shortLand = LocalConfiguration.current.screenHeightDp < 520
+                    if (shortLand) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                WideSettingsCard("学习量", amountRows)
+                                WideSettingsCard(
+                                    "词书导入",
+                                    importRows,
+                                    footnote = "选 .apkg 导入，可多选，导完自动刷新",
+                                )
+                                WideSettingsCard(
+                                    "数据与备份",
+                                    backupRows,
+                                    footnote = "包只带学习进度、设置和我的词本；换机后重新导入同版词书即可",
+                                )
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                WideSettingsCard("题型与难度", quizRows)
+                                WideSettingsCard("声音与显示", voiceRows)
+                                WideSettingsCard("关于", deviceRows, footnote = deviceFoot)
+                                WideSettingsCard(
+                                    "家长",
+                                    pinRows,
+                                    footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
+                                )
+                            }
+                        }
+                    } else {
+                        Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             WideSettingsCard("学习量", amountRows)
                             WideSettingsCard(
@@ -661,6 +692,7 @@ fun VikiSettingsScreen(
                                 pinRows,
                                 footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
                             )
+                        }
                         }
                     }
                     Spacer(Modifier.height(20.dp))

@@ -4,6 +4,7 @@
 package com.ichi2.anki.viki.ui
 
 import android.content.Context
+import android.content.res.Configuration
 import android.os.SystemClock
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.Animatable
@@ -1816,6 +1817,11 @@ internal fun QuizRunner(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    // 手机横屏（914 x 411dp）：「题面 + 4 个选项」按竖屏尺寸排下来，一屏只看得见 1 个选项，
+    // 其余全靠滚动（2026-12-12 手机横屏实测）。矮屏横屏把选项行和题面各压一档，四选项一屏看全。
+    val shortLand =
+        LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE &&
+            LocalConfiguration.current.screenHeightDp < 520
     val beepCtx = LocalContext.current
     var chosen by remember(attemptKey) { mutableStateOf(-1) }
     var revealed by remember(attemptKey) { mutableStateOf(false) }
@@ -2005,7 +2011,7 @@ internal fun QuizRunner(
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(paneScroll),
-                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                verticalArrangement = Arrangement.spacedBy(if (shortLand) 8.dp else dims.cardGap),
             ) {
                 if (hint.isNotBlank()) {
                     Text(
@@ -2020,13 +2026,18 @@ internal fun QuizRunner(
                         textAlign = TextAlign.Center,
                     )
                 }
-                VikiCard {
+                VikiCard(contentPaddingV = if (shortLand) 10.dp else MaterialTheme.vikiDimens.cardPadding) {
                     when (mode) {
                         QuizMode.CHOICE -> {
                             QuizPane {
                                 AroundSpeakerText(
                                     text = question.word,
-                                    style = MaterialTheme.vikiType.t40,
+                                    style =
+                                        if (shortLand) {
+                                            MaterialTheme.vikiType.t30
+                                        } else {
+                                            MaterialTheme.vikiType.t40
+                                        },
                                     color = colors.textPrimary,
                                     onSpeak = { speaker.speak(question.word, force = true) },
                                 )
@@ -2046,7 +2057,7 @@ internal fun QuizRunner(
                             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                 VikiSpeakButton(
                                     onClick = { speaker.speak(question.word, force = true) },
-                                    diameter = 96.dp,
+                                    diameter = if (shortLand) 72.dp else 96.dp,
                                 )
                             }
                             Text(
@@ -2073,7 +2084,7 @@ internal fun QuizRunner(
                                             contentScale = ContentScale.Fit,
                                             modifier =
                                                 Modifier
-                                                    .heightIn(max = 240.dp)
+                                                    .heightIn(max = if (shortLand) 150.dp else 240.dp)
                                                     .clip(RoundedCornerShape(dims.innerCorner)),
                                         )
                                     } else {
@@ -2132,20 +2143,34 @@ internal fun QuizRunner(
                             )
                         }
                         QuizMode.SPELL -> {
-                            QuizPane {
-                                QuizCnTitleAround(question.cn, onSpeak = { speaker.speak(question.cn, force = true) })
+                            if (shortLand) {
+                                // 横屏矮屏只剩 ~97dp：释义压成一行，首字母/音节提示交给键盘上方的进度条，
+                                // 把高度全让给字母格（2026-12-12）
                                 Text(
-                                    // 只报字母位（标点已印在题面上，不算「要敲的字数」）
-                                    "首字母 ${spellTarget.first()} · ${spellTarget.length} 个字母" +
-                                        syllableChunks(spellTarget, question.syllable)
-                                            .takeIf { it.size > 1 }
-                                            ?.let { " · ${it.size} 个音节" }
-                                            .orEmpty(),
-                                    style = MaterialTheme.vikiType.t135,
-                                    color = colors.textSecondary,
-                                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                    question.cn,
+                                    style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.fillMaxWidth(),
                                     textAlign = TextAlign.Center,
                                 )
+                            } else {
+                                QuizPane {
+                                    QuizCnTitleAround(question.cn, onSpeak = { speaker.speak(question.cn, force = true) })
+                                    Text(
+                                        // 只报字母位（标点已印在题面上，不算「要敲的字数」）
+                                        "首字母 ${spellTarget.first()} · ${spellTarget.length} 个字母" +
+                                            syllableChunks(spellTarget, question.syllable)
+                                                .takeIf { it.size > 1 }
+                                                ?.let { " · ${it.size} 个音节" }
+                                                .orEmpty(),
+                                        style = MaterialTheme.vikiType.t135,
+                                        color = colors.textSecondary,
+                                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
                             }
                         }
                         QuizMode.EXAMPLE -> {
@@ -2215,6 +2240,7 @@ internal fun QuizRunner(
                             value = spelled,
                             enabled = !judged,
                             speaker = speaker,
+                            compact = shortLand,
                         )
                         // 键盘不在这里：2026-12-10 用户定，键盘固定吸底、不随音节块上下移动，
                         // 见下方底部固定操作区里的 VikiKeyboard
@@ -2363,7 +2389,10 @@ internal fun QuizRunner(
                     }
                     else -> {
                         // 选择题 / 听音辨义选的是中文意思；看图 / 例句 / 看中文选的是英文单词
-                        question.options.forEachIndexed { i, option ->
+                        // 手机横屏只有 411dp 高，4 个选项竖排一屏只露得出 1 个；
+                        // 「宽但矮」时改成 2×2 排布，4 个选项一次全看见（2026-12-12 手机横屏实测）
+                        val optionItem: @Composable (Int, Modifier) -> Unit = { i, outerMod ->
+                            val option = question.options[i]
                             val isRight = option == rightAnswer
                             val isChosen = revealed && i == chosen
                             val marked = revealed && (isRight || isChosen)
@@ -2377,10 +2406,10 @@ internal fun QuizRunner(
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier =
-                                    Modifier
+                                    outerMod
                                         .fillMaxWidth()
                                         .offset(x = shake.value.dp)
-                                        .heightIn(min = 60.dp)
+                                        .heightIn(min = if (shortLand) 52.dp else 60.dp)
                                         .clip(RoundedCornerShape(dims.innerCorner))
                                         .background(bg)
                                         .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
@@ -2395,19 +2424,24 @@ internal fun QuizRunner(
                                                     shake.animateTo(0f, tween(60))
                                                 }
                                             }
-                                        }.padding(start = dims.space16, end = 12.dp, top = 10.dp, bottom = 10.dp),
+                                        }.padding(
+                                            start = if (shortLand) 10.dp else dims.space16,
+                                            end = if (shortLand) 6.dp else 12.dp,
+                                            top = if (shortLand) 4.dp else 10.dp,
+                                            bottom = if (shortLand) 4.dp else 10.dp,
+                                        ),
                             ) {
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier =
                                         Modifier
-                                            .size(32.dp)
+                                            .size(if (shortLand) 26.dp else 32.dp)
                                             .clip(CircleShape)
                                             .background(colors.primarySoft),
                                 ) {
                                     Text("${i + 1}", style = MaterialTheme.vikiType.t135, color = colors.primaryDark)
                                 }
-                                Spacer(Modifier.width(dims.space12))
+                                Spacer(Modifier.width(if (shortLand) 6.dp else dims.space12))
                                 // 中文选项沿用卡片那套黄徽标（「名词 银行」= 徽标 + 正文）。
                                 // 释义一长，徽标、喇叭、勾叉一起挤在同一行，正文只剩七八个字宽，
                                 // 就会断在词中间（「（一次）经历，感 / 受，体验」）。所以中文选项把徽标、
@@ -2419,7 +2453,19 @@ internal fun QuizRunner(
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Text(
                                                 option,
-                                                style = MaterialTheme.vikiType.t24,
+                                                style =
+                                                    if (shortLand) {
+                                                        // 一排 4 列每格只有 ~218dp，长词按字数降字号，
+                                                        // 不然 grandparent 会被拆成 grandparen/t（2026-12-12）
+                                                        when {
+                                                            option.length <= 7 -> MaterialTheme.vikiType.t20
+                                                            option.length <= 9 -> MaterialTheme.vikiType.t18
+                                                            option.length <= 12 -> MaterialTheme.vikiType.t16
+                                                            else -> MaterialTheme.vikiType.t135
+                                                        }
+                                                    } else {
+                                                        MaterialTheme.vikiType.t24
+                                                    },
                                                 color = colors.textPrimary,
                                                 maxLines = 3,
                                                 overflow = TextOverflow.Ellipsis,
@@ -2438,7 +2484,7 @@ internal fun QuizRunner(
                                             // 点了读这个选项自己的单词（只读读音，不透露哪个才是答案）
                                             VikiSpeakButton(
                                                 onClick = { speaker.speak(option, force = true) },
-                                                diameter = 40.dp,
+                                                diameter = if (shortLand) 32.dp else 40.dp,
                                             )
                                         }
                                     } else {
@@ -2465,7 +2511,18 @@ internal fun QuizRunner(
                                         Spacer(Modifier.height(4.dp))
                                         Text(
                                             optBody,
-                                            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Normal, lineHeight = 28.sp),
+                                            style =
+                                                if (shortLand) {
+                                                    MaterialTheme.vikiType.t18.copy(
+                                                        fontWeight = FontWeight.Normal,
+                                                        lineHeight = 24.sp,
+                                                    )
+                                                } else {
+                                                    MaterialTheme.vikiType.t20.copy(
+                                                        fontWeight = FontWeight.Normal,
+                                                        lineHeight = 28.sp,
+                                                    )
+                                                },
                                             color = colors.textPrimary,
                                             maxLines = 3,
                                             overflow = TextOverflow.Ellipsis,
@@ -2473,6 +2530,20 @@ internal fun QuizRunner(
                                     }
                                 }
                             }
+                        }
+                        if (shortLand) {
+                            // 横屏矮屏只剩 ~128dp 给选项区：竖排只能露 1 个、2×2 露不到两排，
+                            // 直接一排 4 列，四个选项一次全看见（2026-12-12 手机横屏实测）
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                question.options.indices.chunked(4).forEach { pair ->
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        pair.forEach { i -> Box(Modifier.weight(1f)) { optionItem(i, Modifier) } }
+                                        repeat(4 - pair.size) { Spacer(Modifier.weight(1f)) }
+                                    }
+                                }
+                            }
+                        } else {
+                            question.options.indices.forEach { i -> optionItem(i, Modifier) }
                         }
                     }
                 }
@@ -2488,7 +2559,7 @@ internal fun QuizRunner(
                 // 2026-12-10 用户定：进度提示条挪到键盘上方——「写满 N 个字母自动判 · x/N」
                 // 是输入进度，贴在键盘下面像页脚，反而离眼睛远；放上面也与按钮出现时的位置一致
                 if (typing && !answered) {
-                    VikiAutoJudgeHint(filledHint)
+                    VikiAutoJudgeHint(filledHint, compact = shortLand)
                 }
                 // 自绘键盘钉在底部：题面、答案格、音节喇叭无论多高，键盘位置都不动
                 // （2026-12-10 用户定：音节块会把键盘顶下去，手指要重新找位置）
@@ -2501,6 +2572,7 @@ internal fun QuizRunner(
                         },
                         onBackspace = { spelled = spelled.dropLast(1) },
                         speaker = speaker,
+                        compact = shortLand,
                     )
                 }
                 if (answered) {
@@ -2715,6 +2787,8 @@ private fun SpellBoxes(
     value: String,
     enabled: Boolean,
     speaker: VikiSpeaker,
+    /** 手机横屏窄屏：格子矮一点、字号小一点，让题面和键盘共享一屏（2026-12-12） */
+    compact: Boolean = false,
 ) {
     // 一格对一位，从 0 开始（首字母也要用户自己敲，见 2026-12-10 的口径）
     fun letterAt(slot: Int): String = value.getOrNull(slot)?.toString().orEmpty()
@@ -2753,7 +2827,7 @@ private fun SpellBoxes(
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
-                                        .heightIn(min = 48.dp)
+                                        .heightIn(min = if (compact) 36.dp else 48.dp)
                                         .clip(CircleShape)
                                         .clickable(enabled = enabled) { speaker.speakSyllable(chunk, target, idx) }
                                         .padding(vertical = 4.dp),
@@ -2761,11 +2835,11 @@ private fun SpellBoxes(
                                 // 音节块上的小喇叭：36dp 钮，靠外层的整行热区（≥44dp）够到 48dp 下限
                                 VikiSpeakButton(
                                     onClick = { speaker.speakSyllable(chunk, target, idx) },
-                                    diameter = 36.dp,
+                                    diameter = if (compact) 28.dp else 36.dp,
                                 )
                             }
                         }
-                        Spacer(Modifier.height(6.dp))
+                                        Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                             chunk.indices.forEach { j ->
                                 val i = start + j
@@ -2776,7 +2850,7 @@ private fun SpellBoxes(
                                     modifier =
                                         Modifier
                                             .weight(1f)
-                                            .heightIn(min = 56.dp)
+                                            .heightIn(min = if (compact) 44.dp else 56.dp)
                                             .clip(RoundedCornerShape(12.dp))
                                             .background(colors.surface)
                                             .border(
@@ -2822,7 +2896,7 @@ private fun SpellBoxes(
                                 modifier =
                                     Modifier
                                         .weight(1f)
-                                        .heightIn(min = 56.dp)
+                                        .heightIn(min = if (compact) 44.dp else 56.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(colors.surface)
                                         .border(
@@ -2836,7 +2910,12 @@ private fun SpellBoxes(
                                 } else {
                                     Text(
                                         letter,
-                                        style = MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold),
+                                        style =
+                                            if (compact) {
+                                                MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold)
+                                            } else {
+                                                MaterialTheme.vikiType.t30.copy(fontWeight = FontWeight.Bold)
+                                            },
                                         color = colors.textPrimary,
                                     )
                                 }
@@ -2870,6 +2949,8 @@ private fun VikiKeyboard(
     onBackspace: () -> Unit,
     /** 点字母时念一遍字母音（辅助不认字母的低龄用户），可空 */
     speaker: VikiSpeaker? = null,
+    /** 手机横屏（宽但矮）：键矮一点、行距小一点，给题面留出高度（2026-12-12） */
+    compact: Boolean = false,
 ) {
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -2880,17 +2961,17 @@ private fun VikiKeyboard(
     }
     // 三段行里只有字母，退格挂在最后一行字母的末位（不再单独占一整行）：
     // 空格、- / ' 这类字符都由题面预置显示，用户只敲字母（2026-12-09 用户定）
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+    Column(verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp), modifier = Modifier.fillMaxWidth()) {
         val rows = listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
         rows.forEachIndexed { index, row ->
             val last = index == rows.lastIndex
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp), modifier = Modifier.fillMaxWidth()) {
                 // 末尾多一个退格后，左右留白都按「行里实际键数」重算，整行才不歪
                 val keys = row.length + if (last) 1 else 0
                 val pad = (10 - keys) / 2f
                 if (pad > 0f) Spacer(Modifier.weight(pad))
                 row.forEach { c ->
-                    KeyCap(c.toString(), enabled) {
+                    KeyCap(c.toString(), enabled, compact = compact) {
                         tap {
                             // 字母念名走内置 mp3 + SoundPool（连按不排队），没有音频才退 TTS
                             speaker?.speakLetter(c.toString())
@@ -2898,7 +2979,7 @@ private fun VikiKeyboard(
                         }
                     }
                 }
-                if (last) KeyCap("⌫", enabled) { tap { onBackspace() } }
+                if (last) KeyCap("⌫", enabled, compact = compact) { tap { onBackspace() } }
                 if (pad > 0f) Spacer(Modifier.weight(pad))
             }
         }
@@ -2909,6 +2990,7 @@ private fun VikiKeyboard(
 private fun RowScope.KeyCap(
     label: String,
     enabled: Boolean,
+    compact: Boolean = false,
     modifier: Modifier = Modifier.weight(1f),
     action: () -> Unit,
 ) {
@@ -2917,7 +2999,7 @@ private fun RowScope.KeyCap(
         contentAlignment = Alignment.Center,
         modifier =
             modifier
-                .heightIn(min = 56.dp)
+                .heightIn(min = if (compact) 34.dp else 56.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(if (enabled) colors.primarySoft else colors.surface)
                 .border(1.dp, colors.outline, RoundedCornerShape(10.dp))
@@ -2925,7 +3007,12 @@ private fun RowScope.KeyCap(
     ) {
         Text(
             label,
-            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Bold),
+            style =
+                if (compact) {
+                    MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold)
+                } else {
+                    MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Bold)
+                },
             color = if (enabled) colors.textPrimary else colors.textTertiary,
         )
     }

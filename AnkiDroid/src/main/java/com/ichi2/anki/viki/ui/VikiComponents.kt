@@ -1802,11 +1802,20 @@ internal fun VikiWordHead(
     onSpeakChunk: (String, Int) -> Unit,
     /** 回炉卡整体信息少，词可以再大一号 */
     bigInLookBack: Boolean = false,
+    /** 手机横屏（宽但矮）：词头整体收小，把纵向空间让给释义/搭配/例句（2026-12-12） */
+    compact: Boolean = false,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val size =
         when {
+            compact ->
+                when {
+                    word.length <= 8 -> 32.sp
+                    word.length <= 11 -> 28.sp
+                    word.length <= 14 -> 24.sp
+                    else -> 22.sp
+                }
             word.length <= 8 -> if (bigInLookBack) 52.sp else 48.sp
             word.length <= 11 -> 40.sp
             word.length <= 14 -> 34.sp
@@ -1820,22 +1829,27 @@ internal fun VikiWordHead(
                     MaterialTheme.vikiType.t30.copy(
                         fontSize = size,
                         fontWeight = FontWeight.ExtraBold,
-                        lineHeight = 54.sp,
+                        lineHeight = if (compact) 36.sp else 54.sp,
                     ),
                 color = colors.textPrimary,
                 maxLines = 1,
                 softWrap = false,
             )
             if (ipa.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(if (compact) 2.dp else 6.dp))
                 Text(
                     ipa,
-                    style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
+                    style =
+                        if (compact) {
+                            MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Normal)
+                        } else {
+                            MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal)
+                        },
                     color = colors.textSecondary,
                 )
             }
             if (chunks.isNotEmpty()) {
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(if (compact) 6.dp else 12.dp))
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(dims.space4),
@@ -1847,12 +1861,15 @@ internal fun VikiWordHead(
                 }
             }
         }
-        Spacer(Modifier.width(12.dp))
-        Box(Modifier.size(63.dp + 5.dp)) {
+        Spacer(Modifier.width(if (compact) 8.dp else 12.dp))
+        val headSpeak = if (compact) 44.dp else 63.dp
+        val headSpeakIcon = if (compact) 22.dp else 30.dp
+        val headSpeakDepth = if (compact) 4.dp else 5.dp
+        Box(Modifier.size(headSpeak + headSpeakDepth)) {
             Box(
                 Modifier
-                    .size(63.dp)
-                    .offset(y = 5.dp)
+                    .size(headSpeak)
+                    .offset(y = headSpeakDepth)
                     .clip(CircleShape)
                     .background(colors.primaryDark.copy(alpha = 0.55f)),
             )
@@ -1860,7 +1877,7 @@ internal fun VikiWordHead(
                 contentAlignment = Alignment.Center,
                 modifier =
                     Modifier
-                        .size(63.dp)
+                        .size(headSpeak)
                         .clip(CircleShape)
                         .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)))
                         .clickable(onClick = onSpeak),
@@ -1869,7 +1886,7 @@ internal fun VikiWordHead(
                     VikiIcons.speaker,
                     contentDescription = "读这个词",
                     tint = Color.White,
-                    modifier = Modifier.size(30.dp),
+                    modifier = Modifier.size(headSpeakIcon),
                 )
             }
         }
@@ -2276,6 +2293,8 @@ internal fun VikiCountdownButton(
 internal fun VikiAutoJudgeHint(
     text: String,
     modifier: Modifier = Modifier,
+    /** 手机横屏窄屏：提示条压成一条细带，别把题面挤没（2026-12-12） */
+    compact: Boolean = false,
 ) {
     val c = MaterialTheme.vikiColors
     val d = MaterialTheme.vikiDimens
@@ -2285,12 +2304,16 @@ internal fun VikiAutoJudgeHint(
         modifier =
             modifier
                 .fillMaxWidth()
-                .height(d.primaryButtonHeight)
+                .height(if (compact) 26.dp else d.primaryButtonHeight)
                 .clip(shape)
                 .background(c.neutralSoft)
                 .border(BorderStroke(1.4.dp, c.outline), shape),
     ) {
-        Text(text, style = MaterialTheme.vikiType.t16, color = c.textSecondary)
+        Text(
+            text,
+            style = if (compact) MaterialTheme.vikiType.t135 else MaterialTheme.vikiType.t16,
+            color = c.textSecondary,
+        )
     }
 }
 
