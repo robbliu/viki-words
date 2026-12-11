@@ -1694,7 +1694,8 @@ private fun StudyHowToSideCard(
                 textAlign = TextAlign.Center,
             )
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        // 只有一枚胶囊时贴左边会像是「掉在角落」，居中排才看得出是成组的提示
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)) {
             if (chunks.size >= 2) {
                 MiniInfoChip("${chunks.size} 个音节")
             }

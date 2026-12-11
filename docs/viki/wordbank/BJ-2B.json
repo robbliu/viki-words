@@ -139,6 +139,35 @@
           "confusable": "spring::春天（winter 最冷）"
         },
         {
+          "id": "BJ-2B-u1-tree",
+          "word": "tree",
+          "ipa": "/triː/",
+          "ipa_us": "/triː/",
+          "pos": "n.",
+          "cn": [
+            "树"
+          ],
+          "example_en": "The tree is tall.\nI see a big tree.\nBirds sing in the tree.",
+          "example_cn": "这棵树很高。\n我看见一棵大树。\n鸟儿在树上唱歌。",
+          "syllable": "tree",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/tree-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/tree-us.mp3",
+          "image": "media/BJ-2B/images/tree.jpg",
+          "collocation": "a tall tree::一棵高高的树\nin the tree::在树上",
+          "confusable": "three::三（读音像）"
+        },
+        {
           "id": "BJ-2B-u1-trees",
           "word": "trees",
           "ipa": "/triːz/",
@@ -167,6 +196,35 @@
           "image": "media/BJ-2B/images/trees.jpg",
           "collocation": "tall trees::高高的树\nplant trees::种树",
           "confusable": "tree::单数，一棵树（trees 是许多棵）"
+        },
+        {
+          "id": "BJ-2B-u1-flower",
+          "word": "flower",
+          "ipa": "/ˈflaʊə(r)/",
+          "ipa_us": "/ˈflaʊə(r)/",
+          "pos": "n.",
+          "cn": [
+            "花"
+          ],
+          "example_en": "The flower is red.\nI pick a flower for Mum.\nThis flower is beautiful.",
+          "example_cn": "这朵花是红色的。\n我给妈妈摘一朵花。\n这朵花很好看。",
+          "syllable": "flower",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "2年级下",
+            "PRE",
+            "词表",
+            "BJ-2B"
+          ],
+          "audio_uk": "media/BJ-2B/audio/flower-uk.mp3",
+          "audio_us": "media/BJ-2B/audio/flower-us.mp3",
+          "image": "media/BJ-2B/images/flower.jpg",
+          "collocation": "a red flower::一朵红花\nwater the flowers::浇花",
+          "confusable": "floor::地板（读音像）"
         },
         {
           "id": "BJ-2B-u1-flowers",

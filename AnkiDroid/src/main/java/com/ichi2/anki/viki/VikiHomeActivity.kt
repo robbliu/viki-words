@@ -331,6 +331,20 @@ class VikiHomeActivity : AnkiActivity() {
                                         onTogglePlan = { book ->
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
                                             planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()
+                                            // 勾上/取消后会改「今天该学的新词」，必须顺手重建筛牌组并重算统计，
+                                            // 否则回首页还是勾选前的旧数字（以前要等点「开始学习」才刷）
+                                            lifecycleScope.launch {
+                                                withContext(Dispatchers.IO) {
+                                                    runCatching {
+                                                        VikiDeckPreset.applyIfNeeded(this@VikiHomeActivity)
+                                                        VikiPlan.prepareStudyDeck(this@VikiHomeActivity)
+                                                    }.onFailure {
+                                                        android.util.Log.w("VikiPlan", "勾选计划后准备学习牌组失败", it)
+                                                    }
+                                                }
+                                                refreshStats()
+                                                refreshLibrary()
+                                            }
                                         },
                                     )
                                 else ->

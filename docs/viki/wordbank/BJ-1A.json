@@ -74,6 +74,35 @@
           "confusable": "classroom::教室（具体那一间）\nclass::班（一起上课的一群人）"
         },
         {
+          "id": "BJ-1A-u1-boy",
+          "word": "boy",
+          "ipa": "/bɔɪ/",
+          "ipa_us": "/bɔɪ/",
+          "pos": "n.",
+          "cn": [
+            "男孩"
+          ],
+          "example_en": "The boy is my brother.\nThe boy is running.\nThat boy is tall.",
+          "example_cn": "这个男孩是我哥哥。\n这个男孩在跑步。\n那个男孩很高。",
+          "syllable": "boy",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/boy-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/boy-us.mp3",
+          "image": "media/BJ-1A/images/boy.jpg",
+          "collocation": "a good boy::一个好男孩\nboys and girls::男孩和女孩",
+          "confusable": "boys::复数，两个以上男孩"
+        },
+        {
           "id": "BJ-1A-u1-boys",
           "word": "boys",
           "ipa": "/bɔɪz/",
@@ -101,6 +130,35 @@
           "image": "media/BJ-1A/images/boys.jpg",
           "collocation": "two boys::两个男孩\nboys and girls::男孩和女孩",
           "confusable": "boy::单数，一个男孩（boys 是两个以上）"
+        },
+        {
+          "id": "BJ-1A-u1-girl",
+          "word": "girl",
+          "ipa": "/ɡɜːl/",
+          "ipa_us": "/ɡɜːl/",
+          "pos": "n.",
+          "cn": [
+            "女孩"
+          ],
+          "example_en": "The girl is my sister.\nThe girl is singing.\nThat girl is happy.",
+          "example_cn": "这个女孩是我妹妹。\n这个女孩在唱歌。\n那个女孩很开心。",
+          "syllable": "girl",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/girl-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/girl-us.mp3",
+          "image": "media/BJ-1A/images/girl.jpg",
+          "collocation": "a little girl::一个小女孩\ntwo girls::两个女孩",
+          "confusable": "boys::男孩（girl 是女的）\nbird::鸟（读音有点像）"
         },
         {
           "id": "BJ-1A-u1-girls",
@@ -705,6 +763,35 @@
           "confusable": "Merry Christmas::圣诞快乐（说的是圣诞节）"
         },
         {
+          "id": "BJ-1A-u1-ear",
+          "word": "ear",
+          "ipa": "/ɪə(r)/",
+          "ipa_us": "/ɪə(r)/",
+          "pos": "n.",
+          "cn": [
+            "耳朵"
+          ],
+          "example_en": "Touch your ear.\nMy ear is small.\nI hear with my ear.",
+          "example_cn": "摸摸你的耳朵。\n我的耳朵很小。\n我用耳朵听。",
+          "syllable": "ear",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/ear-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/ear-us.mp3",
+          "image": "media/BJ-1A/images/ear.jpg",
+          "collocation": "two ears::两只耳朵\na rabbit's ear::兔子的耳朵",
+          "confusable": "hear::听见（读音一样）"
+        },
+        {
           "id": "BJ-1A-u1-ears",
           "word": "ears",
           "ipa": "/ɪəz/",
@@ -762,6 +849,35 @@
           "form": "faces::复数",
           "collocation": "wash my face::洗脸\na round face::圆脸",
           "confusable": "head::头（脸是头前面那一块）"
+        },
+        {
+          "id": "BJ-1A-u1-eye",
+          "word": "eye",
+          "ipa": "/aɪ/",
+          "ipa_us": "/aɪ/",
+          "pos": "n.",
+          "cn": [
+            "眼睛"
+          ],
+          "example_en": "My eye is big.\nClose one eye.\nI see with my eye.",
+          "example_cn": "我的一只眼睛很大。\n闭上一只眼睛。\n我用眼睛看。",
+          "syllable": "eye",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级上",
+            "PRE",
+            "词表",
+            "BJ-1A"
+          ],
+          "audio_uk": "media/BJ-1A/audio/eye-uk.mp3",
+          "audio_us": "media/BJ-1A/audio/eye-us.mp3",
+          "image": "media/BJ-1A/images/eye.jpg",
+          "collocation": "big eyes::大眼睛\nclose your eyes::闭上眼睛",
+          "confusable": "ears::耳朵（别混）\nI::我（读音一样）"
         },
         {
           "id": "BJ-1A-u1-eyes",

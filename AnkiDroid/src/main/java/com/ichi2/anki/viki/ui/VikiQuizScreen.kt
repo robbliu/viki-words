@@ -1993,12 +1993,18 @@ internal fun QuizRunner(
             }
 
             // 中间区：只有这里随内容滚动
+            // 答完会弹下面的反馈条，中间区被挤矮；4 个选项本来就快顶满，横屏第 4 个会被压掉半截。
+            // 答完自动把选项区滚到底，保证四个选项都看得见（内容本来就不高，滚一下正好到底）
+            val paneScroll = rememberScrollState()
+            LaunchedEffect(revealed, paneScroll.maxValue) {
+                if (revealed && paneScroll.maxValue > 0) paneScroll.scrollTo(paneScroll.maxValue)
+            }
             Column(
                 modifier =
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
+                        .verticalScroll(paneScroll),
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
             ) {
                 if (hint.isNotBlank()) {

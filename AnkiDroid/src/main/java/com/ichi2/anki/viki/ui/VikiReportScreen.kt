@@ -281,15 +281,16 @@ private fun WeekReportCard(
             }
             VikiWeekBars(minutes = week, todayDow = stats?.todayDow ?: 1, barArea = 112.dp, showValues = true)
             if (showFoot) {
+                val metDays = goalMetDaysRecent(LocalContext.current, days = 7)
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "学满 20 分钟算一天达标（固定口径）",
+                        "达标 = 把当天该过完的词过完，学多久只记录、不考核",
                         style = MaterialTheme.vikiType.t12,
                         color = c.textQuaternary,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        "这 7 天里有 ${week.count { it >= 20 }} 天学满 20 分钟",
+                        "这 7 天里有 $metDays 天达标",
                         style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
                         color = c.primaryDark,
                     )
@@ -297,7 +298,7 @@ private fun WeekReportCard(
                 Spacer(Modifier.height(10.dp))
                 VikiHairLine()
                 Text(
-                    "每天 0 点重新统计；只算真的在学的时长，卡放着不动不计",
+                    "每天 0 点重新统计；时长只做记录，卡放着不动不计",
                     style = MaterialTheme.vikiType.t12,
                     color = c.textQuaternary,
                     modifier = Modifier.padding(top = 9.dp),

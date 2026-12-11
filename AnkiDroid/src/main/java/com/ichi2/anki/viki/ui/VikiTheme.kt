@@ -166,14 +166,17 @@ val VikiDarkColors =
     VikiColors(
         background = Color(0xFF1A1512),
         surface = Color(0xFF261E19),
-        outline = Color(0xFF42332A),
+        outline = Color(0xFF4A382D),
         outlineStrong = Color(0xFF6B4A33),
         shadowHard = Color(0xFF120D0A),
         shadowSoft = Color(0x33000000),
+        // 深色下二~四级文字原来压得太暗（0x261E19 卡面上四级字对比度只有 3:1 左右，
+        // 「这一组还剩 N 个词」「点一下看怎么导入」这类说明几乎读不出来）。
+        // 统一往亮处抬一档，四级字也保证 ≥4.5:1，不动主字与底色，避免整套配色走样
         textPrimary = Color(0xFFF3E6DA),
-        textSecondary = Color(0xFFC9B4A3),
-        textTertiary = Color(0xFFA99584),
-        textQuaternary = Color(0xFF8C7A6B),
+        textSecondary = Color(0xFFDCC8B8),
+        textTertiary = Color(0xFFC2AC9A),
+        textQuaternary = Color(0xFFAA9583),
         primary = Color(0xFFFF9558),
         primaryDark = Color(0xFFE0631F),
         primaryLight = Color(0xFFFFAE7A),

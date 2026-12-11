@@ -603,6 +603,35 @@
           "confusable": "I'm thirsty::我渴了（想喝水，不是想吃）"
         },
         {
+          "id": "BJ-1B-u1-grape",
+          "word": "grape",
+          "ipa": "/ɡreɪp/",
+          "ipa_us": "/ɡreɪp/",
+          "pos": "n.",
+          "cn": [
+            "葡萄"
+          ],
+          "example_en": "This grape is sweet.\nI eat one grape.\nThe grape is purple.",
+          "example_cn": "这颗葡萄很甜。\n我吃了一颗葡萄。\n这颗葡萄是紫色的。",
+          "syllable": "grape",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/grape-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/grape-us.mp3",
+          "image": "media/BJ-1B/images/grape.jpg",
+          "collocation": "a purple grape::一颗紫葡萄\ngrapes are sweet::葡萄很甜",
+          "confusable": "group::小组（读音像）"
+        },
+        {
           "id": "BJ-1B-u1-grapes",
           "word": "grapes",
           "ipa": "/ɡreɪps/",
@@ -722,6 +751,35 @@
           "confusable": "a bowl of rice::一碗米饭（不可数）"
         },
         {
+          "id": "BJ-1B-u1-noodle",
+          "word": "noodle",
+          "ipa": "/ˈnuːdl/",
+          "ipa_us": "/ˈnuːdl/",
+          "pos": "n.",
+          "cn": [
+            "面条（常用复数 noodles）"
+          ],
+          "example_en": "This noodle is long.\nI like noodles.\nMum cooks noodles for me.",
+          "example_cn": "这根面条很长。\n我喜欢吃面条。\n妈妈给我做面条。",
+          "syllable": "noo-dle",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/noodle-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/noodle-us.mp3",
+          "image": "media/BJ-1B/images/noodle.jpg",
+          "collocation": "a bowl of noodles::一碗面条\ntwo noodles::两根面条",
+          "confusable": "noodles::复数，常说 a bowl of noodles"
+        },
+        {
           "id": "BJ-1B-u1-noodles",
           "word": "noodles",
           "ipa": "/ˈnuːd(ə)lz/",
@@ -780,6 +838,35 @@
           "confusable": "a piece of bread::一片面包（不可数）"
         },
         {
+          "id": "BJ-1B-u1-egg",
+          "word": "egg",
+          "ipa": "/eɡ/",
+          "ipa_us": "/eɡ/",
+          "pos": "n.",
+          "cn": [
+            "蛋，鸡蛋"
+          ],
+          "example_en": "I have an egg.\nThe egg is white.\nI eat an egg for breakfast.",
+          "example_cn": "我有一个鸡蛋。\n这个鸡蛋是白色的。\n我早饭吃一个鸡蛋。",
+          "syllable": "egg",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/egg-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/egg-us.mp3",
+          "image": "media/BJ-1B/images/egg.jpg",
+          "collocation": "two eggs::两个鸡蛋\na boiled egg::一个煮鸡蛋",
+          "confusable": "leg::腿（读音接近）"
+        },
+        {
           "id": "BJ-1B-u1-eggs",
           "word": "eggs",
           "ipa": "/eɡz/",
@@ -809,6 +896,35 @@
           "confusable": "egg::一个鸡蛋（eggs 是两个以上）"
         },
         {
+          "id": "BJ-1B-u1-pear",
+          "word": "pear",
+          "ipa": "/peə(r)/",
+          "ipa_us": "/peə(r)/",
+          "pos": "n.",
+          "cn": [
+            "梨"
+          ],
+          "example_en": "This pear is sweet.\nI eat a pear.\nThe pear is green.",
+          "example_cn": "这个梨很甜。\n我吃一个梨。\n这个梨是绿色的。",
+          "syllable": "pear",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/pear-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/pear-us.mp3",
+          "image": "media/BJ-1B/images/pear.jpg",
+          "collocation": "a sweet pear::一个甜梨\ntwo pears::两个梨",
+          "confusable": "bear::熊（读音像）"
+        },
+        {
           "id": "BJ-1B-u1-pears",
           "word": "pears",
           "ipa": "/peəz/",
@@ -836,6 +952,35 @@
           "image": "media/BJ-1B/images/pears.jpg",
           "collocation": "three pears::三个梨\nsweet pears::甜梨",
           "confusable": "pair::一双、一对（同音，pear 是梨）"
+        },
+        {
+          "id": "BJ-1B-u1-apple",
+          "word": "apple",
+          "ipa": "/ˈæpl/",
+          "ipa_us": "/ˈæpl/",
+          "pos": "n.",
+          "cn": [
+            "苹果"
+          ],
+          "example_en": "I have an apple.\nThe apple is red.\nThis apple is sweet.",
+          "example_cn": "我有一个苹果。\n这个苹果是红色的。\n这个苹果很甜。",
+          "syllable": "ap-ple",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/apple-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/apple-us.mp3",
+          "image": "media/BJ-1B/images/apple.jpg",
+          "collocation": "a red apple::一个红苹果\nan apple a day::每天一个苹果",
+          "confusable": "apples::复数，好几个苹果"
         },
         {
           "id": "BJ-1B-u1-apples",
@@ -895,6 +1040,35 @@
           "form": "watermelons::复数",
           "collocation": "a big watermelon::一个大西瓜\neat watermelon::吃西瓜",
           "confusable": "melon::甜瓜（watermelon 是西瓜）"
+        },
+        {
+          "id": "BJ-1B-u1-banana",
+          "word": "banana",
+          "ipa": "/bəˈnɑːnə/",
+          "ipa_us": "/bəˈnɑːnə/",
+          "pos": "n.",
+          "cn": [
+            "香蕉"
+          ],
+          "example_en": "I eat a banana.\nThe banana is yellow.\nThis banana is sweet.",
+          "example_cn": "我吃一根香蕉。\n这根香蕉是黄色的。\n这根香蕉很甜。",
+          "syllable": "ba-nana",
+          "unit": 1,
+          "ipa_source": "manual",
+          "source": "yyld",
+          "example_source": "manual",
+          "tags": [
+            "北京版",
+            "1年级下",
+            "PRE",
+            "词表",
+            "BJ-1B"
+          ],
+          "audio_uk": "media/BJ-1B/audio/banana-uk.mp3",
+          "audio_us": "media/BJ-1B/audio/banana-us.mp3",
+          "image": "media/BJ-1B/images/banana.jpg",
+          "collocation": "a yellow banana::一根黄香蕉\ntwo bananas::两根香蕉",
+          "confusable": "oranges::橙子（颜色像，别混）"
         },
         {
           "id": "BJ-1B-u1-bananas",

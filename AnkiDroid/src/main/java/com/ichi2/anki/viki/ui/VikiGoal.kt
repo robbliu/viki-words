@@ -254,6 +254,28 @@ fun markGoalMet(
 }
 
 /**
+ * 最近 N 天（含今天）达标的天数，按达标日记账 `goalmet_` 数。
+ *
+ * 注意**不能**拿学习时长 ≥ 20 分钟来算：真实达标口径是「过完当天该过完的词」，
+ * 时长只记录、不考核（见本文件头注释与 UI_SPEC §9.17）。
+ */
+fun goalMetDaysRecent(
+    ctx: Context,
+    days: Int = 7,
+): Int {
+    if (days <= 0) return 0
+    val prefs = runCatching { PreferenceManager.getDefaultSharedPreferences(ctx) }.getOrNull() ?: return 0
+    val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    val cal = java.util.Calendar.getInstance()
+    var n = 0
+    repeat(days) {
+        if (prefs.getBoolean(GOAL_MET_PREFIX + fmt.format(cal.time), false)) n++
+        cal.add(java.util.Calendar.DAY_OF_YEAR, -1)
+    }
+    return n
+}
+
+/**
  * 连续达标天数。今天还没达标时从昨天往前数，所以白天不显示 0；
  * 今天达标就含今天。最多往回看 400 天。
  */
