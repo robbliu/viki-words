@@ -323,3 +323,13 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
 - 2026-12-08（同日三补）：**多音词口径收敛 + 孤儿音频补齐**。`a.m.` 两册口径统一为字母读 `/ˌeɪ ˈem/`（原北京版标 `/æm; əm/` 与唯一一份音频不符）；`wind` 正音位统一 `/wɪnd/`，`/waɪnd/` 降级写进「易混」并注明音频只读「风」；`wound.mp3` 这条孤儿按词典音素重合成替换（旧音 ASR "Will and"）；L0 新增 `audio_orphan_file` 判据（assets 音频必须被 manifest 引用）+ `LEGACY_ORPHANS` 白名单；`sync_library.py` 回灌搜索资产，`build_apkg_all.py` 重打 16 册 2920 词全库 apkg。
 - 2026-12-08（同日四补）：**全库 apkg 真机导入跑通 + 媒体覆盖核验**。`vikiwords-all.apkg` 推到 `/sdcard/Download/viki/` 走 App「从 Download/viki 导入」，16 册全部落地（小学 tab 北京版 12 册、初中 tab 北师大版 6 册，`五年级上 169 词 · 已学 2` 等旧进度跟随），`who`/`WHO`/`a.m.`/`wind` 词条均已是新口径。发现并修掉导入不覆盖同名媒体的问题（788 个旧音频被 `adb push` 覆盖，复核 mismatch 0）。已知坑新增本条。
 - 2026-12-08（同日五补）：**卡面音标与词库对齐**。`sync_library.py` 增加 ipa 回灌（此前设计上「不动 ipa」，导致 `wind` 卡面还显示 `/wɪnd/, /waɪnd/` 双音位、与只读「风」的音频不符）；本次改写 1210 条（多为词库英音 vs 资产美音差异），`a.m.`/`wind` 卡面均为单音位。出包 `viki-1208-1245`。
+
+- 2026-12-12：**数字口径对齐 + 补录孤儿词 `chopsticks`**。
+  - 三个数别再混用：`records` 页的「全库共 N 个词」= 库里 notes 的首字段（小写去重）词数，由 `VikiMasteryBadge.kt` 的 `loadMasteryCounts()` 现算；apkg 里的「条」= 笔记数（一个词出现在 5 册就有 5 条）；`viki_library.json` 的 `entries` = 词条行数（含跨册共用的重复词条）。三者不同源、不要求相等。
+  - 补录前实测：notes 8136 / 去重词 3625 / 词条 3748（其中不同词形 3626）。差的 1 个是 `chopsticks`（entry 3519）：它没挂进任何册的 `entries`、也不在 `base_words.json`，所以从没进过包。全库这类"孤儿词条"共 31 条，其余 30 条都因同名词在别的册里有条目而侥幸进包。
+  - 处置：按用户拍板补进**蝶变小学（XSC-DIEBIAN-PRI）**，`total` 1630→1631、`entries` 末尾追加 3519、`units` 末尾追加 **-1**（该册课次按目录 0..31 编排，查不到它的课次，按「归属不确定就不切、标推断来源」的规矩标"未分单元"）；`VikiBookWordsScreen.unitLabel()` 增负数分支显示"未分单元"，不硬塞某一单元。
+  - 顺带修 `chopsticks` 原例句：原 `st` 三行里前两句完全相同（`I can use chopsticks.` 出现两次），改为手写三条不重复：`I can use chopsticks.` / `My sister eats noodles with chopsticks.` / `These chopsticks are new.`，中文同步。
+  - 素材：配图 `wordbank/genimg/chopsticks.webp`（640px、q82、扁平卡通、白底无字，一碗面+一双筷子）；音频用 Kokoro 补 `assets/audio/{us,uk}/chopsticks.mp3` + `syl/chopsticks_{0,1}.mp3`（整词 1.0 / 音节 0.92，64k 单声道 24kHz，整词 uk 0.92s、us 0.90s），`manifest.json` 的 `items` 与 `wordSyllables` 同步。
+  - 结果：包 20 册 / **8137 条** / media 3574 / 缺图 0 / 例句<3 条 0 / 断链 0；设备端直接 insert 该笔记+卡片（不重导整包），复核 notes 8137 / cards 8137 / 去重词 3626 / 蝶变小学 1631。
+  - 已知遗留：另 30 条孤儿词条的册归属仍需逐条核对；`chopsticks` 原始出处其实是北京版四年级上第 4 单元（`wordbank/BJ-4A.json`），本次按用户指定只挂蝶变小学，未重复挂 BJ-4A。
+

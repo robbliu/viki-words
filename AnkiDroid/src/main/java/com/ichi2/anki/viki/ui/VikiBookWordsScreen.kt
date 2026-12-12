@@ -74,11 +74,16 @@ import java.io.File
 /**
  * 课次显示。蝶变小学的离线包按目录从 0 编号（0..31 = 第 1..32 单元），
  * 所以按书内基准 +1 换算；北京版等按 1 编号的书，0 才表示"没标单元"。
+ * 负数 = 补录词（原词表里没有它的课次），一律显示"未分单元"，不硬塞进某一单元。
  */
 private fun unitLabel(
     unit: Int,
     base: Int,
-): String = if (unit == 0 && base == 1) "未分单元" else "第 ${unit - base + 1} 单元"
+): String = when {
+    unit < 0 -> "未分单元"
+    unit == 0 && base == 1 -> "未分单元"
+    else -> "第 ${unit - base + 1} 单元"
+}
 
 /**
  * 词书详情：一册的所有词（可只看某个单元）+ 本册内搜索。
