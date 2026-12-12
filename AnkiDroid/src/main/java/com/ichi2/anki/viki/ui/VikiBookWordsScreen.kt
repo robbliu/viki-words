@@ -263,6 +263,7 @@ fun VikiBookWordsScreen(
                                             word.word,
                                             style = MaterialTheme.vikiType.t20,
                                             color = colors.textPrimary,
+                                            modifier = Modifier.alignByBaseline(),
                                         )
                                         val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
                                         if (rowIpa.isNotBlank()) {
@@ -271,7 +272,7 @@ fun VikiBookWordsScreen(
                                                 style = MaterialTheme.vikiType.t135,
                                                 color = colors.textTertiary,
                                                 maxLines = 1,
-                                                modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
+                                                modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false).alignByBaseline(),
                                             )
                                         }
                                     }

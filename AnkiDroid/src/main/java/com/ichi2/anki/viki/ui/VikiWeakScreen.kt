@@ -362,6 +362,7 @@ private fun WeakRow(
                         color = colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.alignByBaseline(),
                     )
                     if (entry.ipa.isNotBlank() && ipaInline) {
                         Spacer(Modifier.width(8.dp))
@@ -371,7 +372,7 @@ private fun WeakRow(
                             color = colors.textTertiary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).alignByBaseline(),
                         )
                     }
                 }

@@ -272,11 +272,12 @@ private fun WeekReportCard(
     Row(modifier) {
         VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
                 Text(
                     "共 ${week.sum()} 分钟",
                     style = MaterialTheme.vikiType.t12,
                     color = c.textTertiary,
+                    modifier = Modifier.alignByBaseline(),
                 )
             }
             VikiWeekBars(minutes = week, todayDow = stats?.todayDow ?: 1, barArea = 112.dp, showValues = true)

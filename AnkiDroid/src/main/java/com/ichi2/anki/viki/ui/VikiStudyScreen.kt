@@ -1171,17 +1171,19 @@ private fun LearnPanelV15(
                                             "例句",
                                             style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                                             color = colors.textPrimary,
+                                            modifier = Modifier.alignByBaseline(),
                                         )
                                         Text(
                                             " ${examples.size} 条 · 上下滑动",
                                             style = MaterialTheme.vikiType.t16,
                                             color = colors.textTertiary,
-                                            modifier = Modifier.weight(1f),
+                                            modifier = Modifier.weight(1f).alignByBaseline(),
                                         )
                                         Text(
                                             "点小喇叭读整句",
                                             style = MaterialTheme.vikiType.t135,
                                             color = colors.textQuaternary,
+                                            modifier = Modifier.alignByBaseline(),
                                         )
                                     }
                                     Spacer(Modifier.height(10.dp))
@@ -1685,8 +1687,8 @@ private fun StudyBatchSideCard(
     val total = batchSize.coerceAtLeast(1)
     VikiCard(contentPaddingH = 16.dp, contentPaddingV = 14.dp) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("这一组", style = MaterialTheme.vikiType.t18, color = c.textPrimary, modifier = Modifier.weight(1f))
-            Text("$batchIndex / $total", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
+            Text("这一组", style = MaterialTheme.vikiType.t18, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
+            Text("$batchIndex / $total", style = MaterialTheme.vikiType.t12, color = c.textTertiary, modifier = Modifier.alignByBaseline())
         }
         Box(
             Modifier

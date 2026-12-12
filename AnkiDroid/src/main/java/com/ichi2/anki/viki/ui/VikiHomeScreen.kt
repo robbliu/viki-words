@@ -388,11 +388,12 @@ private fun WeekCard(stats: VikiStats?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
         VikiCard(contentPaddingV = 12.5.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f))
+                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
                 Text(
                     "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
                     style = MaterialTheme.vikiType.t12,
                     color = c.textTertiary,
+                    modifier = Modifier.alignByBaseline(),
                 )
             }
             VikiWeekBars(minutes = stats?.weekMinutes ?: IntArray(7), todayDow = stats?.todayDow ?: 1, barArea = 52.dp)

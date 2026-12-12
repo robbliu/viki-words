@@ -159,13 +159,13 @@ private fun BadgeRow(
                         color = c.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                     )
                     Text(
                         TIER_LABEL[(badge.tier - 1).coerceIn(0, 2)],
                         style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 0.8.sp),
                         color = Color(0xFFC9B4A2),
-                        modifier = Modifier.padding(start = 6.dp),
+                        modifier = Modifier.padding(start = 6.dp).alignByBaseline(),
                     )
                 }
                 Text(

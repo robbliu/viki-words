@@ -697,8 +697,8 @@ fun VikiSectionTitle(
 ) {
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f))
-        if (trailing != null) Text(trailing, style = MaterialTheme.vikiType.t135, color = c.textTertiary)
+        Text(text, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
+        if (trailing != null) Text(trailing, style = MaterialTheme.vikiType.t135, color = c.textTertiary, modifier = Modifier.alignByBaseline())
     }
 }
 
@@ -1378,8 +1378,8 @@ fun VikiMiniField(
 ) {
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, style = MaterialTheme.vikiType.t12, color = c.textQuaternary, modifier = Modifier.width(44.dp))
-        Text(value, style = MaterialTheme.vikiType.t135, color = Color(0xFF7A5F4C))
+        Text(label, style = MaterialTheme.vikiType.t12, color = c.textQuaternary, modifier = Modifier.width(44.dp).alignByBaseline())
+        Text(value, style = MaterialTheme.vikiType.t135, color = Color(0xFF7A5F4C), modifier = Modifier.alignByBaseline())
     }
 }
 

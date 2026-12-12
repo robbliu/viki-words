@@ -1600,12 +1600,13 @@ private fun QuizChooser(
                     "选题型",
                     style = MaterialTheme.vikiType.t20,
                     color = colors.textPrimary,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).alignByBaseline(),
                 )
                 Text(
                     "已选 ${selected.size} 种",
                     style = MaterialTheme.vikiType.t135,
                     color = colors.textTertiary,
+                    modifier = Modifier.alignByBaseline(),
                 )
             }
         }

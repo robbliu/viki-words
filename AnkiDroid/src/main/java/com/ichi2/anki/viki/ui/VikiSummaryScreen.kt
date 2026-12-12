@@ -291,8 +291,8 @@ fun VikiSummaryScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("这一组的 ${data.words.size} 个词", style = t.t135, color = c.textSecondary)
-                data.headerRight?.let { Text(it, style = t.t12, color = c.textQuaternary) }
+                Text("这一组的 ${data.words.size} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
+                data.headerRight?.let { Text(it, style = t.t12, color = c.textQuaternary, modifier = Modifier.alignByBaseline()) }
             }
             Column(
                 Modifier
@@ -328,12 +328,13 @@ fun VikiSummaryScreen(
         data.today?.let { g ->
             VikiCard(contentPaddingH = 14.dp, contentPaddingV = 10.dp) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("今天 ${g.done} / ${g.total} 个词", style = t.t135, color = c.textSecondary)
+                    Text("今天 ${g.done} / ${g.total} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
                     Text(
                         "新词 ${g.newDone}/${g.newTarget} · 复习 ${g.revDone}/${g.revTarget}" +
                             if (g.left > 0) " · 还差 ${g.left} 个词" else " · 目标已达成",
                         style = t.t12,
                         color = c.textQuaternary,
+                        modifier = Modifier.alignByBaseline(),
                     )
                 }
                 Box(
@@ -464,13 +465,14 @@ private fun WordRow(
                     color = c.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.alignByBaseline(),
                 )
                 if (w.ipa.isNotBlank()) {
                     Text(
                         " ${w.ipa}",
                         style = t.t12,
                         color = c.textQuaternary,
-                        modifier = Modifier.padding(start = 5.dp),
+                        modifier = Modifier.padding(start = 5.dp).alignByBaseline(),
                     )
                 }
                 LevelBadge(w)

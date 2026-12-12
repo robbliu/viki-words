@@ -719,8 +719,8 @@ private fun PlanSideCard(
     val learnedTotal = remember(library) { library?.books?.sumOf { it.learned } ?: 0 }
     VikiCard(contentPaddingH = 17.dp, contentPaddingV = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("当前计划", style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f))
-            Text("${planCodes.size} 本在学", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
+            Text("当前计划", style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
+            Text("${planCodes.size} 本在学", style = MaterialTheme.vikiType.t12, color = c.textTertiary, modifier = Modifier.alignByBaseline())
         }
         Text(
             "今天的新词按顺序从这几本里出",
@@ -737,12 +737,13 @@ private fun PlanSideCard(
                         color = c.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).alignByBaseline(),
                     )
                     Text(
                         "${book.learned} / ${book.total}",
                         style = MaterialTheme.vikiType.t12,
                         color = c.textTertiary,
+                        modifier = Modifier.alignByBaseline(),
                     )
                 }
                 BookProgress(progress = book.progress, highlight = true)
@@ -780,9 +781,9 @@ private fun PlanSideCard(
                 .background(c.outline),
         )
         Row(Modifier.padding(top = 11.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("已学单词", style = MaterialTheme.vikiType.t135, color = c.textSecondary, modifier = Modifier.weight(1f))
-            Text("$learnedTotal", style = MaterialTheme.vikiType.t24, color = c.textPrimary)
-            Text(" 个词", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
+            Text("已学单词", style = MaterialTheme.vikiType.t135, color = c.textSecondary, modifier = Modifier.weight(1f).alignByBaseline())
+            Text("$learnedTotal", style = MaterialTheme.vikiType.t24, color = c.textPrimary, modifier = Modifier.alignByBaseline())
+            Text(" 个词", style = MaterialTheme.vikiType.t12, color = c.textTertiary, modifier = Modifier.alignByBaseline())
         }
     }
 }

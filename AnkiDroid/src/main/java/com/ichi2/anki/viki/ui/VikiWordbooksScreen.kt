@@ -591,7 +591,7 @@ private fun WordRow(
                     entry.word,
                     style = MaterialTheme.vikiType.t20,
                     color = colors.textPrimary,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                 )
                 if (ipa.isNotBlank()) {
                     Spacer(Modifier.width(8.dp))
@@ -600,7 +600,7 @@ private fun WordRow(
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textTertiary,
                         maxLines = 1,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                     )
                 }
             }
@@ -739,12 +739,13 @@ fun VikiWordbookPickDialog(
                                 color = colors.textPrimary,
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).alignByBaseline(),
                             )
                             Text(
                                 if (inBook) "已收 · 点一下取消" else "${b.words.size} 词",
                                 style = MaterialTheme.vikiType.t135,
                                 color = if (inBook) colors.primary else colors.textTertiary,
+                                modifier = Modifier.alignByBaseline(),
                             )
                         }
                     }
