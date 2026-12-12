@@ -41,8 +41,14 @@ def main() -> int:
     ap.add_argument(
         "--numeric-image-dirs",
         default=str(Path(os.environ.get("USERPROFILE", "")) / "viki-build/bcz/img_webp")
-        + "," + str(Path(os.environ.get("HOME", "")) / "viki-build/bcz/img_webp"),
+        + "," + str(Path(os.environ.get("HOME", "")) / "viki-build/bcz/img_webp")
+        + "," + str(Path(os.environ.get("USERPROFILE", "")) / "viki-build/bcz/img_extracted"),
         help="按词条 img 数字名匹配的图片目录",
+    )
+    ap.add_argument(
+        "--examples-extra",
+        default=str(Path(os.environ.get("USERPROFILE", "")) / "viki-build"),
+        help="人工手写例句补充目录（examples_extra_part*.json），按单词补足到 3 条",
     )
     args = ap.parse_args()
 
@@ -84,6 +90,19 @@ def main() -> int:
                     ex_pool.setdefault(it["word"].strip().lower(), (en, (it.get("example_cn") or "").strip()))
     print(f"三条例句候补 {len(ex_pool)} 词")
 
+    # 人工手写例句补充（把单条例句的册补到 3 条）
+    ex_extra: dict[str, tuple[str, str, str, str]] = {}
+    xdir = Path(args.examples_extra) if args.examples_extra else None
+    if xdir and xdir.exists():
+        for fp in sorted(xdir.glob("examples_extra_part*.json")):
+            d = json.loads(fp.read_text(encoding="utf-8"))
+            for k, v in d.items():
+                if k.startswith("_"):
+                    continue
+                if v.get("en2") and v.get("en3"):
+                    ex_extra.setdefault(k.strip().lower(), (v["en2"], v.get("cn2", ""), v["en3"], v.get("cn3", "")))
+    print(f"手写例句补充 {len(ex_extra)} 词")
+
     model = genanki.Model(
         MODEL_ID,
         MODEL_NAME,
@@ -105,7 +124,14 @@ def main() -> int:
     def note_for(code: str, unit: int, e: dict, tags: list[str]) -> genanki.Note:
         nonlocal img_missing, one_line
         w = (e.get("w") or "").strip()
-        img = word_pool.get(w.lower())
+        lw = w.lower()
+        img = word_pool.get(lw)
+        if not img:
+            # 词形变体兜底：复数/三单/过去式、去空格、去连字符
+            for cand in word_variants(lw):
+                img = word_pool.get(cand)
+                if img:
+                    break
         if not img:
             stem = Path(e.get("img") or "").stem.lower()
             if stem:
@@ -118,6 +144,12 @@ def main() -> int:
             media.append(str(img))
         st = (e.get("st") or "").strip()
         sc = (e.get("sc") or "").strip()
+        if len(st.split("\n")) < 3:
+            ex = ex_extra.get(w.lower())
+            if ex:
+                en2, cn2, en3, cn3 = ex
+                st = "\n".join(x for x in [st, en2, en3] if x)
+                sc = "\n".join(x for x in [sc, cn2, cn3] if x)
         if len(st.split("\n")) < 3:
             alt = ex_pool.get(w.lower())
             if alt:
@@ -202,6 +234,24 @@ def main() -> int:
     )
     print(f"-> {pkg}  ({pkg.stat().st_size / 1e6:.1f} MB)")
     return 0
+
+
+def word_variants(w: str) -> list[str]:
+    out: list[str] = []
+    base = w.replace("-", " ").replace("  ", " ").strip()
+    cands = [
+        w + "s", w + "es", w + "ing", w + "ed", w + "d",
+        base.replace(" ", ""), base.replace(" ", "-"),
+        w[:-1] if w.endswith("s") and len(w) > 3 else "",
+        w[:-2] if w.endswith("es") and len(w) > 4 else "",
+        w[:-3] if w.endswith("ing") and len(w) > 5 else "",
+        w + "e",
+        w.replace("our", "or"), w.replace("or", "our"),
+    ]
+    for c in cands:
+        if c and c != w and c not in out:
+            out.append(c)
+    return out
 
 
 def genanki_dummy_id(code: str) -> int:
