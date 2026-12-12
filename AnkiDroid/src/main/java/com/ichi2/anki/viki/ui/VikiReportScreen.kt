@@ -375,10 +375,15 @@ private fun ReportMetric(
     tint: Color,
 ) {
     val c = MaterialTheme.vikiColors
-    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.Bottom) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
         Text(label, style = MaterialTheme.vikiType.t135, color = c.textSecondary, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.vikiType.t20, color = tint)
-        Text(unit, style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold), color = c.textTertiary)
+        Text(value, style = MaterialTheme.vikiType.t20, color = tint, modifier = Modifier.alignByBaseline())
+        Text(
+            unit,
+            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+            color = c.textTertiary,
+            modifier = Modifier.alignByBaseline(),
+        )
     }
 }
 

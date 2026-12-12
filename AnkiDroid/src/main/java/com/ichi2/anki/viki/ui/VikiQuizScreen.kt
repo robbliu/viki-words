@@ -1547,17 +1547,18 @@ private fun QuizChooser(
             contentPaddingV = if (landscape) 9.dp else 14.dp,
         ) {
             if (poolSize > 0) {
-                Row(verticalAlignment = Alignment.Bottom) {
+                Row {
                     Text(
                         "共 $poolSize 个词",
                         style = MaterialTheme.vikiType.t20,
                         color = colors.textPrimary,
+                        modifier = Modifier.alignByBaseline(),
                     )
                     Text(
                         " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
-                        modifier = Modifier.padding(bottom = 3.dp),
+                        modifier = Modifier.alignByBaseline(),
                     )
                 }
                 // 横屏左栏高度紧，这行小字省掉（页头副标已交代「答对答错会写进复习计划」）

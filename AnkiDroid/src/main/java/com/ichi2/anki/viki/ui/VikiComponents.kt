@@ -252,7 +252,14 @@ fun VikiPrimaryButton(
                 }
                 Text(
                     text = text,
-                    style = MaterialTheme.vikiType.button,
+                    // 2026-12-12：结算页「继续下一组 · 还剩 N 个词」被省略号吃掉。按钮宽度固定（主位 1.15），
+                    // 动态文案一律按字数降一档字号，宁可小一号也不截字（长文案本身也应在设计上收短）。
+                    style =
+                        when {
+                            text.length <= 8 -> MaterialTheme.vikiType.button
+                            text.length <= 12 -> MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold)
+                            else -> MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
+                        },
                     color = if (enabled) Color.White else c.textTertiary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

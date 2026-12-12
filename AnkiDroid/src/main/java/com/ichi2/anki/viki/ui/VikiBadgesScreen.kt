@@ -85,10 +85,19 @@ fun VikiBadgesScreen(
                 val got = badges.count { it.id in unlocked }
                 Row(
                     Modifier.fillMaxWidth().padding(top = d.sectionGap),
-                    verticalAlignment = Alignment.Bottom,
                 ) {
-                    Text(group, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f))
-                    Text("$got / ${badges.size}", style = MaterialTheme.vikiType.t12, color = c.textTertiary)
+                    Text(
+                        group,
+                        style = MaterialTheme.vikiType.t20,
+                        color = c.textPrimary,
+                        modifier = Modifier.weight(1f).alignByBaseline(),
+                    )
+                    Text(
+                        "$got / ${badges.size}",
+                        style = MaterialTheme.vikiType.t12,
+                        color = c.textTertiary,
+                        modifier = Modifier.alignByBaseline(),
+                    )
                 }
                 badges.forEach { badge ->
                     BadgeRow(badge = badge, unlocked = badge.id in unlocked, stats = stats)

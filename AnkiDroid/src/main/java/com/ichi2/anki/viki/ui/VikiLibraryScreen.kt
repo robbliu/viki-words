@@ -272,18 +272,18 @@ fun VikiLibraryScreen(
                             groups.forEach { (seriesId, booksInSeries) ->
                                 Row(
                                     Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = d.sectionGap),
-                                    verticalAlignment = Alignment.Bottom,
                                 ) {
                                     Text(
                                         seriesNames[seriesId] ?: seriesId,
                                         style = MaterialTheme.vikiType.t20,
                                         color = c.textPrimary,
-                                        modifier = Modifier.weight(1f),
+                                        modifier = Modifier.weight(1f).alignByBaseline(),
                                     )
                                     Text(
                                         "${booksInSeries.size} 册",
                                         style = MaterialTheme.vikiType.t135,
                                         color = c.textTertiary,
+                                        modifier = Modifier.alignByBaseline(),
                                     )
                                 }
                                 booksInSeries.forEach { book ->

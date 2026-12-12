@@ -295,6 +295,11 @@ fun VikiStudyScreen(
             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
         ) {
             Spacer(Modifier.height(dims.space12))
+            // 2026-12-12 用户三连问（第二次抓到）：结算页左上角出现两个 ✕。
+            // 根因：结算页自带 ✕ + 胶囊，外层学习顶栏（✕ + 进度条 + 「完成」）在 DONE 阶段没关，
+            // 于是两个 ✕ 叠成一列。DONE 阶段进度条本就满格、「完成」标签也是废信息，
+            // 直接不画外层顶栏，✕ / 胶囊交给结算页自己的页头（与题库结算页保持同一形态）。
+            if (phase != StudyPhase.DONE) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // 退出放顶栏左侧：设计稿是 54dp 圆形 ✕（白底细边）
                 VikiQuitChip(onClick = { confirmExit = true }, size = 54.dp, contentDesc = "退出学习")
@@ -319,6 +324,7 @@ fun VikiStudyScreen(
                     style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                 )
+            }
             }
 
             // 内容区占满剩余高度：滚动交给内部，底部按钮因此固定不动
@@ -674,6 +680,7 @@ fun VikiStudyScreen(
 }
 
 /** 结算页数据：把学习组的结果装成 SummaryData（档位 / 到期 / 错题本余次交给 VikiSummary.enrich） */
+@Suppress("UNUSED_PARAMETER")
 private suspend fun buildStudySummary(
     ctx: android.content.Context,
     batch: List<StudyWord>,
@@ -703,7 +710,7 @@ private suspend fun buildStudySummary(
     val newNames = batch.filter { it.isNew }.map { it.word.lowercase() }.toSet()
     val newKnown = words.count { it.level >= 2 && it.word.lowercase() in newNames }
     val plan = loadVikiStats(ctx)?.let { vikiGoalPlan(ctx, it) }
-    val allRight = batch.isNotEmpty() && correct == batch.size
+    val allRight = words.isNotEmpty() && words.all { it.ok }
     val pureReview = batch.none { it.isNew }
     val title =
         when {
@@ -711,24 +718,29 @@ private suspend fun buildStudySummary(
             pureReview -> "到期词清完啦"
             else -> "这一组过完啦"
         }
+    // 2026-12-12 方案 A：胶囊不再写死「完成 1 / 1 组」——一次会话本来就只跑一组，这串是常量，
+    // 永远显示 1/1，纯废信息。改成两个数各带标签：目标还差＝今日目标差额，队列还剩＝队列里还没做的词。
+    val goalLeft = plan?.remaining ?: 0
     val pill =
         when {
-            scopeLabel != null -> "「$scopeLabel」· 完成 1 / 1 组"
-            pureReview -> "复习 · 完成 1 / 1 组"
-            else -> "完成 1 / 1 组"
+            scopeLabel != null -> "「$scopeLabel」· 这一组"
+            remaining <= 0 && goalLeft <= 0 -> "今天的目标都过完啦"
+            goalLeft <= 0 -> "目标已达成 · 队列还剩 $remaining 个词"
+            remaining <= 0 -> "目标还差 $goalLeft 个词"
+            else -> "目标还差 $goalLeft 个词 · 队列还剩 $remaining 个词"
         }
     val primary =
         when {
             scopeLabel != null -> "再来一组"
-            remaining > 0 -> "继续下一组 · 还剩 $remaining 个词"
+            remaining > 0 -> "继续下一组"
             else -> "回首页"
         }
     return SummaryData(
         pill = pill,
         title = title,
         usedSec = usedSec,
-        correct = correct,
-        asked = batch.size,
+        correct = words.count { it.ok },
+        asked = words.size,
         thirdValue = "+$newKnown",
         thirdLabel = "新认得",
         words = words,

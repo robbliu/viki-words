@@ -15,6 +15,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -217,10 +218,14 @@ fun VikiSummaryScreen(
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
     ) {
+    BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
+    // 2026-12-12 用户要求：中间「这一组的 N 个词」框再收一收，把底部「今天 X/Y 个词」进度条留在第一屏。
+    // 不写死数值，按内容区实际高度取 42%（手机竖屏 758dp → 318dp；平板竖屏 1138dp → 封顶 430dp）。
+    val listMax = (maxHeight * 0.42f).coerceIn(200.dp, 430.dp)
     Column(
         modifier =
             Modifier
-                .weight(1f)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
     ) {
         Spacer(Modifier.height(8.dp))
@@ -291,7 +296,7 @@ fun VikiSummaryScreen(
             }
             Column(
                 Modifier
-                    .heightIn(max = 430.dp)
+                    .heightIn(max = listMax)
                     .verticalScroll(rememberScrollState()),
             ) {
                 data.words.forEachIndexed { i, w ->
@@ -363,6 +368,7 @@ fun VikiSummaryScreen(
         }
 
     }
+    }
 
         // 2026-12-09 批 3 补：结算页不再「主按钮全宽 + 次按钮全宽（或两枚次按钮并排）」地堆叠，
         // 统一换成错题本 / 我的词本同款 VikiPracticeActionBar：两枚同高 76、间距 12、主位 1.15。
@@ -394,9 +400,16 @@ private fun Metric(
     val t = MaterialTheme.vikiType
     val c = MaterialTheme.vikiColors
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(main, style = t.t24, color = c.primary)
-            if (unit.isNotEmpty()) Text(unit, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.primary)
+        Row {
+            Text(main, style = t.t24, color = c.primary, modifier = Modifier.alignByBaseline())
+            if (unit.isNotEmpty()) {
+                Text(
+                    unit,
+                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                    color = c.primary,
+                    modifier = Modifier.alignByBaseline(),
+                )
+            }
         }
         Text(label, style = t.t12, color = c.textSecondary)
     }

@@ -220,17 +220,18 @@ private fun HomeEntryTile(
                     modifier = Modifier.padding(start = 9.dp),
                 )
             }
-            Row(verticalAlignment = Alignment.Bottom) {
+            Row {
                 Text(
                     "$count",
                     style = MaterialTheme.vikiType.t40.copy(letterSpacing = (-1.4).sp),
                     color = tone.fgDark(),
+                    modifier = Modifier.alignByBaseline(),
                 )
                 Text(
                     unit,
                     style = MaterialTheme.vikiType.t135,
                     color = tone.fg(),
-                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                    modifier = Modifier.alignByBaseline().padding(start = 2.dp),
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
@@ -304,17 +305,18 @@ private fun GoalCard(
                     // ref-01：环里写的是「7/20 已完成」，不是百分比
                     VikiRing(progress = plan.percent, size = 118.dp, stroke = 13.dp) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Row(verticalAlignment = Alignment.Bottom) {
+                            Row {
                                 Text(
                                     "${plan.done}",
                                     style = MaterialTheme.vikiType.t30,
                                     color = c.primary,
+                                    modifier = Modifier.alignByBaseline(),
                                 )
                                 Text(
                                     "/${plan.total}",
                                     style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
                                     color = c.textSecondary,
-                                    modifier = Modifier.padding(bottom = 4.dp),
+                                    modifier = Modifier.alignByBaseline(),
                                 )
                             }
                             Text("已完成", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
