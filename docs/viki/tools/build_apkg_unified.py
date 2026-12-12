@@ -35,8 +35,12 @@ def main() -> int:
     ap.add_argument("--name", default="VikiWords-全库-一份.apkg")
     ap.add_argument(
         "--word-image-dirs",
-        default=str(ROOT / "wordbank/media") + "," + str(ROOT.parents[1] / "AnkiDroid/src/main/assets/base/images"),
-        help="按单词名匹配的图片目录（逗号分隔）",
+        default=str(ROOT / "wordbank/genimg")
+        + ","
+        + str(ROOT / "wordbank/media")
+        + ","
+        + str(ROOT.parents[1] / "AnkiDroid/src/main/assets/base/images"),
+        help="按单词名匹配的图片目录（逗号分隔）；wordbank/genimg 为本轮补图（149 张 AI 插画）",
     )
     ap.add_argument(
         "--numeric-image-dirs",

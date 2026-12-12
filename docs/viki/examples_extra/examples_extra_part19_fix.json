@@ -1,0 +1,9 @@
+{
+  "_note": "第19批：修 dozen 原句被换行切碎后只剩 1 条例句，补到 3 条",
+  "dozen": {
+    "en2": "I bought a dozen eggs at the shop.",
+    "cn2": "我在店里买了一打鸡蛋。",
+    "en3": "We need half a dozen apples for the party.",
+    "cn3": "派对需要半打苹果。"
+  }
+}
