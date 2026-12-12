@@ -91,7 +91,7 @@ def main() -> int:
     print(f"三条例句候补 {len(ex_pool)} 词")
 
     # 人工手写例句补充（把单条例句的册补到 3 条）
-    ex_extra: dict[str, tuple[str, str, str, str]] = {}
+    ex_extra: dict[str, list[tuple[str, str]]] = {}
     xdir = Path(args.examples_extra) if args.examples_extra else None
     if xdir and xdir.exists():
         for fp in sorted(xdir.glob("examples_extra_part*.json")):
@@ -99,8 +99,19 @@ def main() -> int:
             for k, v in d.items():
                 if k.startswith("_"):
                     continue
-                if v.get("en2") and v.get("en3"):
-                    ex_extra.setdefault(k.strip().lower(), (v["en2"], v.get("cn2", ""), v["en3"], v.get("cn3", "")))
+                pairs: list[tuple[str, str]] = []
+                for i in (2, 3, 4, 5):
+                    en = (v.get(f"en{i}") or "").strip()
+                    if en:
+                        pairs.append((en, (v.get(f"cn{i}") or "").strip()))
+                if pairs:
+                    key = k.strip().lower()
+                    ex_extra.setdefault(key, [])
+                    have_en = {e.lower() for e, _ in ex_extra[key]}
+                    for e, c in pairs:
+                        if e.lower() not in have_en:
+                            have_en.add(e.lower())
+                            ex_extra[key].append((e, c))
     print(f"手写例句补充 {len(ex_extra)} 词")
 
     model = genanki.Model(
@@ -144,17 +155,38 @@ def main() -> int:
             media.append(str(img))
         st = (e.get("st") or "").strip()
         sc = (e.get("sc") or "").strip()
-        if len(st.split("\n")) < 3:
-            ex = ex_extra.get(w.lower())
-            if ex:
-                en2, cn2, en3, cn3 = ex
-                st = "\n".join(x for x in [st, en2, en3] if x)
-                sc = "\n".join(x for x in [sc, cn2, cn3] if x)
-        if len(st.split("\n")) < 3:
-            alt = ex_pool.get(w.lower())
-            if alt:
-                st, sc = alt
-        if len(st.split("\n")) < 3:
+        # 先合并去重（英中按行号对应），再补手写、最后补 wordbank 三条例句
+        ens = [x.strip() for x in st.split("\n") if x.strip()]
+        cns = [x.strip() for x in sc.split("\n") if x.strip()]
+        pairs: list[tuple[str, str]] = []
+        seen: set[str] = set()
+        for i, en in enumerate(ens):
+            k2 = en.lower()
+            if k2 in seen:
+                continue
+            seen.add(k2)
+            pairs.append((en, cns[i] if i < len(cns) else ""))
+        for en2, cn2 in ex_extra.get(w.lower(), []):
+            if len(pairs) >= 3:
+                break
+            if en2.lower() in seen:
+                continue
+            seen.add(en2.lower())
+            pairs.append((en2, cn2))
+        alt = ex_pool.get(w.lower())
+        if alt and len(pairs) < 3:
+            aens = [x.strip() for x in alt[0].split("\n") if x.strip()]
+            acns = [x.strip() for x in alt[1].split("\n") if x.strip()]
+            for i, en in enumerate(aens):
+                if len(pairs) >= 3:
+                    break
+                if en.lower() in seen:
+                    continue
+                seen.add(en.lower())
+                pairs.append((en, acns[i] if i < len(acns) else ""))
+        st = "\n".join(p[0] for p in pairs)
+        sc = "\n".join(p[1] for p in pairs)
+        if len(pairs) < 3:
             one_line += 1
         return genanki.Note(
             model=model,

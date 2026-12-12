@@ -1,0 +1,9 @@
+{
+ "_note": "人工手写例句补充 第12批：零散收尾（BASE 的 4 个词补第 3 句、BS-7B 的 What a pity!）",
+ "_source": "handwritten 2026-12-12",
+ "finger": {"en2": "I cut my finger.", "cn2": "我割伤了手指。", "en3": "Point at the picture with your finger.", "cn3": "用手指指这张图。", "en4": "She wears a ring on her finger.", "cn4": "她手指上戴着一枚戒指。"},
+ "parents": {"en2": "My parents both work in a school.", "cn2": "我父母都在一所学校工作。", "en3": "Children should listen to their parents.", "cn3": "孩子应该听父母的话。", "en4": "My parents love to walk after dinner.", "cn4": "我父母喜欢晚饭后散步。"},
+ "grey": {"en2": "The sky is grey today.", "cn2": "今天天空是灰色的。", "en3": "My cat has grey fur.", "cn3": "我的猫有灰色的毛。", "en4": "He put on a grey jacket.", "cn4": "他穿上一件灰色外套。"},
+ "ship": {"en2": "The big ship sails on the sea.", "cn2": "大船在海上航行。", "en3": "We saw a ship in the harbour.", "cn3": "我们在港口看到一艘大船。", "en4": "The ship carries a lot of boxes.", "cn4": "这艘船运载了很多箱子。"},
+ "What a pity!": {"en2": "What a pity, the game is over!", "cn2": "真可惜，比赛结束了！", "en3": "What a pity that it rained.", "cn3": "下雨了，真可惜。"}
+}
