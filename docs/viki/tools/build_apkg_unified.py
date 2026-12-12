@@ -19,6 +19,17 @@ from pathlib import Path
 
 import genanki
 
+# genanki 默认写的 col.conf 没有 schedVer，AnkiDroid 打开后按「v1 排程」处理，
+# 任何建筛牌组/取队列都会抛 BackendSchedulerUpgradeRequiredException（平板 2026-12-13 踩坑）。
+# 这里把 schedVer=2 直接写进包内，装上就是 v3 排程，不需要用户再点升级。
+# 注意 package.py 是 `from .apkg_col import APKG_COL` 按值导入的，必须补丁到 package 模块上。
+import genanki.package as _genanki_package
+
+_genanki_package.APKG_COL = _genanki_package.APKG_COL.replace(
+    '"sortType": "noteFld",',
+    '"schedVer": 2,\n        "sortType": "noteFld",',
+)
+
 from build_apkg import FIELDS, MODEL_ID, MODEL_NAME
 from build_apkg_from_library import clean
 
@@ -135,9 +146,14 @@ def main() -> int:
     total_books = 0
     img_missing = 0
     one_line = 0
+    # 新卡位置：Anki 的 new 队列按 due 升序取卡，due 全 0 会排不出顺序
+    # （老包 8137 张卡 due=0，平板「只看新词」为 0，2026-12-13 踩坑）
+    card_pos = 0
 
     def note_for(code: str, unit: int, e: dict, tags: list[str]) -> genanki.Note:
-        nonlocal img_missing, one_line
+        nonlocal img_missing, one_line, card_pos
+        card_pos += 1
+        pos = card_pos
         w = (e.get("w") or "").strip()
         lw = w.lower()
         img = word_pool.get(lw)
@@ -214,6 +230,7 @@ def main() -> int:
             ],
             guid=genanki.guid_for(code, w.lower()),
             tags=tags + [code],
+            due=pos,
         )
 
     for book in lib["books"]:
