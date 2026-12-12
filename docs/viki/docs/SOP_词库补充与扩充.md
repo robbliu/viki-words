@@ -332,4 +332,8 @@ App 里「例句 / 常搭配 / 词形」的朗读是**设备端实时合成**（
   - 素材：配图 `wordbank/genimg/chopsticks.webp`（640px、q82、扁平卡通、白底无字，一碗面+一双筷子）；音频用 Kokoro 补 `assets/audio/{us,uk}/chopsticks.mp3` + `syl/chopsticks_{0,1}.mp3`（整词 1.0 / 音节 0.92，64k 单声道 24kHz，整词 uk 0.92s、us 0.90s），`manifest.json` 的 `items` 与 `wordSyllables` 同步。
   - 结果：包 20 册 / **8137 条** / media 3574 / 缺图 0 / 例句<3 条 0 / 断链 0；设备端直接 insert 该笔记+卡片（不重导整包），复核 notes 8137 / cards 8137 / 去重词 3626 / 蝶变小学 1631。
   - 已知遗留：另 30 条孤儿词条的册归属仍需逐条核对；`chopsticks` 原始出处其实是北京版四年级上第 4 单元（`wordbank/BJ-4A.json`），本次按用户指定只挂蝶变小学，未重复挂 BJ-4A。
+  - 补录当天踩到两个坑，都已在代码/数据里修掉，后续补词照抄：
+    1. **`units` 里写 -1 会把整本书的单元号平移一位**。`unitBaseOfBook()` 原来取 `units.min()`，加了负数后 min 变 -1 → base 判成 1 → 真实的第 1 单元（units=0，53 词）被标成「未分单元」，第 31 单元之后还少一档。已改为 `units.filter { it >= 0 }.min()` 判基准，并把负数课次排到 chip 列表末尾。真机复核：全部 1631 / 第 1 单元 · 53 / 第 2 单元 · 69 …，「未分单元 · 1」在末尾。
+    2. **详情页配图读的是词库 JSON 的 `img` 字段，不是 note 的图片字段**。`VikiBookWordsScreen` 的详情页取 `entry.image`（= JSON `img`）解码 `collection.media/<name>`；只把图放进 `wordbank/genimg`、note 字段写了文件名，包和卡背都对，但详情页仍然空着。补词必须同时写 `img` 字段（`"img": "<文件名>.webp"`），否则包内 media 有图、页面上看不到。
+    3. 配图主体要看词本身：`chopsticks` 第一版画的是「一碗面 + 筷子」，用户反馈「面条太抢眼、筷子不够大」，改为「一双筷子几乎占满画面对角线 + 右下角一只小白碗」才通过。规矩：**中文释义比英文词更重要**，图要直给这个词，别用搭配场景的配角抢主体。
 
