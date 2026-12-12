@@ -979,10 +979,13 @@ private fun LearnPanelV15(
                         modifier = Modifier.fillMaxSize(),
                         contentPaddingV = if (shortLand) 12.dp else 20.dp,
                     ) {
+                        // 外层固定：内容区可滚动，底部提示钉在卡内底部（2026-12-12）
+                        Column(Modifier.fillMaxSize()) {
                         Column(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
+                                    .weight(1f)
                                     .heightIn(min = innerMinHeight)
                                     .verticalScroll(scroll),
                             verticalArrangement = Arrangement.Center,
@@ -1223,25 +1226,20 @@ private fun LearnPanelV15(
                                         }
                                     }
                                 }
-
-                                // 卡内底部两行提示（设计稿）：进度 + 下一步指引
-                                Spacer(Modifier.height(14.dp))
-                                Text(
-                                    "这一组还剩 $remainingInBatch 个词 · 今天还剩 $remainingMinutes 分钟",
-                                    style = MaterialTheme.vikiType.t16,
-                                    color = colors.textTertiary,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    "记住了就点下面按钮",
-                                    style = MaterialTheme.vikiType.t16,
-                                    color = colors.textQuaternary,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
                             }
+                        }
+                        if (revealed) {
+                            Text(
+                                "这一组还剩 $remainingInBatch 个词 · 记住了就点下面按钮",
+                                style = MaterialTheme.vikiType.t16,
+                                color = colors.textTertiary,
+                                textAlign = TextAlign.Center,
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 10.dp, bottom = 2.dp),
+                            )
+                        }
                         }
                     }
                 }
