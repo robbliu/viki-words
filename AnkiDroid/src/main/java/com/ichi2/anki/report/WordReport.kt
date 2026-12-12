@@ -66,6 +66,21 @@ object WordReport {
         var correctCount: Int = 0,
         /** 翻卡结算次数（看新词卡点「下一篇」）：证明确实在看，不算作答 */
         var tickCount: Int = 0,
+        /**
+         * 词级首答记录（key = 小写单词）。上报口径按「词」算，不按「作答次数」算：
+         * 同一个词被回炉补答再答对，也不会把首答结论改写成对。
+         */
+        val firstAnswers: MutableMap<String, WordFirst> = HashMap(),
+    )
+
+    /**
+     * 一个词在本会话里的首答快照。[book]/[unit] 用于守护端按课本分栏（`book + " U" + unit`）。
+     */
+    private data class WordFirst(
+        val isNew: Boolean,
+        val ok: Boolean,
+        val book: String,
+        val unit: Int?,
     )
 
     // ---------------------------------------------------------------- 会话
@@ -82,11 +97,21 @@ object WordReport {
         Log.i(TAG, "session begin id=${current!!.id} type=$type")
     }
 
-    /** 每题作答调用一次；isNew=首学卡，isCorrect=非「忘记」 */
+    /**
+     * 每题作答调用一次；isNew=首学卡，isCorrect=非「忘记」。
+     *
+     * [wordKey] 传单词拼写（大小写不敏感）：同一个词只记一次「首答」，用于上报
+     * `new_correct_words` / `review_correct_words`（百词斩口径：正确词数 / 词数）。
+     * 不传时退化成旧的「按作答次数」计数，兼容 AnkiDroid 自带复习页。
+     * [book]/[unit] 是这道题所属册与课，守护端据此按课本分栏。
+     */
     fun onAnswer(
         ctx: Context,
         isNew: Boolean,
         isCorrect: Boolean,
+        wordKey: String? = null,
+        book: String? = null,
+        unit: Int? = null,
     ) {
         val s = current ?: return
         // 浮层期间如果有了作答（正常不会，防御一下）：先按恢复处理，暂停时段不计
@@ -99,7 +124,12 @@ object WordReport {
         s.lastTouch = now
         s.answerCount++
         s.correctCount += if (isCorrect) 1 else 0
-        if (isNew) s.newCount++ else s.reviewCount++
+        val key = wordKey?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+        if (key != null) {
+            s.firstAnswers.putIfAbsent(key, WordFirst(isNew, isCorrect, book.orEmpty().trim(), unit))
+        } else {
+            if (isNew) s.newCount++ else s.reviewCount++
+        }
     }
 
     /**
@@ -218,16 +248,41 @@ object WordReport {
             .apply()
         pruneDaySec(prefs)
 
+        // ---- 词级口径（2026-12-12 守护端 v1.15.140 接口升级）----
+        // 分母改成「去重词数」、分子是「首答即正确的词数」，与百词斩同口径；
+        // 回炉补对不改变首答结论，所以不会洗成 100%。没有词级记录时退回旧的作答次数口径。
+        val firsts = s.firstAnswers.values
+        val isQuiz = s.type == "quiz"
+        val newWords = if (firsts.isEmpty()) s.newCount else firsts.count { it.isNew }
+        val reviewWords = if (firsts.isEmpty()) s.reviewCount else firsts.count { !it.isNew }
+        val newOk = firsts.count { it.isNew && it.ok }
+        val reviewOk = firsts.count { !it.isNew && it.ok }
+        // 课本栏：整场会话只归一本（且只归一课）时才带 book/unit；跨书会话只进总账，
+        // 避免把词算到错的书上——守护端拿不到 book 就不建课本栏。
+        val books = firsts.map { it.book }.filter { it.isNotBlank() }.distinct()
+        val units = firsts.mapNotNull { it.unit }.distinct()
+        val book = books.singleOrNull()
+        val unit = if (book != null && units.size == 1) units.first() else null
+
         return JSONObject()
             .apply {
                 put("session_id", s.id)
                 put("session_type", s.type)
                 put("duration_ms", cappedMs)
-                put("new_count", s.newCount)
-                put("review_count", s.reviewCount)
+                // quiz 会话强制新学为 0（守护端同规则，这里先自己守住）
+                put("new_count", if (isQuiz) 0 else newWords)
+                put("review_count", reviewWords)
                 put("answer_count", s.answerCount)
-                put("correct_count", s.correctCount)
-                put("first_answer_count", s.answerCount)
+                // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
+                put("correct_count", if (firsts.isEmpty()) s.correctCount else firsts.count { it.ok })
+                put("first_answer_count", if (firsts.isEmpty()) s.answerCount else firsts.size)
+                // 方案 A：正确词数 / 词数（词级零失误口径）
+                put("new_correct_words", if (isQuiz) 0 else newOk)
+                put("review_correct_words", reviewOk)
+                if (book != null) {
+                    put("book", book)
+                    unit?.let { put("unit", it) }
+                }
                 put("started_at", iso8601(s.startedAt))
                 put("ended_at", iso8601(System.currentTimeMillis()))
                 put("exit_reason", exitReason)

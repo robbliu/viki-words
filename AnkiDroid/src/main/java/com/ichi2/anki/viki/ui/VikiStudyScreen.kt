@@ -424,7 +424,14 @@ fun VikiStudyScreen(
                                 onAnswer = { ok ->
                                     val word = ip.item.word
                                     if (ok) {
-                                        WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = true)
+                                        WordReport.onAnswer(
+                                            ctx,
+                                            isNew = word.isNew,
+                                            isCorrect = true,
+                                            wordKey = word.word,
+                                            book = word.bookCode,
+                                            unit = library?.unitOfWord(word.bookCode, word.word),
+                                        )
                                         // 补答成功：不降掌握档、不加写作分（被提示着拼对 ≠ 写得出），
                                         // Anki 只按「错过一次」结账
                                         scope.launch {
@@ -446,7 +453,14 @@ fun VikiStudyScreen(
                                         // 补答全错：按失败收口（进错题本、清计数、今天再来一次）
                                         inPlace = null
                                         wrongWords = wrongWords + word.word
-                                        WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = false)
+                                        WordReport.onAnswer(
+                                            ctx,
+                                            isNew = word.isNew,
+                                            isCorrect = false,
+                                            wordKey = word.word,
+                                            book = word.bookCode,
+                                            unit = library?.unitOfWord(word.bookCode, word.word),
+                                        )
                                         scope.launch {
                                             withContext(Dispatchers.IO) { VikiWeak.markOutputWrong(ctx, word.word) }
                                         }
@@ -529,7 +543,14 @@ fun VikiStudyScreen(
                                             !ok || wrongWords.any { it.equals(word.word, ignoreCase = true) }
                                         val isLastOfWord =
                                             quizPlan.getOrNull(index + 1)?.word?.word?.equals(word.word, ignoreCase = true) != true
-                                        WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
+                                        WordReport.onAnswer(
+                                            ctx,
+                                            isNew = word.isNew,
+                                            isCorrect = ok,
+                                            wordKey = word.word,
+                                            book = word.bookCode,
+                                            unit = library?.unitOfWord(word.bookCode, word.word),
+                                        )
                                         if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                         scope.launch {
                                             withContext(Dispatchers.IO) {

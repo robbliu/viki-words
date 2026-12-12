@@ -447,15 +447,19 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `session_id` | `s-yyyyMMdd-HHmmss-<6位随机>`，全局唯一 | 是 | 当天去重键 |
 | `session_type` | `study` / `quiz` | 是 | `quiz` 单独留痕、`new_count` 强制 0 |
 | `duration_ms` | 有效时长（剔除 idle、按日封顶 30 min） | 是 | 取整到秒后累加，日封顶 1800 s 兜底 |
-| `new_count` | 新学卡片数（`quiz` 恒 0） | 是 | 新学词量 |
-| `review_count` | 复习卡片数 | 是 | 复习词量 |
-| `answer_count` | 总作答次数 | 是 | 分母之一，必须 ≥ `correct_count` |
-| `correct_count` | 首答正确数 | 是 | 正确率分子 |
-| `first_answer_count` | **首答总数（新增，必发）** | 否（强烈建议） | 正确率分母，缺省时退化为 `answer_count`，数值偏低 |
-| `book` / `unit` | 册码 / 单元号 | 否 | 牌组展示 `BS-7A U3` |
+| `new_count` | 去重新词数（`quiz` 恒 0） | 是 | 新学词量（词级，不是作答次数） |
+| `review_count` | 去重复习词数 | 是 | 复习词量（词级） |
+| `answer_count` | 总作答次数 | 是 | 仅留痕，必须 ≥ `correct_count` |
+| `correct_count` | 首答即正确的**词**数 | 是 | 旧卡片正确率分子（词级，2026-12-12 起） |
+| `first_answer_count` | **首答词数**（= 本会话去重词数） | 否（强烈建议） | 旧卡片正确率分母 |
+| `new_correct_words` | 新学里**首答即正确**的去重词数（`quiz` 恒 0） | 否（**2026-12-12 新增**） | 新学正确率 = `new_correct_words / new_count` |
+| `review_correct_words` | 复习里首答即正确的去重词数 | 否（**2026-12-12 新增**） | 复习正确率 = `review_correct_words / review_count` |
+| `book` / `unit` | 册码 / 课次号（原始值，如 `BJ-1A` / `3`） | 否 | 守护端课本分栏 key = `book + " U" + unit`；**跨册会话不发**，只进总账 |
 | `started_at` / `ended_at` | ISO8601 UTC | 否 | 仅审计留痕 |
 | `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
 | `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |
+
+**词级零失误口径（2026-12-12，对齐守护端 v1.15.140 / 百词斩分栏）**：`onAnswer` 带 `wordKey` 时，同一个词只记**首答**一次——回炉补答再答对，首答结论不变，所以 `new_correct_words` / `review_correct_words` 不会被洗成满分。分母用去重词数，不用作答次数（新词有两道题，按作答次数算会把词量翻倍）。课本栏只在整场会话的词都归同一本、同一课时才发 `book` / `unit`；跨册会话不发，守护端拿不到 `book` 就只累总账、不建课本栏。
 
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 
