@@ -62,6 +62,10 @@ object WordReport {
     // 连续拿不到回执的次数（§6.1 D：≥3 时设置页顶部浮出灰行）
     private const val KEY_UNKNOWN_STREAK = "unknown_streak"
 
+    // 守护端回执里的 `day`：它本机主快照已走到的那一天（yyyy-MM-dd）。
+    // 判断「旧包」只能拿它比，不能拿「今天」比——见 flushQueue 的注释。
+    private const val KEY_LAST_ACK_DAY = "last_ack_day"
+
     private const val ACTION = "com.family.screenlock.REPORT_WORD"
     private const val TARGET_PKG = "com.family.screenlock"
     private const val TARGET_CLS = "com.family.screenlock.WordReportReceiver"
@@ -800,6 +804,10 @@ object WordReport {
     fun flushQueue(ctx: Context) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val today = dayString(System.currentTimeMillis())
+        // 守护端主快照走到的那天（回执 `day`）。只有「比它更早」的包才真的没救：
+        // 主快照还停在昨天时，昨天 23:50 断网学的那一场它照样会合并、随心跳补进云端，
+        // 我们先丢掉就等于把它从账里抹了。所以阈值用 ackDay，不是 today。
+        val ackDay = prefs.getString(KEY_LAST_ACK_DAY, null)?.takeIf { isDayString(it) }
         val arr = JSONArray(prefs.getString(KEY_QUEUE, "[]"))
         for (i in 0 until arr.length()) {
             val o = arr.optJSONObject(i) ?: continue
@@ -807,13 +815,17 @@ object WordReport {
             if (state == "pending" || state == "unknown") {
                 val sid = o.optString("session_id")
                 val payload = o.optString("payload")
-                // 跨天遗留的旧包：day_key 不是今天，对当天全量没有任何价值。
-                // 守护端也会当作 stale 丢掉并回执 1；我们干脆不发，免得白占队列、白重试。
-                val key = payloadDayKey(payload)
-                if (key != null && key != today) {
+                val key = payloadDayKey(payload)?.takeIf { isDayString(it) }
+                if (key != null && ackDay != null && ackDay <= today && key < ackDay) {
+                    // 主快照已经翻篇，这一场落在更早的日期上，守护端会直接判 stale。
                     setState(ctx, sid, "rejected", "stale_day")
-                    Log.i(TAG, "session $sid day_key=$key 非今日，丢弃不再重发")
+                    Log.i(TAG, "session $sid day_key=$key < ack_day=$ackDay，丢弃不再重发")
                     continue
+                }
+                // 其余一律照发一次：不知道 ackDay 时（首次安装/清数据）也发，
+                // 守护端对真过期包回执 1（duplicate），不会触发重试，最多白跑一次广播。
+                if (key != null && key != today) {
+                    Log.i(TAG, "session $sid day_key=$key != today=$today，但 ack_day=$ackDay，仍补发一次")
                 }
                 send(ctx, sid, payload)
             }
@@ -865,6 +877,15 @@ object WordReport {
                             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                             .edit()
                             .putLong("last_today_sec", sec.toLong())
+                            .apply()
+                    }
+                    // 记住守护端主快照走到的那天，给 flushQueue 判「真过期」用
+                    val ackDay = extras?.getString("day")?.takeIf { isDayString(it) }
+                    if (ackDay != null) {
+                        appCtx
+                            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                            .edit()
+                            .putString(KEY_LAST_ACK_DAY, ackDay)
                             .apply()
                     }
                     when {
@@ -921,6 +942,10 @@ object WordReport {
     /** 从 payload 里取出 `day_key`；老格式（没有该字段）返回 null，由调用方按老逻辑处理 */
     private fun payloadDayKey(payload: String): String? =
         runCatching { JSONObject(payload).optString("day_key", "").takeIf { it.isNotEmpty() } }.getOrNull()
+
+    /** yyyy-MM-dd 字符串才参与日期比较（`yyyy-MM-dd` 定长，字典序即时间序） */
+    private fun isDayString(s: String): Boolean =
+        Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(s)
 
     private fun iso8601(ts: Long): String {
         val fmt =
