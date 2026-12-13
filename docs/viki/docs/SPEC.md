@@ -446,7 +446,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 |---|---|---|---|
 | `session_id` | `s-yyyyMMdd-HHmmss-<6位随机>`，全局唯一 | 是 | 当天去重键 |
 | `session_type` | `study` / `quiz` | 是 | `quiz` 单独留痕、`new_count` 强制 0 |
-| `duration_ms` | 有效时长（剔除 idle、按日封顶 30 min） | 是 | 取整到秒后累加，日封顶 1800 s 兜底 |
+| `duration_ms` | 有效时长（剔除 idle；单段间隔封顶 60 s；2026-12-01 起**不再按日封顶**） | 是 | 取整到秒后累加 |
 | `new_count` | **已完成**的去重新词数（`quiz` 恒 0） | 是 | 新学词量（词级，不是作答次数） |
 | `review_count` | **已完成**的去重复习词数 | 是 | 复习词量（词级） |
 | `answer_count` | 总作答次数 | 是 | 仅留痕，必须 ≥ `correct_count` |
