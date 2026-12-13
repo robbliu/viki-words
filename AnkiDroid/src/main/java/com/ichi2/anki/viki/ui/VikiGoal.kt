@@ -7,6 +7,7 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import androidx.preference.PreferenceManager
+import com.ichi2.anki.report.WordReport
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -225,6 +226,9 @@ fun vikiGoalPlan(
     val doneToday = wordsDoneToday(ctx)
     val want = dueNow + doneToday
     val revTarget = if (revCap <= 0) want else minOf(revCap, want)
+    // 顺手把「首页这两个目标数」落一份当天快照，给上报用（守护端拿不到目标值）。
+    // 只在这里写：全 App 的今日目标都从 vikiGoalPlan 出，写一处就不会有两套数。
+    runCatching { WordReport.noteGoalSnapshot(ctx, newTarget, revTarget) }
     return VikiGoalPlan(
         newDone = stats.todayNew,
         newTarget = newTarget,

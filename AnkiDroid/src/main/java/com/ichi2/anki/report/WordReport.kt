@@ -10,6 +10,8 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.preference.PreferenceManager
+import com.ichi2.anki.viki.ui.vikiGoalNew
+import com.ichi2.anki.viki.ui.vikiGoalReview
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -31,6 +33,21 @@ object WordReport {
     // 按日累计（"daysec_2026-11-30" → 当天计分秒数），给报告页周柱取真实时长用
     private const val PREFIX_DAY_SEC = "daysec_"
     private const val KEEP_DAY_SEC = 45
+
+    // ---- 今日目标 / 完成量（2026-12-13 守护端 v1.15.1xx 新增 4 字段）----
+    // 目标快照：首页「新词 x/7 · 复习 x/20」的分子分母就是这两个，跨进程由 VikiGoal 写进来，
+    // 这里只负责读出来上报（报告层不重算：复习目标 revTarget 依赖当日到期数，重算会与首页不一致）。
+    private const val KEY_GOAL_SNAP_DAY = "goal_snap_day"
+    private const val KEY_GOAL_SNAP_NEW = "goal_snap_new"
+    private const val KEY_GOAL_SNAP_REV = "goal_snap_rev"
+
+    // 当日完成量账本：先按「词」去重存集合（"doneword_new_2026-12-13" → Set<小写单词>），
+    // 再补一个纯计数（给不带 wordKey 的老路径兜底）。同一天同一个词只算一次，与百词斩口径一致。
+    private const val PREFIX_DONE_NEW_SET = "doneword_new_"
+    private const val PREFIX_DONE_REV_SET = "doneword_rev_"
+    private const val PREFIX_DONE_NEW_CNT = "donecnt_new_"
+    private const val PREFIX_DONE_REV_CNT = "donecnt_rev_"
+    private const val KEEP_DONE_DAY = 45
 
     // 连续拿不到回执的次数（§6.1 D：≥3 时设置页顶部浮出灰行）
     private const val KEY_UNKNOWN_STREAK = "unknown_streak"
@@ -264,6 +281,10 @@ object WordReport {
         val book = books.singleOrNull()
         val unit = if (book != null && units.size == 1) units.first() else null
 
+        // ---- 今日目标 / 今日完成量（含本场，绝对值快照；字段可选，守护端缺失即回落自累加）----
+        val (goalNew, goalRev) = resolveGoals(ctx, today)
+        val (doneNew, doneRev) = mergeDayDone(ctx, prefs, s, today)
+
         return JSONObject()
             .apply {
                 put("session_id", s.id)
@@ -272,6 +293,11 @@ object WordReport {
                 // quiz 会话强制新学为 0（守护端同规则，这里先自己守住）
                 put("new_count", if (isQuiz) 0 else newWords)
                 put("review_count", reviewWords)
+                // 今日目标（首页口径）/ 今日完成（去重词数，含本场）；完成量可以超目标，不截断
+                put("goal_new", goalNew)
+                put("goal_review", goalRev)
+                put("done_new", doneNew)
+                put("done_review", doneRev)
                 put("answer_count", s.answerCount)
                 // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
                 put("correct_count", if (firsts.isEmpty()) s.correctCount else firsts.count { it.ok })
@@ -298,6 +324,115 @@ object WordReport {
      */
     @Suppress("UNUSED_PARAMETER")
     fun dailyLimitSec(ctx: Context): Long = 0
+
+    /**
+     * 首页把「今日目标」算出来的那一刻调一次（VikiGoal.vikiGoalPlan），记成当天快照。
+     *
+     * 为什么要快照而不是报告层重算：复习目标 revTarget = min(设置上限, 当日到期数 + 今日已过数)，
+     * 依赖当天真实到期量，报告层算不出来；只取首页那份，家长端看到的数与孩子看到的数才能对上。
+     */
+    fun noteGoalSnapshot(
+        ctx: Context,
+        newTarget: Int,
+        reviewTarget: Int,
+    ) {
+        runCatching {
+            val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val today = dayString(System.currentTimeMillis())
+            val n = newTarget.coerceIn(0, 200)
+            val r = reviewTarget.coerceIn(0, 200)
+            if (prefs.getString(KEY_GOAL_SNAP_DAY, null) == today &&
+                prefs.getInt(KEY_GOAL_SNAP_NEW, -1) == n &&
+                prefs.getInt(KEY_GOAL_SNAP_REV, -1) == r
+            ) {
+                return
+            }
+            prefs
+                .edit()
+                .putString(KEY_GOAL_SNAP_DAY, today)
+                .putInt(KEY_GOAL_SNAP_NEW, n)
+                .putInt(KEY_GOAL_SNAP_REV, r)
+                .apply()
+            Log.i(TAG, "goal snapshot day=$today new=$n review=$r")
+        }
+    }
+
+    /**
+     * 今日目标（new, review）。优先用当天快照；快照不在（没进过首页/隔了夜）回落到设置里的每日目标，
+     * 保证字段永远有值，不会因为某天没打开首页就缺一截。
+     */
+    private fun resolveGoals(
+        ctx: Context,
+        today: String,
+    ): Pair<Int, Int> {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val snapDay = prefs.getString(KEY_GOAL_SNAP_DAY, null)
+        if (snapDay == today) {
+            val n = prefs.getInt(KEY_GOAL_SNAP_NEW, -1)
+            val r = prefs.getInt(KEY_GOAL_SNAP_REV, -1)
+            if (n >= 0 && r >= 0) return n.coerceIn(0, 200) to r.coerceIn(0, 200)
+        }
+        return runCatching { vikiGoalNew(ctx).coerceIn(0, 200) to vikiGoalReview(ctx).coerceIn(0, 200) }
+            .getOrDefault(0 to 0)
+    }
+
+    /**
+     * 把本场涉及的词并入「当日账本」，返回（今日完成新词数, 今日完成复习词数），含本场。
+     *
+     * 口径：同一自然日同一个词只算一次；一个词当天先当新词学、又当复习考，只计进新词。
+     * 不带 wordKey 的老路径（AnkiDroid 自带复习页）没有词可去重，退化成按计数累加。
+     */
+    private fun mergeDayDone(
+        ctx: Context,
+        prefs: android.content.SharedPreferences,
+        s: Session,
+        today: String,
+    ): Pair<Int, Int> {
+        return runCatching {
+            val newSet = prefs.getStringSet(PREFIX_DONE_NEW_SET + today, emptySet())!!.toMutableSet()
+            val revSet = prefs.getStringSet(PREFIX_DONE_REV_SET + today, emptySet())!!.toMutableSet()
+            var newCnt = prefs.getInt(PREFIX_DONE_NEW_CNT + today, 0)
+            var revCnt = prefs.getInt(PREFIX_DONE_REV_CNT + today, 0)
+            val firsts = s.firstAnswers
+            if (firsts.isNotEmpty()) {
+                val addNew = firsts.filterValues { it.isNew }.keys
+                val addRev = firsts.filterValues { !it.isNew }.keys
+                newSet.addAll(addNew)
+                // 当天已经当新词学过的词，再当复习考也只算新词，不重复计进复习
+                revSet.addAll(addRev.filter { it !in newSet })
+            } else {
+                newCnt += s.newCount
+                revCnt += s.reviewCount
+            }
+            prefs
+                .edit()
+                .putStringSet(PREFIX_DONE_NEW_SET + today, newSet)
+                .putStringSet(PREFIX_DONE_REV_SET + today, revSet)
+                .putInt(PREFIX_DONE_NEW_CNT + today, newCnt)
+                .putInt(PREFIX_DONE_REV_CNT + today, revCnt)
+                .apply()
+            pruneDayDone(prefs)
+            (newSet.size + newCnt) to (revSet.size + revCnt)
+        }.getOrDefault(0 to 0)
+    }
+
+    /** 只留最近 [KEEP_DONE_DAY] 天的账本，避免 SharedPreferences 无限长 */
+    private fun pruneDayDone(prefs: android.content.SharedPreferences) {
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val oldest = fmt.format(Date(System.currentTimeMillis() - KEEP_DONE_DAY.toLong() * 86_400_000L))
+        val stale =
+            prefs.all
+                .keys
+                .filter { k ->
+                    (k.startsWith(PREFIX_DONE_NEW_SET) || k.startsWith(PREFIX_DONE_REV_SET) ||
+                        k.startsWith(PREFIX_DONE_NEW_CNT) || k.startsWith(PREFIX_DONE_REV_CNT)) &&
+                        k.takeLast(10) < oldest
+                }
+        if (stale.isEmpty()) return
+        val editor = prefs.edit()
+        stale.forEach { editor.remove(it) }
+        editor.apply()
+    }
 
     /** 某一天（yyyy-MM-dd，学习日按自然日）的计分秒数；没有记录返回 0 */
     fun usedSecOn(

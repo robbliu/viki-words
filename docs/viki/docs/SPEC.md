@@ -455,11 +455,17 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `new_correct_words` | 新学里**首答即正确**的去重词数（`quiz` 恒 0） | 否（**2026-12-12 新增**） | 新学正确率 = `new_correct_words / new_count` |
 | `review_correct_words` | 复习里首答即正确的去重词数 | 否（**2026-12-12 新增**） | 复习正确率 = `review_correct_words / review_count` |
 | `book` / `unit` | 册码 / 课次号（原始值，如 `BJ-1A` / `3`） | 否 | 守护端课本分栏 key = `book + " U" + unit`；**跨册会话不发**，只进总账 |
+| `goal_new` | 今日**新词目标**（首页「新词 x/7」的分母） | 否（**2026-12-13 新增**） | 目标进度分母；`0` = 今天明确不学新词，字段缺失 = 未上报（≠ 0） |
+| `goal_review` | 今日**复习目标**（首页「复习 x/20」的分母，= `min(设置上限, 当日到期数+今日已过数)`） | 否（**2026-12-13 新增**） | 同上 |
+| `done_new` | **截至本场结束**、当日已学新词数（去重词，含本场，可超目标） | 否（**2026-12-13 新增**） | 直接画进度；另作守护端自累加的校验源 |
+| `done_review` | **截至本场结束**、当日已复习词数（去重词，含本场，`quiz` 复习也计入） | 否（**2026-12-13 新增**） | 同上 |
 | `started_at` / `ended_at` | ISO8601 UTC | 否 | 仅审计留痕 |
 | `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
 | `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |
 
 **词级零失误口径（2026-12-12，对齐守护端 v1.15.140 / 百词斩分栏）**：`onAnswer` 带 `wordKey` 时，同一个词只记**首答**一次——回炉补答再答对，首答结论不变，所以 `new_correct_words` / `review_correct_words` 不会被洗成满分。分母用去重词数，不用作答次数（新词有两道题，按作答次数算会把词量翻倍）。课本栏只在整场会话的词都归同一本、同一课时才发 `book` / `unit`；跨册会话不发，守护端拿不到 `book` 就只累总账、不建课本栏。
+
+**今日目标 / 完成量（2026-12-13 新增 4 字段）**：`goal_*` 是首页那两个分母的当天快照（由 `VikiGoal.vikiGoalPlan` 写一份，报告层只读不重算，保证孩子看到的数与家长端一致）；`done_*` 是**含本场的绝对值快照**（不是"本场新增量"），同一自然日同一词只算一次，一个词当天先当新词学又当复习考只计进 `done_new`。因此重发同一 `session_id` 时 `done_*` 不变，守护端直接覆盖当天最新值即可，不需要自己做加减。`done_*` 允许超过 `goal_*`（多学不截断）；跨 0 点后的首场 `done_*` 变小属正常换天。
 
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 
