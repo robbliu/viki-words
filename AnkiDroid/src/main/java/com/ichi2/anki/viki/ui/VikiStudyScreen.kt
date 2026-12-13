@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -64,12 +63,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,8 +78,8 @@ import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -300,31 +295,31 @@ fun VikiStudyScreen(
             // 于是两个 ✕ 叠成一列。DONE 阶段进度条本就满格、「完成」标签也是废信息，
             // 直接不画外层顶栏，✕ / 胶囊交给结算页自己的页头（与题库结算页保持同一形态）。
             if (phase != StudyPhase.DONE) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // 退出放顶栏左侧：设计稿是 54dp 圆形 ✕（白底细边）
-                VikiQuitChip(onClick = { confirmExit = true }, size = 54.dp, contentDesc = "退出学习")
-                Spacer(Modifier.width(dims.space8))
-                VikiPillProgress(
-                    progress =
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // 退出放顶栏左侧：设计稿是 54dp 圆形 ✕（白底细边）
+                    VikiQuitChip(onClick = { confirmExit = true }, size = 54.dp, contentDesc = "退出学习")
+                    Spacer(Modifier.width(dims.space8))
+                    VikiPillProgress(
+                        progress =
+                            when (phase) {
+                                StudyPhase.QUIZ -> (index.toFloat() + 1f) / quizPlan.size.coerceAtLeast(1)
+                                StudyPhase.LEARN -> (learnIndex.toFloat() + 1f) / learnWords.size.coerceAtLeast(1)
+                                else -> (index.toFloat() + 1f) / batch.size.coerceAtLeast(1)
+                            },
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.width(dims.space12))
+                    Text(
                         when (phase) {
-                            StudyPhase.QUIZ -> (index.toFloat() + 1f) / quizPlan.size.coerceAtLeast(1)
-                            StudyPhase.LEARN -> (learnIndex.toFloat() + 1f) / learnWords.size.coerceAtLeast(1)
-                            else -> (index.toFloat() + 1f) / batch.size.coerceAtLeast(1)
+                            StudyPhase.DONE -> "完成"
+                            StudyPhase.LEARN -> "${learnIndex + 1}/${learnWords.size.coerceAtLeast(1)}"
+                            StudyPhase.QUIZ -> "${index + 1}/${quizPlan.size.coerceAtLeast(1)}"
+                            else -> "${index + 1}/${batch.size.coerceAtLeast(1)}"
                         },
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(dims.space12))
-                Text(
-                    when (phase) {
-                        StudyPhase.DONE -> "完成"
-                        StudyPhase.LEARN -> "${learnIndex + 1}/${learnWords.size.coerceAtLeast(1)}"
-                        StudyPhase.QUIZ -> "${index + 1}/${quizPlan.size.coerceAtLeast(1)}"
-                        else -> "${index + 1}/${batch.size.coerceAtLeast(1)}"
-                    },
-                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
-                    color = colors.textPrimary,
-                )
-            }
+                        style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                        color = colors.textPrimary,
+                    )
+                }
             }
 
             // 内容区占满剩余高度：滚动交给内部，底部按钮因此固定不动
@@ -399,7 +394,9 @@ fun VikiStudyScreen(
                                 word = ip.item.word.word,
                                 cn = ip.item.word.cn,
                                 pos = ip.item.word.pos,
-                                syllable = ip.item.word.syllable.ifBlank { ip.item.question.syllable },
+                                syllable =
+                                    ip.item.word.syllable
+                                        .ifBlank { ip.item.question.syllable },
                                 exampleEn = ip.item.word.exampleEn,
                                 exampleCn = ip.item.word.exampleCn,
                                 progressLabel = "第 ${index + 1} / ${quizPlan.size} 题 · 先看一遍",
@@ -551,7 +548,11 @@ fun VikiStudyScreen(
                                         val failedBefore =
                                             !ok || wrongWords.any { it.equals(word.word, ignoreCase = true) }
                                         val isLastOfWord =
-                                            quizPlan.getOrNull(index + 1)?.word?.word?.equals(word.word, ignoreCase = true) != true
+                                            quizPlan
+                                                .getOrNull(index + 1)
+                                                ?.word
+                                                ?.word
+                                                ?.equals(word.word, ignoreCase = true) != true
                                         WordReport.onAnswer(
                                             ctx,
                                             isNew = word.isNew,
@@ -589,7 +590,7 @@ fun VikiStudyScreen(
                                                         produced = produced,
                                                         afterFail = failedBefore,
                                                     )
-                                                    // 上报口径：结算成功才算「完成」，与首页/revlog 同一时刻 +1
+                                                    // 上报口径：走过结算流程才算「完成」，与首页/revlog 同一时刻 +1
                                                     WordReport.onWordSettled(
                                                         ctx,
                                                         isNew = word.isNew,
@@ -784,25 +785,29 @@ private suspend fun buildStudySummary(
         thirdLabel = "新认得",
         words = words,
         headerRight = if (wrongWords.isEmpty()) "全对" else "错 ${wrongWords.size} 个词",
-        today = plan?.let {
-            SummaryToday(
-                done = it.done,
-                total = it.total,
-                newDone = it.newDone,
-                newTarget = it.newTarget,
-                revDone = it.revDone,
-                revTarget = it.revTarget,
-                left = it.remaining,
-                met = it.met,
-            )
-        },
+        today =
+            plan?.let {
+                SummaryToday(
+                    done = it.done,
+                    total = it.total,
+                    newDone = it.newDone,
+                    newTarget = it.newTarget,
+                    revDone = it.revDone,
+                    revTarget = it.revTarget,
+                    left = it.remaining,
+                    met = it.met,
+                )
+            },
         primary = primary,
         secondary = if (primary == "回首页") null else "回首页",
     )
 }
 
 /** 释义行：词性带点就用空格接，没词性直接给中文 */
-private fun defLine(pos: String, cn: String): String {
+private fun defLine(
+    pos: String,
+    cn: String,
+): String {
     val p = pos.trim()
     val z = cn.trim()
     if (z.isEmpty()) return p
@@ -999,202 +1004,205 @@ private fun LearnPanelV15(
                     ) {
                         // 外层固定：内容区可滚动，底部提示钉在卡内底部（2026-12-12）
                         Column(Modifier.fillMaxSize()) {
-                        Column(
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                                    .heightIn(min = innerMinHeight)
-                                    .verticalScroll(scroll),
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = if (revealed) Alignment.Start else Alignment.CenterHorizontally,
-                        ) {
-                            if (!revealed) {
-                                // ---------------- 正面 ----------------
-                                Text(
-                                    word.word,
-                                    style =
-                                        if (shortLand) {
-                                            MaterialTheme.vikiType.t40.copy(lineHeight = 46.sp)
-                                        } else {
-                                            MaterialTheme.vikiType.t56.copy(lineHeight = 62.sp)
-                                        },
-                                    color = colors.textPrimary,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                if (ipaText.isNotBlank()) {
-                                    Spacer(Modifier.height(if (shortLand) 4.dp else 8.dp))
+                            Column(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f)
+                                        .heightIn(min = innerMinHeight)
+                                        .verticalScroll(scroll),
+                                verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = if (revealed) Alignment.Start else Alignment.CenterHorizontally,
+                            ) {
+                                if (!revealed) {
+                                    // ---------------- 正面 ----------------
                                     Text(
-                                        ipaText,
+                                        word.word,
                                         style =
                                             if (shortLand) {
-                                                MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Normal)
+                                                MaterialTheme.vikiType.t40.copy(lineHeight = 46.sp)
                                             } else {
-                                                MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal)
+                                                MaterialTheme.vikiType.t56.copy(lineHeight = 62.sp)
                                             },
-                                        color = colors.textSecondary,
+                                        color = colors.textPrimary,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.fillMaxWidth(),
                                     )
-                                }
-                                if (chunks.isNotEmpty()) {
-                                    Spacer(Modifier.height(if (shortLand) 6.dp else 18.dp))
-                                    FlowRow(
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                                        verticalArrangement = Arrangement.spacedBy(dims.space4),
-                                        itemVerticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        chunks.forEachIndexed { idx, chunk ->
-                                            VikiSyllableChip(chunk) { onSpeakChunk(chunk, idx) }
-                                        }
+                                    if (ipaText.isNotBlank()) {
+                                        Spacer(Modifier.height(if (shortLand) 4.dp else 8.dp))
+                                        Text(
+                                            ipaText,
+                                            style =
+                                                if (shortLand) {
+                                                    MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Normal)
+                                                } else {
+                                                    MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal)
+                                                },
+                                            color = colors.textSecondary,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                                     }
-                                }
-                                Spacer(Modifier.height(if (shortLand) 6.dp else 40.dp))
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）
-                                    // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）；
-                                    // 附录 D.1：外层 56dp 兜点击区，内层视觉 53dp + 4dp 厚底不动
-                                    val speakSize = if (shortLand) 44.dp else 53.dp
-                                    Box(
-                                        contentAlignment = Alignment.Center,
-                                        modifier = Modifier.size(speakSize + 4.dp).clickable(onClick = onSpeak),
-                                    ) {
-                                        Box(Modifier.size(speakSize + 4.dp)) {
-                                            Box(
-                                                Modifier
-                                                    .size(speakSize)
-                                                    .offset(y = 4.dp)
-                                                    .clip(CircleShape)
-                                                    .background(colors.primaryDark.copy(alpha = 0.55f)),
-                                            )
-                                            Box(
-                                                contentAlignment = Alignment.Center,
-                                                modifier =
-                                                    Modifier
-                                                        .size(speakSize)
-                                                        .clip(CircleShape)
-                                                        .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary))),
-                                            ) {
-                                                Icon(
-                                                    VikiIcons.speaker,
-                                                    contentDescription = "读这个词",
-                                                    tint = Color.White,
-                                                    modifier = Modifier.size(if (shortLand) 22.dp else 26.dp),
-                                                )
+                                    if (chunks.isNotEmpty()) {
+                                        Spacer(Modifier.height(if (shortLand) 6.dp else 18.dp))
+                                        FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                                            verticalArrangement = Arrangement.spacedBy(dims.space4),
+                                            itemVerticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            chunks.forEachIndexed { idx, chunk ->
+                                                VikiSyllableChip(chunk) { onSpeakChunk(chunk, idx) }
                                             }
                                         }
                                     }
-                                    Spacer(Modifier.width(15.dp))
-                                    Text(
-                                        "听一听",
-                                        style =
-                                            if (shortLand) {
-                                                MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
-                                            } else {
-                                                MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold)
-                                            },
-                                        color = colors.primary,
-                                    )
-                                }
-                                Spacer(Modifier.height(if (shortLand) 6.dp else 26.dp))
-                                Text(
-                                    // 2026-12-10：提示与按钮统一动词——提示直接点名按钮「看释义」，
-                                    // 不再写「翻面」（黑盒测试里孩子到处找「翻面」那个按钮）
-                                    "先自己想一想意思，再点「看释义」",
-                                    style = MaterialTheme.vikiType.t16,
-                                    color = colors.textTertiary,
-                                )
-                            } else {
-                                // ---------------- 背面 ----------------
-                                VikiWordHead(
-                                    word = word.word,
-                                    ipa = ipaText,
-                                    chunks = chunks,
-                                    onSpeak = onSpeak,
-                                    onSpeakChunk = onSpeakChunk,
-                                    compact = shortLand,
-                                )
-                                Spacer(Modifier.height(if (shortLand) 6.dp else 20.dp))
-                                VikiDashedLine()
-                                Spacer(Modifier.height(if (shortLand) 8.dp else 22.dp))
-
-                                VikiSenseBlock(pos = word.pos, cn = word.cn)
-
-                                // 词形 / 常搭配 / 易混：数据在 note 第 14-16 字段，没有就整块不显示
-                                val phraseRows =
-                                    listOf(
-                                        "词形" to parseVikiPhrases(word.form),
-                                        "常搭配" to parseVikiPhrases(word.collocation),
-                                        "易混" to parseVikiPhrases(word.confusable),
-                                    ).filter { it.second.isNotEmpty() }
-                                if (phraseRows.isNotEmpty()) {
-                                    Spacer(Modifier.height(if (shortLand) 8.dp else 16.dp))
-                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        phraseRows.forEach { (label, items) ->
-                                            Row(verticalAlignment = Alignment.Top) {
-                                                Text(
-                                                    label,
-                                                    style = MaterialTheme.vikiType.t16,
-                                                    color = colors.textTertiary,
-                                                    modifier = Modifier.width(50.dp).padding(top = 8.dp),
+                                    Spacer(Modifier.height(if (shortLand) 6.dp else 40.dp))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）
+                                        // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）；
+                                        // 附录 D.1：外层 56dp 兜点击区，内层视觉 53dp + 4dp 厚底不动
+                                        val speakSize = if (shortLand) 44.dp else 53.dp
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier.size(speakSize + 4.dp).clickable(onClick = onSpeak),
+                                        ) {
+                                            Box(Modifier.size(speakSize + 4.dp)) {
+                                                Box(
+                                                    Modifier
+                                                        .size(speakSize)
+                                                        .offset(y = 4.dp)
+                                                        .clip(CircleShape)
+                                                        .background(colors.primaryDark.copy(alpha = 0.55f)),
                                                 )
-                                                FlowRow(
-                                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                                Box(
+                                                    contentAlignment = Alignment.Center,
+                                                    modifier =
+                                                        Modifier
+                                                            .size(speakSize)
+                                                            .clip(CircleShape)
+                                                            .background(
+                                                                Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)),
+                                                            ),
                                                 ) {
-                                                    items.forEach { item ->
-                                                        val inLibrary = library?.entryOf(item.en) != null
-                                                        val chipShape = RoundedCornerShape(12.dp)
-                                                        Column(
-                                                            modifier =
-                                                                Modifier
-                                                                    .clip(chipShape)
-                                                                    .background(colors.yellowBg)
-                                                                    .border(BorderStroke(1.2.dp, colors.yellowBorder), chipShape)
-                                                                    .padding(horizontal = 11.dp, vertical = 7.dp),
-                                                        ) {
-                                                            Row(
-                                                                verticalAlignment = Alignment.CenterVertically,
-                                                                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                            ) {
-                                                                Text(
-                                                                    item.en,
-                                                                    style =
-                                                                        MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
-                                                                    color = if (inLibrary) colors.primaryDark else colors.textPrimary,
-                                                                    modifier =
-                                                                        if (inLibrary) {
-                                                                            Modifier
-                                                                                .clip(RoundedCornerShape(6.dp))
-                                                                                .clickable { detailWord = item.en }
-                                                                        } else {
-                                                                            Modifier
-                                                                        },
-                                                                )
-                                                                // 每个英文都有小喇叭，点了读这一条
-                                                                Box(
+                                                    Icon(
+                                                        VikiIcons.speaker,
+                                                        contentDescription = "读这个词",
+                                                        tint = Color.White,
+                                                        modifier = Modifier.size(if (shortLand) 22.dp else 26.dp),
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        Spacer(Modifier.width(15.dp))
+                                        Text(
+                                            "听一听",
+                                            style =
+                                                if (shortLand) {
+                                                    MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
+                                                } else {
+                                                    MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold)
+                                                },
+                                            color = colors.primary,
+                                        )
+                                    }
+                                    Spacer(Modifier.height(if (shortLand) 6.dp else 26.dp))
+                                    Text(
+                                        // 2026-12-10：提示与按钮统一动词——提示直接点名按钮「看释义」，
+                                        // 不再写「翻面」（黑盒测试里孩子到处找「翻面」那个按钮）
+                                        "先自己想一想意思，再点「看释义」",
+                                        style = MaterialTheme.vikiType.t16,
+                                        color = colors.textTertiary,
+                                    )
+                                } else {
+                                    // ---------------- 背面 ----------------
+                                    VikiWordHead(
+                                        word = word.word,
+                                        ipa = ipaText,
+                                        chunks = chunks,
+                                        onSpeak = onSpeak,
+                                        onSpeakChunk = onSpeakChunk,
+                                        compact = shortLand,
+                                    )
+                                    Spacer(Modifier.height(if (shortLand) 6.dp else 20.dp))
+                                    VikiDashedLine()
+                                    Spacer(Modifier.height(if (shortLand) 8.dp else 22.dp))
+
+                                    VikiSenseBlock(pos = word.pos, cn = word.cn)
+
+                                    // 词形 / 常搭配 / 易混：数据在 note 第 14-16 字段，没有就整块不显示
+                                    val phraseRows =
+                                        listOf(
+                                            "词形" to parseVikiPhrases(word.form),
+                                            "常搭配" to parseVikiPhrases(word.collocation),
+                                            "易混" to parseVikiPhrases(word.confusable),
+                                        ).filter { it.second.isNotEmpty() }
+                                    if (phraseRows.isNotEmpty()) {
+                                        Spacer(Modifier.height(if (shortLand) 8.dp else 16.dp))
+                                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            phraseRows.forEach { (label, items) ->
+                                                Row(verticalAlignment = Alignment.Top) {
+                                                    Text(
+                                                        label,
+                                                        style = MaterialTheme.vikiType.t16,
+                                                        color = colors.textTertiary,
+                                                        modifier = Modifier.width(50.dp).padding(top = 8.dp),
+                                                    )
+                                                    FlowRow(
+                                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                                                    ) {
+                                                        items.forEach { item ->
+                                                            val inLibrary = library?.entryOf(item.en) != null
+                                                            val chipShape = RoundedCornerShape(12.dp)
+                                                            Column(
+                                                                modifier =
                                                                     Modifier
-                                                                        .size(24.dp)
-                                                                        .clip(CircleShape)
-                                                                        .clickable { onSpeakSentence(item.en) },
-                                                                    contentAlignment = Alignment.Center,
+                                                                        .clip(chipShape)
+                                                                        .background(colors.yellowBg)
+                                                                        .border(BorderStroke(1.2.dp, colors.yellowBorder), chipShape)
+                                                                        .padding(horizontal = 11.dp, vertical = 7.dp),
+                                                            ) {
+                                                                Row(
+                                                                    verticalAlignment = Alignment.CenterVertically,
+                                                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                                                                 ) {
-                                                                    Icon(
-                                                                        VikiIcons.speaker,
-                                                                        contentDescription = "朗读 ${item.en}",
-                                                                        tint = colors.primaryDark,
-                                                                        modifier = Modifier.size(16.dp),
+                                                                    Text(
+                                                                        item.en,
+                                                                        style =
+                                                                            MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
+                                                                        color = if (inLibrary) colors.primaryDark else colors.textPrimary,
+                                                                        modifier =
+                                                                            if (inLibrary) {
+                                                                                Modifier
+                                                                                    .clip(RoundedCornerShape(6.dp))
+                                                                                    .clickable { detailWord = item.en }
+                                                                            } else {
+                                                                                Modifier
+                                                                            },
+                                                                    )
+                                                                    // 每个英文都有小喇叭，点了读这一条
+                                                                    Box(
+                                                                        Modifier
+                                                                            .size(24.dp)
+                                                                            .clip(CircleShape)
+                                                                            .clickable { onSpeakSentence(item.en) },
+                                                                        contentAlignment = Alignment.Center,
+                                                                    ) {
+                                                                        Icon(
+                                                                            VikiIcons.speaker,
+                                                                            contentDescription = "朗读 ${item.en}",
+                                                                            tint = colors.primaryDark,
+                                                                            modifier = Modifier.size(16.dp),
+                                                                        )
+                                                                    }
+                                                                }
+                                                                if (item.cn.isNotBlank()) {
+                                                                    Text(
+                                                                        item.cn,
+                                                                        style = MaterialTheme.vikiType.t12,
+                                                                        color = colors.textSecondary,
                                                                     )
                                                                 }
-                                                            }
-                                                            if (item.cn.isNotBlank()) {
-                                                                Text(
-                                                                    item.cn,
-                                                                    style = MaterialTheme.vikiType.t12,
-                                                                    color = colors.textSecondary,
-                                                                )
                                                             }
                                                         }
                                                     }
@@ -1202,62 +1210,61 @@ private fun LearnPanelV15(
                                             }
                                         }
                                     }
-                                }
 
-                                // 例句：1–3 条，一句话一张浅橙卡；第一张顶部带例句配图（note 的 Image 字段）
-                                val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
-                                if (examples.isNotEmpty()) {
-                                    Spacer(Modifier.height(20.dp))
-                                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            "例句",
-                                            style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
-                                            color = colors.textPrimary,
-                                            modifier = Modifier.alignByBaseline(),
-                                        )
-                                        Text(
-                                            " ${examples.size} 条 · 上下滑动",
-                                            style = MaterialTheme.vikiType.t16,
-                                            color = colors.textTertiary,
-                                            modifier = Modifier.weight(1f).alignByBaseline(),
-                                        )
-                                        Text(
-                                            "点小喇叭读整句",
-                                            style = MaterialTheme.vikiType.t135,
-                                            color = colors.textQuaternary,
-                                            modifier = Modifier.alignByBaseline(),
-                                        )
-                                    }
-                                    Spacer(Modifier.height(10.dp))
-                                    Column(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                                    ) {
-                                        examples.forEachIndexed { idx, example ->
-                                            VikiExampleCard(
-                                                en = example.first,
-                                                cn = example.second,
-                                                word = word.word,
-                                                onSpeak = { onSpeakSentence(example.first) },
-                                                image = if (idx == 0) bitmap else null,
+                                    // 例句：1–3 条，一句话一张浅橙卡；第一张顶部带例句配图（note 的 Image 字段）
+                                    val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
+                                    if (examples.isNotEmpty()) {
+                                        Spacer(Modifier.height(20.dp))
+                                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                            Text(
+                                                "例句",
+                                                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                                                color = colors.textPrimary,
+                                                modifier = Modifier.alignByBaseline(),
                                             )
+                                            Text(
+                                                " ${examples.size} 条 · 上下滑动",
+                                                style = MaterialTheme.vikiType.t16,
+                                                color = colors.textTertiary,
+                                                modifier = Modifier.weight(1f).alignByBaseline(),
+                                            )
+                                            Text(
+                                                "点小喇叭读整句",
+                                                style = MaterialTheme.vikiType.t135,
+                                                color = colors.textQuaternary,
+                                                modifier = Modifier.alignByBaseline(),
+                                            )
+                                        }
+                                        Spacer(Modifier.height(10.dp))
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                                        ) {
+                                            examples.forEachIndexed { idx, example ->
+                                                VikiExampleCard(
+                                                    en = example.first,
+                                                    cn = example.second,
+                                                    word = word.word,
+                                                    onSpeak = { onSpeakSentence(example.first) },
+                                                    image = if (idx == 0) bitmap else null,
+                                                )
+                                            }
                                         }
                                     }
                                 }
                             }
-                        }
-                        if (revealed) {
-                            Text(
-                                "这一组还剩 $remainingInBatch 个词 · 记住了就点下面按钮",
-                                style = MaterialTheme.vikiType.t16,
-                                color = colors.textTertiary,
-                                textAlign = TextAlign.Center,
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = 10.dp, bottom = 2.dp),
-                            )
-                        }
+                            if (revealed) {
+                                Text(
+                                    "这一组还剩 $remainingInBatch 个词 · 记住了就点下面按钮",
+                                    style = MaterialTheme.vikiType.t16,
+                                    color = colors.textTertiary,
+                                    textAlign = TextAlign.Center,
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = 10.dp, bottom = 2.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -1361,8 +1368,6 @@ private fun VikiDashedLine(modifier: Modifier = Modifier) {
             },
     )
 }
-
-
 
 /** 学习卡（v14 旧版，保留对照；线上走 [LearnPanelV15]） */
 @Suppress("unused")
@@ -1802,5 +1807,3 @@ private fun MiniInfoChip(text: String) {
         Text(text, style = MaterialTheme.vikiType.t12, color = c.textSecondary, maxLines = 1)
     }
 }
-
-

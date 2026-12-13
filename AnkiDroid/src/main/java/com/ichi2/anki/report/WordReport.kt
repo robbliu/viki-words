@@ -106,7 +106,7 @@ object WordReport {
     )
 
     /**
-     * 一个词「完成」时的结论（只有结算成功才产生）。[ok] 是这个词两题全对且没回炉过。
+     * 一个词「完成」时的结论（走过 settle 结算流程才产生）。[ok] 是这个词两题全对且没回炉过。
      */
     private data class WordDone(
         val isNew: Boolean,
@@ -165,7 +165,8 @@ object WordReport {
     }
 
     /**
-     * 一个词「完成」时调用：这个词的全部题答完、调度写库成功（与首页/revlog 同一时刻）。
+     * 一个词「完成」时调用：这个词的全部题答完、走过结算流程（与首页/revlog 同一时刻）。
+     * 注：VikiStudy.settle 对调度失败容错（失败也返回 true），所以这里记的是「结算流程走到」，不等于卡片一定写库成功。
      *
      * 为什么单独记一笔、而不是复用 [onAnswer]：作答只证明「看过/答过」，首页的「今日完成」和
      * 调度里新卡是否还在，都以结算为准。答到一半退出（比如只答了选择题就走）时，牌组里它仍是
@@ -352,7 +353,7 @@ object WordReport {
                 put("done_review", doneRev)
                 put("answer_count", s.answerCount)
                 // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
-                put("correct_count", if (done.isNotEmpty()) done.count { it.ok } else s.correctCount)
+                put("correct_count", if (done.isNotEmpty() || firsts.isNotEmpty()) done.count { it.ok } else s.correctCount)
                 put("first_answer_count", if (firsts.isEmpty()) s.answerCount else firsts.size)
                 // 方案 A：正确词数 / 词数（词级零失误口径）
                 put("new_correct_words", if (isQuiz) 0 else newOk)
@@ -431,7 +432,7 @@ object WordReport {
     /**
      * 把本场「已完成」的词并入「当日账本」，返回（今日完成新词数, 今日完成复习词数），含本场。
      *
-     * 口径：只算 [Session.settledWords]（做完全部题并结算成功的词）；同一自然日同一个词只算一次；
+     * 口径：只算 [Session.settledWords]（做完全部题、走过结算流程的词）；同一自然日同一个词只算一次；
      * 一个词当天先当新词学、又当复习考，只计进新词。答到一半就退出的词不记账。
      * 不带 wordKey 的老路径（AnkiDroid 自带复习页）没有词可去重，退化成按计数累加。
      */
@@ -440,8 +441,8 @@ object WordReport {
         prefs: android.content.SharedPreferences,
         s: Session,
         today: String,
-    ): Pair<Int, Int> {
-        return runCatching {
+    ): Pair<Int, Int> =
+        runCatching {
             val newSet = prefs.getStringSet(PREFIX_DONE_NEW_SET + today, emptySet())!!.toMutableSet()
             val revSet = prefs.getStringSet(PREFIX_DONE_REV_SET + today, emptySet())!!.toMutableSet()
             var newCnt = prefs.getInt(PREFIX_DONE_NEW_CNT + today, 0)
@@ -473,7 +474,6 @@ object WordReport {
             pruneDayDone(prefs)
             (newSet.size + newCnt) to (revSet.size + revCnt)
         }.getOrDefault(0 to 0)
-    }
 
     /** 只留最近 [KEEP_DONE_DAY] 天的账本，避免 SharedPreferences 无限长 */
     private fun pruneDayDone(prefs: android.content.SharedPreferences) {
@@ -483,8 +483,10 @@ object WordReport {
             prefs.all
                 .keys
                 .filter { k ->
-                    (k.startsWith(PREFIX_DONE_NEW_SET) || k.startsWith(PREFIX_DONE_REV_SET) ||
-                        k.startsWith(PREFIX_DONE_NEW_CNT) || k.startsWith(PREFIX_DONE_REV_CNT)) &&
+                    (
+                        k.startsWith(PREFIX_DONE_NEW_SET) || k.startsWith(PREFIX_DONE_REV_SET) ||
+                            k.startsWith(PREFIX_DONE_NEW_CNT) || k.startsWith(PREFIX_DONE_REV_CNT)
+                    ) &&
                         k.takeLast(10) < oldest
                 }
         if (stale.isEmpty()) return
