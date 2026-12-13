@@ -88,12 +88,27 @@ object WordReport {
          * 同一个词被回炉补答再答对，也不会把首答结论改写成对。
          */
         val firstAnswers: MutableMap<String, WordFirst> = HashMap(),
+        /**
+         * 词级「已完成」记录（key = 小写单词）：只有这个词的全部题答完、调度真正写库（settle 成功）
+         * 才记一笔。上报与首页「今日完成」都以它为准——答一半就退出、没结算的词不算完成。
+         */
+        val settledWords: MutableMap<String, WordDone> = HashMap(),
     )
 
     /**
      * 一个词在本会话里的首答快照。[book]/[unit] 用于守护端按课本分栏（`book + " U" + unit`）。
      */
     private data class WordFirst(
+        val isNew: Boolean,
+        val ok: Boolean,
+        val book: String,
+        val unit: Int?,
+    )
+
+    /**
+     * 一个词「完成」时的结论（只有结算成功才产生）。[ok] 是这个词两题全对且没回炉过。
+     */
+    private data class WordDone(
         val isNew: Boolean,
         val ok: Boolean,
         val book: String,
@@ -147,6 +162,30 @@ object WordReport {
         } else {
             if (isNew) s.newCount++ else s.reviewCount++
         }
+    }
+
+    /**
+     * 一个词「完成」时调用：这个词的全部题答完、调度写库成功（与首页/revlog 同一时刻）。
+     *
+     * 为什么单独记一笔、而不是复用 [onAnswer]：作答只证明「看过/答过」，首页的「今日完成」和
+     * 调度里新卡是否还在，都以结算为准。答到一半退出（比如只答了选择题就走）时，牌组里它仍是
+     * 未学的新卡，这时若把它算成完成，首页 0/7 与上报 1 就会对不上——2026-12-13 实测踩过这个坑。
+     *
+     * [ok]：这个词是「两题全对且没回炉」才算对，回炉补对的照 scheduler 口径算错过。
+     */
+    fun onWordSettled(
+        ctx: Context,
+        isNew: Boolean,
+        ok: Boolean,
+        wordKey: String,
+        book: String? = null,
+        unit: Int? = null,
+    ) {
+        val s = current ?: return
+        val key = wordKey.trim().lowercase()
+        if (key.isEmpty()) return
+        s.settledWords.putIfAbsent(key, WordDone(isNew, ok, book.orEmpty().trim(), unit))
+        Log.i(TAG, "session ${s.id} word done=$key new=$isNew ok=$ok total=${s.settledWords.size}")
     }
 
     /**
@@ -268,16 +307,29 @@ object WordReport {
         // ---- 词级口径（2026-12-12 守护端 v1.15.140 接口升级）----
         // 分母改成「去重词数」、分子是「首答即正确的词数」，与百词斩同口径；
         // 回炉补对不改变首答结论，所以不会洗成 100%。没有词级记录时退回旧的作答次数口径。
+        val done = s.settledWords.values
         val firsts = s.firstAnswers.values
         val isQuiz = s.type == "quiz"
-        val newWords = if (firsts.isEmpty()) s.newCount else firsts.count { it.isNew }
-        val reviewWords = if (firsts.isEmpty()) s.reviewCount else firsts.count { !it.isNew }
-        val newOk = firsts.count { it.isNew && it.ok }
-        val reviewOk = firsts.count { !it.isNew && it.ok }
+        // 完成量只认「做完并结算」的词（与首页 revlog / 牌组剩余数同一时刻）；答过没做完的不算。
+        // 没有词级记录的旧路径（AnkiDroid 自带复习页）没有词可数，退回旧的计数累加。
+        val newWords =
+            when {
+                done.isNotEmpty() -> done.count { it.isNew }
+                firsts.isNotEmpty() -> 0
+                else -> s.newCount
+            }
+        val reviewWords =
+            when {
+                done.isNotEmpty() -> done.count { !it.isNew }
+                firsts.isNotEmpty() -> 0
+                else -> s.reviewCount
+            }
+        val newOk = done.count { it.isNew && it.ok }
+        val reviewOk = done.count { !it.isNew && it.ok }
         // 课本栏：整场会话只归一本（且只归一课）时才带 book/unit；跨书会话只进总账，
         // 避免把词算到错的书上——守护端拿不到 book 就不建课本栏。
-        val books = firsts.map { it.book }.filter { it.isNotBlank() }.distinct()
-        val units = firsts.mapNotNull { it.unit }.distinct()
+        val books = done.map { it.book }.filter { it.isNotBlank() }.distinct()
+        val units = done.mapNotNull { it.unit }.distinct()
         val book = books.singleOrNull()
         val unit = if (book != null && units.size == 1) units.first() else null
 
@@ -300,7 +352,7 @@ object WordReport {
                 put("done_review", doneRev)
                 put("answer_count", s.answerCount)
                 // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
-                put("correct_count", if (firsts.isEmpty()) s.correctCount else firsts.count { it.ok })
+                put("correct_count", if (done.isNotEmpty()) done.count { it.ok } else s.correctCount)
                 put("first_answer_count", if (firsts.isEmpty()) s.answerCount else firsts.size)
                 // 方案 A：正确词数 / 词数（词级零失误口径）
                 put("new_correct_words", if (isQuiz) 0 else newOk)
@@ -377,9 +429,10 @@ object WordReport {
     }
 
     /**
-     * 把本场涉及的词并入「当日账本」，返回（今日完成新词数, 今日完成复习词数），含本场。
+     * 把本场「已完成」的词并入「当日账本」，返回（今日完成新词数, 今日完成复习词数），含本场。
      *
-     * 口径：同一自然日同一个词只算一次；一个词当天先当新词学、又当复习考，只计进新词。
+     * 口径：只算 [Session.settledWords]（做完全部题并结算成功的词）；同一自然日同一个词只算一次；
+     * 一个词当天先当新词学、又当复习考，只计进新词。答到一半就退出的词不记账。
      * 不带 wordKey 的老路径（AnkiDroid 自带复习页）没有词可去重，退化成按计数累加。
      */
     private fun mergeDayDone(
@@ -393,16 +446,22 @@ object WordReport {
             val revSet = prefs.getStringSet(PREFIX_DONE_REV_SET + today, emptySet())!!.toMutableSet()
             var newCnt = prefs.getInt(PREFIX_DONE_NEW_CNT + today, 0)
             var revCnt = prefs.getInt(PREFIX_DONE_REV_CNT + today, 0)
-            val firsts = s.firstAnswers
-            if (firsts.isNotEmpty()) {
-                val addNew = firsts.filterValues { it.isNew }.keys
-                val addRev = firsts.filterValues { !it.isNew }.keys
-                newSet.addAll(addNew)
-                // 当天已经当新词学过的词，再当复习考也只算新词，不重复计进复习
-                revSet.addAll(addRev.filter { it !in newSet })
-            } else {
-                newCnt += s.newCount
-                revCnt += s.reviewCount
+            val words = s.settledWords
+            when {
+                words.isNotEmpty() -> {
+                    val addNew = words.filterValues { it.isNew }.keys
+                    val addRev = words.filterValues { !it.isNew }.keys
+                    newSet.addAll(addNew)
+                    // 当天已经当新词学过的词，再当复习考也只算新词，不重复计进复习
+                    revSet.addAll(addRev.filter { it !in newSet })
+                }
+                // 答过但一个都没做完（中途退出）：不往今天账上加任何词
+                s.firstAnswers.isNotEmpty() -> Unit
+                // 老路径（无 wordKey 的作答）
+                else -> {
+                    newCnt += s.newCount
+                    revCnt += s.reviewCount
+                }
             }
             prefs
                 .edit()

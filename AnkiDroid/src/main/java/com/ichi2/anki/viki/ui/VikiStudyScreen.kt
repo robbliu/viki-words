@@ -437,6 +437,15 @@ fun VikiStudyScreen(
                                         scope.launch {
                                             withContext(Dispatchers.IO) {
                                                 VikiStudy.settle(ctx, word, true, produced = true, afterFail = true)
+                                                // 补答是在结算之后才点的，这里同样按「完成」记账（但算错过）
+                                                WordReport.onWordSettled(
+                                                    ctx,
+                                                    isNew = word.isNew,
+                                                    ok = false,
+                                                    wordKey = word.word,
+                                                    book = word.bookCode,
+                                                    unit = library?.unitOfWord(word.bookCode, word.word),
+                                                )
                                             }
                                         }
                                         inPlace = null
@@ -579,6 +588,15 @@ fun VikiStudyScreen(
                                                         ok && !failedBefore,
                                                         produced = produced,
                                                         afterFail = failedBefore,
+                                                    )
+                                                    // 上报口径：结算成功才算「完成」，与首页/revlog 同一时刻 +1
+                                                    WordReport.onWordSettled(
+                                                        ctx,
+                                                        isNew = word.isNew,
+                                                        ok = ok && !failedBefore,
+                                                        wordKey = word.word,
+                                                        book = word.bookCode,
+                                                        unit = library?.unitOfWord(word.bookCode, word.word),
                                                     )
                                                 }
                                             }

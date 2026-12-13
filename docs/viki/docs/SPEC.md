@@ -447,13 +447,13 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `session_id` | `s-yyyyMMdd-HHmmss-<6位随机>`，全局唯一 | 是 | 当天去重键 |
 | `session_type` | `study` / `quiz` | 是 | `quiz` 单独留痕、`new_count` 强制 0 |
 | `duration_ms` | 有效时长（剔除 idle、按日封顶 30 min） | 是 | 取整到秒后累加，日封顶 1800 s 兜底 |
-| `new_count` | 去重新词数（`quiz` 恒 0） | 是 | 新学词量（词级，不是作答次数） |
-| `review_count` | 去重复习词数 | 是 | 复习词量（词级） |
+| `new_count` | **已完成**的去重新词数（`quiz` 恒 0） | 是 | 新学词量（词级，不是作答次数） |
+| `review_count` | **已完成**的去重复习词数 | 是 | 复习词量（词级） |
 | `answer_count` | 总作答次数 | 是 | 仅留痕，必须 ≥ `correct_count` |
-| `correct_count` | 首答即正确的**词**数 | 是 | 旧卡片正确率分子（词级，2026-12-12 起） |
-| `first_answer_count` | **首答词数**（= 本会话去重词数） | 否（强烈建议） | 旧卡片正确率分母 |
-| `new_correct_words` | 新学里**首答即正确**的去重词数（`quiz` 恒 0） | 否（**2026-12-12 新增**） | 新学正确率 = `new_correct_words / new_count` |
-| `review_correct_words` | 复习里首答即正确的去重词数 | 否（**2026-12-12 新增**） | 复习正确率 = `review_correct_words / review_count` |
+| `correct_count` | 完成的词里两题全对、没回炉过的**词**数 | 是 | 旧卡片正确率分子（词级，2026-12-12 起） |
+| `first_answer_count` | **答过的去重词数**（含中途退出没做完的） | 否（强烈建议） | 旧卡片正确率分母 / 作答覆盖度 |
+| `new_correct_words` | 完成的新词里两题全对、没回炉的词数（`quiz` 恒 0） | 否（**2026-12-12 新增**） | 新学正确率 = `new_correct_words / new_count` |
+| `review_correct_words` | 完成的复习词里同上口径的词数 | 否（**2026-12-12 新增**） | 复习正确率 = `review_correct_words / review_count` |
 | `book` / `unit` | 册码 / 课次号（原始值，如 `BJ-1A` / `3`） | 否 | 守护端课本分栏 key = `book + " U" + unit`；**跨册会话不发**，只进总账 |
 | `goal_new` | 今日**新词目标**（首页「新词 x/7」的分母） | 否（**2026-12-13 新增**） | 目标进度分母；`0` = 今天明确不学新词，字段缺失 = 未上报（≠ 0） |
 | `goal_review` | 今日**复习目标**（首页「复习 x/20」的分母，= `min(设置上限, 当日到期数+今日已过数)`） | 否（**2026-12-13 新增**） | 同上 |
@@ -463,9 +463,11 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
 | `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |
 
-**词级零失误口径（2026-12-12，对齐守护端 v1.15.140 / 百词斩分栏）**：`onAnswer` 带 `wordKey` 时，同一个词只记**首答**一次——回炉补答再答对，首答结论不变，所以 `new_correct_words` / `review_correct_words` 不会被洗成满分。分母用去重词数，不用作答次数（新词有两道题，按作答次数算会把词量翻倍）。课本栏只在整场会话的词都归同一本、同一课时才发 `book` / `unit`；跨册会话不发，守护端拿不到 `book` 就只累总账、不建课本栏。
+**词级零失误口径（2026-12-12，对齐守护端 v1.15.140 / 百词斩分栏）**：同一个词只记一笔结论——回炉补答再答对，结论不变，所以 `new_correct_words` / `review_correct_words` 不会被洗成满分。分母用去重词数，不用作答次数（新词有两道题，按作答次数算会把词量翻倍）。课本栏只在整场会话的词都归同一本、同一课时才发 `book` / `unit`；跨册会话不发，守护端拿不到 `book` 就只累总账、不建课本栏。
 
-**今日目标 / 完成量（2026-12-13 新增 4 字段）**：`goal_*` 是首页那两个分母的当天快照（由 `VikiGoal.vikiGoalPlan` 写一份，报告层只读不重算，保证孩子看到的数与家长端一致）；`done_*` 是**含本场的绝对值快照**（不是"本场新增量"），同一自然日同一词只算一次，一个词当天先当新词学又当复习考只计进 `done_new`。因此重发同一 `session_id` 时 `done_*` 不变，守护端直接覆盖当天最新值即可，不需要自己做加减。`done_*` 允许超过 `goal_*`（多学不截断）；跨 0 点后的首场 `done_*` 变小属正常换天。
+**「完成」口径（2026-12-13 修订）**：`new_count` / `review_count` / `*_correct_words` / `done_*` 一律只算**做完并结算**的词——一个词的全部题答完、`VikiStudy.settle` 写库成功的那一刻才 +1，与首页 revlog、牌组剩余数同一时刻。答到一半退出（例如只答了选择题就走）时该词仍是未学新卡，这些字段都是 0，而 `answer_count` / `first_answer_count` 仍如实记录作答。这样家长端、首页、学习页三处不会出现「孩子只答了一半，分数却 +1」的虚高。
+
+**今日目标 / 完成量（2026-12-13 新增 4 字段）**：`goal_*` 是首页那两个分母的当天快照（由 `VikiGoal.vikiGoalPlan` 写一份，报告层只读不重算，保证孩子看到的数与家长端一致）；`done_*` 是**含本场的绝对值快照**（不是"本场新增量"），只统计已完成的词，同一自然日同一词只算一次，一个词当天先当新词学又当复习考只计进 `done_new`。因此重发同一 `session_id` 时 `done_*` 不变，守护端直接覆盖当天最新值即可，不需要自己做加减。`done_*` 允许超过 `goal_*`（多学不截断）；跨 0 点后的首场 `done_*` 变小属正常换天。
 
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 
