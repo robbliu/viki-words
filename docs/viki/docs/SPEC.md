@@ -459,6 +459,16 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `goal_review` | 今日**复习目标**（首页「复习 x/20」的分母，= `min(设置上限, 当日到期数+今日已过数)`） | 否（**2026-12-13 新增**） | 同上 |
 | `done_new` | **截至本场结束**、当日已学新词数（去重词，含本场，可超目标） | 否（**2026-12-13 新增**） | 直接画进度；另作守护端自累加的校验源 |
 | `done_review` | **截至本场结束**、当日已复习词数（去重词，含本场，`quiz` 复习也计入） | 否（**2026-12-13 新增**） | 同上 |
+| `day_key` | 本地自然日 `yyyy-MM-dd`（下面 `day_*` 都是这一天的账） | 否（**2026-12-14 新增**） | 换天判据：`day_key` 变了就是新的一天 |
+| `day_new` / `day_review` | 当天**全量**已完成新词 / 复习词（去重词，含本场） | 否 | 与 `done_new` / `done_review` 同值，保留旧字段做兼容与交叉校验 |
+| `day_new_ok` / `day_review_ok` | 当天全量里「词级零失误」的词数（两题全对、没回炉） | 否 | 当天正确率 = `day_new_ok / day_new` + `day_review_ok / day_review` |
+| `day_correct_count` | `day_new_ok + day_review_ok` | 否 | 直接画「今天答对多少个词」 |
+| `day_answer_count` | 当天全部作答次数（含没做完就退出的） | 否 | 与 `day_new+day_review` 对比可看出「练了多少但没过几词」 |
+| `day_duration_sec` | 当天有效学习秒数（`quiz` 不计，与首页「已学 X 分钟」同源） | 否 | 直接覆盖，别再自己累加 |
+| `day_sessions` / `day_quiz_sessions` | 当天会话场次 / 其中小测场次 | 否 | 小测次数直接读 `day_quiz_sessions` |
+| `day_quiz_answer_count` / `day_quiz_correct_count` | 当天小测累计答题数 / 答对数（= 各场之和） | 否 | 「今天练了几题、对几题」 |
+| `day_quiz_items` | 当天**每场小测**明细：`[{"id","a","c","t","at"}]`（a=答题数，c=答对数） | 否 | 想按场展示就逐条读；想算总数就用上面两个汇总字段 |
+| `day_books` | 当天按册的账：`{"BS-7B":{"new":{"n","ok"},"review":{"n","ok"}}}`，每本两侧都齐 | 否 | 家长端课本分栏直接覆盖，**不再依赖单场的 `book`**（跨册会话也能分栏） |
 | `started_at` / `ended_at` | ISO8601 UTC | 否 | 仅审计留痕 |
 | `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
 | `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |
@@ -470,6 +480,8 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 **今日目标 / 完成量（2026-12-13 新增 4 字段）**：`goal_*` 是首页那两个分母的当天快照（由 `VikiGoal.vikiGoalPlan` 写一份，报告层只读不重算，保证孩子看到的数与家长端一致）；`done_*` 是**含本场的绝对值快照**（不是"本场新增量"），只统计已完成的词，同一自然日同一词只算一次，一个词当天先当新词学又当复习考只计进 `done_new`。因此重发同一 `session_id` 时 `done_*` 不变，守护端直接覆盖当天最新值即可，不需要自己做加减。`done_*` 允许超过 `goal_*`（多学不截断）；跨 0 点后的首场 `done_*` 变小属正常换天。
 
 **小测会话（2026-12-13 落地）**：小测页（「随手练一练」）进题即建 `session_type=quiz` 会话，做完看结果页按 `normal` 结账，退出/被销毁按 `back` 结账。`duration_ms` 恒 0（首页对这条入口明写「不计时长」，不污染每日时长与「已学 X 分钟」）；`new_count` / `new_correct_words` 恒 0；`answer_count` / `first_answer_count` / `correct_count` / `review_count` / `review_correct_words` 照常记，`done_review` 同步上升。口径：小测只结账**已学过（非新卡）**的词（`VikiStudy.settleByWord` 返回卡 type > 0），答到新卡不记账也不计新词。
+
+**当日全量 `day_*`（2026-12-14 落地，配合守护端「覆盖更新」）**：客户端维护一本**按词当日账**（`dayword_<day>`，一个词一行 `{n,ok,b,u}`，`putIfAbsent` 保证同词同天一笔），每次上报都从这本账算出「今天到目前为止」的全量塞进 payload。所以同一 `day_key` 下的每条 payload 都是**完整快照**：重发、补发、乱序都不会翻倍，守护端拿到就直接覆盖，不必再自己累加。口径与 `done_*` 完全同源（一个词当天只进一侧、先新后复只计新词），两处数字天然一致，可互相校验。`day_answer_count` / `day_sessions` / `day_quiz_sessions` / `day_quiz_items` 是当天按场累计的小账；`day_duration_sec` 取当天 `daysec_<day>`（`quiz` 恒不加时长）。账本保留 45 天，随 `pruneDayDone` 一起清。
 
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 

@@ -49,6 +49,16 @@ object WordReport {
     private const val PREFIX_DONE_REV_CNT = "donecnt_rev_"
     private const val KEEP_DONE_DAY = 45
 
+    // ---- 当日全量（2026-12-14：守护端改成「覆盖更新」，不再自己累加）----
+    // 按词存一本当日账（"dayword_2026-12-14" → {"decide":{"n":1,"ok":1,"b":"BS-7B","u":3}}），
+    // 每次上报都从这本账推出「今天到目前为止」的全量；守护端直接覆盖即可，重发/乱序都不会翻倍。
+    private const val PREFIX_DAY_WORDS = "dayword_"
+    private const val PREFIX_DAY_ANSWER = "dayanswer_"
+    private const val PREFIX_DAY_SESSIONS = "daysess_"
+    private const val PREFIX_DAY_QUIZ = "dayquiz_"
+    // 当天每场小测的明细（"dayquizlist_2026-12-14" → [{"id":"s-...","a":10,"c":8}]），场次按 id 幂等去重
+    private const val PREFIX_DAY_QUIZ_LIST = "dayquizlist_"
+
     // 连续拿不到回执的次数（§6.1 D：≥3 时设置页顶部浮出灰行）
     private const val KEY_UNKNOWN_STREAK = "unknown_streak"
 
@@ -113,6 +123,29 @@ object WordReport {
         val ok: Boolean,
         val book: String,
         val unit: Int?,
+    )
+
+    /**
+     * 当天的全量账（含本场）：给守护端「覆盖更新」用。
+     *
+     * 全部由客户端那本按词账推出，所以同一 `day_key` 下每次上报都是完整快照：
+     * 重发、乱序、补发都不会让数字翻倍，守护端也不需要自己累加。
+     */
+    private data class DayTotals(
+        val newWords: Int,
+        val reviewWords: Int,
+        val newOk: Int,
+        val reviewOk: Int,
+        val answerCount: Int,
+        val durationSec: Long,
+        val sessions: Int,
+        val quizSessions: Int,
+        /** 当天小测累计答题数 / 答对数（= 各场之和） */
+        val quizAnswers: Int,
+        val quizCorrect: Int,
+        /** 当天每场小测明细：[{"id","a","c"}]，按场给个数，守护端可取当场也能自己加 */
+        val quizItems: JSONArray,
+        val books: JSONObject,
     )
 
     // ---------------------------------------------------------------- 会话
@@ -339,6 +372,8 @@ object WordReport {
         // ---- 今日目标 / 今日完成量（含本场，绝对值快照；字段可选，守护端缺失即回落自累加）----
         val (goalNew, goalRev) = resolveGoals(ctx, today)
         val (doneNew, doneRev) = mergeDayDone(ctx, prefs, s, today)
+        // 当天全量（2026-12-14）：守护端改成「整条覆盖」，不再自己累加
+        val day = mergeDayTotals(prefs, s, today, isQuiz, totalSec)
 
         return JSONObject()
             .apply {
@@ -353,6 +388,21 @@ object WordReport {
                 put("goal_review", goalRev)
                 put("done_new", doneNew)
                 put("done_review", doneRev)
+                // ---- 当日全量（覆盖用；重发/乱序都同一份快照）----
+                put("day_key", today)
+                put("day_new", day.newWords)
+                put("day_review", day.reviewWords)
+                put("day_new_ok", day.newOk)
+                put("day_review_ok", day.reviewOk)
+                put("day_correct_count", day.newOk + day.reviewOk)
+                put("day_answer_count", day.answerCount)
+                put("day_duration_sec", day.durationSec)
+                put("day_sessions", day.sessions)
+                put("day_quiz_sessions", day.quizSessions)
+                put("day_quiz_answer_count", day.quizAnswers)
+                put("day_quiz_correct_count", day.quizCorrect)
+                put("day_quiz_items", day.quizItems)
+                put("day_books", day.books)
                 put("answer_count", s.answerCount)
                 // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
                 put("correct_count", if (done.isNotEmpty() || firsts.isNotEmpty()) done.count { it.ok } else s.correctCount)
@@ -477,6 +527,119 @@ object WordReport {
             (newSet.size + newCnt) to (revSet.size + revCnt)
         }.getOrDefault(0 to 0)
 
+    /**
+     * 合并本场进「当日按词账」，并算出当天全量（含本场）。
+     *
+     * 按词存：同一个词当天只记一笔（`putIfAbsent`），一个词当天先当新词学、又当复习考，
+     * 只算新词侧——与 `done_new` / `done_review` 同一套合并口径，所以两处数字永远对得上。
+     * 课本栏按词归书：整场跨册也能正确落到各自书里（单场 payload 里的 `book` 仍是「整场同册才带」）。
+     */
+    private fun mergeDayTotals(
+        prefs: android.content.SharedPreferences,
+        s: Session,
+        today: String,
+        isQuiz: Boolean,
+        daySec: Long,
+    ): DayTotals {
+        val key = PREFIX_DAY_WORDS + today
+        val words =
+            runCatching { JSONObject(prefs.getString(key, "{}") ?: "{}") }.getOrDefault(JSONObject())
+        s.settledWords.forEach { (word, done) ->
+            if (!words.has(word)) {
+                words.put(
+                    word,
+                    JSONObject().apply {
+                        put("n", if (done.isNew) 1 else 0)
+                        put("ok", if (done.ok) 1 else 0)
+                        if (done.book.isNotBlank()) put("b", done.book)
+                        done.unit?.let { put("u", it) }
+                    },
+                )
+            }
+        }
+        val ans = prefs.getInt(PREFIX_DAY_ANSWER + today, 0) + s.answerCount
+        val sess = prefs.getInt(PREFIX_DAY_SESSIONS + today, 0) + 1
+        val quiz = prefs.getInt(PREFIX_DAY_QUIZ + today, 0) + if (isQuiz) 1 else 0
+
+        // 小测：每场一行明细（id 幂等），场次/答题数/答对数都从明细推出来，三者天然自洽
+        val quizKey = PREFIX_DAY_QUIZ_LIST + today
+        val quizList =
+            runCatching { JSONArray(prefs.getString(quizKey, "[]") ?: "[]") }.getOrDefault(JSONArray())
+        if (isQuiz) {
+            var replaced = false
+            for (i in 0 until quizList.length()) {
+                val one = quizList.optJSONObject(i) ?: continue
+                if (one.optString("id") == s.id) {
+                    one.put("a", s.answerCount)
+                    one.put("c", s.correctCount)
+                    one.put("t", s.type)
+                    replaced = true
+                    break
+                }
+            }
+            if (!replaced) {
+                quizList.put(
+                    JSONObject().apply {
+                        put("id", s.id)
+                        put("a", s.answerCount)
+                        put("c", s.correctCount)
+                        put("t", s.type)
+                        put("at", iso8601(s.startedAt))
+                    },
+                )
+            }
+        }
+        var qAns = 0
+        var qOk = 0
+        for (i in 0 until quizList.length()) {
+            val one = quizList.optJSONObject(i) ?: continue
+            qAns += one.optInt("a")
+            qOk += one.optInt("c")
+        }
+        prefs
+            .edit()
+            .putString(key, words.toString())
+            .putInt(PREFIX_DAY_ANSWER + today, ans)
+            .putInt(PREFIX_DAY_SESSIONS + today, sess)
+            .putInt(PREFIX_DAY_QUIZ + today, quiz)
+            .putString(quizKey, quizList.toString())
+            .apply()
+
+        var nNew = 0
+        var nRev = 0
+        var okNew = 0
+        var okRev = 0
+        val books = JSONObject()
+        words.keys().forEach { w ->
+            val o = words.optJSONObject(w) ?: return@forEach
+            val isNew = o.optInt("n") == 1
+            val ok = o.optInt("ok") == 1
+            if (isNew) {
+                nNew++
+                if (ok) okNew++
+            } else {
+                nRev++
+                if (ok) okRev++
+            }
+            val book = o.optString("b")
+            if (book.isNotBlank()) {
+                val cell = books.optJSONObject(book) ?: JSONObject().also { books.put(book, it) }
+                val side = if (isNew) "new" else "review"
+                val one = cell.optJSONObject(side) ?: JSONObject().also { cell.put(side, it) }
+                one.put("n", one.optInt("n") + 1)
+                one.put("ok", one.optInt("ok") + (if (ok) 1 else 0))
+            }
+        }
+        // 每本书两个 sides 都给齐（守护端覆盖时不会因为缺 key 把旧值留下）
+        books.keys().forEach { b ->
+            val cell = books.optJSONObject(b) ?: return@forEach
+            listOf("new", "review").forEach { side ->
+                if (!cell.has(side)) cell.put(side, JSONObject().apply { put("n", 0); put("ok", 0) })
+            }
+        }
+        return DayTotals(nNew, nRev, okNew, okRev, ans, daySec, sess, quiz, qAns, qOk, quizList, books)
+    }
+
     /** 只留最近 [KEEP_DONE_DAY] 天的账本，避免 SharedPreferences 无限长 */
     private fun pruneDayDone(prefs: android.content.SharedPreferences) {
         val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
@@ -487,7 +650,9 @@ object WordReport {
                 .filter { k ->
                     (
                         k.startsWith(PREFIX_DONE_NEW_SET) || k.startsWith(PREFIX_DONE_REV_SET) ||
-                            k.startsWith(PREFIX_DONE_NEW_CNT) || k.startsWith(PREFIX_DONE_REV_CNT)
+                            k.startsWith(PREFIX_DONE_NEW_CNT) || k.startsWith(PREFIX_DONE_REV_CNT) ||
+                            k.startsWith(PREFIX_DAY_WORDS) || k.startsWith(PREFIX_DAY_ANSWER) ||
+                            k.startsWith(PREFIX_DAY_SESSIONS) || k.startsWith(PREFIX_DAY_QUIZ)
                     ) &&
                         k.takeLast(10) < oldest
                 }
