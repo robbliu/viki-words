@@ -44,6 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -996,6 +997,15 @@ fun VikiQuizScreen(
     var mode by remember { mutableStateOf<QuizMode?>(null) }
 
     /**
+     * 离开小测页：先把会话结账上报（`exit_reason=back`），再真正退出。
+     * 会话已结束（做完看结果页后直接走）时 `end` 是空操作，不会重复发。
+     */
+    fun exitQuiz() {
+        WordReport.end(ctx, "back")
+        onExit()
+    }
+
+    /**
      * 每道题实际用的题型。小测支持一次勾多种题型混着出，所以题型是**逐题**的，
      * 不再是全局一个（`mode` 只留作"这轮有过题"的标记与兜底）。
      */
@@ -1076,6 +1086,11 @@ fun VikiQuizScreen(
                 .getOrDefault(emptySet())
     }
 
+    // 兜底：页面被移除却没走 exitQuiz（例如被上层直接销毁）时也结账，别把这段小测悬着
+    DisposableEffect(Unit) {
+        onDispose { WordReport.end(ctx, "back") }
+    }
+
     fun start(
         next: QuizMode,
         only: List<String>? = null,
@@ -1108,6 +1123,8 @@ fun VikiQuizScreen(
         correct = 0
         sessionStartAt = System.currentTimeMillis()
         finished = qs.isEmpty()
+        // 2026-12-13：小测也建上报会话（type=quiz），做完/退出时结账给守护端
+        if (qs.isNotEmpty()) WordReport.begin(ctx, "quiz")
     }
 
     /**
@@ -1196,6 +1213,7 @@ fun VikiQuizScreen(
             correct = 0
             sessionStartAt = System.currentTimeMillis()
             finished = qs.isEmpty()
+            if (qs.isNotEmpty()) WordReport.begin(ctx, "quiz")
         }
     }
 
@@ -1227,11 +1245,18 @@ fun VikiQuizScreen(
         sessionStartAt = System.currentTimeMillis()
         wrongWords = emptyList()
         finished = qs.isEmpty()
+        if (qs.isNotEmpty()) WordReport.begin(ctx, "quiz")
     }
 
     /** 进入下一题（回炉、正常答完都走这里，避免两处各写一遍边界判断） */
     fun advance() {
-        if (index + 1 >= questions.size) finished = true else index++
+        if (index + 1 >= questions.size) {
+            finished = true
+            // 做完就结账（exit_reason=normal），结果页停留不计入时长
+            WordReport.end(ctx, "normal")
+        } else {
+            index++
+        }
     }
 
     // 空闲守护：30 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
@@ -1277,7 +1302,7 @@ fun VikiQuizScreen(
                     },
                     onStart = { startMixed(pickedModes) },
                     starting = building,
-                    onBack = onExit,
+                    onBack = ::exitQuiz,
                 )
             lb != null && !lb.asked ->
                 VikiLookBackCard(
@@ -1319,7 +1344,7 @@ fun VikiQuizScreen(
                         if (pickedModes.isEmpty()) mode?.let { start(it) } else startMixed(pickedModes)
                     },
                     onRetryWrong = ::restartWrong,
-                    onExit = onExit,
+                    onExit = ::exitQuiz,
                 )
             else -> {
                 // 逐题题型：混着出时每题可能不同
@@ -1339,6 +1364,9 @@ fun VikiQuizScreen(
                         } else {
                             wrongWords = (wrongWords + word).distinct()
                         }
+                        // 上报：这一题计入 answer_count / 有效时长 / 首答账本。
+                        // 小测只考已学过的词，isNew 恒 false（新卡的完成量小测不计）
+                        WordReport.onAnswer(ctx, isNew = false, isCorrect = ok, wordKey = word)
                         scope.launch {
                             withContext(Dispatchers.IO) {
                                 if (ok) {
@@ -1355,7 +1383,20 @@ fun VikiQuizScreen(
                                     }
                                 }
                                 // 小测也写调度：以前只动错题本标记，没学过的词听写对了等于答了白答
-                                VikiStudy.settleByWord(ctx, word, ok, produced = produced)
+                                val cardType = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
+                                // cardType > 0 = 复习卡（已学过）：和首页「今日完成」同一时刻记一笔，
+                                // 守护端的 done_review / review_count 才不会比孩子首页上的进度少
+                                if (cardType > 0) {
+                                    val book = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }?.bookCode
+                                    WordReport.onWordSettled(
+                                        ctx,
+                                        isNew = false,
+                                        ok = ok,
+                                        wordKey = word,
+                                        book = book,
+                                        unit = book?.let { code -> library.unitOfWord(code, word) },
+                                    )
+                                }
                             }
                         }
                         // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）
@@ -1407,7 +1448,7 @@ fun VikiQuizScreen(
                 onStay = { confirmQuit = false },
                 onQuit = {
                     confirmQuit = false
-                    onExit()
+                    exitQuiz()
                 },
             )
         }
@@ -1441,7 +1482,7 @@ fun VikiQuizScreen(
             },
             onQuit = {
                 idleDialog = false
-                onExit()
+                exitQuiz()
             },
             verb = "做",
         )

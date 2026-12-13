@@ -487,7 +487,7 @@ object VikiStudy {
         word: String,
         correct: Boolean,
         produced: Boolean = false,
-    ): Boolean =
+    ): Int =
         runCatching {
             val nids = VikiWeak.noteIdsOf(word)
             val answered =
@@ -507,11 +507,12 @@ object VikiStudy {
                     // 第二项是卡 type：0 = 新卡，其余都算复习词
                     target.second
                 }
-            if (answered < 0) return@runCatching false
+            if (answered < 0) return@runCatching -1
             if (answered != 0) markWordDone(ctx, word)
             if (!correct) {
                 if (produced) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
             }
-            true
-        }.getOrDefault(false)
+            // 返回卡 type：0 = 新卡（小测不算新词完成），其余 = 复习词（要记一笔完成）
+            answered
+        }.getOrDefault(-1)
 }

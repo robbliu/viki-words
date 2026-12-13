@@ -295,8 +295,11 @@ object WordReport {
                 .apply()
         }
         val usedSec = prefs.getLong(KEY_DAY_SEC, 0L)
+        val isQuiz = s.type == "quiz"
         // 2026-12-01：取消「每日 30 分钟」目标与计分封顶，只记录真实学习时长。
-        val cappedMs = s.durationMs
+        // 2026-12-13：小测（随手练一练）首页明写「不计时长」，所以 quiz 会话时长记 0、
+        // 也不累加进每天时长，否则首页「已学 X 分钟」和守护端 durationSec 都会被小测抬高。
+        val cappedMs = if (isQuiz) 0L else s.durationMs
         val totalSec = usedSec + cappedMs / 1000
         prefs
             .edit()
@@ -310,7 +313,6 @@ object WordReport {
         // 回炉补对不改变首答结论，所以不会洗成 100%。没有词级记录时退回旧的作答次数口径。
         val done = s.settledWords.values
         val firsts = s.firstAnswers.values
-        val isQuiz = s.type == "quiz"
         // 完成量只认「做完并结算」的词（与首页 revlog / 牌组剩余数同一时刻）；答过没做完的不算。
         // 没有词级记录的旧路径（AnkiDroid 自带复习页）没有词可数，退回旧的计数累加。
         val newWords =

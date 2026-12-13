@@ -469,6 +469,8 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 
 **今日目标 / 完成量（2026-12-13 新增 4 字段）**：`goal_*` 是首页那两个分母的当天快照（由 `VikiGoal.vikiGoalPlan` 写一份，报告层只读不重算，保证孩子看到的数与家长端一致）；`done_*` 是**含本场的绝对值快照**（不是"本场新增量"），只统计已完成的词，同一自然日同一词只算一次，一个词当天先当新词学又当复习考只计进 `done_new`。因此重发同一 `session_id` 时 `done_*` 不变，守护端直接覆盖当天最新值即可，不需要自己做加减。`done_*` 允许超过 `goal_*`（多学不截断）；跨 0 点后的首场 `done_*` 变小属正常换天。
 
+**小测会话（2026-12-13 落地）**：小测页（「随手练一练」）进题即建 `session_type=quiz` 会话，做完看结果页按 `normal` 结账，退出/被销毁按 `back` 结账。`duration_ms` 恒 0（首页对这条入口明写「不计时长」，不污染每日时长与「已学 X 分钟」）；`new_count` / `new_correct_words` 恒 0；`answer_count` / `first_answer_count` / `correct_count` / `review_count` / `review_correct_words` 照常记，`done_review` 同步上升。口径：小测只结账**已学过（非新卡）**的词（`VikiStudy.settleByWord` 返回卡 type > 0），答到新卡不记账也不计新词。
+
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 
 ### 9.4 鉴权：两种模式，优先同签名
