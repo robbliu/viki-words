@@ -2703,9 +2703,22 @@ internal fun QuizRunner(
                                         }
                                     } else {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            posSegments(option).mapNotNull { it.first }.forEach { chip ->
-                                                VikiPosChip(chip)
-                                                Spacer(Modifier.width(6.dp))
+                                            // 2026-12-14 真机：一个格子里并排两个同色黄徽标，
+                                            // 读起来像两个并列的同等标签、也占地方。
+                                            // 只把主词性做成黄徽标，剩下的词性降成灰小字跟在后面。
+                                            val chips = posSegments(option).mapNotNull { it.first }
+                                            if (chips.isNotEmpty()) {
+                                                VikiPosChip(chips.first())
+                                                if (chips.size > 1) {
+                                                    Spacer(Modifier.width(6.dp))
+                                                    Text(
+                                                        chips.drop(1).joinToString("、"),
+                                                        style = MaterialTheme.vikiType.t135,
+                                                        color = colors.textTertiary,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                }
                                             }
                                             Spacer(Modifier.weight(1f))
                                             if (marked) {

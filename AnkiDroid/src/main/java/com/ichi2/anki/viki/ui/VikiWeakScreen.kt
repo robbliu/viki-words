@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -145,27 +146,31 @@ fun VikiWeakScreen(
                 Spacer(Modifier.height(dims.cardGap))
 
                 val listShape = RoundedCornerShape(dims.cardCorner)
+                // 2026-12-14 真机：列表容器原来 fillMaxSize，只有 1 个词时也拉满整屏，
+                // 下面一大片白。改成白卡跟着内容长，最多长到剩下的高度（超出照样能滚）。
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    Box(
-                        modifier =
+                    Box(Modifier.fillMaxWidth().wrapContentHeight().padding(bottom = 5.dp)) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .matchParentSize()
+                                    .offset(y = 5.dp)
+                                    .clip(listShape)
+                                    .background(colors.shadowHard),
+                        )
+                        Column(
                             Modifier
-                                .fillMaxSize()
-                                .offset(y = 5.dp)
+                                .fillMaxWidth()
+                                .wrapContentHeight()
+                                .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
                                 .clip(listShape)
-                                .background(colors.shadowHard),
-                    )
-                    Column(
-                        Modifier
-                            .fillMaxSize()
-                            .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
-                            .clip(listShape)
-                            .background(colors.surface)
-                            .border(androidx.compose.foundation.BorderStroke(dims.border, colors.outline), listShape),
-                    ) {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 8.dp),
+                                .background(colors.surface)
+                                .border(androidx.compose.foundation.BorderStroke(dims.border, colors.outline), listShape),
                         ) {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxWidth(),
+                                contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 8.dp),
+                            ) {
                             itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
                                 WeakRow(
                                     entry = e,
@@ -188,6 +193,7 @@ fun VikiWeakScreen(
                             }
                             // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
                             item { Spacer(Modifier.height(24.dp)) }
+                            }
                         }
                     }
                 }

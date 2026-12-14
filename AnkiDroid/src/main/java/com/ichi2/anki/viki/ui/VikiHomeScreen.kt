@@ -89,28 +89,42 @@ fun VikiHomeScreen(
         },
     ) { padding, wide ->
         if (wide) {
-            Row(
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = d.screenEdge),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            // 2026-12-14 真机：横屏两栏内容只占上方一半，底下大片留白。
+            // 屏够高时两栏内容整体纵向居中（上下留白对半），屏不够高仍从顶部开始、可滚动。
+            val sa = rememberScrollState()
+            val sb = rememberScrollState()
+            androidx.compose.foundation.layout.BoxWithConstraints(
+                Modifier.fillMaxSize().padding(padding).padding(horizontal = d.screenEdge),
             ) {
-                Column(
-                    Modifier.weight(1.3f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(d.cardGap),
+                val roomy = maxHeight >= 520.dp
+                val arr =
+                    if (roomy) {
+                        Arrangement.spacedBy(d.cardGap, Alignment.CenterVertically)
+                    } else {
+                        Arrangement.spacedBy(d.cardGap)
+                    }
+                val scrollA = if (roomy) Modifier else Modifier.verticalScroll(sa)
+                val scrollB = if (roomy) Modifier else Modifier.verticalScroll(sb)
+                Row(
+                    Modifier.fillMaxSize(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    HomeLogo(stats = stats, compact = true)
-                    GoalCard(plan = plan, stats = stats, onStartStudy = onStartStudy)
-                    Spacer(Modifier.height(10.dp))
-                }
-                Column(
-                    Modifier.width(370.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(d.cardGap),
-                ) {
-                    WeekCard(stats = stats)
-                    EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz, weakCount = weakCount, onOpenWeak = onOpenWeak)
-                    Spacer(Modifier.height(10.dp))
+                    Column(
+                        Modifier.weight(1.3f).fillMaxHeight().then(scrollA),
+                        verticalArrangement = arr,
+                    ) {
+                        HomeLogo(stats = stats, compact = true)
+                        GoalCard(plan = plan, stats = stats, onStartStudy = onStartStudy)
+                        Spacer(Modifier.height(10.dp))
+                    }
+                    Column(
+                        Modifier.width(370.dp).fillMaxHeight().then(scrollB),
+                        verticalArrangement = arr,
+                    ) {
+                        WeekCard(stats = stats)
+                        EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz, weakCount = weakCount, onOpenWeak = onOpenWeak)
+                        Spacer(Modifier.height(10.dp))
+                    }
                 }
             }
         } else {
