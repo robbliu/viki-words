@@ -3727,8 +3727,8 @@
     {
      "id": "BS-7B-u1-recognise",
      "word": "recognise",
-     "ipa": "/'rekəgnaɪz/",
-     "ipa_us": "/'rekəɡnaɪz/",
+     "ipa": "/ˈrekəɡnaɪz/",
+     "ipa_us": "/ˈrekəɡnaɪz/",
      "pos": "v.",
      "cn": [
       "识别出，辨认出",
@@ -5092,7 +5092,7 @@
      "id": "BS-7B-u1-pool",
      "word": "pool",
      "ipa": "/puːl/",
-     "ipa_us": "/pu:l/",
+     "ipa_us": "/puːl/",
      "pos": "n.",
      "cn": [
       "泳池，水塘",
@@ -6534,7 +6534,7 @@
      "id": "BS-7B-u1-moscow",
      "word": "Moscow",
      "ipa": "/ˈmɔskəʊ/",
-     "ipa_us": "/'mɑskaʊ/",
+     "ipa_us": "/ˈmɑskaʊ/",
      "pos": "n.",
      "cn": [
       "莫斯科"
@@ -8801,8 +8801,8 @@
     {
      "id": "BS-7B-u1-paris",
      "word": "Paris",
-     "ipa": "/'pærɪs/",
-     "ipa_us": "/'pærɪs/",
+     "ipa": "/ˈpærɪs/",
+     "ipa_us": "/ˈpærɪs/",
      "pos": "n.",
      "cn": [
       "巴黎"
@@ -9711,7 +9711,7 @@
      "id": "BS-7B-u1-little by little",
      "word": "little by little",
      "ipa": "/ˈlɪtl baɪ ˈlɪtl/",
-     "ipa_us": "/'lɪtl baɪ 'lɪtl/",
+     "ipa_us": "/ˈlɪtl baɪ ˈlɪtl/",
      "pos": "phr.",
      "cn": [
       "一点点地，逐渐地"
@@ -9779,7 +9779,7 @@
     {
      "id": "BS-7B-u1-date back to",
      "word": "date back to",
-     "ipa": "/deit bæk tu:/",
+     "ipa": "/deit bæk tuː/",
      "ipa_us": "/det bæk tu/",
      "pos": "phr.",
      "cn": [
@@ -9904,8 +9904,8 @@
     {
      "id": "BS-7B-u1-edinburgh",
      "word": "Edinburgh",
-     "ipa": "/'edinbərə/",
-     "ipa_us": "/'edinbərə/",
+     "ipa": "/ˈedinbərə/",
+     "ipa_us": "/ˈedinbərə/",
      "pos": "n.",
      "cn": [
       "爱丁堡（英国城市）"
@@ -10093,7 +10093,7 @@
     {
      "id": "BS-7B-u1-wiltshire",
      "word": "Wiltshire",
-     "ipa": "/'wiltʃə/",
+     "ipa": "/ˈwiltʃə/",
      "ipa_us": "/ˈwɪltʃər/",
      "pos": "n.",
      "cn": [
@@ -10116,7 +10116,7 @@
     {
      "id": "BS-7B-u1-yakutsk",
      "word": "Yakutsk",
-     "ipa": "/jɑ:ˈkutsk/",
+     "ipa": "/jɑːˈkutsk/",
      "ipa_us": "/jəˈkutsk/",
      "pos": "n.",
      "cn": [
@@ -10352,8 +10352,8 @@
     {
      "id": "BS-7B-u1-stonehenge",
      "word": "Stonehenge",
-     "ipa": "/,stəun'hendʒ/",
-     "ipa_us": "/,stəun'hendʒ/",
+     "ipa": "/,stəunˈhendʒ/",
+     "ipa_us": "/,stəunˈhendʒ/",
      "pos": "n.",
      "cn": [
       "巨石阵"
@@ -10397,8 +10397,8 @@
     {
      "id": "BS-7B-u1-fast-food",
      "word": "fast-food",
-     "ipa": "/'fɑːst'fuːd/",
-     "ipa_us": "/'fɑːst'fuːd/",
+     "ipa": "/ˈfɑːstˈfuːd/",
+     "ipa_us": "/ˈfɑːstˈfuːd/",
      "pos": "n.",
      "cn": [
       "快餐",
@@ -10535,7 +10535,7 @@
     {
      "id": "BS-7B-u1-space capsule",
      "word": "space capsule",
-     "ipa": "/speis ˈkæpsju:l/",
+     "ipa": "/speis ˈkæpsjuːl/",
      "ipa_us": "/spes ˈkæpsul/",
      "pos": "n.",
      "cn": [
@@ -10694,7 +10694,7 @@
     {
      "id": "BS-7B-u1-all year round",
      "word": "all year round",
-     "ipa": "/ɔ:l jə: raund/",
+     "ipa": "/ɔːl jəː raund/",
      "ipa_us": "/ɔl jɪr raʊnd/",
      "pos": "phr.",
      "cn": [

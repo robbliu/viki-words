@@ -1173,8 +1173,8 @@
     {
      "id": "BS-8B-u1-refuse",
      "word": "refuse",
-     "ipa": "/rɪˈfju:z/, /ˈrefju:s/",
-     "ipa_us": "/rɪˈfju:z/, /ˈrefju:s/",
+     "ipa": "/rɪˈfjuːz/, /ˈrefjuːs/",
+     "ipa_us": "/rɪˈfjuːz/, /ˈrefjuːs/",
      "pos": "v.",
      "cn": [
       "拒绝",
@@ -2301,7 +2301,7 @@
      "id": "BS-8B-u1-produce",
      "word": "produce",
      "ipa": "/prəˈdjuːs/",
-     "ipa_us": "/prəˈdu:s/",
+     "ipa_us": "/prəˈduːs/",
      "pos": "v.",
      "cn": [
       "生产，制造",
@@ -4882,8 +4882,8 @@
     {
      "id": "BS-8B-u1-huge",
      "word": "huge",
-     "ipa": "/hju:dʒ/",
-     "ipa_us": "/hju:dʒ/",
+     "ipa": "/hjuːdʒ/",
+     "ipa_us": "/hjuːdʒ/",
      "pos": "adj.",
      "cn": [
       "巨大的",
@@ -5476,7 +5476,7 @@
      "id": "BS-8B-u1-turn off",
      "word": "turn off",
      "ipa": "/tɜːrn ɒf/",
-     "ipa_us": "/tɜːrn ɔ:f/",
+     "ipa_us": "/tɜːrn ɔːf/",
      "pos": "phr.",
      "cn": [
       "关掉（水、电、电视、收音机等）"
@@ -6941,7 +6941,7 @@
     {
      "id": "BS-8B-u1-organise",
      "word": "organise",
-     "ipa": "/'ɔːgənaɪz/",
+     "ipa": "/ˈɔːɡənaɪz/",
      "ipa_us": "/ˈɔːrɡənaɪz/",
      "pos": "v.",
      "cn": [

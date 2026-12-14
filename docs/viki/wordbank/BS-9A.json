@@ -2690,7 +2690,7 @@
     {
      "id": "BS-9A-u1-up-to-date",
      "word": "up-to-date",
-     "ipa": "/'ʌptə'deɪt/",
+     "ipa": "/ˈʌptəˈdeɪt/",
      "ipa_us": "/ˌʌp tə ˈdeɪt/",
      "pos": "adj.",
      "cn": [
@@ -3111,7 +3111,7 @@
     {
      "id": "BS-9A-u1-apologise",
      "word": "apologise",
-     "ipa": "/ə'pɒlədʒaɪz/",
+     "ipa": "/əˈpɒlədʒaɪz/",
      "ipa_us": "/əˈpɑːlədʒaɪz/",
      "pos": "vi.",
      "cn": [
@@ -3135,7 +3135,7 @@
     {
      "id": "BS-9A-u1-organisation",
      "word": "organisation",
-     "ipa": "/ˌɔːgənaɪ'zeɪʃən/",
+     "ipa": "/ˌɔːɡənaɪˈzeɪʃən/",
      "ipa_us": "/ˌɔːrɡənəˈzeɪʃn/",
      "pos": "n.",
      "cn": [
@@ -4084,7 +4084,7 @@
     {
      "id": "BS-9A-u1-flag",
      "word": "flag",
-     "ipa": "/flæg/",
+     "ipa": "/flæɡ/",
      "ipa_us": "/flæɡ/",
      "pos": "n.",
      "cn": [
@@ -5191,7 +5191,7 @@
     {
      "id": "BS-9A-u1-keep in touch",
      "word": "keep in touch",
-     "ipa": "/ki:p in tʌtʃ/",
+     "ipa": "/kiːp in tʌtʃ/",
      "ipa_us": "/kiːp in tʌtʃ/",
      "pos": "phr.",
      "cn": [
@@ -5402,8 +5402,8 @@
     {
      "id": "BS-9A-u1-posthouse",
      "word": "posthouse",
-     "ipa": "/'pəʊsthaʊs/",
-     "ipa_us": "/'poʊsthaʊs/",
+     "ipa": "/ˈpəʊsthaʊs/",
+     "ipa_us": "/ˈpoʊsthaʊs/",
      "pos": "n.",
      "cn": [
       "驿站",
@@ -5611,8 +5611,8 @@
     {
      "id": "BS-9A-u1-step-by-step",
      "word": "step-by-step",
-     "ipa": "/s'tepb'aɪst'ep/",
-     "ipa_us": "/s'tepb'aɪst'ep/",
+     "ipa": "/sˈtepbˈaɪstˈep/",
+     "ipa_us": "/sˈtepbˈaɪstˈep/",
      "pos": "adj.",
      "cn": [
       "按部就班的",
@@ -5635,8 +5635,8 @@
     {
      "id": "BS-9A-u1-non-official",
      "word": "non-official",
-     "ipa": "/'nɒnəf'ɪʃl/",
-     "ipa_us": "/'nɒnəf'ɪʃl/",
+     "ipa": "/ˈnɒnəfˈɪʃl/",
+     "ipa_us": "/ˈnɒnəfˈɪʃl/",
      "pos": "adj.",
      "cn": [
       "非正式的"
@@ -5842,7 +5842,7 @@
     {
      "id": "BS-9A-u1-milan",
      "word": "Milan",
-     "ipa": "/miˈlæn,miˈlɑ:n/",
+     "ipa": "/miˈlæn,miˈlɑːn/",
      "ipa_us": "/mɪˈlæn, -ˈlɑn/",
      "pos": "n.",
      "cn": [

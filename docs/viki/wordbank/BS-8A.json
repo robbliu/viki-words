@@ -1725,7 +1725,7 @@
      "id": "BS-8A-u1-search",
      "word": "search",
      "ipa": "/sɜːʧ/",
-     "ipa_us": "/sɜ:rtʃ/",
+     "ipa_us": "/sɜːrtʃ/",
      "pos": "v.",
      "cn": [
       "搜寻",
@@ -1752,8 +1752,8 @@
     {
      "id": "BS-8A-u1-refuse",
      "word": "refuse",
-     "ipa": "/rɪˈfju:z/, /ˈrefju:s/",
-     "ipa_us": "/rɪˈfju:z/, /ˈrefju:s/",
+     "ipa": "/rɪˈfjuːz/, /ˈrefjuːs/",
+     "ipa_us": "/rɪˈfjuːz/, /ˈrefjuːs/",
      "pos": "v.",
      "cn": [
       "拒绝",
@@ -3611,7 +3611,7 @@
      "id": "BS-8A-u1-quality",
      "word": "quality",
      "ipa": "/ˈkwɒləti/",
-     "ipa_us": "/ˈkwɑ:ləti/",
+     "ipa_us": "/ˈkwɑːləti/",
      "pos": "n.",
      "cn": [
       "质量",
@@ -8386,7 +8386,7 @@
      "id": "BS-8A-u1-india",
      "word": "India",
      "ipa": "/ˈɪndɪə/",
-     "ipa_us": "/'ɪndɪə/",
+     "ipa_us": "/ˈɪndɪə/",
      "pos": "n.",
      "cn": [
       "印度"
@@ -8436,7 +8436,7 @@
      "id": "BS-8A-u1-human being",
      "word": "human being",
      "ipa": "/ˈhjuːmən ˈbiːɪŋ/",
-     "ipa_us": "/ˈhju:mən ˈbiːɪŋ/",
+     "ipa_us": "/ˈhjuːmən ˈbiːɪŋ/",
      "pos": "phr.",
      "cn": [
       "人，人类"
@@ -8457,7 +8457,7 @@
     {
      "id": "BS-8A-u1-founding",
      "word": "founding",
-     "ipa": "/'faʊndɪŋ/",
+     "ipa": "/ˈfaʊndɪŋ/",
      "ipa_us": "/ˈfaʊndɪŋ/",
      "pos": "n.",
      "cn": [
@@ -8666,7 +8666,7 @@
     {
      "id": "BS-8A-u1-all over",
      "word": "all over",
-     "ipa": "/ɔ:l ˈəʊvə(r)/",
+     "ipa": "/ɔːl ˈəʊvə(r)/",
      "ipa_us": "/ɔːl ˈoʊvər/",
      "pos": "phr.",
      "cn": [
@@ -10867,7 +10867,7 @@
     {
      "id": "BS-8A-u1-mooncake",
      "word": "mooncake",
-     "ipa": "/'muːnkeɪk/",
+     "ipa": "/ˈmuːnkeɪk/",
      "ipa_us": "/ˈmuːn keik/",
      "pos": "n.",
      "cn": [
@@ -11020,7 +11020,7 @@
      "id": "BS-8A-u1-malaysia",
      "word": "Malaysia",
      "ipa": "/məˈleɪʒə/",
-     "ipa_us": "/mə'leɪʒə/",
+     "ipa_us": "/məˈleɪʒə/",
      "pos": "n.",
      "cn": [
       "马来西亚"
@@ -11227,7 +11227,7 @@
     {
      "id": "BS-8A-u1-realise",
      "word": "realise",
-     "ipa": "/'rɪəlaɪz/",
+     "ipa": "/ˈrɪəlaɪz/",
      "ipa_us": "/ˈriːəlaɪz/",
      "pos": "v.",
      "cn": [
@@ -11640,8 +11640,8 @@
     {
      "id": "BS-8A-u1-healthcare",
      "word": "healthcare",
-     "ipa": "/'helθkeə/",
-     "ipa_us": "/'helθkeə/",
+     "ipa": "/ˈhelθkeə/",
+     "ipa_us": "/ˈhelθkeə/",
      "pos": "n.",
      "cn": [
       "医疗保健"
@@ -11686,8 +11686,8 @@
     {
      "id": "BS-8A-u1-organised",
      "word": "organised",
-     "ipa": "/'ɔːɡənaɪzd/",
-     "ipa_us": "/'ɔːɡənaɪzd/",
+     "ipa": "/ˈɔːɡənaɪzd/",
+     "ipa_us": "/ˈɔːɡənaɪzd/",
      "pos": "adj.",
      "cn": [
       "有组织的，有条理的",
@@ -11756,8 +11756,8 @@
     {
      "id": "BS-8A-u1-symbolise",
      "word": "symbolise",
-     "ipa": "/'sɪmbəlaɪz/",
-     "ipa_us": "/'sɪmbəlaɪz/",
+     "ipa": "/ˈsɪmbəlaɪz/",
+     "ipa_us": "/ˈsɪmbəlaɪz/",
      "pos": "vt.",
      "cn": [
       "象征",
@@ -11896,8 +11896,8 @@
     {
      "id": "BS-8A-u1-ghana",
      "word": "Ghana",
-     "ipa": "/'ɡɑ:nə/",
-     "ipa_us": "/'ɡɑ:nə/",
+     "ipa": "/ˈɡɑːnə/",
+     "ipa_us": "/ˈɡɑːnə/",
      "pos": "n.",
      "cn": [
       "加纳（非洲国家）"
@@ -12474,7 +12474,7 @@
     {
      "id": "BS-8A-u1-folk art",
      "word": "folk art",
-     "ipa": "/fəuk ɑ:t/",
+     "ipa": "/fəuk ɑːt/",
      "ipa_us": "/fok ɑrt/",
      "pos": "phr.",
      "cn": [
@@ -12496,7 +12496,7 @@
     {
      "id": "BS-8A-u1-be born",
      "word": "be born",
-     "ipa": "/bi: bɔ:n/",
+     "ipa": "/biː bɔːn/",
      "ipa_us": "/bi bɔrn/",
      "pos": "phr.",
      "cn": [
@@ -12742,7 +12742,7 @@
     {
      "id": "BS-8A-u1-take part",
      "word": "take part",
-     "ipa": "/teik pɑ:t/",
+     "ipa": "/teik pɑːt/",
      "ipa_us": "/tek pɑrt/",
      "pos": "phr.",
      "cn": [
