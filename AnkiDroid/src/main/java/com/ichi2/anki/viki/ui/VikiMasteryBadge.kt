@@ -99,6 +99,12 @@ fun VikiMasteryRamp(
                         .background(masteryTone(level).fg()),
                 )
             }
+            // 2026-12-14 真机 P1：条子原来只按「已学」归一化，看过 8 个 / 全库 3626 也会把整条填满，
+            // 和下面「全库共 3626 个词」自相矛盾。这里把未学也当成一段未填色的权重，
+            // 条子长度就与全库同口径，8/3626 只会是一小截。
+            if (total > 0 && segments[0].second > 0) {
+                Spacer(Modifier.weight(segments[0].second.toFloat()).height(barHeight))
+            }
         }
         Spacer(Modifier.height(9.dp))
         // 2026-12-09 巡检 P0-3：条形只按「已学」归一化，但图例原来把「未学 3613」也列在同一行，

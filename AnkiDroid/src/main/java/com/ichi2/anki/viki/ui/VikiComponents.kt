@@ -599,10 +599,11 @@ fun VikiSearchField(
                 cursorBrush =
                     androidx.compose.ui.graphics
                         .SolidColor(c.primary),
+                // 2026-12-14 真机：输入框撑满 58dp 高度时，光标跟着拉满整块、末端还伸出框沿，
+                // 看上去是一滴橙色水滴落在输入框下面。改成只占一行高（由外层 Box 垂直居中）。
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight()
                         .focusRequester(focusRequester),
                 decorationBox = { inner ->
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
@@ -1336,6 +1337,85 @@ fun VikiIdleDialog(
         VikiDialogButton("继续", onContinue)
         Spacer(Modifier.height(10.dp))
         VikiDialogButton("退出", onQuit, primary = false)
+    }
+}
+
+/**
+ * 「还在学习吗？」页内浮层（2026-12-14 真机 P0）。
+ *
+ * 原来的 [VikiIdleDialog] 用 Dialog 独立窗口，真机上点「继续」无效、弹窗立刻回来（同屏点「退出」正常）。
+ * 页内浮层的触控与页面同一条通道，点「继续」既能关掉浮层，也会把空闲计时一起推到当下，
+ * 不会再出现「关掉又弹回来」。视觉沿用同一张白卡（26 圆角 + 米色厚底 + 双胶囊按钮）。
+ */
+@Composable
+fun VikiIdleOverlay(
+    onContinue: () -> Unit,
+    onQuit: () -> Unit,
+    idleSeconds: Long = VIKI_IDLE_TIMEOUT_MS / 1000,
+    verb: String = "学",
+) {
+    val c = MaterialTheme.vikiColors
+    val d = MaterialTheme.vikiDimens
+    val shape = RoundedCornerShape(26.dp)
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.45f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        // 遮罩吃掉落在页面上的触控（点遮罩不可关，也不许穿透到底下的按钮）。
+        // 不能用 pointerInput 在 Main 阶段 consume：父节点 consume 会让按钮自己的
+        // tap 检测判定成「取消」，实测两个按钮都点不动。改为垫一层吃点击的透明板，
+        // 卡片在它之后绘制/命中，按钮优先级更高。
+        Box(
+            Modifier
+                .matchParentSize()
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {},
+                ),
+        )
+        androidx.compose.foundation.layout.BoxWithConstraints(
+            Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            val w = maxWidth * 0.82f
+            Box(Modifier.width(w).padding(bottom = d.shadowOffset)) {
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .offset(y = d.shadowOffset)
+                        .clip(shape)
+                        .background(c.shadowHard),
+                )
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .shadow(16.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+                        .clip(shape)
+                        .background(c.surface)
+                        .border(BorderStroke(d.borderThin, c.outline), shape)
+                        .padding(horizontal = 22.dp, vertical = 22.dp),
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("还在学习吗？", style = MaterialTheme.vikiType.t20, color = c.textPrimary)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "已经有 $idleSeconds 秒没动了。接着${verb}就点「继续」，不想${verb}了就点「退出」。",
+                            style = MaterialTheme.vikiType.t16,
+                            color = c.textSecondary,
+                            textAlign = TextAlign.Center,
+                        )
+                        Spacer(Modifier.height(18.dp))
+                        VikiDialogButton("继续", onContinue)
+                        Spacer(Modifier.height(10.dp))
+                        VikiDialogButton("退出", onQuit, primary = false)
+                    }
+                }
+            }
+        }
     }
 }
 

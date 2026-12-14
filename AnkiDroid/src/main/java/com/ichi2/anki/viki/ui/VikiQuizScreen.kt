@@ -1438,9 +1438,10 @@ fun VikiQuizScreen(
                 .then(idleTracker.modifier)
                 // 小测没有 Scaffold，必须自己让开状态栏与手势条，否则进度条会跑到状态栏后面
                 .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(horizontal = dims.screenEdge),
+                .navigationBarsPadding(),
     ) {
+        // 内容区自己让出左右边距，浮层（空闲提示）才能铺满整屏
+        Box(Modifier.fillMaxSize().padding(horizontal = dims.screenEdge)) {
         val lb = lookBack
         when {
             mode == null ->
@@ -1449,6 +1450,9 @@ fun VikiQuizScreen(
                     hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
                     scope = quizScope,
                     onScope = { quizScope = it },
+                    // 2026-12-14 真机：词书已经导入 21 本，只是这个范围还没学过词，
+                    // 却提示「词书还没导入」，孩子以为要重新导入。按有无词书分开说。
+                    noBooks = library == null || library.books.isEmpty(),
                     wordbooks = wordbooks,
                     scopeBookId = scopeBookId,
                     onScopeBook = { scopeBookId = it },
@@ -1632,21 +1636,24 @@ fun VikiQuizScreen(
                 Text("「$word」学会啦", style = MaterialTheme.vikiType.t16, color = Color.White)
             }
         }
-    }
+        }
 
-    // 空闲浮层：接着做或退出（小测不计时长，pause/resume 对没有会话的情况是空操作）
-    if (idleDialog) {
-        VikiIdleDialog(
-            onContinue = {
-                idleDialog = false
-                WordReport.resume()
-            },
-            onQuit = {
-                idleDialog = false
-                exitQuiz()
-            },
-            verb = "做",
-        )
+        // 空闲浮层：接着做或退出（小测不计时长，pause/resume 对没有会话的情况是空操作）
+        // 2026-12-14：改成页内浮层，并把空闲计时推到当下，避免关掉又立刻弹回来
+        if (idleDialog) {
+            VikiIdleOverlay(
+                onContinue = {
+                    idleTracker.bump()
+                    idleDialog = false
+                    WordReport.resume()
+                },
+                onQuit = {
+                    idleDialog = false
+                    exitQuiz()
+                },
+                verb = "做",
+            )
+        }
     }
 }
 
@@ -1654,6 +1661,8 @@ fun VikiQuizScreen(
 private fun QuizChooser(
     poolSize: Int,
     hasPlan: Boolean,
+    /** 一本词书都没有：只有这种情形才说「词书还没导入」 */
+    noBooks: Boolean = false,
     scope: QuizScope,
     onScope: (QuizScope) -> Unit,
     wordbooks: List<Wordbook>,
@@ -1775,15 +1784,16 @@ private fun QuizChooser(
             } else {
                 Text(
                     // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
-                    when (scope) {
-                        QuizScope.WORDBOOK ->
+                    when {
+                        scope == QuizScope.WORDBOOK ->
                             when {
                                 wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
                                 scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
                                 else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
                             }
-                        QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
-                        else -> "词书还没导入，先去词书页看看"
+                        scope == QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
+                        noBooks -> "词书还没导入，先去词书页看看"
+                        else -> "这个范围还没学过词：先去学几个，或者换个范围再试"
                     },
                     style = MaterialTheme.vikiType.t135,
                     color = colors.textSecondary,

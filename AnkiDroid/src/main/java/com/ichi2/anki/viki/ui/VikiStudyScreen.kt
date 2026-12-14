@@ -288,11 +288,10 @@ fun VikiStudyScreen(
                 .background(colors.background)
                 .then(idleTracker.modifier)
                 .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(horizontal = dims.screenEdge),
+                .navigationBarsPadding(),
     ) {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(horizontal = dims.screenEdge),
             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
         ) {
             Spacer(Modifier.height(dims.space12))
@@ -683,6 +682,22 @@ fun VikiStudyScreen(
                 }
             }
         }
+
+        // 空闲浮层：2026-12-14 改成页内浮层（原来 Dialog 独立窗口点「继续」无效）。
+        // 关浮层的同时把空闲计时推到当下，否则 500ms 后又被判空闲、浮层立刻回来。
+        if (idleDialog) {
+            VikiIdleOverlay(
+                onContinue = {
+                    idleTracker.bump()
+                    idleDialog = false
+                    WordReport.resume()
+                },
+                onQuit = {
+                    idleDialog = false
+                    exitStudy()
+                },
+            )
+        }
     }
 
     // 系统返回键：与左上 ✕ 一样先问一句，不静默退出（只认变化，旧计数不能当成一次按键）
@@ -714,20 +729,6 @@ fun VikiStudyScreen(
             onStay = { confirmExit = false },
             onQuit = {
                 confirmExit = false
-                exitStudy()
-            },
-        )
-    }
-
-    // 空闲浮层：暂停中退出 → 只结算弹层之前的时间，然后回到进来的那一页
-    if (idleDialog) {
-        VikiIdleDialog(
-            onContinue = {
-                idleDialog = false
-                WordReport.resume()
-            },
-            onQuit = {
-                idleDialog = false
                 exitStudy()
             },
         )
@@ -1268,7 +1269,9 @@ private fun LearnPanelV15(
                                     }
                                 }
                             }
-                            if (revealed) {
+                            // 横屏这一行不画：右栏「这一组」卡上已经有「还剩 N 个词」，
+                            // 留着会贴在卡底把最后一张例句配图压住（2026-12-14 真机 P1）
+                            if (revealed && !wide) {
                                 Text(
                                     "这一组还剩 $remainingInBatch 个词 · 记住了就点下面按钮",
                                     style = MaterialTheme.vikiType.t16,
