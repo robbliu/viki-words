@@ -419,8 +419,10 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
 
 - 中文一律走系统中文 TTS（`VikiSpeaker` 按含汉字自动路由），英文走内置神经音频 → 系统英文 TTS。
 - 选项喇叭：中文选项 44dp 圆钮内嵌卡片右侧；英文选项不读。
-- **英文干扰项也要形近（2026-12-14 举一反三，与音节干扰同一条原则）**：旧 `englishDistractors` 只看「长度差 ≤6」，长词等于不设限，常混进 `apple / bus / egg` 这种一眼排除的项。现行：层内先按长度差收紧到 `max(2, 目标词长/2)`，再按 `shapeScore`（长度差 ×2、同首字母 −3、共同前缀每字母 −1，越小越像）排序取用；层序仍是 同册同词性 → 同册 → 同词性 → 全库。真机示例：`different`（形容词）的干扰项为 `difference / different / difficult / differently`。
-  - 已知副作用（待用户拍板）：形近到同词族（`difference` / `differently` 与 `different` 同根不同词性）可能偏难，靠题面「形容词」标签可排除；若判过难，加一条「优先不同词性、同词族降权」即可，不动层序。
+- **英文干扰项也要形近（2026-12-14 举一反三，与音节干扰同一条原则）**：旧 `englishDistractors` 只看「长度差 ≤6」，长词等于不设限，常混进 `apple / bus / egg` 这种一眼排除的项。现行：层内先按长度差收紧到 `max(2, 目标词长/2)`，再按 `shapeScore`（长度差 ×2、同首字母 −3、共同前缀每字母 −1，越小越像）排序取用；层序仍是 同册同词性 → 同册 → 同词性 → 全库。真机示例（旧版）：`different`（形容词）的干扰项为 `difference / different / difficult / differently`。
+  - **同词干只差后缀的选项降权（2026-12-14 用户定，与上一条同源）**：上例两个「different 换个后缀」选项让题目靠题面词性标签即可秒排，属于无效干扰。现行加 `stemOf(word)`（剥 `-ness/-ment/-tion/-ance/-ence/-ity/-ive/-ous/-ent/-ant/-ing/-est/-er/-ed/-ly/-al/-ic/-ful/-less/-y`，剩余 ≥4 字母才剥）与 `tooCloseToTarget(target, other)`（词干相同且长度 ≥4 才算同族），在 `take()` 与兜底 `relaxed` 的排序键上各加 `+40`：**同族压到本层末尾，但仍可被选中，不剔除**。
+  - **判据边界**：`different → diff`、`difference → diff`、`differently → diff`（同族，降权）；`difficult` 后缀表无匹配不剥离，词干仍是 `difficult`（同源不同义，保留在正常位次）。这条规则解决的是「一眼看后缀就排除」的假难，不是把同源词赶尽杀绝。
+  - 真机验证（viki-1214-1102）：同一个 `different` 现为止出 `different / difficult / disappear / direction`——两个换后缀的同族已消失，`difficult` 保留。
 - 音节块小喇叭 36dp，靠整行热区够 48dp。
 - **自动读判据一条**：题面写了什么就读什么，题面把答案写出来的不读（看图、例句不读）。设置里「自动发音」关掉只关自动，点喇叭照样出声。
 

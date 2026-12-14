@@ -814,6 +814,35 @@ internal suspend fun buildStudyQuizPlan(
  * 层次：同册同词性 → 同册 → 同词性 → 全池+全库。长度差收紧到 max(2, len/2)（different=8 → ±4），
  * 凑不够才放宽。
  */
+private fun stemOf(word: String): String {
+    val sufs = arrayOf(
+        "liness", "ness", "ment", "tion", "sion", "ance", "ence", "ity", "ive", "ous",
+        "ent", "ant", "ing", "est", "er", "ed", "ly", "al", "ic", "ful", "less", "y",
+    )
+    var t = word.lowercase()
+    while (true) {
+        var hit = false
+        for (suf in sufs) {
+            if (t.length - suf.length >= 4 && t.endsWith(suf)) {
+                t = t.dropLast(suf.length)
+                hit = true
+                break
+            }
+        }
+        if (!hit) return t
+    }
+}
+
+/**
+ * 同一词干、只差后缀（different / difference / differently）才算同族；
+ * 同源不同义的（difficult vs different）不算——它是好干扰项，要留着。
+ */
+private fun tooCloseToTarget(target: String, other: String): Boolean {
+    val a = stemOf(target)
+    val b = stemOf(other)
+    return a == b && a.length >= 4
+}
+
 private fun englishDistractors(
     w: VikiWord,
     pool: List<VikiWord>,
@@ -839,12 +868,13 @@ private fun englishDistractors(
         return score - common
     }
 
-    /** 同层内：先筛长度差，再按形近度取，同分之间随机（每次出题不完全一样） */
+    /** 同层内：先筛长度差，再按形近度取，同分之间随机（每次出题不完全一样）
+     *  同词干只差后缀的（different↔difference/differently）加 40 分压到最后，不剔除 */
     fun take(list: List<VikiWord>, limit: Int): List<String> =
         list
             .filter { isCandidate(it) && kotlin.math.abs(it.word.length - w.word.length) <= maxGap }
             .shuffled()
-            .sortedBy { shapeScore(it.word) }
+            .sortedBy { shapeScore(it.word) + if (tooCloseToTarget(target, it.word)) 40 else 0 }
             .map { it.word }
             .distinct()
             .take(limit)
@@ -868,7 +898,7 @@ private fun englishDistractors(
         (pool + fallback)
             .filter { isCandidate(it) }
             .shuffled()
-            .sortedBy { shapeScore(it.word) }
+            .sortedBy { shapeScore(it.word) + if (tooCloseToTarget(target, it.word)) 40 else 0 }
             .map { it.word }
             .distinct()
             .filter { it !in picked }
