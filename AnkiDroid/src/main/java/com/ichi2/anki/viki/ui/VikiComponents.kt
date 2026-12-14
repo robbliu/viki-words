@@ -1478,6 +1478,9 @@ fun VikiQuitConfirmDialog(
     title: String = "还没做完，要走吗？",
     stayLabel: String = "继续",
     quitLabel: String = "退出",
+    /** 可选第三个动作：小测用来「回到选型页换题型」，不传就不显示这一档 */
+    extraLabel: String? = null,
+    onExtra: (() -> Unit)? = null,
 ) {
     val c = MaterialTheme.vikiColors
     VikiDialogCard(onDismissRequest = onStay, widthFraction = 0.82f, alignStart = true) {
@@ -1490,6 +1493,10 @@ fun VikiQuitConfirmDialog(
         )
         Spacer(Modifier.height(20.dp))
         VikiDialogButton(stayLabel, onClick = onStay)
+        if (extraLabel != null && onExtra != null) {
+            Spacer(Modifier.height(10.dp))
+            VikiDialogButton(extraLabel, primary = false, onClick = onExtra)
+        }
         Spacer(Modifier.height(10.dp))
         VikiDialogButton(quitLabel, primary = false, onClick = onQuit)
     }

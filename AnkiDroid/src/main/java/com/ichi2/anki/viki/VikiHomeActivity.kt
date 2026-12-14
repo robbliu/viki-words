@@ -97,6 +97,14 @@ class VikiHomeActivity : AnkiActivity() {
     /** 词书详情页（某册词表 + 本册内搜索）：非 null 时盖在词库页之上 */
     private val bookWords = mutableStateOf<VikiBook?>(null)
 
+    // ---- 回来时退回哪一页（只记一层，2026-12-14 用户反馈）----
+    // 从「错题本 / 我的词本 / 某册词表」进学习或小测时，先把来源记下来：退出时回到这一个来源页，
+    // 而不是一路弹回底部 tab（旧行为：进小测前把 openBookId / wordbooksOpen / weakOpen 全清掉，
+    // 退出就落到词书 tab，用户想「回上一步换题型」都做不到）。
+    private val backToWeak = mutableStateOf(false)
+    private val backToBookId = mutableStateOf<String?>(null)
+    private val backToBookWords = mutableStateOf<VikiBook?>(null)
+
     /** 词书页「我的词本」当前选中的那一本（持久化在 prefs 的 last 键里） */
     private val currentBookId = mutableStateOf<String?>(null)
 
@@ -198,6 +206,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     // 和首页「开始学习」同一套逻辑，只是把范围限定在这批错题
                                     studyScope.value = words.map { it.lowercase() }.toSet()
                                     studyScopeLabel.value = "错题本"
+                                    markOriginFromWeak()
                                     weakOpen.value = false
                                     studyOpen.value = true
                                 },
@@ -208,6 +217,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     drillMode.value = null
                                     quizStartScope.value = QuizScope.WEAK
                                     quizStartBookId.value = null
+                                    markOriginFromWeak()
                                     weakOpen.value = false
                                     quizOpen.value = true
                                 },
@@ -222,6 +232,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     // 和首页同一套会话，只是把范围限定成这一册
                                     studyScope.value = words.map { it.lowercase() }.toSet()
                                     studyScopeLabel.value = book.title
+                                    markOriginFromBookWords(book)
                                     bookWords.value = null
                                     studyOpen.value = true
                                 },
@@ -238,6 +249,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 onStartStudy = { words ->
                                     studyScope.value = words.map { it.lowercase() }.toSet()
                                     studyScopeLabel.value = wordbooks.value.firstOrNull { it.id == bookId }?.name ?: "我的词本"
+                                    markOriginFromWordbook(bookId)
                                     openBookId.value = null
                                     studyOpen.value = true
                                 },
@@ -247,6 +259,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     // 范围胶囊默认选中「我的词本」并点名这一本（2026-12-09 用户定）
                                     quizStartScope.value = QuizScope.WORDBOOK
                                     quizStartBookId.value = bookId
+                                    markOriginFromWordbook(bookId)
                                     openBookId.value = null
                                     // 2026-12-09 修：wordbooksOpen 不关掉的话，下面 when 先命中
                                     // 词本列表分支，小测页根本出不来（点「选择题型再练」弹回列表）
@@ -354,7 +367,10 @@ class VikiHomeActivity : AnkiActivity() {
                                         onOpenDecks = { tab.value = VikiTab.DECKS },
                                         onOpenReport = { tab.value = VikiTab.REPORT },
                                         onOpenSettings = ::openSettings,
-                                        onOpenQuiz = { quizOpen.value = true },
+                                        onOpenQuiz = {
+                                            clearOrigin()
+                                            quizOpen.value = true
+                                        },
                                         weakCount = weakCount.value,
                                         onOpenWeak = { weakOpen.value = true },
                                         newBadges = newBadges.value,
@@ -425,6 +441,7 @@ class VikiHomeActivity : AnkiActivity() {
         studyOpen.value = false
         studyScope.value = null
         studyScopeLabel.value = null
+        restoreOrigin()
         refreshStats()
         refreshLibrary()
         refreshWeakCount()
@@ -437,8 +454,45 @@ class VikiHomeActivity : AnkiActivity() {
         drillMode.value = null
         quizStartScope.value = null
         quizStartBookId.value = null
+        restoreOrigin()
         refreshStats()
         refreshLibrary()
+    }
+
+    // ---- 来源记忆（只一层）-----------------------------------------------
+    /** 首页自己进来的：退出就回首页/当前 tab，不退回任何临时页 */
+    private fun clearOrigin() {
+        backToWeak.value = false
+        backToBookId.value = null
+        backToBookWords.value = null
+    }
+
+    private fun markOriginFromWeak() {
+        clearOrigin()
+        backToWeak.value = true
+    }
+
+    private fun markOriginFromWordbook(bookId: String) {
+        clearOrigin()
+        backToBookId.value = bookId
+    }
+
+    private fun markOriginFromBookWords(book: VikiBook) {
+        clearOrigin()
+        backToBookWords.value = book
+    }
+
+    /** 退出学习/小测时把来源页放回来：错题本 > 某册词表 > 我的词本详情，只命中一个 */
+    private fun restoreOrigin() {
+        val weak = backToWeak.value
+        val bookId = backToBookId.value
+        val book = backToBookWords.value
+        clearOrigin()
+        when {
+            weak -> weakOpen.value = true
+            book != null -> bookWords.value = book
+            bookId != null -> openBookId.value = bookId
+        }
     }
 
     override fun onResume() {
@@ -550,6 +604,7 @@ class VikiHomeActivity : AnkiActivity() {
                 return@launch
             }
             studyMode.value = mode
+            clearOrigin()
             studyOpen.value = true
         }
     }

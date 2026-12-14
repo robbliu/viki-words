@@ -431,17 +431,77 @@ private fun syllableBank(syllables: Map<String, String>): List<String> =
 
 /**
  * 候选音节 = 正确块 + 混淆块，打乱。
- * 混淆块优先挑长度相近的（让块宽接近，不靠长度猜），不够 3 个就不再凑。
+ *
+ * 2026-12-14 用户反馈「混淆度太低」：以前混淆块是从**别的词**的音节池里挑的，只对齐长度，
+ * 首字母常常不同——different 拆成 dif-fer-ent，正确首块 `dif` 是场上唯一以 d 开头的块，
+ * 孩子不听音也知道该先点它。改成优先用**形近改写**：保持首字母与长度，只动元音
+ * （dif → daf/def/dof，differ → deffir 这种把 i、e 互换的），逼孩子真按读音判断。
+ * 形近项不够再用全库同长块兜底。
  */
 private fun buildSyllableChoices(
     blocks: List<String>,
     bank: List<String>,
 ): List<String> {
-    val lower = blocks.map { it.lowercase() }.toSet()
-    val sameLen = bank.filter { it.lowercase() !in lower && it.length in blocks.map { b -> b.length }.toSet() }
-    val others = bank.filter { it.lowercase() !in lower && it !in sameLen }
-    val extra = (sameLen.shuffled() + others.shuffled()).distinct().take(3)
-    return (blocks + extra).shuffled()
+    val correct = blocks.map { it.lowercase() }.toSet()
+    fun ok(s: String) = s.isNotEmpty() && s.lowercase() !in correct
+    val fromFirst = lookAlikeVariants(blocks.firstOrNull().orEmpty()).filter(::ok)
+    val fromOther = blocks.drop(1).flatMap { b -> lookAlikeVariants(b).filter(::ok) }
+    val blockLens = blocks.map { it.length }.toSet()
+    val bankSame = bank.filter { ok(it) && it.length in blockLens }
+    val bankAny = bank.filter(::ok)
+    val picks = mutableListOf<String>()
+    fun fill(list: List<String>, limit: Int) {
+        for (s in list.shuffled()) {
+            if (picks.size >= limit) return
+            if (picks.none { it.equals(s, ignoreCase = true) }) picks += s
+        }
+    }
+    // 首块先来一个形近项：让「首字母是谁」不再是送分信息
+    fill(fromFirst, 1)
+    fill(fromOther, 2)
+    if (picks.size < 1) fill(bankSame, 1)
+    if (picks.size < 3) fill(fromFirst, 3)
+    if (picks.size < 3) fill(bankSame, 3)
+    if (picks.size < 3) fill(bankAny, 3)
+    return (blocks + picks).shuffled()
+}
+
+/**
+ * 形近改写：长度与首字母不变，只替换 / 互换元音。
+ * different → dif 的候选 daf / def / dof；differ → deffir（i、e 互换）。
+ * 没有元音的块（str、ght）返回空，交给全库同长块兜底。
+ */
+private fun lookAlikeVariants(block: String): List<String> {
+    val lower = block.lowercase()
+    if (lower.isEmpty()) return emptyList()
+    val vowels = lower.indices.filter { lower[it] in "aeiou" }
+    if (vowels.isEmpty()) return emptyList()
+    val out = mutableListOf<String>()
+    for (i in vowels) {
+        for (v in "aeiou") {
+            if (v == lower[i]) continue
+            out += StringBuilder(lower).setCharAt(i, v).toString()
+        }
+    }
+    // 两个元音互换位置：differ → deffir、banana → benena 这类「看着像但读不对」的干扰
+    if (vowels.size >= 2) {
+        for (a in vowels.indices) {
+            for (b in a + 1 until vowels.size) {
+                val i = vowels[a]
+                val j = vowels[b]
+                val ca = lower[i]
+                val cb = lower[j]
+                if (ca == cb) continue
+                out +=
+                    StringBuilder(lower)
+                        .apply {
+                            setCharAt(i, cb)
+                            setCharAt(j, ca)
+                        }.toString()
+            }
+        }
+    }
+    return out.distinct().filter { it != lower }
 }
 
 /** 学习会话一次要用的三张表：音节 / 配图 / 例句 */
@@ -1259,6 +1319,26 @@ fun VikiQuizScreen(
         }
     }
 
+    /**
+     * 回到小测选型页换题型（2026-12-14 用户反馈：做到一半想换题型，只能一路退到词书 tab）。
+     * 先给这一场结账（`exit_reason=back`），再把出题状态清回「还没出题」，题型勾选保留。
+     * 只对「先看到选型页再开始」的入口给这一档；错题本「拼一拼」直接带题型进来的不再往回弹。
+     */
+    fun backToChooser() {
+        WordReport.end(ctx, "back")
+        confirmQuit = false
+        lookBack = null
+        finished = false
+        questions = emptyList()
+        itemModes = emptyList()
+        index = 0
+        correct = 0
+        wrongWords = emptyList()
+        retriedWords = emptySet()
+        building = false
+        mode = null
+    }
+
     // 空闲守护：30 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
     val idleTracker = rememberVikiIdleTracker()
     var idleDialog by remember { mutableStateOf(false) }
@@ -1445,6 +1525,8 @@ fun VikiQuizScreen(
                 title = "还没做完，要走吗？",
                 body = if (index > 0) "已经做了 $index 题，走了这次成绩就不算。" else "走了这次就不算了。",
                 stayLabel = "继续",
+                extraLabel = if (startMode == null) "换题型" else null,
+                onExtra = { backToChooser() },
                 onStay = { confirmQuit = false },
                 onQuit = {
                     confirmQuit = false

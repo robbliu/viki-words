@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -452,6 +453,7 @@ fun VikiWordbookDetailScreen(
                                 entry = e,
                                 bookTitle = library?.bookTitle(e.bookCode).orEmpty(),
                                 imported = e.bookCode in importedCodes || library == null,
+                                selected = e.word in selected,
                                 ipa = library?.entryOf(e.word)?.ipa.orEmpty(),
                                 onToggle = {
                                     touched = true
@@ -568,6 +570,7 @@ private fun WordRow(
     entry: WordbookEntry,
     bookTitle: String,
     imported: Boolean,
+    selected: Boolean,
     ipa: String = "",
     onToggle: () -> Unit,
     onRemove: () -> Unit,
@@ -575,74 +578,96 @@ private fun WordRow(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val chipShape = RoundedCornerShape(8.dp)
-    Row(
+    // 选中态与「错题本」完全同一套（2026-12-14 用户反馈：这一页点了行选了词，但看不出选没选）：
+    // 左侧 6dp 橙条 + 整行浅橙底，右侧不放勾（勾会被读成「已掌握」）。
+    Box(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(onClick = onToggle)
-                .padding(horizontal = 4.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+                .background(if (selected) colors.highlight else Color.Transparent)
+                .clickable(onClick = onToggle),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            // 第一行：单词 + 音标（v15）
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    entry.word,
-                    style = MaterialTheme.vikiType.t20,
-                    color = colors.textPrimary,
-                    modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
-                )
-                if (ipa.isNotBlank()) {
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        ipa,
-                        style = MaterialTheme.vikiType.t135,
-                        color = colors.textTertiary,
-                        maxLines = 1,
-                        modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
-                    )
-                }
-            }
-            Spacer(Modifier.height(3.dp))
-            Text(
-                listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                style = MaterialTheme.vikiType.t135,
-                color = colors.textSecondary,
-            )
-            if (bookTitle.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
+        if (selected) {
+            // 同 WeakRow 的坑：外层是 wrap-content，橙条必须先进一层 matchParentSize 的 Box 才有高度
+            Box(Modifier.matchParentSize()) {
                 Box(
-                    modifier =
-                        Modifier
-                            .clip(chipShape)
-                            .background(if (imported) Color(0xFFE9F1FC) else colors.yellowBg)
-                            .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        if (imported) bookTitle else "$bookTitle · 未导入",
-                        style = MaterialTheme.vikiType.t12,
-                        color = if (imported) Color(0xFF3F6FA8) else colors.yellowDark,
-                        maxLines = 1,
-                    )
-                }
+                    Modifier
+                        .align(Alignment.CenterStart)
+                        .width(6.dp)
+                        .fillMaxHeight(0.72f)
+                        .clip(RoundedCornerShape(99.dp))
+                        .background(colors.primary),
+                )
             }
         }
-        // 右侧：圆 ✕ 移除（触控 56dp，视觉圆 34dp）
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(56.dp).clickable(onClick = onRemove),
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            Column(modifier = Modifier.weight(1f)) {
+                // 第一行：单词 + 音标（v15）
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        entry.word,
+                        style = MaterialTheme.vikiType.t20,
+                        color = colors.textPrimary,
+                        modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
+                    )
+                    if (ipa.isNotBlank()) {
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            ipa,
+                            style = MaterialTheme.vikiType.t135,
+                            color = colors.textTertiary,
+                            maxLines = 1,
+                            modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
+                        )
+                    }
+                }
+                Spacer(Modifier.height(3.dp))
+                Text(
+                    listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
+                    style = MaterialTheme.vikiType.t135,
+                    color = colors.textSecondary,
+                )
+                if (bookTitle.isNotBlank()) {
+                    Spacer(Modifier.height(6.dp))
+                    Box(
+                        modifier =
+                            Modifier
+                                .clip(chipShape)
+                                .background(if (imported) Color(0xFFE9F1FC) else colors.yellowBg)
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            if (imported) bookTitle else "$bookTitle · 未导入",
+                            style = MaterialTheme.vikiType.t12,
+                            color = if (imported) Color(0xFF3F6FA8) else colors.yellowDark,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+            // 右侧：圆 ✕ 移除（触控 56dp，视觉圆 34dp）
             Box(
                 contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(34.dp)
-                        .clip(CircleShape)
-                        .background(colors.surface)
-                        .border(BorderStroke(1.2.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape),
+                modifier = Modifier.size(56.dp).clickable(onClick = onRemove),
             ) {
-                Icon(VikiIcons.close, contentDescription = "移出", tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(colors.surface)
+                            .border(BorderStroke(1.2.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape),
+                ) {
+                    Icon(VikiIcons.close, contentDescription = "移出", tint = colors.textTertiary, modifier = Modifier.size(16.dp))
+                }
             }
         }
     }
