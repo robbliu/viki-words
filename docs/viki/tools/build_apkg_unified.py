@@ -44,6 +44,8 @@ def main() -> int:
     ap.add_argument("--templates", default=str(DEFAULT_TP))
     ap.add_argument("--out", default=str(ROOT / "dist"))
     ap.add_argument("--name", default="VikiWords-全库-一份.apkg")
+    ap.add_argument("--only-codes", default="", help="只打这些册（逗号分隔），空=全部")
+    ap.add_argument("--no-base", action="store_true", help="不打基础词 155 册")
     ap.add_argument(
         "--word-image-dirs",
         default=str(ROOT / "wordbank/genimg")
@@ -233,7 +235,10 @@ def main() -> int:
             due=pos,
         )
 
+    only = {c.strip() for c in args.only_codes.split(",") if c.strip()}
     for book in lib["books"]:
+        if only and book["code"] not in only:
+            continue
         idxs = book.get("entries") or []
         if not idxs:
             print(f"{book['code']:18s} 空册，跳过")
@@ -260,7 +265,7 @@ def main() -> int:
 
     # 基础词（155）另立一册，别和教材混
     base_path = ROOT.parents[1] / "AnkiDroid/src/main/assets/base_words.json"
-    if base_path.exists():
+    if base_path.exists() and not args.no_base:
         base = json.loads(base_path.read_text(encoding="utf-8"))
         deck = genanki.Deck(genanki_dummy_id("BASE"), "Viki Words::基础词::小学高频")
         n = 0
