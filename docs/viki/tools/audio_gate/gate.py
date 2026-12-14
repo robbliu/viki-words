@@ -118,6 +118,13 @@ def render_md(results, root, args) -> str:
             lines.append("- `" + json.dumps(it, ensure_ascii=False) + "`")
         if len(items) > 80:
             lines.append(f"- …其余 {len(items) - 80} 条见 gate_result.json")
+    for r in results:
+        ex = r.get("exempt") or []
+        if not ex:
+            continue
+        lines += ["", f"## {r['level']} 已豁免（{len(ex)} 项）", ""]
+        for it in ex[:80]:
+            lines.append("- `" + json.dumps(it, ensure_ascii=False) + "`")
     risk = (results and [r for r in results if r["level"] == "L1"][:1])
     if risk:
         rs = (risk[0].get("meta") or {}).get("risk_sentences") or []

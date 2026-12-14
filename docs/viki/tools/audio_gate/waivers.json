@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "note": "豁免台账（SPEC §5 纪律 4）：口头豁免无效；过期或音频重生成后须复核。",
+  "items": [
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-1A/audio/hi_my_name_is_lingling-us.mp3",
+      "book": "BJ-1A",
+      "word": "Hi My name is Lingling.",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Hi my name is Ling Ling.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-1A/audio/nice_to_meet_you-us.mp3",
+      "book": "BJ-1A",
+      "word": "Nice to meet you",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Nice to meet you.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-1A/audio/nice_to_meet_you-uk.mp3",
+      "book": "BJ-1A",
+      "word": "Nice to meet you",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Nice to meet you.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-1B/audio/how_are_you_today-us.mp3",
+      "book": "BJ-1B",
+      "word": "how are you today",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"How are you today?\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-1B/audio/how_are_you_today-uk.mp3",
+      "book": "BJ-1B",
+      "word": "how are you today",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"How are you today?\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-2A/audio/go_to_bed-us.mp3",
+      "book": "BJ-2A",
+      "word": "go to bed",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Go to bed.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-2B/audio/here_you_are-us.mp3",
+      "book": "BJ-2B",
+      "word": "Here you are.",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Here you are.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-2B/audio/here_you_are-uk.mp3",
+      "book": "BJ-2B",
+      "word": "Here you are.",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Here you are.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-4B/audio/be_good_at-us.mp3",
+      "book": "BJ-4B",
+      "word": "be good at",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Be good at\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-4B/audio/be_good_at-uk.mp3",
+      "book": "BJ-4B",
+      "word": "be good at",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Be good at.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-4B/audio/in_front_of-us.mp3",
+      "book": "BJ-4B",
+      "word": "in front of",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"in front of\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-5B/audio/quite_a_few-us.mp3",
+      "book": "BJ-5B",
+      "word": "quite a few",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Quite a few.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-5B/audio/go_well_with-us.mp3",
+      "book": "BJ-5B",
+      "word": "go well with ...",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Go Well with\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-5B/audio/from_then_on-us.mp3",
+      "book": "BJ-5B",
+      "word": "from then on",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"From then on.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-5B/audio/the_medal_of_the_republic-us.mp3",
+      "book": "BJ-5B",
+      "word": "the Medal of the Republic",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"The Medal of the Republic.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-6A/audio/in_the_past-us.mp3",
+      "book": "BJ-6A",
+      "word": "in the past",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"in the past.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-6A/audio/a_pair_of-us.mp3",
+      "book": "BJ-6A",
+      "word": "a pair of",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"A pair of\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BJ-6A/audio/a_pair_of-uk.mp3",
+      "book": "BJ-6A",
+      "word": "a pair of",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"A pair of\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BS-7A/audio/be_good_at-us.mp3",
+      "book": "BS-7A",
+      "word": "be good at",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Be good at\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BS-7A/audio/be_good_at-uk.mp3",
+      "book": "BS-7A",
+      "word": "be good at",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Be good at.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BS-7A/audio/have_a_good_time-us.mp3",
+      "book": "BS-7A",
+      "word": "have a good time",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Have a good time.\" verdict=ok"
+    },
+    {
+      "kind": "audio_too_short",
+      "layer": "L0",
+      "item": "media/BS-7A/audio/have_a_good_time-uk.mp3",
+      "book": "BS-7A",
+      "word": "have a good time",
+      "reason": "三词以上短语总时长略低于 0.34s/词下限；2026-12-15 faster-whisper base.en 逐条听写，内容词完整无丢失（verdict=ok），属连读偏快而非丢尾词。阈值不放宽；音频一旦重生成须复核。",
+      "registered_by": "robb",
+      "expires": "2027-12-15",
+      "evidence": "base.en ASR: \"Have a good time.\" verdict=ok"
+    }
+  ]
+}

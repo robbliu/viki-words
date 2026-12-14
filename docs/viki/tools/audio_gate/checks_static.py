@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import shutil
@@ -116,6 +117,31 @@ def _md5(path: str) -> str:
     return h.hexdigest()
 
 
+WAIVER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "waivers.json")
+
+
+def load_waivers():
+    """读豁免台账，返回 {(kind, item): waiver}；过期条目自动剔除（SPEC §5 纪律 4）。
+
+    豁免只从 warns 移到单列 exempt，不碰 fail；台账缺失/坏 JSON 时返回空 dict（fail-closed，
+    任何本该 warn 的项仍留在 warn 里）。
+    """
+    if not os.path.exists(WAIVER_PATH):
+        return {}
+    try:
+        data = json.load(open(WAIVER_PATH, encoding="utf-8"))
+    except Exception:
+        return {}
+    today = datetime.date.today().isoformat()
+    out = {}
+    for it in data.get("items", []):
+        exp = it.get("expires") or ""
+        if exp and exp < today:
+            continue
+        out[(it.get("kind"), it.get("item"))] = it
+    return out
+
+
 def asset_counterpart(root: str, rel: str, lang: str):
     """media/<code>/audio/<slug>-<lang>.mp3 → assets/audio/<lang>/<slug>.mp3（App 实际播放的那份）。"""
     base = os.path.basename(rel)[:-4]
@@ -129,7 +155,8 @@ def asset_counterpart(root: str, rel: str, lang: str):
 
 def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
     words, base = load_books(root)
-    fails, warns, notes = [], [], []
+    fails, warns, notes, exempts = [], [], [], []
+    waivers = load_waivers()
     runtime_tts = {}
     n_words = 0
     n_no_audio = 0
@@ -193,10 +220,19 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
                 # 否则 get up / go home 这类正常音频全被刷成 warn。
                 nwords = len([t for t in re.split(r"[^A-Za-z']+", w.get("word") or "") if t])
                 if nwords >= 3 and dur < PHRASE_SEC_PER_WORD * nwords:
-                    warns.append({"kind": "audio_too_short", "book": code, "word": w.get("word"),
-                                  "path": rel, "duration": round(dur, 3), "words": nwords,
-                                  "detail": "%d 词短语仅 %.2fs（每词平均 < %.2fs），可能少了尾词"
-                                            % (nwords, dur, PHRASE_SEC_PER_WORD)})
+                    rec = {"kind": "audio_too_short", "book": code, "word": w.get("word"),
+                           "path": rel, "duration": round(dur, 3), "words": nwords,
+                           "detail": "%d 词短语仅 %.2fs（每词平均 < %.2fs），可能少了尾词"
+                                     % (nwords, dur, PHRASE_SEC_PER_WORD)}
+                    wv = waivers.get(("audio_too_short", rel))
+                    if wv:
+                        rec["exempt"] = {"reason": wv.get("reason"),
+                                         "registered_by": wv.get("registered_by"),
+                                         "expires": wv.get("expires"),
+                                         "evidence": wv.get("evidence")}
+                        exempts.append(rec)
+                    else:
+                        warns.append(rec)
 
             # 双套音频同字节：App 播 assets/audio/<lang>/<slug>.mp3，apkg 用 media/…/<slug>-<lang>.mp3。
             # 历史上两者各生成各的，导致闸门只审 media，而用户听到的是 assets（2026-12-08 in 缺失即此因）。
@@ -259,12 +295,16 @@ def run(root: str, sample_probe: int = 0, strict_audio: bool = False) -> dict:
                       "detail": "两个音频字段皆空，按运行时 TTS 处理（L0 不审音频，L2+L3 覆盖）"})
 
     status = "fail" if fails else ("warn" if warns else "ok")
+    summary = (f"词条 {n_words}，检查音频 {checked_probe} 条；fail {len(fails)} / warn {len(warns)}"
+               + (f"；已豁免 {len(exempts)} 项" if exempts else "")
+               + (f"；运行时 TTS {sum(runtime_tts.values())} 词（{len(runtime_tts)} 册）" if runtime_tts else ""))
     return {
         "level": "L0",
         "name": "资产完整性",
         "status": status,
-        "summary": (f"词条 {n_words}，检查音频 {checked_probe} 条；fail {len(fails)} / warn {len(warns)}"
-                    + (f"；运行时 TTS {sum(runtime_tts.values())} 词（{len(runtime_tts)} 册）" if runtime_tts else "")),
+        "summary": summary,
         "items": fails + warns + notes,
-        "meta": {"words": n_words, "audio_probed": checked_probe, "runtime_tts": runtime_tts},
+        "exempt": exempts,
+        "meta": {"words": n_words, "audio_probed": checked_probe, "runtime_tts": runtime_tts,
+                 "exempt": len(exempts)},
     }
