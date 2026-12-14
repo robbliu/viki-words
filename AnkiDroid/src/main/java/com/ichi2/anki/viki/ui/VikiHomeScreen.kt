@@ -3,6 +3,7 @@
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -210,6 +211,8 @@ private fun HomeEntryTile(
     count: Int,
     unit: String = "个词",
     hint: String,
+    /** 历史逾期数：>0 时在标题行右侧挂珊瑚胶囊「逾期 N」（#49） */
+    overdue: Int = 0,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
@@ -248,13 +251,33 @@ private fun HomeEntryTile(
                     modifier = Modifier.alignByBaseline().padding(start = 2.dp),
                 )
                 Spacer(Modifier.weight(1f))
-                Text(
-                    hint,
-                    style = MaterialTheme.vikiType.t12,
-                    color = tone.fg().copy(alpha = 0.85f),
-                    maxLines = 1,
-                    modifier = Modifier.padding(bottom = 7.dp),
-                )
+                if (overdue > 0) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .alignByBaseline()
+                                .clip(RoundedCornerShape(99.dp))
+                                .background(c.coralBg)
+                                .border(BorderStroke(1.2.dp, c.coralBorder), RoundedCornerShape(99.dp))
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            "逾期 $overdue",
+                            style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.Bold),
+                            color = c.coral,
+                            maxLines = 1,
+                        )
+                    }
+                } else {
+                    Text(
+                        hint,
+                        style = MaterialTheme.vikiType.t12,
+                        color = tone.fg().copy(alpha = 0.85f),
+                        maxLines = 1,
+                        modifier = Modifier.padding(bottom = 7.dp),
+                    )
+                }
             }
         }
     }
@@ -446,6 +469,7 @@ private fun EntryTiles(
                 // 2026-12-10 黑盒测试：孩子把「今天到期」读成「牛奶过期」，改成直白的「该复习啦」
                 title = "该复习啦",
                 count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
+                overdue = stats?.dueOverdue ?: 0,
                 hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
                 modifier = Modifier.weight(1f),
                 onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },

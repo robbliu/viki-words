@@ -212,6 +212,18 @@ object VikiPlan {
         return rev + lrn
     }
 
+    /**
+     * 历史逾期复习数：`type=2` 且 `due < today`（昨天及更早到期还没刷的）。
+     * - 学习中卡（type=1）按秒时间戳到期，不计逾期；今日到期（`due == today`）也不计。
+     * - 仅用于首页「逾期 N」胶囊提示，不参与当日达标分母：达标算账仍按 [countDueReview]
+     *   合并口径（刷到的逾期同样记进复习 r、帮助达标），#49 只做展示层拆分。
+     */
+    internal fun countOverdue(col: Collection, today: Int): Int {
+        col.db.query("select count() from cards where type = 2 and due < ?", today).use {
+            return if (it.moveToNext()) it.getInt(0) else 0
+        }
+    }
+
     /** 仅供调试：当前计划文本 */
     fun describe(ctx: Context): String = books(ctx).joinToString(",").ifBlank { "(空)" }
 }

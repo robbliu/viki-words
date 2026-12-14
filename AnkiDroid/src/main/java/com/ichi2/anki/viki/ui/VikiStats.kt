@@ -33,6 +33,8 @@ data class VikiStats(
     val dueNew: Int,
     val dueLrn: Int,
     val dueRev: Int,
+    /** 历史逾期复习数（due < 今天），首页「逾期 N」胶囊用；不进达标分母 */
+    val dueOverdue: Int = 0,
     val todayAnswered: Int,
     val todayCorrect: Int,
     val todayNew: Int,
@@ -238,6 +240,8 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 全库到期复习数（跨所有已学册），达标分母与首页复习格同一本账
             val dueReviewAll =
                 VikiPlan.countDueReview(this, sched.today, System.currentTimeMillis() / 1000L)
+            // 其中历史逾期（due < 今天）：仅做胶囊提示，不拆达标算账（#49）
+            val dueOverdue = VikiPlan.countOverdue(this, sched.today)
             val revAll = dueReviewAll + revToday
             val revTarget = if (goalRevCap <= 0) revAll else minOf(goalRevCap, revAll)
             val goalTotal = goalNew + revTarget
@@ -264,7 +268,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             android.util.Log.i(
                 "VikiStats",
                 "counts new=${counts.new} lrn=${counts.lrn} rev=${counts.rev} newLeft=$newLeft " +
-                    "planNew=$planNew dueReviewAll=$dueReviewAll " +
+                    "planNew=$planNew dueReviewAll=$dueReviewAll dueOverdue=$dueOverdue " +
                     "answered=$answered correct=$correct todayStart=$todayStartMs cutoff=${sched.dayCutoff}",
             )
 
@@ -326,6 +330,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 dueNew = planNew,
                 dueLrn = 0,
                 dueRev = dueReviewAll,
+                dueOverdue = dueOverdue,
                 todayAnswered = answered,
                 todayCorrect = correct,
                 todayNew = newToday,
