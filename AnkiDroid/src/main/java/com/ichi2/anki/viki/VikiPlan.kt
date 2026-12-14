@@ -77,12 +77,6 @@ object VikiPlan {
     /** 每天新卡上限（首页/学习会话算「今天还剩多少新词」要用，见 VikiStudy.remaining） */
     fun newPerDay(ctx: Context): Int = VikiDeckPreset.newPerDay(ctx)
 
-    private fun revPerDay(ctx: Context): Int {
-        val prefs = prefs(ctx)
-        val preset = prefs.getString(VikiDeckPreset.PREF_PRESET, VikiDeckPreset.PRESET_STANDARD) ?: VikiDeckPreset.PRESET_STANDARD
-        return VikiDeckPreset.spec(preset)?.revPerDay ?: 200
-    }
-
     /**
      * 计划里各册对应的牌组名。
      *
@@ -128,7 +122,7 @@ object VikiPlan {
                     } + ")"
             // 申领量归两层口径：目标段走设置（newPerDay 已同步 goalNew），当天硬上限封 20 / 100
             val newCountLimit = minOf(newPerDay(ctx), HARD_CAP_NEW)
-            val revLimit = minOf(revPerDay(ctx), HARD_CAP_REVIEW)
+            val revLimit = HARD_CAP_REVIEW
             val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$newCountLimit|$revLimit"
             val existing = decks.idForName(DECK_NAME)
             if (existing != null && prefs(ctx).getString(PREF_DECK_SIG, null) == sig) {

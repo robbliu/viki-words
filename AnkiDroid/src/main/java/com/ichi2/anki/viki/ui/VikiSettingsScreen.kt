@@ -731,7 +731,7 @@ fun VikiSettingsScreen(
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)
 
                     Text(
-                        "新卡/复习上限、学习步骤由「复习节奏」统一写入，不单独暴露数值。",
+                        "新词上限跟「每天学几个新词」走、复习上限统一封 100；学习步骤 / 错词回来节奏由「复习节奏」写入，不单独暴露数值。",
                         style = MaterialTheme.vikiType.t12,
                         color = colors.textTertiary,
                         modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),
