@@ -221,7 +221,9 @@ fun vikiGoalPlan(
     stats: VikiStats?,
 ): VikiGoalPlan? {
     if (stats == null) return null
-    val newTarget = vikiGoalNew(ctx)
+    // 新词目标与复习目标对称：按当日可用库存收窄，库存空就落到 0，
+    // 不能挂着一个凑不出来的设置值当分母（复习侧 revTarget 早已这么做）。
+    val newTarget = minOf(vikiGoalNew(ctx), stats.dueNew.coerceAtLeast(0))
     val revCap = vikiGoalReview(ctx)
     // 到期数按「张」来自后端（同一词多册会多卡），已过数按「词」来自自己的账本；
     // 两者相加是「今天总共要碰多少个词」，再用目标封顶。
@@ -232,6 +234,8 @@ fun vikiGoalPlan(
     // 顺手把「首页这两个目标数」落一份当天快照，给上报用（守护端拿不到目标值）。
     // 只在这里写：全 App 的今日目标都从 vikiGoalPlan 出，写一处就不会有两套数。
     runCatching { WordReport.noteGoalSnapshot(ctx, newTarget, revTarget) }
+    // A2：计划算完即把今日目标（收窄后）作为 plan 包上报守护端；0 也要发。
+    runCatching { WordReport.sendPlan(ctx, newTarget, revTarget) }
     return VikiGoalPlan(
         newDone = stats.todayNew,
         newTarget = newTarget,

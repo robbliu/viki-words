@@ -445,7 +445,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | 字段 | 我方取值 | 必填 | 守护端用途 |
 |---|---|---|---|
 | `session_id` | `s-yyyyMMdd-HHmmss-<6位随机>`，全局唯一 | 是 | 当天去重键 |
-| `session_type` | `study` / `quiz` | 是 | `quiz` 单独留痕、`new_count` 强制 0 |
+| `session_type` | `study` / `quiz` / `plan` | 是 | `quiz` 单独留痕、`new_count` 强制 0；`plan` 只带今日目标、不带任何计数字段（见下「今日计划 plan 包」） |
 | `duration_ms` | 有效时长（剔除 idle；单段间隔封顶 60 s；2026-12-01 起**不再按日封顶**） | 是 | 取整到秒后累加 |
 | `new_count` | **已完成**的去重新词数（`quiz` 恒 0） | 是 | 新学词量（词级，不是作答次数） |
 | `review_count` | **已完成**的去重复习词数 | 是 | 复习词量（词级） |
@@ -480,6 +480,8 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 **今日目标 / 完成量（2026-12-13 新增 4 字段）**：`goal_*` 是首页那两个分母的当天快照（由 `VikiGoal.vikiGoalPlan` 写一份，报告层只读不重算，保证孩子看到的数与家长端一致）；`done_*` 是**含本场的绝对值快照**（不是"本场新增量"），只统计已完成的词，同一自然日同一词只算一次，一个词当天先当新词学又当复习考只计进 `done_new`。因此重发同一 `session_id` 时 `done_*` 不变，守护端直接覆盖当天最新值即可，不需要自己做加减。`done_*` 允许超过 `goal_*`（多学不截断）；跨 0 点后的首场 `done_*` 变小属正常换天。
 
 **小测会话（2026-12-13 落地）**：小测页（「随手练一练」）进题即建 `session_type=quiz` 会话，做完看结果页按 `normal` 结账，退出/被销毁按 `back` 结账。`duration_ms` 恒 0（首页对这条入口明写「不计时长」，不污染每日时长与「已学 X 分钟」）；`new_count` / `new_correct_words` 恒 0；`answer_count` / `first_answer_count` / `correct_count` / `review_count` / `review_correct_words` 照常记，`done_review` 同步上升。口径：小测只结账**已学过（非新卡）**的词（`VikiStudy.settleByWord` 返回卡 type > 0），答到新卡不记账也不计新词。
+
+**今日计划 plan 包（2026-12-15，#56）**：除 `study`/`quiz` 场次外，另发一条 `session_type="plan"` 的今日目标包，覆盖「今天没任务（`goal_new=0 && goal_review=0`）孩子不会开 App、一场会话都不产生」的空档。触发三时机：A1 进首页（onResume 先按快照/设置发一条，统计就绪后再按库存收窄值纠正）、A2 当日计划算完（`vikiGoalPlan`）、A3 设置页改目标后；同日同值幂等不重发，目标变了换新 `session_id`。payload 仅 `session_id`（`plan-yyyyMMdd-<4位随机>`）、`session_type="plan"`、`goal_new`、`goal_review`（均按当日库存收窄，0 也发）、`day_key`、`generated_at`；**不带** `new_count`/`review_count`/`answer_count`/`correct_count`/`duration_ms`/`day_*`/`done_*` 任何计数字段（带 `day_key+day_*` 会走当日全量覆盖通路，把统计整条替换掉）。plan 不落补发队列、不写当日账、不计健康度 streak；旧守护端回 `2/bad_payload` 或无接收方一律丢弃，不重试、不提示用户，也不许伪装成 `study`（会污染场次与正确率分母）。
 
 **当日全量 `day_*`（2026-12-14 落地，配合守护端「覆盖更新」）**：客户端维护一本**按词当日账**（`dayword_<day>`，一个词一行 `{n,ok,b,u}`，`putIfAbsent` 保证同词同天一笔），每次上报都从这本账算出「今天到目前为止」的全量塞进 payload。所以同一 `day_key` 下的每条 payload 都是**完整快照**：重发、补发、乱序都不会翻倍，守护端拿到就直接覆盖，不必再自己累加。口径与 `done_*` 完全同源（一个词当天只进一侧、先新后复只计新词），两处数字天然一致，可互相校验。`day_answer_count` / `day_sessions` / `day_quiz_sessions` / `day_quiz_items` 是当天按场累计的小账；`day_duration_sec` 取当天 `daysec_<day>`（`quiz` 恒不加时长）。账本保留 45 天，随 `pruneDayDone` 一起清。
 

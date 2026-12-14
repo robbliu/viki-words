@@ -41,6 +41,13 @@ object WordReport {
     private const val KEY_GOAL_SNAP_NEW = "goal_snap_new"
     private const val KEY_GOAL_SNAP_REV = "goal_snap_rev"
 
+    // plan 包台账：当天同一份计划沿用同一 session_id（幂等）；目标值变了才换新 id 重发一条。
+    // plan 不落补发队列、不写当日账、不计健康度 streak——回执失败一律丢弃。
+    private const val KEY_PLAN_DAY = "plan_day"
+    private const val KEY_PLAN_NEW = "plan_new"
+    private const val KEY_PLAN_REV = "plan_rev"
+    private const val KEY_PLAN_SID = "plan_sid"
+
     // 当日完成量账本：先按「词」去重存集合（"doneword_new_2026-12-13" → Set<小写单词>），
     // 再补一个纯计数（给不带 wordKey 的老路径兜底）。同一天同一个词只算一次，与百词斩口径一致。
     private const val PREFIX_DONE_NEW_SET = "doneword_new_"
@@ -485,6 +492,94 @@ object WordReport {
         }
         return runCatching { vikiGoalNew(ctx).coerceIn(0, 200) to vikiGoalReview(ctx).coerceIn(0, 200) }
             .getOrDefault(0 to 0)
+    }
+
+    /**
+     * 上报「今日计划」包（`session_type="plan"`）：只带今日目标 `goal_new` / `goal_review`，
+     * 不带任何完成计数、时长或答对数（#56，需求《今日计划上报》）。
+     *
+     * 与学习场次解耦：
+     * - 不落补发队列、不写当日账、不计健康度 streak；旧守护端回 2（bad_payload）或无接收方，
+     *   一律丢弃，不重试、不提示用户。
+     * - 幂等：当天且目标值没变就不重发；目标被改（设置页）或库存收窄后变化，换新 id 再发一条。
+     *
+     * [goalNew] / [goalReview] 传收窄后的目标；不传则回落当天快照 / 设置值。
+     */
+    fun sendPlan(
+        ctx: Context,
+        goalNew: Int? = null,
+        goalReview: Int? = null,
+    ) {
+        runCatching {
+            val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val today = dayString(System.currentTimeMillis())
+            val (snapN, snapR) = resolveGoals(ctx, today)
+            val n = (goalNew ?: snapN).coerceIn(0, 200)
+            val r = (goalReview ?: snapR).coerceIn(0, 200)
+            val same = prefs.getString(KEY_PLAN_DAY, null) == today &&
+                prefs.getInt(KEY_PLAN_NEW, -1) == n &&
+                prefs.getInt(KEY_PLAN_REV, -1) == r
+            if (same) {
+                Log.i(TAG, "plan 当天同值 ($n/$r)，不重发")
+                return
+            }
+            val sid = "plan-${today.replace("-", "")}-${UUID.randomUUID().toString().replace("-", "").take(4)}"
+            val payload = JSONObject()
+                .apply {
+                    put("session_id", sid)
+                    put("session_type", "plan")
+                    put("goal_new", n)
+                    put("goal_review", r)
+                    put("day_key", today)
+                    put("generated_at", iso8601(System.currentTimeMillis()))
+                }.toString()
+            prefs
+                .edit()
+                .putString(KEY_PLAN_DAY, today)
+                .putInt(KEY_PLAN_NEW, n)
+                .putInt(KEY_PLAN_REV, r)
+                .putString(KEY_PLAN_SID, sid)
+                .apply()
+            sendPlanBroadcast(ctx, sid, payload)
+            Log.i(TAG, "plan 发送 sid=$sid new=$n review=$r")
+        }
+    }
+
+    /** plan 包专用有序广播：回执只记日志，不碰队列 / 状态 / streak；失败即丢弃。 */
+    private fun sendPlanBroadcast(
+        ctx: Context,
+        sid: String,
+        payload: String,
+    ) {
+        val intent =
+            Intent(ACTION).apply {
+                setComponent(ComponentName(TARGET_PKG, TARGET_CLS))
+                putExtra("payload", payload)
+            }
+        val appCtx = ctx.applicationContext
+        val handler = Handler(Looper.getMainLooper())
+        var settled = false
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(
+                    c: Context,
+                    intent: Intent,
+                ) {
+                    if (settled) return
+                    settled = true
+                    when {
+                        resultCode == 0 -> Log.i(TAG, "plan $sid accepted")
+                        resultCode == 1 -> Log.i(TAG, "plan $sid duplicate")
+                        resultCode == 2 -> Log.w(TAG, "plan $sid rejected: $resultData（旧守护不认 plan，丢弃）")
+                        else -> Log.w(TAG, "plan $sid 无回执（缺接收方/无权限），丢弃")
+                    }
+                }
+            }
+        try {
+            appCtx.sendOrderedBroadcast(intent, null, receiver, handler, android.app.Activity.RESULT_CANCELED, null, null)
+        } catch (e: Exception) {
+            Log.w(TAG, "plan $sid 发送异常: ${e.message}")
+        }
     }
 
     /**

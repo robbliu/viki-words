@@ -235,7 +235,9 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 }
 
             // 每日学习目标（2026-12-04）：到期复习（封顶到 R）+ 新词 N，过完即达标
-            val goalNew = vikiGoalNew(ctx)
+            // 新词目标按计划册当日库存收窄：库存空则目标 0，与首页目标卡同一本账（#56）。
+            val planNew = VikiPlan.countPlanNew(this, ctx)
+            val goalNew = minOf(vikiGoalNew(ctx), planNew.coerceAtLeast(0))
             val goalRevCap = vikiGoalReview(ctx)
             // 全库到期复习数（跨所有已学册），达标分母与首页复习格同一本账
             val dueReviewAll =
@@ -263,7 +265,6 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             val newLeft = (newQuota - newToday).coerceAtLeast(0).coerceAtMost(counts.new)
 
             // 首页「只看新词」走计划册实际库存（type=0 直接数），不经过 sched.counts()。
-            val planNew = VikiPlan.countPlanNew(this, ctx)
 
             android.util.Log.i(
                 "VikiStats",

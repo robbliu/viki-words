@@ -20,6 +20,7 @@ import com.ichi2.anki.common.preferences.sharedPrefs
 import com.ichi2.anki.common.storage.CollectionHelper
 import com.ichi2.anki.common.storage.StorageDecision
 import com.ichi2.anki.common.storage.grantedStoragePermissions
+import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.QuizMode
@@ -44,6 +45,7 @@ import com.ichi2.anki.viki.ui.loadVikiLibraryWithProgress
 import com.ichi2.anki.viki.ui.loadVikiStats
 import com.ichi2.anki.viki.ui.refreshBadges
 import com.ichi2.anki.viki.ui.vikiBadgeOf
+import com.ichi2.anki.viki.ui.vikiGoalPlan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -509,6 +511,9 @@ class VikiHomeActivity : AnkiActivity() {
         // 计划可能在别的页面被改过，回来同步一次
         planCodes.value = VikiPlan.books(this).toSet()
         currentBookId.value = VikiWordbook.lastBookId(this)
+        // A1：进首页即先按快照/设置发一条 plan（0 也发），覆盖「打开就退出」；
+        // 库存收窄值等统计就绪后由 vikiGoalPlan 再发一条纠正，同日同值幂等不重发。
+        runCatching { WordReport.sendPlan(this) }
         // 从复习页回来要刷新进度条与统计，否则会显示上一次的旧数字
         refreshStats()
         refreshLibrary()
@@ -549,6 +554,9 @@ class VikiHomeActivity : AnkiActivity() {
             stats.value = loaded
             // 每次统计刷新顺手结算一次徽章：新达标的并进永久集合
             if (loaded != null) {
+                // A1：首页统计就绪即算今日计划并上报 plan（vikiGoalPlan 内部带收窄目标发一条）；
+                // 显式调一次，不依赖 Compose 是否渲染目标卡。
+                runCatching { vikiGoalPlan(this@VikiHomeActivity, loaded) }
                 val before = unlockedBadges.value
                 val merged = withContext(Dispatchers.IO) { refreshBadges(this@VikiHomeActivity, loaded) }
                 unlockedBadges.value = merged

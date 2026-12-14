@@ -255,6 +255,8 @@ fun VikiSettingsScreen(
                             ) { picked ->
                                 val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
                                 setVikiGoalNew(ctx, n)
+                                // A3：目标被改即重发一条 plan（库存收窄由下次首页刷新纠正）
+                                runCatching { WordReport.sendPlan(ctx, goalNew = n) }
                                 // 同步 Anki 的每日新词上限，否则目标 7 个、队列却给 20 个
                                 prefs.edit().putString(NEW_PER_DAY_KEY, n.toString()).apply()
                                 revision++
@@ -274,7 +276,10 @@ fun VikiSettingsScreen(
                                 vikiGoalReview(ctx).toString(),
                                 summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限，当天复习上限 100 个封顶",
                             ) { picked ->
-                                setVikiGoalReview(ctx, picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT)
+                                val r = picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT
+                                setVikiGoalReview(ctx, r)
+                                // A3：目标被改即重发一条 plan（库存收窄由下次首页刷新纠正）
+                                runCatching { WordReport.sendPlan(ctx, goalReview = r) }
                                 revision++
                             }
                         }
