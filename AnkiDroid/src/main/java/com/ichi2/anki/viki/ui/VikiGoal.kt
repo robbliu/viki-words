@@ -198,6 +198,9 @@ data class VikiGoalPlan(
     /** 今天实际到期的总数（不受目标封顶）。> revTarget 时说明「目标之外还有想练就能练的」 */
     val dueTotal: Int = 0,
 ) {
+    /** 复习继续段：目标 R 之外、还能主动练的到期复习词数（当天累计封顶 100 在取词层管） */
+    val extraReview: Int get() = (dueTotal - revTarget).coerceAtLeast(0)
+
     val total: Int get() = newTarget + revTarget
 
     /** 计入进度时超额不封顶（8 / 7 满了就是满） */

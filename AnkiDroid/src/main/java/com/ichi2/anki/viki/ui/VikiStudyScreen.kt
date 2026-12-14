@@ -216,8 +216,10 @@ fun VikiStudyScreen(
                         size,
                         onlyNew = onlyNew,
                         onlyDue = onlyDue,
-                        // 一组里给新词留名额：复习堆再高也至少留几个位置给新词
+                        // 一组里给新词留名额：复习堆再高也至少留几个位置给新词；
+                        // 保底位再按「今天目标内剩余新词」压一层，目标学满后不再保底（P1-4）
                         newQuota = if (order == BatchOrder.DUE_FIRST) vikiMixNewQuota(ctx) else 0,
+                        ctx = ctx,
                     )
                 }
             }

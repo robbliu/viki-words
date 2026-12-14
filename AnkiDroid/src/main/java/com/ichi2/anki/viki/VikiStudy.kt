@@ -11,6 +11,7 @@ import anki.scheduler.QueuedCards
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.viki.ui.markWordDone
+import com.ichi2.anki.viki.ui.vikiGoalNew
 import com.ichi2.anki.viki.ui.wordsDoneToday
 import timber.log.Timber
 
@@ -129,6 +130,8 @@ object VikiStudy {
         onlyDue: Boolean = false,
         /** DUE_FIRST 下给新词留的名额（默认 0 = 不保底）：到期再多也至少留这么多位置给新词 */
         newQuota: Int = 0,
+        /** 读目标键用；为空时不按目标内剩余压配额（指定词集路径不经过这里） */
+        ctx: android.content.Context? = null,
     ): List<StudyWord> =
         runCatching {
             withCol {
@@ -151,14 +154,23 @@ object VikiStudy {
                         // 到期卡（含学习中）排前，新卡垫底：一组里先把该复习的还掉，名额不够才补新词
                         BatchOrder.DUE_FIRST -> filtered.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 1 else 0 }
                     }
-                // 新词配额：新旧都有时，到期卡最多占 size-newQuota，其余位置让给新词。
+                // 保底新词位：新旧都有时，到期卡最多占 size-quota，其余位置让给新词。
                 // 目的只有一个——复习堆得再高，也别让孩子一天一个新词都学不到。
+                // 保底位不能超过「今天目标内还能学的新词」：目标学满后不再给新词保底（到期卡占满本组），
+                // 目标内剩余不足配额时按实际剩余给位（P1-4）。超额新词不占保底，由主动继续时自然带出。
+                val quota =
+                    if (ctx != null) {
+                        val remainingGoalNew = (vikiGoalNew(ctx) - newAnsweredToday()).coerceAtLeast(0)
+                        minOf(newQuota, remainingGoalNew)
+                    } else {
+                        newQuota
+                    }
                 val picked =
-                    if (order == BatchOrder.DUE_FIRST && newQuota > 0) {
+                    if (order == BatchOrder.DUE_FIRST && quota > 0) {
                         val newPool = ordered.filter { it.queue == QueuedCards.Queue.NEW }
                         val duePool = ordered.filter { it.queue != QueuedCards.Queue.NEW }
                         if (newPool.isNotEmpty() && duePool.isNotEmpty()) {
-                            duePool.take((size - newQuota).coerceAtLeast(0)) + newPool.take(newQuota)
+                            duePool.take((size - quota).coerceAtLeast(0)) + newPool.take(quota)
                         } else {
                             ordered
                         }

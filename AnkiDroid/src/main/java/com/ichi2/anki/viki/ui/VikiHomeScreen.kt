@@ -366,8 +366,8 @@ private fun GoalCard(
                         Text(
                             when {
                                 plan.empty -> "想多学几个，可以在设置里调目标"
-                                plan.met && plan.dueTotal > plan.revTarget ->
-                                    "今日已达标 · 还有 ${plan.dueTotal - plan.revTarget} 个到期词，想多练就继续"
+                                plan.met && plan.extraReview > 0 ->
+                                    "今日已达标 · 另有 ${plan.extraReview} 个复习词可继续练（加分）"
                                 plan.newKnown > 0 -> "今天新词里认得 ${plan.newKnown} 个词 · 还差 ${plan.remaining} 个词"
                                 else -> "还差 ${plan.remaining} 个词"
                             },
