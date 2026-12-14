@@ -456,10 +456,10 @@ private fun buildSyllableChoices(
             if (picks.none { it.equals(s, ignoreCase = true) }) picks += s
         }
     }
-    // 首块先来一个形近项：让「首字母是谁」不再是送分信息
-    fill(fromFirst, 1)
-    fill(fromOther, 2)
-    if (picks.size < 1) fill(bankSame, 1)
+    // 首块先来两个形近项：让「首字母是谁」不再是送分信息（用户原话：要出 deffir 这种）
+    fill(fromFirst, 2)
+    fill(fromOther, 3)
+    if (picks.size < 2) fill(bankSame, 2)
     if (picks.size < 3) fill(fromFirst, 3)
     if (picks.size < 3) fill(bankSame, 3)
     if (picks.size < 3) fill(bankAny, 3)
@@ -480,7 +480,9 @@ private fun lookAlikeVariants(block: String): List<String> {
     for (i in vowels) {
         for (v in "aeiou") {
             if (v == lower[i]) continue
-            out += StringBuilder(lower).setCharAt(i, v).toString()
+            out +=
+                StringBuilder(lower)
+                    .apply { setCharAt(i, v) }.toString()
         }
     }
     // 两个元音互换位置：differ → deffir、banana → benena 这类「看着像但读不对」的干扰
@@ -501,7 +503,8 @@ private fun lookAlikeVariants(block: String): List<String> {
             }
         }
     }
-    return out.distinct().filter { it != lower }
+    // 兜底再卡一道长度：形态必须与正确块等宽，否则选项排版会跳行
+    return out.distinct().filter { it != lower && it.length == lower.length }
 }
 
 /** 学习会话一次要用的三张表：音节 / 配图 / 例句 */
