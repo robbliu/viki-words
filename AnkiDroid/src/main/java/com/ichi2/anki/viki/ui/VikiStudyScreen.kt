@@ -110,6 +110,12 @@ fun VikiStudyScreen(
      */
     onlyNew: Boolean = false,
     onlyDue: Boolean = false,
+    /**
+     * 系统返回键的「退出请求」计数器（2026-12-14 举一反三）：返回键以前直接 onExit，
+     * 与左上 ✕ 的「继续/退出」确认不一致，一按返回就静默离开。现在改成与 ✕ 同一条路：
+     * 收到递增就弹确认。
+     */
+    backRequest: Int = 0,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -676,6 +682,15 @@ fun VikiStudyScreen(
                     }
                 }
             }
+        }
+    }
+
+    // 系统返回键：与左上 ✕ 一样先问一句，不静默退出（只认变化，旧计数不能当成一次按键）
+    var seenBack by remember { mutableIntStateOf(backRequest) }
+    LaunchedEffect(backRequest) {
+        if (backRequest != seenBack) {
+            seenBack = backRequest
+            confirmExit = true
         }
     }
 

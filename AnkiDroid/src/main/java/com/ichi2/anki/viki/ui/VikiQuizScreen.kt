@@ -48,6 +48,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -805,9 +806,13 @@ internal suspend fun buildStudyQuizPlan(
 
 /**
  * 看图选词的英文干扰项。
- * 优先同册同词性 → 同册 → 同词性 → 全池 → 全库；
- * 只取纯字母单词，且与正确项**长度差不超过 6 个字符**，否则光看选项长短就能猜答案。
- * 数量不够时才放宽长度限制。
+ *
+ * 2026-12-14（音节题「混淆度太低」的举一反三）：原来三层筛选都只看「长度差 ≤ 6」，
+ * 首字母/前缀完全不参与，`different` 的选项里常出现 `apple / bus / egg` 这种一眼可排除的词；
+ * 长词宽松到 ±6 更是等于不设限。改成先按**形近度**排序再按层次取：
+ * 形近度 = 长度差（权重 2）+ 同首字母（−3）+ 共同前缀长度（−1/字母），越小越像。
+ * 层次：同册同词性 → 同册 → 同词性 → 全池+全库。长度差收紧到 max(2, len/2)（different=8 → ±4），
+ * 凑不够才放宽。
  */
 private fun englishDistractors(
     w: VikiWord,
@@ -815,26 +820,55 @@ private fun englishDistractors(
     fallback: List<VikiWord>,
     want: Int = 3,
 ): List<String> {
+    val target = w.word.lowercase()
+    val maxGap = maxOf(2, target.length / 2)
+
     fun isCandidate(other: VikiWord): Boolean =
         !other.word.equals(w.word, ignoreCase = true) &&
             other.word.all { it.isLetter() }
 
-    fun withinGap(list: List<VikiWord>): List<String> =
-        list
-            .filter { isCandidate(it) && kotlin.math.abs(it.word.length - w.word.length) <= 6 }
-            .map { it.word }
+    /** 越小越像：长度差 2 分 / 同首字母 −3 / 共同前缀每字母 −1 */
+    fun shapeScore(s: String): Int {
+        val t = s.lowercase()
+        var score = kotlin.math.abs(t.length - target.length) * 2
+        if (t.isNotEmpty() && target.isNotEmpty() && t[0] == target[0]) score -= 3
+        var common = 0
+        for (i in 0 until minOf(t.length, target.length)) {
+            if (t[i] == target[i]) common++ else break
+        }
+        return score - common
+    }
 
-    val ordered =
-        withinGap(pool.filter { it.bookCode == w.bookCode && it.pos == w.pos }) +
-            withinGap(pool.filter { it.bookCode == w.bookCode }) +
-            withinGap(pool.filter { it.pos == w.pos }) +
-            withinGap(pool + fallback)
-    val picked = ordered.distinct().take(want)
+    /** 同层内：先筛长度差，再按形近度取，同分之间随机（每次出题不完全一样） */
+    fun take(list: List<VikiWord>, limit: Int): List<String> =
+        list
+            .filter { isCandidate(it) && kotlin.math.abs(it.word.length - w.word.length) <= maxGap }
+            .shuffled()
+            .sortedBy { shapeScore(it.word) }
+            .map { it.word }
+            .distinct()
+            .take(limit)
+
+    val picked =
+        mutableListOf<String>().also { acc ->
+            listOf(
+                pool.filter { it.bookCode == w.bookCode && it.pos == w.pos },
+                pool.filter { it.bookCode == w.bookCode },
+                pool.filter { it.pos == w.pos },
+                pool + fallback,
+            ).forEach { layer ->
+                if (acc.size < want) {
+                    acc += take(layer, want - acc.size).filter { it !in acc }
+                }
+            }
+        }
     if (picked.size >= want) return picked
     // 放宽长度限制兜底
     val relaxed =
         (pool + fallback)
             .filter { isCandidate(it) }
+            .shuffled()
+            .sortedBy { shapeScore(it.word) }
             .map { it.word }
             .distinct()
             .filter { it !in picked }
@@ -1053,6 +1087,8 @@ fun VikiQuizScreen(
     startScope: QuizScope? = null,
     /** 随 startScope = WORDBOOK 一起点名哪一本 */
     startBookId: String? = null,
+    /** 系统返回键的退出请求计数器：与左上 ✕ 同一条路（弹确认，而不是静默退出） */
+    backRequest: Int = 0,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -1110,6 +1146,16 @@ fun VikiQuizScreen(
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     /** 后台建题中：挡住重复点击，按钮显成「正在出题…」 */
     var building by remember { mutableStateOf(false) }
+    // 系统返回键：还没开考（选型页 / 刚进来）就直接回上一页，别问「还没做完」；开考后才弹确认
+    // 注意只看「变化」：进入本页时 backRequest 可能已经是旧值（上一次按返回留下的计数），
+    // 拿旧值当事件会把刚打开的选型页瞬间关掉。
+    var seenBack by remember { mutableIntStateOf(backRequest) }
+    LaunchedEffect(backRequest) {
+        if (backRequest != seenBack) {
+            seenBack = backRequest
+            if (questions.isEmpty() || finished) exitQuiz() else confirmQuit = true
+        }
+    }
     val scope = rememberCoroutineScope()
     val fullPool =
         remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks) {

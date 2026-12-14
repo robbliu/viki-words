@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -105,6 +106,12 @@ class VikiHomeActivity : AnkiActivity() {
     private val backToBookId = mutableStateOf<String?>(null)
     private val backToBookWords = mutableStateOf<VikiBook?>(null)
 
+    /**
+     * 系统返回键在「学习 / 小测」页时，不再直接退出，而是把计数器 +1 交给页面去弹确认弹层
+     * （2026-12-14 举一反三：以前按返回键直接 exitStudy/exitQuiz，和左上 ✕ 的「继续/退出」不一致）。
+     */
+    private val backQuitTick = mutableIntStateOf(0)
+
     /** 词书页「我的词本」当前选中的那一本（持久化在 prefs 的 last 键里） */
     private val currentBookId = mutableStateOf<String?>(null)
 
@@ -198,6 +205,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 // 三个入口各管一段，别互相串：小范围词集（错题本/词本）不套这两个过滤
                                 onlyNew = studyScope.value == null && studyMode.value == StudyMode.NEW_FIRST,
                                 onlyDue = studyScope.value == null && studyMode.value == StudyMode.REVIEW_FIRST,
+                                backRequest = backQuitTick.intValue,
                             )
                         } else if (weakOpen.value) {
                             VikiWeakScreen(
@@ -291,6 +299,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 wordbooks = wordbooks.value,
                                 startScope = quizStartScope.value,
                                 startBookId = quizStartBookId.value,
+                                backRequest = backQuitTick.intValue,
                             )
                         } else {
                             when (tab.value) {
@@ -401,11 +410,11 @@ class VikiHomeActivity : AnkiActivity() {
     private fun handleVikiBack(): Boolean =
         when {
             studyOpen.value -> {
-                exitStudy()
+                backQuitTick.intValue++
                 true
             }
             quizOpen.value -> {
-                exitQuiz()
+                backQuitTick.intValue++
                 true
             }
             weakOpen.value -> {
