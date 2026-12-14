@@ -8,6 +8,7 @@
 // [VikiWordbookPickDialog] 给学习卡复用，别在卡片上再写一套。
 package com.ichi2.anki.viki.ui
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -70,6 +71,29 @@ import java.util.Date
 import java.util.Locale
 
 private fun bookCountLabel(n: Int) = "$n 个词"
+
+// ---- 我的词本：记住上次勾选（2026-12-14 用户要求）-------------------------
+// 原来只用一个内存里的 `touched` 标记，退出小测再回到词本页就重置成全选。
+// 现在按词本 id 落到 SharedPreferences：有记录就按记录（含「一个都没选」），没有才默认全选。
+private const val WB_SEL_PREFS = "viki_wordbook_prefs"
+
+private fun selKey(bookId: String) = "sel_$bookId"
+
+/** 返回 null 表示这本词本从没手动改过选择，调用方应按「默认全选」处理 */
+private fun loadSelection(ctx: Context, bookId: String, words: List<String>): Set<String>? {
+    val p = ctx.getSharedPreferences(WB_SEL_PREFS, Context.MODE_PRIVATE)
+    if (!p.contains(selKey(bookId))) return null
+    val saved = p.getStringSet(selKey(bookId), emptySet()).orEmpty()
+    // 词本内容可能变过：只保留现在还在的词
+    return words.filter { it in saved }.toSet()
+}
+
+private fun saveSelection(ctx: Context, bookId: String, words: List<String>, selected: Set<String>) {
+    ctx.getSharedPreferences(WB_SEL_PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .putStringSet(selKey(bookId), words.filter { it in selected }.toSet())
+        .apply()
+}
 
 private fun dayLabel(ts: Long): String {
     if (ts <= 0L) return ""
@@ -322,22 +346,29 @@ fun VikiWordbookDetailScreen(
 
     var book by remember { mutableStateOf<Wordbook?>(null) }
     var tick by remember { mutableIntStateOf(0) }
-    var selected by remember { mutableStateOf<Set<String>>(emptySet()) }
-    var touched by remember { mutableStateOf(false) }
+    var selected by remember(bookId) { mutableStateOf<Set<String>>(emptySet()) }
     var importOpen by remember { mutableStateOf(false) }
     var input by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<WordbookImportResult?>(null) }
 
-    LaunchedEffect(tick) {
+    LaunchedEffect(tick, bookId) {
         val b = VikiWordbook.book(ctx, bookId)
         book = b
         val words = b?.words?.map { it.word }.orEmpty()
-        // 默认全选（词本一般不大），用户手动改过之后尊重用户
-        selected = if (touched) selected.filter { it in words }.toSet() else words.toSet()
+        // 默认全选（词本一般不大）；用户手动改过之后记住上次的选择（2026-12-14 用户要求：
+        // 以前用 touched 只在内存里记，退出小测再回来就重置成全选）
+        selected = loadSelection(ctx, bookId, words) ?: words.toSet()
+        saveSelection(ctx, bookId, words, selected)
     }
 
     val list = book?.words.orEmpty()
     val picked = list.filter { it.word in selected }.map { it.word }
+
+    fun commit(newSel: Set<String>) {
+        selected = newSel
+        saveSelection(ctx, bookId, list.map { it.word }, newSel)
+    }
+
     val allSelected = list.isNotEmpty() && picked.size == list.size
     val importedCodes =
         remember(library) {
@@ -375,17 +406,11 @@ fun VikiWordbookDetailScreen(
             WbActionPill(
                 text = "已选 ${picked.size} 个词",
                 highlight = true,
-                onClick = {
-                    touched = true
-                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                },
+                onClick = { commit(if (allSelected) emptySet() else list.map { it.word }.toSet()) },
             )
             WbActionPill(
                 text = if (allSelected) "全不选" else "全选",
-                onClick = {
-                    touched = true
-                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
-                },
+                onClick = { commit(if (allSelected) emptySet() else list.map { it.word }.toSet()) },
             )
             WbActionPill(
                 text = "粘贴导入",
@@ -399,8 +424,7 @@ fun VikiWordbookDetailScreen(
                 enabled = picked.isNotEmpty(),
                 onClick = {
                     picked.forEach { w -> VikiWordbook.removeWord(ctx, bookId, w) }
-                    touched = true
-                    selected = emptySet()
+                    commit(emptySet())
                     tick++
                 },
             )
@@ -456,13 +480,11 @@ fun VikiWordbookDetailScreen(
                                 selected = e.word in selected,
                                 ipa = library?.entryOf(e.word)?.ipa.orEmpty(),
                                 onToggle = {
-                                    touched = true
-                                    selected = if (e.word in selected) selected - e.word else selected + e.word
+                                    commit(if (e.word in selected) selected - e.word else selected + e.word)
                                 },
                                 onRemove = {
                                     VikiWordbook.removeWord(ctx, bookId, e.word)
-                                    touched = true
-                                    selected = selected - e.word
+                                    commit(selected - e.word)
                                     tick++
                                 },
                             )
