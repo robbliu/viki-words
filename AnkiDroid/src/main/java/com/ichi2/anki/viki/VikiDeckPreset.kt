@@ -16,15 +16,23 @@ object VikiDeckPreset {
     const val PREF_PRESET = "viki_deck_preset"
     const val PREF_NEW_PER_DAY = "viki_new_per_day"
 
+    /**
+     * 「每天学几个新词」目标键（与 ui/VikiGoal.kt 的 viki_goal_new 同一设置项）。
+     * 这里直接读键是为了避免下层反向依赖 ui 包；两边缺省必须保持一致（默认 7）。
+     */
+    private const val PREF_GOAL_NEW = "viki_goal_new"
+    private const val GOAL_NEW_DEFAULT = 7
+
     /** 每天新学几个词：只由「每天学几个新词」这一项决定，不再跟节奏预设绑定 */
     const val DEFAULT_NEW_PER_DAY = 20
 
-    fun newPerDay(ctx: Context): Int =
-        PreferenceManager
-            .getDefaultSharedPreferences(ctx)
-            .getString(PREF_NEW_PER_DAY, null)
-            ?.toIntOrNull()
-            ?: DEFAULT_NEW_PER_DAY
+    fun newPerDay(ctx: Context): Int {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
+        // 优先显式的 new_per_day；缺键时回落目标键（出厂未进过设置页时两键都不在，
+        // 不能用硬上限 20 当目标，否则「目标 7、预收 20」两套数脱节，#42）。
+        prefs.getString(PREF_NEW_PER_DAY, null)?.toIntOrNull()?.let { return it }
+        return prefs.getInt(PREF_GOAL_NEW, GOAL_NEW_DEFAULT)
+    }
 
     private const val PREF_APPLIED = "viki_deck_preset_applied"
 
@@ -91,7 +99,12 @@ object VikiDeckPreset {
         val preset = prefs.getString(PREF_PRESET, PRESET_STANDARD) ?: PRESET_STANDARD
         val target = spec(preset) ?: return
         // 新卡/天只跟「每天学几个新词」走，节奏预设不再提供这一项
-        val newLimit = newPerDay(ctx)
+        var newLimit = newPerDay(ctx)
+        // 出厂从未进过设置页：new_per_day 缺键，把目标值落盘同步，避免两键各走各的
+        if (prefs.getString(PREF_NEW_PER_DAY, null) == null) {
+            prefs.edit().putString(PREF_NEW_PER_DAY, newLimit.toString()).apply()
+        }
+        newLimit = newLimit.coerceAtMost(VikiPlan.HARD_CAP_NEW)
         val marker = "$preset|$newLimit|${target.revPerDay}|${target.stepsSec}|${target.intervalFactor}|${target.lapseStepsSec}"
 
         if (prefs.getString(PREF_APPLIED, null) == marker) return
@@ -103,7 +116,8 @@ object VikiDeckPreset {
                 newObj.put("delays", JSONArray(target.stepsSec))
 
                 val revObj = config.jsonObject.optJSONObject("rev") ?: JSONObject().also { config.jsonObject.put("rev", it) }
-                revObj.put("perDay", target.revPerDay)
+                // 复习当天硬上限 100：节奏档位再高也封到 100，「不限」同样受此约束
+                revObj.put("perDay", minOf(target.revPerDay, VikiPlan.HARD_CAP_REVIEW))
                 // 间隔系数（后端 rev.ivlFct，默认 1.0）：0.85 更密、1.1 更疏
                 revObj.put("ivlFct", target.intervalFactor)
 

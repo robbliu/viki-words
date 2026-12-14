@@ -11,6 +11,7 @@ import anki.scheduler.QueuedCards
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.viki.ui.markWordDone
+import com.ichi2.anki.viki.ui.wordsDoneToday
 import timber.log.Timber
 
 /** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
@@ -388,13 +389,16 @@ object VikiStudy {
      * - 同一词在多册各有一张卡，`counts()` 给的是「张」，会把 48 个词说成 60 张；
      * - 目标 R 的口径是「词」，队列也要同单位，否则「目标 20 个 / 还剩 60 张」根本不是一套账。
      *
-     * 新词侧仍受「每天学几个新词」封顶：按 note 去重后，再和 `newPerDay - 今天已学` 取小。
+     * 新词侧受当天硬上限 20 封顶；复习侧受当天硬上限 100 封顶（2026-12-14 拍板口径）。
+     * 目标段 N / R 由达标账本另算，这里只负责「今天队列里还能继续学几个」。
      */
     suspend fun remaining(ctx: android.content.Context): Int =
         runCatching {
             withCol {
-                val learned = newAnsweredToday()
-                val newCap = (VikiPlan.newPerDay(ctx) - learned).coerceAtLeast(0)
+                val learnedNew = newAnsweredToday()
+                val newCap = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
+                val learnedRev = wordsDoneToday(ctx)
+                val revCap = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
                 val queued = backend.getQueuedCards(fetchLimit = 800, intradayLearningOnly = false).cardsList
                 val seen = HashSet<Long>()
                 var newLeft = 0
@@ -403,7 +407,7 @@ object VikiStudy {
                     if (!seen.add(q.card.noteId)) continue
                     if (q.queue == QueuedCards.Queue.NEW) newLeft++ else revLeft++
                 }
-                minOf(newCap, newLeft) + revLeft
+                minOf(newCap, newLeft) + minOf(revCap, revLeft)
             }
         }.getOrDefault(0)
 

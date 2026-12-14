@@ -235,7 +235,10 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 每日学习目标（2026-12-04）：到期复习（封顶到 R）+ 新词 N，过完即达标
             val goalNew = vikiGoalNew(ctx)
             val goalRevCap = vikiGoalReview(ctx)
-            val revAll = counts.lrn + counts.rev + revToday
+            // 全库到期复习数（跨所有已学册），达标分母与首页复习格同一本账
+            val dueReviewAll =
+                VikiPlan.countDueReview(this, sched.today, System.currentTimeMillis() / 1000L)
+            val revAll = dueReviewAll + revToday
             val revTarget = if (goalRevCap <= 0) revAll else minOf(goalRevCap, revAll)
             val goalTotal = goalNew + revTarget
             val goalDone = minOf(newToday, goalNew) + minOf(revToday, revTarget)
@@ -255,9 +258,13 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             val newQuota = minOf(VikiPlan.newPerDay(ctx), vikiGoalNew(ctx))
             val newLeft = (newQuota - newToday).coerceAtLeast(0).coerceAtMost(counts.new)
 
+            // 首页「只看新词」走计划册实际库存（type=0 直接数），不经过 sched.counts()。
+            val planNew = VikiPlan.countPlanNew(this, ctx)
+
             android.util.Log.i(
                 "VikiStats",
                 "counts new=${counts.new} lrn=${counts.lrn} rev=${counts.rev} newLeft=$newLeft " +
+                    "planNew=$planNew dueReviewAll=$dueReviewAll " +
                     "answered=$answered correct=$correct todayStart=$todayStartMs cutoff=${sched.dayCutoff}",
             )
 
@@ -316,9 +323,9 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
 
             VikiStats(
                 todaySeconds = usedSec,
-                dueNew = newLeft,
-                dueLrn = counts.lrn,
-                dueRev = counts.rev,
+                dueNew = planNew,
+                dueLrn = 0,
+                dueRev = dueReviewAll,
                 todayAnswered = answered,
                 todayCorrect = correct,
                 todayNew = newToday,

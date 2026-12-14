@@ -242,16 +242,16 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天学几个新词",
-                        summary = "每天先学这么多，学完这组就等明天",
+                        summary = "每天先学这么多；学完想多学几个可继续，当天新词上限 20 个封顶",
                         value = "${vikiGoalNew(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "每天学几个新词",
-                                listOf("3", "5", "7", "10", "14", "21"),
-                                listOf("3 个词", "5 个词", "7 个词（1 组）", "10 个词", "14 个词（2 组）", "21 个词（3 组）"),
+                                listOf("3", "5", "7", "10", "14", "20"),
+                                listOf("3 个词", "5 个词", "7 个词（1 组）", "10 个词", "14 个词（2 组）", "20 个词（3 组）"),
                                 vikiGoalNew(ctx).toString(),
-                                summary = "每天先学这么多，学完这组就等明天",
+                                summary = "每天先学这么多；学完想多学几个可继续，当天新词上限 20 个封顶",
                             ) { picked ->
                                 val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
                                 setVikiGoalNew(ctx, n)
@@ -263,16 +263,16 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天复习目标（至少）",
-                        summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限",
+                        summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限，当天复习上限 100 个封顶",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "每天复习目标（至少）",
                                 listOf("10", "20", "30", "40", "0"),
-                                listOf("10 个词", "20 个词", "30 个词", "40 个词", "不限"),
+                                listOf("10 个词", "20 个词", "30 个词", "40 个词", "不限（当天封 100）"),
                                 vikiGoalReview(ctx).toString(),
-                                summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限",
+                                summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限，当天复习上限 100 个封顶",
                             ) { picked ->
                                 setVikiGoalReview(ctx, picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT)
                                 revision++

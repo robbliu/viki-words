@@ -35,6 +35,12 @@ object VikiPlan {
      */
     private const val PREF_DECK_SIG = "viki_study_deck_sig"
 
+    /** 新词当天硬上限：目标 N 之外的超额最多学到这么多（2026-12-14 拍板） */
+    const val HARD_CAP_NEW = 20
+
+    /** 复习当天硬上限：目标段之外的继续段累计封顶，「不限」也受此约束（2026-12-14 拍板） */
+    const val HARD_CAP_REVIEW = 100
+
     fun books(ctx: Context): List<String> =
         prefs(ctx)
             .getString(PREF_PLAN_BOOKS, null)
@@ -120,8 +126,9 @@ object VikiPlan {
                         // decks 表里的层级分隔符是 \u001f，搜索语法要用 "::"
                         "deck:\"" + it.replace("\u001f", "::") + "\""
                     } + ")"
-            val newCountLimit = newPerDay(ctx)
-            val revLimit = revPerDay(ctx)
+            // 申领量归两层口径：目标段走设置（newPerDay 已同步 goalNew），当天硬上限封 20 / 100
+            val newCountLimit = minOf(newPerDay(ctx), HARD_CAP_NEW)
+            val revLimit = minOf(revPerDay(ctx), HARD_CAP_REVIEW)
             val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$newCountLimit|$revLimit"
             val existing = decks.idForName(DECK_NAME)
             if (existing != null && prefs(ctx).getString(PREF_DECK_SIG, null) == sig) {
@@ -171,19 +178,39 @@ object VikiPlan {
 
     /** 计划里「还没学」的词数，用来在首页提示今天还有多少新词 */
     suspend fun remainingNew(ctx: Context): Int? =
-        runCatching {
-            withCol {
-                val codes = books(ctx)
-                val names = deckNamesForPlan(ctx, codes)
-                if (names.isEmpty()) return@withCol 0
-                db
-                    .query(
-                        "select count(*) from cards c join decks d on c.did = d.id " +
-                            "where c.type = 0 and d.name in (" +
-                            names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" } + ")",
-                    ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
-            }
-        }.getOrNull()
+        runCatching { withCol { countPlanNew(this, ctx) } }.getOrNull()
+
+    /**
+     * 计划册里还没学的新卡数（type=0）。
+     * 首页「只看新词」库存口径：直接数库，不经过 `sched.counts()`——counts 是当前筛牌组
+     * 口径，预收的新卡被学走后会掉成 0，出现「显示 0 却还能学」（#42）。
+     */
+    internal fun countPlanNew(col: Collection, ctx: Context): Int {
+        val names = col.deckNamesForPlan(ctx, books(ctx))
+        if (names.isEmpty()) return 0
+        val sql =
+            "select count(*) from cards c join decks d on c.did = d.id " +
+                "where c.type = 0 and d.name in (" +
+                names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" } + ")"
+        col.db.query(sql).use { cur -> return if (cur.moveToNext()) cur.getInt(0) else 0 }
+    }
+
+    /**
+     * 全库到期复习数（跨所有已学册，不限当前选中词书）。
+     * - rev 卡：`due` 是日号，`due <= today` 即今日到期或逾期；
+     * - lrn 卡：`due` 是秒时间戳，`due <= nowSec` 即学习中已到期。
+     */
+    internal fun countDueReview(col: Collection, today: Int, nowSec: Long): Int {
+        var rev = 0
+        col.db.query("select count() from cards where type = 2 and due <= ?", today).use {
+            if (it.moveToNext()) rev = it.getInt(0)
+        }
+        var lrn = 0
+        col.db.query("select count() from cards where type = 1 and due <= ?", nowSec).use {
+            if (it.moveToNext()) lrn = it.getInt(0)
+        }
+        return rev + lrn
+    }
 
     /** 仅供调试：当前计划文本 */
     fun describe(ctx: Context): String = books(ctx).joinToString(",").ifBlank { "(空)" }
