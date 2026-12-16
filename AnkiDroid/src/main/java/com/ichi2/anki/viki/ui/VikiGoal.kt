@@ -8,9 +8,7 @@ package com.ichi2.anki.viki.ui
 import android.content.Context
 import androidx.preference.PreferenceManager
 import com.ichi2.anki.report.WordReport
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.ichi2.anki.viki.VikiDay
 
 /** 每天新词目标（个），默认 1 组 = 7 */
 const val VIKI_GOAL_NEW_KEY = "viki_goal_new"
@@ -34,8 +32,8 @@ private const val GOAL_MET_PREFIX = "goalmet_"
  */
 private const val DONE_PREFIX = "viki_gdone_"
 
-/** 今天（按设备本地日历日）的键，与达标日记账 `goalmet_` 同构 */
-fun todayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+/** 今天（按 04:00 学习日）的键，与达标日记账 `goalmet_` 同构（#81 统一学习日口径） */
+fun todayKey(): String = VikiDay.learningDayKey()
 
 /** 记「这个词今天过了」；同一个词重复调只保留一条 */
 fun markWordDone(
@@ -55,11 +53,12 @@ fun markWordDone(
 
 /** 今天过了多少个**不同的**词（目标进度） */
 fun wordsDoneToday(
-    ctx: Context,
+    ctx: Context?,
     dayKey: String = todayKey(),
 ): Int =
     runCatching {
-        PreferenceManager.getDefaultSharedPreferences(ctx).all.entries.count { (k, v) ->
+        val c = ctx ?: return@runCatching 0
+        PreferenceManager.getDefaultSharedPreferences(c).all.entries.count { (k, v) ->
             k.startsWith(DONE_PREFIX) && v == dayKey
         }
     }.getOrDefault(0)
@@ -74,14 +73,16 @@ fun isWordDoneToday(
         PreferenceManager.getDefaultSharedPreferences(ctx).getString(DONE_PREFIX + word.trim().lowercase(), null) == dayKey
     }.getOrDefault(false)
 
-fun vikiGoalNew(ctx: Context): Int =
+fun vikiGoalNew(ctx: Context?): Int =
     runCatching {
-        PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_GOAL_NEW_KEY, VIKI_GOAL_NEW_DEFAULT)
+        val c = ctx ?: return@runCatching VIKI_GOAL_NEW_DEFAULT
+        PreferenceManager.getDefaultSharedPreferences(c).getInt(VIKI_GOAL_NEW_KEY, VIKI_GOAL_NEW_DEFAULT)
     }.getOrDefault(VIKI_GOAL_NEW_DEFAULT).coerceAtLeast(1)
 
-fun vikiGoalReview(ctx: Context): Int =
+fun vikiGoalReview(ctx: Context?): Int =
     runCatching {
-        PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_GOAL_REVIEW_KEY, VIKI_GOAL_REVIEW_DEFAULT)
+        val c = ctx ?: return@runCatching VIKI_GOAL_REVIEW_DEFAULT
+        PreferenceManager.getDefaultSharedPreferences(c).getInt(VIKI_GOAL_REVIEW_KEY, VIKI_GOAL_REVIEW_DEFAULT)
     }.getOrDefault(VIKI_GOAL_REVIEW_DEFAULT).coerceAtLeast(0)
 
 /**
@@ -276,12 +277,9 @@ fun goalMetDaysRecent(
 ): Int {
     if (days <= 0) return 0
     val prefs = runCatching { PreferenceManager.getDefaultSharedPreferences(ctx) }.getOrNull() ?: return 0
-    val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-    val cal = java.util.Calendar.getInstance()
     var n = 0
-    repeat(days) {
-        if (prefs.getBoolean(GOAL_MET_PREFIX + fmt.format(cal.time), false)) n++
-        cal.add(java.util.Calendar.DAY_OF_YEAR, -1)
+    repeat(days) { ago ->
+        if (prefs.getBoolean(GOAL_MET_PREFIX + VikiDay.dayKeyAgo(ago), false)) n++
     }
     return n
 }

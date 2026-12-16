@@ -4,14 +4,12 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import androidx.preference.PreferenceManager
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.ichi2.anki.viki.VikiDay
 
 object VikiStars {
     private const val PREFIX = "viki_stars_"
 
-    private fun key(): String = PREFIX + SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    private fun key(): String = PREFIX + VikiDay.learningDayKey()
 
     /** 答对才加一颗；答错不加 */
     fun bump(

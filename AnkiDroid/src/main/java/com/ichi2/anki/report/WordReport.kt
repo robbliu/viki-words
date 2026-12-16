@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.preference.PreferenceManager
+import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.ui.vikiGoalNew
 import com.ichi2.anki.viki.ui.vikiGoalReview
 import org.json.JSONArray
@@ -63,6 +64,7 @@ object WordReport {
     private const val PREFIX_DAY_ANSWER = "dayanswer_"
     private const val PREFIX_DAY_SESSIONS = "daysess_"
     private const val PREFIX_DAY_QUIZ = "dayquiz_"
+
     // 当天每场小测的明细（"dayquizlist_2026-12-14" → [{"id":"s-...","a":10,"c":8}]），场次按 id 幂等去重
     private const val PREFIX_DAY_QUIZ_LIST = "dayquizlist_"
 
@@ -98,6 +100,8 @@ object WordReport {
         /** 最后一次真实触控（点选项、点喇叭、翻页都算）：只用来扣空转，不参与作答间隔 */
         var lastTouch: Long,
         var durationMs: Long = 0,
+        /** 本场已落盘到 daysec 的毫秒数：onAnswer 即时落盘增量，close 尾段再补，避免强杀丢时长 */
+        var persistedMs: Long = 0,
         var newCount: Int = 0,
         var reviewCount: Int = 0,
         var answerCount: Int = 0,
@@ -200,6 +204,13 @@ object WordReport {
         s.lastTouch = now
         s.answerCount++
         s.correctCount += if (isCorrect) 1 else 0
+        // #81 作答次数即时落账：不等 close，被杀 / 强杀后重拉不丢当日作答累计。
+        runCatching {
+            val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val ak = PREFIX_DAY_ANSWER + dayString(now)
+            p.edit().putInt(ak, p.getInt(ak, 0) + 1).apply()
+            flushDuration(p, now)
+        }
         val key = wordKey?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
         if (key != null) {
             s.firstAnswers.putIfAbsent(key, WordFirst(isNew, isCorrect, book.orEmpty().trim(), unit))
@@ -230,6 +241,12 @@ object WordReport {
         val key = wordKey.trim().lowercase()
         if (key.isEmpty()) return
         s.settledWords.putIfAbsent(key, WordDone(isNew, ok, book.orEmpty().trim(), unit))
+        // #81 即时落账：不等 close，直接写当日按词账。进程被杀 / 升级强杀时本场已入帐，
+        // 重拉后 mergeDayTotals 能从账本还原全量，不会从零开始（昨晚 02:41 丢账的根因）。
+        runCatching {
+            val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            persistSettledWord(prefs, dayString(System.currentTimeMillis()), key, WordDone(isNew, ok, book.orEmpty().trim(), unit))
+        }
         Log.i(TAG, "session ${s.id} word done=$key new=$isNew ok=$ok total=${s.settledWords.size}")
     }
 
@@ -260,6 +277,39 @@ object WordReport {
         s.lastTouch = now
         s.tickCount++
         Log.i(TAG, "session ${s.id} tick gap=${gap}ms used=${s.durationMs}ms cards=${s.tickCount}")
+    }
+
+    /**
+     * 本场有效时长增量即时落盘（#81 强杀兜底）：不等 close 也能把已学时长写进 `daysec_<today>`，
+     * 被杀 / 升级冷启动 replay 能读到累计时长。close 尾段再补一次，靠 [Session.persistedMs] 防重复累加。
+     * 小测（quiz）会话不计时长，沿用 close 里 cappedMs=0 的口径，这里直接跳过。
+     */
+    private fun flushDuration(
+        prefs: android.content.SharedPreferences,
+        now: Long,
+    ) {
+        val s = current ?: return
+        if (s.type == "quiz") return
+        val today = dayString(now)
+        if (prefs.getString(KEY_DAY, null) != today) {
+            // 跨日对齐：当日时长从持久化 daysec_<today> 还原，不盲目清零，避免新日已落账时长被覆盖。
+            val base = prefs.getLong(PREFIX_DAY_SEC + today, 0L)
+            prefs
+                .edit()
+                .putString(KEY_DAY, today)
+                .putLong(KEY_DAY_SEC, base)
+                .apply()
+            s.persistedMs = 0L
+        }
+        val deltaSec = (s.durationMs - s.persistedMs) / 1000
+        if (deltaSec <= 0) return
+        val used = prefs.getLong(KEY_DAY_SEC, 0L)
+        prefs
+            .edit()
+            .putLong(KEY_DAY_SEC, used + deltaSec)
+            .putLong(PREFIX_DAY_SEC + today, used + deltaSec)
+            .apply()
+        s.persistedMs += deltaSec * 1000
     }
 
     /**
@@ -311,9 +361,17 @@ object WordReport {
         // 暂停中退出：弹层期间的停留一点不算，只留 pause 时已结算的部分
         val tail = if (wasPaused) 0L else now - s.lastTick
         s.durationMs += if (tail > GAP_CAP_MS) GAP_CAP_MS else tail
-        // 只看卡没答题也算学过（翻卡会 tick），只有既没作答也没翻卡才丢弃
-        if (s.answerCount == 0 && s.tickCount == 0) {
-            Log.i(TAG, "session ${s.id} 无学习动作，丢弃")
+        // study 会话只翻卡、没作答，不产生完成量，也不落 dayword/dayanswer/daysec，
+        // 直接丢弃不入队，避免上报一条 answer=0/sec=0 的空快照（#81 P2）；
+        // quiz 维持原口径：既没作答也没翻卡才丢弃。
+        val empty =
+            if (s.type == "quiz") {
+                s.answerCount == 0 && s.tickCount == 0
+            } else {
+                s.answerCount == 0
+            }
+        if (empty) {
+            Log.i(TAG, "session ${s.id} 无作答（answers=${s.answerCount} cards=${s.tickCount}），丢弃")
             return
         }
         val payload = buildPayload(ctx, s, exitReason)
@@ -330,21 +388,25 @@ object WordReport {
         exitReason: String,
     ): String {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val today = dayString(System.currentTimeMillis())
+        val now = System.currentTimeMillis()
+        val today = dayString(now)
         if (prefs.getString(KEY_DAY, null) != today) {
+            val base = prefs.getLong(PREFIX_DAY_SEC + today, 0L)
             prefs
                 .edit()
                 .putString(KEY_DAY, today)
-                .putLong(KEY_DAY_SEC, 0L)
+                .putLong(KEY_DAY_SEC, base)
                 .apply()
         }
-        val usedSec = prefs.getLong(KEY_DAY_SEC, 0L)
+        // #81 本场尾段/增量即时落盘：不等 close 也把已学时长写进 daysec，强杀冷启动 replay 不丢本场时长。
+        flushDuration(prefs, now)
         val isQuiz = s.type == "quiz"
         // 2026-12-01：取消「每日 30 分钟」目标与计分封顶，只记录真实学习时长。
         // 2026-12-13：小测（随手练一练）首页明写「不计时长」，所以 quiz 会话时长记 0、
         // 也不累加进每天时长，否则首页「已学 X 分钟」和守护端 durationSec 都会被小测抬高。
         val cappedMs = if (isQuiz) 0L else s.durationMs
-        val totalSec = usedSec + cappedMs / 1000
+        // flushDuration 已把本场增量并入 KEY_DAY_SEC，这里直接取当日累计，不再二次加 cappedMs。
+        val totalSec = prefs.getLong(KEY_DAY_SEC, 0L)
         prefs
             .edit()
             .putLong(KEY_DAY_SEC, totalSec)
@@ -516,23 +578,25 @@ object WordReport {
             val (snapN, snapR) = resolveGoals(ctx, today)
             val n = (goalNew ?: snapN).coerceIn(0, 200)
             val r = (goalReview ?: snapR).coerceIn(0, 200)
-            val same = prefs.getString(KEY_PLAN_DAY, null) == today &&
-                prefs.getInt(KEY_PLAN_NEW, -1) == n &&
-                prefs.getInt(KEY_PLAN_REV, -1) == r
+            val same =
+                prefs.getString(KEY_PLAN_DAY, null) == today &&
+                    prefs.getInt(KEY_PLAN_NEW, -1) == n &&
+                    prefs.getInt(KEY_PLAN_REV, -1) == r
             if (same) {
                 Log.i(TAG, "plan 当天同值 ($n/$r)，不重发")
                 return
             }
             val sid = "plan-${today.replace("-", "")}-${UUID.randomUUID().toString().replace("-", "").take(4)}"
-            val payload = JSONObject()
-                .apply {
-                    put("session_id", sid)
-                    put("session_type", "plan")
-                    put("goal_new", n)
-                    put("goal_review", r)
-                    put("day_key", today)
-                    put("generated_at", iso8601(System.currentTimeMillis()))
-                }.toString()
+            val payload =
+                JSONObject()
+                    .apply {
+                        put("session_id", sid)
+                        put("session_type", "plan")
+                        put("goal_new", n)
+                        put("goal_review", r)
+                        put("day_key", today)
+                        put("generated_at", iso8601(System.currentTimeMillis()))
+                    }.toString()
             prefs
                 .edit()
                 .putString(KEY_PLAN_DAY, today)
@@ -583,6 +647,32 @@ object WordReport {
     }
 
     /**
+     * 把一个已结算词写入当日按词账（`putIfAbsent`，同词当天只记一笔）。
+     * `onWordSettled` 即时落账与 `mergeDayTotals` close 落账共用，避免两套写入分叉。
+     */
+    private fun persistSettledWord(
+        prefs: android.content.SharedPreferences,
+        dayKey: String,
+        word: String,
+        done: WordDone,
+    ) {
+        val key = PREFIX_DAY_WORDS + dayKey
+        val words =
+            runCatching { JSONObject(prefs.getString(key, "{}") ?: "{}") }.getOrDefault(JSONObject())
+        if (words.has(word)) return
+        words.put(
+            word,
+            JSONObject().apply {
+                put("n", if (done.isNew) 1 else 0)
+                put("ok", if (done.ok) 1 else 0)
+                if (done.book.isNotBlank()) put("b", done.book)
+                done.unit?.let { put("u", it) }
+            },
+        )
+        prefs.edit().putString(key, words.toString()).apply()
+    }
+
+    /**
      * 合并本场进「当日按词账」，并算出当天全量（含本场）。
      *
      * 按词存：同一个词当天只记一笔（`putIfAbsent`），一个词当天先当新词学、又当复习考，
@@ -599,22 +689,12 @@ object WordReport {
         daySec: Long,
     ): DayTotals {
         val key = PREFIX_DAY_WORDS + today
+        // 本场已结算词落账（onWordSettled 已即时写过一遍，这里幂等兜底），随后重读账本供统计
+        s.settledWords.forEach { (word, done) -> persistSettledWord(prefs, today, word, done) }
         val words =
             runCatching { JSONObject(prefs.getString(key, "{}") ?: "{}") }.getOrDefault(JSONObject())
-        s.settledWords.forEach { (word, done) ->
-            if (!words.has(word)) {
-                words.put(
-                    word,
-                    JSONObject().apply {
-                        put("n", if (done.isNew) 1 else 0)
-                        put("ok", if (done.ok) 1 else 0)
-                        if (done.book.isNotBlank()) put("b", done.book)
-                        done.unit?.let { put("u", it) }
-                    },
-                )
-            }
-        }
-        val ans = prefs.getInt(PREFIX_DAY_ANSWER + today, 0) + s.answerCount
+        // 作答次数已在 onAnswer 即时累加进 dayanswer_，这里只读累计，不再叠加本场 s.answerCount
+        val ans = prefs.getInt(PREFIX_DAY_ANSWER + today, 0)
         val sess = prefs.getInt(PREFIX_DAY_SESSIONS + today, 0) + 1
         val quiz = prefs.getInt(PREFIX_DAY_QUIZ + today, 0) + if (isQuiz) 1 else 0
 
@@ -701,7 +781,15 @@ object WordReport {
         books.keys().forEach { b ->
             val cell = books.optJSONObject(b) ?: return@forEach
             listOf("new", "review").forEach { side ->
-                if (!cell.has(side)) cell.put(side, JSONObject().apply { put("n", 0); put("ok", 0) })
+                if (!cell.has(side)) {
+                    cell.put(
+                        side,
+                        JSONObject().apply {
+                            put("n", 0)
+                            put("ok", 0)
+                        },
+                    )
+                }
             }
         }
         return DayTotals(
@@ -718,7 +806,6 @@ object WordReport {
             quizList,
             books,
         )
-
     }
 
     /** 只留最近 [KEEP_DONE_DAY] 天的账本，避免 SharedPreferences 无限长 */
@@ -743,11 +830,31 @@ object WordReport {
         editor.apply()
     }
 
-    /** 某一天（yyyy-MM-dd，学习日按自然日）的计分秒数；没有记录返回 0 */
+    /** 某一学习日（yyyy-MM-dd 起始日期，04:00 cutoff）的计分秒数；没有记录返回 0 */
     fun usedSecOn(
         ctx: Context,
         day: String,
     ): Long = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(PREFIX_DAY_SEC + day, 0L)
+
+    /**
+     * 当日按词账里已结算的 (新词数, 复习词数)——词级去重，与上报 `day_new` / `day_review` 同源。
+     * 首页进度、剩余预算读数都从这里取，不再各自数 revlog 行：type=0 行会把已学词的重考、
+     * 同词跨册副本重复累计成新词（#73③）。口径见 SPEC §9.3「跨册同词口径」。
+     */
+    fun settledToday(ctx: Context): Pair<Int, Int> {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val today = dayString(System.currentTimeMillis())
+        val words =
+            runCatching { JSONObject(prefs.getString(PREFIX_DAY_WORDS + today, "{}") ?: "{}") }
+                .getOrDefault(JSONObject())
+        var nNew = 0
+        var nRev = 0
+        words.keys().forEach { w ->
+            val o = words.optJSONObject(w) ?: return@forEach
+            if (o.optInt("n") == 1) nNew++ else nRev++
+        }
+        return nNew to nRev
+    }
 
     // 只保留最近 KEEP_DAY_SEC 天，避免 SharedPreferences 无限长
     private fun pruneDaySec(prefs: android.content.SharedPreferences) {
@@ -847,7 +954,8 @@ object WordReport {
         ctx: Context,
         sid: String,
         payload: String,
-    ) {        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    ) {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val arr = JSONArray(prefs.getString(KEY_QUEUE, "[]"))
         val entry =
             JSONObject().apply {
@@ -895,10 +1003,29 @@ object WordReport {
         prefs.edit().putString(KEY_QUEUE, ordered.toString()).apply()
     }
 
+    /**
+     * load 阶段校正学习日键（#81 P2）：跨日 / 冷启动后 `day` 可能残留旧学习日，
+     * 这里对齐到当前学习日；当日时长从持久化 `daysec_<today>` 还原，不盲目清零，
+     * 避免新日已落账的时长被读成 0 或被旧值带过来。
+     */
+    private fun reconcileDay(
+        prefs: android.content.SharedPreferences,
+        today: String,
+    ) {
+        if (prefs.getString(KEY_DAY, null) == today) return
+        val sec = prefs.getLong(PREFIX_DAY_SEC + today, 0L)
+        prefs
+            .edit()
+            .putString(KEY_DAY, today)
+            .putLong(KEY_DAY_SEC, sec)
+            .apply()
+    }
+
     /** App 启动/回前台补发 */
     fun flushQueue(ctx: Context) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val today = dayString(System.currentTimeMillis())
+        reconcileDay(prefs, today)
         // 守护端主快照走到的那天（回执 `day`）。只有「比它更早」的包才真的没救：
         // 主快照还停在昨天时，昨天 23:50 断网学的那一场它照样会合并、随心跳补进云端，
         // 我们先丢掉就等于把它从账里抹了。所以阈值用 ackDay，不是 today。
@@ -925,6 +1052,107 @@ object WordReport {
                 send(ctx, sid, payload)
             }
         }
+        // #81 被杀/升级兜底：本场 close 没跑、没入队，但当日账本已被即时落账；队列又无当天记录时，
+        // 按账本造一条全量快照补发，避免守护端只看到新进程从零开始的少量词。
+        runCatching { replayTodayIfNeeded(ctx) }
+    }
+
+    /**
+     * 被杀 / 升级 / 强杀兜底：close 未执行 → 本场没入队，但 `onWordSettled` / `onAnswer` 已即时写当日账本。
+     * 重拉起后若队列里还没有任何当天记录、而账本有完成量 / 作答 / 时长，就按账本补一条全量快照。
+     * 守护端按 day_key 覆盖合并，重复补不会翻倍。
+     */
+    private fun replayTodayIfNeeded(ctx: Context) {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val today = dayString(System.currentTimeMillis())
+        val wordsKey = PREFIX_DAY_WORDS + today
+        val words =
+            runCatching { JSONObject(prefs.getString(wordsKey, "{}") ?: "{}") }.getOrDefault(JSONObject())
+        val ans = prefs.getInt(PREFIX_DAY_ANSWER + today, 0)
+        val sec = prefs.getLong(PREFIX_DAY_SEC + today, 0L)
+        if (words.length() == 0 && ans == 0 && sec == 0L) return
+
+        // 队列里已有当天任意记录（含已回执），说明当天进度已带上，不重复补。
+        // payload 在队列里是 JSON 字符串，必须用 payloadDayKey 解析，不能 optJSONObject。
+        val arr = JSONArray(prefs.getString(KEY_QUEUE, "[]"))
+        for (i in 0 until arr.length()) {
+            val p = arr.optJSONObject(i) ?: continue
+            if (payloadDayKey(p.optString("payload")) == today) return
+        }
+
+        var nNew = 0
+        var nRev = 0
+        var okNew = 0
+        var okRev = 0
+        val books = JSONObject()
+        words.keys().forEach { w ->
+            val o = words.optJSONObject(w) ?: return@forEach
+            val isNew = o.optInt("n") == 1
+            val ok = o.optInt("ok") == 1
+            if (isNew) {
+                nNew++
+                if (ok) okNew++
+            } else {
+                nRev++
+                if (ok) okRev++
+            }
+            val book = o.optString("b")
+            if (book.isNotBlank()) {
+                val cell = books.optJSONObject(book) ?: JSONObject().also { books.put(book, it) }
+                val side = if (isNew) "new" else "review"
+                val one = cell.optJSONObject(side) ?: JSONObject().also { cell.put(side, it) }
+                one.put("n", one.optInt("n") + 1)
+                one.put("ok", one.optInt("ok") + (if (ok) 1 else 0))
+            }
+        }
+        books.keys().forEach { b ->
+            val cell = books.optJSONObject(b) ?: return@forEach
+            listOf("new", "review").forEach { side ->
+                if (!cell.has(side)) {
+                    cell.put(
+                        side,
+                        JSONObject().apply {
+                            put("n", 0)
+                            put("ok", 0)
+                        },
+                    )
+                }
+            }
+        }
+
+        val (goalNew, goalRev) = resolveGoals(ctx, today)
+        val sid = "replay-$today-${UUID.randomUUID().toString().replace("-", "").take(4)}"
+        val payload =
+            JSONObject()
+                .apply {
+                    put("session_id", sid)
+                    put("session_type", "study")
+                    put("day_key", today)
+                    put("goal_new", goalNew)
+                    put("goal_review", goalRev)
+                    put("done_new", nNew)
+                    put("done_review", nRev)
+                    put("day_new", nNew)
+                    put("day_review", nRev)
+                    put("day_new_ok", okNew)
+                    put("day_review_ok", okRev)
+                    put("day_correct_count", okNew + okRev)
+                    put("day_answer_count", ans)
+                    put("day_duration_sec", sec)
+                    put("day_books", books)
+                    // 接收器必填校验：new_count/review_count/duration_ms 缺失会被判 bad_payload。
+                    // replay 是全天累计口径，新词/复习数取当日账本，时长由当日秒数换算毫秒。
+                    put("new_count", nNew)
+                    put("review_count", nRev)
+                    put("duration_ms", sec * 1000L)
+                    put("answer_count", ans)
+                    put("correct_count", okNew + okRev)
+                    put("new_correct_words", okNew)
+                    put("review_correct_words", okRev)
+                }
+        enqueue(ctx, sid, payload.toString())
+        Log.i(TAG, "被杀兜底：账本 $nNew 新/$nRev 复习，队列无当天记录，补发全量快照 $sid")
+        send(ctx, sid, payload.toString())
     }
 
     // ---------------------------------------------------------------- 发送
@@ -1032,15 +1260,18 @@ object WordReport {
         return "s-${fmt.format(Date(now))}-$rand"
     }
 
-    private fun dayString(now: Long): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
+    /**
+     * 当日 dayKey（#81 统一学习日口径）：取 04:00 学习日起始日期，与内核 dayCutoff 同源。
+     * 替代旧的自然日 `yyyy-MM-dd`；上报 `day_key`、当日账本键、目标快照 / plan 台账都用它。
+     */
+    private fun dayString(now: Long): String = VikiDay.learningDayKey(now)
 
     /** 从 payload 里取出 `day_key`；老格式（没有该字段）返回 null，由调用方按老逻辑处理 */
     private fun payloadDayKey(payload: String): String? =
         runCatching { JSONObject(payload).optString("day_key", "").takeIf { it.isNotEmpty() } }.getOrNull()
 
     /** yyyy-MM-dd 字符串才参与日期比较（`yyyy-MM-dd` 定长，字典序即时间序） */
-    private fun isDayString(s: String): Boolean =
-        Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(s)
+    private fun isDayString(s: String): Boolean = Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(s)
 
     private fun iso8601(ts: Long): String {
         val fmt =
