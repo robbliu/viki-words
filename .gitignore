@@ -77,3 +77,6 @@ hs_err_pid*
 
 __pycache__/
 *.pyc
+
+# 本地音频/文件备份，不进 git
+*.bak
