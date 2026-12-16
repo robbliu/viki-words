@@ -78,6 +78,44 @@ private val ZH_LOCALES = listOf(Locale.SIMPLIFIED_CHINESE, Locale.CHINA, Locale.
 /** 文本里只要出现汉字，就进中文通道（中文引擎），不走内置神经音频 */
 internal fun isCjkText(text: String): Boolean = text.any { it in '\u4e00'..'\u9fff' }
 
+/**
+ * 交给语音引擎朗读前的文本归一化。
+ * 并列写法 `a/an` 直接喂给 TTS 时，斜杠既不停顿也读不稳，两段会被连读成一团；
+ * 这里把 `/` 换成英文逗号 `, `，让前后两段之间留出气口（实测美音约 0.15s、英音约 0.30s）。
+ * 注意：内置音频查找仍用原始词（manifest 的 key 就是 `a/an`），只有引擎合成/朗读文本走这里。
+ */
+internal fun speechText(raw: String): String = raw.replace("/", ", ")
+
+/**
+ * 整句（例句 / 搭配 / 释义）朗读前的归一化。
+ * 真并列同义词（如 `film/movie`、`shop/store`、`ill/sick`、`on/upon`、`if/though`）两边都是真词，
+ * 斜杠会被连读或读成 slash，这里同样把 `/` 换成逗号留气口。
+ * 词典占位组合（`sb./sth.`、`somebody/something` 等）两边都是占位词，保留原样不拆。
+ */
+private val SENTENCE_PLACEHOLDERS =
+    listOf(
+        "sb./sth.",
+        "sth./sb.",
+        "somebody/something",
+        "something/somebody",
+        "somebody/yourself",
+    )
+
+internal fun sentenceSpeechText(raw: String): String {
+    var out = raw
+    val guards = mutableListOf<String>()
+    for (ph in SENTENCE_PLACEHOLDERS) {
+        if (ph in out) {
+            val guard = "\u0000${guards.size}\u0000"
+            guards.add(ph)
+            out = out.replace(ph, guard)
+        }
+    }
+    out = out.replace("/", ", ")
+    guards.forEachIndexed { i, ph -> out = out.replace("\u0000$i\u0000", ph) }
+    return out
+}
+
 /** 优先美音 / 优先英音时的候选顺序，最后一个兜底 */
 private fun localeOrder(accent: String): List<Locale> =
     if (accent == "uk") listOf(Locale.UK, Locale.US, Locale.ENGLISH) else listOf(Locale.US, Locale.UK, Locale.ENGLISH)
@@ -223,6 +261,8 @@ class VikiSpeaker(
         val effective = effectiveRate(baseRate)
         // 先播内置音频（统一神经音色、不依赖机型 TTS 引擎），没有再退回 TTS
         if (playBundled(text, accent(), effective)) return
+        // 兜底引擎朗读用归一化文本（a/an → a, an）；内置音频查找仍用原始 text
+        val say = speechText(text)
         val engine = tts
         if (engine == null || !ready) {
             pending = Triple(text, force, baseRate)
@@ -235,8 +275,8 @@ class VikiSpeaker(
             if (want != null && engine.language != want) engine.language = want
         }
         runCatching { engine.setSpeechRate(effective) }
-        val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
-        Log.i(TAG, "speak '$text' result=$result rate=$effective")
+        val result = engine.speak(say, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
+        Log.i(TAG, "speak '$say' result=$result rate=$effective")
     }
 
     /**
@@ -246,7 +286,10 @@ class VikiSpeaker(
      * 现在 26 个字母的念名音频随包内置（assets/audio/letters/a..z.mp3），用 SoundPool 预载并发播放：
      * 连按不同字母可以叠着出声，不再等上一句念完。音频缺失 / 加载失败才退回 TTS。
      */
-    fun speakLetter(letter: String, force: Boolean = true) {
+    fun speakLetter(
+        letter: String,
+        force: Boolean = true,
+    ) {
         val key = letter.trim().lowercase()
         if (key.isEmpty()) return
         if (!force && !autoSoundEnabled()) return
@@ -332,7 +375,8 @@ class VikiSpeaker(
         // （logcat: speak zh '名词 银行；岸' result=0 locale=zh_CN，文本是完整的，丢在引擎里）。
         // 改成按「；」切成几句、用 QUEUE_ADD 顺次排进队列，最后一段才一定念得出来。
         val clauses =
-            text.split('；', ';')
+            text
+                .split('；', ';')
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
                 .ifEmpty { listOf(text.trim()) }
@@ -350,9 +394,10 @@ class VikiSpeaker(
      */
     fun speakSentence(text: String) {
         if (text.isBlank()) return
+        val say = sentenceSpeechText(text)
         val speed = effectiveRate(SENTENCE_BASE_RATE)
-        if (speakByKokoro(text, speed)) return
-        speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
+        if (speakByKokoro(say, speed)) return
+        speak(say, force = true, baseRate = SENTENCE_BASE_RATE)
     }
 
     /**
@@ -361,16 +406,17 @@ class VikiSpeaker(
      */
     fun prefetchSentence(text: String) {
         if (text.isBlank() || VikiKokoro.isBroken()) return
+        val say = sentenceSpeechText(text)
         val speed = effectiveRate(SENTENCE_BASE_RATE)
         val sid = kokoroSid(accent())
-        val key = "$sid|${(speed * 100).toInt()}|$text"
+        val key = "$sid|${(speed * 100).toInt()}|$say"
         if (kokoroCache.get(key) != null) return
         VikiKokoro.worker.execute {
             if (!VikiKokoro.isReady()) VikiKokoro.prepare(appContext)
             if (!VikiKokoro.isReady() || kokoroCache.get(key) != null) return@execute
-            val samples = VikiKokoro.synthesize(appContext, text, sid, speed) ?: return@execute
+            val samples = VikiKokoro.synthesize(appContext, say, sid, speed) ?: return@execute
             if (samples.isNotEmpty()) kokoroCache.put(key, samples)
-            Log.i(TAG, "prefetch done '${text.take(24)}' cached=${kokoroCache.get(key) != null}")
+            Log.i(TAG, "prefetch done '${say.take(24)}' cached=${kokoroCache.get(key) != null}")
         }
     }
 
@@ -432,12 +478,14 @@ class VikiSpeaker(
             val f = java.io.File(dir, "last_sentence.wav")
             java.io.DataOutputStream(java.io.BufferedOutputStream(f.outputStream())).use { out ->
                 val dataLen = samples.size * 2
+
                 fun le32(v: Int) {
                     out.write(v and 0xFF)
                     out.write((v shr 8) and 0xFF)
                     out.write((v shr 16) and 0xFF)
                     out.write((v shr 24) and 0xFF)
                 }
+
                 fun le16(v: Int) {
                     out.write(v and 0xFF)
                     out.write((v shr 8) and 0xFF)
@@ -499,7 +547,7 @@ class VikiSpeaker(
             return
         }
         runCatching { engine.setSpeechRate(r) }
-        val line = List(times) { word }.joinToString(", ")
+        val line = List(times) { speechText(word) }.joinToString(", ")
         engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, "viki-repeat")
         Log.i(TAG, "repeat via tts '$line' x$r")
     }
