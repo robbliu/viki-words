@@ -21,19 +21,26 @@ import java.time.LocalDate
 object VikiPlan {
     const val PREF_PLAN_BOOKS = "viki_plan_books"
 
-    /** 筛牌组固定名：不叫「今日学习」而挂在 Viki Words 下，牌组树里不至于和教材混在一起 */
-    /** 「今日学习」筛牌组的名字；学习会话取词时用它判断「这张卡正在学」 */
-    internal const val STUDY_DECK_NAME = "Viki Words::今日学习"
-    private const val DECK_NAME = STUDY_DECK_NAME
-
     /**
-     * 上次重建筛牌组时的「配方指纹」：日期 + 计划册 + 两个上限。
+     * 分段学习快照（路线丙）：复习段、新词段各一份纯一类 filtered deck。
      *
-     * 筛牌组是按 limit 重新收卡的：每重建一次，已学掉的新卡就不再缺席，
-     * 「今天还剩 N 张」会从 13 回弹到 20，还跟上一组结果页对不上。
-     * 配方没变就不重建，只把牌组选中，让数字一天之内单调递减。
+     * 逐张 pop 的后端模型下，同一快照混卡再按段过滤会把顶部错位成被跳过的卡，
+     * 结账会被「not at top of queue」拒掉；纯一类快照才能保证「后端顶部 = 当前展示卡」。
      */
-    private const val PREF_DECK_SIG = "viki_study_deck_sig"
+    /** 复习段快照：只装到期复习 / 已到期学习中，不含新卡 */
+    internal const val STUDY_DECK_NAME_REVIEW = "Viki Words::今日复习"
+    /** 新词段快照：只装计划册新卡，不含复习 / lrn */
+    internal const val STUDY_DECK_NAME_NEW = "Viki Words::今日新词"
+    /** 限定词集（错题本 / 我的词本）临时快照：只装本批挑中的卡，贴后端队列顶部（#80 甲） */
+    internal const val SCOPE_DECK_NAME = "Viki Words::限时词集"
+
+    /** 配方指纹：复习 / 新词各一份（段内配方没变就不重建，只沿用快照） */
+    private const val PREF_DECK_SIG_REVIEW = "viki_study_deck_sig_review"
+    private const val PREF_DECK_SIG_NEW = "viki_study_deck_sig_new"
+
+    /** 命中分段学习快照（复习段或新词段）；指定词集路径判断「卡在今日学习快照里」用 */
+    internal fun isStudyDeck(name: String): Boolean =
+        name == STUDY_DECK_NAME_REVIEW || name == STUDY_DECK_NAME_NEW
 
     /** 新词当天硬上限：目标 N 之外的超额最多学到这么多（2026-12-14 拍板） */
     const val HARD_CAP_NEW = 20
@@ -103,11 +110,91 @@ object VikiPlan {
     }
 
     /**
-     * 重建并选中「今日学习」筛牌组：到期卡取自所有已学册，新卡只取自计划各册。
+     * 会话进入时把复习段、新词段两份快照都备齐（沿用不足一组的补刷重建）。
+     * 单段备料走 [prepareSegmentDeck]。
+     */
+    suspend fun prepareStudyDeck(ctx: Context) {
+        prepareSegmentDeck(ctx, isNew = false)
+        prepareSegmentDeck(ctx, isNew = true)
+    }
+
+    /**
+     * 限定词集路径（错题本 / 词本）备料：把本批挑中的 cid 装进临时筛牌组并选中，
+     * 让后端就绪队列顶部就是这批卡，结账才能走标准顶部校验、调度落库（#80 甲方案）。
      *
+     * 与主会话快照同一套 filtered deck 机制（`reschedule = true`，答完按正常曲线走），
+     * 区别只在搜索口径：主会话按 `is:due` / `is:new`，这里按 `cid:` 精确限定本批卡。
+     *
+     * @param cids 本批卡 id（已按展示偏好排好序）；空列表返回 null
+     * @return 临时快照牌组 id；空列表返回 null
+     */
+    suspend fun prepareScopeDeck(cids: List<Long>): DeckId? =
+        withCol {
+            if (cids.isEmpty()) return@withCol null
+            val existing = decks.idForName(SCOPE_DECK_NAME)
+            val input =
+                filteredDeckForUpdate {
+                    id = existing ?: 0
+                    name = SCOPE_DECK_NAME
+                    allowEmpty = true
+                    config =
+                        filtered {
+                            reschedule = true
+                            searchTerms.add(
+                                searchTerm {
+                                    search = "cid:" + cids.joinToString(",")
+                                    limit = cids.size
+                                    order = Order.OLDEST_REVIEWED_FIRST
+                                },
+                            )
+                        }
+                }
+            val did = sched.addOrUpdateFilteredDeck(input).id
+            decks.select(did)
+            android.util.Log.i("VikiPlan", "限时词集快照已备 did=$did cids=${cids.size}")
+            did
+        }
+
+    /**
+     * 退出限定词集会话后清空临时快照：重建为空搜索（只清筛牌组内容，**不 removeDecks、不删源卡**），
+     * 避免上一批 cid 残留在快照里污染下一次进组。主会话快照不受影响。
+     */
+    suspend fun clearScopeDeck() {
+        runCatching {
+            withCol {
+                val existing = decks.idForName(SCOPE_DECK_NAME) ?: return@withCol
+                val input =
+                    filteredDeckForUpdate {
+                        id = existing
+                        name = SCOPE_DECK_NAME
+                        allowEmpty = true
+                        config =
+                            filtered {
+                                reschedule = true
+                                searchTerms.add(
+                                    searchTerm {
+                                        search = "cid:0"
+                                        limit = 0
+                                        order = Order.OLDEST_REVIEWED_FIRST
+                                    },
+                                )
+                            }
+                    }
+                sched.addOrUpdateFilteredDeck(input)
+                decks.select(1L)
+                android.util.Log.i("VikiPlan", "限时词集快照已清空 did=$existing")
+            }
+        }
+    }
+
+    /**
+     * 重建并选中指定段的纯一类筛牌组。
+     *
+     * @param isNew true = 新词段快照（计划册 `is:new`，硬上限 [HARD_CAP_NEW]）；
+     *   false = 复习段快照（`is:due`，硬上限 [HARD_CAP_REVIEW]）。
      * @return 可学习的牌组 id；计划为空或没导入过任何词时返回 null
      */
-    suspend fun prepareStudyDeck(ctx: Context): DeckId? =
+    suspend fun prepareSegmentDeck(ctx: Context, isNew: Boolean): DeckId? =
         withCol {
             val codes = books(ctx)
             if (codes.isEmpty()) return@withCol null
@@ -120,44 +207,41 @@ object VikiPlan {
                         // decks 表里的层级分隔符是 \u001f，搜索语法要用 "::"
                         "deck:\"" + it.replace("\u001f", "::") + "\""
                     } + ")"
-            // 申领量归两层口径：目标段走设置（newPerDay 已同步 goalNew），当天硬上限封 20 / 100
-            val newCountLimit = minOf(newPerDay(ctx), HARD_CAP_NEW)
-            val revLimit = HARD_CAP_REVIEW
-            val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$newCountLimit|$revLimit"
-            val existing = decks.idForName(DECK_NAME)
-            if (existing != null && prefs(ctx).getString(PREF_DECK_SIG, null) == sig) {
-                // 配方没变：直接用上次收好的卡，别重置「今天还剩多少」
-                decks.select(existing)
-                return@withCol existing
-            }
-            // 错题本里有多少词：仅用于日志与「先补错题」的说明，不再单独加搜索项
-            // （实测把 tag 搜索项放在最前面时，后面的 is:due / is:new 项一张卡都不取，整组只出错题）
-            val weakCount =
-                db.query("select count(*) from notes where tags like '%${VikiWeak.TAG}%'").use {
-                    if (it.moveToNext()) it.getInt(0) else 0
+            val deckName = if (isNew) STUDY_DECK_NAME_NEW else STUDY_DECK_NAME_REVIEW
+            val sigKey = if (isNew) PREF_DECK_SIG_NEW else PREF_DECK_SIG_REVIEW
+            val searchQuery = if (isNew) newSearch else "is:due"
+            val cap = if (isNew) HARD_CAP_NEW else HARD_CAP_REVIEW
+            val ordering = if (isNew) Order.ADDED else Order.OLDEST_REVIEWED_FIRST
+
+            val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$isNew|$cap"
+            val existing = decks.idForName(deckName)
+            if (existing != null && prefs(ctx).getString(sigKey, null) == sig) {
+                // 配方没变：先看快照里还剩多少**内核就绪队列会吐**的可学卡。够一组就直接沿用，
+                // 别重置「今天还剩多少」；不足一组则落到下面重建分支补刷。口径必须与就绪队列一致：
+                // 未到期学习中 / 埋没 / 暂停卡都不算剩余，否则会把取不到的卡当成够用（#70）。
+                val today = sched.today
+                val nowSec = System.currentTimeMillis() / 1000L
+                val left = snapshotRemaining(existing, today, nowSec, isNew)
+                if (left >= VikiStudy.batchSize(ctx)) {
+                    decks.select(existing)
+                    return@withCol existing
                 }
+                android.util.Log.i("VikiPlan", "$deckName 剩余 $left 不足一组，补刷重建")
+            }
             val input =
                 filteredDeckForUpdate {
                     id = existing ?: 0
-                    name = DECK_NAME
+                    name = deckName
                     allowEmpty = true
                     config =
                         filtered {
                             // 重新排期：在筛牌组里答的卡按正常记忆曲线走，不会掉回「新卡」
                             reschedule = true
-                            // 错题已在 markWrong 时改成「今天到期」，所以排进 is:due 里，按到期日排在最前
                             searchTerms.add(
                                 searchTerm {
-                                    search = "is:due"
-                                    limit = revLimit
-                                    order = Order.OLDEST_REVIEWED_FIRST
-                                },
-                            )
-                            searchTerms.add(
-                                searchTerm {
-                                    search = newSearch
-                                    limit = newCountLimit
-                                    order = Order.ADDED
+                                    search = searchQuery
+                                    limit = cap
+                                    order = ordering
                                 },
                             )
                         }
@@ -165,8 +249,8 @@ object VikiPlan {
             val changes = sched.addOrUpdateFilteredDeck(input)
             val did = changes.id
             decks.select(did)
-            prefs(ctx).edit().putString(PREF_DECK_SIG, sig).apply()
-            android.util.Log.i("VikiPlan", "筛牌组已重建 did=$did new=$newSearch weak=$weakCount")
+            prefs(ctx).edit().putString(sigKey, sig).apply()
+            android.util.Log.i("VikiPlan", "筛牌组已重建 did=$did $deckName")
             did
         }
 
@@ -187,6 +271,32 @@ object VikiPlan {
                 "where c.type = 0 and d.name in (" +
                 names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" } + ")"
         col.db.query(sql).use { cur -> return if (cur.moveToNext()) cur.getInt(0) else 0 }
+    }
+
+    /**
+     * 分段快照里还剩多少**内核就绪队列会吐**的可学卡：
+     * - 新词段（[isNew]）：只数新卡 type=0；
+     * - 复习段（非 [isNew]）：到期复习 type=2（due <= today）+ 已到期学习中 type=1（due <= nowSec）。
+     * 排除埋没（queue=3/4）、暂停（queue=-1 / type=3）与未到期学习中——这些 `getQueuedCards`
+     * 不会吐，不能算进剩余，否则补刷判定会误判「够用」而不重建，结果一组取不到满卡（#70）。
+     * 粗判即可，只用来决定「够不够再开一组」，不参与达标算账。
+     */
+    private fun Collection.snapshotRemaining(
+        did: DeckId,
+        today: Int,
+        nowSec: Long,
+        isNew: Boolean,
+    ): Int {
+        val typeClause =
+            if (isNew) {
+                "type = 0"
+            } else {
+                "(type = 2 and due <= $today) or (type = 1 and due <= $nowSec)"
+            }
+        return db.query(
+            "select count(*) from cards where did = $did " +
+                "and type <> 3 and queue not in (-1, 3, 4) and $typeClause",
+        ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
     }
 
     /**

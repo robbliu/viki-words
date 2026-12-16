@@ -189,6 +189,13 @@ class VikiHomeActivity : AnkiActivity() {
                                             StudyMode.NORMAL -> BatchOrder.DUE_FIRST
                                         }
                                     },
+                                // 主会话起始段：只看新词进新词段，其余先进复习段；限定词集路径不使用
+                                initialSegment =
+                                    if (studyScope.value == null && studyMode.value == StudyMode.NEW_FIRST) {
+                                        StudySegment.NEW
+                                    } else {
+                                        StudySegment.REVIEW
+                                    },
                                 title =
                                     studyScopeLabel.value ?: when (studyMode.value) {
                                         StudyMode.NEW_FIRST -> "先学新词"
@@ -204,9 +211,6 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiWordbook.toggle(this@VikiHomeActivity, bookId, w.word, w.cn, w.pos, w.bookCode)
                                     refreshWordbook()
                                 },
-                                // 三个入口各管一段，别互相串：小范围词集（错题本/词本）不套这两个过滤
-                                onlyNew = studyScope.value == null && studyMode.value == StudyMode.NEW_FIRST,
-                                onlyDue = studyScope.value == null && studyMode.value == StudyMode.REVIEW_FIRST,
                                 backRequest = backQuitTick.intValue,
                             )
                         } else if (weakOpen.value) {
@@ -214,6 +218,7 @@ class VikiHomeActivity : AnkiActivity() {
                                 onBack = { weakOpen.value = false },
                                 onStartStudy = { words ->
                                     // 和首页「开始学习」同一套逻辑，只是把范围限定在这批错题
+                                    android.util.Log.w("VikiStudy", "错题本进练习 words=${words.size} $words")
                                     studyScope.value = words.map { it.lowercase() }.toSet()
                                     studyScopeLabel.value = "错题本"
                                     markOriginFromWeak()
@@ -514,6 +519,8 @@ class VikiHomeActivity : AnkiActivity() {
         // A1：进首页即先按快照/设置发一条 plan（0 也发），覆盖「打开就退出」；
         // 库存收窄值等统计就绪后由 vikiGoalPlan 再发一条纠正，同日同值幂等不重发。
         runCatching { WordReport.sendPlan(this) }
+        // #81 回前台补报：退出/切后台/被杀重拉后，把当日账本与待发包一并带上
+        runCatching { WordReport.flushQueue(this) }
         // 从复习页回来要刷新进度条与统计，否则会显示上一次的旧数字
         refreshStats()
         refreshLibrary()
@@ -607,6 +614,7 @@ class VikiHomeActivity : AnkiActivity() {
      * 没有计划时把用户送到词库页去勾选教材。
      */
     private fun startStudy(mode: StudyMode) {
+        android.util.Log.w("VikiStudy", "首页 startStudy mode=$mode 残留scope=${studyScope.value}")
         lifecycleScope.launch {
             val prepared =
                 withContext(Dispatchers.IO) {

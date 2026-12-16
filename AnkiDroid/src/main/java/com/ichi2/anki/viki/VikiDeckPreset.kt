@@ -97,13 +97,14 @@ object VikiDeckPreset {
         val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
         val preset = prefs.getString(PREF_PRESET, PRESET_STANDARD) ?: PRESET_STANDARD
         val target = spec(preset) ?: return
-        // 新卡/天只跟「每天学几个新词」走，节奏预设不再提供这一项
-        var newLimit = newPerDay(ctx)
+        // 新卡日上限：内核只认硬上限 20（与复习 100 对称）。设置里的目标 N 是软目标，只用于达标算账，
+        // 不卡内核超额——目标内保底位由取词层压，目标外只要未达 20 就可继续（2026-12-15 口径统一）。
+        val goalNew = newPerDay(ctx)
         // 出厂从未进过设置页：new_per_day 缺键，把目标值落盘同步，避免两键各走各的
         if (prefs.getString(PREF_NEW_PER_DAY, null) == null) {
-            prefs.edit().putString(PREF_NEW_PER_DAY, newLimit.toString()).apply()
+            prefs.edit().putString(PREF_NEW_PER_DAY, goalNew.toString()).apply()
         }
-        newLimit = newLimit.coerceAtMost(VikiPlan.HARD_CAP_NEW)
+        val newLimit = VikiPlan.HARD_CAP_NEW
         // 复习日上限统一硬封顶 100，档位不提供这一项；标记与库内实际值同口径（封顶后值）
         val revLimit = VikiPlan.HARD_CAP_REVIEW
         val marker = "$preset|$newLimit|$revLimit|${target.stepsSec}|${target.intervalFactor}|${target.lapseStepsSec}"

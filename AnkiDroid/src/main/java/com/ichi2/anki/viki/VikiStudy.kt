@@ -3,15 +3,18 @@
 //
 // 与「小测」不同，学习会话**会写调度**：一组词先逐个看卡（看词→释义→例句），
 // 组内做一遍 4 选 1 检测，检测通过按 GOOD 结账、没通过按 AGAIN 结账并进错题本。
-// 队列来自「今日学习」筛牌组（VikiPlan.prepareStudyDeck 已经把该牌组选中）。
+// 队列来自分段筛牌组（复习段 / 新词段各一份纯一类快照，见 VikiPlan.prepareSegmentDeck）。
 package com.ichi2.anki.viki
 
 import anki.scheduler.CardAnswer.Rating
 import anki.scheduler.QueuedCards
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
+import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.utils.ext.answerCard
 import com.ichi2.anki.viki.ui.markWordDone
 import com.ichi2.anki.viki.ui.vikiGoalNew
+import com.ichi2.anki.viki.ui.vikiGoalReview
 import com.ichi2.anki.viki.ui.wordsDoneToday
 import timber.log.Timber
 
@@ -36,6 +39,12 @@ data class StudyWord(
     val collocation: String = "",
     /** note 第 16 字段：易混词（look::看（静态），换行分隔多条） */
     val confusable: String = "",
+    /**
+     * 是否限定词集练习（错题本 / 词本）。true 表示这次练习**不写 Anki 调度**：
+     * 不调 answerCard、不改 ivl/type/queue/due，只走 Viki 账本（今日完成 + 毕业进度）；
+     * 间隔更新交给主会话正常复习。主会话队列复习为 false（写调度）。
+     */
+    val scopePractice: Boolean = false,
 )
 
 /**
@@ -83,9 +92,16 @@ data class StudyDetail(
     val isEmpty: Boolean get() = cn.isBlank() && exampleEn.isBlank() && phrases.isEmpty
 }
 
-/** 首页三个入口：新词优先 / 复习优先 / 正常（正常＝到期复习先清，余下的名额补新词） */
+/** 首页三个入口：新词优先 / 复习优先 / 正常（正常＝先清复习段，再进新词段） */
 enum class StudyMode { NORMAL, NEW_FIRST, REVIEW_FIRST }
-/** 一组词的取词顺序 */
+
+/** 学习会话段（路线丙）：复习段、新词段各走一份纯一类快照，段内贴后端队列原序，不跨类型重排 */
+enum class StudySegment { REVIEW, NEW }
+
+/** 池分层：核心池＝目标内剩余；继续池＝两目标达成后的硬上限剩余（加分项） */
+enum class PoolPhase { CORE, CONT }
+
+/** 一组词的取词顺序（仅指定词集路径 nextBatchInWords 使用；主会话已改段枚举） */
 enum class BatchOrder {
     /** 新卡排前面（「新词」入口） */
     NEW_FIRST,
@@ -93,8 +109,32 @@ enum class BatchOrder {
     /** 按队列原顺序，不重排（「复习」入口） */
     QUEUE_AS_IS,
 
-    /** 到期/学习中排前面，新卡放最后（「开始学习」入口：先清复习，再补新词） */
+    /** 到期/学习中排前面，新卡垫底（错题本 / 词本限定词集用） */
     DUE_FIRST,
+}
+
+/**
+ * 分段剩余账本（路线丙）：核心池 / 继续池 × 复习 / 新词，供段切换与四类结算判定。
+ * 口径与 [nextBatch] 同一套预算，避免「还剩 N」和实际取词两套账（#72）。
+ */
+data class RemainingInfo(
+    /** 核心池：复习目标内还差几个 */
+    val revCore: Int,
+    /** 核心池：新词目标内还差几个 */
+    val newCore: Int,
+    /** 继续池：复习硬上限内还能练几个 */
+    val revCont: Int,
+    /** 继续池：新词硬上限内还能练几个 */
+    val newCont: Int,
+) {
+    /** 核心池是否已全部清空（两目标都达成） */
+    val coreCleared: Boolean get() = revCore == 0 && newCore == 0
+
+    /** 继续池是否掏空 */
+    val contEmpty: Boolean get() = revCont == 0 && newCont == 0
+
+    /** 全部掏空 */
+    val allEmpty: Boolean get() = coreCleared && contEmpty
 }
 
 object VikiStudy {
@@ -117,79 +157,85 @@ object VikiStudy {
             ?: BATCH_SIZE
 
     /**
-     * 取下一组词。
+     * 取下一组词（路线丙：按段 + 池分层）。
      *
-     * @param order 取词顺序：新词优先 / 原队列 / 到期优先（「开始学习」默认）
-     * @param onlyNew true = 只要新卡（「只看新词」入口，排掉混进来的到期卡）
-     * @param onlyDue true = 只要到期/学习中（「今日到期」入口，排掉补位的新卡）
+     * @param segment 复习段 / 新词段；段内只取本段一类卡，贴后端队列原序，不跨类型重排
+     * @param phase 核心池（目标内剩余）/ 继续池（硬上限剩余）；核心池不取继续池的卡
+     * @param size 一组词数
+     * @param ctx 读目标键用；为空时不按目标 / 硬上限压配额（指定词集路径不经过这里）
      */
     suspend fun nextBatch(
-        order: BatchOrder = BatchOrder.NEW_FIRST,
+        segment: StudySegment,
+        phase: PoolPhase = PoolPhase.CORE,
         size: Int = BATCH_SIZE,
-        onlyNew: Boolean = false,
-        onlyDue: Boolean = false,
-        /** DUE_FIRST 下给新词留的名额（默认 0 = 不保底）：到期再多也至少留这么多位置给新词 */
-        newQuota: Int = 0,
-        /** 读目标键用；为空时不按目标内剩余压配额（指定词集路径不经过这里） */
         ctx: android.content.Context? = null,
     ): List<StudyWord> =
         runCatching {
+            // 段切换前选中对应纯一类快照，保证后端队列顶部就是本段一类卡
+            if (ctx != null) {
+                VikiPlan.prepareSegmentDeck(ctx, isNew = segment == StudySegment.NEW)
+            }
             withCol {
                 val queued = backend.getQueuedCards(fetchLimit = size * 8, intradayLearningOnly = false).cardsList
-                val filtered =
-                    if (!onlyNew && !onlyDue) {
-                        queued
-                    } else {
-                        queued.filter { q ->
-                            val isNew = q.queue == QueuedCards.Queue.NEW
-                            if (onlyNew) isNew else !isNew
-                        }
+                val isNewSeg = segment == StudySegment.NEW
+                // 段内只留本段一类；排序沿用后端原序（QUEUE_AS_IS），退役跨类型内存重排
+                val inSegment = queued.filter { (it.queue == QueuedCards.Queue.NEW) == isNewSeg }
+
+                // 段内预算分层：核心池按目标剩余封顶，继续池按硬上限剩余封顶；两类互不补位
+                val learnedNew = settledNewToday(ctx)
+                val learnedRev = wordsDoneToday(ctx)
+                val remNew = (vikiGoalNew(ctx) - learnedNew).coerceAtLeast(0)
+                val revTotal =
+                    if (vikiGoalReview(ctx) > 0) vikiGoalReview(ctx) else VikiPlan.HARD_CAP_REVIEW
+                val remRev = (revTotal - learnedRev).coerceAtLeast(0)
+                val newCapLeft = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
+                val revCapLeft = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
+                val budget =
+                    when (phase) {
+                        PoolPhase.CORE -> if (isNewSeg) remNew else remRev
+                        PoolPhase.CONT -> if (isNewSeg) newCapLeft else revCapLeft
                     }
-                val ordered =
-                    when (order) {
-                        // 新卡排最前
-                        BatchOrder.NEW_FIRST -> filtered.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
-                        // 不动队列顺序（Anki 自己按期排的那套）
-                        BatchOrder.QUEUE_AS_IS -> filtered
-                        // 到期卡（含学习中）排前，新卡垫底：一组里先把该复习的还掉，名额不够才补新词
-                        BatchOrder.DUE_FIRST -> filtered.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 1 else 0 }
-                    }
-                // 保底新词位：新旧都有时，到期卡最多占 size-quota，其余位置让给新词。
-                // 目的只有一个——复习堆得再高，也别让孩子一天一个新词都学不到。
-                // 保底位不能超过「今天目标内还能学的新词」：目标学满后不再给新词保底（到期卡占满本组），
-                // 目标内剩余不足配额时按实际剩余给位（P1-4）。超额新词不占保底，由主动继续时自然带出。
-                val quota =
-                    if (ctx != null) {
-                        val remainingGoalNew = (vikiGoalNew(ctx) - newAnsweredToday()).coerceAtLeast(0)
-                        minOf(newQuota, remainingGoalNew)
-                    } else {
-                        newQuota
-                    }
-                val picked =
-                    if (order == BatchOrder.DUE_FIRST && quota > 0) {
-                        val newPool = ordered.filter { it.queue == QueuedCards.Queue.NEW }
-                        val duePool = ordered.filter { it.queue != QueuedCards.Queue.NEW }
-                        if (newPool.isNotEmpty() && duePool.isNotEmpty()) {
-                            duePool.take((size - quota).coerceAtLeast(0)) + newPool.take(quota)
-                        } else {
-                            ordered
-                        }
-                    } else {
-                        ordered
-                    }
+                val picked = inSegment.take(budget.coerceAtMost(size))
+                // 口径⑤（SPEC §9.3）：新词段排除词级已学词的未学副本——任一册卡 type≠0 即算已学，
+                // 其未学副本不再作为新词推给孩子入学；不回 inSegment 兜底补位。
+                val learnedHeads = if (isNewSeg) learnedWordHeads() else emptySet()
+
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()
-                // 先按配额挑，不够再按原顺序补齐（noteId 去重，重复的会被跳过）
-                for (qc in picked + ordered) {
+                // 只按预算好的 picked 取（noteId 去重，重复的跳过）；不回 inSegment 兜底，
+                // 避免核心阶段目标外的词突破目标剩余预算。
+                for (qc in picked) {
                     if (out.size >= size) break
                     if (!seenNotes.add(qc.card.noteId)) continue
                     val card = Card(qc.card)
                     val f = card.note(this).fields
-                    out.add(studyWordOf(qc.card.id, f, qc.queue == QueuedCards.Queue.NEW) ?: continue)
+                    val head = f.getOrNull(0).orEmpty().trim().lowercase()
+                    if (isNewSeg && head in learnedHeads) continue
+                    val sw = studyWordOf(qc.card.id, f, qc.queue == QueuedCards.Queue.NEW)
+                    if (sw == null) continue
+                    out.add(sw)
                 }
                 out
             }
         }.getOrElse { emptyList() }
+
+    /**
+     * 词级已学词头集合：任一册卡 `type≠0`（lrn / rev / 重学）即算该词已学（SPEC §9.3 口径 1）。
+     * 供主会话新词段排除已学词的未学副本；指定词集 / 错题本路径不走这个过滤。
+     */
+    private fun com.ichi2.anki.libanki.Collection.learnedWordHeads(): Set<String> {
+        val heads = HashSet<String>()
+        db.query(
+            "select distinct n.flds from notes n join cards c on c.nid = n.id where c.type != 0",
+        ).use { cur ->
+            while (cur.moveToNext()) {
+                val f = (cur.getString(0) ?: "").split('\u001f')
+                val h = f.firstOrNull()?.trim()?.lowercase().orEmpty()
+                if (h.isNotEmpty()) heads.add(h)
+            }
+        }
+        return heads
+    }
 
     /**
      * 把一张卡解成 [StudyWord]。抽出来给「今日队列」和「指定词集」两条取词路径共用，
@@ -247,9 +293,15 @@ object VikiStudy {
         ctx: android.content.Context? = null,
     ): List<StudyWord> =
         runCatching {
-            withCol {
+            // 第一段：SQL 挑本批候选卡（nid 选优 + 排序），只算出候选 cid 集合
+            var candNids: Set<Long> = emptySet()
+            // 口径②（SPEC §9.3）：每词主卡（cid/nid/type），带出第二段直出。
+            // 已学主卡可能未到期、不在后端就绪队列，错题本 / 词本仍要练它，不能退而取未学副本。
+            class Primary(val cid: Long, val nid: Long, val type: Int)
+            val primaries = mutableListOf<Primary>()
+            val candidateCids = withCol {
                 val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
-                if (keys.isEmpty()) return@withCol emptyList<StudyWord>()
+                if (keys.isEmpty()) return@withCol emptyList<Long>()
 
                 val planNames =
                     if (ctx == null) {
@@ -260,41 +312,69 @@ object VikiStudy {
                         }.getOrDefault(emptyList())
                     }
 
-                // 每个词挑一条笔记：nid -> 分数
-                val bestByWord = HashMap<String, Pair<Long, Int>>()
+                // 每个词收集跨册候选卡，挑主卡：已学(type≠0)优先 > 计划册内 > 字段更全/间隔更成熟
+                // （SPEC §9.3 口径 2：作答落主卡，不在未学副本上重复作答）。
+                data class Cand(
+                    val cid: Long,
+                    val nid: Long,
+                    val type: Int,
+                    val due: Long,
+                    val ivl: Int,
+                    val inPlan: Boolean,
+                    val richness: Int,
+                    val length: Int,
+                )
+                val byWord = HashMap<String, MutableList<Cand>>()
                 db.query(
-                    "select n.id, n.flds, d.name from notes n " +
+                    "select c.id, c.nid, c.type, c.due, c.ivl, n.flds, d.name from notes n " +
                         "join cards c on c.nid = n.id join decks d on d.id = c.did",
                 ).use { cur ->
                     while (cur.moveToNext()) {
-                        val fields = (cur.getString(1) ?: "").split('\u001f')
+                        val fields = (cur.getString(5) ?: "").split('\u001f')
                         val key = fields.firstOrNull()?.trim()?.lowercase().orEmpty()
                         if (key !in keys) continue
-                        val deck = cur.getString(2) ?: ""
-                        val inPlan = deck == VikiPlan.STUDY_DECK_NAME || planNames.any { deck.contains(it) }
+                        val deck = cur.getString(6) ?: ""
+                        val inPlan = VikiPlan.isStudyDeck(deck) || planNames.any { deck.contains(it) }
                         val richness =
                             NOTE_CONTENT_FIELDS.count { fields.getOrNull(it).orEmpty().isNotBlank() }
                         val length =
                             NOTE_CONTENT_FIELDS.sumOf { fields.getOrNull(it).orEmpty().trim().length }
-                        // 档位压过内容：计划内哪怕内容少也不换册——换册等于把进度算到另一本书的卡上
-                        val score = (if (inPlan) 1_000_000 else 0) + richness * 1_000 + length
-                        val prev = bestByWord[key]
-                        if (prev == null || score > prev.second) bestByWord[key] = cur.getLong(0) to score
+                        byWord.getOrPut(key) { mutableListOf() }.add(
+                            Cand(
+                                cur.getLong(0),
+                                cur.getLong(1),
+                                cur.getInt(2),
+                                cur.getLong(3),
+                                cur.getInt(4),
+                                inPlan,
+                                richness,
+                                length,
+                            ),
+                        )
                     }
                 }
-                if (bestByWord.isEmpty()) return@withCol emptyList<StudyWord>()
+                if (byWord.isEmpty()) return@withCol emptyList<Long>()
 
-                val noteIds = bestByWord.values.map { it.first }.distinct()
-                // cardId / nid / due / 是否新卡（type == 0）
+                fun candRank(c: Cand): Int =
+                    when {
+                        c.type != 0 && c.inPlan -> 0
+                        c.type != 0 -> 1
+                        c.inPlan -> 2
+                        else -> 3
+                    }
+                val primaryCids = HashSet<Long>()
                 val rows = mutableListOf<LongArray>()
-                db.query(
-                    "select id, nid, type, due from cards where nid in (${noteIds.joinToString(",")})",
-                ).use { cur ->
-                    while (cur.moveToNext()) {
-                        rows.add(longArrayOf(cur.getLong(0), cur.getLong(1), cur.getInt(2).toLong(), cur.getLong(3)))
+                byWord.entries.forEach { (_, list) ->
+                    list.sortWith(
+                        compareBy({ candRank(it) }, { -it.ivl }, { -it.richness }, { -it.length }),
+                    )
+                    val main = list.first()
+                    primaryCids.add(main.cid)
+                    primaries.add(Primary(main.cid, main.nid, main.type))
+                    list.forEach {
+                        rows.add(longArrayOf(it.cid, it.nid, it.type.toLong(), it.due))
                     }
                 }
-                if (rows.isEmpty()) return@withCol emptyList<StudyWord>()
 
                 val isNewOf: (LongArray) -> Boolean = { it[2] == 0L }
                 val ordered =
@@ -304,14 +384,56 @@ object VikiStudy {
                         BatchOrder.DUE_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 1 else 0 }, { it[3] }))
                     }
 
-                val seenNotes = HashSet<Long>()
-                val out = mutableListOf<StudyWord>()
+                // nid 去重，主卡先入，同词其余卡排后兜底；按优先序多取一倍兜底不可学卡
+                val seenCandNids = HashSet<Long>()
+                val cids = mutableListOf<Long>()
+                for (cid in primaryCids) {
+                    cids.add(cid)
+                }
                 for (row in ordered) {
+                    if (!seenCandNids.add(row[1])) continue
+                    if (row[0] in primaryCids) continue
+                    cids.add(row[0])
+                    if (cids.size >= size * 2) break
+                }
+                candNids = seenCandNids.toSet()
+                cids
+            }
+            if (candidateCids.isEmpty()) return@runCatching emptyList<StudyWord>()
+
+            // 贴临时快照到后端队列（suspend，须在 withCol 外的协程上下文）；#80 甲
+            VikiPlan.prepareScopeDeck(candidateCids)
+
+            // 第二段：主卡直出。已学主卡可能未到期、不在后端就绪队列，错题本 / 词本仍要练它，
+            // 所以不依赖就绪队列；后端队列只作主卡字段残缺 / 缺失时的兜底。
+            withCol {
+                val queued =
+                    backend.getQueuedCards(fetchLimit = candidateCids.size, intradayLearningOnly = false).cardsList
+                val seenNotes = HashSet<Long>()
+                val outHeads = HashSet<String>()
+                val out = mutableListOf<StudyWord>()
+                // 主卡优先：isNew 按主卡自身 type 词级判定（type≠0 即复习，不信后端队列类型；口径①）
+                for (p in primaries) {
                     if (out.size >= size) break
-                    if (!seenNotes.add(row[1])) continue
-                    val card = Card(this, row[0])
-                    val note = card.note(this)
-                    out.add(studyWordOf(row[0], note.fields, isNewOf(row)) ?: continue)
+                    if (!seenNotes.add(p.nid)) continue
+                    val card = Card(this, p.cid)
+                    val f = card.note(this).fields
+                    val sw = studyWordOf(p.cid, f, p.type == 0) ?: continue
+                    outHeads.add(sw.word.trim().lowercase())
+                    out.add(sw.copy(scopePractice = true))
+                }
+                // 兜底：主卡残缺 / 缺失时，再从就绪队列取同词副本（白名单 nid，#89）；已出词头不再重复取副本
+                for (qc in queued) {
+                    if (out.size >= size) break
+                    if (qc.card.noteId !in candNids) continue
+                    if (!seenNotes.add(qc.card.noteId)) continue
+                    val card = Card(qc.card)
+                    val f = card.note(this).fields
+                    val sw = studyWordOf(qc.card.id, f, qc.queue == QueuedCards.Queue.NEW) ?: continue
+                    val head = sw.word.trim().lowercase()
+                    if (head in outHeads) continue
+                    outHeads.add(head)
+                    out.add(sw.copy(scopePractice = true))
                 }
                 out
             }
@@ -395,39 +517,44 @@ object VikiStudy {
     ): StudyPhrases = detailOf(word, deckHint).phrases
 
     /**
-     * 今日队列还剩多少个**词**（去重，不含卡重），用于「本组学完，还剩 N 个」。
+     * 分段剩余账本（复习/新词 × 核心/继续），用于段切换与四类结算判定。
      *
      * 为什么按词不按张（2026-12-08 改）：
      * - 同一词在多册各有一张卡，`counts()` 给的是「张」，会把 48 个词说成 60 张；
      * - 目标 R 的口径是「词」，队列也要同单位，否则「目标 20 个 / 还剩 60 张」根本不是一套账。
      *
-     * 新词侧受当天硬上限 20 封顶；复习侧受当天硬上限 100 封顶（2026-12-14 拍板口径）。
-     * 目标段 N / R 由达标账本另算，这里只负责「今天队列里还能继续学几个」。
+     * 核心池按目标剩余封顶；继续池按硬上限（新词 20 / 复习 100）剩余封顶。
+     * 与 [nextBatch] 同一套预算，避免「还剩 N」和实际取词两套账（#72）。
      */
-    suspend fun remaining(ctx: android.content.Context): Int =
+    suspend fun remaining(ctx: android.content.Context): RemainingInfo =
         runCatching {
             withCol {
-                val learnedNew = newAnsweredToday()
-                val newCap = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
+                val learnedNew = settledNewToday(ctx)
                 val learnedRev = wordsDoneToday(ctx)
-                val revCap = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
-                val queued = backend.getQueuedCards(fetchLimit = 800, intradayLearningOnly = false).cardsList
-                val seen = HashSet<Long>()
-                var newLeft = 0
-                var revLeft = 0
-                for (q in queued) {
-                    if (!seen.add(q.card.noteId)) continue
-                    if (q.queue == QueuedCards.Queue.NEW) newLeft++ else revLeft++
-                }
-                minOf(newCap, newLeft) + minOf(revCap, revLeft)
+                val remNew = (vikiGoalNew(ctx) - learnedNew).coerceAtLeast(0)
+                val revTotal =
+                    if (vikiGoalReview(ctx) > 0) vikiGoalReview(ctx) else VikiPlan.HARD_CAP_REVIEW
+                val remRev = (revTotal - learnedRev).coerceAtLeast(0)
+                val newCapLeft = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
+                val revCapLeft = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
+                // 剩余库存直接数库（在册计划册新卡 / 全库到期复习），不经过当前选中的分段临时快照：
+                // 复习段快照是纯复习 deck，后端队列看不到新卡，若按队列统计 newLeft 会被压成 0，
+                // 把新词核心剩余一并算成 0，结算页误判「目标全部达成」、挡住跨段进新词（#84）。
+                val nowSec = System.currentTimeMillis() / 1000L
+                val newLeft = VikiPlan.countPlanNew(this, ctx)
+                val revLeft = VikiPlan.countDueReview(this, sched.today, nowSec)
+                RemainingInfo(
+                    revCore = minOf(remRev, revLeft),
+                    newCore = minOf(remNew, newLeft),
+                    revCont = minOf(revCapLeft, revLeft),
+                    newCont = minOf(newCapLeft, newLeft),
+                )
             }
-        }.getOrDefault(0)
+        }.getOrDefault(RemainingInfo(0, 0, 0, 0))
 
-    /** 今天已学过几个新词：按卡去重（`count(distinct cid)`），不是行数 */
-    private fun com.ichi2.anki.libanki.Collection.newAnsweredToday(): Int {
-        val start = (sched.dayCutoff - 86_400L) * 1000L
-        return db.queryScalar("select count(distinct cid) from revlog where id > ? and type = 0", start)
-    }
+    /** 今天已结算的新词数（词级去重，读 dayword 账本，与首页/上报同源；见 SPEC §9.3） */
+    private fun settledNewToday(ctx: android.content.Context?): Int =
+        ctx?.let { WordReport.settledToday(it).first } ?: 0
 
     /**
      * 结账一张卡。
@@ -454,15 +581,49 @@ object VikiStudy {
             // 记账就整段被跳过——表现是「题答了、进度没涨」。真机上 through 就是这么漏掉的：
             // 它的 revlog 里没有今天的行，gdone 也没有它，只剩界面上的 4/5。
             val scheduled =
-                runCatching {
+            runCatching {
+                if (word.scopePractice) {
+                    // 限定词集练习（错题本 / 词本）：不写 Anki 调度，卡态交给主会话复习；
+                    // 未到期主卡本就不在就绪队列，直交必然被 top 校验拒，这里不再空跑。
+                    Timber.i("VikiStudy: 词集练习不调度 word=${word.word} cardId=${word.cardId}")
+                } else {
+                    Timber.w("VikiStudy: 主会话写调度 word=${word.word} cardId=${word.cardId} isNew=${word.isNew}")
                     withCol {
-                        val card = Card(this, word.cardId)
-                        sched.answerCard(card, ratingOf(correct, produced, afterFail))
+                        // 标准结账路径：读后端队列顶部状态，核对身份后用顶部卡 + 其调度状态提交，
+                        // 与原生 Reviewer 同口径（#67）。
+                        val state = sched.currentQueueState()
+                        val rating = ratingOf(correct, produced, afterFail)
+                        when {
+                            state == null -> {
+                                // 队列无顶部卡（错题本 / 词本的未到期主卡不在就绪队列）：回退两参直交展示主卡，
+                                // 对齐 settleByWord 口径；记账照旧不倒退。
+                                Timber.w("VikiStudy: 队列无顶部卡，回退两参直交 word=${word.word} cardId=${word.cardId}")
+                                sched.answerCard(Card(this, word.cardId), rating)
+                            }
+                            state.topCard.id != word.cardId -> {
+                                // 顶部与展示卡错位：展示的是指定词集主卡（可能未到期），队列顶部是副本 / 上一组卡。
+                                // 回退两参直交展示主卡，不在未学副本上重复作答（口径②）。
+                                Timber.w(
+                                    "VikiStudy: 顶部错位，回退两参直交 card=${word.cardId} top=${state.topCard.id} word=${word.word}",
+                                )
+                                sched.answerCard(Card(this, word.cardId), rating)
+                            }
+                            else -> {
+                                val answer =
+                                    sched.answerCard(
+                                        state.topCard,
+                                        state.states,
+                                        rating,
+                                    )
+                                sched.answerCard(answer)
+                            }
+                        }
                     }
-                    true
-                }.onFailure {
-                    Timber.w(it, "VikiStudy: 结账时调度失败 cardId=${word.cardId} word=${word.word}")
-                }.getOrDefault(false)
+                }
+                true
+            }.onFailure {
+                Timber.w(it, "VikiStudy: 结账时调度失败 cardId=${word.cardId} word=${word.word}")
+            }.getOrDefault(false)
             // 目标进度按「词」记账：复习词答完就记一个，同一个词一天只算一次（见 VikiGoal）
             // 调度失败也照记：孩子确实过了这个词，进度不该因为一次写入失败倒退
             if (!word.isNew) markWordDone(ctx, word.word)
@@ -494,9 +655,9 @@ object VikiStudy {
     /**
      * 按单词结账（小测用：小测只有词，没有 cardId）。
      *
-     * 一个词可能在多册里各有一张卡，只答其中一张，否则同一次作答会被记两遍。
-     * 优先答「已经不是新卡」的那张，没有才走新卡 —— 新卡答完即从「新」里毕业，
-     * 这样老师留词、自建词本里没学过的词也能通过小测正式入学。
+     * 方案①：小测不写 Anki 调度——不调 answerCard、不改 ivl/type/queue/due，只读卡 type 决定
+     * 记账口径；间隔更新交给主会话正常复习。主卡选择（SPEC §9.3 口径 2）：已学(type≠0)优先，
+     * 已学内部间隔最成熟(ivl 大)优先；返回 0 = 新卡（小测不计完成），其余 = 复习卡（记一笔完成）。
      */
     suspend fun settleByWord(
         ctx: android.content.Context,
@@ -508,20 +669,24 @@ object VikiStudy {
             val nids = VikiWeak.noteIdsOf(word)
             val answered =
                 withCol {
-                    val cids = mutableListOf<Pair<Long, Int>>()
+                    data class SettleCard(val cid: Long, val type: Int, val ivl: Int)
+                    val cids = mutableListOf<SettleCard>()
                     nids.forEach { nid ->
-                        db.query("select id, type from cards where nid = $nid").use { cur ->
-                            while (cur.moveToNext()) cids.add(cur.getLong(0) to cur.getInt(1))
+                        db.query("select id, type, ivl from cards where nid = $nid").use { cur ->
+                            while (cur.moveToNext()) {
+                                cids.add(SettleCard(cur.getLong(0), cur.getInt(1), cur.getInt(2)))
+                            }
                         }
                     }
                     // -1 = 没有卡可答（withCol 的返回类型要 Int，不能用 false 占位）
                     if (cids.isEmpty()) return@withCol -1
-                    val target = cids.firstOrNull { it.second != 0 } ?: cids.first()
-                    // 调度单兜一层：答不进去也要把「这个词今天过了」记下来（同 settle）
-                    runCatching { sched.answerCard(Card(this, target.first), ratingOf(correct, produced)) }
-                        .onFailure { Timber.w(it, "VikiStudy: 小测结账调度失败 word=$word cardId=${target.first}") }
+                    // 已学优先，已学内部间隔更成熟（ivl 大）优先；新卡垫底
+                    cids.sortWith(compareBy({ if (it.type != 0) 0 else 1 }, { -it.ivl }))
+                    val target = cids.first()
+                    // 小测不写 Anki 调度（方案①）：不调 answerCard、不改卡态，只读卡 type 决定记账口径。
+                    // 间隔更新交给主会话正常复习；未到期卡本就不在就绪队列，直交也会被 top 校验拒。
                     // 第二项是卡 type：0 = 新卡，其余都算复习词
-                    target.second
+                    target.type
                 }
             if (answered < 0) return@runCatching -1
             if (answered != 0) markWordDone(ctx, word)

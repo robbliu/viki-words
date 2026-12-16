@@ -26,16 +26,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,7 +46,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -280,24 +275,6 @@ fun VikiSettingsScreen(
                                 setVikiGoalReview(ctx, r)
                                 // A3：目标被改即重发一条 plan（库存收窄由下次首页刷新纠正）
                                 runCatching { WordReport.sendPlan(ctx, goalReview = r) }
-                                revision++
-                            }
-                        }
-                    },
-                    RowSpec(
-                        title = "一组里给新词留几个位置",
-                        summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学",
-                        value = "${vikiMixNewQuota(ctx)} 个词",
-                    ) {
-                        withParentPin {
-                            openOptionsRaw(
-                                "一组里给新词留几个位置",
-                                listOf("0", "1", "2", "3"),
-                                listOf("0 个词（不保底）", "1 个词", "2 个词", "3 个词"),
-                                vikiMixNewQuota(ctx).toString(),
-                                summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学",
-                            ) { picked ->
-                                setVikiMixNewQuota(ctx, picked.toIntOrNull() ?: VIKI_MIX_NEW_QUOTA_DEFAULT)
                                 revision++
                             }
                         }
@@ -673,31 +650,31 @@ fun VikiSettingsScreen(
                         }
                     } else {
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                            WideSettingsCard("学习量", amountRows)
-                            WideSettingsCard(
-                                "词书导入",
-                                importRows,
-                                footnote = "选 .apkg 导入，可多选，导完自动刷新",
-                            )
-                            WideSettingsCard(
-                                "数据与备份",
-                                backupRows,
-                                footnote = "包只带学习进度、设置和我的词本；换机后重新导入同版词书即可",
-                            )
-                        }
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                            WideSettingsCard("题型与难度", quizRows)
-                            WideSettingsCard("关于", deviceRows, footnote = deviceFoot)
-                        }
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                            WideSettingsCard("声音与显示", voiceRows)
-                            WideSettingsCard(
-                                "家长",
-                                pinRows,
-                                footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
-                            )
-                        }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                WideSettingsCard("学习量", amountRows)
+                                WideSettingsCard(
+                                    "词书导入",
+                                    importRows,
+                                    footnote = "选 .apkg 导入，可多选，导完自动刷新",
+                                )
+                                WideSettingsCard(
+                                    "数据与备份",
+                                    backupRows,
+                                    footnote = "包只带学习进度、设置和我的词本；换机后重新导入同版词书即可",
+                                )
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                WideSettingsCard("题型与难度", quizRows)
+                                WideSettingsCard("关于", deviceRows, footnote = deviceFoot)
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                WideSettingsCard("声音与显示", voiceRows)
+                                WideSettingsCard(
+                                    "家长",
+                                    pinRows,
+                                    footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
+                                )
+                            }
                         }
                     }
                     Spacer(Modifier.height(20.dp))

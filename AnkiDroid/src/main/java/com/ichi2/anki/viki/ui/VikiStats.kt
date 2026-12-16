@@ -148,7 +148,8 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
 
             var answered = 0
             var correct = 0
-            var newToday = 0
+            // 新词完成数按词级账本取（与首页/上报同源，见 SPEC §9.3）；newCardHits 只用于掌握档集合
+            var newToday = WordReport.settledToday(ctx).first
             // 净学会：今天的新卡里答对 ≥2 次的张数（"真的记住了"，只展示、不设目标）
             val newCardHits = HashMap<Long, IntArray>() // cid -> [作答次数, 答对次数]
 
@@ -165,12 +166,11 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                         answered++
                         val hit = cur.getInt(2) > 1
                         if (hit) correct++
-                        // type = 0 表示这条作答发生在「新卡」上，一张卡一行
+                        // type = 0 表示这条作答发生在「新卡」上；仅收集进掌握档集合，不再累加新词完成数
                         if (cur.getInt(1) == 0) {
                             val cell = newCardHits.getOrPut(cur.getLong(0)) { IntArray(2) }
                             cell[0]++
                             if (hit) cell[1]++
-                            newToday++
                         }
                     }
                 }
