@@ -133,8 +133,6 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
     runCatching {
         val usedSec = WordReport.todayUsedSec(ctx)
         CollectionManager.withCol {
-            // #126 幂等校正 type1/q3 非法调度态回新卡（无非法态时 0 次空扫）
-            VikiPlan.correctIllegalCards(this)
             val counts = sched.counts()
             // 注意：Scheduler.dayCutoff 是「明天 4 点」的边界，不是今天开始。
             // 拿它直接当「今天 0 点」用会把今天已有的作答全部挡在外面（今日作答/正确率恒为 0），

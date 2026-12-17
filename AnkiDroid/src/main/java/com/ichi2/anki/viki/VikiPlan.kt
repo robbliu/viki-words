@@ -371,25 +371,6 @@ object VikiPlan {
         }.getOrDefault(0)
 
     /**
-     * #126 校正非法调度态（幂等，库加载时扫一次）。
-     *
-     * 标准状态机合法配对：type=0↔q0 新卡、type=1↔q1 学习中、type=2↔q2 复习、type=3↔q3 重学。
-     * 实测存量 14 张被写成 `type=1(学习) + queue=3(重学)`，due=75/76 异常短值，后端判未到期、
-     * 永远不排（僵尸卡）。命中的用后端 `forgetCards` 排回新卡（清半成品进度，走标准新卡流程）；
-     * 校正后 type=0/q=0，下次扫描为空，不会重复调。后端异常不阻断主流程。
-     *
-     * @return 本次校正的卡数（0 表示无非法态）
-     */
-    internal fun correctIllegalCards(col: Collection): Int =
-        runCatching {
-            val cids = col.db.queryLongList("select id from cards where type = 1 and queue = 3")
-            if (cids.isEmpty()) return@runCatching 0
-            col.sched.forgetCards(cids, restorePosition = false, resetCounts = true)
-            android.util.Log.i("VikiPlan", "#126 校正非法调度态回新卡 ${cids.size} 张")
-            cids.size
-        }.getOrDefault(0)
-
-    /**
      * 历史逾期复习数：计划册内 `type=2、queue=2、due >= 0` 且 `due < today`（昨天及更早到期还没刷的）。
      * - 学习中卡（type=1）按秒时间戳到期，不计逾期；今日到期（`due == today`）也不计。
      * - 仅用于首页「逾期 N」胶囊提示，不参与当日达标分母：达标算账仍按 [countDueReview]
