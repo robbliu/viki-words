@@ -116,17 +116,21 @@ enum class BatchOrder {
  * 口径与 [nextBatch] 同一套预算，避免「还剩 N」和实际取词两套账（#72）。
  */
 data class RemainingInfo(
-    /** 核心池：复习目标内还差几个 */
+    /** 核心池可取：复习目标内、且库存有货的个数（min(目标余量, 就绪库存)） */
     val revCore: Int,
-    /** 核心池：新词目标内还差几个 */
+    /** 核心池可取：新词目标内、且库存有货的个数（min(目标余量, 新卡库存)） */
     val newCore: Int,
     /** 继续池：复习硬上限内还能练几个 */
     val revCont: Int,
     /** 继续池：新词硬上限内还能练几个 */
     val newCont: Int,
+    /** 复习目标余量：封顶目标 − 今日已复习；库存空不把余量压成 0（目标达没达只看余量） */
+    val remRev: Int = 0,
+    /** 新词目标余量：新词目标 − 今日已学新词 */
+    val remNew: Int = 0,
 ) {
-    /** 核心池是否已全部清空（两目标都达成） */
-    val coreCleared: Boolean get() = revCore == 0 && newCore == 0
+    /** 目标池是否已全部达成（按目标余量判定；不被库存空导致的可取数 0 误判清空） */
+    val coreCleared: Boolean get() = remRev == 0 && remNew == 0
 
     /** 继续池是否掏空 */
     val contEmpty: Boolean get() = revCont == 0 && newCont == 0
@@ -183,9 +187,8 @@ object VikiStudy {
                 val learnedNew = settledNewToday(ctx)
                 val learnedRev = settledRevToday(ctx)
                 val remNew = (vikiGoalNew(ctx) - learnedNew).coerceAtLeast(0)
-                val revTotal =
-                    if (vikiGoalReview(ctx) > 0) vikiGoalReview(ctx) else VikiPlan.HARD_CAP_REVIEW
-                val remRev = (revTotal - learnedRev).coerceAtLeast(0)
+                // 复习目标按复习盘子（剩余就绪 + 今日已复习）封顶；库存不足时目标随盘子收窄，不挂凑不齐的设置值
+                val remRev = (reviewGoal(ctx, learnedRev) - learnedRev).coerceAtLeast(0)
                 val newCapLeft = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
                 val revCapLeft = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
                 val budget =
@@ -530,9 +533,8 @@ object VikiStudy {
                 val learnedNew = settledNewToday(ctx)
                 val learnedRev = settledRevToday(ctx)
                 val remNew = (vikiGoalNew(ctx) - learnedNew).coerceAtLeast(0)
-                val revTotal =
-                    if (vikiGoalReview(ctx) > 0) vikiGoalReview(ctx) else VikiPlan.HARD_CAP_REVIEW
-                val remRev = (revTotal - learnedRev).coerceAtLeast(0)
+                // 复习目标按复习盘子（剩余就绪 + 今日已复习）封顶；库存不足时目标随盘子收窄
+                val remRev = (reviewGoal(ctx, learnedRev) - learnedRev).coerceAtLeast(0)
                 val newCapLeft = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
                 val revCapLeft = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
                 // 剩余库存直接数库（计划册新卡 / 计划册内到期复习，#110 甲），不经过当前选中的分段临时快照：
@@ -546,6 +548,8 @@ object VikiStudy {
                     newCore = minOf(remNew, newLeft),
                     revCont = minOf(revCapLeft, revLeft),
                     newCont = minOf(newCapLeft, newLeft),
+                    remRev = remRev,
+                    remNew = remNew,
                 )
             }
         }.getOrDefault(RemainingInfo(0, 0, 0, 0))
@@ -557,6 +561,22 @@ object VikiStudy {
     /** 今天已结算的复习词数（词级去重，读 dayword 账本，与首页/上报同源；见 SPEC §9.3） */
     private fun settledRevToday(ctx: android.content.Context?): Int =
         ctx?.let { WordReport.settledToday(it).second } ?: 0
+
+    /**
+     * 复习目标封顶值：`min(设置上限, 复习盘子)`；复习盘子 = 计划册就绪复习 + 今日已复习词。
+     * 库存不足时目标随盘子收窄，不挂一个凑不齐的设置值当分母；与首页 / 达标账同一本账。
+     */
+    private fun com.ichi2.anki.libanki.Collection.reviewGoal(
+        ctx: android.content.Context?,
+        learnedRev: Int,
+    ): Int {
+        val cap = vikiGoalReview(ctx)
+        if (ctx == null) return if (cap > 0) minOf(cap, learnedRev) else learnedRev
+        val nowSec = System.currentTimeMillis() / 1000L
+        val due = VikiPlan.countDueReview(this, ctx, sched.today, nowSec)
+        val pool = due + learnedRev
+        return if (cap > 0) minOf(cap, pool) else pool
+    }
 
     /**
      * 结账一张卡。

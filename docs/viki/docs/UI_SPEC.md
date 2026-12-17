@@ -480,7 +480,7 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
 
 - **背景**：原来 `todayRev` 是从 `revlog` 数行数，一行 = 一次作答 ≠ 一个词。三处灌水：①新词第二题答完卡已是 learning（type=1），被记成复习；②补答/回炉同样落 learning；③重来落 review 行但重复计同一个词。结果是「学 7 个新词 + 错几个词」就能把复习目标刷满。
 - **新口径（2026-12-17 收口，#111/#98）**：完成数只读按词学习日账 `dayword_<dayKey>`（`WordReport.settledToday(ctx)` → `(新词, 复习)`），不再维护 `viki_gdone_` 第二本不分身份的账。一词一天只归一侧、先新后复只计新词；复习进度取词账复习侧 `.second`，新词进度取 `.first`。gdone 相关函数（`markWordDone` / `wordsDoneToday` / `isWordDoneToday`）与写入点已退役，旧键随 45 天清理自然过期。
-- **分母**：`revTarget = min(R, dueLrn + dueRev + 今天已过词数)`（已过词数 = 词账 `new + rev`）；`revDone = min(词账复习侧, revTarget)`。
+- **分母**：`revTarget = min(R, dueLrn + dueRev + 今日已复习词数)`（已复习词数 = 词账 `rev` 侧；**新词已过不计入复习盘子**，库存不足时目标随复习盘子收窄）；`revDone = min(词账复习侧, revTarget)`。
 - **队列剩余按词去重**（C）：`VikiStudy.remaining` 不再用 `sched.counts()`（那是「张」），改为 `getQueuedCards` 按 `noteId` 去重后计数；新词侧仍与 `newPerDay - 今天已学` 取小，`newAnsweredToday` 从 `count(*)` 改为 `count(distinct cid)`。
 - **仍未做**：报告页的「今天复习 N 个」仍读 revlog（B 未做）。目标账与统计账暂时是两套，展示层要分层（词数 / 答题次数），别互相顶替。
 - **2026-12-08/09 真机回归补丁（四处）**：

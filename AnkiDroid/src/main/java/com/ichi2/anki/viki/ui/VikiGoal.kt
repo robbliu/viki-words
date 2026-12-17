@@ -184,10 +184,11 @@ fun vikiGoalPlan(
     val dueNow = stats.dueLrn + stats.dueRev
     // 今日已过词读词账（与上报 day_* / settledToday 同源，SPEC §9.3 口径 3）：
     // 一词一天只归一侧，new + rev 即合并去重总数；复习进度也取词账复习侧，不再用 gdone 第二本账。
-    val (settledNew, settledRev) = WordReport.settledToday(ctx)
-    val doneToday = settledNew + settledRev
-    val want = dueNow + doneToday
-    val revTarget = if (revCap <= 0) want else minOf(revCap, want)
+    val settledRev = WordReport.settledToday(ctx).second
+    // 复习盘子只算复习侧：剩余就绪复习 + 今日已复习；新词已过不掺进复习目标分母，
+    // 否则盘子被新词抬高、永远顶到设置上限，复习目标分母虚高。
+    val revPool = stats.dueRev + settledRev
+    val revTarget = if (revCap <= 0) revPool else minOf(revCap, revPool)
     // 顺手把「首页这两个目标数」落一份当天快照，给上报用（守护端拿不到目标值）。
     // 只在这里写：全 App 的今日目标都从 vikiGoalPlan 出，写一处就不会有两套数。
     runCatching { WordReport.noteGoalSnapshot(ctx, newTarget, revTarget) }
