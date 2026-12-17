@@ -48,7 +48,7 @@ object VikiPlan {
      * 纳入 sig 后，口径变更会让旧快照指纹失配、强制重建，避免沿用旧口径 deck（#110 复习 deck
      * 曾沿用甲方案前的裸 `is:due` 空快照，新范围 search 没生效）。
      */
-    private const val DECK_SCHEME = "3"
+    private const val DECK_SCHEME = "4"
 
     /** 命中分段学习快照（复习段或新词段）；指定词集路径判断「卡在今日学习快照里」用 */
     internal fun isStudyDeck(name: String): Boolean = name == STUDY_DECK_NAME_REVIEW || name == STUDY_DECK_NAME_NEW
@@ -242,6 +242,12 @@ object VikiPlan {
                     return@withCol existing
                 }
                 android.util.Log.i("VikiPlan", "$deckName 剩余 $left 不足一组，补刷重建")
+            }
+            // 重建前先把旧分段快照里未答的残留卡还原回原册（还回 odid、due 还原 odue）。
+            // 残留卡挂在旧筛牌组上时 did=筛牌组、due 为负，下面按原册 deck 搜索补料搜不到，
+            // 会导致 REVIEW 段取不到卡、兜底跳新词（#116）。
+            if (existing != null) {
+                runCatching { sched.emptyFilteredDeck(existing) }
             }
             val input =
                 filteredDeckForUpdate {
