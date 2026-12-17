@@ -12,10 +12,8 @@ import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.utils.ext.answerCard
-import com.ichi2.anki.viki.ui.markWordDone
 import com.ichi2.anki.viki.ui.vikiGoalNew
 import com.ichi2.anki.viki.ui.vikiGoalReview
-import com.ichi2.anki.viki.ui.wordsDoneToday
 import timber.log.Timber
 
 /** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
@@ -183,7 +181,7 @@ object VikiStudy {
 
                 // 段内预算分层：核心池按目标剩余封顶，继续池按硬上限剩余封顶；两类互不补位
                 val learnedNew = settledNewToday(ctx)
-                val learnedRev = wordsDoneToday(ctx)
+                val learnedRev = settledRevToday(ctx)
                 val remNew = (vikiGoalNew(ctx) - learnedNew).coerceAtLeast(0)
                 val revTotal =
                     if (vikiGoalReview(ctx) > 0) vikiGoalReview(ctx) else VikiPlan.HARD_CAP_REVIEW
@@ -530,7 +528,7 @@ object VikiStudy {
         runCatching {
             withCol {
                 val learnedNew = settledNewToday(ctx)
-                val learnedRev = wordsDoneToday(ctx)
+                val learnedRev = settledRevToday(ctx)
                 val remNew = (vikiGoalNew(ctx) - learnedNew).coerceAtLeast(0)
                 val revTotal =
                     if (vikiGoalReview(ctx) > 0) vikiGoalReview(ctx) else VikiPlan.HARD_CAP_REVIEW
@@ -555,6 +553,10 @@ object VikiStudy {
     /** 今天已结算的新词数（词级去重，读 dayword 账本，与首页/上报同源；见 SPEC §9.3） */
     private fun settledNewToday(ctx: android.content.Context?): Int =
         ctx?.let { WordReport.settledToday(it).first } ?: 0
+
+    /** 今天已结算的复习词数（词级去重，读 dayword 账本，与首页/上报同源；见 SPEC §9.3） */
+    private fun settledRevToday(ctx: android.content.Context?): Int =
+        ctx?.let { WordReport.settledToday(it).second } ?: 0
 
     /**
      * 结账一张卡。
@@ -624,9 +626,8 @@ object VikiStudy {
             }.onFailure {
                 Timber.w(it, "VikiStudy: 结账时调度失败 cardId=${word.cardId} word=${word.word}")
             }.getOrDefault(false)
-            // 目标进度按「词」记账：复习词答完就记一个，同一个词一天只算一次（见 VikiGoal）
-            // 调度失败也照记：孩子确实过了这个词，进度不该因为一次写入失败倒退
-            if (!word.isNew) markWordDone(ctx, word.word)
+            // 词级完成账由 Screen 层 onWordSettled 独立落 dayword 账本（调度成败不影响落账）；
+            // 这里不再写 gdone 第二本账（SPEC §9.3 口径 3：一词一天只归一侧，先新后复只计新词）。
             if (!correct) {
                 // 答错统一进错题本；产出型与识别型走的打标口径不同（产出型额外清计数，见 VikiWeak）
                 if (produced) VikiWeak.markOutputWrong(ctx, word.word) else VikiWeak.markRecognizedWrong(ctx, word.word)
@@ -689,7 +690,7 @@ object VikiStudy {
                     target.type
                 }
             if (answered < 0) return@runCatching -1
-            if (answered != 0) markWordDone(ctx, word)
+            // 小测词级完成账由 Screen 层 onWordSettled（复习卡）落 dayword 账本，不写 gdone。
             if (!correct) {
                 if (produced) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
             }

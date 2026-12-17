@@ -174,9 +174,10 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                         }
                     }
                 }
-            // 复习进度与目标同一本账（按词、同一天只算一次），不再数 revlog 行：
-            // 行数会把补答、回炉重考、同日重来重复计进去（2026-12-08 口径）
-            val revToday = wordsDoneToday(ctx)
+            // 复习进度与目标同一本账（按词、同一天只算一次），读词账复习侧（SPEC §9.3 口径 3），
+            // 不再数 revlog 行、也不用 gdone 不分身份的第二本账：
+            // 行数会把补答、回炉重考、同日重来重复计进去；gdone 会把先新后复的词又算成复习。
+            val revToday = WordReport.settledToday(ctx).second
 
             // 今天的新词里「认出 / 会写」各几个：口径直接用掌握档（VikiMastery），
             // 不再自己数「答对 ≥2 次」——新词两题只结算一次，一个词一天只会落一条 revlog，

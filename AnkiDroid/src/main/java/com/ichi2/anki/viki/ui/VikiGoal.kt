@@ -23,55 +23,8 @@ const val VIKI_GOAL_REVIEW_DEFAULT = 20
 
 private const val GOAL_MET_PREFIX = "goalmet_"
 
-/**
- * 今天「过过」的词（去重）。目标进度的**唯一口径**，不再从 revlog 行数反推。
- *
- * 为什么换：revlog 一行是「一次作答」，不是「一个词」。新词第二题落的是 learning 行、
- * 补答/回炉也落 learning，全被算成「复习」，结果目标提前达成（详见 UI_SPEC §9.17）。
- * 这里按词记 dayKey，同一个词一天只算一个，跨天自动失效。
- */
-private const val DONE_PREFIX = "viki_gdone_"
-
 /** 今天（按 04:00 学习日）的键，与达标日记账 `goalmet_` 同构（#81 统一学习日口径） */
 fun todayKey(): String = VikiDay.learningDayKey()
-
-/** 记「这个词今天过了」；同一个词重复调只保留一条 */
-fun markWordDone(
-    ctx: Context,
-    word: String,
-) {
-    val w = word.trim().lowercase()
-    if (w.isEmpty()) return
-    runCatching {
-        PreferenceManager
-            .getDefaultSharedPreferences(ctx)
-            .edit()
-            .putString(DONE_PREFIX + w, todayKey())
-            .apply()
-    }
-}
-
-/** 今天过了多少个**不同的**词（目标进度） */
-fun wordsDoneToday(
-    ctx: Context?,
-    dayKey: String = todayKey(),
-): Int =
-    runCatching {
-        val c = ctx ?: return@runCatching 0
-        PreferenceManager.getDefaultSharedPreferences(c).all.entries.count { (k, v) ->
-            k.startsWith(DONE_PREFIX) && v == dayKey
-        }
-    }.getOrDefault(0)
-
-/** 这个词今天是不是已经算过了（页面判重、避免重复记账用） */
-fun isWordDoneToday(
-    ctx: Context,
-    word: String,
-    dayKey: String = todayKey(),
-): Boolean =
-    runCatching {
-        PreferenceManager.getDefaultSharedPreferences(ctx).getString(DONE_PREFIX + word.trim().lowercase(), null) == dayKey
-    }.getOrDefault(false)
 
 fun vikiGoalNew(ctx: Context?): Int =
     runCatching {
@@ -229,7 +182,10 @@ fun vikiGoalPlan(
     // 到期数按「张」来自后端（同一词多册会多卡），已过数按「词」来自自己的账本；
     // 两者相加是「今天总共要碰多少个词」，再用目标封顶。
     val dueNow = stats.dueLrn + stats.dueRev
-    val doneToday = wordsDoneToday(ctx)
+    // 今日已过词读词账（与上报 day_* / settledToday 同源，SPEC §9.3 口径 3）：
+    // 一词一天只归一侧，new + rev 即合并去重总数；复习进度也取词账复习侧，不再用 gdone 第二本账。
+    val (settledNew, settledRev) = WordReport.settledToday(ctx)
+    val doneToday = settledNew + settledRev
     val want = dueNow + doneToday
     val revTarget = if (revCap <= 0) want else minOf(revCap, want)
     // 顺手把「首页这两个目标数」落一份当天快照，给上报用（守护端拿不到目标值）。
@@ -240,7 +196,7 @@ fun vikiGoalPlan(
     return VikiGoalPlan(
         newDone = stats.todayNew,
         newTarget = newTarget,
-        revDone = minOf(doneToday, revTarget),
+        revDone = minOf(settledRev, revTarget),
         revTarget = revTarget,
         newKnown = stats.todayNewKnown,
         // 到期总数只算「还没过」的（dueLrn + dueRev），不含今天已复习过的，

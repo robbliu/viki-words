@@ -486,7 +486,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 **当日全量 `day_*`（2026-12-14 落地，配合守护端「覆盖更新」）**：客户端维护一本**按词学习日账**（`dayword_<dayKey>`，一个词一行 `{n,ok,b,u}`，`putIfAbsent` 保证同词同学习日一笔），每次上报都从这本账算出「本学习日到目前为止」的全量塞进 payload。所以同一 `day_key` 下的每条 payload 都是**完整快照**：重发、补发、乱序都不会翻倍，守护端拿到就直接覆盖，不必再自己累加。口径与 `done_*` 完全同源（一个词当天只进一侧、先新后复只计新词），两处数字天然一致，可互相校验。`day_answer_count` / `day_sessions` / `day_quiz_sessions` / `day_quiz_items` 是当天按场累计的小账；`day_duration_sec` 取当天 `daysec_<dayKey>`（`quiz` 恒不加时长）。账本保留 45 天，随 `pruneDayDone` 一起清。
 
 **学习日口径与落账时机（2026-12-16，#81）**：
-- **日界统一 04:00 学习日**：界面 revlog、内核调度、`VikiStats`、目标/达标账（`viki_gdone_` / `goalmet_`）、星数账、上报 `day_*` / `daysec_` / 时长键 / `goal_snap_day` / `plan_day` 全部切到同一学习日（`VikiDay.learningDayKey`，起点 04:00，取起始日期）。凌晨 00:00–04:00 学的词归前一个学习日，与自然日日历最多差 4 小时边界。
+- **日界统一 04:00 学习日**：界面 revlog、内核调度、`VikiStats`、目标/达标账（`dayword_` / `goalmet_`）、星数账、上报 `day_*` / `daysec_` / 时长键 / `goal_snap_day` / `plan_day` 全部切到同一学习日（`VikiDay.learningDayKey`，起点 04:00，取起始日期）。凌晨 00:00–04:00 学的词归前一个学习日，与自然日日历最多差 4 小时边界。（旧 `viki_gdone_` 第二本账已于 2026-12-17 退役，完成数统一读 `dayword_` 词账。）
 - **即时落账（防被杀丢账，优先级最高）**：`onWordSettled` 当场把已结算词 `putIfAbsent` 写进 `dayword_<dayKey>`，`onAnswer` 当场累加 `dayanswer_<dayKey>`，不等会话 `close()`。进程被杀 / 升级强杀 / 后台清理导致 `close()` 没跑时，本场进度已在账本里，不会从零开始。
 - **重拉兜底补报**：冷启动 / 回前台 `flushQueue` 时，若账本有本学习日完成量 / 作答 / 时长、而补发队列里还没有任何当天记录，就按账本造一条全量快照（`session_id=replay-<dayKey>-<随机>`，`session_type=study`）补发；覆盖式合并，重复补不翻倍。
 - **退出 / 回前台补报**：首页 `onResume` 除发 plan 外同时 `flushQueue`，把待发包与账本累计一并带上。
@@ -501,7 +501,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 - **4. 错题本标签**：`viki_weak` 挂该词全部匹配 note（保证任一副本进会话都能识别为错题），但作答与毕业进度只走主卡。
 - **5. 新词段去重**：词级已学词不再作为新词推给孩子，其未学副本不重复入学。
 - **实现状态（B 治本，2026-12-17 落地第一轮）**：
-  - 已落地：②作答落主卡——`nextBatchInWords` 候选按「已学+计划内 > 已学 > 计划内 > 其他」排序，同词取主卡、其余副本兜底；`settleByWord` 按 `type≠0` 优先 → `-ivl` 降序取主卡。③记账按词——新增 `WordReport.settledToday(ctx)` 读 `dayword` 账本返回词级 (新词, 复习)；`VikiStudy.settledNewToday`、`remaining`、`nextBatch` 预算与 `VikiStats.newToday` 全部改读账本，不再数 revlog `type=0` 行。⑤主会话新词段去重——`nextBatch` NEW 段经 `learnedWordHeads()`（任一册 `type≠0` 的词头集合）排除已学词的未学副本，不回段内兜底补位；指定词集 / 错题本路径不走此过滤。①小测池已词级聚合——`VikiQuizScreen.loadLearnedWords()` 按 `type≠0` 词头入集合、按词去重；主会话已学统计走账本词级（③）。
+  - 已落地：②作答落主卡——`nextBatchInWords` 候选按「已学+计划内 > 已学 > 计划内 > 其他」排序，同词取主卡、其余副本兜底；`settleByWord` 按 `type≠0` 优先 → `-ivl` 降序取主卡。③记账按词——新增 `WordReport.settledToday(ctx)` 读 `dayword` 账本返回词级 (新词, 复习)；`VikiStudy.settledNewToday/settledRevToday`、`remaining`、`nextBatch` 预算、`VikiStats.newToday/revToday`、`VikiGoalPlan.revDone` 全部改读账本，不再数 revlog `type=0` 行；2026-12-17 收口：复习侧读数（`revToday` / `revDone` / 复习预算 `learnedRev`）也由 gdone 第二本账切到词账复习侧，`viki_gdone_` 记账函数与写入点退役，UI 进度与上报 `day_*` 同源（#111）。⑤主会话新词段去重——`nextBatch` NEW 段经 `learnedWordHeads()`（任一册 `type≠0` 的词头集合）排除已学词的未学副本，不回段内兜底补位；指定词集 / 错题本路径不走此过滤。①小测池已词级聚合——`VikiQuizScreen.loadLearnedWords()` 按 `type≠0` 词头入集合、按词去重；主会话已学统计走账本词级（③）。
   - 待办：+4 疑点——小测已学 lrn 卡作答被内核记 `type=0`，层级已定位：两参 `Scheduler.answerCard(card, rating)`（libanki `Scheduler.kt:141`）states 取自 `backend.getSchedulingStates(card.id)`，落库 type 由预编译 native 后端判定（仓内无源码，黑盒）；小测卡不在标准队列，无法走三参双步。计数同源后展示层已不受 revlog type 影响，调度落库 type 问题留待后续。
   - 回归：造「已学卡 + 未学副本」并存库面，主会话 / 错题本 / 词本 / 小测四条路径复核；首轮装机首页新词计数已对齐账本（10/7，改前 16/7）；SQL 复刻 7 词主卡全落已学卡闭环；⑤主会话新词段排除副本待有 NEW 库存库面真机复核。
 
