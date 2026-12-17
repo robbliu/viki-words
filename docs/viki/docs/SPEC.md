@@ -509,6 +509,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 - 新词、复习的**计数与取词**都只在当前计划册（选中词书对应牌组分支）内，对齐 Anki 原始「按牌组分支复习」模型；不再跨全书统计别册到期复习。
 - 就绪口径对齐内核 `getQueuedCards` 与上游 `Scheduler.revDue`：rev 卡 `type=2、queue=2、due>=0、due<=today`；lrn 卡 `type=1、queue in (1,3)（学习中 q=1 / 当天重学 q=3）、due<=nowSec`（#119：q=3 当天重学同样计入就绪复习）。埋没/暂停（queue<0）、终止（type=3）、负 due 异常残留、未到期卡一律不计入。
 - **分段快照重建前先还原残留卡（#116 方向① / #118）**：旧分段 filtered deck 里未答的残留卡挂在旧筛牌组、`did=筛牌组、odid=原册、due=负、原始 due 挪 odue`；重建备料前先对旧 deck 调内核 `emptyFilteredDeck(oldDid)` 把这些卡还原回原册（did=odid、due 还原 odue），再 `addOrUpdateFilteredDeck` 重新装料。否则残留卡按原册 `deck:` 搜索匹配不到、计数按原册 + `due>=0` 也排除负 due，REVIEW 段取空兜底跳新词。
+- **答错当天重考交内核 lapse 队列（#120 修法 B2）**：撤掉 Viki 手动 `setDueDate(…,"0")` 强制把卡拉回今天的第二套排期账（含 forceRetry 额外次数开关与本地 retryday/retrycnt 账本）；答错后由内核 `lapse` 按 `lapse.delays` 步长进入重学队列（q=3）。答对路径一律走标准 `sched.answerCard` 由内核算下次复习间隔，Viki 不手动改到期日。会话内补答（`vikiAnswerRetry`）与本项无关，保留。
 - **今日已答 rev 卡不计剩余就绪（#115）**：revlog 已有今日作答流水（`type<>4` 手动改到期、`id>学习日起点 04:00`）的 rev 卡，调度器今日队列不再重复排，首页/分母/快照剩余一并排除，避免数到一张取不到的「幽灵就绪」导致 REVIEW 段取空兜底跳新词，也避免与已复习侧重复计入。lrn 卡短间隔后今日重考仍会排，不做今日已答排除。
 - 首页「该复习 N / 逾期 N」、达标分母 `revTarget`、`remaining.revLeft/revCore/revCont` 与取词同范围同口径。目标池（CORE）段顺序：先复习目标词 → 再新词目标词，先把目标池清完；`coreCleared` 按**目标余量**（`remRev/remNew`）判定，库存空不把余量压成 0，避免目标没达成就被误判清空越级。目标池清完后才允许进继续池（CONT，硬上限加分练习，超额不计达标）；计划册内无就绪复习时 `revCore=0`，不再被全库虚高计数挡住空批次。
 - 筛牌组复习段搜索 `is:due (deck:...)` 与新词段 `is:new (deck:...)` 同范围限定。
