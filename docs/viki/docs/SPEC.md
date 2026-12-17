@@ -505,6 +505,12 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
   - 待办：+4 疑点——小测已学 lrn 卡作答被内核记 `type=0`，层级已定位：两参 `Scheduler.answerCard(card, rating)`（libanki `Scheduler.kt:141`）states 取自 `backend.getSchedulingStates(card.id)`，落库 type 由预编译 native 后端判定（仓内无源码，黑盒）；小测卡不在标准队列，无法走三参双步。计数同源后展示层已不受 revlog type 影响，调度落库 type 问题留待后续。
   - 回归：造「已学卡 + 未学副本」并存库面，主会话 / 错题本 / 词本 / 小测四条路径复核；首轮装机首页新词计数已对齐账本（10/7，改前 16/7）；SQL 复刻 7 词主卡全落已学卡闭环；⑤主会话新词段排除副本待有 NEW 库存库面真机复核。
 
+**复习范围口径（2026-12-17，#110 甲方案）**：
+- 新词、复习的**计数与取词**都只在当前计划册（选中词书对应牌组分支）内，对齐 Anki 原始「按牌组分支复习」模型；不再跨全书统计别册到期复习。
+- 就绪口径对齐内核 `getQueuedCards` 与上游 `Scheduler.revDue`：rev 卡 `type=2、queue=2、due>=0、due<=today`；lrn 卡 `type=1、queue=1、due<=nowSec`。埋没/暂停（queue<0）、终止（type=3）、负 due 异常残留、未到期卡一律不计入。
+- 首页「该复习 N / 逾期 N」、达标分母 `revTarget`、`remaining.revLeft/revCore/revCont` 与取词同范围同口径；计划册内无就绪复习时 `revCore=0`，核心清空后允许进继续池补新词，不再被全库虚高计数挡住空批次。
+- 筛牌组复习段搜索 `is:due (deck:...)` 与新词段 `is:new (deck:...)` 同范围限定。
+
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 
 ### 9.4 鉴权：两种模式，优先同签名

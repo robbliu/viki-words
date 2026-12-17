@@ -537,12 +537,12 @@ object VikiStudy {
                 val remRev = (revTotal - learnedRev).coerceAtLeast(0)
                 val newCapLeft = (VikiPlan.HARD_CAP_NEW - learnedNew).coerceAtLeast(0)
                 val revCapLeft = (VikiPlan.HARD_CAP_REVIEW - learnedRev).coerceAtLeast(0)
-                // 剩余库存直接数库（在册计划册新卡 / 全库到期复习），不经过当前选中的分段临时快照：
+                // 剩余库存直接数库（计划册新卡 / 计划册内到期复习，#110 甲），不经过当前选中的分段临时快照：
                 // 复习段快照是纯复习 deck，后端队列看不到新卡，若按队列统计 newLeft 会被压成 0，
                 // 把新词核心剩余一并算成 0，结算页误判「目标全部达成」、挡住跨段进新词（#84）。
                 val nowSec = System.currentTimeMillis() / 1000L
                 val newLeft = VikiPlan.countPlanNew(this, ctx)
-                val revLeft = VikiPlan.countDueReview(this, sched.today, nowSec)
+                val revLeft = VikiPlan.countDueReview(this, ctx, sched.today, nowSec)
                 RemainingInfo(
                     revCore = minOf(remRev, revLeft),
                     newCore = minOf(remNew, newLeft),

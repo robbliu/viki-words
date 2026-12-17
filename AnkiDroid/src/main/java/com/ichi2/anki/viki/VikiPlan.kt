@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：「学习计划」——决定新词来自哪几册，复习永远跨全书。
+// Viki Words：「学习计划」——新词与复习都只来自计划里选中的册（对齐 Anki 按牌组分支复习的原始模型）。
 //
 // 为什么用「筛牌组」而不是改每册的每日新卡上限：
 // Anki 学习父牌组时只用父牌组自己的上限，子牌组上限会被忽略，
-// 所以「新词只来自计划里的册、复习来自所有已学册」只能靠筛牌组（filtered deck）表达。
+// 所以「新词、复习都只在计划册内」只能靠筛牌组（filtered deck）表达。
+// 2026-12-17（#110 甲方案）：复习计数 / 复习取词由旧「全库已学册」收窄到计划册，
+// 与新词同范围、同就绪口径，避免别册 / 未到期 / 埋没 / 脏 lrn 卡把首页「该复习」和
+// remaining.revLeft 抬高，导致 coreCleared 误判、挡住继续池新词兜底。
 package com.ichi2.anki.viki
 
 import android.content.Context
@@ -190,7 +193,7 @@ object VikiPlan {
      * 重建并选中指定段的纯一类筛牌组。
      *
      * @param isNew true = 新词段快照（计划册 `is:new`，硬上限 [HARD_CAP_NEW]）；
-     *   false = 复习段快照（`is:due`，硬上限 [HARD_CAP_REVIEW]）。
+     *   false = 复习段快照（计划册 `is:due`，硬上限 [HARD_CAP_REVIEW]）。两段都限计划册 deck。
      * @return 可学习的牌组 id；计划为空或没导入过任何词时返回 null
      */
     suspend fun prepareSegmentDeck(ctx: Context, isNew: Boolean): DeckId? =
@@ -200,15 +203,15 @@ object VikiPlan {
             val names = deckNamesForPlan(ctx, codes)
             if (names.isEmpty()) return@withCol null
 
-            val newSearch =
-                "is:new (" +
-                    names.joinToString(" or ") {
-                        // decks 表里的层级分隔符是 \u001f，搜索语法要用 "::"
-                        "deck:\"" + it.replace("\u001f", "::") + "\""
-                    } + ")"
+            // 计划册 deck 范围（层级分隔符 \u001f 换成搜索语法 "::"）；新/复习两段同范围，对齐 Anki 按牌组分支复习。
+            val deckClause = names.joinToString(" or ") {
+                "deck:\"" + it.replace("\u001f", "::") + "\""
+            }
+            val newSearch = "is:new ($deckClause)"
+            val reviewSearch = "is:due ($deckClause)"
             val deckName = if (isNew) STUDY_DECK_NAME_NEW else STUDY_DECK_NAME_REVIEW
             val sigKey = if (isNew) PREF_DECK_SIG_NEW else PREF_DECK_SIG_REVIEW
-            val searchQuery = if (isNew) newSearch else "is:due"
+            val searchQuery = if (isNew) newSearch else reviewSearch
             val cap = if (isNew) HARD_CAP_NEW else HARD_CAP_REVIEW
             val ordering = if (isNew) Order.ADDED else Order.OLDEST_REVIEWED_FIRST
 
@@ -262,22 +265,28 @@ object VikiPlan {
      * 首页「只看新词」库存口径：直接数库，不经过 `sched.counts()`——counts 是当前筛牌组
      * 口径，预收的新卡被学走后会掉成 0，出现「显示 0 却还能学」（#42）。
      */
+    /** 计划册牌组名的 SQL IN 子句（已转义引号）；计划为空返回 null */
+    private fun Collection.planDeckInClause(ctx: Context): String? {
+        val names = deckNamesForPlan(ctx, books(ctx))
+        if (names.isEmpty()) return null
+        return names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" }
+    }
+
     internal fun countPlanNew(col: Collection, ctx: Context): Int {
-        val names = col.deckNamesForPlan(ctx, books(ctx))
-        if (names.isEmpty()) return 0
-        val sql =
+        val inClause = col.planDeckInClause(ctx) ?: return 0
+        col.db.query(
             "select count(*) from cards c join decks d on c.did = d.id " +
-                "where c.type = 0 and d.name in (" +
-                names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" } + ")"
-        col.db.query(sql).use { cur -> return if (cur.moveToNext()) cur.getInt(0) else 0 }
+                "where c.type = 0 and d.name in ($inClause)",
+        ).use { cur -> return if (cur.moveToNext()) cur.getInt(0) else 0 }
     }
 
     /**
      * 分段快照里还剩多少**内核就绪队列会吐**的可学卡：
      * - 新词段（[isNew]）：只数新卡 type=0；
      * - 复习段（非 [isNew]）：到期复习 type=2（due <= today）+ 已到期学习中 type=1（due <= nowSec）。
-     * 排除埋没（queue=3/4）、暂停（queue=-1 / type=3）与未到期学习中——这些 `getQueuedCards`
+     * 排除埋没/暂停（queue<0：-3/-2/-1）与终止（type=3）、未到期学习中——这些 `getQueuedCards`
      * 不会吐，不能算进剩余，否则补刷判定会误判「够用」而不重建，结果一组取不到满卡（#70）。
+     * 注意 queue=3 是当天重学（DayLearnRelearn，就绪），不是埋没；queue=4 是预览。
      * 粗判即可，只用来决定「够不够再开一组」，不参与达标算账。
      */
     private fun Collection.snapshotRemaining(
@@ -294,35 +303,54 @@ object VikiPlan {
             }
         return db.query(
             "select count(*) from cards where did = $did " +
-                "and type <> 3 and queue not in (-1, 3, 4) and $typeClause",
+                "and type <> 3 and queue >= 0 and $typeClause",
         ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
     }
 
     /**
-     * 全库到期复习数（跨所有已学册，不限当前选中词书）。
-     * - rev 卡：`due` 是日号，`due <= today` 即今日到期或逾期；
-     * - lrn 卡：`due` 是秒时间戳，`due <= nowSec` 即学习中已到期。
+     * 计划册内到期复习数（仅限当前选中词书，与取词同范围、同就绪口径；#110 甲方案）。
+     * 对齐上游 `Scheduler.revDue` 与内核就绪队列：
+     * - rev 卡：type=2、queue=2（Rev），`due` 是日号，`due <= today` 即今日到期或逾期；
+     *   `due >= 0` 排除负 due 异常残留（埋没/手动塞的脏数据）；
+     * - lrn 卡：type=1、queue=1（Lrn），`due` 是秒时间戳，`due <= nowSec` 即学习中已到期。
+     * 别册卡、埋没/暂停（queue<0）、终止（type=3）、未到期卡都不计入——这些 `getQueuedCards` 不会吐。
      */
-    internal fun countDueReview(col: Collection, today: Int, nowSec: Long): Int {
+    internal fun countDueReview(col: Collection, ctx: Context, today: Int, nowSec: Long): Int {
+        val inClause = col.planDeckInClause(ctx) ?: return 0
+        val deckJoin = "join decks d on c.did = d.id and d.name in ($inClause)"
         var rev = 0
-        col.db.query("select count() from cards where type = 2 and due <= ?", today).use {
+        col.db.query(
+            "select count() from cards c $deckJoin " +
+                "where c.type = 2 and c.queue = 2 and c.due >= 0 and c.due <= ?",
+            today,
+        ).use {
             if (it.moveToNext()) rev = it.getInt(0)
         }
         var lrn = 0
-        col.db.query("select count() from cards where type = 1 and due <= ?", nowSec).use {
+        col.db.query(
+            "select count() from cards c $deckJoin " +
+                "where c.type = 1 and c.queue = 1 and c.due >= 0 and c.due <= ?",
+            nowSec,
+        ).use {
             if (it.moveToNext()) lrn = it.getInt(0)
         }
         return rev + lrn
     }
 
     /**
-     * 历史逾期复习数：`type=2` 且 `due < today`（昨天及更早到期还没刷的）。
+     * 历史逾期复习数：计划册内 `type=2、queue=2、due >= 0` 且 `due < today`（昨天及更早到期还没刷的）。
      * - 学习中卡（type=1）按秒时间戳到期，不计逾期；今日到期（`due == today`）也不计。
      * - 仅用于首页「逾期 N」胶囊提示，不参与当日达标分母：达标算账仍按 [countDueReview]
      *   合并口径（刷到的逾期同样记进复习 r、帮助达标），#49 只做展示层拆分。
      */
-    internal fun countOverdue(col: Collection, today: Int): Int {
-        col.db.query("select count() from cards where type = 2 and due < ?", today).use {
+    internal fun countOverdue(col: Collection, ctx: Context, today: Int): Int {
+        val inClause = col.planDeckInClause(ctx) ?: return 0
+        val deckJoin = "join decks d on c.did = d.id and d.name in ($inClause)"
+        col.db.query(
+            "select count() from cards c $deckJoin " +
+                "where c.type = 2 and c.queue = 2 and c.due >= 0 and c.due < ?",
+            today,
+        ).use {
             return if (it.moveToNext()) it.getInt(0) else 0
         }
     }

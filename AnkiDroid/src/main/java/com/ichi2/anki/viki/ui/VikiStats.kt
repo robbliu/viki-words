@@ -239,11 +239,11 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             val planNew = VikiPlan.countPlanNew(this, ctx)
             val goalNew = minOf(vikiGoalNew(ctx), planNew.coerceAtLeast(0))
             val goalRevCap = vikiGoalReview(ctx)
-            // 全库到期复习数（跨所有已学册），达标分母与首页复习格同一本账
+            // 计划册内到期复习数（与取词同范围、同就绪口径，#110 甲），达标分母与首页复习格同一本账
             val dueReviewAll =
-                VikiPlan.countDueReview(this, sched.today, System.currentTimeMillis() / 1000L)
+                VikiPlan.countDueReview(this, ctx, sched.today, System.currentTimeMillis() / 1000L)
             // 其中历史逾期（due < 今天）：仅做胶囊提示，不拆达标算账（#49）
-            val dueOverdue = VikiPlan.countOverdue(this, sched.today)
+            val dueOverdue = VikiPlan.countOverdue(this, ctx, sched.today)
             val revAll = dueReviewAll + revToday
             val revTarget = if (goalRevCap <= 0) revAll else minOf(goalRevCap, revAll)
             val goalTotal = goalNew + revTarget
