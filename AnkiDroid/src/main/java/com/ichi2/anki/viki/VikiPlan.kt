@@ -40,6 +40,13 @@ object VikiPlan {
     private const val PREF_DECK_SIG_REVIEW = "viki_study_deck_sig_review"
     private const val PREF_DECK_SIG_NEW = "viki_study_deck_sig_new"
 
+    /**
+     * 分段快照配方口径版本：检索范围（计划册 deck）、就绪口径、筛牌组 search 模板变化时 bump。
+     * 纳入 sig 后，口径变更会让旧快照指纹失配、强制重建，避免沿用旧口径 deck（#110 复习 deck
+     * 曾沿用甲方案前的裸 `is:due` 空快照，新范围 search 没生效）。
+     */
+    private const val DECK_SCHEME = "2"
+
     /** 命中分段学习快照（复习段或新词段）；指定词集路径判断「卡在今日学习快照里」用 */
     internal fun isStudyDeck(name: String): Boolean =
         name == STUDY_DECK_NAME_REVIEW || name == STUDY_DECK_NAME_NEW
@@ -215,7 +222,7 @@ object VikiPlan {
             val cap = if (isNew) HARD_CAP_NEW else HARD_CAP_REVIEW
             val ordering = if (isNew) Order.ADDED else Order.OLDEST_REVIEWED_FIRST
 
-            val sig = "${VikiDay.learningDayKey()}|${codes.joinToString(",")}|$isNew|$cap"
+            val sig = "$DECK_SCHEME|${VikiDay.learningDayKey()}|${codes.joinToString(",")}|$isNew|$cap"
             val existing = decks.idForName(deckName)
             if (existing != null && prefs(ctx).getString(sigKey, null) == sig) {
                 // 配方没变：先看快照里还剩多少**内核就绪队列会吐**的可学卡。够一组就直接沿用，

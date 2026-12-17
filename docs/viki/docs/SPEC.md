@@ -510,6 +510,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 - 就绪口径对齐内核 `getQueuedCards` 与上游 `Scheduler.revDue`：rev 卡 `type=2、queue=2、due>=0、due<=today`；lrn 卡 `type=1、queue=1、due<=nowSec`。埋没/暂停（queue<0）、终止（type=3）、负 due 异常残留、未到期卡一律不计入。
 - 首页「该复习 N / 逾期 N」、达标分母 `revTarget`、`remaining.revLeft/revCore/revCont` 与取词同范围同口径；计划册内无就绪复习时 `revCore=0`，核心清空后允许进继续池补新词，不再被全库虚高计数挡住空批次。
 - 筛牌组复习段搜索 `is:due (deck:...)` 与新词段 `is:new (deck:...)` 同范围限定。
+- 分段快照配方指纹 `sig` 含口径版本号 `DECK_SCHEME`：检索范围 / 就绪口径 / 筛牌组 search 模板变化时 bump 版本，旧快照指纹失配、强制重建，避免沿用旧口径空 deck（#110 复习段曾沿用甲方案前裸 `is:due` 空快照，新范围 search 未生效）。
 
 **不外发**：`event_id`、`schema_version`、`student_id`、`device_id`、`ts`、`client_seq`，以及 `answer` / `quiz` / `device` 三类事件（守护端明确不消费逐题明细）。这些全部只落本地 SQLite，供家长导出与自查。
 
