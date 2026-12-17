@@ -70,7 +70,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
-import timber.log.Timber
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.PoolPhase
@@ -86,6 +85,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 import java.io.File
 
 /**
@@ -125,8 +125,10 @@ fun VikiStudyScreen(
 
     var batch by remember { mutableStateOf<List<StudyWord>>(emptyList()) }
     var phase by remember { mutableStateOf(StudyPhase.LOADING) }
+
     /** 当前段：复习段 / 新词段（路线丙两段式） */
     var segment by remember { mutableStateOf(initialSegment) }
+
     /** 当前池：核心池 / 继续池 */
     var pool by remember { mutableStateOf(PoolPhase.CORE) }
     var index by remember { mutableStateOf(0) }
@@ -140,6 +142,7 @@ fun VikiStudyScreen(
 
     /** 结算页数据（DONE 阶段算一次，翻到别的阶段就清掉） */
     var summary by remember { mutableStateOf<SummaryData?>(null) }
+
     /** 结算主 / 次按钮各自的去向（与文案配套，避免按文案反推行为） */
     var primaryNav by remember { mutableStateOf(SummaryNav.Exit) }
     var secondaryNav by remember { mutableStateOf<SummaryNav?>(null) }
@@ -284,8 +287,11 @@ fun VikiStudyScreen(
         retriedWords = emptySet()
         inPlace = null
         remaining =
-            if (scopeWords != null) RemainingInfo(0, 0, 0, 0)
-            else withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+            if (scopeWords != null) {
+                RemainingInfo(0, 0, 0, 0)
+            } else {
+                withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+            }
         quizPlan = emptyList()
         doneLine = ""
         learnIndex = 0
@@ -304,7 +310,8 @@ fun VikiStudyScreen(
         when (nav) {
             SummaryNav.Exit -> onExit()
             SummaryNav.RepeatScope,
-            SummaryNav.ContinueCore -> scope.launch { load() }
+            SummaryNav.ContinueCore,
+            -> scope.launch { load() }
             SummaryNav.ContinueNewCore -> {
                 segment = StudySegment.NEW
                 pool = PoolPhase.CORE
@@ -822,7 +829,13 @@ fun VikiStudyScreen(
 /** 结算页数据：把学习组的结果装成 SummaryData（档位 / 到期 / 错题本余次交给 VikiSummary.enrich） */
 @Suppress("UNUSED_PARAMETER")
 /** 结算页按钮去向（与 SummaryData 文案配套，行为由枚举决定，不按文案反推） */
-private enum class SummaryNav { ContinueCore, ContinueNewCore, ContinueCont, RepeatScope, Exit }
+private enum class SummaryNav {
+    ContinueCore,
+    ContinueNewCore,
+    ContinueCont,
+    RepeatScope,
+    Exit,
+}
 
 private data class SummaryOutcome(
     val data: SummaryData,
@@ -861,6 +874,7 @@ private suspend fun buildStudySummary(
     val newNames = batch.filter { it.isNew }.map { it.word.lowercase() }.toSet()
     val newKnown = words.count { it.level >= 2 && it.word.lowercase() in newNames }
     val plan = loadVikiStats(ctx)?.let { vikiGoalPlan(ctx, it) }
+
     fun todaySummary(): SummaryToday? =
         plan?.let {
             SummaryToday(
@@ -884,21 +898,20 @@ private suspend fun buildStudySummary(
         title: String,
         primary: String,
         secondary: String? = null,
-    ) =
-        SummaryData(
-            pill = pill,
-            title = title,
-            usedSec = usedSec,
-            correct = words.count { it.ok },
-            asked = words.size,
-            thirdValue = "+$newKnown",
-            thirdLabel = "新认得",
-            words = words,
-            headerRight = headerRight,
-            today = todaySummary(),
-            primary = primary,
-            secondary = secondary,
-        )
+    ) = SummaryData(
+        pill = pill,
+        title = title,
+        usedSec = usedSec,
+        correct = words.count { it.ok },
+        asked = words.size,
+        thirdValue = "+$newKnown",
+        thirdLabel = "新认得",
+        words = words,
+        headerRight = headerRight,
+        today = todaySummary(),
+        primary = primary,
+        secondary = secondary,
+    )
 
     // 2026-12-15 空态兜底：这一组一个词都没取到（队列掏空 / 没有可学词）。出可退出的空态页，
     // 主按钮固定「回首页」，不出现「继续下一组」；今日进度卡照常按目标账本展示。
@@ -970,8 +983,8 @@ private suspend fun buildStudySummary(
                 primaryNav = SummaryNav.Exit,
                 secondaryNav = SummaryNav.ContinueCont,
             )
-        segment == StudySegment.REVIEW && remaining.newCore > 0 ->
-            // B1 复习核心清完、新词核心还有：跨段衔接，继续学新词
+        segment == StudySegment.REVIEW && remaining.revCore == 0 && remaining.newCore > 0 ->
+            // B1 复习核心清完（revCore=0：复习目标达成或就绪库存空）、新词核心还有：跨段衔接，继续学新词
             return SummaryOutcome(
                 data(
                     pill = "复习目标达成 · 新词还差 ${remaining.newCore} 个",
