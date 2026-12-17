@@ -45,7 +45,7 @@ object VikiPlan {
      * 纳入 sig 后，口径变更会让旧快照指纹失配、强制重建，避免沿用旧口径 deck（#110 复习 deck
      * 曾沿用甲方案前的裸 `is:due` 空快照，新范围 search 没生效）。
      */
-    private const val DECK_SCHEME = "2"
+    private const val DECK_SCHEME = "3"
 
     /** 命中分段学习快照（复习段或新词段）；指定词集路径判断「卡在今日学习快照里」用 */
     internal fun isStudyDeck(name: String): Boolean =
@@ -302,16 +302,29 @@ object VikiPlan {
         nowSec: Long,
         isNew: Boolean,
     ): Int {
-        val typeClause =
-            if (isNew) {
-                "type = 0"
-            } else {
-                "(type = 2 and due <= $today) or (type = 1 and due <= $nowSec)"
-            }
-        return db.query(
-            "select count(*) from cards where did = $did " +
-                "and type <> 3 and queue >= 0 and $typeClause",
-        ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
+        if (isNew) {
+            return db.query(
+                "select count(*) from cards where did = $did " +
+                    "and type <> 3 and queue >= 0 and type = 0",
+            ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
+        }
+        // 就绪口径与 [countDueReview] 对齐：今日已答 rev 卡调度器今日不再排，不计剩余（#115）；
+        // lrn 短间隔重考仍会排，不排除。
+        val dayStartMs = VikiDay.learningStartMs()
+        val answeredToday = "select cid from revlog where id > ? and type <> 4"
+        val rev =
+            db.query(
+                "select count(*) from cards where did = $did " +
+                    "and type <> 3 and queue >= 0 and type = 2 and due <= $today " +
+                    "and id not in ($answeredToday)",
+                dayStartMs,
+            ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
+        val lrn =
+            db.query(
+                "select count(*) from cards where did = $did " +
+                    "and type <> 3 and queue >= 0 and type = 1 and due <= $nowSec",
+            ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
+        return rev + lrn
     }
 
     /**
@@ -319,20 +332,31 @@ object VikiPlan {
      * 对齐上游 `Scheduler.revDue` 与内核就绪队列：
      * - rev 卡：type=2、queue=2（Rev），`due` 是日号，`due <= today` 即今日到期或逾期；
      *   `due >= 0` 排除负 due 异常残留（埋没/手动塞的脏数据）；
-     * - lrn 卡：type=1、queue=1（Lrn），`due` 是秒时间戳，`due <= nowSec` 即学习中已到期。
+     *   今日已有作答流水（revlog type≠4、id>学习日起点）的 rev 卡，调度器今日不再重复排，
+     *   一并排除，避免与已复习侧重复计入（#115）。
+     * - lrn 卡：type=1、queue=1（Lrn），`due` 是秒时间戳，`due <= nowSec` 即学习中已到期；
+     *   短间隔后今日重考仍会排，不做今日已答排除。
      * 别册卡、埋没/暂停（queue<0）、终止（type=3）、未到期卡都不计入——这些 `getQueuedCards` 不会吐。
      */
     internal fun countDueReview(col: Collection, ctx: Context, today: Int, nowSec: Long): Int {
         val inClause = col.planDeckInClause(ctx) ?: return 0
         val deckJoin = "join decks d on c.did = d.id and d.name in ($inClause)"
+        // 学习日起点（04:00）：今日已有作答流水（type≠4 手动改到期）的 rev 卡，调度器今日队列
+        // 不会重复排，不能再算进「剩余就绪」，否则首页/分母数到一张取不到的「幽灵就绪」，
+        // 会话 REVIEW 段取空兜底跳新词，且 revAll 与已复习侧重复计入（#115）。
+        val dayStartMs = VikiDay.learningStartMs()
+        val answeredToday = "select cid from revlog where id > ? and type <> 4"
         var rev = 0
         col.db.query(
             "select count() from cards c $deckJoin " +
-                "where c.type = 2 and c.queue = 2 and c.due >= 0 and c.due <= ?",
+                "where c.type = 2 and c.queue = 2 and c.due >= 0 and c.due <= ? " +
+                "and c.id not in ($answeredToday)",
             today,
+            dayStartMs,
         ).use {
             if (it.moveToNext()) rev = it.getInt(0)
         }
+        // lrn 卡短间隔后会在今日重考，调度器今日队列仍会排，不做今日已答排除。
         var lrn = 0
         col.db.query(
             "select count() from cards c $deckJoin " +
