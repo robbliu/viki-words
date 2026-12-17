@@ -347,52 +347,47 @@ object VikiPlan {
     }
 
     /**
-     * 计划册内到期复习数（仅限当前选中词书，与取词同范围、同就绪口径；#110 甲方案）。
-     * 对齐上游 `Scheduler.revDue` 与内核就绪队列：
-     * - rev 卡：type=2、queue=2（Rev），`due` 是日号，`due <= today` 即今日到期或逾期；
-     *   `due >= 0` 排除负 due 异常残留（埋没/手动塞的脏数据）；
-     *   今日已有作答流水（revlog type≠4、id>学习日起点）的 rev 卡，调度器今日不再重复排，
-     *   一并排除，避免与已复习侧重复计入（#115）。
-     * - lrn 卡：type=1、queue in (1,3)（Lrn 学习中 / DayLearnRelearn 当天重学），`due` 是秒时间戳，
-     *   `due <= nowSec` 即已到期；短间隔后今日重考仍会排，不做今日已答排除。
-     * 别册卡、埋没/暂停（queue<0）、终止（type=3）、未到期卡都不计入——这些 `getQueuedCards` 不会吐。
+     * 计划册内**后端就绪**复习数（仅限当前选中词书；#127 对齐后端就绪队列口径）。
+     *
+     * 取数基准与复习段备料、`getQueuedCards` 一致：直接读后端 `deckTree` 各在册节点的
+     * `revCount`（今日到期/逾期复习）+ `lrnCount`（今日到期学习/重学），不再用自写 SQL
+     * 猜到期条件。#123/#125 实证：自写 SQL 把未到期 q3 脏态当成就绪（幽灵 14），而后端
+     * deckTree 汇总为 0；`is:review/is:learn` 只是队列归类（不到期也算），不等于就绪，
+     * 后端真正的就绪口径是 deckTree 的 revCount + lrnCount。
+     *
+     * - 节点计数已含其子册；新卡 `newCount` 受每日新卡上限封顶，且不属复习口径，不计入。
+     * - 后端调用异常时返回 0：宁可少报就绪，也不再把取不到的卡算进库存（#70/#115 幽灵就绪）。
      */
-    internal fun countDueReview(
-        col: Collection,
-        ctx: Context,
-        today: Int,
-        nowSec: Long,
-    ): Int {
-        val inClause = col.planDeckInClause(ctx) ?: return 0
-        val deckJoin = "join decks d on c.did = d.id and d.name in ($inClause)"
-        // 学习日起点（04:00）：今日已有作答流水（type≠4 手动改到期）的 rev 卡，调度器今日队列
-        // 不会重复排，不能再算进「剩余就绪」，否则首页/分母数到一张取不到的「幽灵就绪」，
-        // 会话 REVIEW 段取空兜底跳新词，且 revAll 与已复习侧重复计入（#115）。
-        val dayStartMs = VikiDay.learningStartMs()
-        val answeredToday = "select cid from revlog where id > ? and type <> 4"
-        var rev = 0
-        col.db
-            .query(
-                "select count() from cards c $deckJoin " +
-                    "where c.type = 2 and c.queue = 2 and c.due >= 0 and c.due <= ? " +
-                    "and c.id not in ($answeredToday)",
-                today,
-                dayStartMs,
-            ).use {
-                if (it.moveToNext()) rev = it.getInt(0)
+    internal fun countDueReview(col: Collection, ctx: Context): Int =
+        runCatching {
+            val inClause = col.planDeckInClause(ctx) ?: return 0
+            val planDid = col.db.queryLongList("select id from decks where name in ($inClause)").toSet()
+            if (planDid.isEmpty()) return 0
+            var ready = 0
+            col.sched.deckTree(true).forEach { node ->
+                if (node.did in planDid) ready += node.revCount + node.lrnCount
             }
-        // 学习中（q=1）与当天重学（q=3）短间隔后今日重考，调度器今日队列仍会排，不做今日已答排除。
-        var lrn = 0
-        col.db
-            .query(
-                "select count() from cards c $deckJoin " +
-                    "where c.type = 1 and c.queue in (1, 3) and c.due >= 0 and c.due <= ?",
-                nowSec,
-            ).use {
-                if (it.moveToNext()) lrn = it.getInt(0)
-            }
-        return rev + lrn
-    }
+            ready
+        }.getOrDefault(0)
+
+    /**
+     * #126 校正非法调度态（幂等，库加载时扫一次）。
+     *
+     * 标准状态机合法配对：type=0↔q0 新卡、type=1↔q1 学习中、type=2↔q2 复习、type=3↔q3 重学。
+     * 实测存量 14 张被写成 `type=1(学习) + queue=3(重学)`，due=75/76 异常短值，后端判未到期、
+     * 永远不排（僵尸卡）。命中的用后端 `forgetCards` 排回新卡（清半成品进度，走标准新卡流程）；
+     * 校正后 type=0/q=0，下次扫描为空，不会重复调。后端异常不阻断主流程。
+     *
+     * @return 本次校正的卡数（0 表示无非法态）
+     */
+    internal fun correctIllegalCards(col: Collection): Int =
+        runCatching {
+            val cids = col.db.queryLongList("select id from cards where type = 1 and queue = 3")
+            if (cids.isEmpty()) return@runCatching 0
+            col.sched.forgetCards(cids, restorePosition = false, resetCounts = true)
+            android.util.Log.i("VikiPlan", "#126 校正非法调度态回新卡 ${cids.size} 张")
+            cids.size
+        }.getOrDefault(0)
 
     /**
      * 历史逾期复习数：计划册内 `type=2、queue=2、due >= 0` 且 `due < today`（昨天及更早到期还没刷的）。
