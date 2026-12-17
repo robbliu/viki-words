@@ -80,3 +80,8 @@ __pycache__/
 
 # 本地音频/文件备份，不进 git
 *.bak
+
+# 本地 PC 打包日志 / 进程 pid
+build_pc*.log
+build_pc*.err
+build_pc*.pid
