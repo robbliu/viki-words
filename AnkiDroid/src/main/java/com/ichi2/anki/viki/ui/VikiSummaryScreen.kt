@@ -119,10 +119,11 @@ object VikiSummary {
         val due = dues(ids)
         val byWord = dueByWord(words.filter { it.cardId <= 0 }.map { it.word })
         val today = runCatching { withCol { sched.today } }.getOrDefault(0)
+        val nowSec = System.currentTimeMillis() / 1000L
         return words.map { w ->
             val lv = levels[w.word] ?: levels[w.word.lowercase()] ?: w.level
-            val d = due[w.cardId] ?: byWord[w.word.lowercase()]
-            val days = if (d == null) w.dueDays else (d - today).coerceAtLeast(0)
+            val pair = due[w.cardId] ?: byWord[w.word.lowercase()]
+            val days = if (pair == null) w.dueDays else dueDaysOf(pair.first, pair.second, today, nowSec)
             val weak =
                 if (!w.graduated && w.weakLeft < 0) {
                     val inBook = runCatching { VikiWeak.contains(ctx, w.word) }.getOrDefault(false)
@@ -134,34 +135,46 @@ object VikiSummary {
         }
     }
 
+    /**
+     * 到期天数：两种 due 口径分开算（口径见 VikiPlan.countDueReview）。
+     * - type=1 学习中(lrn)：due 是秒时间戳，与当前秒差折算成天；
+     * - type=0 新卡 / type=2 复习卡：due 是日号，与 sched.today 相减。
+     */
+    private fun dueDaysOf(type: Int, due: Int, today: Int, nowSec: Long): Int =
+        if (type == 1) {
+            ((due.toLong() - nowSec) / 86400L).coerceAtLeast(0).toInt()
+        } else {
+            (due - today).coerceAtLeast(0)
+        }
+
     /** 词面 → 最早到期日期（小测的题没有卡 id，只能按词回查） */
-    private suspend fun dueByWord(words: List<String>): Map<String, Int> =
+    private suspend fun dueByWord(words: List<String>): Map<String, Pair<Int, Int>> =
         runCatching {
             if (words.isEmpty()) return@runCatching emptyMap()
             withCol {
-                val out = HashMap<String, Int>()
+                val out = HashMap<String, Pair<Int, Int>>()
                 for (w in words) {
                     db
                         .query(
-                            "select min(c.due) from notes n join cards c on c.nid = n.id where n.flds like ?",
+                            "select type, min(c.due) from notes n join cards c on c.nid = n.id where n.flds like ?",
                             arrayOf("$w\u001f%"),
                         ).use { cur ->
-                            if (cur.moveToNext() && !cur.isNull(0)) out[w.lowercase()] = cur.getInt(0)
+                            if (cur.moveToNext() && !cur.isNull(1)) out[w.lowercase()] = cur.getInt(0) to cur.getInt(1)
                         }
                 }
                 out
             }
         }.getOrDefault(emptyMap())
 
-    private suspend fun dues(cardIds: List<Long>): Map<Long, Int> =
+    private suspend fun dues(cardIds: List<Long>): Map<Long, Pair<Int, Int>> =
         runCatching {
             if (cardIds.isEmpty()) return@runCatching emptyMap()
             withCol {
-                val out = HashMap<Long, Int>(cardIds.size * 2)
+                val out = HashMap<Long, Pair<Int, Int>>(cardIds.size * 2)
                 db
-                    .query("select id, due from cards where id in (${cardIds.joinToString(",")})")
+                    .query("select id, type, due from cards where id in (${cardIds.joinToString(",")})")
                     .use { cur ->
-                        while (cur.moveToNext()) out[cur.getLong(0)] = cur.getInt(1)
+                        while (cur.moveToNext()) out[cur.getLong(0)] = cur.getInt(1) to cur.getInt(2)
                     }
                 out
             }
