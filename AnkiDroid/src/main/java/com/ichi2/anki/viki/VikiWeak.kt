@@ -8,8 +8,6 @@ package com.ichi2.anki.viki
 import android.content.Context
 import androidx.preference.PreferenceManager
 import com.ichi2.anki.CollectionManager.withCol
-import com.ichi2.anki.libanki.sched.SetDueDateDays
-import com.ichi2.anki.viki.ui.vikiForceRetry
 
 /** 错题本列表的一行：单词 + 释义 + 进度（0/1）+ 是否已认出 */
 data class WeakEntry(
@@ -35,12 +33,6 @@ object VikiWeak {
 
     /** 识别型答对计数，只做展示 */
     private const val RECOG_PREFIX = "viki_weak_recognized_"
-
-    /** 当天额外强制重来的计数日（Anki day），与 [RETRYCNT_PREFIX] 配对使用 */
-    private const val RETRYDAY_PREFIX = "viki_weak_retryday_"
-
-    /** 当天已经额外强制重来了几次（到达上限就不再拉回，交给重学步长自己排） */
-    private const val RETRYCNT_PREFIX = "viki_weak_retrycnt_"
 
     /** 累计答错次数（每词一个 key），结算页用「第 N 次错」区分「又错」 */
     private const val WRONG_PREFIX = "viki_weak_wrong_"
@@ -105,18 +97,18 @@ object VikiWeak {
         word: String,
     ): Int = prefs(ctx).getInt(keyOf(STREAK_PREFIX, word), 0)
 
-    /**
-     * 产出型（拼写 / 听写）跨天答对次数。
-     *
-     * 2026-12-05 起这里同时是「掌握程度」的 P 计数器：不再只服务错题本，
-     * 全库的词都会累加，所以对外暴露给 [VikiMastery] 读。
-     */
     /** 这个单词当前是不是挂在错题本里（结算页判「还差几次」用，不在本里就别提次数） */
     suspend fun contains(
         ctx: Context,
         word: String,
     ): Boolean = runCatching { isTagged(word) }.getOrDefault(false)
 
+    /**
+     * 产出型（拼写 / 听写）跨天答对次数。
+     *
+     * 2026-12-05 起这里同时是「掌握程度」的 P 计数器：不再只服务错题本，
+     * 全库的词都会累加，所以对外暴露给 [VikiMastery] 读。
+     */
     fun progressOf(
         ctx: Context,
         word: String,
@@ -261,8 +253,9 @@ object VikiWeak {
     suspend fun dayNow(ctx: Context): Int = today()
 
     /**
-     * 产出型题（拼写 / 听写）答错：打标 + 两个计数器清零 + 卡片改到今天到期。
+     * 产出型题（拼写 / 听写）答错：打标 + 两个计数器清零。
      * 「答错全清」是掌握程度的统一口径：识别计数、产出计数一起归零，等级回 I。
+     * 当天重考交给内核 lapse 重学队列（q=3，按 lapse.delays 步长），Viki 不再手动改到期（#120）。
      */
     suspend fun markOutputWrong(
         ctx: Context,
@@ -274,7 +267,6 @@ object VikiWeak {
         VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
         bumpWrong(ctx, word)
-        dueNow(ctx, word)
     }
 
     /**
@@ -319,7 +311,7 @@ object VikiWeak {
         setRecognized(ctx, word)
     }
 
-    /** 识别型题答错：打标 + 两个计数器清零（答错全清，等级回 I） */
+    /** 识别型题答错：打标 + 两个计数器清零（答错全清，等级回 I）；重考交内核 lapse 队列（#120） */
     suspend fun markRecognizedWrong(
         ctx: Context,
         word: String,
@@ -330,7 +322,6 @@ object VikiWeak {
         VikiMastery.clearRecognize(ctx, word)
         setTagged(word, true)
         bumpWrong(ctx, word)
-        dueNow(ctx, word)
     }
 
     /** 家长手动把词从错题本移除：摘标 + 清进度与识别状态 */
@@ -344,50 +335,6 @@ object VikiWeak {
         prefs(ctx).edit().remove(keyOf(RECOG_PREFIX, word)).apply()
         VikiMastery.reset(ctx, word)
         setTagged(word, false)
-    }
-
-    /** 把该词已经在按记忆曲线走的卡（复习/重学）改到今天到期；新卡和学卡本来就在今天队列里 */
-    /**
-     * 把卡强行改到今天到期，让后面的 7 词组还能抽到它。
-     *
-     * 受「当天额外强制重来次数」约束（[vikiForceRetry]，默认 1）：这个次数是
-     * **在调度器自己的重学步长（`lapse.delays`）之外**额外拉回的次数，不是当天总次数。
-     * 到达上限就不再改到期日，让卡按 lapse 步长自己排——否则一个错词能被无限次拉回来。
-     */
-    private suspend fun dueNow(
-        ctx: Context,
-        word: String,
-    ) {
-        val cap = vikiForceRetry(ctx)
-        if (cap <= 0) return
-        val nids = noteIdsOf(word)
-        if (nids.isEmpty()) return
-        val day = today()
-        val p = prefs(ctx)
-        val countedDay = p.getInt(keyOf(RETRYDAY_PREFIX, word), Int.MIN_VALUE)
-        val used = if (countedDay == day) p.getInt(keyOf(RETRYCNT_PREFIX, word), 0) else 0
-        if (used >= cap) return
-        runCatching {
-            withCol {
-                val cids = mutableListOf<Long>()
-                nids.forEach { nid ->
-                    db.query("select id, type from cards where nid = $nid").use { cur ->
-                        while (cur.moveToNext()) {
-                            if (cur.getInt(1) != 0) cids.add(cur.getLong(0))
-                        }
-                    }
-                }
-                if (cids.isNotEmpty()) {
-                    sched.setDueDate(cids, SetDueDateDays("0"))
-                }
-                android.util.Log.i("VikiWeak", "改到今天到期 word=$word cards=${cids.size}")
-            }
-            prefs(ctx)
-                .edit()
-                .putInt(keyOf(RETRYDAY_PREFIX, word), day)
-                .putInt(keyOf(RETRYCNT_PREFIX, word), used + 1)
-                .apply()
-        }.onFailure { android.util.Log.w("VikiWeak", "改到期失败 word=$word", it) }
     }
 
     /** 错题本里的词条，带释义与进度，供列表页与「拼一拼」用（按最早到期排，错词优先） */
@@ -456,5 +403,3 @@ object VikiWeak {
             words.size
         }.getOrDefault(0)
 }
-
-
