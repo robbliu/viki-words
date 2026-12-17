@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -123,7 +122,13 @@ fun VikiHomeScreen(
                         verticalArrangement = arr,
                     ) {
                         WeekCard(stats = stats)
-                        EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz, weakCount = weakCount, onOpenWeak = onOpenWeak)
+                        EntryTiles(
+                            stats = stats,
+                            onStartStudy = onStartStudy,
+                            onOpenQuiz = onOpenQuiz,
+                            weakCount = weakCount,
+                            onOpenWeak = onOpenWeak
+                        )
                         Spacer(Modifier.height(10.dp))
                     }
                 }
@@ -140,7 +145,13 @@ fun VikiHomeScreen(
                 HomeLogo(stats = stats)
                 GoalCard(plan = plan, stats = stats, onStartStudy = onStartStudy)
                 WeekCard(stats = stats)
-                EntryTiles(stats = stats, onStartStudy = onStartStudy, onOpenQuiz = onOpenQuiz, weakCount = weakCount, onOpenWeak = onOpenWeak)
+                EntryTiles(
+                    stats = stats,
+                    onStartStudy = onStartStudy,
+                    onOpenQuiz = onOpenQuiz,
+                    weakCount = weakCount,
+                    onOpenWeak = onOpenWeak
+                )
                 Spacer(Modifier.height(8.dp))
             }
         }
@@ -425,7 +436,12 @@ private fun WeekCard(stats: VikiStats?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = d.screenEdge)) {
         VikiCard(contentPaddingV = 12.5.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
+                Text(
+                    "最近 7 天",
+                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                    color = c.textPrimary,
+                    modifier = Modifier.weight(1f).alignByBaseline()
+                )
                 Text(
                     "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
                     style = MaterialTheme.vikiType.t12,

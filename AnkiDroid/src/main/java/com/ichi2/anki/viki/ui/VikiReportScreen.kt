@@ -39,7 +39,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.ichi2.anki.viki.VikiMastery
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -272,7 +271,12 @@ private fun WeekReportCard(
     Row(modifier) {
         VikiCard(contentPaddingH = 16.dp, contentPaddingV = 17.dp) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近 7 天", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
+                Text(
+                    "最近 7 天",
+                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                    color = c.textPrimary,
+                    modifier = Modifier.weight(1f).alignByBaseline()
+                )
                 Text(
                     "共 ${week.sum()} 分钟",
                     style = MaterialTheme.vikiType.t12,

@@ -62,7 +62,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -699,7 +698,12 @@ fun VikiSectionTitle(
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
-        if (trailing != null) Text(trailing, style = MaterialTheme.vikiType.t135, color = c.textTertiary, modifier = Modifier.alignByBaseline())
+        if (trailing != null) Text(
+            trailing,
+            style = MaterialTheme.vikiType.t135,
+            color = c.textTertiary,
+            modifier = Modifier.alignByBaseline()
+        )
     }
 }
 

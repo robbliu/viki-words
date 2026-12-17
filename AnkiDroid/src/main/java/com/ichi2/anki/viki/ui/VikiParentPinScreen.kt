@@ -224,8 +224,16 @@ fun VikiParentPinScreen(
                 PinStep.SET_LEN -> {
                     SectionCard("设置家长密码", "先选密码位数。以后改设置要输这个密码，忘了可以答密保问题重设。") {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                            VikiSecondaryButton("4 位", onClick = { pending = ""; length = 4; restart(PinStep.SET_NEW) }, modifier = Modifier.weight(1f))
-                            VikiSecondaryButton("6 位", onClick = { pending = ""; length = 6; restart(PinStep.SET_NEW) }, modifier = Modifier.weight(1f))
+                            VikiSecondaryButton(
+                                "4 位",
+                                onClick = { pending = ""; length = 4; restart(PinStep.SET_NEW) },
+                                modifier = Modifier.weight(1f)
+                            )
+                            VikiSecondaryButton(
+                                "6 位",
+                                onClick = { pending = ""; length = 6; restart(PinStep.SET_NEW) },
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
@@ -257,9 +265,14 @@ fun VikiParentPinScreen(
 
                 PinStep.SET_QA -> {
                     SectionCard("设置 3 个密保问题", "忘记密码时答对这三题就能重设，答案建议简短好记。") {
-                        SecQuestionFields(picks, answers, onPick = { i, v -> picks = picks.toMutableList().also { it[i] = v } }, onAnswer = { i, v ->
-                            answers = answers.toMutableList().also { it[i] = v }
-                        })
+                        SecQuestionFields(
+                            picks,
+                            answers,
+                            onPick = { i, v -> picks = picks.toMutableList().also { it[i] = v } },
+                            onAnswer = { i, v ->
+                                answers = answers.toMutableList().also { it[i] = v }
+                            }
+                        )
                         error?.let { ErrorLine(it) }
                         Spacer(Modifier.height(8.dp))
                         VikiPrimaryButton(

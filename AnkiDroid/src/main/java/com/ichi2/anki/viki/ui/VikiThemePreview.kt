@@ -34,7 +34,11 @@ private fun VikiThemeSample() {
             Text(text = "hello", style = MaterialTheme.vikiType.t56, color = colors.textPrimary)
             Text(text = "/ˈheləʊ/", style = MaterialTheme.vikiType.t135.copy(fontFamily = FontFamily.Serif), color = colors.textTertiary)
             Text(text = "你好；喂", style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal), color = colors.textPrimary)
-            Text(text = "Say hello to your teacher.", style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal), color = colors.textSecondary)
+            Text(
+                text = "Say hello to your teacher.",
+                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
+                color = colors.textSecondary
+            )
             Text(text = "跟老师问好。", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
         }
         VikiRatingBar(

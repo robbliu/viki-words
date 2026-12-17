@@ -1,6 +1,5 @@
 package com.ichi2.anki.viki.ui
 
-import androidx.compose.ui.graphics.vector.ImageVector
 import com.ichi2.anki.viki.ui.TabPath
 import com.ichi2.anki.viki.ui.tabGlyph
 

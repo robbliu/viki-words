@@ -16,12 +16,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,7 +47,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.ichi2.anki.viki.VikiWordbook
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
@@ -170,7 +167,11 @@ fun VikiLibraryScreen(
                                         // 与首页「错题本」入口同一套新图标（VikiEntryIcons），不再用旧的 VikiIcons.wrong
                                         VikiGlyphIcon(VikiEntryIcons.wrong, VikiTone.Coral, size = 40.dp)
                                         Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(1.5.dp)) {
-                                            Text("错题本", style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.coralDark)
+                                            Text(
+                                                "错题本",
+                                                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                                                color = c.coralDark
+                                            )
                                             Text(
                                                 if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
                                                 style = MaterialTheme.vikiType.t12,
