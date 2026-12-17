@@ -16,7 +16,6 @@ import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.viki.ui.VikiLibrary
-import java.time.LocalDate
 
 object VikiPlan {
     const val PREF_PLAN_BOOKS = "viki_plan_books"
@@ -213,7 +212,7 @@ object VikiPlan {
             val cap = if (isNew) HARD_CAP_NEW else HARD_CAP_REVIEW
             val ordering = if (isNew) Order.ADDED else Order.OLDEST_REVIEWED_FIRST
 
-            val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$isNew|$cap"
+            val sig = "${VikiDay.learningDayKey()}|${codes.joinToString(",")}|$isNew|$cap"
             val existing = decks.idForName(deckName)
             if (existing != null && prefs(ctx).getString(sigKey, null) == sig) {
                 // 配方没变：先看快照里还剩多少**内核就绪队列会吐**的可学卡。够一组就直接沿用，

@@ -349,7 +349,8 @@ object VikiBackup {
             ?.sortedByDescending { it.lastModified() }
             .orEmpty()
 
-    private fun dayKey(ms: Long = System.currentTimeMillis()): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(ms))
+    // 学习日口径：日界 04:00，dayKey 取学习日起始日期（与 VikiDay 同源）
+    private fun dayKey(ms: Long = System.currentTimeMillis()): String = VikiDay.learningDayKey(ms)
 
     /**
      * 每天第一次进 App / 结束一组学习时调用：同一天只写一份，超过 7 天删最旧。

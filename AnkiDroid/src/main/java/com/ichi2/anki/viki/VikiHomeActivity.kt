@@ -50,7 +50,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * 首页与报告共用一个 Activity，底部导航切换。
@@ -687,7 +689,12 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     private fun dateLabel(): String {
-        val today = LocalDate.now()
+        // 学习日口径：日界 04:00，取学习日起点日期（00:00–04:00 归属前一个学习日）
+        val today =
+            LocalDate.ofInstant(
+                Instant.ofEpochMilli(VikiDay.learningStartMs()),
+                ZoneId.systemDefault(),
+            )
         val weekdays = listOf("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
         return "${today.year}年${today.monthValue}月${today.dayOfMonth}日 ${weekdays[today.dayOfWeek.value - 1]}"
     }

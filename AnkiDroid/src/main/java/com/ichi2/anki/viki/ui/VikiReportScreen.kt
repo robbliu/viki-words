@@ -39,10 +39,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 
 /** 报告页最多往前翻 14 天（含今天） */
 private const val REPORT_HISTORY_DAYS = 13
@@ -320,11 +323,17 @@ private fun DayPill(
     onChange: (Int) -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
+    // 学习日口径：日界 04:00，标签对齐下游 loadVikiDayStats 的学习日区间
+    val base =
+        LocalDate.ofInstant(
+            Instant.ofEpochMilli(VikiDay.learningStartMs()),
+            ZoneId.systemDefault(),
+        )
     val label =
         if (daysAgo == 0) {
-            "今天 · ${LocalDate.now().monthValue}月${LocalDate.now().dayOfMonth}日"
+            "今天 · ${base.monthValue}月${base.dayOfMonth}日"
         } else {
-            val day = LocalDate.now().minusDays(daysAgo.toLong())
+            val day = base.minusDays(daysAgo.toLong())
             "${day.monthValue}月${day.dayOfMonth}日"
         }
     Row(
