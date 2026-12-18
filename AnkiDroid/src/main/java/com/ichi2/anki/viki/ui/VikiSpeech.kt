@@ -79,12 +79,35 @@ private val ZH_LOCALES = listOf(Locale.SIMPLIFIED_CHINESE, Locale.CHINA, Locale.
 internal fun isCjkText(text: String): Boolean = text.any { it in '\u4e00'..'\u9fff' }
 
 /**
+ * 省略号在英文朗读里只是占位符，不能原样交给语音引擎（可能被读成 dot dot dot、漏读或吞词）。
+ * 统一换成英文逗号 `, ` 留一口气：`as ... as` → `as, as`、`try ... on` → `try, on`；
+ * 落在句尾的省略号（`be interested in ...`）直接收掉逗号，避免句尾多一截空白。
+ */
+private val ELLIPSIS_RE = Regex("\\.{3,}|…+")
+private val SPACE_BEFORE_PUNCT_RE = Regex("\\s+([,.;:!?])")
+private val COMMA_BEFORE_PUNCT_RE = Regex(",\\s*(?=[.!?;:])")
+private val COMMA_RUN_RE = Regex("(?:\\s*,\\s*){2,}")
+private val MULTI_SPACE_RE = Regex("\\s+")
+
+private fun ellipsisSpeechText(raw: String): String {
+    if (!raw.contains("...") && !raw.contains('…')) return raw
+    return raw
+        .replace(ELLIPSIS_RE, ", ")
+        .replace(SPACE_BEFORE_PUNCT_RE) { it.groupValues[1] }
+        .replace(COMMA_BEFORE_PUNCT_RE, "")
+        .replace(COMMA_RUN_RE, ", ")
+        .replace(MULTI_SPACE_RE, " ")
+        .trim()
+        .trim(',', ' ')
+}
+
+/**
  * 交给语音引擎朗读前的文本归一化。
  * 并列写法 `a/an` 直接喂给 TTS 时，斜杠既不停顿也读不稳，两段会被连读成一团；
  * 这里把 `/` 换成英文逗号 `, `，让前后两段之间留出气口（实测美音约 0.15s、英音约 0.30s）。
  * 注意：内置音频查找仍用原始词（manifest 的 key 就是 `a/an`），只有引擎合成/朗读文本走这里。
  */
-internal fun speechText(raw: String): String = raw.replace("/", ", ")
+internal fun speechText(raw: String): String = ellipsisSpeechText(raw).replace("/", ", ")
 
 /**
  * 整句（例句 / 搭配 / 释义）朗读前的归一化。
@@ -111,7 +134,7 @@ internal fun sentenceSpeechText(raw: String): String {
             out = out.replace(ph, guard)
         }
     }
-    out = out.replace("/", ", ")
+    out = ellipsisSpeechText(out).replace("/", ", ")
     guards.forEachIndexed { i, ph -> out = out.replace("\u0000$i\u0000", ph) }
     return out
 }
