@@ -63,6 +63,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -124,6 +125,16 @@ fun VikiStudyScreen(
 
     var batch by remember { mutableStateOf<List<StudyWord>>(emptyList()) }
     var phase by remember { mutableStateOf(StudyPhase.LOADING) }
+
+    // 屏幕常亮：设置页开关生效于学习页（结算页不再占用常亮）
+    val keepScreenOn = remember { vikiKeepScreenOn(ctx) }
+    val view = LocalView.current
+    val wantKeepScreenOn = keepScreenOn && phase != StudyPhase.DONE
+    DisposableEffect(wantKeepScreenOn) {
+        val previous = view.keepScreenOn
+        view.keepScreenOn = wantKeepScreenOn
+        onDispose { view.keepScreenOn = previous }
+    }
 
     /** 当前池：核心池 / 继续池 */
     var pool by remember { mutableStateOf(PoolPhase.CORE) }
@@ -607,6 +618,7 @@ fun VikiStudyScreen(
                                         // 复习词的产出题（拼写 / 听写）答错：先原地补答，不弹回炉卡、不当场降档——
                                         // 一次没拼出来不等于不认识（2026-12 口径）
                                         if (!ok &&
+                                            scopeWords == null &&
                                             item.mode.countsForWeakProgress() &&
                                             !word.isNew &&
                                             vikiAnswerRetry(ctx) > 0

@@ -9,8 +9,9 @@ import android.content.Context
 import androidx.preference.PreferenceManager
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.VikiDay
+import com.ichi2.anki.viki.VikiPlan
 
-/** 每天新词目标（个），默认 1 组 = 7 */
+/** 每天新词目标（个），默认 7；与内核硬上限 20 同口径封顶 */
 const val VIKI_GOAL_NEW_KEY = "viki_goal_new"
 const val VIKI_GOAL_NEW_DEFAULT = 7
 
@@ -30,13 +31,22 @@ fun vikiGoalNew(ctx: Context?): Int =
     runCatching {
         val c = ctx ?: return@runCatching VIKI_GOAL_NEW_DEFAULT
         PreferenceManager.getDefaultSharedPreferences(c).getInt(VIKI_GOAL_NEW_KEY, VIKI_GOAL_NEW_DEFAULT)
-    }.getOrDefault(VIKI_GOAL_NEW_DEFAULT).coerceAtLeast(1)
+    }.getOrDefault(VIKI_GOAL_NEW_DEFAULT).coerceIn(1, VikiPlan.HARD_CAP_NEW)
 
 fun vikiGoalReview(ctx: Context?): Int =
     runCatching {
         val c = ctx ?: return@runCatching VIKI_GOAL_REVIEW_DEFAULT
         PreferenceManager.getDefaultSharedPreferences(c).getInt(VIKI_GOAL_REVIEW_KEY, VIKI_GOAL_REVIEW_DEFAULT)
     }.getOrDefault(VIKI_GOAL_REVIEW_DEFAULT).coerceAtLeast(0)
+
+/**
+ * 当天复习目标的实际上限：0（不限）按硬上限 100 封顶，正整数同样不超 100。
+ * 与取词层 / 首页目标 / 达标账共用，避免「不限」绕过硬上限。
+ */
+fun vikiReviewCap(ctx: Context?): Int {
+    val raw = vikiGoalReview(ctx)
+    return if (raw > 0) minOf(raw, VikiPlan.HARD_CAP_REVIEW) else VikiPlan.HARD_CAP_REVIEW
+}
 
 /**
  * 一组里给新词留的名额（默认 2）：到期卡再多，只要还有新词，一组里至少留这么多给新词，
@@ -61,6 +71,12 @@ fun vikiAnswerRetry(ctx: Context): Int =
     runCatching {
         PreferenceManager.getDefaultSharedPreferences(ctx).getInt(VIKI_ANSWER_RETRY_KEY, VIKI_ANSWER_RETRY_DEFAULT)
     }.getOrDefault(VIKI_ANSWER_RETRY_DEFAULT).coerceIn(0, 3)
+
+/** 做题时保持屏幕常亮（设置页默认开） */
+fun vikiKeepScreenOn(ctx: Context): Boolean =
+    runCatching {
+        PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("keepScreenOn", true)
+    }.getOrDefault(true)
 
 fun setVikiMixNewQuota(
     ctx: Context,
@@ -153,7 +169,7 @@ fun vikiGoalPlan(
     // 新词目标与复习目标对称：按当日可用库存收窄，库存空就落到 0，
     // 不能挂着一个凑不出来的设置值当分母（复习侧 revTarget 早已这么做）。
     val newTarget = minOf(vikiGoalNew(ctx), stats.dueNew.coerceAtLeast(0))
-    val revCap = vikiGoalReview(ctx)
+    val revCap = vikiReviewCap(ctx)
     // 到期数按「张」来自后端（同一词多册会多卡），已过数按「词」来自自己的账本；
     // 两者相加是「今天总共要碰多少个词」，再用目标封顶。
     val dueNow = stats.dueLrn + stats.dueRev
@@ -247,7 +263,7 @@ fun setVikiGoalNew(
     PreferenceManager
         .getDefaultSharedPreferences(ctx)
         .edit()
-        .putInt(VIKI_GOAL_NEW_KEY, value.coerceAtLeast(1))
+        .putInt(VIKI_GOAL_NEW_KEY, value.coerceIn(1, VikiPlan.HARD_CAP_NEW))
         .apply()
 }
 

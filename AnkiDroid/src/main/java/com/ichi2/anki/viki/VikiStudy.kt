@@ -12,7 +12,7 @@ import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.utils.ext.answerCard
 import com.ichi2.anki.viki.ui.vikiGoalNew
-import com.ichi2.anki.viki.ui.vikiGoalReview
+import com.ichi2.anki.viki.ui.vikiReviewCap
 import com.ichi2.anki.viki.ui.vikiMixNewQuota
 import timber.log.Timber
 
@@ -607,7 +607,7 @@ object VikiStudy {
         ctx: android.content.Context?,
         learnedRev: Int,
     ): Int {
-        val cap = vikiGoalReview(ctx)
+        val cap = vikiReviewCap(ctx)
         if (ctx == null) return if (cap > 0) minOf(cap, learnedRev) else learnedRev
         val due = VikiPlan.countDueReview(this, ctx)
         val pool = due + learnedRev

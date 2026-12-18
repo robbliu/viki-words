@@ -66,6 +66,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -1181,6 +1182,16 @@ fun VikiQuizScreen(
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
     var finished by remember { mutableStateOf(false) }
+
+    // 屏幕常亮：设置页开关生效于正在作答的小测会话（选型页/结算页不占用常亮）
+    val keepScreenOn = remember { vikiKeepScreenOn(ctx) }
+    val view = LocalView.current
+    val wantKeepScreenOn = keepScreenOn && mode != null && !finished
+    DisposableEffect(wantKeepScreenOn) {
+        val previous = view.keepScreenOn
+        view.keepScreenOn = wantKeepScreenOn
+        onDispose { view.keepScreenOn = previous }
+    }
     // 小测中途退出也要确认（和学一样，别一蹭就走）
     var confirmQuit by remember { mutableStateOf(false) }
     var syllables by remember { mutableStateOf<Map<String, String>>(emptyMap()) }

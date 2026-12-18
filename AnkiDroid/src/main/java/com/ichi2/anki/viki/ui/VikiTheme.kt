@@ -255,6 +255,8 @@ data class VikiType(
     val tag: TextStyle = t12.copy(fontWeight = FontWeight.ExtraBold, lineHeight = 16.sp),
     /** 主按钮字：T4 20 / 800，字距 .06rem */
     val button: TextStyle = t20.copy(letterSpacing = 0.6.sp),
+    /** 设置页版权文案：11 / 400（超宽时在页面内自动缩到 9） */
+    val copyright: TextStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Normal, lineHeight = 14.sp),
 )
 
 /** 间距与尺寸（§2 / §5）。1rem = 10dp。 */

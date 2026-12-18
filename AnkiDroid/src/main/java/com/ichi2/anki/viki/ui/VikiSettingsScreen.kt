@@ -13,6 +13,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -46,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -237,16 +239,16 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天学几个新词",
-                        summary = "每天先学这么多；学完想多学几个可继续，当天新词上限 20 个封顶",
+                        summary = "每天先学这么多；学完可继续加量，当天最多 20 个新词",
                         value = "${vikiGoalNew(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "每天学几个新词",
                                 listOf("3", "5", "7", "10", "14", "20"),
-                                listOf("3 个词", "5 个词", "7 个词（1 组）", "10 个词", "14 个词（2 组）", "20 个词（3 组）"),
+                                listOf("3 个词", "5 个词", "7 个词", "10 个词", "14 个词", "20 个词"),
                                 vikiGoalNew(ctx).toString(),
-                                summary = "每天先学这么多；学完想多学几个可继续，当天新词上限 20 个封顶",
+                                summary = "每天先学这么多；学完可继续加量，当天最多 20 个新词",
                             ) { picked ->
                                 val n = picked.toIntOrNull() ?: VIKI_GOAL_NEW_DEFAULT
                                 setVikiGoalNew(ctx, n)
@@ -260,16 +262,16 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天复习目标（至少）",
-                        summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限，当天复习上限 100 个封顶",
+                        summary = "做到这么多算达标；达标后可继续复习，超额是加分；当天最多复习 100 个",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个词",
                     ) {
                         withParentPin {
                             openOptionsRaw(
                                 "每天复习目标（至少）",
                                 listOf("10", "20", "30", "40", "0"),
-                                listOf("10 个词", "20 个词", "30 个词", "40 个词", "不限（当天封 100）"),
+                                listOf("10 个词", "20 个词", "30 个词", "40 个词", "不限（当天最多 100）"),
                                 vikiGoalReview(ctx).toString(),
-                                summary = "做到这么多算达标；到期更多可以继续学，超额是加分不算超限，当天复习上限 100 个封顶",
+                                summary = "做到这么多算达标；达标后可继续复习，超额是加分；当天最多复习 100 个",
                             ) { picked ->
                                 val r = picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT
                                 setVikiGoalReview(ctx, r)
@@ -296,7 +298,7 @@ fun VikiSettingsScreen(
                             R.array.viki_batch_size_entries,
                             BATCH_SIZE_KEY,
                             "7",
-                            gated = false,
+                            gated = true,
                             summary = ctx.getString(R.string.viki_batch_size_summary),
                         )
                     },
@@ -309,7 +311,7 @@ fun VikiSettingsScreen(
                             openOptionsRaw(
                                 "一组里给新词留几个位置",
                                 listOf("0", "1", "2", "3"),
-                                listOf("0 个词", "1 个词", "2 个词（默认 5+2）", "3 个词"),
+                                listOf("0 个词", "1 个词", "2 个词（默认）", "3 个词"),
                                 vikiMixNewQuota(ctx).toString(),
                                 summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学（0 = 不保底）",
                             ) { picked ->
@@ -324,7 +326,7 @@ fun VikiSettingsScreen(
                         title = ctx.getString(R.string.viki_keep_screen_on_title),
                         summary = ctx.getString(R.string.viki_keep_screen_on_summary),
                         switchChecked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
-                        onToggle = { target -> putBoolean(KEEP_SCREEN_ON_KEY, target) },
+                        onToggle = { target -> withParentPin { putBoolean(KEEP_SCREEN_ON_KEY, target) } },
                     ),
                 )
 
@@ -375,7 +377,7 @@ fun VikiSettingsScreen(
                     // 答题行为两项从「学习量」挪到「题型与难度」：和题量 / 选项数 / 难度是同一类事
                     RowSpec(
                         title = "拼写答错后补答几次",
-                        summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
+                        summary = "只对「开始学习」「该复习啦」的复习词拼写/听写生效；补对不降档、不算掌握",
                         value = if (vikiAnswerRetry(ctx) <= 0) "不补" else "补 ${vikiAnswerRetry(ctx)} 次",
                     ) {
                         withParentPin {
@@ -384,7 +386,7 @@ fun VikiSettingsScreen(
                                 listOf("0", "1", "2", "3"),
                                 listOf("不补", "补 1 次", "补 2 次", "补 3 次"),
                                 vikiAnswerRetry(ctx).toString(),
-                                summary = "只对复习词的拼写/听写生效：提示递进地再拼，补对了不降档、也不算「写得出」",
+                                summary = "只对「开始学习」「该复习啦」的复习词拼写/听写生效；看卡后同题补拼，提示逐次变多，补对不降档、也不算「写得出」。小测、错题本、我的词本不补答",
                             ) { picked ->
                                 setVikiAnswerRetry(ctx, picked.toIntOrNull() ?: VIKI_ANSWER_RETRY_DEFAULT)
                                 revision++
@@ -436,7 +438,7 @@ fun VikiSettingsScreen(
                     RowSpec(
                         title = ctx.getString(R.string.viki_quiz_level_title),
                         // 值只放短档名，题型差别写进说明行，避免「长值折成两行 + 说明被截断成省略号」
-                        summary = "入门只认读，标准要拼写，挑战要听写",
+                        summary = ctx.getString(R.string.viki_quiz_level_summary),
                         value =
                             when (prefs.getString(QUIZ_LEVEL_KEY, "standard")) {
                                 "easy" -> "入门"
@@ -450,8 +452,8 @@ fun VikiSettingsScreen(
                             R.array.viki_quiz_level_entries,
                             QUIZ_LEVEL_KEY,
                             "standard",
-                            gated = false,
-                            summary = "入门只认读，标准要拼写，挑战要听写",
+                            gated = true,
+                            summary = ctx.getString(R.string.viki_quiz_level_summary),
                         )
                     },
                 )
@@ -503,7 +505,7 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = ctx.getString(R.string.viki_dark_mode_title),
-                        summary = "只切明暗，暖橙主色不变",
+                        summary = "跟随系统 / 浅色 / 深色；只切明暗，暖橙主色不变",
                         value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
                     ) { optionRequest = themeRequest(ctx) },
                 )
@@ -538,7 +540,7 @@ fun VikiSettingsScreen(
                     add(
                         RowSpec(
                             title = "自动快照",
-                            summary = "每天 1 份，留最近 7 天；只有学习状态和设置",
+                            summary = "每天 1 份，留最近 7 天；含学习进度、设置和我的词本",
                             value = snapshotText,
                         ) { onRestoreSnapshot?.invoke() },
                     )
@@ -584,7 +586,7 @@ fun VikiSettingsScreen(
                 listOf(
                     RowSpec(
                         title = "家长密码",
-                        summary = "改「学习量」这一组要先输密码；忘了可以答密保问题重设",
+                        summary = "改「学习量」整组 + 拼写补答/跨天次数/题型难度要密码；忘记可答密保重设",
                         value = if (VikiParentPin.hasPin(ctx)) "${VikiParentPin.length(ctx)} 位 · 已设置" else "未设置",
                     ) {
                         onOpenParentPin?.invoke()
@@ -645,7 +647,7 @@ fun VikiSettingsScreen(
                                 WideSettingsCard(
                                     "家长",
                                     pinRows,
-                                    footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
+                                    footnote = "拦「学习量」整组 + 拼写补答、跨天写对次数、题型难度；其它项可直接改，想改回去选默认值即可。",
                                 )
                             }
                         }
@@ -673,11 +675,13 @@ fun VikiSettingsScreen(
                                 WideSettingsCard(
                                     "家长",
                                     pinRows,
-                                    footnote = "只拦「学习量」这一组；其它项可以直接改。想改回去点开任意一项选默认值即可。",
+                                    footnote = "拦「学习量」整组 + 拼写补答、跨天写对次数、题型难度；其它项可直接改，想改回去选默认值即可。",
                                 )
                             }
                         }
                     }
+                    Spacer(Modifier.height(16.dp))
+                    SettingsFooter(color = colors.textTertiary, modifier = Modifier)
                     Spacer(Modifier.height(20.dp))
                 }
             } else {
@@ -713,12 +717,7 @@ fun VikiSettingsScreen(
                     SettingsGroupSpec("家长", pinRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)
 
-                    Text(
-                        "新词上限跟「每天学几个新词」走、复习上限统一封 100；学习步骤 / 错词回来节奏由「复习节奏」写入，不单独暴露数值。",
-                        style = MaterialTheme.vikiType.t12,
-                        color = colors.textTertiary,
-                        modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),
-                    )
+                    SettingsFooter(color = colors.textTertiary, modifier = Modifier.padding(top = 2.dp, bottom = 16.dp))
                 }
             }
         }
@@ -1066,10 +1065,54 @@ private fun SyncIssueCard(
 /** 「复习节奏」三个档在宽屏只留短值，长文案还是放在选项弹层里。 */
 private fun presetShortLabel(value: String): String =
     when (value) {
-        "light" -> "练到熟"
-        "strict" -> "只一次"
-        else -> "两次"
+        "light" -> "轻"
+        "strict" -> "重"
+        else -> "标准"
     }
+
+/** 设置页底部：硬上限说明 + 空一行 + 两行版权（年份运行时取手机当前年，单行自动缩字号）。 */
+@Composable
+private fun SettingsFooter(
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    val year = remember { java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) }
+    Column(modifier) {
+        Text(
+            "每天硬上限固定：新词 20、复习 100（「不限」也封 100）；「每天目标」是达标线，达标后可继续到硬上限。" +
+                "学习步骤 / 错词重学步长 / 间隔系数由「复习节奏」写入牌组配置，不单独暴露数值。",
+            style = MaterialTheme.vikiType.t12,
+            color = color,
+        )
+        Spacer(Modifier.height(12.dp))
+        CopyrightLine("This application is designed and developed by Robb.", color)
+        CopyrightLine("Copyright © $year Robb. All rights reserved.", color)
+    }
+}
+
+/** 版权文案固定单行：从 11sp 逐级缩到 9sp，仍放不下才裁切，不再折成 3–4 行。 */
+@Composable
+private fun CopyrightLine(
+    text: String,
+    color: Color,
+) {
+    val base = MaterialTheme.vikiType.copyright
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val maxWidth = constraints.maxWidth
+        val fitted =
+            remember(text, maxWidth, base) {
+                var size = base.fontSize.value
+                var measured = measurer.measure(text, base.copy(fontSize = size.sp), maxLines = 1, softWrap = false)
+                while (measured.size.width > maxWidth && size > 9f) {
+                    size -= 0.5f
+                    measured = measurer.measure(text, base.copy(fontSize = size.sp), maxLines = 1, softWrap = false)
+                }
+                base.copy(fontSize = size.sp)
+            }
+        Text(text, style = fitted, color = color, maxLines = 1, softWrap = false)
+    }
+}
 
 private fun migrateLegacyDailyLimit(
     ctx: Context,
@@ -1220,7 +1263,7 @@ private fun themeRequest(ctx: Context): OptionRequest {
     val labels = ctx.resources.getStringArray(R.array.app_theme_labels)
     val current = prefs.getString(APP_THEME_KEY, "0") ?: "0"
     return OptionRequest(
-        "深色模式",
+        "外观",
         values,
         labels,
         current,
@@ -1228,7 +1271,7 @@ private fun themeRequest(ctx: Context): OptionRequest {
             prefs.edit().putString(APP_THEME_KEY, picked).apply()
             (ctx as? Activity)?.recreate()
         },
-        summary = "只切明暗，暖橙主色不变",
+        summary = "跟随系统 / 浅色 / 深色；只切明暗，暖橙主色不变",
     )
 }
 

@@ -245,7 +245,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 新词目标按计划册当日库存收窄：库存空则目标 0，与首页目标卡同一本账（#56）。
             val planNew = VikiPlan.countPlanNew(this, ctx)
             val goalNew = minOf(vikiGoalNew(ctx), planNew.coerceAtLeast(0))
-            val goalRevCap = vikiGoalReview(ctx)
+            val goalRevCap = vikiReviewCap(ctx)
             // 计划册内到期复习数（与取词同范围、同就绪口径，#110 甲），达标分母与首页复习格同一本账
             val dueReviewAll =
                 VikiPlan.countDueReview(this, ctx)
