@@ -244,8 +244,8 @@ fun VikiStudyScreen(
                     VikiStudy.nextBatchInWords(scope, order, size, ctx)
                 } else {
                     Timber.w("VikiStudy: load 主会话(scope=null) segment=%s pool=%s", segment, pool)
-                    // 继续下一组前先补刷：两份快照不足一组就把新到期复习卡 / 额度内新卡补进来
-                    runCatching { VikiPlan.prepareStudyDeck(ctx) }
+                    // #130 根治：主会话直接读计划册原册的库存（不再建/补刷分段筛牌组），
+                    // 每次取词都是一次新鲜查询：答过的卡（今日已答排除）自然掉出，无需快照重建。
                     var picked = VikiStudy.nextBatch(segment, pool, size, ctx)
                     // 核心段兜底：当前段核心取空，另一核心段还有 → 切到另一核心段取
                     if (picked.isEmpty() && pool == PoolPhase.CORE) {

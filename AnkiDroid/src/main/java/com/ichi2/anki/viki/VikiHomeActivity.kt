@@ -362,13 +362,13 @@ class VikiHomeActivity : AnkiActivity() {
                                         onTogglePlan = { book ->
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
                                             planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()
-                                            // 勾上/取消后会改「今天该学的新词」，必须顺手重建筛牌组并重算统计，
-                                            // 否则回首页还是勾选前的旧数字（以前要等点「开始学习」才刷）
+                                            // 勾上/取消后会改「今天该学的新词」，必须顺手重算统计，
+                                            // 否则回首页还是勾选前的旧数字（#130 起不再有学习筛牌组要重建）
                                             lifecycleScope.launch {
                                                 withContext(Dispatchers.IO) {
                                                     runCatching {
                                                         VikiDeckPreset.applyIfNeeded(this@VikiHomeActivity)
-                                                        VikiPlan.prepareStudyDeck(this@VikiHomeActivity)
+                                                        VikiPlan.migrateOffStudyDecks()
                                                     }.onFailure {
                                                         android.util.Log.w("VikiPlan", "勾选计划后准备学习牌组失败", it)
                                                     }
@@ -559,7 +559,12 @@ class VikiHomeActivity : AnkiActivity() {
 
     private fun refreshStats() {
         lifecycleScope.launch {
-            val loaded = withContext(Dispatchers.IO) { loadVikiStats(this@VikiHomeActivity) }
+            val loaded =
+                withContext(Dispatchers.IO) {
+                    // #130 根治：每次进首页顺手清一次旧学习筛牌组（幂等空操作），卡归还原册后再算统计
+                    runCatching { VikiPlan.migrateOffStudyDecks() }
+                    loadVikiStats(this@VikiHomeActivity)
+                }
             stats.value = loaded
             // 每次统计刷新顺手结算一次徽章：新达标的并进永久集合
             if (loaded != null) {
@@ -622,10 +627,12 @@ class VikiHomeActivity : AnkiActivity() {
                 withContext(Dispatchers.IO) {
                     runCatching {
                         VikiDeckPreset.applyIfNeeded(this@VikiHomeActivity)
-                        VikiPlan.prepareStudyDeck(this@VikiHomeActivity)
-                    }.onFailure { android.util.Log.w("VikiPlan", "准备学习牌组失败", it) }.getOrNull()
+                        // #130 根治：清掉旧学习筛牌组残留（卡归还原册），再确认计划册至少导入了一册
+                        VikiPlan.migrateOffStudyDecks()
+                        VikiPlan.hasPlanBooks(this@VikiHomeActivity)
+                    }.onFailure { android.util.Log.w("VikiPlan", "准备学习失败", it) }.getOrNull()
                 }
-            if (prepared == null) {
+            if (prepared != true) {
                 // 计划为空 / 计划里的册还没导入：去词库页选教材，别把人扔进空牌组树
                 tab.value = VikiTab.DECKS
                 return@launch

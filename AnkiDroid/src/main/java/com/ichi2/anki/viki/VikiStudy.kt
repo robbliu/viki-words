@@ -3,7 +3,7 @@
 //
 // 与「小测」不同，学习会话**会写调度**：一组词先逐个看卡（看词→释义→例句），
 // 组内做一遍 4 选 1 检测，检测通过按 GOOD 结账、没通过按 AGAIN 结账并进错题本。
-// 队列来自分段筛牌组（复习段 / 新词段各一份纯一类快照，见 VikiPlan.prepareSegmentDeck）。
+// 队列来自计划册原册的直读 SQL（#130 根治：不再建分段筛牌组，见 VikiPlan.readyReviewCards / readyNewCards）。
 package com.ichi2.anki.viki
 
 import anki.scheduler.CardAnswer.Rating
@@ -173,16 +173,8 @@ object VikiStudy {
         ctx: android.content.Context? = null,
     ): List<StudyWord> =
         runCatching {
-            // 段切换前选中对应纯一类快照，保证后端队列顶部就是本段一类卡
-            if (ctx != null) {
-                VikiPlan.prepareSegmentDeck(ctx, isNew = segment == StudySegment.NEW)
-            }
             withCol {
-                val queued = backend.getQueuedCards(fetchLimit = size * 8, intradayLearningOnly = false).cardsList
                 val isNewSeg = segment == StudySegment.NEW
-                // 段内只留本段一类；排序沿用后端原序（QUEUE_AS_IS），退役跨类型内存重排
-                val inSegment = queued.filter { (it.queue == QueuedCards.Queue.NEW) == isNewSeg }
-
                 // 段内预算分层：核心池按目标剩余封顶，继续池按硬上限剩余封顶；两类互不补位
                 val learnedNew = settledNewToday(ctx)
                 val learnedRev = settledRevToday(ctx)
@@ -196,23 +188,42 @@ object VikiStudy {
                         PoolPhase.CORE -> if (isNewSeg) remNew else remRev
                         PoolPhase.CONT -> if (isNewSeg) newCapLeft else revCapLeft
                     }
-                val picked = inSegment.take(budget.coerceAtMost(size))
+                val take = budget.coerceAtMost(size)
+                if (take <= 0 || ctx == null) return@withCol emptyList<StudyWord>()
+
+                // #130 根治：不再建/读筛牌组，直接按计划册原册发卡——与 countDueReview / countPlanNew
+                // 同一口径（同一条 WHERE），「数出来多少就取到多少」，取词顺序 = 到期先后（复习）/ 入库顺序（新词）。
+                val picked =
+                    if (isNewSeg) {
+                        VikiPlan.readyNewCards(this, ctx, take)
+                    } else {
+                        VikiPlan.readyReviewCards(this, ctx, take)
+                    }
+                if (picked.isEmpty()) return@withCol emptyList<StudyWord>()
+
                 // 口径⑤（SPEC §9.3）：新词段排除词级已学词的未学副本——任一册卡 type≠0 即算已学，
-                // 其未学副本不再作为新词推给孩子入学；不回 inSegment 兜底补位。
+                // 其未学副本不再作为新词推给孩子入学；不回库兜底补位。
                 val learnedHeads = if (isNewSeg) learnedWordHeads() else emptySet()
+                val fields = HashMap<Long, List<String>>()
+                db.query(
+                    "select id, flds from notes where id in (${picked.joinToString(",") { it.second.toString() }})",
+                ).use { cur ->
+                    while (cur.moveToNext()) {
+                        fields[cur.getLong(0)] = (cur.getString(1) ?: "").split('\u001f')
+                    }
+                }
 
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()
-                // 只按预算好的 picked 取（noteId 去重，重复的跳过）；不回 inSegment 兜底，
+                // 只按预算好的 picked 取（noteId 去重，重复的跳过）；不回库兜底，
                 // 避免核心阶段目标外的词突破目标剩余预算。
-                for (qc in picked) {
+                for ((cid, nid) in picked) {
                     if (out.size >= size) break
-                    if (!seenNotes.add(qc.card.noteId)) continue
-                    val card = Card(qc.card)
-                    val f = card.note(this).fields
+                    if (!seenNotes.add(nid)) continue
+                    val f = fields[nid] ?: continue
                     val head = f.getOrNull(0).orEmpty().trim().lowercase()
                     if (isNewSeg && head in learnedHeads) continue
-                    val sw = studyWordOf(qc.card.id, f, qc.queue == QueuedCards.Queue.NEW)
+                    val sw = studyWordOf(cid, f, isNewSeg)
                     if (sw == null) continue
                     out.add(sw)
                 }
@@ -609,35 +620,29 @@ object VikiStudy {
                 } else {
                     Timber.w("VikiStudy: 主会话写调度 word=${word.word} cardId=${word.cardId} isNew=${word.isNew}")
                     withCol {
-                        // 标准结账路径：读后端队列顶部状态，核对身份后用顶部卡 + 其调度状态提交，
-                        // 与原生 Reviewer 同口径（#67）。
-                        val state = sched.currentQueueState()
-                        val rating = ratingOf(correct, produced, afterFail)
-                        when {
-                            state == null -> {
-                                // 队列无顶部卡（错题本 / 词本的未到期主卡不在就绪队列）：回退两参直交展示主卡，
-                                // 对齐 settleByWord 口径；记账照旧不倒退。
-                                Timber.w("VikiStudy: 队列无顶部卡，回退两参直交 word=${word.word} cardId=${word.cardId}")
-                                sched.answerCard(Card(this, word.cardId), rating)
-                            }
-                            state.topCard.id != word.cardId -> {
-                                // 顶部与展示卡错位：展示的是指定词集主卡（可能未到期），队列顶部是副本 / 上一组卡。
-                                // 回退两参直交展示主卡，不在未学副本上重复作答（口径②）。
-                                Timber.w(
-                                    "VikiStudy: 顶部错位，回退两参直交 card=${word.cardId} top=${state.topCard.id} word=${word.word}",
-                                )
-                                sched.answerCard(Card(this, word.cardId), rating)
-                            }
-                            else -> {
-                                val answer =
-                                    sched.answerCard(
-                                        state.topCard,
-                                        state.states,
-                                        rating,
-                                    )
-                                sched.answerCard(answer)
-                            }
+                        // #130 根治：主会话不再把卡装进筛牌组，也不再读「后端队列顶部」，
+                        // 按计划册 SQL 自己选卡 → 按卡 id 取当前调度状态 → 提交答案。
+                        // 但内核 answer_card 若发现内存里的牌组队列(card_queues)已缓存，
+                        // 会要求目标卡恰是 queue_mod::pop_entry 的队首，否则报 not at top of queue。
+                        // 本路径本就绕开后端队列，所以提交前先把内核那份内存队列作废：
+                        // set_current_deck 换一个别的牌组 id 再换回来（值变了才会丢 card_queues 缓存）。
+                        val origDeck = decks.selected()
+                        val otherDeck = decks.allNamesAndIds().firstOrNull { it.id != origDeck }?.id
+                        if (otherDeck != null) {
+                            decks.setCurrent(otherDeck)
+                            decks.setCurrent(origDeck)
                         }
+                        val rating = ratingOf(correct, produced, afterFail)
+                        val states = backend.getSchedulingStates(word.cardId)
+                        // 注意 ext.answerCard(card, states, rating) 只构造 CardAnswer，不落库；
+                        // 还要再调一次 answerCard(CardAnswer) 提交（与原生 Reviewer 两步同构）。
+                        val answer =
+                            sched.answerCard(Card(this, word.cardId).apply { startTimer() }, states, rating)
+                        sched.answerCard(answer)
+                        Timber.w(
+                            "VikiStudy: 主会话直交落库 word=${word.word} cardId=${word.cardId} " +
+                                "rating=$rating isNew=${word.isNew}",
+                        )
                     }
                 }
                 true

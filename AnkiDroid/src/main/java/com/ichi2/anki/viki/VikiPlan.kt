@@ -24,33 +24,27 @@ object VikiPlan {
     const val PREF_PLAN_BOOKS = "viki_plan_books"
 
     /*
-     * 分段学习快照（路线丙）：复习段、新词段各一份纯一类 filtered deck。
+     * 【已作废 · #130 根治 2026-12-18】主学习会话的「今日复习 / 今日新词」筛牌组。
      *
-     * 逐张 pop 的后端模型下，同一快照混卡再按段过滤会把顶部错位成被跳过的卡，
-     * 结账会被「not at top of queue」拒掉；纯一类快照才能保证「后端顶部 = 当前展示卡」。
+     * 以前复习段、新词段各建一份纯一类 filtered deck，卡会被搬进筛牌组（did=筛牌组、odid=原册、
+     * due=负序号、odue=原到期）。「按 did 算库存 / 按 odid 算库存」两套口径从此分裂：计数漏掉
+     * 筛牌组里的卡（#130 该复习=0、#118 残留卡），新词计数也少 20。现在主会话直接在计划册原册上
+     * 取词 / 计数 / 结账（见文件末尾），这两个名字只留给 [migrateOffStudyDecks] 清理旧数据。
      */
 
-    /** 复习段快照：只装到期复习 / 已到期学习中，不含新卡 */
+    /** 旧复习段快照名（只用于迁移清理） */
     internal const val STUDY_DECK_NAME_REVIEW = "Viki Words::今日复习"
 
-    /** 新词段快照：只装计划册新卡，不含复习 / lrn */
+    /** 旧新词段快照名（只用于迁移清理） */
     internal const val STUDY_DECK_NAME_NEW = "Viki Words::今日新词"
+
+    /** 更早的旧学习快照名（已作废，迁移时一并清掉） */
+    private const val LEGACY_STUDY_DECK_NAME = "Viki Words::今日学习"
 
     /** 限定词集（错题本 / 我的词本）临时快照：只装本批挑中的卡，贴后端队列顶部（#80 甲） */
     internal const val SCOPE_DECK_NAME = "Viki Words::限时词集"
 
-    /** 配方指纹：复习 / 新词各一份（段内配方没变就不重建，只沿用快照） */
-    private const val PREF_DECK_SIG_REVIEW = "viki_study_deck_sig_review"
-    private const val PREF_DECK_SIG_NEW = "viki_study_deck_sig_new"
-
-    /**
-     * 分段快照配方口径版本：检索范围（计划册 deck）、就绪口径、筛牌组 search 模板变化时 bump。
-     * 纳入 sig 后，口径变更会让旧快照指纹失配、强制重建，避免沿用旧口径 deck（#110 复习 deck
-     * 曾沿用甲方案前的裸 `is:due` 空快照，新范围 search 没生效）。
-     */
-    private const val DECK_SCHEME = "4"
-
-    /** 命中分段学习快照（复习段或新词段）；指定词集路径判断「卡在今日学习快照里」用 */
+    /** 命中旧分段学习快照名；指定词集路径判断「卡在今日学习快照里」用 */
     internal fun isStudyDeck(name: String): Boolean = name == STUDY_DECK_NAME_REVIEW || name == STUDY_DECK_NAME_NEW
 
     /** 新词当天硬上限：目标 N 之外的超额最多学到这么多（2026-12-14 拍板） */
@@ -121,13 +115,41 @@ object VikiPlan {
     }
 
     /**
-     * 会话进入时把复习段、新词段两份快照都备齐（沿用不足一组的补刷重建）。
-     * 单段备料走 [prepareSegmentDeck]。
+     * 一次性迁移（#130 根治，2026-12-18）：主学习会话不再用「今日复习 / 今日新词」筛牌组。
+     *
+     * 旧筛牌组里残留的卡按内核口径 `emptyFilteredDeck` 归还原册（did=odid、due=odue、
+     * queue 按 type 恢复；reschedule 筛牌组里已答过的卡 odue 就是答完算出的新 due，
+     * 所以归位不丢答案），随后删掉这几个空筛牌组。历史上遗留在根 deck「Viki Words」、
+     * 但 odid 仍指向书册的孤儿新卡（type=0/q=0/due=0/odue=0）按 odid 归位。
+     * 幂等：没有旧筛牌组 / 没有孤儿卡时是空操作；启动 / 切书时调用。
      */
-    suspend fun prepareStudyDeck(ctx: Context) {
-        prepareSegmentDeck(ctx, isNew = false)
-        prepareSegmentDeck(ctx, isNew = true)
+    suspend fun migrateOffStudyDecks() {
+        runCatching {
+            withCol {
+                for (name in listOf(STUDY_DECK_NAME_REVIEW, STUDY_DECK_NAME_NEW, LEGACY_STUDY_DECK_NAME)) {
+                    val did = decks.idForName(name) ?: continue
+                    runCatching { sched.emptyFilteredDeck(did) }
+                        .onFailure { android.util.Log.w("VikiPlan", "迁移：清空旧筛牌组失败 did=$did", it) }
+                    runCatching { decks.remove(listOf(did)) }
+                        .onFailure { android.util.Log.w("VikiPlan", "迁移：删除旧筛牌组失败 did=$did", it) }
+                    android.util.Log.i("VikiPlan", "迁移：旧学习筛牌组已归档 did=$did name=$name")
+                }
+                val orphan = db.queryLongScalar("select count(*) from cards where odid <> 0 and did <> odid")
+                if (orphan > 0) {
+                    db.execute(
+                        "update cards set did = odid, " +
+                            "due = case when odue <> 0 then odue else due end, odue = 0, odid = 0 " +
+                            "where odid <> 0 and did <> odid",
+                    )
+                    android.util.Log.i("VikiPlan", "迁移：孤儿卡归位 $orphan 张")
+                }
+            }
+        }.onFailure { android.util.Log.w("VikiPlan", "迁移：去筛牌组失败", it) }
     }
+
+    /** 计划非空、且计划里的册至少导入了一册（首页「开始学习」前置闸） */
+    suspend fun hasPlanBooks(ctx: Context): Boolean =
+        withCol { books(ctx).isNotEmpty() && deckNamesForPlan(ctx, books(ctx)).isNotEmpty() }
 
     /**
      * 限定词集路径（错题本 / 词本）备料：把本批挑中的 cid 装进临时筛牌组并选中，
@@ -198,90 +220,17 @@ object VikiPlan {
         }
     }
 
-    /**
-     * 重建并选中指定段的纯一类筛牌组。
-     *
-     * @param isNew true = 新词段快照（计划册 `is:new`，硬上限 [HARD_CAP_NEW]）；
-     *   false = 复习段快照（计划册 `is:due`，硬上限 [HARD_CAP_REVIEW]）。两段都限计划册 deck。
-     * @return 可学习的牌组 id；计划为空或没导入过任何词时返回 null
-     */
-    suspend fun prepareSegmentDeck(
-        ctx: Context,
-        isNew: Boolean,
-    ): DeckId? =
-        withCol {
-            val codes = books(ctx)
-            if (codes.isEmpty()) return@withCol null
-            val names = deckNamesForPlan(ctx, codes)
-            if (names.isEmpty()) return@withCol null
-
-            // 计划册 deck 范围（层级分隔符 \u001f 换成搜索语法 "::"）；新/复习两段同范围，对齐 Anki 按牌组分支复习。
-            val deckClause =
-                names.joinToString(" or ") {
-                    "deck:\"" + it.replace("\u001f", "::") + "\""
-                }
-            val newSearch = "is:new ($deckClause)"
-            val reviewSearch = "is:due ($deckClause)"
-            val deckName = if (isNew) STUDY_DECK_NAME_NEW else STUDY_DECK_NAME_REVIEW
-            val sigKey = if (isNew) PREF_DECK_SIG_NEW else PREF_DECK_SIG_REVIEW
-            val searchQuery = if (isNew) newSearch else reviewSearch
-            val cap = if (isNew) HARD_CAP_NEW else HARD_CAP_REVIEW
-            val ordering = if (isNew) Order.ADDED else Order.OLDEST_REVIEWED_FIRST
-
-            val sig = "$DECK_SCHEME|${VikiDay.learningDayKey()}|${codes.joinToString(",")}|$isNew|$cap"
-            val existing = decks.idForName(deckName)
-            if (existing != null && prefs(ctx).getString(sigKey, null) == sig) {
-                // 配方没变：先看快照里还剩多少**内核就绪队列会吐**的可学卡。够一组就直接沿用，
-                // 别重置「今天还剩多少」；不足一组则落到下面重建分支补刷。口径必须与就绪队列一致：
-                // 未到期学习中 / 埋没 / 暂停卡都不算剩余，否则会把取不到的卡当成够用（#70）。
-                val today = sched.today
-                val nowSec = System.currentTimeMillis() / 1000L
-                val left = snapshotRemaining(existing, today, nowSec, isNew)
-                if (left >= VikiStudy.batchSize(ctx)) {
-                    decks.select(existing)
-                    return@withCol existing
-                }
-                android.util.Log.i("VikiPlan", "$deckName 剩余 $left 不足一组，补刷重建")
-            }
-            // 重建前先把旧分段快照里未答的残留卡还原回原册（还回 odid、due 还原 odue）。
-            // 残留卡挂在旧筛牌组上时 did=筛牌组、due 为负，下面按原册 deck 搜索补料搜不到，
-            // 会导致 REVIEW 段取不到卡、兜底跳新词（#116）。
-            if (existing != null) {
-                runCatching { sched.emptyFilteredDeck(existing) }
-            }
-            val input =
-                filteredDeckForUpdate {
-                    id = existing ?: 0
-                    name = deckName
-                    allowEmpty = true
-                    config =
-                        filtered {
-                            // 重新排期：在筛牌组里答的卡按正常记忆曲线走，不会掉回「新卡」
-                            reschedule = true
-                            searchTerms.add(
-                                searchTerm {
-                                    search = searchQuery
-                                    limit = cap
-                                    order = ordering
-                                },
-                            )
-                        }
-                }
-            val changes = sched.addOrUpdateFilteredDeck(input)
-            val did = changes.id
-            decks.select(did)
-            prefs(ctx).edit().putString(sigKey, sig).apply()
-            android.util.Log.i("VikiPlan", "筛牌组已重建 did=$did $deckName")
-            did
-        }
-
-    /** 计划里「还没学」的词数，用来在首页提示今天还有多少新词 */
+/** 计划里「还没学」的词数，用来在首页提示今天还有多少新词 */
     suspend fun remainingNew(ctx: Context): Int? = runCatching { withCol { countPlanNew(this, ctx) } }.getOrNull()
 
     /*
-     * 计划册里还没学的新卡数（type=0）。
-     * 首页「只看新词」库存口径：直接数库，不经过 `sched.counts()`——counts 是当前筛牌组
-     * 口径，预收的新卡被学走后会掉成 0，出现「显示 0 却还能学」（#42）。
+     * ===== 计划册库存 / 就绪 / 取词（#130 根治后唯一真源）=====
+     *
+     * 主学习会话不再把卡搬进筛牌组，一切口径直接在「计划册原册」的卡上算：
+     *   inPlan(c)  := coalesce(nullif(c.odid, 0), c.did) in 计划册的 deck id 集合
+     *   due(c)     := case when c.odid <> 0 then c.odue else c.due end
+     * 归位口径是为了兜住错题本「限时词集」临时筛牌组里暂存的卡：它们 odid/odue 就是原册与原到期，
+     * 与空掉筛牌组后的状态一致；对没进过筛牌组的卡就是 c.did / c.due。
      */
 
     /** 计划册牌组名的 SQL IN 子句（已转义引号）；计划为空返回 null */
@@ -291,84 +240,107 @@ object VikiPlan {
         return names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" }
     }
 
+    /** 计划册在册 deck id 列表（计划为空 / 一册都没导入 → 空） */
+    internal fun Collection.planDidList(ctx: Context): List<Long> {
+        val inClause = planDeckInClause(ctx) ?: return emptyList()
+        return db.queryLongList("select id from decks where name in ($inClause)")
+    }
+
+    /**
+     * 计划册内「就绪复习」卡的 WHERE 子句（countDueReview / readyReviewCards 共用这一处）。
+     *
+     * 判定式逐字对齐官方 `is:due`（anki 26.09.4 rslib/src/search/sqlwriter.rs, StateKind::Due）：
+     *   (queue in (2,3) and due <= today) or (queue in (1,5) and due <= now + learn_ahead)
+     * 再排除今日已有作答记录的卡（revlog.id > 今日 04:00 且 type <> 4，type=4 是「手动改到期」流水）：
+     * 今日已答卡调度器今日不再排，不再计入库存也不再次出词（#115）。
+     */
+    private fun Collection.readyReviewWhereClause(ctx: Context): String? {
+        val dids = planDidList(ctx)
+        if (dids.isEmpty()) return null
+        val today = sched.today
+        val cutoffSec = System.currentTimeMillis() / 1000L + sched.learnAheadSeconds()
+        val dayStartMs = VikiDay.learningStartMs()
+        val due = "(case when c.odid <> 0 then c.odue else c.due end)"
+        return "coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")})" +
+            " and ((c.queue in (2,3) and $due <= $today) or (c.queue in (1,5) and $due <= $cutoffSec))" +
+            " and c.id not in (select cid from revlog where id > $dayStartMs and type <> 4)"
+    }
+
+    /**
+     * 计划册内还没学的新卡数（type=0）。
+     * 首页「只看新词」库存口径：直接数库，不经过 `sched.counts()`（#42）。
+     */
     internal fun countPlanNew(
         col: Collection,
         ctx: Context,
     ): Int {
-        val inClause = col.planDeckInClause(ctx) ?: return 0
+        val dids = col.planDidList(ctx)
+        if (dids.isEmpty()) return 0
         col.db
             .query(
-                "select count(*) from cards c join decks d on c.did = d.id " +
-                    "where c.type = 0 and d.name in ($inClause)",
+                "select count(*) from cards c where c.type = 0 " +
+                    "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")})",
             ).use { cur -> return if (cur.moveToNext()) cur.getInt(0) else 0 }
     }
 
     /**
-     * 分段快照里还剩多少**内核就绪队列会吐**的可学卡：
-     * - 新词段（[isNew]）：只数新卡 type=0；
-     * - 复习段（非 [isNew]）：到期复习 type=2（due <= today）+ 已到期学习中/当天重学 type=1（q=1/3，due <= nowSec）。
-     * 排除埋没/暂停（queue<0：-3/-2/-1）与终止（type=3）、未到期学习中——这些 `getQueuedCards`
-     * 不会吐，不能算进剩余，否则补刷判定会误判「够用」而不重建，结果一组取不到满卡（#70）。
-     * 注意 queue=3 是当天重学（DayLearnRelearn，就绪），不是埋没；queue=4 是预览。
-     * 粗判即可，只用来决定「够不够再开一组」，不参与达标算账。
-     */
-    private fun Collection.snapshotRemaining(
-        did: DeckId,
-        today: Int,
-        nowSec: Long,
-        isNew: Boolean,
-    ): Int {
-        if (isNew) {
-            return db
-                .query(
-                    "select count(*) from cards where did = $did " +
-                        "and type <> 3 and queue >= 0 and type = 0",
-                ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
-        }
-        // 就绪口径与 [countDueReview] 对齐：今日已答 rev 卡调度器今日不再排，不计剩余（#115）；
-        // lrn 短间隔重考仍会排，不排除。
-        val dayStartMs = VikiDay.learningStartMs()
-        val answeredToday = "select cid from revlog where id > ? and type <> 4"
-        val rev =
-            db
-                .query(
-                    "select count(*) from cards where did = $did " +
-                        "and type <> 3 and queue >= 0 and type = 2 and due <= $today " +
-                        "and id not in ($answeredToday)",
-                    dayStartMs,
-                ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
-        val lrn =
-            db
-                .query(
-                    "select count(*) from cards where did = $did " +
-                        "and type <> 3 and queue in (1, 3) and type = 1 and due <= $nowSec",
-                ).use { cur -> if (cur.moveToNext()) cur.getInt(0) else 0 }
-        return rev + lrn
-    }
-
-    /**
-     * 计划册内**后端就绪**复习数（仅限当前选中词书；#127 对齐后端就绪队列口径）。
-     *
-     * 取数基准与复习段备料、`getQueuedCards` 一致：直接读后端 `deckTree` 各在册节点的
-     * `revCount`（今日到期/逾期复习）+ `lrnCount`（今日到期学习/重学），不再用自写 SQL
-     * 猜到期条件。#123/#125 实证：自写 SQL 把未到期 q3 脏态当成就绪（幽灵 14），而后端
-     * deckTree 汇总为 0；`is:review/is:learn` 只是队列归类（不到期也算），不等于就绪，
-     * 后端真正的就绪口径是 deckTree 的 revCount + lrnCount。
-     *
-     * - 节点计数已含其子册；新卡 `newCount` 受每日新卡上限封顶，且不属复习口径，不计入。
-     * - 后端调用异常时返回 0：宁可少报就绪，也不再把取不到的卡算进库存（#70/#115 幽灵就绪）。
+     * 计划册内**就绪复习**数（复习目标 / 首页「该复习」/ remaining.revLeft 的唯一输入）。
+     * 与 [readyReviewCards] 同一 WHERE：数出来多少，就一定能取到多少（#130 根治）。
      */
     internal fun countDueReview(col: Collection, ctx: Context): Int =
         runCatching {
-            val inClause = col.planDeckInClause(ctx) ?: return 0
-            val planDid = col.db.queryLongList("select id from decks where name in ($inClause)").toSet()
-            if (planDid.isEmpty()) return 0
-            var ready = 0
-            col.sched.deckTree(true).forEach { node ->
-                if (node.did in planDid) ready += node.revCount + node.lrnCount
+            with(col) {
+                val where = readyReviewWhereClause(ctx) ?: return@with 0
+                db.query("select count(*) from cards c where $where").use { cur ->
+                    if (cur.moveToNext()) cur.getInt(0) else 0
+                }
             }
-            ready
         }.getOrDefault(0)
+
+    /**
+     * 计划册内**就绪复习**卡（cid, nid），按到期先后：逾期 / 更早到期在前，到期学习卡垫后。
+     * 与 [countDueReview] 同一 WHERE，口径不会再分叉。
+     */
+    internal fun readyReviewCards(
+        col: Collection,
+        ctx: Context,
+        limit: Int,
+    ): List<Pair<Long, Long>> =
+        runCatching {
+            with(col) {
+                val where = readyReviewWhereClause(ctx) ?: return@with emptyList<Pair<Long, Long>>()
+                val due = "(case when c.odid <> 0 then c.odue else c.due end)"
+                val out = ArrayList<Pair<Long, Long>>()
+                db.query(
+                    "select c.id, c.nid from cards c where $where " +
+                        "order by (c.queue in (1,5)) asc, $due asc, c.id asc limit $limit",
+                ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
+                out
+            }
+        }.getOrDefault(emptyList())
+
+    /**
+     * 计划册内**新卡**（type=0），按入库顺序（card id 升序 = 词书顺序）。
+     * 库里新卡的 due 多为 0（多数册如此），不能像老筛牌组那样按 due 排。
+     */
+    internal fun readyNewCards(
+        col: Collection,
+        ctx: Context,
+        limit: Int,
+    ): List<Pair<Long, Long>> =
+        runCatching {
+            with(col) {
+                val dids = planDidList(ctx)
+                if (dids.isEmpty()) return@with emptyList<Pair<Long, Long>>()
+                val out = ArrayList<Pair<Long, Long>>()
+                db.query(
+                    "select c.id, c.nid from cards c where c.type = 0 " +
+                        "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")}) " +
+                        "order by c.id asc limit $limit",
+                ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
+                out
+            }
+        }.getOrDefault(emptyList())
 
     /**
      * 历史逾期复习数：计划册内 `type=2、queue=2、due >= 0` 且 `due < today`（昨天及更早到期还没刷的）。
@@ -381,12 +353,14 @@ object VikiPlan {
         ctx: Context,
         today: Int,
     ): Int {
-        val inClause = col.planDeckInClause(ctx) ?: return 0
-        val deckJoin = "join decks d on c.did = d.id and d.name in ($inClause)"
+        val dids = col.planDidList(ctx)
+        if (dids.isEmpty()) return 0
+        val due = "(case when c.odid <> 0 then c.odue else c.due end)"
         col.db
             .query(
-                "select count() from cards c $deckJoin " +
-                    "where c.type = 2 and c.queue = 2 and c.due >= 0 and c.due < ?",
+                "select count() from cards c where c.type = 2 and c.queue = 2 " +
+                    "and $due >= 0 and $due < ? " +
+                    "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")})",
                 today,
             ).use {
                 return if (it.moveToNext()) it.getInt(0) else 0
