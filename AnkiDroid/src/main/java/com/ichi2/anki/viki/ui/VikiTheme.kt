@@ -248,7 +248,6 @@ data class VikiType(
     val t12: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal, lineHeight = 17.sp),
     /** 底部导航：T6 16 / 700（选中再叠 800） */
     val nav: TextStyle = t16.copy(fontWeight = FontWeight.Bold),
-
     // —— 派生（不是独立档位，只改字重 / 行高 / 字距）
     /** 胶囊字：T7 13.5 / 700 */
     val pill: TextStyle = t135.copy(fontWeight = FontWeight.Bold, lineHeight = 18.sp),

@@ -2,8 +2,8 @@
 // Viki Words：首页（v14 定稿）——logo + 今日目标环 + 最近 7 天 + 两格 + 随手练一练通栏
 package com.ichi2.anki.viki.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +52,7 @@ enum class VikiTab(
 ) {
     HOME("首页", VikiTabIcons.home),
     DECKS("词书", VikiTabIcons.book),
+
     // 2026-12-09 批 3（P1-4）：导航标签与页标题统一叫「记录」（页标题仍是「学习记录」），不再叫「报告」
     REPORT("记录", VikiTabIcons.chart),
     SETTINGS("设置", VikiTabIcons.gear),
@@ -127,7 +128,7 @@ fun VikiHomeScreen(
                             onStartStudy = onStartStudy,
                             onOpenQuiz = onOpenQuiz,
                             weakCount = weakCount,
-                            onOpenWeak = onOpenWeak
+                            onOpenWeak = onOpenWeak,
                         )
                         Spacer(Modifier.height(10.dp))
                     }
@@ -150,7 +151,7 @@ fun VikiHomeScreen(
                     onStartStudy = onStartStudy,
                     onOpenQuiz = onOpenQuiz,
                     weakCount = weakCount,
-                    onOpenWeak = onOpenWeak
+                    onOpenWeak = onOpenWeak,
                 )
                 Spacer(Modifier.height(8.dp))
             }
@@ -209,8 +210,10 @@ private val ENTRY_NEW_BG = Color(0xFFD9EEDB)
 private val ENTRY_REVIEW_BG = Color(0xFFFFDBBA)
 private val ENTRY_QUIZ_BG = Color(0xFFDCE0F9)
 
-private fun entryFill(c: VikiColors, light: Color): Color =
-    if (c.background.luminance() < 0.5f) lerp(c.surface, light, 0.16f) else light
+private fun entryFill(
+    c: VikiColors,
+    light: Color,
+): Color = if (c.background.luminance() < 0.5f) lerp(c.surface, light, 0.16f) else light
 
 /** 首页入口格：双色图标 + 标题 + 40/800 大数字 + 右下小字（2×2 四格共用一套规格）。 */
 @Composable
@@ -440,7 +443,7 @@ private fun WeekCard(stats: VikiStats?) {
                     "最近 7 天",
                     style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = c.textPrimary,
-                    modifier = Modifier.weight(1f).alignByBaseline()
+                    modifier = Modifier.weight(1f).alignByBaseline(),
                 )
                 Text(
                     "共 ${stats?.weekMinutes?.sum() ?: 0} 分钟",
@@ -510,7 +513,7 @@ private fun EntryTiles(
                 title = "错题本",
                 count = weakCount,
                 // 2026-12-09 批 2（P1-3）：尾部只放灰字说明，不再用「去看看 ›」这类文字链
-                //（另外三格都是「约 x 分钟 / 不计时长」这种说明口径）
+                // （另外三格都是「约 x 分钟 / 不计时长」这种说明口径）
                 hint = if (weakCount > 0) "待复习" else "继续保持",
                 modifier = Modifier.weight(1f),
                 onClick = onOpenWeak,
@@ -518,4 +521,3 @@ private fun EntryTiles(
         }
     }
 }
-

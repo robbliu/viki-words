@@ -183,4 +183,3 @@ suspend fun loadMasteryCounts(ctx: Context): IntArray =
             }
         if (words.isEmpty()) IntArray(4) else VikiMastery.counts(ctx, words)
     }.getOrDefault(IntArray(4))
-

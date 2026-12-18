@@ -71,7 +71,6 @@ data class VikiStats(
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
 
     val weekMax: Int get() = weekMinutes.maxOrNull()?.coerceAtLeast(1) ?: 1
-
 }
 
 /**
@@ -142,7 +141,8 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 写死「一…日」会把今天永远标成周日。注意 dayCutoff 是「明天 4 点」，
             // 直接拿它取星期会多算一天（周六被标成周日），必须用 todayStartMs。
             val todayDow =
-                java.util.Calendar.getInstance()
+                java.util.Calendar
+                    .getInstance()
                     .apply { timeInMillis = todayStartMs }
                     .get(java.util.Calendar.DAY_OF_WEEK)
 
@@ -184,15 +184,21 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             // 那个条件永远凑不满（2026-12-09 起作废）
             val newWordOfCid = HashMap<Long, String>()
             if (newCardHits.isNotEmpty()) {
-                db.query(
-                    "select c.id, n.flds from cards c join notes n on n.id = c.nid " +
-                        "where c.id in (${newCardHits.keys.joinToString(",")})",
-                ).use { cur ->
-                    while (cur.moveToNext()) {
-                        val head = (cur.getString(1) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
-                        if (head.isNotEmpty()) newWordOfCid[cur.getLong(0)] = head
+                db
+                    .query(
+                        "select c.id, n.flds from cards c join notes n on n.id = c.nid " +
+                            "where c.id in (${newCardHits.keys.joinToString(",")})",
+                    ).use { cur ->
+                        while (cur.moveToNext()) {
+                            val head =
+                                (cur.getString(1) ?: "")
+                                    .split('\u001f')
+                                    .firstOrNull()
+                                    .orEmpty()
+                                    .trim()
+                            if (head.isNotEmpty()) newWordOfCid[cur.getLong(0)] = head
+                        }
                     }
-                }
             }
             val newWordsToday = newWordOfCid.values.toSet()
             val newLevels = VikiMastery.levels(ctx, newWordsToday)

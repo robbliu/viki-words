@@ -49,7 +49,11 @@ object VikiParentPin {
         ctx: Context,
         pin: String,
     ) {
-        prefs(ctx).edit().putString(KEY_PIN, pin).putInt(KEY_LEN, pin.length).apply()
+        prefs(ctx)
+            .edit()
+            .putString(KEY_PIN, pin)
+            .putInt(KEY_LEN, pin.length)
+            .apply()
     }
 
     fun check(

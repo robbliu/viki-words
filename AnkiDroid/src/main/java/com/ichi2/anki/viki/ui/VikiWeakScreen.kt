@@ -169,28 +169,28 @@ fun VikiWeakScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 8.dp),
                             ) {
-                            itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
-                                WeakRow(
-                                    entry = e,
-                                    gradLimit = gradLimit,
-                                    selected = e.word in selected,
-                                    onToggle = {
-                                        touched = true
-                                        selected =
-                                            if (e.word in selected) {
-                                                selected - e.word
-                                            } else {
-                                                selected + e.word
-                                            }
-                                    },
-                                    onLongPress = { pendingRemove = e },
-                                )
-                                if (index != list.lastIndex) {
-                                    Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                                itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
+                                    WeakRow(
+                                        entry = e,
+                                        gradLimit = gradLimit,
+                                        selected = e.word in selected,
+                                        onToggle = {
+                                            touched = true
+                                            selected =
+                                                if (e.word in selected) {
+                                                    selected - e.word
+                                                } else {
+                                                    selected + e.word
+                                                }
+                                        },
+                                        onLongPress = { pendingRemove = e },
+                                    )
+                                    if (index != list.lastIndex) {
+                                        Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                                    }
                                 }
-                            }
-                            // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
-                            item { Spacer(Modifier.height(24.dp)) }
+                                // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
+                                item { Spacer(Modifier.height(24.dp)) }
                             }
                         }
                     }
@@ -340,62 +340,62 @@ private fun WeakRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BoxWithConstraints(modifier = Modifier.weight(1f)) {
-            val colMaxWidth = constraints.maxWidth
-            Column {
-                // 第一行：单词 + 音标。单词按自然宽度量（`maxLines=1`），音标吃剩余宽度。
-                // 但「experience」+「/ɪkˈspɪriəns/」这类长词组整行放不下——两边都 weight 会把单词
-                // 挤成「experien/ce」两行，单词自然宽 + 音标吃剩下又会把音标截成「/ɪkˈspriə…」。
-                // 这里先用 TextMeasurer 量一下：放得下就同行，放不下就把音标挪到释义行开头。
-                val textMeasurer = rememberTextMeasurer()
-                val wordStyle = MaterialTheme.vikiType.t20
-                val ipaStyle = MaterialTheme.vikiType.t135
-                val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
-                val ipaInline =
-                    entry.ipa.isBlank() ||
-                        run {
-                            val need =
-                                textMeasurer.measure(entry.word, wordStyle, maxLines = 1).size.width +
-                                    gapPx +
-                                    textMeasurer.measure(entry.ipa, ipaStyle, maxLines = 1).size.width
-                            need <= colMaxWidth
+                val colMaxWidth = constraints.maxWidth
+                Column {
+                    // 第一行：单词 + 音标。单词按自然宽度量（`maxLines=1`），音标吃剩余宽度。
+                    // 但「experience」+「/ɪkˈspɪriəns/」这类长词组整行放不下——两边都 weight 会把单词
+                    // 挤成「experien/ce」两行，单词自然宽 + 音标吃剩下又会把音标截成「/ɪkˈspriə…」。
+                    // 这里先用 TextMeasurer 量一下：放得下就同行，放不下就把音标挪到释义行开头。
+                    val textMeasurer = rememberTextMeasurer()
+                    val wordStyle = MaterialTheme.vikiType.t20
+                    val ipaStyle = MaterialTheme.vikiType.t135
+                    val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
+                    val ipaInline =
+                        entry.ipa.isBlank() ||
+                            run {
+                                val need =
+                                    textMeasurer.measure(entry.word, wordStyle, maxLines = 1).size.width +
+                                        gapPx +
+                                        textMeasurer.measure(entry.ipa, ipaStyle, maxLines = 1).size.width
+                                need <= colMaxWidth
+                            }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            entry.word,
+                            style = wordStyle,
+                            color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.alignByBaseline(),
+                        )
+                        if (entry.ipa.isNotBlank() && ipaInline) {
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                entry.ipa,
+                                style = ipaStyle,
+                                color = colors.textTertiary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f).alignByBaseline(),
+                            )
                         }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        entry.word,
-                        style = wordStyle,
-                        color = colors.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.alignByBaseline(),
-                    )
-                    if (entry.ipa.isNotBlank() && ipaInline) {
-                        Spacer(Modifier.width(8.dp))
+                    }
+                    if (entry.ipa.isNotBlank() && !ipaInline) {
+                        Spacer(Modifier.height(2.dp))
                         Text(
                             entry.ipa,
                             style = ipaStyle,
                             color = colors.textTertiary,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f).alignByBaseline(),
                         )
                     }
-                }
-                if (entry.ipa.isNotBlank() && !ipaInline) {
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(3.dp))
                     Text(
-                        entry.ipa,
+                        listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
                         style = ipaStyle,
-                        color = colors.textTertiary,
-                        maxLines = 1,
+                        color = colors.textSecondary,
                     )
                 }
-                Spacer(Modifier.height(3.dp))
-                Text(
-                    listOf(entry.pos, entry.cn).filter { it.isNotBlank() }.joinToString(" "),
-                    style = ipaStyle,
-                    color = colors.textSecondary,
-                )
-            }
             }
             Spacer(Modifier.width(dims.space8))
             Box(

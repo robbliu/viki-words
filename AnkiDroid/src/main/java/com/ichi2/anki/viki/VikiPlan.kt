@@ -118,12 +118,12 @@ object VikiPlan {
         runCatching {
             withCol {
                 for (
-                    name in listOf(
-                        STUDY_DECK_NAME_REVIEW,
-                        STUDY_DECK_NAME_NEW,
-                        LEGACY_STUDY_DECK_NAME,
-                        SCOPE_DECK_NAME,
-                    )
+                name in listOf(
+                    STUDY_DECK_NAME_REVIEW,
+                    STUDY_DECK_NAME_NEW,
+                    LEGACY_STUDY_DECK_NAME,
+                    SCOPE_DECK_NAME,
+                )
                 ) {
                     val did = decks.idForName(name) ?: continue
                     runCatching { sched.emptyFilteredDeck(did) }
@@ -146,8 +146,7 @@ object VikiPlan {
     }
 
     /** 计划非空、且计划里的册至少导入了一册（首页「开始学习」前置闸） */
-    suspend fun hasPlanBooks(ctx: Context): Boolean =
-        withCol { books(ctx).isNotEmpty() && deckNamesForPlan(ctx, books(ctx)).isNotEmpty() }
+    suspend fun hasPlanBooks(ctx: Context): Boolean = withCol { books(ctx).isNotEmpty() && deckNamesForPlan(ctx, books(ctx)).isNotEmpty() }
 
 /** 计划里「还没学」的词数，用来在首页提示今天还有多少新词 */
     suspend fun remainingNew(ctx: Context): Int? = runCatching { withCol { countPlanNew(this, ctx) } }.getOrNull()
@@ -230,7 +229,10 @@ object VikiPlan {
      * 计划册内**就绪复习**数（复习目标 / 首页「该复习」/ remaining.revLeft 的唯一输入）。
      * 与 [readyReviewCards] 同一 WHERE：数出来多少，就一定能取到多少（#130 根治）。
      */
-    internal fun countDueReview(col: Collection, ctx: Context): Int =
+    internal fun countDueReview(
+        col: Collection,
+        ctx: Context,
+    ): Int =
         runCatching {
             with(col) {
                 val where = readyReviewWhereClause(ctx) ?: return@with 0
@@ -254,10 +256,11 @@ object VikiPlan {
                 val where = readyReviewWhereClause(ctx) ?: return@with emptyList<Pair<Long, Long>>()
                 val due = "(case when c.odid <> 0 then c.odue else c.due end)"
                 val out = ArrayList<Pair<Long, Long>>()
-                db.query(
-                    "select c.id, c.nid from cards c where $where " +
-                        "order by (c.queue in (1,5)) asc, $due asc, c.id asc limit $limit",
-                ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
+                db
+                    .query(
+                        "select c.id, c.nid from cards c where $where " +
+                            "order by (c.queue in (1,5)) asc, $due asc, c.id asc limit $limit",
+                    ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
                 out
             }
         }.getOrDefault(emptyList())
@@ -276,11 +279,12 @@ object VikiPlan {
                 val dids = planDidList(ctx)
                 if (dids.isEmpty()) return@with emptyList<Pair<Long, Long>>()
                 val out = ArrayList<Pair<Long, Long>>()
-                db.query(
-                    "select c.id, c.nid from cards c where c.type = 0 " +
-                        "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")}) " +
-                        "order by c.id asc limit $limit",
-                ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
+                db
+                    .query(
+                        "select c.id, c.nid from cards c where c.type = 0 " +
+                            "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")}) " +
+                            "order by c.id asc limit $limit",
+                    ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
                 out
             }
         }.getOrDefault(emptyList())
@@ -319,32 +323,36 @@ object VikiPlan {
             val today = sched.today
             val cutoffSec = System.currentTimeMillis() / 1000L + sched.learnAheadSeconds()
             val dayStartMs = VikiDay.learningStartMs()
-            db.query(
-                "select c.type, c.queue, case when c.odid <> 0 then c.odue else c.due end, " +
-                    "(select count(*) from revlog r where r.cid = c.id and r.id > $dayStartMs and r.type <> 4) " +
-                    "from cards c where c.id = $cid",
-            ).use { cur ->
-                if (!cur.moveToNext()) return@runCatching false
-                val type = cur.getInt(0)
-                val queue = cur.getInt(1)
-                val due = cur.getLong(2)
-                val answeredToday = cur.getInt(3) > 0
-                type != 0 && !answeredToday &&
-                    (((queue == 2 || queue == 3) && due <= today) ||
-                        ((queue == 1 || queue == 5) && due <= cutoffSec))
-            }
+            db
+                .query(
+                    "select c.type, c.queue, case when c.odid <> 0 then c.odue else c.due end, " +
+                        "(select count(*) from revlog r where r.cid = c.id and r.id > $dayStartMs and r.type <> 4) " +
+                        "from cards c where c.id = $cid",
+                ).use { cur ->
+                    if (!cur.moveToNext()) return@runCatching false
+                    val type = cur.getInt(0)
+                    val queue = cur.getInt(1)
+                    val due = cur.getLong(2)
+                    val answeredToday = cur.getInt(3) > 0
+                    type != 0 && !answeredToday &&
+                        (
+                            ((queue == 2 || queue == 3) && due <= today) ||
+                                ((queue == 1 || queue == 5) && due <= cutoffSec)
+                        )
+                }
         }.getOrDefault(false)
 
     /** 读一张卡的 type（0=新卡，其它=已学）与词头所在册的 book 码；读不到返回 null */
     internal fun Collection.cardTypeAndBook(cid: Long): Pair<Int, String>? =
         runCatching {
-            db.query(
-                "select c.type, n.flds from cards c join notes n on n.id = c.nid where c.id = $cid",
-            ).use { cur ->
-                if (!cur.moveToNext()) return@runCatching null
-                val f = (cur.getString(1) ?: "").split('\u001f')
-                cur.getInt(0) to f.getOrNull(10).orEmpty().trim()
-            }
+            db
+                .query(
+                    "select c.type, n.flds from cards c join notes n on n.id = c.nid where c.id = $cid",
+                ).use { cur ->
+                    if (!cur.moveToNext()) return@runCatching null
+                    val f = (cur.getString(1) ?: "").split('\u001f')
+                    cur.getInt(0) to f.getOrNull(10).orEmpty().trim()
+                }
         }.getOrNull()
 
     /** 仅供调试：当前计划文本 */

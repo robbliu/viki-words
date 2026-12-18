@@ -38,8 +38,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -170,7 +170,7 @@ fun VikiLibraryScreen(
                                             Text(
                                                 "错题本",
                                                 style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
-                                                color = c.coralDark
+                                                color = c.coralDark,
                                             )
                                             Text(
                                                 if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
@@ -252,14 +252,15 @@ fun VikiLibraryScreen(
                         val stageBooks = library?.booksOfStage(stageId).orEmpty()
                         val seriesNames = remember(library) { library?.series.orEmpty().associate { it.id to it.name } }
                         // 体系顺序：词书/考试词表（百词斩）排在教材体系前面，同一类里按 seriesId 稳定排序
-                        val groups = remember(stageBooks) {
-                            stageBooks.groupBy { it.seriesId }.entries.sortedWith(
-                                compareBy(
-                                    { entry -> if (entry.value.any { it.kind == "wordlist" }) 0 else 1 },
-                                    { entry -> entry.key },
-                                ),
-                            )
-                        }
+                        val groups =
+                            remember(stageBooks) {
+                                stageBooks.groupBy { it.seriesId }.entries.sortedWith(
+                                    compareBy(
+                                        { entry -> if (entry.value.any { it.kind == "wordlist" }) 0 else 1 },
+                                        { entry -> entry.key },
+                                    ),
+                                )
+                            }
 
                         if (query.isBlank()) {
                             if (stageBooks.isEmpty()) {
@@ -542,8 +543,7 @@ private fun BookCard(
                                             width = 1.4.dp,
                                             color = if (inPlan) c.primary.copy(alpha = 0.55f) else c.outline,
                                             shape = RoundedCornerShape(99.dp),
-                                        )
-                                        .padding(horizontal = 11.dp),
+                                        ).padding(horizontal = 11.dp),
                             ) {
                                 Text(
                                     "查词",
@@ -802,5 +802,3 @@ private fun PlanLine(
         Text(value, style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.ExtraBold), color = valueColor)
     }
 }
-
-

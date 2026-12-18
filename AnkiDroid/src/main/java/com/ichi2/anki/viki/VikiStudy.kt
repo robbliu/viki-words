@@ -12,8 +12,8 @@ import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.utils.ext.answerCard
 import com.ichi2.anki.viki.ui.vikiGoalNew
-import com.ichi2.anki.viki.ui.vikiMixNewQuota
 import com.ichi2.anki.viki.ui.vikiGoalReview
+import com.ichi2.anki.viki.ui.vikiMixNewQuota
 import timber.log.Timber
 
 /** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
@@ -220,13 +220,14 @@ object VikiStudy {
                 val learnedHeads = if (newPicked.isNotEmpty()) learnedWordHeads() else emptySet()
                 val allNids = (revPicked + newPicked).map { it.second }.distinct()
                 val fields = HashMap<Long, List<String>>()
-                db.query(
-                    "select id, flds from notes where id in (${allNids.joinToString(",")})",
-                ).use { cur ->
-                    while (cur.moveToNext()) {
-                        fields[cur.getLong(0)] = (cur.getString(1) ?: "").split('\u001f')
+                db
+                    .query(
+                        "select id, flds from notes where id in (${allNids.joinToString(",")})",
+                    ).use { cur ->
+                        while (cur.moveToNext()) {
+                            fields[cur.getLong(0)] = (cur.getString(1) ?: "").split('\u001f')
+                        }
                     }
-                }
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()
                 // 组内顺序按旧口径：复习在前、新词在后
@@ -241,7 +242,12 @@ object VikiStudy {
                     if (out.size >= size) break
                     if (!seenNotes.add(nid)) continue
                     val f = fields[nid] ?: continue
-                    val head = f.getOrNull(0).orEmpty().trim().lowercase()
+                    val head =
+                        f
+                            .getOrNull(0)
+                            .orEmpty()
+                            .trim()
+                            .lowercase()
                     if (head in learnedHeads) continue
                     val sw = studyWordOf(cid, f, isNew = true) ?: continue
                     out.add(sw)
@@ -256,15 +262,21 @@ object VikiStudy {
      */
     private fun com.ichi2.anki.libanki.Collection.learnedWordHeads(): Set<String> {
         val heads = HashSet<String>()
-        db.query(
-            "select distinct n.flds from notes n join cards c on c.nid = n.id where c.type != 0",
-        ).use { cur ->
-            while (cur.moveToNext()) {
-                val f = (cur.getString(0) ?: "").split('\u001f')
-                val h = f.firstOrNull()?.trim()?.lowercase().orEmpty()
-                if (h.isNotEmpty()) heads.add(h)
+        db
+            .query(
+                "select distinct n.flds from notes n join cards c on c.nid = n.id where c.type != 0",
+            ).use { cur ->
+                while (cur.moveToNext()) {
+                    val f = (cur.getString(0) ?: "").split('\u001f')
+                    val h =
+                        f
+                            .firstOrNull()
+                            ?.trim()
+                            ?.lowercase()
+                            .orEmpty()
+                    if (h.isNotEmpty()) heads.add(h)
+                }
             }
-        }
         return heads
     }
 
@@ -326,110 +338,128 @@ object VikiStudy {
         runCatching {
             // 第一段：SQL 挑本批候选卡（nid 选优 + 排序），只算出候选 cid 集合
             var candNids: Set<Long> = emptySet()
+
             // 口径②（SPEC §9.3）：每词主卡（cid/nid/type），带出第二段直出。
             // 已学主卡可能未到期、不在后端就绪队列，错题本 / 词本仍要练它，不能退而取未学副本。
-            class Primary(val cid: Long, val nid: Long, val type: Int)
+            class Primary(
+                val cid: Long,
+                val nid: Long,
+                val type: Int,
+            )
             val primaries = mutableListOf<Primary>()
-            val candidateCids = withCol {
-                val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
-                if (keys.isEmpty()) return@withCol emptyList<Long>()
+            val candidateCids =
+                withCol {
+                    val keys = words.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
+                    if (keys.isEmpty()) return@withCol emptyList<Long>()
 
-                val planNames =
-                    if (ctx == null) {
-                        emptyList()
-                    } else {
-                        runCatching {
-                            with(VikiPlan) { deckNamesForPlan(ctx, books(ctx)) }
-                        }.getOrDefault(emptyList())
-                    }
+                    val planNames =
+                        if (ctx == null) {
+                            emptyList()
+                        } else {
+                            runCatching {
+                                with(VikiPlan) { deckNamesForPlan(ctx, books(ctx)) }
+                            }.getOrDefault(emptyList())
+                        }
 
-                // 每个词收集跨册候选卡，挑主卡：已学(type≠0)优先 > 计划册内 > 字段更全/间隔更成熟
-                // （SPEC §9.3 口径 2：作答落主卡，不在未学副本上重复作答）。
-                data class Cand(
-                    val cid: Long,
-                    val nid: Long,
-                    val type: Int,
-                    val due: Long,
-                    val ivl: Int,
-                    val inPlan: Boolean,
-                    val richness: Int,
-                    val length: Int,
-                )
-                val byWord = HashMap<String, MutableList<Cand>>()
-                db.query(
-                    "select c.id, c.nid, c.type, c.due, c.ivl, n.flds, d.name from notes n " +
-                        "join cards c on c.nid = n.id join decks d on d.id = c.did",
-                ).use { cur ->
-                    while (cur.moveToNext()) {
-                        val fields = (cur.getString(5) ?: "").split('\u001f')
-                        val key = fields.firstOrNull()?.trim()?.lowercase().orEmpty()
-                        if (key !in keys) continue
-                        val deck = cur.getString(6) ?: ""
-                        val inPlan = VikiPlan.isStudyDeck(deck) || planNames.any { deck.contains(it) }
-                        val richness =
-                            NOTE_CONTENT_FIELDS.count { fields.getOrNull(it).orEmpty().isNotBlank() }
-                        val length =
-                            NOTE_CONTENT_FIELDS.sumOf { fields.getOrNull(it).orEmpty().trim().length }
-                        byWord.getOrPut(key) { mutableListOf() }.add(
-                            Cand(
-                                cur.getLong(0),
-                                cur.getLong(1),
-                                cur.getInt(2),
-                                cur.getLong(3),
-                                cur.getInt(4),
-                                inPlan,
-                                richness,
-                                length,
-                            ),
-                        )
-                    }
-                }
-                if (byWord.isEmpty()) return@withCol emptyList<Long>()
-
-                fun candRank(c: Cand): Int =
-                    when {
-                        c.type != 0 && c.inPlan -> 0
-                        c.type != 0 -> 1
-                        c.inPlan -> 2
-                        else -> 3
-                    }
-                val primaryCids = HashSet<Long>()
-                val rows = mutableListOf<LongArray>()
-                byWord.entries.forEach { (_, list) ->
-                    list.sortWith(
-                        compareBy({ candRank(it) }, { -it.ivl }, { -it.richness }, { -it.length }),
+                    // 每个词收集跨册候选卡，挑主卡：已学(type≠0)优先 > 计划册内 > 字段更全/间隔更成熟
+                    // （SPEC §9.3 口径 2：作答落主卡，不在未学副本上重复作答）。
+                    data class Cand(
+                        val cid: Long,
+                        val nid: Long,
+                        val type: Int,
+                        val due: Long,
+                        val ivl: Int,
+                        val inPlan: Boolean,
+                        val richness: Int,
+                        val length: Int,
                     )
-                    val main = list.first()
-                    primaryCids.add(main.cid)
-                    primaries.add(Primary(main.cid, main.nid, main.type))
-                    list.forEach {
-                        rows.add(longArrayOf(it.cid, it.nid, it.type.toLong(), it.due))
-                    }
-                }
+                    val byWord = HashMap<String, MutableList<Cand>>()
+                    db
+                        .query(
+                            "select c.id, c.nid, c.type, c.due, c.ivl, n.flds, d.name from notes n " +
+                                "join cards c on c.nid = n.id join decks d on d.id = c.did",
+                        ).use { cur ->
+                            while (cur.moveToNext()) {
+                                val fields = (cur.getString(5) ?: "").split('\u001f')
+                                val key =
+                                    fields
+                                        .firstOrNull()
+                                        ?.trim()
+                                        ?.lowercase()
+                                        .orEmpty()
+                                if (key !in keys) continue
+                                val deck = cur.getString(6) ?: ""
+                                val inPlan = VikiPlan.isStudyDeck(deck) || planNames.any { deck.contains(it) }
+                                val richness =
+                                    NOTE_CONTENT_FIELDS.count { fields.getOrNull(it).orEmpty().isNotBlank() }
+                                val length =
+                                    NOTE_CONTENT_FIELDS.sumOf {
+                                        fields
+                                            .getOrNull(it)
+                                            .orEmpty()
+                                            .trim()
+                                            .length
+                                    }
+                                byWord.getOrPut(key) { mutableListOf() }.add(
+                                    Cand(
+                                        cur.getLong(0),
+                                        cur.getLong(1),
+                                        cur.getInt(2),
+                                        cur.getLong(3),
+                                        cur.getInt(4),
+                                        inPlan,
+                                        richness,
+                                        length,
+                                    ),
+                                )
+                            }
+                        }
+                    if (byWord.isEmpty()) return@withCol emptyList<Long>()
 
-                val isNewOf: (LongArray) -> Boolean = { it[2] == 0L }
-                val ordered =
-                    when (order) {
-                        BatchOrder.NEW_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 0 else 1 }, { it[3] }))
-                        BatchOrder.QUEUE_AS_IS -> rows.sortedBy { it[3] }
-                        BatchOrder.DUE_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 1 else 0 }, { it[3] }))
+                    fun candRank(c: Cand): Int =
+                        when {
+                            c.type != 0 && c.inPlan -> 0
+                            c.type != 0 -> 1
+                            c.inPlan -> 2
+                            else -> 3
+                        }
+                    val primaryCids = HashSet<Long>()
+                    val rows = mutableListOf<LongArray>()
+                    byWord.entries.forEach { (_, list) ->
+                        list.sortWith(
+                            compareBy({ candRank(it) }, { -it.ivl }, { -it.richness }, { -it.length }),
+                        )
+                        val main = list.first()
+                        primaryCids.add(main.cid)
+                        primaries.add(Primary(main.cid, main.nid, main.type))
+                        list.forEach {
+                            rows.add(longArrayOf(it.cid, it.nid, it.type.toLong(), it.due))
+                        }
                     }
 
-                // nid 去重，主卡先入，同词其余卡排后兜底；按优先序多取一倍兜底不可学卡
-                val seenCandNids = HashSet<Long>()
-                val cids = mutableListOf<Long>()
-                for (cid in primaryCids) {
-                    cids.add(cid)
+                    val isNewOf: (LongArray) -> Boolean = { it[2] == 0L }
+                    val ordered =
+                        when (order) {
+                            BatchOrder.NEW_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 0 else 1 }, { it[3] }))
+                            BatchOrder.QUEUE_AS_IS -> rows.sortedBy { it[3] }
+                            BatchOrder.DUE_FIRST -> rows.sortedWith(compareBy({ if (isNewOf(it)) 1 else 0 }, { it[3] }))
+                        }
+
+                    // nid 去重，主卡先入，同词其余卡排后兜底；按优先序多取一倍兜底不可学卡
+                    val seenCandNids = HashSet<Long>()
+                    val cids = mutableListOf<Long>()
+                    for (cid in primaryCids) {
+                        cids.add(cid)
+                    }
+                    for (row in ordered) {
+                        if (!seenCandNids.add(row[1])) continue
+                        if (row[0] in primaryCids) continue
+                        cids.add(row[0])
+                        if (cids.size >= size * 2) break
+                    }
+                    candNids = seenCandNids.toSet()
+                    cids
                 }
-                for (row in ordered) {
-                    if (!seenCandNids.add(row[1])) continue
-                    if (row[0] in primaryCids) continue
-                    cids.add(row[0])
-                    if (cids.size >= size * 2) break
-                }
-                candNids = seenCandNids.toSet()
-                cids
-            }
             if (candidateCids.isEmpty()) return@runCatching emptyList<StudyWord>()
 
             // #2026-12-18：不再把限定词集装进临时筛牌组（去顶部校验依赖）。
@@ -489,33 +519,34 @@ object VikiStudy {
                 if (key.isEmpty()) return@withCol StudyDetail()
                 var best = StudyDetail()
                 var bestScore = -1
-                db.query(
-                    "select n.flds, d.name from notes n " +
-                        "join cards c on c.nid = n.id join decks d on d.id = c.did",
-                ).use { cur ->
-                    while (cur.moveToNext()) {
-                        val fields = (cur.getString(0) ?: "").split('\u001f')
-                        if (fields.firstOrNull()?.trim()?.lowercase() != key) continue
-                        val cand =
-                            StudyDetail(
-                                pos = fields.getOrNull(2).orEmpty().trim(),
-                                cn = fields.getOrNull(3).orEmpty().trim(),
-                                exampleEn = fields.getOrNull(4).orEmpty().trim(),
-                                exampleCn = fields.getOrNull(5).orEmpty().trim(),
-                                form = fields.getOrNull(13).orEmpty().trim(),
-                                collocation = fields.getOrNull(14).orEmpty().trim(),
-                                confusable = fields.getOrNull(15).orEmpty().trim(),
-                            )
-                        if (cand.isEmpty) continue
-                        val deck = cur.getString(1) ?: ""
-                        val sameBook = deckHint != null && deckHint.isNotBlank() && deck.contains(deckHint)
-                        val score = (if (sameBook) 100 else 0) + cand.filledCount
-                        if (score > bestScore) {
-                            best = cand
-                            bestScore = score
+                db
+                    .query(
+                        "select n.flds, d.name from notes n " +
+                            "join cards c on c.nid = n.id join decks d on d.id = c.did",
+                    ).use { cur ->
+                        while (cur.moveToNext()) {
+                            val fields = (cur.getString(0) ?: "").split('\u001f')
+                            if (fields.firstOrNull()?.trim()?.lowercase() != key) continue
+                            val cand =
+                                StudyDetail(
+                                    pos = fields.getOrNull(2).orEmpty().trim(),
+                                    cn = fields.getOrNull(3).orEmpty().trim(),
+                                    exampleEn = fields.getOrNull(4).orEmpty().trim(),
+                                    exampleCn = fields.getOrNull(5).orEmpty().trim(),
+                                    form = fields.getOrNull(13).orEmpty().trim(),
+                                    collocation = fields.getOrNull(14).orEmpty().trim(),
+                                    confusable = fields.getOrNull(15).orEmpty().trim(),
+                                )
+                            if (cand.isEmpty) continue
+                            val deck = cur.getString(1) ?: ""
+                            val sameBook = deckHint != null && deckHint.isNotBlank() && deck.contains(deckHint)
+                            val score = (if (sameBook) 100 else 0) + cand.filledCount
+                            if (score > bestScore) {
+                                best = cand
+                                bestScore = score
+                            }
                         }
                     }
-                }
                 best
             }
         }.getOrElse { StudyDetail() }
@@ -563,12 +594,10 @@ object VikiStudy {
         }.getOrDefault(RemainingInfo(0, 0, 0, 0))
 
     /** 今天已结算的新词数（词级去重，读 dayword 账本，与首页/上报同源；见 SPEC §9.3） */
-    private fun settledNewToday(ctx: android.content.Context?): Int =
-        ctx?.let { WordReport.settledToday(it).first } ?: 0
+    private fun settledNewToday(ctx: android.content.Context?): Int = ctx?.let { WordReport.settledToday(it).first } ?: 0
 
     /** 今天已结算的复习词数（词级去重，读 dayword 账本，与首页/上报同源；见 SPEC §9.3） */
-    private fun settledRevToday(ctx: android.content.Context?): Int =
-        ctx?.let { WordReport.settledToday(it).second } ?: 0
+    private fun settledRevToday(ctx: android.content.Context?): Int = ctx?.let { WordReport.settledToday(it).second } ?: 0
 
     /**
      * 复习目标封顶值：`min(设置上限, 复习盘子)`；复习盘子 = 计划册就绪复习 + 今日已复习词。
@@ -645,7 +674,10 @@ object VikiStudy {
         }.getOrDefault(SettleOutcome())
 
     /** 提交一次答案：先作废内核内存队列缓存（否则 answer_card 会校验队首报 not at top of queue），再直交落库 */
-    private fun com.ichi2.anki.libanki.Collection.commitAnswerCard(cardId: Long, rating: Rating) {
+    private fun com.ichi2.anki.libanki.Collection.commitAnswerCard(
+        cardId: Long,
+        rating: Rating,
+    ) {
         val origDeck = decks.selected()
         val otherDeck = decks.allNamesAndIds().firstOrNull { it.id != origDeck }?.id
         if (otherDeck != null) {
@@ -695,7 +727,11 @@ object VikiStudy {
             var cardType = -1
             var dueBefore = false
             withCol {
-                data class SettleCard(val cid: Long, val type: Int, val ivl: Int)
+                data class SettleCard(
+                    val cid: Long,
+                    val type: Int,
+                    val ivl: Int,
+                )
                 val cids = mutableListOf<SettleCard>()
                 nids.forEach { nid ->
                     db.query("select id, type, ivl from cards where nid = $nid").use { cur ->

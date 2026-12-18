@@ -133,7 +133,7 @@ object VikiBackup {
     /**
      * 进度类 key：合并时逐字段取「更好」，其余 key 一律以备份为准。
      * 必须按长度从长到短匹配：`viki_m_recday_` 也以 `viki_m_rec_` 开头，`viki_m_wscore` 系列同理，
- * 短前缀先命中会把词名截错。
+     * 短前缀先命中会把词名截错。
      */
     private val PROGRESS_PREFIXES =
         listOf(SEEN, REC, RECDAY, WSCORE, WSCOREDAY, WSCOREMAX, STREAK, LASTDAY, RECOG, FIRSTDAY)

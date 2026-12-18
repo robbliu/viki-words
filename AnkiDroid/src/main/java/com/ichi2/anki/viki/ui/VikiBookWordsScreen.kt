@@ -6,10 +6,10 @@ package com.ichi2.anki.viki.ui
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,11 +79,12 @@ import java.io.File
 private fun unitLabel(
     unit: Int,
     base: Int,
-): String = when {
-    unit < 0 -> "未分单元"
-    unit == 0 && base == 1 -> "未分单元"
-    else -> "第 ${unit - base + 1} 单元"
-}
+): String =
+    when {
+        unit < 0 -> "未分单元"
+        unit == 0 && base == 1 -> "未分单元"
+        else -> "第 ${unit - base + 1} 单元"
+    }
 
 /**
  * 词书详情：一册的所有词（可只看某个单元）+ 本册内搜索。

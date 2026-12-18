@@ -5,8 +5,8 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import android.content.res.Configuration
-import android.os.SystemClock
 import android.graphics.BitmapFactory
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -44,8 +44,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -224,6 +224,7 @@ private fun QuizCnTitle(
         textAlign = TextAlign.Center,
     )
 }
+
 /** [QuizCnTitle] 的「四周型环绕」版：词性徽标在上，正文按喇叭环绕排，喇叭浮右上角 */
 @Composable
 private fun QuizCnTitleAround(
@@ -252,9 +253,9 @@ private fun QuizCnTitleAround(
         onSpeak = onSpeak,
     )
 }
+
 /** 拼写目标：只留字母、转小写（撇号 / 连字符 / 空格 / 句点都不参与比对） */
-internal fun spellPlainOf(word: String): String =
-    word.filter { it.isLetter() }.lowercase()
+internal fun spellPlainOf(word: String): String = word.filter { it.isLetter() }.lowercase()
 
 /**
  * 拼写题面掩码：逐位生成，字母是 `_`，撇号 / 连字符原样亮出来，空格渲染成一段明显空档，
@@ -272,8 +273,7 @@ internal fun spellMaskOf(word: String): String =
                 c == '-' || c == '\u2013' || c == '\u2014' -> '-'
                 else -> null
             }
-        }
-        .joinToString("")
+        }.joinToString("")
 
 internal fun buildQuestions(
     pool: List<VikiWord>,
@@ -441,6 +441,7 @@ private fun buildSyllableChoices(
     bank: List<String>,
 ): List<String> {
     val correct = blocks.map { it.lowercase() }.toSet()
+
     fun ok(s: String) = s.isNotEmpty() && s.lowercase() !in correct
     val fromFirst = lookAlikeVariants(blocks.firstOrNull().orEmpty()).filter(::ok)
     val fromOther = blocks.drop(1).flatMap { b -> lookAlikeVariants(b).filter(::ok) }
@@ -448,7 +449,11 @@ private fun buildSyllableChoices(
     val bankSame = bank.filter { ok(it) && it.length in blockLens }
     val bankAny = bank.filter(::ok)
     val picks = mutableListOf<String>()
-    fun fill(list: List<String>, limit: Int) {
+
+    fun fill(
+        list: List<String>,
+        limit: Int,
+    ) {
         for (s in list.shuffled()) {
             if (picks.size >= limit) return
             if (picks.none { it.equals(s, ignoreCase = true) }) picks += s
@@ -480,7 +485,8 @@ private fun lookAlikeVariants(block: String): List<String> {
             if (v == lower[i]) continue
             out +=
                 StringBuilder(lower)
-                    .apply { setCharAt(i, v) }.toString()
+                    .apply { setCharAt(i, v) }
+                    .toString()
         }
     }
     // 两个元音互换位置：differ → deffir、banana → benena 这类「看着像但读不对」的干扰
@@ -515,10 +521,6 @@ internal class QuizTables(
 internal suspend fun loadQuizTables(): QuizTables = QuizTables(loadSyllables(), loadImages(), loadExamples())
 
 /**
- * 答错回炉的现场状态：看卡 + 随后那道降档重考题。
- * asked=false 表示还停在看卡；true 表示正在重考。
- */
-/**
  * 复习词产出题答错后的原地补答：同一道题、同一题型重出，只把提示加一级。
  * 和 [LookBackState] 的区别：不弹看卡、不降题型、不换题——孩子只需要再拼一次。
  */
@@ -529,6 +531,10 @@ internal data class InPlaceRetry(
     val card: Boolean = true,
 )
 
+/**
+ * 答错回炉的现场状态：看卡 + 随后那道降档重考题。
+ * asked=false 表示还停在看卡；true 表示正在重考。
+ */
 internal data class LookBackState(
     val word: String,
     val cn: String,
@@ -585,7 +591,12 @@ internal fun retryHintOf(
     syllable: String,
     level: Int,
 ): String {
-    val chunks = syllable.split("-", "·").map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { listOf(word) }
+    val chunks =
+        syllable
+            .split("-", "·")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .ifEmpty { listOf(word) }
     val joined = chunks.joinToString("")
     val usable = joined.equals(word, ignoreCase = true) && chunks.size <= word.length
     val parts = if (usable) chunks else listOf(word)
@@ -812,10 +823,31 @@ internal suspend fun buildStudyQuizPlan(
  * 凑不够才放宽。
  */
 private fun stemOf(word: String): String {
-    val sufs = arrayOf(
-        "liness", "ness", "ment", "tion", "sion", "ance", "ence", "ity", "ive", "ous",
-        "ent", "ant", "ing", "est", "er", "ed", "ly", "al", "ic", "ful", "less", "y",
-    )
+    val sufs =
+        arrayOf(
+            "liness",
+            "ness",
+            "ment",
+            "tion",
+            "sion",
+            "ance",
+            "ence",
+            "ity",
+            "ive",
+            "ous",
+            "ent",
+            "ant",
+            "ing",
+            "est",
+            "er",
+            "ed",
+            "ly",
+            "al",
+            "ic",
+            "ful",
+            "less",
+            "y",
+        )
     var t = word.lowercase()
     while (true) {
         var hit = false
@@ -834,7 +866,10 @@ private fun stemOf(word: String): String {
  * 同一词干、只差后缀（different / difference / differently）才算同族；
  * 同源不同义的（difficult vs different）不算——它是好干扰项，要留着。
  */
-private fun tooCloseToTarget(target: String, other: String): Boolean {
+private fun tooCloseToTarget(
+    target: String,
+    other: String,
+): Boolean {
     val a = stemOf(target)
     val b = stemOf(other)
     return a == b && a.length >= 4
@@ -867,7 +902,10 @@ private fun englishDistractors(
 
     /** 同层内：先筛长度差，再按形近度取，同分之间随机（每次出题不完全一样）
      *  同词干只差后缀的（different↔difference/differently）加 40 分压到最后，不剔除 */
-    fun take(list: List<VikiWord>, limit: Int): List<String> =
+    fun take(
+        list: List<VikiWord>,
+        limit: Int,
+    ): List<String> =
         list
             .filter { isCandidate(it) && kotlin.math.abs(it.word.length - w.word.length) <= maxGap }
             .shuffled()
@@ -1171,6 +1209,7 @@ fun VikiQuizScreen(
     /** 答错回炉：先看一遍这个词的卡，再换一档考一次（每个词每轮只回炉一次） */
     var lookBack by remember { mutableStateOf<LookBackState?>(null) }
     var retriedWords by remember { mutableStateOf<Set<String>>(emptySet()) }
+
     /** 后台建题中：挡住重复点击，按钮显成「正在出题…」 */
     var building by remember { mutableStateOf(false) }
     // 系统返回键：还没开考（选型页 / 刚进来）就直接回上一页，别问「还没做完」；开考后才弹确认
@@ -1439,199 +1478,199 @@ fun VikiQuizScreen(
     ) {
         // 内容区自己让出左右边距，浮层（空闲提示）才能铺满整屏
         Box(Modifier.fillMaxSize().padding(horizontal = dims.screenEdge)) {
-        val lb = lookBack
-        when {
-            mode == null ->
-                QuizChooser(
-                    poolSize = pool.size,
-                    hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
-                    scope = quizScope,
-                    onScope = { quizScope = it },
-                    // 2026-12-14 真机：词书已经导入 21 本，只是这个范围还没学过词，
-                    // 却提示「词书还没导入」，孩子以为要重新导入。按有无词书分开说。
-                    noBooks = library == null || library.books.isEmpty(),
-                    wordbooks = wordbooks,
-                    scopeBookId = scopeBookId,
-                    onScopeBook = { scopeBookId = it },
-                    weakCount = weakWords.size,
-                    selected = pickedModes,
-                    onToggle = { m ->
-                        pickedModes = if (m in pickedModes) pickedModes - m else pickedModes + m
-                        // 每次勾选就记下来：下次打开 App 进来，还是这套
-                        savePickedModes(ctx, pickedModes)
-                    },
-                    onStart = { startMixed(pickedModes) },
-                    starting = building,
-                    onBack = ::exitQuiz,
-                )
-            lb != null && !lb.asked ->
-                VikiLookBackCard(
-                    word = lb.word,
-                    cn = lb.cn,
-                    pos = lb.pos,
-                    syllable = lb.syllable,
-                    exampleEn = lb.exampleEn,
-                    exampleCn = lb.exampleCn,
-                    progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
-                    speaker = speaker,
-                    onContinue = { lookBack = lb.copy(asked = true) },
-                    onQuit = { confirmQuit = true },
-                )
-            lb != null ->
-                // 回炉重考：换了一档更容易的题，答对答错都收工，回到原来的进度
-                QuizRunner(
-                    question = lb.retryQuestion,
-                    mode = lb.retryMode,
-                    index = lb.index,
-                    total = lb.total,
-                    speaker = speaker,
-                    onAnswer = {
-                        lookBack = null
-                        advance()
-                    },
-                    onQuit = { confirmQuit = true },
-                    lookBackOnWrong = false,
-                    attemptKey = lb,
-                )
-            finished ->
-                QuizResult(
-                    ctx = ctx,
-                    questions = questions,
-                    correct = correct,
-                    wrongWords = wrongWords,
-                    usedSec = ((System.currentTimeMillis() - sessionStartAt) / 1000).toInt(),
-                    onRetry = {
-                        if (pickedModes.isEmpty()) mode?.let { start(it) } else startMixed(pickedModes)
-                    },
-                    onRetryWrong = ::restartWrong,
-                    onExit = ::exitQuiz,
-                )
-            else -> {
-                // 逐题题型：混着出时每题可能不同
-                val qm = itemModes.getOrNull(index) ?: mode ?: QuizMode.CHOICE
-                QuizRunner(
-                    question = questions[index],
-                    mode = qm,
-                    index = index,
-                    total = questions.size,
-                    speaker = speaker,
-                    onAnswer = { ok ->
-                        val word = questions[index].word
-                        // 推进「跨天写对几次算掌握」的只有真·产出型：拼写 / 听写，见 countsForWeakProgress()
-                        val produced = qm.countsForWeakProgress()
-                        if (ok) {
-                            correct++
-                        } else {
-                            wrongWords = (wrongWords + word).distinct()
-                        }
-                        // 上报：这一题计入 answer_count / 有效时长 / 首答账本。
-                        // 小测只考已学过的词，isNew 恒 false（新卡的完成量小测不计）
-                        WordReport.onAnswer(ctx, isNew = false, isCorrect = ok, wordKey = word)
-                        scope.launch {
-                            withContext(Dispatchers.IO) {
-                                if (ok) {
-                                    if (produced) {
-                                        // 产出（拼写 / 听写）+1.0 分
-                                        VikiMastery.markWriteScore(ctx, word, 2)
-                                        if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
-                                    } else {
-                                        // 识别类答对：跨天计 1 次（升到「认得出」）＋ 错题本侧的「认出✓」标记
-                                        VikiMastery.markRecognizeRight(ctx, word)
-                                        VikiWeak.markRecognized(ctx, word)
-                                        // 轻量输出（乱序 / 音节）另算半级写作分
-                                        if (qm.isLightOutput()) VikiMastery.markWriteScore(ctx, word, 1)
+            val lb = lookBack
+            when {
+                mode == null ->
+                    QuizChooser(
+                        poolSize = pool.size,
+                        hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
+                        scope = quizScope,
+                        onScope = { quizScope = it },
+                        // 2026-12-14 真机：词书已经导入 21 本，只是这个范围还没学过词，
+                        // 却提示「词书还没导入」，孩子以为要重新导入。按有无词书分开说。
+                        noBooks = library == null || library.books.isEmpty(),
+                        wordbooks = wordbooks,
+                        scopeBookId = scopeBookId,
+                        onScopeBook = { scopeBookId = it },
+                        weakCount = weakWords.size,
+                        selected = pickedModes,
+                        onToggle = { m ->
+                            pickedModes = if (m in pickedModes) pickedModes - m else pickedModes + m
+                            // 每次勾选就记下来：下次打开 App 进来，还是这套
+                            savePickedModes(ctx, pickedModes)
+                        },
+                        onStart = { startMixed(pickedModes) },
+                        starting = building,
+                        onBack = ::exitQuiz,
+                    )
+                lb != null && !lb.asked ->
+                    VikiLookBackCard(
+                        word = lb.word,
+                        cn = lb.cn,
+                        pos = lb.pos,
+                        syllable = lb.syllable,
+                        exampleEn = lb.exampleEn,
+                        exampleCn = lb.exampleCn,
+                        progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
+                        speaker = speaker,
+                        onContinue = { lookBack = lb.copy(asked = true) },
+                        onQuit = { confirmQuit = true },
+                    )
+                lb != null ->
+                    // 回炉重考：换了一档更容易的题，答对答错都收工，回到原来的进度
+                    QuizRunner(
+                        question = lb.retryQuestion,
+                        mode = lb.retryMode,
+                        index = lb.index,
+                        total = lb.total,
+                        speaker = speaker,
+                        onAnswer = {
+                            lookBack = null
+                            advance()
+                        },
+                        onQuit = { confirmQuit = true },
+                        lookBackOnWrong = false,
+                        attemptKey = lb,
+                    )
+                finished ->
+                    QuizResult(
+                        ctx = ctx,
+                        questions = questions,
+                        correct = correct,
+                        wrongWords = wrongWords,
+                        usedSec = ((System.currentTimeMillis() - sessionStartAt) / 1000).toInt(),
+                        onRetry = {
+                            if (pickedModes.isEmpty()) mode?.let { start(it) } else startMixed(pickedModes)
+                        },
+                        onRetryWrong = ::restartWrong,
+                        onExit = ::exitQuiz,
+                    )
+                else -> {
+                    // 逐题题型：混着出时每题可能不同
+                    val qm = itemModes.getOrNull(index) ?: mode ?: QuizMode.CHOICE
+                    QuizRunner(
+                        question = questions[index],
+                        mode = qm,
+                        index = index,
+                        total = questions.size,
+                        speaker = speaker,
+                        onAnswer = { ok ->
+                            val word = questions[index].word
+                            // 推进「跨天写对几次算掌握」的只有真·产出型：拼写 / 听写，见 countsForWeakProgress()
+                            val produced = qm.countsForWeakProgress()
+                            if (ok) {
+                                correct++
+                            } else {
+                                wrongWords = (wrongWords + word).distinct()
+                            }
+                            // 上报：这一题计入 answer_count / 有效时长 / 首答账本。
+                            // 小测只考已学过的词，isNew 恒 false（新卡的完成量小测不计）
+                            WordReport.onAnswer(ctx, isNew = false, isCorrect = ok, wordKey = word)
+                            scope.launch {
+                                withContext(Dispatchers.IO) {
+                                    if (ok) {
+                                        if (produced) {
+                                            // 产出（拼写 / 听写）+1.0 分
+                                            VikiMastery.markWriteScore(ctx, word, 2)
+                                            if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
+                                        } else {
+                                            // 识别类答对：跨天计 1 次（升到「认得出」）＋ 错题本侧的「认出✓」标记
+                                            VikiMastery.markRecognizeRight(ctx, word)
+                                            VikiWeak.markRecognized(ctx, word)
+                                            // 轻量输出（乱序 / 音节）另算半级写作分
+                                            if (qm.isLightOutput()) VikiMastery.markWriteScore(ctx, word, 1)
+                                        }
+                                    }
+                                    // 2026-12-18：产出题写真实调度，识别选择题不写调度、不计目标；
+                                    // 只有「写进调度且作答前属于今日到期盘」的复习词才计今日已复习。
+                                    val outcome = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
+                                    if (outcome.countAsReview) {
+                                        val book = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }?.bookCode
+                                        WordReport.onWordSettled(
+                                            ctx,
+                                            isNew = false,
+                                            ok = ok,
+                                            wordKey = word,
+                                            book = book,
+                                            unit = book?.let { code -> library.unitOfWord(code, word) },
+                                        )
                                     }
                                 }
-                                // 2026-12-18：产出题写真实调度，识别选择题不写调度、不计目标；
-                                // 只有「写进调度且作答前属于今日到期盘」的复习词才计今日已复习。
-                                val outcome = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
-                                if (outcome.countAsReview) {
-                                    val book = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }?.bookCode
-                                    WordReport.onWordSettled(
-                                        ctx,
-                                        isNew = false,
-                                        ok = ok,
-                                        wordKey = word,
-                                        book = book,
-                                        unit = book?.let { code -> library.unitOfWord(code, word) },
+                            }
+                            // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）
+                            val vw = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }
+                            val untouched = word.lowercase() !in retriedWords
+                            val retry =
+                                if (!ok && vw != null && untouched) {
+                                    val v = vw
+                                    buildLookBackRetry(
+                                        v,
+                                        QuizTables(syllables, images, examples),
+                                        VikiQuizLevel.optionCount(ctx),
+                                        qm,
+                                        library.words,
                                     )
+                                } else {
+                                    null
                                 }
-                            }
-                        }
-                        // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）
-                        val vw = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }
-                        val untouched = word.lowercase() !in retriedWords
-                        val retry =
-                            if (!ok && vw != null && untouched) {
+                            if (retry != null && vw != null) {
                                 val v = vw
-                                buildLookBackRetry(
-                                    v,
-                                    QuizTables(syllables, images, examples),
-                                    VikiQuizLevel.optionCount(ctx),
-                                    qm,
-                                    library.words,
-                                )
+                                retriedWords = retriedWords + word.lowercase()
+                                lookBack =
+                                    LookBackState(
+                                        word = v.word,
+                                        cn = v.cn,
+                                        pos = v.pos,
+                                        syllable = syllables[v.word.lowercase()].orEmpty(),
+                                        exampleEn = examples[v.word.lowercase()]?.first.orEmpty(),
+                                        exampleCn = examples[v.word.lowercase()]?.second.orEmpty(),
+                                        retryMode = retry.first,
+                                        retryQuestion = retry.second,
+                                        index = index,
+                                        total = questions.size,
+                                    )
                             } else {
-                                null
+                                advance()
                             }
-                        if (retry != null && vw != null) {
-                            val v = vw
-                            retriedWords = retriedWords + word.lowercase()
-                            lookBack =
-                                LookBackState(
-                                    word = v.word,
-                                    cn = v.cn,
-                                    pos = v.pos,
-                                    syllable = syllables[v.word.lowercase()].orEmpty(),
-                                    exampleEn = examples[v.word.lowercase()]?.first.orEmpty(),
-                                    exampleCn = examples[v.word.lowercase()]?.second.orEmpty(),
-                                    retryMode = retry.first,
-                                    retryQuestion = retry.second,
-                                    index = index,
-                                    total = questions.size,
-                                )
-                        } else {
-                            advance()
-                        }
+                        },
+                        onQuit = { confirmQuit = true },
+                    )
+                }
+            }
+            // 退出确认：与学习页同一套弹层（VikiQuitConfirmDialog），不再用系统 AlertDialog
+            if (confirmQuit) {
+                VikiQuitConfirmDialog(
+                    title = "还没做完，要走吗？",
+                    body = if (index > 0) "已经做了 $index 题，走了这次成绩就不算。" else "走了这次就不算了。",
+                    stayLabel = "继续",
+                    extraLabel = if (startMode == null) "换题型" else null,
+                    onExtra = { backToChooser() },
+                    onStay = { confirmQuit = false },
+                    onQuit = {
+                        confirmQuit = false
+                        exitQuiz()
                     },
-                    onQuit = { confirmQuit = true },
                 )
             }
-        }
-        // 退出确认：与学习页同一套弹层（VikiQuitConfirmDialog），不再用系统 AlertDialog
-        if (confirmQuit) {
-            VikiQuitConfirmDialog(
-                title = "还没做完，要走吗？",
-                body = if (index > 0) "已经做了 $index 题，走了这次成绩就不算。" else "走了这次就不算了。",
-                stayLabel = "继续",
-                extraLabel = if (startMode == null) "换题型" else null,
-                onExtra = { backToChooser() },
-                onStay = { confirmQuit = false },
-                onQuit = {
-                    confirmQuit = false
-                    exitQuiz()
-                },
-            )
-        }
 
-        // 毕业提示（§3.2 第 5 条）：拼一拼里跨天拼对第 2 次时轻提示
-        graduatedWord?.let { word ->
-            LaunchedEffect(word) {
-                kotlinx.coroutines.delay(2200)
-                graduatedWord = null
+            // 毕业提示（§3.2 第 5 条）：拼一拼里跨天拼对第 2 次时轻提示
+            graduatedWord?.let { word ->
+                LaunchedEffect(word) {
+                    kotlinx.coroutines.delay(2200)
+                    graduatedWord = null
+                }
+                Box(
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = dims.space24)
+                            .clip(RoundedCornerShape(dims.tagCorner))
+                            .background(colors.accentGreen)
+                            .padding(horizontal = dims.space16, vertical = dims.space8),
+                ) {
+                    Text("「$word」学会啦", style = MaterialTheme.vikiType.t16, color = Color.White)
+                }
             }
-            Box(
-                modifier =
-                    Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(top = dims.space24)
-                        .clip(RoundedCornerShape(dims.tagCorner))
-                        .background(colors.accentGreen)
-                        .padding(horizontal = dims.space16, vertical = dims.space8),
-            ) {
-                Text("「$word」学会啦", style = MaterialTheme.vikiType.t16, color = Color.White)
-            }
-        }
         }
 
         // 空闲浮层：接着做或退出（小测不计时长，pause/resume 对没有会话的情况是空操作）
@@ -1686,239 +1725,245 @@ private fun QuizChooser(
     // 九宫格列数：竖屏 3×3「一屏看全」；横屏右栏较窄，还是 3 列（靠双栏腾出高度）
     val cols = 3
     Column(modifier = Modifier.fillMaxSize()) {
-    @Composable
-    fun ChooserInfo() {
-        Spacer(Modifier.height(if (landscape) 2.dp else dims.space8))
-        // 页头：返回固定在左上角（全 App 二级页统一）
-        // 2026-12-07 统一：副标并回页头（B2 13.5 + text-2），原来单独一行 caption/text-3、且顶部空 24dp
-        VikiPageHeader(
-            title = "小测",
-            onBack = onBack,
-            subtitle = "只练习，不计入学习时长；答对答错会写进复习计划",
-        )
-        // 范围四选一：v15 / ref-01 都是「一条白胶囊容器 + 内部四段」，只有选中那段铺橙色块，
-        // 段与段之间不画描边。容器总高保持 56dp（触控口径），内段视觉块 48dp。
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(colors.surface)
-                    .border(BorderStroke(1.dp, colors.outline), RoundedCornerShape(28.dp))
-                    .padding(4.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxSize()) {
-                ScopeChip(
-                    "当前计划",
-                    selected = scope == QuizScope.PLAN,
-                    modifier = Modifier.weight(1f),
-                ) { onScope(QuizScope.PLAN) }
-                ScopeChip("全部已学", selected = scope == QuizScope.ALL, modifier = Modifier.weight(1f)) {
-                    onScope(QuizScope.ALL)
+        @Composable
+        fun ChooserInfo() {
+            Spacer(Modifier.height(if (landscape) 2.dp else dims.space8))
+            // 页头：返回固定在左上角（全 App 二级页统一）
+            // 2026-12-07 统一：副标并回页头（B2 13.5 + text-2），原来单独一行 caption/text-3、且顶部空 24dp
+            VikiPageHeader(
+                title = "小测",
+                onBack = onBack,
+                subtitle = "只练习，不计入学习时长；答对答错会写进复习计划",
+            )
+            // 范围四选一：v15 / ref-01 都是「一条白胶囊容器 + 内部四段」，只有选中那段铺橙色块，
+            // 段与段之间不画描边。容器总高保持 56dp（触控口径），内段视觉块 48dp。
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(colors.surface)
+                        .border(BorderStroke(1.dp, colors.outline), RoundedCornerShape(28.dp))
+                        .padding(4.dp),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxSize()) {
+                    ScopeChip(
+                        "当前计划",
+                        selected = scope == QuizScope.PLAN,
+                        modifier = Modifier.weight(1f),
+                    ) { onScope(QuizScope.PLAN) }
+                    ScopeChip("全部已学", selected = scope == QuizScope.ALL, modifier = Modifier.weight(1f)) {
+                        onScope(QuizScope.ALL)
+                    }
+                    ScopeChip("错题本 $weakCount", selected = scope == QuizScope.WEAK, modifier = Modifier.weight(1f)) {
+                        onScope(QuizScope.WEAK)
+                    }
+                    // 「我的词本」：文本区点一下就用当前这本，右边 ▾ 单独一块才弹换本浮层。
+                    // 文字和箭头拆成两个点击区（和选项/小喇叭同一套做法），免得想换本却把范围切走。
+                    val currentBook = wordbooks.firstOrNull { it.id == scopeBookId }
+                    WordbookScopeChip(
+                        label = currentBook?.name ?: "我的词本",
+                        selected = scope == QuizScope.WORDBOOK,
+                        onSelectText = {
+                            if (currentBook == null) pickerOpen = true else onScope(QuizScope.WORDBOOK)
+                        },
+                        onOpenPicker = { pickerOpen = true },
+                        // 比前三段略宽一点：给右侧 ▾ 留出真正的 44dp 布局宽，触控盒不再溢出胶囊
+                        modifier = Modifier.weight(1.2f),
+                    )
                 }
-                ScopeChip("错题本 $weakCount", selected = scope == QuizScope.WEAK, modifier = Modifier.weight(1f)) {
-                    onScope(QuizScope.WEAK)
-                }
-                // 「我的词本」：文本区点一下就用当前这本，右边 ▾ 单独一块才弹换本浮层。
-                // 文字和箭头拆成两个点击区（和选项/小喇叭同一套做法），免得想换本却把范围切走。
-                val currentBook = wordbooks.firstOrNull { it.id == scopeBookId }
-                WordbookScopeChip(
-                    label = currentBook?.name ?: "我的词本",
-                    selected = scope == QuizScope.WORDBOOK,
-                    onSelectText = {
-                        if (currentBook == null) pickerOpen = true else onScope(QuizScope.WORDBOOK)
+            }
+            // 第一次点（或还没选过词本时）：直接弹浮层挑一本，挑完顺手把范围切到「我的词本」
+            if (pickerOpen) {
+                VikiWordbookPickerSheet(
+                    books = wordbooks,
+                    selectedId = scopeBookId,
+                    onPick = { id ->
+                        pickerOpen = false
+                        onScopeBook(id)
+                        onScope(QuizScope.WORDBOOK)
                     },
-                    onOpenPicker = { pickerOpen = true },
-                    // 比前三段略宽一点：给右侧 ▾ 留出真正的 44dp 布局宽，触控盒不再溢出胶囊
-                    modifier = Modifier.weight(1.2f),
+                    onDismiss = { pickerOpen = false },
                 )
             }
-        }
-        // 第一次点（或还没选过词本时）：直接弹浮层挑一本，挑完顺手把范围切到「我的词本」
-        if (pickerOpen) {
-            VikiWordbookPickerSheet(
-                books = wordbooks,
-                selectedId = scopeBookId,
-                onPick = { id ->
-                    pickerOpen = false
-                    onScopeBook(id)
-                    onScope(QuizScope.WORDBOOK)
-                },
-                onDismiss = { pickerOpen = false },
-            )
-        }
-        // 规模信息（设计稿是一张浅橙卡：大字报"共 N 个词"，后面跟"可以练，一次 10 题"）
-        VikiCard(
-            tone = VikiTone.Orange,
-            contentPaddingH = 17.dp,
-            contentPaddingV = if (landscape) 9.dp else 14.dp,
-        ) {
-            if (poolSize > 0) {
-                Row {
+            // 规模信息（设计稿是一张浅橙卡：大字报"共 N 个词"，后面跟"可以练，一次 10 题"）
+            VikiCard(
+                tone = VikiTone.Orange,
+                contentPaddingH = 17.dp,
+                contentPaddingV = if (landscape) 9.dp else 14.dp,
+            ) {
+                if (poolSize > 0) {
+                    Row {
+                        Text(
+                            "共 $poolSize 个词",
+                            style = MaterialTheme.vikiType.t20,
+                            color = colors.textPrimary,
+                            modifier = Modifier.alignByBaseline(),
+                        )
+                        Text(
+                            " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
+                            style = MaterialTheme.vikiType.t135,
+                            color = colors.textSecondary,
+                            modifier = Modifier.alignByBaseline(),
+                        )
+                    }
+                    // 横屏左栏高度紧，这行小字省掉（页头副标已交代「答对答错会写进复习计划」）
+                    if (!landscape) {
+                        Text(
+                            "抽到哪题算哪题，答对不涨星、答错会进错题本",
+                            style = MaterialTheme.vikiType.t12,
+                            color = colors.textTertiary,
+                            modifier = Modifier.padding(top = 3.dp),
+                        )
+                    }
+                } else {
                     Text(
-                        "共 $poolSize 个词",
-                        style = MaterialTheme.vikiType.t20,
-                        color = colors.textPrimary,
-                        modifier = Modifier.alignByBaseline(),
-                    )
-                    Text(
-                        " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
+                        // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
+                        when {
+                            scope == QuizScope.WORDBOOK ->
+                                when {
+                                    wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
+                                    scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
+                                    else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
+                                }
+                            scope == QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
+                            noBooks -> "词书还没导入，先去词书页看看"
+                            else -> "这个范围还没学过词：先去学几个，或者换个范围再试"
+                        },
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
-                        modifier = Modifier.alignByBaseline(),
                     )
                 }
-                // 横屏左栏高度紧，这行小字省掉（页头副标已交代「答对答错会写进复习计划」）
-                if (!landscape) {
-                    Text(
-                        "抽到哪题算哪题，答对不涨星、答错会进错题本",
-                        style = MaterialTheme.vikiType.t12,
-                        color = colors.textTertiary,
-                        modifier = Modifier.padding(top = 3.dp),
-                    )
-                }
-            } else {
-                Text(
-                    // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
-                    when {
-                        scope == QuizScope.WORDBOOK ->
-                            when {
-                                wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
-                                scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
-                                else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
-                            }
-                        scope == QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
-                        noBooks -> "词书还没导入，先去词书页看看"
-                        else -> "这个范围还没学过词：先去学几个，或者换个范围再试"
-                    },
-                    style = MaterialTheme.vikiType.t135,
-                    color = colors.textSecondary,
-                )
             }
         }
 
-    }
-    @Composable
-    fun ChooserGrid() {
-        // 选题型：可多选，右上角报"已选 N 种"
-        // 横屏右栏高度吃紧，这行标题省掉（底部动作条上方本来就写着「已选 N 种」）
-        if (!landscape) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    "选题型",
-                    style = MaterialTheme.vikiType.t20,
-                    color = colors.textPrimary,
-                    modifier = Modifier.weight(1f).alignByBaseline(),
-                )
-                Text(
-                    "已选 ${selected.size} 种",
-                    style = MaterialTheme.vikiType.t135,
-                    color = colors.textTertiary,
-                    modifier = Modifier.alignByBaseline(),
-                )
+        @Composable
+        fun ChooserGrid() {
+            // 选题型：可多选，右上角报"已选 N 种"
+            // 横屏右栏高度吃紧，这行标题省掉（底部动作条上方本来就写着「已选 N 种」）
+            if (!landscape) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "选题型",
+                        style = MaterialTheme.vikiType.t20,
+                        color = colors.textPrimary,
+                        modifier = Modifier.weight(1f).alignByBaseline(),
+                    )
+                    Text(
+                        "已选 ${selected.size} 种",
+                        style = MaterialTheme.vikiType.t135,
+                        color = colors.textTertiary,
+                        modifier = Modifier.alignByBaseline(),
+                    )
+                }
             }
-        }
-        // 三列九宫格：竖屏 3×3 一屏看全（设计稿）；横屏右栏垂直空间只有 ~260dp，
-        // 卡片压紧（图标 22 / 上下内边距 8 / 不吃 hint 行），保证 3×3 也一屏看全
-        QuizMode.entries.chunked(cols).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.fillMaxWidth()) {
-                row.forEach { m ->
-                    val on = m in selected
-                    VikiCard(
-                        modifier = Modifier.weight(1f),
-                        selected = on,
-                        fillOverride = if (on) colors.highlight else colors.surface,
-                        contentPaddingH = 6.dp,
-                        contentPaddingV = if (landscape) 8.dp else 12.dp,
-                        onClick = { onToggle(m) },
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.fillMaxWidth(),
+            // 三列九宫格：竖屏 3×3 一屏看全（设计稿）；横屏右栏垂直空间只有 ~260dp，
+            // 卡片压紧（图标 22 / 上下内边距 8 / 不吃 hint 行），保证 3×3 也一屏看全
+            QuizMode.entries.chunked(cols).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.fillMaxWidth()) {
+                    row.forEach { m ->
+                        val on = m in selected
+                        VikiCard(
+                            modifier = Modifier.weight(1f),
+                            selected = on,
+                            fillOverride = if (on) colors.highlight else colors.surface,
+                            contentPaddingH = 6.dp,
+                            contentPaddingV = if (landscape) 8.dp else 12.dp,
+                            onClick = { onToggle(m) },
                         ) {
-                            Icon(
-                                quizModeIcon(m),
-                                contentDescription = null,
-                                tint = if (on) colors.primaryDark else colors.textSecondary,
-                                modifier = Modifier.size(if (landscape) 22.dp else 26.dp),
-                            )
-                            Spacer(Modifier.height(if (landscape) 4.dp else 7.dp))
-                            Text(
-                                m.label,
-                                style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
-                                color = if (on) colors.primaryDark else colors.textPrimary,
-                                maxLines = 1,
-                            )
-                            if (!landscape) {
-                                Spacer(Modifier.height(2.dp))
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Icon(
+                                    quizModeIcon(m),
+                                    contentDescription = null,
+                                    tint = if (on) colors.primaryDark else colors.textSecondary,
+                                    modifier = Modifier.size(if (landscape) 22.dp else 26.dp),
+                                )
+                                Spacer(Modifier.height(if (landscape) 4.dp else 7.dp))
                                 Text(
-                                    m.hintShort,
-                                    style = MaterialTheme.vikiType.t12,
-                                    color = colors.textTertiary,
+                                    m.label,
+                                    style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = if (on) colors.primaryDark else colors.textPrimary,
                                     maxLines = 1,
                                 )
+                                if (!landscape) {
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(
+                                        m.hintShort,
+                                        style = MaterialTheme.vikiType.t12,
+                                        color = colors.textTertiary,
+                                        maxLines = 1,
+                                    )
+                                }
                             }
                         }
                     }
+                    // 行不满 cols 列时补空位，保持卡片等宽（竖屏 9 种正好 3×3，横屏 5+4）
+                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
                 }
-                // 行不满 cols 列时补空位，保持卡片等宽（竖屏 9 种正好 3×3，横屏 5+4）
-                repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
             }
-        }
 
-        Spacer(Modifier.height(dims.space16))
-    }
-    if (landscape) {
-        Row(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(dims.cardGap),
-        ) {
+            Spacer(Modifier.height(dims.space16))
+        }
+        if (landscape) {
+            Row(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(dims.cardGap),
+            ) {
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                ) {
+                    ChooserInfo()
+                }
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                ) {
+                    ChooserGrid()
+                }
+            }
+        } else {
             Column(
-                modifier = Modifier.weight(1f).fillMaxHeight()
-                    .verticalScroll(rememberScrollState()),
+                modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
             ) {
                 ChooserInfo()
-            }
-            Column(
-                modifier = Modifier.weight(1f).fillMaxHeight()
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-            ) {
                 ChooserGrid()
             }
         }
-    } else {
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-        ) {
-            ChooserInfo()
-            ChooserGrid()
-        }
-    }
-    // 动作条贴底（2026-12-09 批 3，P1-5）：有底部动作条的页一律贴底，不跟着内容浮在半屏
-    val quizCount = VikiQuizLevel.quizCount(ctx)
-    Text(
-        if (selected.isEmpty()) {
-            "至少选一种题型"
-        } else {
-            "已选 ${selected.size} 种 · $quizCount 题 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
-        },
-        style = MaterialTheme.vikiType.t135,
-        color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
-        modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 8.dp),
-        textAlign = TextAlign.Center,
-    )
-    Box(Modifier.fillMaxWidth()) {
-        VikiPrimaryButton(
-            text = if (starting) "正在出题…" else "开始小测",
-            onClick = onStart,
-            enabled = poolSize > 0 && selected.isNotEmpty() && !starting,
+        // 动作条贴底（2026-12-09 批 3，P1-5）：有底部动作条的页一律贴底，不跟着内容浮在半屏
+        val quizCount = VikiQuizLevel.quizCount(ctx)
+        Text(
+            if (selected.isEmpty()) {
+                "至少选一种题型"
+            } else {
+                "已选 ${selected.size} 种 · $quizCount 题 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
+            },
+            style = MaterialTheme.vikiType.t135,
+            color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 8.dp),
+            textAlign = TextAlign.Center,
         )
-    }
-    Spacer(Modifier.height(dims.space8))
+        Box(Modifier.fillMaxWidth()) {
+            VikiPrimaryButton(
+                text = if (starting) "正在出题…" else "开始小测",
+                onClick = onStart,
+                enabled = poolSize > 0 && selected.isNotEmpty() && !starting,
+            )
+        }
+        Spacer(Modifier.height(dims.space8))
     }
 }
 
@@ -2283,11 +2328,11 @@ internal fun QuizRunner(
                             Text(
                                 if (revealed) question.word else "点喇叭再听一遍",
                                 style =
-                                if (revealed) {
-                                    MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
-                                } else {
-                                    MaterialTheme.vikiType.t135
-                                },
+                                    if (revealed) {
+                                        MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
+                                    } else {
+                                        MaterialTheme.vikiType.t135
+                                    },
                                 color = if (revealed) colors.primary else colors.textSecondary,
                                 modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                 textAlign = TextAlign.Center,
@@ -2352,11 +2397,11 @@ internal fun QuizRunner(
                             Text(
                                 if (revealed) question.word else "点喇叭，把听到的单词写出来",
                                 style =
-                                if (revealed) {
-                                    MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
-                                } else {
-                                    MaterialTheme.vikiType.t135
-                                },
+                                    if (revealed) {
+                                        MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal)
+                                    } else {
+                                        MaterialTheme.vikiType.t135
+                                    },
                                 color = if (revealed) colors.primary else colors.textSecondary,
                                 modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
                                 textAlign = TextAlign.Center,
@@ -2901,39 +2946,43 @@ private fun AroundSpeakerText(
             val narrow = (maxWidth - reserve).coerceAtLeast(96.dp)
             val narrowPx = with(density) { narrow.roundToPx() }
             val iconBottomPx = with(density) { (icon + gapY).roundToPx() }
-            val laidFull = remember(text, fullPx, style) {
-                measurer.measure(
-                    AnnotatedString(text),
-                    style = style,
-                    constraints = Constraints(maxWidth = fullPx),
-                )
-            }
+            val laidFull =
+                remember(text, fullPx, style) {
+                    measurer.measure(
+                        AnnotatedString(text),
+                        style = style,
+                        constraints = Constraints(maxWidth = fullPx),
+                    )
+                }
             // 居中排版时，喇叭区间内的行会不会顶到喇叭？不会就没必要缩窄（短标题、单行单词都属于这种）
-            val collides = remember(laidFull, fullPx, style) {
-                (0 until laidFull.lineCount).any { i ->
-                    if (laidFull.getLineBottom(i) > iconBottomPx) {
-                        false
-                    } else {
-                        val lineW = laidFull.getLineRight(i) - laidFull.getLineLeft(i)
-                        (fullPx + lineW) / 2 > fullPx - with(density) { reserve.roundToPx() }
+            val collides =
+                remember(laidFull, fullPx, style) {
+                    (0 until laidFull.lineCount).any { i ->
+                        if (laidFull.getLineBottom(i) > iconBottomPx) {
+                            false
+                        } else {
+                            val lineW = laidFull.getLineRight(i) - laidFull.getLineLeft(i)
+                            (fullPx + lineW) / 2 > fullPx - with(density) { reserve.roundToPx() }
+                        }
                     }
                 }
-            }
-            val laid = remember(text, narrow, style) {
-                measurer.measure(
-                    AnnotatedString(text),
-                    style = style,
-                    constraints = Constraints(maxWidth = narrowPx),
-                )
-            }
-            // 只有「喇叭区间内刚好排完几行、后面还有文字」时才拆两段
-            val splitAt = remember(laid, narrow, density) {
-                var k = 0
-                while (k < laid.lineCount && with(density) { laid.getLineBottom(k).toDp() } <= icon + gapY) {
-                    k++
+            val laid =
+                remember(text, narrow, style) {
+                    measurer.measure(
+                        AnnotatedString(text),
+                        style = style,
+                        constraints = Constraints(maxWidth = narrowPx),
+                    )
                 }
-                if (k <= 0 || k >= laid.lineCount) -1 else laid.getLineStart(k)
-            }
+            // 只有「喇叭区间内刚好排完几行、后面还有文字」时才拆两段
+            val splitAt =
+                remember(laid, narrow, density) {
+                    var k = 0
+                    while (k < laid.lineCount && with(density) { laid.getLineBottom(k).toDp() } <= icon + gapY) {
+                        k++
+                    }
+                    if (k <= 0 || k >= laid.lineCount) -1 else laid.getLineStart(k)
+                }
             val head = if (splitAt > 0) text.substring(0, splitAt).trimEnd() else text
             val tail = if (splitAt > 0) text.substring(splitAt).trimStart() else ""
             if (!collides) {
@@ -2984,9 +3033,7 @@ private fun AroundSpeakerText(
  * 和喇叭毫无咬合，已被否决。这里只负责把内容整幅居中铺开。
  */
 @Composable
-private fun QuizPane(
-    content: @Composable ColumnScope.() -> Unit,
-) {
+private fun QuizPane(content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -3074,7 +3121,7 @@ private fun SpellBoxes(
                                 )
                             }
                         }
-                                        Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
+                        Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                             chunk.indices.forEach { j ->
                                 val i = start + j
@@ -3332,12 +3379,5 @@ private suspend fun buildQuizSummary(
     )
 }
 
-
-
 /** 复读时长估算：内置音频约 0.6~1.2s，按字符数给一个够用的窗口，读完再起倒计时 */
 private fun estimateSpeechMs(text: String): Long = (520L + text.length * 78L).coerceIn(600L, 3000L)
-
-
-
-
-

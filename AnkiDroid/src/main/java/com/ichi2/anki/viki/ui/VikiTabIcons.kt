@@ -28,7 +28,10 @@ internal class TabPath(
     val evenOdd: Boolean = false,
 )
 
-internal fun tabGlyph(name: String, paths: List<TabPath>): ImageVector {
+internal fun tabGlyph(
+    name: String,
+    paths: List<TabPath>,
+): ImageVector {
     val builder =
         ImageVector.Builder(
             name = name,
@@ -150,4 +153,3 @@ object VikiTabIcons {
         )
     }
 }
-

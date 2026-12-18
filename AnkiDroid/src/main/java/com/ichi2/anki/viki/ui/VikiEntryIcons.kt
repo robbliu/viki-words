@@ -115,5 +115,4 @@ object VikiEntryIcons {
             detail = tabGlyph("viki_entry_library_detail", listOf(TabPath(BOOK_MARK, filled = true))),
         )
     }
-
 }

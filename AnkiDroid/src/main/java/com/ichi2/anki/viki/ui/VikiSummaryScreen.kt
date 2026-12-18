@@ -11,8 +11,8 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -84,7 +84,11 @@ data class SummaryToday(
 )
 
 /** 小测的去向分布：5 天后 / 1 天后 / 明天重考。 */
-data class SummaryDist(val in5: Int, val in1: Int, val tomorrow: Int)
+data class SummaryDist(
+    val in5: Int,
+    val in1: Int,
+    val tomorrow: Int,
+)
 
 data class SummaryData(
     /** 顶部胶囊：完成 1/1 组 / 复习 · 完成 1/1 组 / 随手练一练 · 10 题 */
@@ -140,7 +144,12 @@ object VikiSummary {
      * - type=1 学习中(lrn)：due 是秒时间戳，与当前秒差折算成天；
      * - type=0 新卡 / type=2 复习卡：due 是日号，与 sched.today 相减。
      */
-    private fun dueDaysOf(type: Int, due: Int, today: Int, nowSec: Long): Int =
+    private fun dueDaysOf(
+        type: Int,
+        due: Int,
+        today: Int,
+        nowSec: Long,
+    ): Int =
         if (type == 1) {
             ((due.toLong() - nowSec) / 86400L).coerceAtLeast(0).toInt()
         } else {
@@ -201,19 +210,18 @@ object VikiSummary {
         }.getOrDefault(emptyMap())
 
     /** 用时文案：到分钟；<1 分钟写「不到 1」，不出 0 分钟。 */
-    fun usedText(sec: Int): Pair<String, String> =
-        if (sec < 60) "不到 1" to "分钟" else "${(sec / 60)}" to "分钟"
+    fun usedText(sec: Int): Pair<String, String> = if (sec < 60) "不到 1" to "分钟" else "${(sec / 60)}" to "分钟"
 
     /** 右列第二行：统一句式「M 天后 · 还差 K 次」，毕业单独一句。 */
     fun nextText(w: SummaryWord): String {
         if (w.graduated) return "毕业了 · 照常复习"
-        val when_ =
+        val whenText =
             when {
                 w.dueDays <= 0 -> "今天"
                 w.dueDays == 1 -> "明天"
                 else -> "${w.dueDays} 天后"
             }
-        return if (w.weakLeft > 0) "$when_ · 还差 ${w.weakLeft} 次" else when_
+        return if (w.weakLeft > 0) "$whenText · 还差 ${w.weakLeft} 次" else whenText
     }
 
     fun distOf(words: List<SummaryWord>): SummaryDist {
@@ -250,158 +258,163 @@ fun VikiSummaryScreen(
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
     ) {
-    BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
-    // 2026-12-12 用户要求：中间「这一组的 N 个词」框再收一收，把底部「今天 X/Y 个词」进度条留在第一屏。
-    // 不写死数值，按内容区实际高度取 42%（手机竖屏 758dp → 318dp；平板竖屏 1138dp → 封顶 430dp）。
-    val listMax = (maxHeight * 0.42f).coerceIn(200.dp, 430.dp)
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-    ) {
-        Spacer(Modifier.height(8.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(c.surface)
-                        .border(1.dp, c.outline, CircleShape)
-                        .clickable(onClick = onClose),
-            ) { Text("✕", style = t.t16, color = c.primaryDark) }
-            Spacer(Modifier.width(10.dp))
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(11.dp))
-                    .background(c.surface)
-                    .border(1.dp, c.outline, RoundedCornerShape(11.dp))
-                    .padding(horizontal = 9.dp, vertical = 4.dp),
-            ) { Text(data.pill, style = t.t12, color = c.textSecondary) }
-        }
-
-        // 插画：一颗星 + 一圈浅底，复用现有视觉语言，不新造图形资产
-        Box(
-            modifier = Modifier
-                .padding(top = 10.dp)
-                .fillMaxWidth(),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(76.dp)
-                        .clip(CircleShape)
-                        .background(c.exampleBg),
-            ) { Text("★", style = t.t40, color = c.primary) }
-        }
-        Text(
-            data.title,
-            style = t.t30,
-            color = c.textPrimary,
-            modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
-
-        Row(
-            modifier = Modifier.padding(top = 8.dp, bottom = 8.dp).fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Metric(usedMain, usedUnit, "用时", Modifier.weight(1f))
-            MetricDivider()
-            Metric("${data.correct}", "/${data.asked}", "答对", Modifier.weight(1f))
-            MetricDivider()
-            Metric(data.thirdValue, "", data.thirdLabel, Modifier.weight(1f))
-        }
-
-        VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("这一组的 ${data.words.size} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
-                data.headerRight?.let { Text(it, style = t.t12, color = c.textQuaternary, modifier = Modifier.alignByBaseline()) }
-            }
+        BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            // 2026-12-12 用户要求：中间「这一组的 N 个词」框再收一收，把底部「今天 X/Y 个词」进度条留在第一屏。
+            // 不写死数值，按内容区实际高度取 42%（手机竖屏 758dp → 318dp；平板竖屏 1138dp → 封顶 430dp）。
+            val listMax = (maxHeight * 0.42f).coerceIn(200.dp, 430.dp)
             Column(
-                Modifier
-                    .heightIn(max = listMax)
-                    .verticalScroll(rememberScrollState()),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
             ) {
-                data.words.forEachIndexed { i, w ->
-                    WordRow(w, data.showTyped, data.showChosen)
-                    if (i != data.words.lastIndex) {
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(c.surface)
+                                .border(1.dp, c.outline, CircleShape)
+                                .clickable(onClick = onClose),
+                    ) { Text("✕", style = t.t16, color = c.primaryDark) }
+                    Spacer(Modifier.width(10.dp))
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(11.dp))
+                            .background(c.surface)
+                            .border(1.dp, c.outline, RoundedCornerShape(11.dp))
+                            .padding(horizontal = 9.dp, vertical = 4.dp),
+                    ) { Text(data.pill, style = t.t12, color = c.textSecondary) }
+                }
+
+                // 插画：一颗星 + 一圈浅底，复用现有视觉语言，不新造图形资产
+                Box(
+                    modifier =
+                        Modifier
+                            .padding(top = 10.dp)
+                            .fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(76.dp)
+                                .clip(CircleShape)
+                                .background(c.exampleBg),
+                    ) { Text("★", style = t.t40, color = c.primary) }
+                }
+                Text(
+                    data.title,
+                    style = t.t30,
+                    color = c.textPrimary,
+                    modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+
+                Row(
+                    modifier = Modifier.padding(top = 8.dp, bottom = 8.dp).fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Metric(usedMain, usedUnit, "用时", Modifier.weight(1f))
+                    MetricDivider()
+                    Metric("${data.correct}", "/${data.asked}", "答对", Modifier.weight(1f))
+                    MetricDivider()
+                    Metric(data.thirdValue, "", data.thirdLabel, Modifier.weight(1f))
+                }
+
+                VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("这一组的 ${data.words.size} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
+                        data.headerRight?.let { Text(it, style = t.t12, color = c.textQuaternary, modifier = Modifier.alignByBaseline()) }
+                    }
+                    Column(
+                        Modifier
+                            .heightIn(max = listMax)
+                            .verticalScroll(rememberScrollState()),
+                    ) {
+                        data.words.forEachIndexed { i, w ->
+                            WordRow(w, data.showTyped, data.showChosen)
+                            if (i != data.words.lastIndex) {
+                                Box(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 0.dp)
+                                        .height(1.dp)
+                                        .background(Color(0xFFFBEDE0)),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                data.note?.let {
+                    Text(
+                        it,
+                        style = t.t12,
+                        color = c.textQuaternary,
+                        modifier = Modifier.padding(top = 8.dp, start = 4.dp),
+                    )
+                }
+
+                Spacer(Modifier.height(9.dp))
+
+                data.today?.let { g ->
+                    VikiCard(contentPaddingH = 14.dp, contentPaddingV = 10.dp) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(
+                                "今天 ${g.done} / ${g.total} 个词",
+                                style = t.t135,
+                                color = c.textSecondary,
+                                modifier = Modifier.alignByBaseline(),
+                            )
+                            Text(
+                                "新词 ${g.newDone}/${g.newTarget} · 复习 ${g.revDone}/${g.revTarget}" +
+                                    if (g.left > 0) " · 还差 ${g.left} 个词" else " · 目标已达成",
+                                style = t.t12,
+                                color = c.textQuaternary,
+                                modifier = Modifier.alignByBaseline(),
+                            )
+                        }
                         Box(
                             Modifier
+                                .padding(top = 6.dp)
                                 .fillMaxWidth()
-                                .padding(vertical = 0.dp)
-                                .height(1.dp)
-                                .background(Color(0xFFFBEDE0)),
-                        )
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(c.track),
+                        ) {
+                            Box(
+                                Modifier
+                                    .fillMaxWidth(
+                                        if (g.total > 0) (g.done.toFloat() / g.total).coerceIn(0f, 1f) else 0f,
+                                    ).height(8.dp)
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Brush.horizontalGradient(listOf(c.primaryLight, c.primary))),
+                            )
+                        }
+                    }
+                }
+
+                data.dist?.let { d ->
+                    VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
+                        Text("这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
+                        Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            DistBox("${d.in5} 个词", "2~5 天内再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
+                            DistBox("${d.in1} 个词", "今天或明天", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
+                            DistBox("${d.tomorrow} 个词", "明天重考", c.coralBg, c.coralBorder, c.coral, Modifier.weight(1f))
+                        }
                     }
                 }
             }
         }
-
-        data.note?.let {
-            Text(
-                it,
-                style = t.t12,
-                color = c.textQuaternary,
-                modifier = Modifier.padding(top = 8.dp, start = 4.dp),
-            )
-        }
-
-        Spacer(Modifier.height(9.dp))
-
-        data.today?.let { g ->
-            VikiCard(contentPaddingH = 14.dp, contentPaddingV = 10.dp) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("今天 ${g.done} / ${g.total} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
-                    Text(
-                        "新词 ${g.newDone}/${g.newTarget} · 复习 ${g.revDone}/${g.revTarget}" +
-                            if (g.left > 0) " · 还差 ${g.left} 个词" else " · 目标已达成",
-                        style = t.t12,
-                        color = c.textQuaternary,
-                        modifier = Modifier.alignByBaseline(),
-                    )
-                }
-                Box(
-                    Modifier
-                        .padding(top = 6.dp)
-                        .fillMaxWidth()
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(c.track),
-                ) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth(
-                                if (g.total > 0) (g.done.toFloat() / g.total).coerceIn(0f, 1f) else 0f,
-                            ).height(8.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(Brush.horizontalGradient(listOf(c.primaryLight, c.primary))),
-                    )
-                }
-            }
-        }
-
-        data.dist?.let { d ->
-            VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
-                Text("这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
-                Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DistBox("${d.in5} 个词", "2~5 天内再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
-                    DistBox("${d.in1} 个词", "今天或明天", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
-                    DistBox("${d.tomorrow} 个词", "明天重考", c.coralBg, c.coralBorder, c.coral, Modifier.weight(1f))
-                }
-            }
-        }
-
-    }
-    }
 
         // 2026-12-09 批 3 补：结算页不再「主按钮全宽 + 次按钮全宽（或两枚次按钮并排）」地堆叠，
         // 统一换成错题本 / 我的词本同款 VikiPracticeActionBar：两枚同高 76、间距 12、主位 1.15。
@@ -578,6 +591,9 @@ private fun LevelBadge(w: SummaryWord) {
     ) { Text(label, style = t.t12, color = fg) }
 }
 
-private data class Quad(val a: String, val b: Color, val c: Color, val d: Color)
-
-
+private data class Quad(
+    val a: String,
+    val b: Color,
+    val c: Color,
+    val d: Color,
+)

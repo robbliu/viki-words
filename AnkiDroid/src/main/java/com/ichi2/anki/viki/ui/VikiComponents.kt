@@ -15,11 +15,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -35,6 +34,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -49,28 +49,28 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -698,12 +698,14 @@ fun VikiSectionTitle(
     val c = MaterialTheme.vikiColors
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.vikiType.t20, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
-        if (trailing != null) Text(
-            trailing,
-            style = MaterialTheme.vikiType.t135,
-            color = c.textTertiary,
-            modifier = Modifier.alignByBaseline()
-        )
+        if (trailing != null) {
+            Text(
+                trailing,
+                style = MaterialTheme.vikiType.t135,
+                color = c.textTertiary,
+                modifier = Modifier.alignByBaseline(),
+            )
+        }
     }
 }
 
@@ -832,7 +834,8 @@ fun VikiGlyphIcon(
     }
 }
 
-/** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */@Composable
+/** 底部导航（§6.8）：高 76、白底 + 上边线、4 项均分、图标 26 + 字 15。 */
+@Composable
 fun VikiBottomBar(
     selected: VikiTab,
     onSelect: (VikiTab) -> Unit,
@@ -1681,8 +1684,7 @@ fun VikiWeekBars(
                                     today -> Brush.verticalGradient(listOf(Color(0xFFFF9558), c.primary))
                                     else -> Brush.verticalGradient(listOf(c.primarySoft, c.primarySoft))
                                 },
-                            )
-                            .then(
+                            ).then(
                                 when {
                                     m <= 0 -> Modifier
                                     today -> Modifier.border(1.2.dp, c.primaryDark, RoundedCornerShape(9.dp))
@@ -1781,8 +1783,7 @@ internal fun meaningZh(
         senses
             .map { s ->
                 listOf(posCn(s.pos), s.cn.trim()).filter { it.isNotBlank() }.joinToString(" ")
-            }
-            .filter { it.isNotBlank() }
+            }.filter { it.isNotBlank() }
     return parts.joinToString("；").ifBlank { cnOnly(cn) }
 }
 
@@ -2312,7 +2313,11 @@ internal fun VikiCountdownButton(
     val d = MaterialTheme.vikiDimens
     val shape = RoundedCornerShape(99.dp)
     val frac = (remainingMs.toFloat() / NEXT_COUNTDOWN_MS).coerceIn(0f, 1f)
-    val secs = kotlin.math.ceil(remainingMs / 1000f).toInt().coerceAtLeast(1)
+    val secs =
+        kotlin.math
+            .ceil(remainingMs / 1000f)
+            .toInt()
+            .coerceAtLeast(1)
     val interaction = remember { MutableInteractionSource() }
     Box(modifier.fillMaxWidth()) {
         Box(
@@ -2414,4 +2419,3 @@ internal fun VikiAutoJudgeHint(
         )
     }
 }
-

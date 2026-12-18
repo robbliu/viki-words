@@ -37,7 +37,7 @@ private fun VikiThemeSample() {
             Text(
                 text = "Say hello to your teacher.",
                 style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal),
-                color = colors.textSecondary
+                color = colors.textSecondary,
             )
             Text(text = "跟老师问好。", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
         }

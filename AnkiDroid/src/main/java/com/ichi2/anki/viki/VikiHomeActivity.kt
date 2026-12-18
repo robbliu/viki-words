@@ -482,6 +482,7 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     // ---- 来源记忆（只一层）-----------------------------------------------
+
     /** 首页自己进来的：退出就回首页/当前 tab，不退回任何临时页 */
     private fun clearOrigin() {
         backToWeak.value = false

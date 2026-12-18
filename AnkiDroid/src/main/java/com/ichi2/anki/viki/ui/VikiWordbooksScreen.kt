@@ -21,8 +21,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -79,7 +79,11 @@ private const val WB_SEL_PREFS = "viki_wordbook_prefs"
 private fun selKey(bookId: String) = "sel_$bookId"
 
 /** 返回 null 表示这本词本从没手动改过选择，调用方应按「默认全选」处理 */
-private fun loadSelection(ctx: Context, bookId: String, words: List<String>): Set<String>? {
+private fun loadSelection(
+    ctx: Context,
+    bookId: String,
+    words: List<String>,
+): Set<String>? {
     val p = ctx.getSharedPreferences(WB_SEL_PREFS, Context.MODE_PRIVATE)
     if (!p.contains(selKey(bookId))) return null
     val saved = p.getStringSet(selKey(bookId), emptySet()).orEmpty()
@@ -87,8 +91,14 @@ private fun loadSelection(ctx: Context, bookId: String, words: List<String>): Se
     return words.filter { it in saved }.toSet()
 }
 
-private fun saveSelection(ctx: Context, bookId: String, words: List<String>, selected: Set<String>) {
-    ctx.getSharedPreferences(WB_SEL_PREFS, Context.MODE_PRIVATE)
+private fun saveSelection(
+    ctx: Context,
+    bookId: String,
+    words: List<String>,
+    selected: Set<String>,
+) {
+    ctx
+        .getSharedPreferences(WB_SEL_PREFS, Context.MODE_PRIVATE)
         .edit()
         .putStringSet(selKey(bookId), words.filter { it in selected }.toSet())
         .apply()

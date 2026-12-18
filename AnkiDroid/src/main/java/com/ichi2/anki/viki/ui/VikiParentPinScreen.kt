@@ -169,9 +169,7 @@ private fun PinKey(
  * @param forceVerifyAfterSet 只是用来区分入口，当前都回 hub
  */
 @Composable
-fun VikiParentPinScreen(
-    onBack: () -> Unit,
-) {
+fun VikiParentPinScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -226,20 +224,28 @@ fun VikiParentPinScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                             VikiSecondaryButton(
                                 "4 位",
-                                onClick = { pending = ""; length = 4; restart(PinStep.SET_NEW) },
-                                modifier = Modifier.weight(1f)
+                                onClick = {
+                                    pending = ""
+                                    length = 4
+                                    restart(PinStep.SET_NEW)
+                                },
+                                modifier = Modifier.weight(1f),
                             )
                             VikiSecondaryButton(
                                 "6 位",
-                                onClick = { pending = ""; length = 6; restart(PinStep.SET_NEW) },
-                                modifier = Modifier.weight(1f)
+                                onClick = {
+                                    pending = ""
+                                    length = 6
+                                    restart(PinStep.SET_NEW)
+                                },
+                                modifier = Modifier.weight(1f),
                             )
                         }
                     }
                 }
 
                 PinStep.SET_NEW -> {
-                    SectionCard("设置 ${length} 位数字密码", "输满 ${length} 位自动提交，下一屏再输一遍核对。") {
+                    SectionCard("设置 $length 位数字密码", "输满 $length 位自动提交，下一屏再输一遍核对。") {
                         VikiPinPad(length) { pin ->
                             pending = pin
                             restart(PinStep.SET_NEW_AGAIN)
@@ -271,7 +277,7 @@ fun VikiParentPinScreen(
                             onPick = { i, v -> picks = picks.toMutableList().also { it[i] = v } },
                             onAnswer = { i, v ->
                                 answers = answers.toMutableList().also { it[i] = v }
-                            }
+                            },
                         )
                         error?.let { ErrorLine(it) }
                         Spacer(Modifier.height(8.dp))
@@ -322,7 +328,7 @@ fun VikiParentPinScreen(
                 }
 
                 PinStep.CHANGE_NEW -> {
-                    SectionCard("设置新密码", "还是 ${length} 位数字，下一屏再输一遍核对。") {
+                    SectionCard("设置新密码", "还是 $length 位数字，下一屏再输一遍核对。") {
                         VikiPinPad(length) { pin ->
                             pending = pin
                             restart(PinStep.CHANGE_NEW_AGAIN)
@@ -381,7 +387,7 @@ fun VikiParentPinScreen(
                 }
 
                 PinStep.RECOVER_NEW -> {
-                    SectionCard("设置新密码", "还是 ${length} 位数字，下一屏再输一遍核对。") {
+                    SectionCard("设置新密码", "还是 $length 位数字，下一屏再输一遍核对。") {
                         VikiPinPad(length) { pin ->
                             pending = pin
                             restart(PinStep.RECOVER_NEW_AGAIN)

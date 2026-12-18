@@ -77,7 +77,6 @@ import com.ichi2.anki.viki.RemainingInfo
 import com.ichi2.anki.viki.StudyFilter
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiMastery
-import com.ichi2.anki.viki.VikiPlan
 import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
@@ -808,9 +807,8 @@ fun VikiStudyScreen(
     }
 }
 
-/** 结算页数据：把学习组的结果装成 SummaryData（档位 / 到期 / 错题本余次交给 VikiSummary.enrich） */
-@Suppress("UNUSED_PARAMETER")
 /** 结算页按钮去向（与 SummaryData 文案配套，行为由枚举决定，不按文案反推） */
+@Suppress("UNUSED_PARAMETER")
 private enum class SummaryNav {
     ContinueCore,
     ContinueCont,
@@ -818,6 +816,7 @@ private enum class SummaryNav {
     Exit,
 }
 
+/** 结算页数据：把学习组的结果装成 SummaryData（档位 / 到期 / 错题本余次交给 VikiSummary.enrich） */
 private data class SummaryOutcome(
     val data: SummaryData,
     val primaryNav: SummaryNav,

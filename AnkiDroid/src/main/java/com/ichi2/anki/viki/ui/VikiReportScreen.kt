@@ -278,7 +278,7 @@ private fun WeekReportCard(
                     "最近 7 天",
                     style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = c.textPrimary,
-                    modifier = Modifier.weight(1f).alignByBaseline()
+                    modifier = Modifier.weight(1f).alignByBaseline(),
                 )
                 Text(
                     "共 ${week.sum()} 分钟",
@@ -339,7 +339,7 @@ private fun DayPill(
     Row(
         Modifier
             // 2026-12-09 批 2：日期胶囊 44 → 56dp，两个箭头各自的点击区也放到 56dp
-            //（原来 32dp 靠 Compose 的 48dp 最小触控兜底，仍是规范外的 48）
+            // （原来 32dp 靠 Compose 的 48dp 最小触控兜底，仍是规范外的 48）
             .height(56.dp)
             .clip(RoundedCornerShape(99.dp))
             .background(c.surface)
@@ -415,5 +415,3 @@ private fun BandCell(
         Text(value, style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold), color = valueColor, maxLines = 1)
     }
 }
-
-
