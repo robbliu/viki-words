@@ -651,6 +651,11 @@ class VikiHomeActivity : AnkiActivity() {
     private fun openSettings() {
         // 设置页是自己的 Activity（VikiSettingsActivity），不经过 Anki 的 PreferencesActivity 外壳
         startActivity(Intent(this, VikiSettingsActivity::class.java))
+        // Android 13 及以下：设置页进入不播转场动画，与其它底部 tab 一致
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
     }
 
     /** 逐个导入 SAF 选中的 apkg，结束后刷新词书页进度并提示结果。 */

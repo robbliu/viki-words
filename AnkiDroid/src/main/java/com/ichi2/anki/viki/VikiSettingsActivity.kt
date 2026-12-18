@@ -4,6 +4,7 @@ package com.ichi2.anki.viki
 
 import android.content.Intent
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -56,6 +57,11 @@ class VikiSettingsActivity : AnkiActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 底部 tab 切到设置页不播转场动画，与其它 tab 的瞬时切换保持一致
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        }
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
             when (Prefs.appTheme) {
@@ -254,6 +260,15 @@ class VikiSettingsActivity : AnkiActivity() {
             },
         )
         finish()
+    }
+
+    override fun finish() {
+        super.finish()
+        // Android 13 及以下：进出设置页都不播转场动画，与其它底部 tab 一致
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
     }
 
     /** 两条入口：手机固定文件夹（无需选文件）或系统文件选择器（可跨目录多选）。 */
