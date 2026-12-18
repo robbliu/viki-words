@@ -185,7 +185,8 @@ fun VikiLibraryScreen(
                                 VikiCard(
                                     modifier = Modifier.weight(1f),
                                     tone = VikiTone.Blue,
-                                    contentPaddingH = 14.dp,
+                                    // 10dp：给右侧 48dp「换一本」触控盒留足横向空间，触控盒不再溢出内层点击区（#117）
+                                    contentPaddingH = 10.dp,
                                     contentPaddingV = 4.dp,
                                 ) {
                                     // v15-books：这张卡没有右侧 ›（设计稿卡片本身就是入口），点卡进词本详情
@@ -201,9 +202,9 @@ fun VikiLibraryScreen(
                                                     onOpenWordbook()
                                                 },
                                     ) {
-                                        VikiGlyphIcon(VikiEntryIcons.library, VikiTone.Blue, size = 40.dp)
+                                        VikiGlyphIcon(VikiEntryIcons.library, VikiTone.Blue, size = 36.dp)
                                         Column(
-                                            Modifier.weight(1f).padding(start = 8.dp),
+                                            Modifier.weight(1f).padding(start = 4.dp),
                                             verticalArrangement = Arrangement.spacedBy(1.5.dp),
                                         ) {
                                             Text(
@@ -230,7 +231,8 @@ fun VikiLibraryScreen(
                                         if (wordbooks.size > 1) {
                                             Box(
                                                 Modifier
-                                                    .size(24.dp)
+                                                    // 48dp 实占布局：触控盒落在卡片内层点击区内，不回溢到卡框外
+                                                    .size(48.dp)
                                                     .clip(CircleShape)
                                                     .clickable { pickerOpen = true },
                                                 contentAlignment = Alignment.Center,

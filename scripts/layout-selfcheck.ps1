@@ -92,20 +92,11 @@ function Get-UiNodes {
     $doc = New-Object System.Xml.XmlDocument
     $doc.Load($tmp)
     $nodes = @()
-    # 按 XML 层级递归记录 ParentId：判「控件是否越出真实父容器」必须沿真实祖先链走，
-    # 只按几何位置找最小外框会把底部导航投影这类「兄弟覆盖层」误当成容器（2026-12-18 #117）。
-    $script:nextNodeId = 0
-    $stack = New-Object System.Collections.Generic.Stack[object]
-    foreach ($c in $doc.DocumentElement.ChildNodes) { if ($c.Name -eq "node") { $stack.Push(@($c, -1)) } }
-    while ($stack.Count -gt 0) {
-        $top = $stack.Pop(); $n = $top[0]; $parentId = $top[1]
-        $id = -1
+    foreach ($n in $doc.SelectNodes("//node")) {
         $b = $n.bounds
-        if ($b -and $b -match "\[(\-?\d+),(\-?\d+)\]\[(\-?\d+),(\-?\d+)\]") {
-            $id = $script:nextNodeId; $script:nextNodeId++
+        if (-not $b) { continue }
+        if ($b -match "\[(\-?\d+),(\-?\d+)\]\[(\-?\d+),(\-?\d+)\]") {
             $nodes += [pscustomobject]@{
-                Id       = $id
-                ParentId = $parentId
                 Text     = [string]$n.text
                 Desc     = [string]$n.'content-desc'
                 Cls      = [string]$n.class
@@ -115,7 +106,6 @@ function Get-UiNodes {
                 X2       = [int]$Matches[3]; Y2 = [int]$Matches[4]
             }
         }
-        foreach ($c in $n.ChildNodes) { if ($c.Name -eq "node") { $stack.Push(@($c, $id)) } }
     }
     if (-not $KeepXml) { Remove-Item $tmp -ErrorAction SilentlyContinue }
     return $nodes
@@ -137,7 +127,6 @@ function Test-Page {
     }
     $script:pageCount++
     $clickables = @($nodes | Where-Object { $_.Clickable -and ($_.X2 - $_.X1) -gt 0 -and ($_.Y2 - $_.Y1) -gt 0 })
-    $byId = @{}; foreach ($n in $nodes) { $byId[$n.Id] = $n }
     # 滚动容器（LazyColumn / RecyclerView）的底边才是「列表可视区」的真正边界；
     # 底部动作条会被算进屏幕底边之内，只看 screenH 会把「被列表裁掉一半的卡片」误报成触控缺陷。
     $scrollers = @($nodes | Where-Object { $_.Scrollable -and ($_.Y2 - $_.Y1) -gt 0 })
@@ -230,24 +219,7 @@ function Test-Page {
                     $lb2 = if ($big.Text) { $big.Text } elseif ($big.Desc) { "[$($big.Desc)]" } else { $big.Cls.Split(".")[-1] }
                     $side = if ($worst -eq $outB) { "下边" } elseif ($worst -eq $outT) { "上边" } elseif ($worst -eq $outR) { "右边" } else { "左边" }
                     $dpOver = Dp $worst
-                    # 若「大点击区」只是卡片里层的整行点击区、外面还有一圈略大的非可点卡片底板，
-                    # 且小按钮完全落在那块真实底板内，则触控盒没有越出父卡（#117：我的词本 ▾）。
-                    $bigArea = ($big.X2 - $big.X1) * ($big.Y2 - $big.Y1)
-                    $insideRealCard = $false
-                    $aid = $small.ParentId
-                    while ($aid -ge 0) {
-                        $anc = $byId[$aid]; if (-not $anc) { break }
-                        $aarea = ($anc.X2 - $anc.X1) * ($anc.Y2 - $anc.Y1)
-                        if (-not $anc.Clickable -and $aarea -le $bigArea * 2.2 -and
-                            $anc.X1 -le $small.X1 + $tol -and $anc.Y1 -le $small.Y1 + $tol -and
-                            $anc.X2 -ge $small.X2 - $tol -and $anc.Y2 -ge $small.Y2 - $tol) {
-                            $insideRealCard = $true; break
-                        }
-                        $aid = $anc.ParentId
-                    }
-                    if (-not $insideRealCard) {
-                        Add-Finding $PageName "L1" ("「{0}」触控盒溢出「{1}」卡框 {2} {3}dp" -f $ls, $lb2, $side, $dpOver) "悬浮/覆盖式触控必须落在父卡内（§6.11-5）：盒不占布局高度，卡就会被压到装不下它" ""
-                    }
+                    Add-Finding $PageName "L1" ("「{0}」触控盒溢出「{1}」卡框 {2} {3}dp" -f $ls, $lb2, $side, $dpOver) "悬浮/覆盖式触控必须落在父卡内（§6.11-5）：盒不占布局高度，卡就会被压到装不下它" ""
                 }
                 continue
             }
@@ -265,18 +237,19 @@ function Test-Page {
     #    （小测题面右上角喇叭、词表行尾星标都属于这类）。判定与第 4 步同口径：四边超出容器 > 2dp 报 L1。
     foreach ($k in $clickables) {
         $ka = ($k.X2 - $k.X1) * ($k.Y2 - $k.Y1)
-        # 沿 XML 真实祖先链找最近的「非可点底板」容器（面积至少是控件的 1.6 倍）。
-        # 不再按几何位置全表找最小外框：那会把底部导航投影等兄弟覆盖层误当容器（#117）。
-        $best = $null
-        $aid = $k.ParentId
-        while ($aid -ge 0) {
-            $p = $byId[$aid]; if (-not $p) { break }
-            $aid = $p.ParentId
-            if ($p.Clickable) { continue }
+        $best = $null; $bestArea = [double]::MaxValue
+        foreach ($p in $nodes) {
+            if ($p -eq $k) { continue }
+            if (($p.X2 - $p.X1) -lt 1 -or ($p.Y2 - $p.Y1) -lt 1) { continue }
             $pa = ($p.X2 - $p.X1) * ($p.Y2 - $p.Y1)
+            # 底部导航顶部的全宽投影层会压在列表底部控件上，属于兄弟覆盖层而非容器（#117 误报）
+            if ($p.X1 -le 2 -and $p.X2 -ge ($screenW - 2) -and $p.Y1 -ge ($screenH - 320)) { continue }
             if ($pa -lt $ka * 1.6) { continue }
-            $best = $p
-            break
+            $px = [math]::Min($k.X2, $p.X2) - [math]::Max($k.X1, $p.X1)
+            $py = [math]::Min($k.Y2, $p.Y2) - [math]::Max($k.Y1, $p.Y1)
+            if ($px -le 0 -or $py -le 0) { continue }
+            if (($px * $py) / $ka -lt 0.6) { continue }
+            if ($pa -lt $bestArea) { $bestArea = $pa; $best = $p }
         }
         if (-not $best) { continue }
         $tol5 = 6
