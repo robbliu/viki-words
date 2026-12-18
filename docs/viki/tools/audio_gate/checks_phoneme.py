@@ -57,8 +57,23 @@ def _words(root: str):
     return out
 
 
+def _library_words(root: str):
+    """资产词库（App 内置 viki_library.json）同样纳入展示音标审计。"""
+    path = os.path.join(root, "AnkiDroid", "src", "main", "res", "raw", "viki_library.json")
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return []
+    out = []
+    for e in data.get("entries") or []:
+        if isinstance(e, dict):
+            out.append(("viki_library", e))
+    return out
+
+
 def run(root: str) -> dict:
     words = _words(root)
+    words += _library_words(root)
     fails, warns, risk = [], [], []
 
     # 1) 音素字符审计（展示字段 → warn）
@@ -68,7 +83,7 @@ def run(root: str) -> dict:
             bad = [c for c in FORBIDDEN if c in v]
             if bad:
                 warns.append({
-                    "kind": "ipa_forbidden_char", "book": code, "word": w.get("word"),
+                    "kind": "ipa_forbidden_char", "book": code, "word": w.get("word") or w.get("w"),
                     "field": fld, "value": v,
                     "chars": {c: FORBIDDEN[c] for c in bad},
                 })
