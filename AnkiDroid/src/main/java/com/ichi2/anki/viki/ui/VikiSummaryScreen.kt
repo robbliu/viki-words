@@ -153,13 +153,33 @@ object VikiSummary {
             if (words.isEmpty()) return@runCatching emptyMap()
             withCol {
                 val out = HashMap<String, Pair<Int, Int>>()
+                val crt =
+                    db.query("select crt from col").use { cur ->
+                        if (cur.moveToFirst()) cur.getLong(0) else 0L
+                    }
                 for (w in words) {
+                    // 逐卡比较：lrn 的 due 是秒时间戳、复习/新卡是自 crt 起的天号，必须归一到同一时间轴再取最早，
+                    // 不能把两套 due 直接 min（否则返回的 type 与最小值可能不是同一张卡）。
                     db
                         .query(
-                            "select type, min(c.due) from notes n join cards c on c.nid = n.id where n.flds like ?",
+                            "select c.type, c.due from notes n join cards c on c.nid = n.id where n.flds like ?",
                             arrayOf("$w\u001f%"),
                         ).use { cur ->
-                            if (cur.moveToNext() && !cur.isNull(1)) out[w.lowercase()] = cur.getInt(0) to cur.getInt(1)
+                            var bestType = -1
+                            var bestDue = 0
+                            var bestAt = Long.MAX_VALUE
+                            while (cur.moveToNext()) {
+                                if (cur.isNull(0) || cur.isNull(1)) continue
+                                val type = cur.getInt(0)
+                                val due = cur.getInt(1)
+                                val at = if (type == 1) due.toLong() else crt + due.toLong() * 86400L
+                                if (at < bestAt) {
+                                    bestAt = at
+                                    bestType = type
+                                    bestDue = due
+                                }
+                            }
+                            if (bestType >= 0) out[w.lowercase()] = bestType to bestDue
                         }
                 }
                 out

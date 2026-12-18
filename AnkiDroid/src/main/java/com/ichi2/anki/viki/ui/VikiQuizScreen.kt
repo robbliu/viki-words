@@ -2037,6 +2037,15 @@ internal fun QuizRunner(
     var revealed by remember(attemptKey) { mutableStateOf(false) }
     val shake = remember(attemptKey) { Animatable(0f) }
     var spelled by remember(attemptKey) { mutableStateOf("") }
+    // 切题输入锁：上一题底部的倒计时/下一题按钮和新题键盘在同一位置，
+    // 连点/收手慢的半拍会落到新题首键（2026-12-17 pizza→pork 首格残留 b）。
+    // 每题出现后 300ms 内不接收键盘输入，避免跨题误触。
+    var inputReady by remember(attemptKey) { mutableStateOf(false) }
+    LaunchedEffect(attemptKey) {
+        inputReady = false
+        delay(300)
+        inputReady = true
+    }
     // 填写类：填满后再等 300ms 才落判，给手滑留一个回神窗口
     var judged by remember(attemptKey) { mutableStateOf(false) }
     // 乱序拼词：已点选的字母块下标（按点选顺序）；音节拼词复用同一个
@@ -2788,12 +2797,14 @@ internal fun QuizRunner(
                 // （2026-12-10 用户定：音节块会把键盘顶下去，手指要重新找位置）
                 if (!judged && (mode == QuizMode.SPELL || mode == QuizMode.DICTATION)) {
                     VikiKeyboard(
-                        enabled = true,
+                        enabled = inputReady,
                         onKey = { key ->
-                            val next = spelled + key
-                            if (next.length <= spellTypedTarget.length) spelled = next
+                            if (inputReady) {
+                                val next = spelled + key
+                                if (next.length <= spellTypedTarget.length) spelled = next
+                            }
                         },
-                        onBackspace = { spelled = spelled.dropLast(1) },
+                        onBackspace = { if (inputReady) spelled = spelled.dropLast(1) },
                         speaker = speaker,
                         compact = shortLand,
                     )
