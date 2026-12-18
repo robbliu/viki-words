@@ -124,7 +124,8 @@ fun VikiReportScreen(
                                 )
                                 // 说明的是日期胶囊的作用范围，所以贴在这张卡里，不再挂在页头
                                 Text(
-                                    "可看最近 14 天（含今天）",
+                                    // v3.0：学习日切换说明直接写在卡头，避免凌晨「今天·昨天日期」被误读为 Bug
+                                    "可看最近 14 天 · 每天 04:00 切换学习日",
                                     style = MaterialTheme.vikiType.t12,
                                     color = c.textQuaternary,
                                     modifier = Modifier.padding(top = 2.dp),
@@ -134,7 +135,7 @@ fun VikiReportScreen(
                         }
                         VikiHairLine(Modifier.padding(top = 12.dp, bottom = 12.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            VikiRing(progress = accuracy, size = 146.dp, stroke = 15.dp) {
+                            VikiRing(progress = accuracy, size = 140.dp, stroke = 10.dp) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     // 2026-12-10 用户指出「%」与数字底部没对齐：改成按基线对齐
                                     // （alignByBaseline 只对基线，不再受两侧字号行高上下留白影响）
@@ -158,9 +159,10 @@ fun VikiReportScreen(
                             Column(Modifier.weight(1f).padding(start = 19.dp)) {
                                 ReportMetric("学习时长", "$minutes", " 分钟", c.textPrimary)
                                 VikiHairLine(Modifier.padding(vertical = 4.dp))
-                                ReportMetric("新学单词", "$newWords", " 个词", c.green)
+                                // v3.0：指标数字统一用主墨色，颜色只留给图标/进度等真正表达语义的位置
+                                ReportMetric("新学单词", "$newWords", " 个词", c.textPrimary)
                                 VikiHairLine(Modifier.padding(vertical = 4.dp))
-                                ReportMetric("复习单词", "$revWords", " 个词", c.yellow)
+                                ReportMetric("复习单词", "$revWords", " 个词", c.textPrimary)
                             }
                         }
                         // 新词「认出 / 会写」：掌握档口径，只对「今天」有意义（往前翻的日子没有当日档位快照）
@@ -178,9 +180,9 @@ fun VikiReportScreen(
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             BandCell("学了 $groups 组", "答了 $answered 题", c.textPrimary, Modifier.weight(1f))
                             BandCell("平均每题", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
-                            BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个词", c.coral, Modifier.weight(1f))
+                            BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个词", c.textSecondary, Modifier.weight(1f))
                             // 2026-12-08：原「新点亮 N 枚」是终身累计、与日期无关，改为当日「答对 N 个词」
-                            BandCell("答对", "$correct 个词", c.green, Modifier.weight(1f))
+                            BandCell("答对", "$correct 个词", c.textPrimary, Modifier.weight(1f))
                         }
                     }
                 }

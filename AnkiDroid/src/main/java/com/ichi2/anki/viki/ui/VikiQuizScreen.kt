@@ -2287,7 +2287,7 @@ internal fun QuizRunner(
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(paneScroll),
-                verticalArrangement = Arrangement.spacedBy(if (shortLand) 8.dp else dims.cardGap),
+                verticalArrangement = Arrangement.spacedBy(if (shortLand) 8.dp else dims.cardGap, Alignment.CenterVertically),
             ) {
                 if (hint.isNotBlank()) {
                     Text(

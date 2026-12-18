@@ -165,28 +165,18 @@ fun VikiCard(
     val shape = RoundedCornerShape(corner)
     val fill = fillOverride ?: if (tone == VikiTone.Neutral) c.surface else tone.bg()
     val border = borderOverride ?: if (selected) c.outlineStrong else tone.line()
-    val hard = if (selected) Color(0xFFFBC49B) else c.shadowHard
+    // v3.0 轻质感卡片：1dp 低对比描边 + 柔和环境阴影，去掉实色「厚纸片」近层。
+    val bw = if (selected) 1.4.dp else (if (tone == VikiTone.Neutral && borderOverride == null) 0.8.dp else d.border)
     Box(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(bottom = d.shadowOffset),
+        modifier = modifier.fillMaxWidth(),
     ) {
-        // 近层「厚纸片」
-        Box(
-            Modifier
-                .matchParentSize()
-                .offset(y = d.shadowOffset)
-                .clip(shape)
-                .background(hard),
-        )
         Box(
             Modifier
                 .fillMaxWidth()
-                .shadow(10.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+                .shadow(5.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
                 .clip(shape)
                 .background(fill)
-                .border(BorderStroke(d.border, border), shape)
+                .then(if (bw > 0.dp) Modifier.border(BorderStroke(bw, border), shape) else Modifier)
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
                 .padding(horizontal = contentPaddingH, vertical = contentPaddingV),
         ) {
@@ -215,22 +205,21 @@ fun VikiPrimaryButton(
     val shape = RoundedCornerShape(99.dp)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val sink = if (pressed && enabled) 3.dp else 0.dp
-    val depth = (if (pressed) 2.5.dp else 5.5.dp)
-    Box(modifier.fillMaxWidth()) {
-        Box(
-            Modifier
-                .matchParentSize()
-                .offset(y = depth)
-                .clip(shape)
-                .background(if (enabled) c.primaryDark else c.track),
-        )
+    // v3.0：取消 5.5dp 实色鞋底，改 2dp 柔和同色投影 + 按下轻微下沉。
+    val sink = if (pressed && enabled) 1.dp else 0.dp
+    Box(modifier.fillMaxWidth().padding(bottom = 2.dp)) {
         Box(
             Modifier
                 .fillMaxWidth()
                 .height(height)
                 .offset(y = sink)
-                .clip(shape)
+                .shadow(
+                    6.dp,
+                    shape,
+                    clip = false,
+                    ambientColor = c.primaryDark.copy(alpha = 0.28f),
+                    spotColor = c.primaryDark.copy(alpha = 0.28f),
+                ).clip(shape)
                 .background(
                     if (enabled) {
                         Brush.verticalGradient(listOf(c.primaryLight, c.primary))
@@ -279,32 +268,25 @@ fun VikiSecondaryButton(
 ) {
     val c = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
-    Box(modifier.fillMaxWidth()) {
-        Box(
-            Modifier
-                .matchParentSize()
-                .offset(y = 4.dp)
-                .clip(shape)
-                .background(c.shadowHard),
-        )
-        Box(
-            Modifier
+    // v3.0 次按钮：扁平浅底 + 1dp 细边，不再套一层厚纸片硬阴影
+    Box(
+        modifier =
+            modifier
                 .fillMaxWidth()
                 .height(height)
                 .clip(shape)
-                .background(c.surface)
-                .border(BorderStroke(MaterialTheme.vikiDimens.border, c.outline), shape)
+                .background(c.neutralSoft.copy(alpha = 0.55f))
+                .border(BorderStroke(1.dp, c.outline), shape)
                 .clickable(enabled = enabled, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = text,
-                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
-                color = if (enabled) c.textSecondary else c.textQuaternary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
+            color = if (enabled) c.textSecondary else c.textQuaternary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -359,15 +341,6 @@ fun VikiCompactButton(
     val c = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
     Box(modifier.height(MaterialTheme.vikiDimens.compactButtonHeight)) {
-        if (primary) {
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .offset(y = 4.dp)
-                    .clip(shape)
-                    .background(if (enabled) c.primaryDark else c.track),
-            )
-        }
         Box(
             Modifier
                 .fillMaxSize()
@@ -378,9 +351,9 @@ fun VikiCompactButton(
                             listOf(c.primaryLight, c.primary),
                         )
                     } else {
-                        Brush.verticalGradient(listOf(c.surface, c.surface))
+                        Brush.verticalGradient(listOf(c.neutralSoft.copy(alpha = 0.55f), c.neutralSoft.copy(alpha = 0.55f)))
                     },
-                ).border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (primary) Color.Transparent else c.outline), shape)
+                ).border(BorderStroke(1.dp, if (primary) Color.Transparent else c.outline), shape)
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center,
@@ -821,15 +794,23 @@ fun VikiGlyphIcon(
     size: Dp = 40.dp,
 ) {
     val c = MaterialTheme.vikiColors
+    // v3.0 图标统一：所有入口图标统一「淡语义色圆角底托 + 双色三层矢量图标」，
+    // 不再用 100% 高饱和实心方块，和底部导航线性图标的冲突感也一并收敛。
     val fillColor = if (tone == VikiTone.Orange) c.primary else tone.fg()
     val lineColor = if (tone == VikiTone.Orange) c.primaryDark else tone.fgDark()
-    Box(modifier.size(size)) {
-        Icon(glyph.fill, contentDescription = null, tint = fillColor, modifier = Modifier.fillMaxSize())
-        glyph.detail?.let {
-            Icon(it, contentDescription = null, tint = c.surface, modifier = Modifier.fillMaxSize())
-        }
-        glyph.line?.let {
-            Icon(it, contentDescription = null, tint = lineColor, modifier = Modifier.fillMaxSize())
+    val glyphSize = size * 0.62f
+    Box(
+        modifier = modifier.size(size).clip(RoundedCornerShape(12.dp)).background(tone.bg()),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(glyphSize)) {
+            Icon(glyph.fill, contentDescription = null, tint = fillColor, modifier = Modifier.fillMaxSize())
+            glyph.detail?.let {
+                Icon(it, contentDescription = null, tint = c.surface, modifier = Modifier.fillMaxSize())
+            }
+            glyph.line?.let {
+                Icon(it, contentDescription = null, tint = lineColor, modifier = Modifier.fillMaxSize())
+            }
         }
     }
 }
@@ -1074,19 +1055,12 @@ fun VikiDialogCard(
                 contentAlignment = Alignment.Center,
             ) {
                 val w = maxWidth * widthFraction
-                // 近层「厚纸片」：卡片下沿一层米色实色，和全局卡一个手感
-                Box(Modifier.width(w).padding(bottom = d.shadowOffset)) {
-                    Box(
-                        Modifier
-                            .matchParentSize()
-                            .offset(y = d.shadowOffset)
-                            .clip(shape)
-                            .background(c.shadowHard),
-                    )
+                // v3.0：弹层卡片去掉米色厚底，柔和环境阴影 + 1dp 暖灰描边
+                Box(Modifier.width(w)) {
                     Box(
                         Modifier
                             .fillMaxWidth()
-                            .shadow(16.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+                            .shadow(14.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
                             .clip(shape)
                             .background(c.surface)
                             .border(BorderStroke(d.borderThin, c.outline), shape)
@@ -1119,16 +1093,8 @@ fun VikiDialogButton(
 ) {
     val c = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
-    val edge = if (primary) c.primaryDark.copy(alpha = 0.55f) else c.outline
-    Box(Modifier.fillMaxWidth().then(modifier).height(56.dp + 4.5.dp)) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .offset(y = 4.5.dp)
-                .clip(shape)
-                .background(edge),
-        )
+    // v3.0：弹层按钮也去厚底；主按钮橙渐变，次按钮浅暖底细边
+    Box(Modifier.fillMaxWidth().then(modifier).height(56.dp)) {
         Box(
             Modifier
                 .fillMaxWidth()
@@ -1136,13 +1102,11 @@ fun VikiDialogButton(
                 .clip(shape)
                 .background(
                     if (primary) {
-                        Brush.verticalGradient(
-                            listOf(c.primaryLight, c.primary),
-                        )
+                        Brush.verticalGradient(listOf(c.primaryLight, c.primary))
                     } else {
-                        Brush.verticalGradient(listOf(c.surface, c.surface))
+                        Brush.verticalGradient(listOf(c.neutralSoft.copy(alpha = 0.55f), c.neutralSoft.copy(alpha = 0.55f)))
                     },
-                ).then(if (primary) Modifier else Modifier.border(BorderStroke(1.6.dp, c.outlineStrong), shape))
+                ).then(if (primary) Modifier else Modifier.border(BorderStroke(1.dp, c.outline), shape))
                 .clickable(onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -2319,18 +2283,13 @@ internal fun VikiCountdownButton(
             .toInt()
             .coerceAtLeast(1)
     val interaction = remember { MutableInteractionSource() }
-    Box(modifier.fillMaxWidth()) {
-        Box(
-            Modifier
-                .matchParentSize()
-                .offset(y = 5.5.dp)
-                .clip(shape)
-                .background(c.primaryDark),
-        )
+    // v3.0：去厚底；倒计时环改成右侧独立白色圆形徽标（橙环橙字），不再白环压在橙底白字上
+    Box(modifier.fillMaxWidth().padding(bottom = 2.dp)) {
         Box(
             Modifier
                 .fillMaxWidth()
                 .height(d.primaryButtonHeight)
+                .shadow(6.dp, shape, clip = false, ambientColor = c.primaryDark.copy(alpha = 0.28f), spotColor = c.primaryDark.copy(alpha = 0.28f))
                 .clip(shape)
                 .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
                 .clickable(interactionSource = interaction, indication = null, onClick = onClick),
@@ -2344,7 +2303,7 @@ internal fun VikiCountdownButton(
             )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 18.dp),
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
             ) {
                 if (held) {
                     Canvas(Modifier.size(18.dp)) {
@@ -2358,16 +2317,19 @@ internal fun VikiCountdownButton(
                         drawPath(path, Color.White)
                     }
                 } else {
-                    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(46.dp)) {
-                        Canvas(Modifier.size(44.dp)) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.94f)),
+                    ) {
+                        Canvas(Modifier.size(38.dp)) {
                             val stroke = 3.dp.toPx()
                             drawCircle(
-                                Color.White.copy(alpha = 0.35f),
+                                c.primarySoft,
                                 radius = (size.minDimension - stroke) / 2f,
                                 style = Stroke(width = stroke),
                             )
                             drawArc(
-                                color = Color.White,
+                                color = c.primary,
                                 startAngle = -90f,
                                 sweepAngle = 360f * frac,
                                 useCenter = false,
@@ -2376,8 +2338,8 @@ internal fun VikiCountdownButton(
                         }
                         Text(
                             "$secs",
-                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
-                            color = Color.White,
+                            style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
+                            color = c.primaryDark,
                         )
                     }
                 }

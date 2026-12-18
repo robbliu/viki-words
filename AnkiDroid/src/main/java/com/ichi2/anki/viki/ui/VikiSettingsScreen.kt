@@ -1176,6 +1176,7 @@ private fun OptionDialog(
     var selected by remember { mutableStateOf(request.current) }
     val c = MaterialTheme.vikiColors
     // v15-sheet-option：设置项弹层是贴底 sheet，不是居中卡片（居中版只在退出确认那类文字弹层用）
+    // P0-2：选项文字禁止截断——行高自适应、完整换行；「现在用的」不再和正文挤一行，改放在文字列下方
     VikiBottomSheet(onDismissRequest = onDismiss) {
         Text(
             request.title,
@@ -1191,12 +1192,12 @@ private fun OptionDialog(
             )
         }
         Spacer(Modifier.height(14.dp))
-        Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+        Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
             request.values.forEachIndexed { index, value ->
                 val checked = selected == value
                 val rowShape = RoundedCornerShape(16.dp)
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.Top,
                     modifier =
                         Modifier
                             .fillMaxWidth()
@@ -1205,46 +1206,55 @@ private fun OptionDialog(
                             .then(
                                 if (checked) {
                                     Modifier
-                                        .background(c.exampleBg)
-                                        .border(BorderStroke(1.8.dp, c.outlineStrong), rowShape)
+                                        .background(c.highlight)
+                                        .border(BorderStroke(1.4.dp, c.outlineStrong), rowShape)
                                 } else {
                                     Modifier
                                 },
                             ).clickable { selected = value }
                             // 每行左右内缩必须一致：选中/未选中的自绘 radio 要落在同一条竖线上（v15 稿 radio 距行缘 22dp）
-                            .padding(start = 22.dp, end = 14.dp),
+                            .padding(start = 22.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
                 ) {
-                    // 自绘 radio：26 外圈 + 13 内点（M3 默认偏小，v15 是 28/14 的粗环）
+                    // 自绘 radio：26 外圈 + 13 内点；与首行文字对齐
                     Box(
                         Modifier
-                            .size(26.dp)
+                            .padding(top = 2.dp)
+                            .size(24.dp)
                             .clip(RoundedCornerShape(99.dp))
                             .border(
-                                BorderStroke(2.dp, if (checked) c.primary else Color(0xFFE3CDBA)),
+                                BorderStroke(2.dp, if (checked) c.primary else c.outlineStrong),
                                 RoundedCornerShape(99.dp),
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
                         if (checked) {
-                            Box(Modifier.size(13.dp).clip(RoundedCornerShape(99.dp)).background(c.primary))
+                            Box(Modifier.size(12.dp).clip(RoundedCornerShape(99.dp)).background(c.primary))
                         }
                     }
                     Spacer(Modifier.width(14.dp))
-                    Text(
-                        request.labels[index],
-                        style =
-                            MaterialTheme.vikiType.t16.copy(fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold),
-                        color = if (checked) c.primary else c.textPrimary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                    )
-                    if (value == request.current) {
-                        Text("现在用的", style = MaterialTheme.vikiType.t12, color = c.primary)
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            request.labels[index],
+                            style =
+                                MaterialTheme.vikiType.t16.copy(
+                                    fontWeight = if (checked) FontWeight.ExtraBold else FontWeight.Bold,
+                                    lineHeight = 24.sp,
+                                ),
+                            color = if (checked) c.primaryDark else c.textPrimary,
+                            // 完整展示：不设 maxLines / 省略号，长档位说明自动换行
+                        )
+                        if (value == request.current) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "现在用的",
+                                style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.Bold),
+                                color = c.primary,
+                            )
+                        }
                     }
                 }
-                // 选中行自带底与描边，不再压线；其余行之间一条细线
-                if (!checked && index < request.values.lastIndex && request.values[index + 1] != request.current) {
+                // 行间细线（选中行自带底与描边时也保留分隔，避免相邻选项粘在一起）
+                if (index < request.values.lastIndex) {
                     VikiHairLine()
                 }
             }

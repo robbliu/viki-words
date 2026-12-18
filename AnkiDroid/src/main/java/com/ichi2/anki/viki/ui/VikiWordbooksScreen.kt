@@ -402,21 +402,16 @@ fun VikiWordbookDetailScreen(
         VikiPageHeader(
             title = book?.name ?: "词本",
             onBack = onBack,
-            subtitle = "自己收的词，和错题本分开管",
+            subtitle = "共 ${list.size} 个词 · 已选 ${picked.size} 个 · 和错题本分开管",
         )
         Spacer(Modifier.height(dims.cardGap))
 
-        // v15：一排胶囊（已选 / 全不选 / 粘贴导入 / 移出选中）
+        // P0-5：工具条收敛为 3 枚轻量胶囊；已选数量移到副标题，不再放一枚像按钮的「已选」状态胶囊
         Row(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            WbActionPill(
-                text = "已选 ${picked.size} 个词",
-                highlight = true,
-                onClick = { commit(if (allSelected) emptySet() else list.map { it.word }.toSet()) },
-            )
             WbActionPill(
                 text = if (allSelected) "全不选" else "全选",
                 onClick = { commit(if (allSelected) emptySet() else list.map { it.word }.toSet()) },
@@ -439,12 +434,7 @@ fun VikiWordbookDetailScreen(
             )
         }
         Spacer(Modifier.height(10.dp))
-        Text(
-            "粘贴导入：一行一个词，支持「单词 空格 中文」，导入后自动查音标与释义",
-            style = MaterialTheme.vikiType.t135,
-            color = colors.textTertiary,
-            modifier = Modifier.padding(bottom = 12.dp),
-        )
+        // 粘贴说明不再常驻页面（移到「粘贴导入」弹层内），页面只留工具条与列表
 
         if (list.isEmpty()) {
             VikiCard {
@@ -464,46 +454,39 @@ fun VikiWordbookDetailScreen(
         } else {
             // v15：一张大白卡 + 词条细分隔线，底部常驻两个按钮
             val listShape = RoundedCornerShape(dims.cardCorner)
-            Box(Modifier.fillMaxWidth().weight(1f).padding(bottom = dims.shadowOffset)) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .offset(y = dims.shadowOffset)
-                        .clip(listShape)
-                        .background(colors.shadowHard),
-                )
-                Column(
-                    Modifier
-                        .fillMaxSize()
-                        .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
-                        .clip(listShape)
-                        .background(colors.surface)
-                        .border(BorderStroke(dims.border, colors.outline), listShape),
-                ) {
-                    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 18.dp)) {
-                        itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
-                            WordRow(
-                                entry = e,
-                                bookTitle = library?.bookTitle(e.bookCode).orEmpty(),
-                                imported = e.bookCode in importedCodes || library == null,
-                                selected = e.word in selected,
-                                ipa = library?.entryOf(e.word)?.ipa.orEmpty(),
-                                onToggle = {
-                                    commit(if (e.word in selected) selected - e.word else selected + e.word)
-                                },
-                                onRemove = {
-                                    VikiWordbook.removeWord(ctx, bookId, e.word)
-                                    commit(selected - e.word)
-                                    tick++
-                                },
-                            )
-                            if (index != list.lastIndex) {
-                                Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
-                            }
+            // v3.0：去掉厚纸片硬层，改柔和环境阴影 + 1dp 淡描边
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .shadow(5.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                    .clip(listShape)
+                    .background(colors.surface)
+                    .border(BorderStroke(1.dp, colors.outline), listShape),
+            ) {
+                LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 14.dp)) {
+                    itemsIndexed(list, key = { _, it -> it.word }) { index, e ->
+                        WordRow(
+                            entry = e,
+                            bookTitle = library?.bookTitle(e.bookCode).orEmpty(),
+                            imported = e.bookCode in importedCodes || library == null,
+                            selected = e.word in selected,
+                            ipa = library?.entryOf(e.word)?.ipa.orEmpty(),
+                            onToggle = {
+                                commit(if (e.word in selected) selected - e.word else selected + e.word)
+                            },
+                            onRemove = {
+                                VikiWordbook.removeWord(ctx, bookId, e.word)
+                                commit(selected - e.word)
+                                tick++
+                            },
+                        )
+                        if (index != list.lastIndex) {
+                            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline))
                         }
-                        // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
-                        item { Spacer(Modifier.height(26.dp)) }
                     }
+                    // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
+                    item { Spacer(Modifier.height(24.dp)) }
                 }
             }
 
@@ -525,7 +508,7 @@ fun VikiWordbookDetailScreen(
             text = {
                 Column {
                     Text(
-                        "一行一个。只收基础词库里的词，其它的会让你看到是哪几个没导进来。",
+                        "一行一个，支持「单词 空格 中文」；导入后自动查音标与释义。只收基础词库里的词，其它的会让你看到是哪几个没导进来。",
                         style = MaterialTheme.vikiType.t135,
                         color = colors.textSecondary,
                     )
@@ -625,8 +608,8 @@ private fun WordRow(
                 Box(
                     Modifier
                         .align(Alignment.CenterStart)
-                        .width(6.dp)
-                        .fillMaxHeight(0.72f)
+                        .width(4.dp)
+                        .fillMaxHeight(0.64f)
                         .clip(RoundedCornerShape(99.dp))
                         .background(colors.primary),
                 )
@@ -671,13 +654,14 @@ private fun WordRow(
                         modifier =
                             Modifier
                                 .clip(chipShape)
-                                .background(if (imported) Color(0xFFE9F1FC) else colors.yellowBg)
+                                // v3.0：来源词书 chip 改暖中性底，不再用蓝色脱离暖橙体系
+                                .background(colors.neutralSoft)
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                     ) {
                         Text(
                             if (imported) bookTitle else "$bookTitle · 未导入",
                             style = MaterialTheme.vikiType.t12,
-                            color = if (imported) Color(0xFF3F6FA8) else colors.yellowDark,
+                            color = if (imported) colors.textSecondary else colors.yellowDark,
                             maxLines = 1,
                         )
                     }
@@ -725,8 +709,8 @@ private fun WbActionPill(
                 Modifier
                     .height(38.dp)
                     .clip(shape)
-                    .background(if (highlight) Color(0xFFE9F1FC) else colors.surface)
-                    .border(BorderStroke(1.2.dp, if (highlight) Color(0xFFBFD4EE) else colors.outline), shape)
+                    .background(if (highlight) colors.highlight else colors.surface)
+                    .border(BorderStroke(1.dp, if (highlight) colors.outlineStrong else colors.outline), shape)
                     .padding(horizontal = 14.dp),
         ) {
             Text(

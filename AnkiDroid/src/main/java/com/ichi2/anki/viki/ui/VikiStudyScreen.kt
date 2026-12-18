@@ -1193,14 +1193,17 @@ private fun LearnPanelV15(
                     ) {
                         // 外层固定：内容区可滚动，底部提示钉在卡内底部（2026-12-12）
                         Column(Modifier.fillMaxSize()) {
+                            // P0-1：反面内容经常高于可视区。weight(1f) 已经给出精确剩余高度，
+    // 不能再 heightIn(min = maxHeight-40) 把滚动区顶出卡片（会压到 footer 并被裁切）；
+    // 反面用 Top 对齐（Center 在内容超高时会两头被裁且滚不到头），正面仍居中。
                             Column(
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
                                         .weight(1f)
-                                        .heightIn(min = innerMinHeight)
+                                        .then(if (revealed) Modifier else Modifier.heightIn(min = innerMinHeight))
                                         .verticalScroll(scroll),
-                                verticalArrangement = Arrangement.Center,
+                                verticalArrangement = if (revealed) Arrangement.Top else Arrangement.Center,
                                 horizontalAlignment = if (revealed) Alignment.Start else Alignment.CenterHorizontally,
                             ) {
                                 if (!revealed) {
@@ -1312,9 +1315,9 @@ private fun LearnPanelV15(
                                         onSpeakChunk = onSpeakChunk,
                                         compact = shortLand,
                                     )
-                                    Spacer(Modifier.height(if (shortLand) 6.dp else 20.dp))
+                                    Spacer(Modifier.height(if (shortLand) 6.dp else 14.dp))
                                     VikiDashedLine()
-                                    Spacer(Modifier.height(if (shortLand) 8.dp else 22.dp))
+                                    Spacer(Modifier.height(if (shortLand) 8.dp else 14.dp))
 
                                     VikiSenseBlock(pos = word.pos, cn = word.cn)
 
@@ -1344,12 +1347,12 @@ private fun LearnPanelV15(
                                                             val inLibrary = library?.entryOf(item.en) != null
                                                             val chipShape = RoundedCornerShape(12.dp)
                                                             Column(
-                                                                modifier =
-                                                                    Modifier
-                                                                        .clip(chipShape)
-                                                                        .background(colors.yellowBg)
-                                                                        .border(BorderStroke(1.2.dp, colors.yellowBorder), chipShape)
-                                                                        .padding(horizontal = 11.dp, vertical = 7.dp),
+                                                                // v3.0：搭配/易混 chip 去描边，改纯奶黄底块，减少层层框线
+                                                                        modifier =
+                                                                            Modifier
+                                                                                .clip(chipShape)
+                                                                                .background(colors.yellowBg)
+                                                                                .padding(horizontal = 11.dp, vertical = 7.dp),
                                                             ) {
                                                                 Row(
                                                                     verticalAlignment = Alignment.CenterVertically,
@@ -1403,7 +1406,7 @@ private fun LearnPanelV15(
                                     // 例句：1–3 条，一句话一张浅橙卡；第一张顶部带例句配图（note 的 Image 字段）
                                     val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
                                     if (examples.isNotEmpty()) {
-                                        Spacer(Modifier.height(20.dp))
+                                        Spacer(Modifier.height(14.dp))
                                         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                             Text(
                                                 "例句",
@@ -1516,27 +1519,18 @@ private fun VikiStudyCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MaterialTheme.vikiColors
-    val d = MaterialTheme.vikiDimens
     val shape = RoundedCornerShape(24.dp)
-    Box(modifier = modifier.padding(bottom = d.shadowOffset)) {
-        Box(
-            Modifier
-                .matchParentSize()
-                .offset(y = d.shadowOffset)
-                .clip(shape)
-                .background(c.shadowHard),
-        )
-        Box(
-            Modifier
-                .fillMaxSize()
-                .shadow(10.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
+    // v3.0：去掉厚纸片硬投影，改柔和环境阴影 + 1dp 淡描边
+    Box(
+        modifier =
+            modifier
+                .shadow(5.dp, shape, clip = false, ambientColor = c.shadowSoft, spotColor = c.shadowSoft)
                 .clip(shape)
                 .background(c.surface)
-                .border(BorderStroke(d.border, c.outline), shape)
+                .border(BorderStroke(1.dp, c.outline), shape)
                 .padding(horizontal = contentPaddingH, vertical = contentPaddingV),
-        ) {
-            Column(content = content)
-        }
+    ) {
+        Column(content = content)
     }
 }
 

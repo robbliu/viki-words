@@ -206,9 +206,10 @@ fun VikiHomeScreen(
 }
 
 /** 首页三入口卡的浅底色（ref-01 取样：浅绿 / 浅橙 / 浅紫）。深色主题按 16% 混回卡片底，避免刺眼。 */
-private val ENTRY_NEW_BG = Color(0xFFD9EEDB)
-private val ENTRY_REVIEW_BG = Color(0xFFFFDBBA)
-private val ENTRY_QUIZ_BG = Color(0xFFDCE0F9)
+// v3.0：四格统一淡语义底托（低饱和），不再用高饱和闪卡色块抢注意力
+private val ENTRY_NEW_BG = Color(0xFFEEF5EC)
+private val ENTRY_REVIEW_BG = Color(0xFFFFF3E7)
+private val ENTRY_QUIZ_BG = Color(0xFFF3F0FA)
 
 private fun entryFill(
     c: VikiColors,
@@ -246,7 +247,7 @@ private fun HomeEntryTile(
                 Text(
                     title,
                     style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
-                    color = tone.fg(),
+                    color = c.textPrimary,
                     maxLines = 1,
                     modifier = Modifier.padding(start = 9.dp),
                 )
@@ -254,14 +255,16 @@ private fun HomeEntryTile(
             Row {
                 Text(
                     "$count",
-                    style = MaterialTheme.vikiType.t40.copy(letterSpacing = (-1.4).sp),
-                    color = tone.fgDark(),
+                    style =
+                        (if (count >= 1000) MaterialTheme.vikiType.t30 else MaterialTheme.vikiType.t40)
+                            .copy(letterSpacing = (-1.2).sp),
+                    color = c.textPrimary,
                     modifier = Modifier.alignByBaseline(),
                 )
                 Text(
                     unit,
                     style = MaterialTheme.vikiType.t135,
-                    color = tone.fg(),
+                    color = c.textSecondary,
                     modifier = Modifier.alignByBaseline().padding(start = 2.dp),
                 )
                 Spacer(Modifier.weight(1f))
@@ -287,9 +290,10 @@ private fun HomeEntryTile(
                     Text(
                         hint,
                         style = MaterialTheme.vikiType.t12,
-                        color = tone.fg().copy(alpha = 0.85f),
+                        color = c.textTertiary,
                         maxLines = 1,
-                        modifier = Modifier.padding(bottom = 7.dp),
+                        softWrap = false,
+                        modifier = Modifier.padding(start = 4.dp, bottom = 7.dp),
                     )
                 }
             }
@@ -354,7 +358,7 @@ private fun GoalCard(
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     // ref-01：环里写的是「7/20 已完成」，不是百分比
-                    VikiRing(progress = plan.percent, size = 118.dp, stroke = 13.dp) {
+                    VikiRing(progress = plan.percent, size = 118.dp, stroke = 10.dp) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Row {
                                 Text(
@@ -375,7 +379,11 @@ private fun GoalCard(
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            if (plan.empty) "今天没有待学的词" else "今日目标",
+                            when {
+                                plan.empty -> "今天没有待学的词"
+                                plan.met -> "今日目标已完成"
+                                else -> "今日目标"
+                            },
                             style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
                             color = c.textPrimary,
                         )
@@ -415,7 +423,12 @@ private fun GoalCard(
                 }
             }
             VikiPrimaryButton(
-                text = "开始学习",
+                // P0-4：目标完成后不再写「开始学习」——明确告诉用户这是额外加量，避免和已完成状态冲突
+                text =
+                    when {
+                        plan?.met == true -> "继续加量 · 再学一组"
+                        else -> "开始学习"
+                    },
                 onClick = { onStartStudy(StudyMode.NORMAL) },
                 modifier = Modifier.padding(top = 11.dp),
                 // 2026-12-09 用户反馈：76dp 放在目标卡里太压秤，收到 64dp（与选项卡/次按钮同档，见 UI_SPEC §6.2）
@@ -477,7 +490,7 @@ private fun EntryTiles(
                 fill = entryFill(c, ENTRY_NEW_BG),
                 title = "只看新词",
                 count = stats?.dueNew ?: 0,
-                hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分钟",
+                hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分",
                 modifier = Modifier.weight(1f),
                 onClick = { onStartStudy(StudyMode.NEW_FIRST) },
             )
@@ -489,7 +502,7 @@ private fun EntryTiles(
                 title = "该复习啦",
                 count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
                 overdue = stats?.dueOverdue ?: 0,
-                hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
+                hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分",
                 modifier = Modifier.weight(1f),
                 onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
             )

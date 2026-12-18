@@ -44,7 +44,7 @@ internal fun masteryLabel(level: Int): String =
 internal fun masteryTone(level: Int): VikiTone =
     when (level) {
         VikiMastery.SEEN -> VikiTone.Yellow
-        VikiMastery.KNOWN -> VikiTone.Blue
+        VikiMastery.KNOWN -> VikiTone.Orange
         VikiMastery.WRITTEN -> VikiTone.Green
         else -> VikiTone.Neutral
     }
@@ -89,11 +89,14 @@ fun VikiMasteryRamp(
                 .background(c.track),
         ) {
             // 未学 = 轨道本身，不填色
+            // 2026-12-19 v3.0：最小可见宽度 = 全库 1%，避免 4/3626 这种极小已学段在条上完全看不见
+            val minWeight = total * 0.01f
+            val activeWeight = segments.drop(1).sumOf { (_, n) -> if (n > 0) maxOf(n.toFloat(), minWeight).toDouble() else 0.0 }.toFloat()
             segments.drop(1).forEach { (level, n) ->
                 if (n <= 0 || total <= 0) return@forEach
                 Box(
                     Modifier
-                        .weight(n.toFloat())
+                        .weight(maxOf(n.toFloat(), minWeight))
                         .height(barHeight)
                         .background(masteryTone(level).fg()),
                 )
@@ -101,8 +104,11 @@ fun VikiMasteryRamp(
             // 2026-12-14 真机 P1：条子原来只按「已学」归一化，看过 8 个 / 全库 3626 也会把整条填满，
             // 和下面「全库共 3626 个词」自相矛盾。这里把未学也当成一段未填色的权重，
             // 条子长度就与全库同口径，8/3626 只会是一小截。
-            if (total > 0 && segments[0].second > 0) {
-                Spacer(Modifier.weight(segments[0].second.toFloat()).height(barHeight))
+            if (total > 0) {
+                val noneWeight = (total - activeWeight).coerceAtLeast(0f)
+                if (noneWeight > 0f) {
+                    Spacer(Modifier.weight(noneWeight).height(barHeight))
+                }
             }
         }
         Spacer(Modifier.height(9.dp))
@@ -134,7 +140,7 @@ fun VikiMasteryRamp(
                     Text(
                         "$n",
                         style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
-                        color = masteryTone(level).fgDark(),
+                        color = c.textPrimary,
                     )
                 }
             }
