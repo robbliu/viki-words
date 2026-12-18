@@ -1730,7 +1730,8 @@ private fun QuizChooser(
                         if (currentBook == null) pickerOpen = true else onScope(QuizScope.WORDBOOK)
                     },
                     onOpenPicker = { pickerOpen = true },
-                    modifier = Modifier.weight(1f),
+                    // 比前三段略宽一点：给右侧 ▾ 留出真正的 44dp 布局宽，触控盒不再溢出胶囊
+                    modifier = Modifier.weight(1.2f),
                 )
             }
         }
@@ -1991,7 +1992,7 @@ private fun WordbookScopeChip(
             contentAlignment = Alignment.Center,
             modifier =
                 Modifier
-                    .width(20.dp)
+                    .width(44.dp)
                     .fillMaxHeight()
                     .clickable { onOpenPicker() },
         ) {
