@@ -300,6 +300,25 @@ fun VikiSettingsScreen(
                             summary = ctx.getString(R.string.viki_batch_size_summary),
                         )
                     },
+                    RowSpec(
+                        title = "一组里给新词留几个位置",
+                        summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学（0 = 不保底）",
+                        value = "${vikiMixNewQuota(ctx)} 个词",
+                    ) {
+                        withParentPin {
+                            openOptionsRaw(
+                                "一组里给新词留几个位置",
+                                listOf("0", "1", "2", "3"),
+                                listOf("0 个词", "1 个词", "2 个词（默认 5+2）", "3 个词"),
+                                vikiMixNewQuota(ctx).toString(),
+                                summary = "复习再多也至少留这么多给新词，防止复习堆成山、新词一个不学（0 = 不保底）",
+                            ) { picked ->
+                                val q = picked.toIntOrNull() ?: VIKI_MIX_NEW_QUOTA_DEFAULT
+                                setVikiMixNewQuota(ctx, q)
+                                revision++
+                            }
+                        }
+                    },
                     // 从「声音与显示」挪过来：它管的是学习时的行为，不是显示（用户定：只挪不换）
                     RowSpec(
                         title = ctx.getString(R.string.viki_keep_screen_on_title),

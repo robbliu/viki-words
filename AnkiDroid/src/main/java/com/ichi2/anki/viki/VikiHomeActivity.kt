@@ -191,18 +191,22 @@ class VikiHomeActivity : AnkiActivity() {
                                             StudyMode.NORMAL -> BatchOrder.DUE_FIRST
                                         }
                                     },
-                                // 主会话起始段：只看新词进新词段，其余先进复习段；限定词集路径不使用
-                                initialSegment =
-                                    if (studyScope.value == null && studyMode.value == StudyMode.NEW_FIRST) {
-                                        StudySegment.NEW
+                                // 主会话出词范围：开始学习混出 / 只看新词 / 该复习啦；限定词集路径不使用
+                                filter =
+                                    if (studyScope.value != null) {
+                                        StudyFilter.MIXED
                                     } else {
-                                        StudySegment.REVIEW
+                                        when (studyMode.value) {
+                                            StudyMode.NEW_FIRST -> StudyFilter.NEW_ONLY
+                                            StudyMode.REVIEW_FIRST -> StudyFilter.REVIEW_ONLY
+                                            StudyMode.NORMAL -> StudyFilter.MIXED
+                                        }
                                     },
                                 title =
                                     studyScopeLabel.value ?: when (studyMode.value) {
                                         StudyMode.NEW_FIRST -> "先学新词"
                                         StudyMode.REVIEW_FIRST -> "先复习学过的词"
-                                        StudyMode.NORMAL -> "先清复习，再学新词"
+                                        StudyMode.NORMAL -> "先清目标池"
                                     },
                                 onExit = ::exitStudy,
                                 wordbookWords = wordbookWords.value,

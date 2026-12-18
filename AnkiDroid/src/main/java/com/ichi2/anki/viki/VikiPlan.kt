@@ -1,23 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：「学习计划」——新词与复习都只来自计划里选中的册（对齐 Anki 按牌组分支复习的原始模型）。
+// Viki Words：「学习计划」——新词只来自计划里选中的册；复习来自**所有学过词的书册**（含未选中的册）。
 //
-// 为什么用「筛牌组」而不是改每册的每日新卡上限：
-// Anki 学习父牌组时只用父牌组自己的上限，子牌组上限会被忽略，
-// 所以「新词、复习都只在计划册内」只能靠筛牌组（filtered deck）表达。
-// 2026-12-17（#110 甲方案）：复习计数 / 复习取词由旧「全库已学册」收窄到计划册，
-// 与新词同范围、同就绪口径，避免别册 / 未到期 / 埋没 / 脏 lrn 卡把首页「该复习」和
-// remaining.revLeft 抬高，导致 coreCleared 误判、挡住继续池新词兜底。
+// 2026-12-18 口径恢复：复习范围由「计划册」放开回「全部词书」（回到本周之前的设计），
+// 新词范围仍是计划册。两者都直接在原册卡上按 SQL 取词 / 计数，不建筛牌组（#130 根治）。
 package com.ichi2.anki.viki
 
 import android.content.Context
 import androidx.preference.PreferenceManager
-import anki.decks.Deck.Filtered.SearchTerm.Order
-import anki.decks.DeckKt.FilteredKt.searchTerm
-import anki.decks.DeckKt.filtered
-import anki.decks.filteredDeckForUpdate
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Collection
-import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.viki.ui.VikiLibrary
 
 object VikiPlan {
@@ -41,7 +32,7 @@ object VikiPlan {
     /** 更早的旧学习快照名（已作废，迁移时一并清掉） */
     private const val LEGACY_STUDY_DECK_NAME = "Viki Words::今日学习"
 
-    /** 限定词集（错题本 / 我的词本）临时快照：只装本批挑中的卡，贴后端队列顶部（#80 甲） */
+    /** 限定词集（错题本 / 词本）旧临时快照名：只用于迁移清理（2026-12-18 起不再建） */
     internal const val SCOPE_DECK_NAME = "Viki Words::限时词集"
 
     /** 命中旧分段学习快照名；指定词集路径判断「卡在今日学习快照里」用 */
@@ -126,7 +117,14 @@ object VikiPlan {
     suspend fun migrateOffStudyDecks() {
         runCatching {
             withCol {
-                for (name in listOf(STUDY_DECK_NAME_REVIEW, STUDY_DECK_NAME_NEW, LEGACY_STUDY_DECK_NAME)) {
+                for (
+                    name in listOf(
+                        STUDY_DECK_NAME_REVIEW,
+                        STUDY_DECK_NAME_NEW,
+                        LEGACY_STUDY_DECK_NAME,
+                        SCOPE_DECK_NAME,
+                    )
+                ) {
                     val did = decks.idForName(name) ?: continue
                     runCatching { sched.emptyFilteredDeck(did) }
                         .onFailure { android.util.Log.w("VikiPlan", "迁移：清空旧筛牌组失败 did=$did", it) }
@@ -150,75 +148,6 @@ object VikiPlan {
     /** 计划非空、且计划里的册至少导入了一册（首页「开始学习」前置闸） */
     suspend fun hasPlanBooks(ctx: Context): Boolean =
         withCol { books(ctx).isNotEmpty() && deckNamesForPlan(ctx, books(ctx)).isNotEmpty() }
-
-    /**
-     * 限定词集路径（错题本 / 词本）备料：把本批挑中的 cid 装进临时筛牌组并选中，
-     * 让后端就绪队列顶部就是这批卡，结账才能走标准顶部校验、调度落库（#80 甲方案）。
-     *
-     * 与主会话快照同一套 filtered deck 机制（`reschedule = true`，答完按正常曲线走），
-     * 区别只在搜索口径：主会话按 `is:due` / `is:new`，这里按 `cid:` 精确限定本批卡。
-     *
-     * @param cids 本批卡 id（已按展示偏好排好序）；空列表返回 null
-     * @return 临时快照牌组 id；空列表返回 null
-     */
-    suspend fun prepareScopeDeck(cids: List<Long>): DeckId? =
-        withCol {
-            if (cids.isEmpty()) return@withCol null
-            val existing = decks.idForName(SCOPE_DECK_NAME)
-            val input =
-                filteredDeckForUpdate {
-                    id = existing ?: 0
-                    name = SCOPE_DECK_NAME
-                    allowEmpty = true
-                    config =
-                        filtered {
-                            reschedule = true
-                            searchTerms.add(
-                                searchTerm {
-                                    search = "cid:" + cids.joinToString(",")
-                                    limit = cids.size
-                                    order = Order.OLDEST_REVIEWED_FIRST
-                                },
-                            )
-                        }
-                }
-            val did = sched.addOrUpdateFilteredDeck(input).id
-            decks.select(did)
-            android.util.Log.i("VikiPlan", "限时词集快照已备 did=$did cids=${cids.size}")
-            did
-        }
-
-    /**
-     * 退出限定词集会话后清空临时快照：重建为空搜索（只清筛牌组内容，**不 removeDecks、不删源卡**），
-     * 避免上一批 cid 残留在快照里污染下一次进组。主会话快照不受影响。
-     */
-    suspend fun clearScopeDeck() {
-        runCatching {
-            withCol {
-                val existing = decks.idForName(SCOPE_DECK_NAME) ?: return@withCol
-                val input =
-                    filteredDeckForUpdate {
-                        id = existing
-                        name = SCOPE_DECK_NAME
-                        allowEmpty = true
-                        config =
-                            filtered {
-                                reschedule = true
-                                searchTerms.add(
-                                    searchTerm {
-                                        search = "cid:0"
-                                        limit = 0
-                                        order = Order.OLDEST_REVIEWED_FIRST
-                                    },
-                                )
-                            }
-                    }
-                sched.addOrUpdateFilteredDeck(input)
-                decks.select(1L)
-                android.util.Log.i("VikiPlan", "限时词集快照已清空 did=$existing")
-            }
-        }
-    }
 
 /** 计划里「还没学」的词数，用来在首页提示今天还有多少新词 */
     suspend fun remainingNew(ctx: Context): Int? = runCatching { withCol { countPlanNew(this, ctx) } }.getOrNull()
@@ -247,6 +176,20 @@ object VikiPlan {
     }
 
     /**
+     * 全部词书（题库里所有书的册名，不限当前选中）的 deck id 列表。
+     * 复习范围用这个（2026-12-18 恢复原设计：复习从所有学过的词出，含未选中的词书）；
+     * 新词范围仍用 [planDidList]（只当前选中词书）。
+     */
+    internal fun Collection.allBookDidList(ctx: Context): List<Long> {
+        val codes = VikiLibrary.read(ctx).books.map { it.code }
+        if (codes.isEmpty()) return emptyList()
+        val names = deckNamesForPlan(ctx, codes)
+        if (names.isEmpty()) return emptyList()
+        val inClause = names.joinToString(",") { "\"" + it.replace("\"", "") + "\"" }
+        return db.queryLongList("select id from decks where name in ($inClause)")
+    }
+
+    /**
      * 计划册内「就绪复习」卡的 WHERE 子句（countDueReview / readyReviewCards 共用这一处）。
      *
      * 判定式逐字对齐官方 `is:due`（anki 26.09.4 rslib/src/search/sqlwriter.rs, StateKind::Due）：
@@ -255,7 +198,7 @@ object VikiPlan {
      * 今日已答卡调度器今日不再排，不再计入库存也不再次出词（#115）。
      */
     private fun Collection.readyReviewWhereClause(ctx: Context): String? {
-        val dids = planDidList(ctx)
+        val dids = allBookDidList(ctx)
         if (dids.isEmpty()) return null
         val today = sched.today
         val cutoffSec = System.currentTimeMillis() / 1000L + sched.learnAheadSeconds()
@@ -353,7 +296,7 @@ object VikiPlan {
         ctx: Context,
         today: Int,
     ): Int {
-        val dids = col.planDidList(ctx)
+        val dids = col.allBookDidList(ctx)
         if (dids.isEmpty()) return 0
         val due = "(case when c.odid <> 0 then c.odue else c.due end)"
         col.db
@@ -366,6 +309,43 @@ object VikiPlan {
                 return if (it.moveToNext()) it.getInt(0) else 0
             }
     }
+
+    /**
+     * 这张卡此刻是否属于「今日到期复习盘」：学过(type≠0)、按 is:due 口径到期、且今天还没答过。
+     * 用于结账前判断「这次作答能不能计入今日已复习」（未到期提前复习不计入）。
+     */
+    internal fun Collection.cardDueNow(cid: Long): Boolean =
+        runCatching {
+            val today = sched.today
+            val cutoffSec = System.currentTimeMillis() / 1000L + sched.learnAheadSeconds()
+            val dayStartMs = VikiDay.learningStartMs()
+            db.query(
+                "select c.type, c.queue, case when c.odid <> 0 then c.odue else c.due end, " +
+                    "(select count(*) from revlog r where r.cid = c.id and r.id > $dayStartMs and r.type <> 4) " +
+                    "from cards c where c.id = $cid",
+            ).use { cur ->
+                if (!cur.moveToNext()) return@runCatching false
+                val type = cur.getInt(0)
+                val queue = cur.getInt(1)
+                val due = cur.getLong(2)
+                val answeredToday = cur.getInt(3) > 0
+                type != 0 && !answeredToday &&
+                    (((queue == 2 || queue == 3) && due <= today) ||
+                        ((queue == 1 || queue == 5) && due <= cutoffSec))
+            }
+        }.getOrDefault(false)
+
+    /** 读一张卡的 type（0=新卡，其它=已学）与词头所在册的 book 码；读不到返回 null */
+    internal fun Collection.cardTypeAndBook(cid: Long): Pair<Int, String>? =
+        runCatching {
+            db.query(
+                "select c.type, n.flds from cards c join notes n on n.id = c.nid where c.id = $cid",
+            ).use { cur ->
+                if (!cur.moveToNext()) return@runCatching null
+                val f = (cur.getString(1) ?: "").split('\u001f')
+                cur.getInt(0) to f.getOrNull(10).orEmpty().trim()
+            }
+        }.getOrNull()
 
     /** 仅供调试：当前计划文本 */
     fun describe(ctx: Context): String = books(ctx).joinToString(",").ifBlank { "(空)" }

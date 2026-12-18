@@ -1542,11 +1542,10 @@ fun VikiQuizScreen(
                                         if (qm.isLightOutput()) VikiMastery.markWriteScore(ctx, word, 1)
                                     }
                                 }
-                                // 小测不写 Anki 调度（方案①）：只读卡 type 决定记账口径，间隔更新交给主会话复习
-                                val cardType = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
-                                // cardType > 0 = 复习卡（已学过）：和首页「今日完成」同一时刻记一笔，
-                                // 守护端的 done_review / review_count 才不会比孩子首页上的进度少
-                                if (cardType > 0) {
+                                // 2026-12-18：产出题写真实调度，识别选择题不写调度、不计目标；
+                                // 只有「写进调度且作答前属于今日到期盘」的复习词才计今日已复习。
+                                val outcome = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
+                                if (outcome.countAsReview) {
                                     val book = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }?.bookCode
                                     WordReport.onWordSettled(
                                         ctx,

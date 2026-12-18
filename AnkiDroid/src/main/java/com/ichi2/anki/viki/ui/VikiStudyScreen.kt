@@ -74,7 +74,7 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.PoolPhase
 import com.ichi2.anki.viki.RemainingInfo
-import com.ichi2.anki.viki.StudySegment
+import com.ichi2.anki.viki.StudyFilter
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiPlan
@@ -98,8 +98,8 @@ fun VikiStudyScreen(
     order: BatchOrder,
     title: String,
     onExit: () -> Unit,
-    /** 会话起始段：复习段 / 新词段（路线丙两段式）；限定词集路径不使用 */
-    initialSegment: StudySegment = StudySegment.REVIEW,
+    /** 主会话出词范围：开始学习混出 / 只看新词 / 该复习啦；限定词集路径不使用 */
+    filter: StudyFilter = StudyFilter.MIXED,
     /** 所有词本里出现过的词（小写）：决定卡右上角是 ☆ 还是 ★ */
     wordbookWords: Set<String> = emptySet(),
     /** 这次会话限定在这些词里取（错题本 / 我的词本）；null = 走首页今日队列 */
@@ -125,9 +125,6 @@ fun VikiStudyScreen(
 
     var batch by remember { mutableStateOf<List<StudyWord>>(emptyList()) }
     var phase by remember { mutableStateOf(StudyPhase.LOADING) }
-
-    /** 当前段：复习段 / 新词段（路线丙两段式） */
-    var segment by remember { mutableStateOf(initialSegment) }
 
     /** 当前池：核心池 / 继续池 */
     var pool by remember { mutableStateOf(PoolPhase.CORE) }
@@ -164,7 +161,6 @@ fun VikiStudyScreen(
                             correct,
                             studySec,
                             remaining,
-                            segment,
                             pool,
                             scopeLabel,
                         )
@@ -243,34 +239,23 @@ fun VikiStudyScreen(
                     Timber.w("VikiStudy: load 词集练习 scopeSize=%d words=%s", scope.size, scope)
                     VikiStudy.nextBatchInWords(scope, order, size, ctx)
                 } else {
-                    Timber.w("VikiStudy: load 主会话(scope=null) segment=%s pool=%s", segment, pool)
-                    // #130 根治：主会话直接读计划册原册的库存（不再建/补刷分段筛牌组），
-                    // 每次取词都是一次新鲜查询：答过的卡（今日已答排除）自然掉出，无需快照重建。
-                    var picked = VikiStudy.nextBatch(segment, pool, size, ctx)
-                    // 核心段兜底：当前段核心取空，另一核心段还有 → 切到另一核心段取
-                    if (picked.isEmpty() && pool == PoolPhase.CORE) {
-                        val other =
-                            if (segment == StudySegment.REVIEW) StudySegment.NEW else StudySegment.REVIEW
-                        val alt = VikiStudy.nextBatch(other, PoolPhase.CORE, size, ctx)
-                        if (alt.isNotEmpty()) {
-                            segment = other
-                            picked = alt
-                        }
-                    }
-                    // 重入降级：两段核心都清完（两目标达成）后再从首页开始，直接进继续池加分练习；
-                    // 核心没清完却取空属于快照缺口（走补刷重建），不越级跳到继续池。
+                    Timber.w("VikiStudy: load 主会话(scope=null) filter=%s pool=%s", filter, pool)
+                    // #130 根治 + 2026-12-18 恢复原设计：主会话直接读原册库存（不建/读筛牌组），
+                    // 每次取词都是一次新鲜查询：答过的卡（今日已答排除）自然掉出。
+                    var picked = VikiStudy.nextBatch(pool, filter, size, ctx)
+                    // 目标池取空且该入口的目标已清 → 重入降级进继续池（加分练习，可超目标）。
                     if (picked.isEmpty() && pool == PoolPhase.CORE) {
                         val rem = VikiStudy.remaining(ctx)
-                        if (rem.coreCleared) {
-                            var cont = VikiStudy.nextBatch(StudySegment.REVIEW, PoolPhase.CONT, size, ctx)
-                            var contSeg = StudySegment.REVIEW
-                            if (cont.isEmpty()) {
-                                cont = VikiStudy.nextBatch(StudySegment.NEW, PoolPhase.CONT, size, ctx)
-                                contSeg = StudySegment.NEW
+                        val coreDone =
+                            when (filter) {
+                                StudyFilter.MIXED -> rem.coreCleared
+                                StudyFilter.NEW_ONLY -> rem.remNew == 0
+                                StudyFilter.REVIEW_ONLY -> rem.remRev == 0
                             }
+                        if (coreDone) {
+                            val cont = VikiStudy.nextBatch(PoolPhase.CONT, filter, size, ctx)
                             if (cont.isNotEmpty()) {
                                 pool = PoolPhase.CONT
-                                segment = contSeg
                                 picked = cont
                             }
                         }
@@ -304,22 +289,16 @@ fun VikiStudyScreen(
             }
     }
 
-    /** 结算页按钮去向：核心续 / 跨段进新词核心 / 进继续池 / 限定词集再来一组 / 回首页 */
+    /** 结算页按钮去向：目标池续一组 / 进继续池 / 限定词集再来一组 / 回首页 */
     fun applyNav(nav: SummaryNav) {
-        Timber.w("VikiStudy: applyNav nav=%s pool=%s segment=%s", nav, pool, segment)
+        Timber.w("VikiStudy: applyNav nav=%s pool=%s", nav, pool)
         when (nav) {
             SummaryNav.Exit -> onExit()
             SummaryNav.RepeatScope,
             SummaryNav.ContinueCore,
             -> scope.launch { load() }
-            SummaryNav.ContinueNewCore -> {
-                segment = StudySegment.NEW
-                pool = PoolPhase.CORE
-                scope.launch { load() }
-            }
             SummaryNav.ContinueCont -> {
                 pool = PoolPhase.CONT
-                segment = if (remaining.revCont > 0) StudySegment.REVIEW else StudySegment.NEW
                 scope.launch { load() }
             }
         }
@@ -348,14 +327,10 @@ fun VikiStudyScreen(
     }
 
     val exitStudy = {
-        Timber.w("VikiStudy: exitStudy(local) phase=%s index=%d/%d pool=%s segment=%s", phase, index, quizPlan.size, pool, segment)
+        Timber.w("VikiStudy: exitStudy(local) phase=%s index=%d/%d pool=%s", phase, index, quizPlan.size, pool)
         Timber.w(Throwable("VikiStudy exit trace"), "VikiStudy: exitStudy(local) trace")
         WordReport.tick()
         WordReport.end(ctx, "back")
-        // 限定词集会话离开：清空临时词集快照（不删源卡），避免上一批 cid 残留污染下次进组（#80 甲）
-        if (scopeWords != null) {
-            scope.launch(Dispatchers.IO) { runCatching { VikiPlan.clearScopeDeck() } }
-        }
         onExit()
     }
 
@@ -527,16 +502,19 @@ fun VikiStudyScreen(
                                         // Anki 只按「错过一次」结账
                                         scope.launch {
                                             withContext(Dispatchers.IO) {
-                                                VikiStudy.settle(ctx, word, true, produced = true, afterFail = true)
+                                                val outcome =
+                                                    VikiStudy.settle(ctx, word, true, produced = true, afterFail = true)
                                                 // 补答是在结算之后才点的，这里同样按「完成」记账（但算错过）
-                                                WordReport.onWordSettled(
-                                                    ctx,
-                                                    isNew = word.isNew,
-                                                    ok = false,
-                                                    wordKey = word.word,
-                                                    book = word.bookCode,
-                                                    unit = library?.unitOfWord(word.bookCode, word.word),
-                                                )
+                                                if (outcome.countAsNew || outcome.countAsReview) {
+                                                    WordReport.onWordSettled(
+                                                        ctx,
+                                                        isNew = outcome.countAsNew,
+                                                        ok = false,
+                                                        wordKey = word.word,
+                                                        book = word.bookCode,
+                                                        unit = library?.unitOfWord(word.bookCode, word.word),
+                                                    )
+                                                }
                                             }
                                         }
                                         inPlace = null
@@ -679,22 +657,26 @@ fun VikiStudyScreen(
                                                 }
                                                 // 结算点：这个词的最后一道题（复习词就是它唯一那道）
                                                 if (isLastOfWord) {
-                                                    VikiStudy.settle(
-                                                        ctx,
-                                                        word,
-                                                        ok && !failedBefore,
-                                                        produced = produced,
-                                                        afterFail = failedBefore,
-                                                    )
-                                                    // 上报口径：走过结算流程才算「完成」，与首页/revlog 同一时刻 +1
-                                                    WordReport.onWordSettled(
-                                                        ctx,
-                                                        isNew = word.isNew,
-                                                        ok = ok && !failedBefore,
-                                                        wordKey = word.word,
-                                                        book = word.bookCode,
-                                                        unit = library?.unitOfWord(word.bookCode, word.word),
-                                                    )
+                                                    val outcome =
+                                                        VikiStudy.settle(
+                                                            ctx,
+                                                            word,
+                                                            ok && !failedBefore,
+                                                            produced = produced,
+                                                            afterFail = failedBefore,
+                                                        )
+                                                    // 上报口径：真正写进调度且属于今日目标盘的词才算完成
+                                                    // （选择题不写调度、计划外新词/提前复习不计今日目标）
+                                                    if (outcome.countAsNew || outcome.countAsReview) {
+                                                        WordReport.onWordSettled(
+                                                            ctx,
+                                                            isNew = outcome.countAsNew,
+                                                            ok = ok && !failedBefore,
+                                                            wordKey = word.word,
+                                                            book = word.bookCode,
+                                                            unit = library?.unitOfWord(word.bookCode, word.word),
+                                                        )
+                                                    }
                                                 }
                                             }
                                             // 答错先回炉：看一遍这个词，再换一档考一次
@@ -735,7 +717,7 @@ fun VikiStudyScreen(
                                             index += 1
                                             if (index >= quizPlan.size) {
                                                 remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-                                                Timber.w("VikiStudy: last answer -> DONE pool=%s segment=%s", pool, segment)
+                                                Timber.w("VikiStudy: last answer -> DONE pool=%s", pool)
                                                 phase = StudyPhase.DONE
                                             }
                                         }
@@ -831,7 +813,6 @@ fun VikiStudyScreen(
 /** 结算页按钮去向（与 SummaryData 文案配套，行为由枚举决定，不按文案反推） */
 private enum class SummaryNav {
     ContinueCore,
-    ContinueNewCore,
     ContinueCont,
     RepeatScope,
     Exit,
@@ -851,7 +832,6 @@ private suspend fun buildStudySummary(
     correct: Int,
     usedSec: Int,
     remaining: RemainingInfo,
-    segment: StudySegment,
     pool: PoolPhase,
     scopeLabel: String?,
 ): SummaryOutcome {
@@ -982,18 +962,6 @@ private suspend fun buildStudySummary(
                 ),
                 primaryNav = SummaryNav.Exit,
                 secondaryNav = SummaryNav.ContinueCont,
-            )
-        segment == StudySegment.REVIEW && remaining.revCore == 0 && remaining.newCore > 0 ->
-            // B1 复习核心清完（revCore=0：复习目标达成或就绪库存空）、新词核心还有：跨段衔接，继续学新词
-            return SummaryOutcome(
-                data(
-                    pill = "复习目标达成 · 新词还差 ${remaining.newCore} 个",
-                    title = prettyTitle,
-                    primary = "继续学新词",
-                    secondary = "回首页",
-                ),
-                primaryNav = SummaryNav.ContinueNewCore,
-                secondaryNav = SummaryNav.Exit,
             )
         else -> {
             // A 核心池非最后一组
