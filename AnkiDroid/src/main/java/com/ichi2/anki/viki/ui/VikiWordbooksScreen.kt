@@ -148,15 +148,16 @@ fun VikiWordbooksScreen(
         VikiPageHeader(
             title = "我的词本",
             onBack = onBack,
-            subtitle = "${books.size} 本 · 共 $total 个词 · 自己收藏或整批导入的都在这里",
-        )
-        Spacer(Modifier.height(dims.cardGap))
-
-        VikiPrimaryButton(
-            text = "＋ 新建词本",
-            onClick = {
-                nameInput = ""
-                creating = true
+            subtitle = "${books.size} 本 · 共 $total 个词 · 收藏和整批导入的词都在这里",
+            trailing = {
+                WbActionPill(
+                    text = "＋ 新建词本",
+                    tone = VikiTone.Blue,
+                    onClick = {
+                        nameInput = ""
+                        creating = true
+                    },
+                )
             },
         )
         Spacer(Modifier.height(dims.cardGap))
@@ -177,7 +178,7 @@ fun VikiWordbooksScreen(
                         color = colors.textPrimary,
                     )
                     Text(
-                        "先建一本（比如「我的词本」「易错形容词」）；以后学习卡上点 ☆ 就能选一本收进去，也能整批粘贴导入。",
+                        "点右上角「＋ 新建词本」建一本（比如「易错形容词」）；以后学习卡上点 ☆ 就能选一本收进去，也能整批粘贴导入。",
                         style = MaterialTheme.vikiType.t16,
                         color = colors.textSecondary,
                         modifier = Modifier.padding(top = 4.dp),
@@ -191,6 +192,14 @@ fun VikiWordbooksScreen(
                         onLongPress = { pendingMenu = b },
                     )
                 }
+            }
+            if (books.isNotEmpty()) {
+                Text(
+                    "长按任意词本可改名或删除",
+                    style = MaterialTheme.vikiType.t12,
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(start = 4.dp, top = 2.dp),
+                )
             }
             Spacer(Modifier.height(dims.space16))
         }
@@ -306,31 +315,55 @@ private fun BookRow(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
-    Row(
+    val shape = RoundedCornerShape(dims.cardCorner)
+    Box(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(dims.innerCorner))
-                .background(colors.surface)
-                .combinedClickable(onClick = onClick, onLongClick = onLongPress)
-                .padding(horizontal = dims.space12, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+                .shadow(5.dp, shape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                book.name,
-                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
-                color = colors.textPrimary,
-                maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            )
-            Text(
-                listOf(bookCountLabel(book.words.size), dayLabel(book.updatedAt)).filter { it.isNotBlank() }.joinToString(" · "),
-                style = MaterialTheme.vikiType.t135,
-                color = colors.textTertiary,
-            )
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(shape)
+                    .background(colors.surface)
+                    .border(BorderStroke(dims.border, colors.outline), shape)
+                    .combinedClickable(onClick = onClick, onLongClick = onLongPress)
+                    .padding(horizontal = dims.cardPaddingH, vertical = 13.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            VikiGlyphIcon(VikiEntryIcons.library, VikiTone.Blue, size = 40.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    book.name,
+                    style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.Bold),
+                    color = colors.textPrimary,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    listOf(bookCountLabel(book.words.size), dayLabel(book.updatedAt)).filter { it.isNotBlank() }.joinToString(" · "),
+                    style = MaterialTheme.vikiType.t135,
+                    color = colors.textSecondary,
+                    maxLines = 1,
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(colors.neutralSoft),
+            ) {
+                Icon(
+                    VikiIcons.chevron,
+                    contentDescription = "打开",
+                    tint = colors.textTertiary,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
         }
-        Text("›", style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Normal), color = colors.primary)
     }
 }
 
@@ -694,6 +727,7 @@ private fun WbActionPill(
     onClick: () -> Unit,
     highlight: Boolean = false,
     enabled: Boolean = true,
+    tone: VikiTone = VikiTone.Neutral,
 ) {
     val colors = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
@@ -708,9 +742,23 @@ private fun WbActionPill(
                 Modifier
                     .height(38.dp)
                     .clip(shape)
-                    .background(if (highlight) colors.highlight else colors.surface)
-                    .border(BorderStroke(1.dp, if (highlight) colors.outlineStrong else colors.outline), shape)
-                    .padding(horizontal = 14.dp),
+                    .background(
+                        when {
+                            highlight -> colors.highlight
+                            tone != VikiTone.Neutral -> tone.bg()
+                            else -> colors.surface
+                        },
+                    ).border(
+                        BorderStroke(
+                            1.dp,
+                            when {
+                                highlight -> colors.outlineStrong
+                                tone != VikiTone.Neutral -> tone.line()
+                                else -> colors.outline
+                            },
+                        ),
+                        shape,
+                    ).padding(horizontal = 14.dp),
         ) {
             Text(
                 text,
@@ -719,6 +767,7 @@ private fun WbActionPill(
                     when {
                         !enabled -> colors.textQuaternary
                         highlight -> Color(0xFF3F6FA8)
+                        tone != VikiTone.Neutral -> tone.fgDark()
                         else -> colors.textPrimary
                     },
                 maxLines = 1,
