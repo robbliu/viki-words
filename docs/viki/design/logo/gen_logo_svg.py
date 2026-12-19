@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""生成 v3.0 扁平 logo（B7：奶油圆角卡 + 字标 + 对称波浪线 + 小星闪光）的矢量 SVG。
+"""生成 v3.0 扁平 logo（B7：透明底 + 字标 + 对称波浪线 + 小星闪光）的矢量 SVG。
 字标路径复用 v2 矢量稿（viki-logo-v2-legacy.svg），按 760x320 画布等比映射；
-新版仅保留字标层，卡底/波浪线/星/闪光均为矢量重绘。"""
+新版仅保留字标层，波浪线/星/闪光均为矢量重绘；背景透明，不绘卡底。"""
 import math, os, re, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "viki-logo-v2-legacy.svg")
@@ -78,9 +78,8 @@ def sparkle(cx, cy, R, inner=0.26):
 
 svg = []
 svg.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
-svg.append('  <title>Viki Words v3.0 扁平 Logo（B7：奶油圆角底 + 对称波浪线 + 小星闪光）</title>')
-svg.append('  <!-- 浅色背景仅用于独立预览；App 首页只取奶油圆角卡及内部元素。字标路径源自 v2 矢量稿，卡底/波浪/星/闪光为矢量重绘。 -->')
-svg.append('  <rect x="16" y="32" width="728" height="256" rx="42" fill="#FDF6EA"/>')
+svg.append('  <title>Viki Words v3.0 扁平 Logo（B7：透明底 + 对称波浪线 + 小星闪光）</title>')
+svg.append('  <!-- 背景透明，不绘奶油卡底。字标路径源自 v2 矢量稿，波浪/星/闪光为矢量重绘。 -->')
 svg.append(f'  <path fill="#4A3025" fill-rule="evenodd" d="{dark}"/>')
 svg.append(f'  <path fill="#A2623F" fill-rule="evenodd" d="{brown}"/>')
 svg.append(f'  <path fill="#FF7A3C" fill-rule="evenodd" d="{orange}"/>')

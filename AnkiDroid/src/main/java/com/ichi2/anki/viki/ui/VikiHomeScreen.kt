@@ -304,13 +304,15 @@ private fun HomeLogo(
     val d = MaterialTheme.vikiDimens
     val logoW = if (compact) 150.dp else 190.dp
     val logoH = if (compact) 63.dp else 80.dp
-    // 画布高 320 里奶油卡只占 y=32..288（256/320 = 0.8），胶囊按可见卡面高度顶底对齐
-    val logoCardH = logoH * 0.8f
+    // 透明底画布 760×320 中，字标最上沿 y=105、波浪线最下沿 y=250（可见高 145）。
+    // 胶囊按「字母最上沿 → 曲线最下沿」顶底对齐，不再按旧奶油卡 0.8 倍高度。
+    val logoArtTop = logoH * 105f / 320f
+    val logoArtH = logoH * 145f / 320f
     Row(
         Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
-        // v3.0 扁平 B7：奶油圆角底 + 对称波浪线 + 小星闪光，无边框无硬阴影。
+        // v3.0 扁平 B7：透明底 + 对称波浪线 + 小星闪光，无卡底无边框无硬阴影。
         // 矢量源见 docs/viki/design/logo/viki-logo.svg
         Image(
             painterResource(R.drawable.viki_logo_card),
@@ -319,7 +321,7 @@ private fun HomeLogo(
             modifier = Modifier.width(logoW).height(logoH),
         )
         Spacer(Modifier.weight(1f))
-        // 页头胶囊：米白卡面 + 卡框棕描边；高度对齐左侧 logo 可见奶油卡面的顶底。
+        // 页头胶囊：米白卡面 + 卡框棕描边；高度对齐左侧 logo 可见字标顶底。
         val streak = stats?.streakDays ?: 0
         val vikiColors = MaterialTheme.vikiColors
         VikiPill(
@@ -329,7 +331,8 @@ private fun HomeLogo(
             bgOverride = vikiColors.logoCream,
             lineOverride = vikiColors.logoFrame,
             fgOverride = vikiColors.logoFrame,
-            heightOverride = logoCardH,
+            heightOverride = logoArtH,
+            modifier = Modifier.padding(top = logoArtTop),
         )
     }
 }
