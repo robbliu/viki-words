@@ -679,7 +679,7 @@ private fun WordRow(
                             .size(34.dp)
                             .clip(CircleShape)
                             .background(colors.surface)
-                            .border(BorderStroke(1.2.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape),
+                            .border(BorderStroke(1.dp, colors.outlineStrong.copy(alpha = 0.5f)), CircleShape),
                 ) {
                     Icon(VikiIcons.close, contentDescription = "移出", tint = colors.textTertiary, modifier = Modifier.size(16.dp))
                 }

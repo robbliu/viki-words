@@ -345,7 +345,7 @@ private fun DayPill(
             .height(56.dp)
             .clip(RoundedCornerShape(99.dp))
             .background(c.surface)
-            .border(BorderStroke(1.4.dp, c.outline), RoundedCornerShape(99.dp))
+            .border(BorderStroke(1.dp, c.outline), RoundedCornerShape(99.dp))
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),

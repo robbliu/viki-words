@@ -347,7 +347,8 @@ if ($All) {
     # 首页小测入口 2026-12 起叫「随手练一练」（副标题「10 道 · 不计时长」），旧文案「小测」留作兜底
     if ((Tap-Text "随手练一练") -or (Tap-Text "小测")) { Start-Sleep -Milliseconds 900; Test-Page "quiz" } else { Add-Finding "quiz" "L1" "（导航）" "首页没找到「小测 / 随手练一练」入口" "" }
     if (Tap-Text "返回") { Start-Sleep -Milliseconds 800 }
-    if (Tap-Text "开始学习") { Start-Sleep -Milliseconds 2500; Test-Page "study" } else { Add-Finding "study" "L1" "（导航）" "首页没找到「开始学习」" "" }
+    # 2026-12-19 v3.0：目标完成后主按钮文案改为「继续加量 · 再学一组」，旧文案兜底
+    if ((Tap-Text "继续加量 · 再学一组") -or (Tap-Text "开始学习")) { Start-Sleep -Milliseconds 2500; Test-Page "study" } else { Add-Finding "study" "L1" "（导航）" "首页没找到「开始学习 / 继续加量 · 再学一组」" "" }
 
     # ---- 学习页内：背面 / 收进词本弹层 / 退出确认弹层（2026-12-09 批 4-1 新增 3 屏）----
     if (Tap-Text "看释义") {

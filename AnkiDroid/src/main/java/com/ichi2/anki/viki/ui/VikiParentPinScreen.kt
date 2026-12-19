@@ -98,18 +98,21 @@ internal fun VikiPinPad(
                     contentAlignment = Alignment.Center,
                 ) {
                     val typed = input.getOrNull(i)
+                    // v3.0：未填=空心暖灰圈，已填=实心橙点，一眼区分进度
                     if (typed == null) {
                         Box(
                             Modifier
                                 .size(dotSize)
                                 .clip(CircleShape)
-                                .background(colors.outline),
+                                .background(colors.surface)
+                                .border(1.5.dp, colors.outlineStrong, CircleShape),
                         )
                     } else {
-                        Text(
-                            typed.toString(),
-                            style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold, lineHeight = 30.sp),
-                            color = colors.textPrimary,
+                        Box(
+                            Modifier
+                                .size(dotSize)
+                                .clip(CircleShape)
+                                .background(colors.primary),
                         )
                     }
                 }
@@ -149,9 +152,10 @@ private fun PinKey(
         modifier =
             modifier
                 .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(if (secondary) colors.surface else colors.primarySoft)
-                .border(1.dp, colors.outline, RoundedCornerShape(14.dp))
+                // v3.0：数字键改中性奶白圆角键 + 1dp 淡边，不再整片浅橙像计算器
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (secondary) colors.neutralSoft.copy(alpha = 0.55f) else colors.surface)
+                .border(1.dp, colors.outline, RoundedCornerShape(16.dp))
                 .clickable(onClick = onClick),
     ) {
         Text(

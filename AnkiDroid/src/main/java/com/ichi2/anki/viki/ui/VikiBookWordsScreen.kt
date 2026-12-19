@@ -232,18 +232,11 @@ fun VikiBookWordsScreen(
         }
         // v15 词表：一张大白卡 + 词条细分隔线（不再一词一卡）
         val listShape = RoundedCornerShape(dims.cardCorner)
-        Box(Modifier.fillMaxSize().padding(bottom = dims.shadowOffset)) {
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .offset(y = dims.shadowOffset)
-                    .clip(listShape)
-                    .background(colors.shadowHard),
-            )
-            Column(
+        // v3.0：去掉实色厚纸片近层，只留柔和环境阴影 + 1dp 淡描边
+        Column(
                 Modifier
                     .fillMaxSize()
-                    .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                    .shadow(5.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
                     .clip(listShape)
                     .background(colors.surface)
                     .border(BorderStroke(dims.border, colors.outline), listShape)
@@ -325,14 +318,13 @@ fun VikiBookWordsScreen(
                                 }
                             }
                             if (index != hits.lastIndex) {
-                                Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                                Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline.copy(alpha = 0.7f)))
                             }
                         }
                     }
                     item { Spacer(Modifier.height(dims.space24)) }
                 }
             }
-        }
 
         detail?.let { shown ->
             WordDetailSheet(
@@ -505,7 +497,6 @@ internal fun WordDetailSheet(
                                 Modifier
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(colors.yellowBg)
-                                    .border(BorderStroke(1.2.dp, colors.yellowBorder), RoundedCornerShape(10.dp))
                                     .clickable { speaker.speakSyllable(chunk, word, idx) }
                                     .padding(horizontal = 10.dp, vertical = 3.dp),
                         )
@@ -551,7 +542,6 @@ internal fun WordDetailSheet(
                                             Modifier
                                                 .clip(chipShape)
                                                 .background(colors.yellowBg)
-                                                .border(BorderStroke(1.2.dp, colors.yellowBorder), chipShape)
                                                 .padding(horizontal = 11.dp, vertical = 7.dp),
                                     ) {
                                         Row(

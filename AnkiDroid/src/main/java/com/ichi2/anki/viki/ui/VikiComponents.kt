@@ -399,7 +399,7 @@ fun VikiPill(
                 .height(MaterialTheme.vikiDimens.pillHeight)
                 .clip(shape)
                 .background(bgOverride ?: c.surface)
-                .border(BorderStroke(1.6.dp, lineOverride ?: if (tone == VikiTone.Neutral) c.outline else tone.line()), shape)
+                .border(BorderStroke(1.dp, lineOverride ?: if (tone == VikiTone.Neutral) c.outline else tone.line()), shape)
                 .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -464,7 +464,7 @@ fun VikiTag(
                 .height(MaterialTheme.vikiDimens.tagHeight)
                 .clip(shape)
                 .background(if (neutral) c.track else tone.bg())
-                .then(if (neutral) Modifier else Modifier.border(BorderStroke(1.2.dp, tone.line()), shape))
+                .then(if (neutral) Modifier else Modifier.border(BorderStroke(1.dp, tone.line()), shape))
                 .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -494,7 +494,7 @@ fun VikiStickerIcon(
                 .size(size)
                 .clip(RoundedCornerShape(99.dp))
                 .background(if (filled) (if (tone == VikiTone.Neutral) c.surface else tone.bg()) else Color.Transparent)
-                .border(BorderStroke(1.4.dp, if (tone == VikiTone.Neutral) c.outline else tone.line()), RoundedCornerShape(99.dp)),
+                .border(BorderStroke(1.dp, if (tone == VikiTone.Neutral) c.outline else tone.line()), RoundedCornerShape(99.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tone.fg(), modifier = Modifier.size(iconSize))
@@ -633,7 +633,7 @@ fun VikiPageHeader(
                             .size(44.dp)
                             .clip(CircleShape)
                             .background(c.surface)
-                            .border(BorderStroke(1.4.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape),
+                            .border(BorderStroke(1.dp, c.outlineStrong.copy(alpha = 0.45f)), CircleShape),
                 ) {
                     Icon(VikiIcons.back, contentDescription = "返回", tint = c.primaryDark, modifier = Modifier.size(22.dp))
                 }
@@ -829,7 +829,7 @@ fun VikiBottomBar(
             .background(c.surface)
             .navigationBarsPadding(),
     ) {
-        Box(Modifier.fillMaxWidth().height(1.4.dp).background(c.outline))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(c.outline))
         Row(
             Modifier.fillMaxWidth().height(d.navHeight),
             horizontalArrangement = Arrangement.SpaceEvenly,
@@ -1353,14 +1353,7 @@ fun VikiIdleOverlay(
             contentAlignment = Alignment.Center,
         ) {
             val w = maxWidth * 0.82f
-            Box(Modifier.width(w).padding(bottom = d.shadowOffset)) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .offset(y = d.shadowOffset)
-                        .clip(shape)
-                        .background(c.shadowHard),
-                )
+            Box(Modifier.width(w)) {
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -1417,7 +1410,7 @@ fun VikiConfirmDialog(
 /** 统一的列表分隔细线（1.2dp），比 Divider 更浅，不抢卡结构。 */
 @Composable
 fun VikiHairLine(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().height(1.2.dp).background(MaterialTheme.vikiColors.outline.copy(alpha = 0.7f)))
+    Box(modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.vikiColors.outline.copy(alpha = 0.7f)))
 }
 
 /** 卡内一行「标签 + 内容」，用于背面的词形 / 常搭配 / 易混。 */
@@ -1474,7 +1467,7 @@ fun VikiDialogSecondaryButton(
         Modifier
             .heightIn(min = 56.dp)
             .clip(shape)
-            .border(BorderStroke(1.6.dp, if (danger) c.coralBorder else c.outline), shape)
+            .border(BorderStroke(1.dp, if (danger) c.coralBorder else c.outline), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
@@ -1502,7 +1495,7 @@ fun VikiQuitChip(
                 .size(size)
                 .clip(CircleShape)
                 .background(c.surface)
-                .border(BorderStroke(1.6.dp, c.outline), CircleShape)
+                .border(BorderStroke(1.dp, c.outline), CircleShape)
                 .clickable(onClick = onClick),
     ) {
         Icon(
@@ -1570,7 +1563,7 @@ fun VikiSpeakChip(
                 .heightIn(min = 46.dp)
                 .clip(RoundedCornerShape(99.dp))
                 .background(c.surface)
-                .border(BorderStroke(1.4.dp, c.outlineStrong), RoundedCornerShape(99.dp))
+                .border(BorderStroke(1.dp, c.outlineStrong), RoundedCornerShape(99.dp))
                 .clickable(onClick = onClick)
                 .padding(horizontal = 18.dp),
     ) {
@@ -1651,8 +1644,8 @@ fun VikiWeekBars(
                             ).then(
                                 when {
                                     m <= 0 -> Modifier
-                                    today -> Modifier.border(1.2.dp, c.primaryDark, RoundedCornerShape(9.dp))
-                                    else -> Modifier.border(1.2.dp, Color(0xFFF8CBAE), RoundedCornerShape(9.dp))
+                                    today -> Modifier.border(1.dp, c.outlineStrong, RoundedCornerShape(9.dp))
+                                    else -> Modifier.border(1.dp, c.outline, RoundedCornerShape(9.dp))
                                 },
                             ),
                     )
@@ -1838,7 +1831,6 @@ internal fun VikiSyllableChip(
                 .widthIn(min = 56.dp)
                 .clip(shape)
                 .background(colors.yellowBg)
-                .border(BorderStroke(1.2.dp, colors.yellowBorder), shape)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 14.dp),
     ) {
@@ -2113,7 +2105,7 @@ internal fun VikiExampleCard(
                         .size(if (compact) 40.dp else 44.dp)
                         .clip(CircleShape)
                         .background(colors.surface)
-                        .border(BorderStroke(1.2.dp, colors.yellowBorder), CircleShape)
+                        .border(BorderStroke(1.dp, colors.outline), CircleShape)
                         .clickable(onClick = onSpeak),
             ) {
                 Icon(
@@ -2172,7 +2164,7 @@ internal fun VikiAnswerFeedback(
                 .heightIn(min = if (sub.isBlank()) 44.dp else 64.dp)
                 .clip(shape)
                 .background(bg)
-                .border(BorderStroke(1.2.dp, bd), shape)
+                .border(BorderStroke(1.dp, bd), shape)
                 .padding(horizontal = 14.dp, vertical = 11.dp),
     ) {
         Box(
@@ -2372,7 +2364,7 @@ internal fun VikiAutoJudgeHint(
                 .height(if (compact) 26.dp else d.primaryButtonHeight)
                 .clip(shape)
                 .background(c.neutralSoft)
-                .border(BorderStroke(1.4.dp, c.outline), shape),
+                .border(BorderStroke(1.dp, c.outline), shape),
     ) {
         Text(
             text,

@@ -1838,7 +1838,7 @@ private fun LearnPanelLegacy(
                                             .size(44.dp)
                                             .clip(CircleShape)
                                             .background(colors.surface)
-                                            .border(BorderStroke(1.2.dp, colors.yellowBorder), CircleShape)
+                                            .border(BorderStroke(1.dp, colors.outline), CircleShape)
                                             .clickable { onSpeakSentence(en) },
                                         contentAlignment = Alignment.Center,
                                     ) {

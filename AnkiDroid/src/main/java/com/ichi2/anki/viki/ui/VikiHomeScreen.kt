@@ -276,7 +276,7 @@ private fun HomeEntryTile(
                                 .alignByBaseline()
                                 .clip(RoundedCornerShape(99.dp))
                                 .background(c.coralBg)
-                                .border(BorderStroke(1.2.dp, c.coralBorder), RoundedCornerShape(99.dp))
+                                .border(BorderStroke(1.dp, c.coralBorder.copy(alpha = 0.55f)), RoundedCornerShape(99.dp))
                                 .padding(horizontal = 8.dp, vertical = 4.dp),
                     ) {
                         Text(

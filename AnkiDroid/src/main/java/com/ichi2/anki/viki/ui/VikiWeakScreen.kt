@@ -147,20 +147,12 @@ fun VikiWeakScreen(
                 // 2026-12-14 真机：列表容器原来 fillMaxSize，只有 1 个词时也拉满整屏，
                 // 下面一大片白。改成白卡跟着内容长，最多长到剩下的高度（超出照样能滚）。
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    Box(Modifier.fillMaxWidth().wrapContentHeight().padding(bottom = 5.dp)) {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .matchParentSize()
-                                    .offset(y = 5.dp)
-                                    .clip(listShape)
-                                    .background(colors.shadowHard),
-                        )
+                    Box(Modifier.fillMaxWidth().wrapContentHeight()) {
                         Column(
                             Modifier
                                 .fillMaxWidth()
                                 .wrapContentHeight()
-                                .shadow(10.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                                .shadow(5.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
                                 .clip(listShape)
                                 .background(colors.surface)
                                 .border(androidx.compose.foundation.BorderStroke(dims.border, colors.outline), listShape),
@@ -186,7 +178,7 @@ fun VikiWeakScreen(
                                         onLongPress = { pendingRemove = e },
                                     )
                                     if (index != list.lastIndex) {
-                                        Box(Modifier.fillMaxWidth().height(1.2.dp).background(colors.outline.copy(alpha = 0.75f)))
+                                        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline.copy(alpha = 0.7f)))
                                     }
                                 }
                                 // 2026-12-09 批 3（P1-10）：列表底部留白，最后一行不再贴着动作条
@@ -243,22 +235,14 @@ private fun WeakStatCard(
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     val shape = RoundedCornerShape(dims.cardCorner)
-    Box(modifier = Modifier.fillMaxWidth()) {
-        Box(
-            modifier =
-                Modifier
-                    .matchParentSize()
-                    .offset(y = 5.dp)
-                    .clip(shape)
-                    .background(colors.coralBorder.copy(alpha = 0.45f)),
-        )
+    Box(Modifier.fillMaxWidth().shadow(5.dp, shape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)) {
         Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .clip(shape)
                     .background(colors.coralBg)
-                    // v15-wrongbook：统计卡是纯粉底，没有外描边（底边靠下面那层硬阴影压住）
+                    .border(androidx.compose.foundation.BorderStroke(1.dp, colors.outline), shape)
                     .padding(vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -404,7 +388,7 @@ private fun WeakRow(
                     Modifier
                         .clip(pillShape)
                         .background(colors.coralBg)
-                        .border(androidx.compose.foundation.BorderStroke(1.2.dp, colors.coralBorder), pillShape)
+                        .border(androidx.compose.foundation.BorderStroke(1.dp, colors.coralBorder.copy(alpha = 0.6f)), pillShape)
                         .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
                 Text(

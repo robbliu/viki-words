@@ -218,7 +218,7 @@ private fun BadgeRow(
                         .height(29.dp)
                         .clip(RoundedCornerShape(99.dp))
                         .background(c.highlight)
-                        .border(1.2.dp, c.outlineStrong, RoundedCornerShape(99.dp))
+                        .border(1.dp, c.outlineStrong, RoundedCornerShape(99.dp))
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
