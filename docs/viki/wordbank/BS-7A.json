@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "_note": "北师大版七年级上册，274 词（4 个单元）。单词与单元归属来自用户提供的单词表截图；释义/例句本地撰写；英音/美音由本地 Piper TTS 生成。 图片：本轮由百词斩 zpack 抽取（512×512 webp），原有 16 张手绘图保留。",
+ "_note": "北师大版七年级上册，276 词（4 个单元）。2026-12-19 按教材附录 Vocabulary in Each Unit 核对：补 ability / beyond / believe，移除附录无的 as；人名表 Names（58 个）不计入核心词汇。",
  "book": {
   "code": "BS-7A",
   "publisher": "北师大版",
@@ -4959,6 +4959,29 @@
    "title": "Unit 4",
    "words": [
     {
+     "id": "BS-7A-u4-ability",
+     "word": "ability",
+     "ipa": "/əˈbɪləti/",
+     "ipa_us": "/əˈbɪləti/",
+     "pos": "n.",
+     "cn": [
+      "才能，能力"
+     ],
+     "example_en": "A bird has the ability to fly.",
+     "example_cn": "鸟有飞行的能力。",
+     "syllable": "a-bi-li-ty",
+     "image": "2644.webp",
+     "audio_uk": "media/BS-7A/audio/ability-uk.mp3",
+     "audio_us": "media/BS-7A/audio/ability-us.mp3",
+     "tags": [
+      "BS-7A",
+      "L3"
+     ],
+     "syllable_source": "auto",
+     "ipa_us_source": "auto",
+     "example_source": "manual"
+    },
+    {
      "id": "BS-7A-u4-practise",
      "word": "practise",
      "ipa": "/ˈpræktɪs/",
@@ -5686,6 +5709,31 @@
      "example_source": "manual"
     },
     {
+     "id": "BS-7A-u4-beyond",
+     "word": "beyond",
+     "ipa": "/bɪˈjɒnd/",
+     "ipa_us": "/bɪˈjɒnd/",
+     "pos": "prep.",
+     "cn": [
+      "超出；除…之外"
+     ],
+     "example_en": "The lake is beyond the hills.",
+     "example_cn": "湖在山的那一边。",
+     "syllable": "be-yond",
+     "image": "1600.webp",
+     "audio_uk": "media/BS-7A/audio/beyond-uk.mp3",
+     "audio_us": "media/BS-7A/audio/beyond-us.mp3",
+     "tags": [
+      "BS-7A",
+      "L3"
+     ],
+     "syllable_source": "auto",
+     "ipa_us_source": "auto",
+     "collocation": "beyond one's expectation::超出某人的预期\nbeyond doubt::毫无疑问",
+     "confusable": "behind::在……后面\nbehold::看\nblond::金色的",
+     "example_source": "manual"
+    },
+    {
      "id": "BS-7A-u4-disability",
      "word": "disability",
      "ipa": "/ˌdɪsəˈbɪləti/",
@@ -6389,29 +6437,29 @@
      "confusable": "application::申请表（apply 是申请）"
     },
     {
-     "id": "BS-7A-u4-as",
-     "word": "as",
-     "ipa": "/æz/",
-     "ipa_us": "/æz; əz/",
-     "pos": "prep.",
+     "id": "BS-7A-u4-believe",
+     "word": "believe",
+     "ipa": "/bɪˈliːv/",
+     "ipa_us": "/bɪˈliːv/",
+     "pos": "v.",
      "cn": [
-      "作为",
-      "像……一样"
+      "认为；相信"
      ],
-     "example_en": "She works as a teacher.\nHe is famous as a singer.\nHe works as a teacher.",
-     "example_cn": "她当老师。\n他作为歌手很有名。\n他当老师。",
-     "syllable": "as",
-     "image": "media/BS-7A/images/as.webp",
-     "audio_uk": "media/BS-7A/audio/as-uk.mp3",
-     "audio_us": "media/BS-7A/audio/as-us.mp3",
+     "example_en": "I believe you can do it.",
+     "example_cn": "我相信你能做到。",
+     "syllable": "be-lieve",
+     "image": "518.webp",
+     "audio_uk": "media/BS-7A/audio/believe-uk.mp3",
+     "audio_us": "media/BS-7A/audio/believe-us.mp3",
      "tags": [
       "BS-7A",
       "L3"
      ],
-     "syllable_source": "machine",
-     "ipa_us_source": "youdao",
-     "collocation": "as a teacher::作为一名老师\nas fast as you can::尽可能快",
-     "confusable": "as::也表示像，如 as big as",
+     "syllable_source": "auto",
+     "ipa_us_source": "auto",
+     "form": "believing::现在分词\nbelieved::过去分词\nbelieved::过去式\nbelieves::第三人称单数",
+     "collocation": "believe in sb.::指信赖、信任、相信某人会成功\nbelieve it or not::信不信由你\nmake believe::假装…；装作…",
+     "confusable": "relieve::减轻\nbelie::误解\ndeliver::递送",
      "example_source": "manual"
     },
     {
