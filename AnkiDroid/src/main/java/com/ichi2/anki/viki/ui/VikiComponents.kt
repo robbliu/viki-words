@@ -238,20 +238,41 @@ fun VikiPrimaryButton(
                         modifier = Modifier.size(24.dp),
                     )
                 }
-                Text(
-                    text = text,
-                    // 2026-12-12：结算页「继续下一组 · 还剩 N 个词」被省略号吃掉。按钮宽度固定（主位 1.15），
-                    // 动态文案一律按字数降一档字号，宁可小一号也不截字（长文案本身也应在设计上收短）。
-                    style =
-                        when {
-                            text.length <= 8 -> MaterialTheme.vikiType.button
-                            text.length <= 12 -> MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold)
-                            else -> MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
-                        },
-                    color = if (enabled) Color.White else c.textTertiary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (text.contains('\n')) {
+                    // 显式两行主按钮（如「下一组」/「还剩 9 个词」）：主次两行都完整展示，不截字
+                    val lines = text.split('\n', limit = 2)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = lines[0],
+                            style = MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold),
+                            color = if (enabled) Color.White else c.textTertiary,
+                            maxLines = 1,
+                            textAlign = TextAlign.Center,
+                        )
+                        Text(
+                            text = lines[1],
+                            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                            color = if (enabled) Color.White.copy(alpha = 0.92f) else c.textTertiary,
+                            maxLines = 1,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                } else {
+                    Text(
+                        text = text,
+                        // 2026-12-12：结算页「继续下一组 · 还剩 N 个词」被省略号吃掉。按钮宽度固定（主位 1.15），
+                        // 动态文案一律按字数降一档字号，宁可小一号也不截字（长文案本身也应在设计上收短）。
+                        style =
+                            when {
+                                text.length <= 8 -> MaterialTheme.vikiType.button
+                                text.length <= 12 -> MaterialTheme.vikiType.t20.copy(fontWeight = FontWeight.ExtraBold)
+                                else -> MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold)
+                            },
+                        color = if (enabled) Color.White else c.textTertiary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }

@@ -170,6 +170,7 @@ class VikiHomeActivity : AnkiActivity() {
         // 记住词书页最后一次选的学段（小学/初中/高中/大学），下次进入自动带出
         libraryStage.value = sharedPrefs().getString(LIBRARY_STAGE_KEY, null)?.takeIf { it.isNotBlank() } ?: "PRI"
         applyTabFromIntent(intent)
+        restoreStudyResume()
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
             when (Prefs.appTheme) {
@@ -243,6 +244,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     markOriginFromWeak()
                                     weakOpen.value = false
                                     studyOpen.value = true
+                                    saveStudyResume()
                                 },
                                 onStartPractice = { words ->
                                     // 不预设题型：进选型页，池子只有这几个词；
@@ -270,14 +272,14 @@ class VikiHomeActivity : AnkiActivity() {
                                     markOriginFromBookWords(book)
                                     bookWords.value = null
                                     studyOpen.value = true
+                                    saveStudyResume()
                                 },
                                 onStartQuiz = { words, placement ->
-                                    // 小测设置页预选：书在计划里就选「当前计划」，否则选「全部已学」；
-                                    // 再叠加词表当前课次（搜索状态则用这批命中词收窄）
-                                    val inPlan = library.value?.bookOf(book.code)?.imported == true && book.code in planCodes.value
+                                    // 小测设置页预选「本页 N 词」：就是词表/课次当前命中的这一批词，
+                                    // 不按是否学过筛（预习也能测）；继续带上当前课次筛选作为初始过滤。
                                     drillWords.value = words
                                     drillMode.value = null
-                                    quizStartScope.value = if (inPlan) QuizScope.PLAN else QuizScope.ALL
+                                    quizStartScope.value = QuizScope.PAGE
                                     quizStartBookId.value = null
                                     quizStartPlacement.value = placement
                                     markOriginFromBookWords(book)
@@ -300,6 +302,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     markOriginFromWordbook(bookId)
                                     openBookId.value = null
                                     studyOpen.value = true
+                                    saveStudyResume()
                                 },
                                 onStartPractice = { words ->
                                     drillWords.value = words
@@ -496,8 +499,62 @@ class VikiHomeActivity : AnkiActivity() {
             else -> false
         }
 
+    /** 学习页进度兜底：切后台被系统回收 / 桌面图标重入时，回到学习页而不是丢失进度回首页 */
+    private fun saveStudyResume() {
+        val prefs = sharedPrefs().edit()
+        if (studyOpen.value) {
+            val scope = studyScope.value
+            prefs
+                .putBoolean(STUDY_RESUME_OPEN, true)
+                .putLong(STUDY_RESUME_AT, System.currentTimeMillis())
+                .putString(STUDY_RESUME_MODE, studyMode.value.name)
+                .putString(STUDY_RESUME_LABEL, studyScopeLabel.value)
+                .putString(STUDY_RESUME_SCOPE, scope?.joinToString("\u0001"))
+        } else {
+            prefs
+                .putBoolean(STUDY_RESUME_OPEN, false)
+                .remove(STUDY_RESUME_AT)
+                .remove(STUDY_RESUME_MODE)
+                .remove(STUDY_RESUME_LABEL)
+                .remove(STUDY_RESUME_SCOPE)
+        }
+        prefs.apply()
+    }
+
+    private fun restoreStudyResume() {
+        val prefs = sharedPrefs()
+        if (!prefs.getBoolean(STUDY_RESUME_OPEN, false)) return
+        // 只恢复当天的学习会话，避免隔天重开还停在旧卡片
+        val at = prefs.getLong(STUDY_RESUME_AT, 0L)
+        if (System.currentTimeMillis() - at > 24L * 3600L * 1000L) {
+            saveStudyResumeClear()
+            return
+        }
+        val mode =
+            runCatching {
+                StudyMode.valueOf(prefs.getString(STUDY_RESUME_MODE, StudyMode.NORMAL.name) ?: StudyMode.NORMAL.name)
+            }.getOrDefault(StudyMode.NORMAL)
+        val raw = prefs.getString(STUDY_RESUME_SCOPE, null)
+        studyMode.value = mode
+        studyScope.value = raw?.split("\u0001")?.filter { it.isNotEmpty() }?.toSet()
+        studyScopeLabel.value = prefs.getString(STUDY_RESUME_LABEL, null)
+        studyOpen.value = true
+    }
+
+    private fun saveStudyResumeClear() {
+        sharedPrefs()
+            .edit()
+            .putBoolean(STUDY_RESUME_OPEN, false)
+            .remove(STUDY_RESUME_AT)
+            .remove(STUDY_RESUME_MODE)
+            .remove(STUDY_RESUME_LABEL)
+            .remove(STUDY_RESUME_SCOPE)
+            .apply()
+    }
+
     private fun exitStudy() {
         studyOpen.value = false
+        saveStudyResumeClear()
         studyScope.value = null
         studyScopeLabel.value = null
         restoreOrigin()
@@ -579,6 +636,9 @@ class VikiHomeActivity : AnkiActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        // 只有明确带「切 tab」参数（设置页底部 tab 返回 / 灵动岛入口）才关掉叠层；
+        // 从桌面图标把后台任务拉回前台时 Intent 不带 EXTRA_TAB，必须保留正在学习/小测的页面与进度
+        if (intent.getStringExtra(EXTRA_TAB) == null) return
         studyOpen.value = false
         quizOpen.value = false
         weakOpen.value = false
@@ -586,6 +646,7 @@ class VikiHomeActivity : AnkiActivity() {
         openBookId.value = null
         bookWords.value = null
         badgesOpen.value = false
+        saveStudyResumeClear()
         applyTabFromIntent(intent)
     }
 
@@ -683,6 +744,7 @@ class VikiHomeActivity : AnkiActivity() {
             studyMode.value = mode
             clearOrigin()
             studyOpen.value = true
+            saveStudyResume()
         }
     }
 
@@ -757,5 +819,11 @@ class VikiHomeActivity : AnkiActivity() {
     companion object {
         /** 设置页底部 tab 切回本页时带的参数：HOME / DECKS / REPORT。 */
         const val EXTRA_TAB = "viki_tab"
+
+        private const val STUDY_RESUME_OPEN = "viki_study_resume_open"
+        private const val STUDY_RESUME_AT = "viki_study_resume_at"
+        private const val STUDY_RESUME_MODE = "viki_study_resume_mode"
+        private const val STUDY_RESUME_LABEL = "viki_study_resume_label"
+        private const val STUDY_RESUME_SCOPE = "viki_study_resume_scope"
     }
 }

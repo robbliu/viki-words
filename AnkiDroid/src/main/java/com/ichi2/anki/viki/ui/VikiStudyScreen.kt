@@ -1186,7 +1186,7 @@ private fun LearnPanelV15(
                 )
             }
 
-            // —— 卡片：占满剩余高度，内容居中
+            // —— 卡片：占满剩余高度，正面/反面都从顶部同一位置开始（点击显示答案不跳动）
             val cardBlock: @Composable (Modifier) -> Unit = { cardModifier ->
                 BoxWithConstraints(modifier = cardModifier) {
                     val innerMinHeight = maxHeight - if (shortLand) 18.dp else 40.dp
@@ -1196,9 +1196,8 @@ private fun LearnPanelV15(
                     ) {
                         // 外层固定：内容区可滚动，底部提示钉在卡内底部（2026-12-12）
                         Column(Modifier.fillMaxSize()) {
-                            // P0-1：反面内容经常高于可视区。weight(1f) 已经给出精确剩余高度，
-    // 不能再 heightIn(min = maxHeight-40) 把滚动区顶出卡片（会压到 footer 并被裁切）；
-    // 反面用 Top 对齐（Center 在内容超高时会两头被裁且滚不到头），正面仍居中。
+                            // P0-1：正面/反面统一 Top 对齐：weight(1f) 已给出精确剩余高度；
+// 若正面居中、翻开反面改 Top，点「显示答案」时整块内容会上下跳（2026-12-19 用户反馈）。
                             Column(
                                 modifier =
                                     Modifier
@@ -1206,7 +1205,7 @@ private fun LearnPanelV15(
                                         .weight(1f)
                                         .then(if (revealed) Modifier else Modifier.heightIn(min = innerMinHeight))
                                         .verticalScroll(scroll),
-                                verticalArrangement = if (revealed) Arrangement.Top else Arrangement.Center,
+                                verticalArrangement = Arrangement.Top,
                                 horizontalAlignment = if (revealed) Alignment.Start else Alignment.CenterHorizontally,
                             ) {
                                 if (!revealed) {

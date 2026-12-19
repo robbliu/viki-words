@@ -358,9 +358,9 @@ fun VikiBookWordsScreen(
             primaryText = if (wholeBook) "练这本 ${all.size} 个词" else "练这 ${hits.size} 个词",
             onPrimary = { onStartStudy(hits.map { it.word }) },
             secondaryText = if (wholeBook) "小测这 ${all.size} 个词" else "小测这 ${hits.size} 个词",
-            // 非搜索状态只带课次筛选：让「当前范围 ∩ 书/单元/课」在小测页四段范围下都成立；
-            // 搜索命中是任意子集，额外带词收窄池子。
-            onSecondary = { onStartQuiz(if (query.isBlank()) emptyList() else hits.map { it.word }, quizPlacement) },
+            // 始终把当前命中的整批词带进小测：小测页用它做「本页 N 词」范围（不按是否学过筛），
+            // 19 词按每组 ≤10 题分组；课次筛选继续带上，作为可在小测页调整的初始过滤。
+            onSecondary = { onStartQuiz(hits.map { it.word }, quizPlacement) },
             enabled = hits.isNotEmpty(),
         )
         Spacer(Modifier.height(dims.space8))

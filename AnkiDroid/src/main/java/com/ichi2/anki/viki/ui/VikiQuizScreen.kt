@@ -95,10 +95,10 @@ import java.io.File
 import kotlin.random.Random
 
 /**
- * 小测范围（四选一）：当前计划 / 全部已学 / 错题本 / 我的词本。
+ * 小测范围：当前计划 / 全部已学 / 错题本 / 我的词本 / 本页词。
  *
- * 前两个按「已经学过」筛（小测只练熟词，不拿没学过的词考人）；
- * 后两个是用户显式指定的集合，**不再按学过筛**——词本里可能还有没学过的词，用户就是要练它们。
+ * 前两个按「已经学过」筛；本页词是用户从词表/课次页面显式点「小测这 N 个词」带进来的
+ * 那一批词（**不按学过筛**，预习也能测）；后两个也是用户显式指定的集合。
  */
 enum class QuizScope(
     val label: String,
@@ -107,6 +107,7 @@ enum class QuizScope(
     ALL("全部已学"),
     WEAK("错题本"),
     WORDBOOK("我的词本"),
+    PAGE("本页词"),
 }
 
 /**
@@ -1218,6 +1219,15 @@ fun VikiQuizScreen(
     /** 本轮答错的词，结果页给「再练这几个」用 */
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
 
+    /**
+     * 小测分组：先到先测，每组最多 [VikiQuizLevel.quizCount] 题（默认 10）。
+     * roundLeft = 还没测到的词名队列；roundNo/roundTotal = 第几组/共几组。
+     * 单组路径（错题本拼一拼等）保持 roundTotal = 0，不显示分组提示。
+     */
+    var roundLeft by remember { mutableStateOf<List<String>>(emptyList()) }
+    var roundNo by remember { mutableStateOf(0) }
+    var roundTotal by remember { mutableStateOf(0) }
+
     /** 本轮开始时间，结算页算「用时」用（重开一轮就重置） */
     var sessionStartAt by remember { mutableStateOf(System.currentTimeMillis()) }
 
@@ -1242,7 +1252,7 @@ fun VikiQuizScreen(
     }
     val scope = rememberCoroutineScope()
     val scopePool =
-        remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks) {
+        remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks, startWords) {
             when (quizScope) {
                 QuizScope.PLAN -> quizPool(library, planCodes, learnedWords)
                 QuizScope.ALL -> quizPool(library, null, learnedWords)
@@ -1256,16 +1266,25 @@ fun VikiQuizScreen(
                             .orEmpty()
                     quizPool(library, null, null).filter { it.word.lowercase() in words }
                 }
+                // 本页 N 词：来自词表/课次页的那一批词，不按是否学过滤（预习也能测）
+                QuizScope.PAGE -> {
+                    val wanted = startWords.map { it.trim().lowercase() }.toSet()
+                    quizPool(library, null, null).filter { it.word.trim().lowercase() in wanted }
+                }
             }
         }
-    // 带词进来（错题本拼一拼 / 词本 / 词表搜索命中）时在范围池内收窄到这批词；不越过范围池
+    // 带词进来（错题本拼一拼 / 词本 / 词表命中）时在范围池内收窄到这批词；不越过范围池。
+    // 从「本页词」进来后用户切去别的范围（全部已学/错题本/我的词本），不再拿本页词收窄。
     val basePool =
-        remember(scopePool, startWords) {
-            if (startWords.isEmpty()) {
-                scopePool
-            } else {
-                val wanted = startWords.map { it.trim().lowercase() }.toSet()
-                scopePool.filter { it.word.trim().lowercase() in wanted }
+        remember(scopePool, startWords, startScope, quizScope) {
+            when {
+                startWords.isEmpty() -> scopePool
+                quizScope == QuizScope.PAGE -> scopePool
+                startScope == QuizScope.PAGE -> scopePool
+                else -> {
+                    val wanted = startWords.map { it.trim().lowercase() }.toSet()
+                    scopePool.filter { it.word.trim().lowercase() in wanted }
+                }
             }
         }
     val pool = remember(basePool, placement, library) { library?.filterByPlacement(basePool, placement) ?: basePool }
@@ -1311,6 +1330,9 @@ fun VikiQuizScreen(
         wrongWords = emptyList()
         lookBack = null
         retriedWords = emptySet()
+        roundLeft = emptyList()
+        roundNo = 0
+        roundTotal = 0
         mode = next
         itemModes = List(qs.size) { next }
         questions = qs
@@ -1325,10 +1347,10 @@ fun VikiQuizScreen(
     /**
      * 多选题型混着出（2026-12-05 起小测的标准入口，见 v15-quiz 设计稿）。
      *
-     * 出题顺序先说清楚：词洗一遍，第 i 题用第 i % n 个词；题型按"每种先各来一道、
-     * 剩下的随机"铺开再打乱，所以勾了 3 种、出 10 题时三种一定会都出现。
-     * 某个题型对这个词出不了题（比如没配图、词组不能拼写），就地降级成选择题，
-     * 不因为一种题型抽不出来就少一道题。
+     * 出题顺序先说清楚：这一组词洗一遍，每个词只出一题（不再用 i % n 循环凑满 10 题，
+     * 否则 19 个词测一轮只覆盖 10 个、还反复考同一个词）。题型按"每种先各来一道、
+     * 剩下的随机"铺开再打乱，勾了几种都会尽量出现。某个题型对这个词出不了题，
+     * 就地降级成选择题，不因为一种题型抽不出来就少一道题。
      */
     fun buildMixed(
         picks: Set<QuizMode>,
@@ -1341,10 +1363,11 @@ fun VikiQuizScreen(
                 only.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
             }
         if (source.isEmpty() || picks.isEmpty()) return null
-        val count = VikiQuizLevel.quizCount(ctx)
         val options = VikiQuizLevel.optionCount(ctx)
         val fallbackPool = library?.words.orEmpty()
         val words = source.shuffled()
+        // 每组最多 quizCount 题，词少于 quizCount 时按词数出，不重复抽词
+        val count = minOf(VikiQuizLevel.quizCount(ctx), words.size)
         val picksList = picks.toList()
         val plan = ArrayList<QuizMode>(count)
         for (i in 0 until count) plan.add(if (i < picksList.size) picksList[i] else picksList.random())
@@ -1353,7 +1376,7 @@ fun VikiQuizScreen(
         val qs = ArrayList<QuizQuestion>(count)
         val used = ArrayList<QuizMode>(count)
         for (i in 0 until count) {
-            val w = words[i % words.size]
+            val w = words[i]
             var m = plan[i]
             var q =
                 buildQuestions(listOf(w), m, syllables, images, examples, 1, options, fallbackPool)
@@ -1376,18 +1399,25 @@ fun VikiQuizScreen(
         return qs to used
     }
 
-    fun startMixed(
+    /**
+     * 开始一组：queue 是这一轮还没测的词（已打乱），取最前面的 ≤quizCount 个出题，
+     * 剩下的留在 roundLeft 里，结算页点「下一组」接着测。
+     * 2026-12-10：建题整段挪到后台线程，主线程只负责落状态（防冷启动 ANR）。
+     */
+    fun launchGroup(
         picks: Set<QuizMode>,
-        only: List<String>? = null,
+        queue: List<String>,
+        groupNo: Int,
+        totalGroups: Int,
     ) {
-        // 2026-12-10：建题整段挪到后台线程，主线程只负责落状态。
-        // 原来在点击回调里同步跑，冷启动时叠加 JIT 编译要 5s+，直接把系统拖成 ANR。
-        if (building) return
+        if (building || queue.isEmpty()) return
         building = true
+        val thisGroup = queue.take(VikiQuizLevel.quizCount(ctx))
+        val left = queue.drop(thisGroup.size)
         scope.launch {
             val built =
                 try {
-                    withContext(Dispatchers.Default) { buildMixed(picks, only) }
+                    withContext(Dispatchers.Default) { buildMixed(picks, thisGroup) }
                 } catch (e: Exception) {
                     null
                 }
@@ -1408,8 +1438,23 @@ fun VikiQuizScreen(
             correct = 0
             sessionStartAt = System.currentTimeMillis()
             finished = qs.isEmpty()
+            roundLeft = left
+            roundNo = groupNo
+            roundTotal = totalGroups
             if (qs.isNotEmpty()) WordReport.begin(ctx, "quiz")
         }
+    }
+
+    fun startMixed(
+        picks: Set<QuizMode>,
+        only: List<String>? = null,
+    ) {
+        if (building) return
+        val queue = (if (only.isNullOrEmpty()) pool.map { it.word } else only).shuffled()
+        if (queue.isEmpty() || picks.isEmpty()) return
+        val per = VikiQuizLevel.quizCount(ctx)
+        val total = (queue.size + per - 1) / per
+        launchGroup(picks, queue, groupNo = 1, totalGroups = total)
     }
 
     // 错题本「拼一拼」上来就开考，不必先选题型；library 还没加载好时等它
@@ -1472,6 +1517,9 @@ fun VikiQuizScreen(
         retriedWords = emptySet()
         building = false
         mode = null
+        roundLeft = emptyList()
+        roundNo = 0
+        roundTotal = 0
     }
 
     // 空闲守护：30 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
@@ -1508,6 +1556,7 @@ fun VikiQuizScreen(
                         onPlacement = { placement = it },
                         poolSize = pool.size,
                         hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
+                        pageWordsLabel = if (startScope == QuizScope.PAGE && startWords.isNotEmpty()) "本页 ${startWords.size} 词" else null,
                         scope = quizScope,
                         onScope = {
                             quizScope = it
@@ -1567,6 +1616,18 @@ fun VikiQuizScreen(
                         correct = correct,
                         wrongWords = wrongWords,
                         usedSec = ((System.currentTimeMillis() - sessionStartAt) / 1000).toInt(),
+                        groupNo = roundNo,
+                        groupTotal = roundTotal,
+                        nextGroupLeft = roundLeft.size,
+                        onNextGroup = {
+                            val picks =
+                                if (pickedModes.isNotEmpty()) {
+                                    pickedModes
+                                } else {
+                                    setOfNotNull(mode)
+                                }
+                            launchGroup(picks, roundLeft, roundNo + 1, roundTotal)
+                        },
                         onRetry = {
                             if (pickedModes.isEmpty()) mode?.let { start(it) } else startMixed(pickedModes)
                         },
@@ -1581,6 +1642,7 @@ fun VikiQuizScreen(
                         mode = qm,
                         index = index,
                         total = questions.size,
+                        groupText = if (roundTotal > 1) "第$roundNo/$roundTotal 组" else null,
                         speaker = speaker,
                         onAnswer = { ok ->
                             val word = questions[index].word
@@ -1729,6 +1791,8 @@ private fun QuizChooser(
     onPlacement: (VikiPlacementFilter?) -> Unit,
     poolSize: Int,
     hasPlan: Boolean,
+    /** 从词表/课次页带词进来时，首段胶囊显示「本页 N 词」并选中 PAGE 范围 */
+    pageWordsLabel: String? = null,
     /** 一本词书都没有：只有这种情形才说「词书还没导入」 */
     noBooks: Boolean = false,
     scope: QuizScope,
@@ -1759,6 +1823,8 @@ private fun QuizChooser(
         LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
     // 九宫格列数：竖屏 3×3「一屏看全」；横屏右栏较窄，还是 3 列（靠双栏腾出高度）
     val cols = 3
+    val perGroup = VikiQuizLevel.quizCount(ctx)
+    val groupCount = if (poolSize > 0) (poolSize + perGroup - 1) / perGroup else 0
     Column(modifier = Modifier.fillMaxSize()) {
         @Composable
         fun ChooserInfo() {
@@ -1783,11 +1849,21 @@ private fun QuizChooser(
                         .padding(4.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxSize()) {
-                    ScopeChip(
-                        "当前计划",
-                        selected = scope == QuizScope.PLAN,
-                        modifier = Modifier.weight(1f),
-                    ) { onScope(QuizScope.PLAN) }
+                    // 来自词表/课次页时，第一段换成「本页 N 词」（不按是否学过筛，预习也能测），
+                    // 保留四段布局；其余场景仍是「当前计划」。
+                    if (pageWordsLabel != null) {
+                        ScopeChip(
+                            pageWordsLabel,
+                            selected = scope == QuizScope.PAGE,
+                            modifier = Modifier.weight(1f),
+                        ) { onScope(QuizScope.PAGE) }
+                    } else {
+                        ScopeChip(
+                            "当前计划",
+                            selected = scope == QuizScope.PLAN,
+                            modifier = Modifier.weight(1f),
+                        ) { onScope(QuizScope.PLAN) }
+                    }
                     ScopeChip("全部已学", selected = scope == QuizScope.ALL, modifier = Modifier.weight(1f)) {
                         onScope(QuizScope.ALL)
                     }
@@ -1899,7 +1975,7 @@ private fun QuizChooser(
                             modifier = Modifier.alignByBaseline(),
                         )
                         Text(
-                            " 可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
+                            " 可以练，每组最多 $perGroup 题",
                             style = MaterialTheme.vikiType.t135,
                             color = colors.textSecondary,
                             modifier = Modifier.alignByBaseline(),
@@ -1908,7 +1984,11 @@ private fun QuizChooser(
                     // 横屏左栏高度紧，这行小字省掉（页头副标已交代「答对答错会写进复习计划」）
                     if (!landscape) {
                         Text(
-                            "抽到哪题算哪题，答对不涨星、答错会进错题本",
+                            if (groupCount > 1) {
+                                "共 $groupCount 组：每组做完点「下一组」，接着测剩下的词"
+                            } else {
+                                "抽到哪题算哪题，答对不涨星、答错会进错题本"
+                            },
                             style = MaterialTheme.vikiType.t12,
                             color = colors.textTertiary,
                             modifier = Modifier.padding(top = 3.dp),
@@ -2044,12 +2124,14 @@ private fun QuizChooser(
             }
         }
         // 动作条贴底（2026-12-09 批 3，P1-5）：有底部动作条的页一律贴底，不跟着内容浮在半屏
-        val quizCount = VikiQuizLevel.quizCount(ctx)
+        val totalQ = if (poolSize > 0) poolSize else VikiQuizLevel.quizCount(ctx)
         Text(
             if (selected.isEmpty()) {
                 "至少选一种题型"
+            } else if (groupCount > 1) {
+                "已选 ${selected.size} 种 · 共 $totalQ 题 · 分 $groupCount 组（每组 $perGroup 题）· 约 ${etaMinutesForQuiz(totalQ).coerceAtLeast(1)} 分钟"
             } else {
-                "已选 ${selected.size} 种 · $quizCount 题 · 约 ${etaMinutesForQuiz(quizCount).coerceAtLeast(1)} 分钟"
+                "已选 ${selected.size} 种 · $totalQ 题 · 约 ${etaMinutesForQuiz(totalQ).coerceAtLeast(1)} 分钟"
             },
             style = MaterialTheme.vikiType.t135,
             color = if (selected.isEmpty()) colors.coral else colors.textTertiary,
@@ -2408,6 +2490,8 @@ internal fun QuizRunner(
     mode: QuizMode,
     index: Int,
     total: Int,
+    /** 多组小测时右上角显示「第 1/2 组」；单组传 null */
+    groupText: String? = null,
     speaker: VikiSpeaker,
     onAnswer: (Boolean) -> Unit,
     onQuit: () -> Unit,
@@ -2611,7 +2695,11 @@ internal fun QuizRunner(
                         modifier = Modifier.weight(1f),
                     )
                     Spacer(Modifier.width(dims.space12))
-                    Text("${index + 1}/$total", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
+                    Text(
+                        if (groupText != null) "$groupText · ${index + 1}/$total" else "${index + 1}/$total",
+                        style = MaterialTheme.vikiType.t135,
+                        color = colors.textSecondary,
+                    )
                 }
             }
 
@@ -2628,7 +2716,7 @@ internal fun QuizRunner(
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(paneScroll),
-                verticalArrangement = Arrangement.spacedBy(if (shortLand) 8.dp else dims.cardGap, Alignment.CenterVertically),
+                verticalArrangement = Arrangement.spacedBy(if (shortLand) 8.dp else dims.cardGap),
             ) {
                 if (hint.isNotBlank()) {
                     Text(
@@ -3241,7 +3329,7 @@ internal fun QuizRunner(
                     if (right) {
                         Text(
                             // 2026-12-10：说清「停住的是什么」，别让孩子猜「停住」是什么意思
-                            if (held) "已停住 · 想好了点「下一题」" else "想自己安排下一题？点一下屏幕就停住",
+                            if (held) "已停住 · 想好了点「下一题」" else "想多看一眼？点一下屏幕，倒计时就停住",
                             style = MaterialTheme.vikiType.t135,
                             color = colors.textTertiary,
                             modifier = Modifier.fillMaxWidth(),
@@ -3680,15 +3768,19 @@ private fun QuizResult(
     correct: Int,
     wrongWords: List<String>,
     usedSec: Int,
+    groupNo: Int = 0,
+    groupTotal: Int = 0,
+    nextGroupLeft: Int = 0,
+    onNextGroup: () -> Unit = {},
     onRetry: () -> Unit,
     onRetryWrong: () -> Unit,
     onExit: () -> Unit,
 ) {
     var data by remember { mutableStateOf<SummaryData?>(null) }
-    LaunchedEffect(questions, correct, wrongWords) {
+    LaunchedEffect(questions, correct, wrongWords, groupNo, groupTotal, nextGroupLeft) {
         data =
             withContext(Dispatchers.IO) {
-                buildQuizSummary(ctx, questions, correct, wrongWords, usedSec)
+                buildQuizSummary(ctx, questions, correct, wrongWords, usedSec, groupNo, groupTotal, nextGroupLeft)
             }
     }
     val d = data
@@ -3698,12 +3790,23 @@ private fun QuizResult(
         }
         return
     }
+    val hasNext = nextGroupLeft > 0
     VikiSummaryScreen(
         data = d,
-        onPrimary = if (wrongWords.isNotEmpty()) onRetryWrong else onRetry,
+        onPrimary =
+            when {
+                hasNext -> onNextGroup
+                wrongWords.isNotEmpty() -> onRetryWrong
+                else -> onRetry
+            },
         onClose = onExit,
         // 拍板方案 B（再练优先）后结算页只有两枚：主位永远是「练」，次位是另一条练法或出口。
-        onSecondary = if (wrongWords.isNotEmpty()) onRetry else onExit,
+        onSecondary =
+            when {
+                hasNext -> if (wrongWords.isNotEmpty()) onRetryWrong else onExit
+                wrongWords.isNotEmpty() -> onRetry
+                else -> onExit
+            },
     )
 }
 
@@ -3714,6 +3817,9 @@ private suspend fun buildQuizSummary(
     correct: Int,
     wrongWords: List<String>,
     usedSec: Int,
+    groupNo: Int,
+    groupTotal: Int,
+    nextGroupLeft: Int,
 ): SummaryData {
     val wrong = wrongWords.toSet()
     val inputs =
@@ -3729,15 +3835,32 @@ private suspend fun buildQuizSummary(
         }
     val words = VikiSummary.enrich(ctx, inputs)
     val allRight = questions.isNotEmpty() && correct == questions.size
+    val hasNext = nextGroupLeft > 0
     val primary =
-        if (wrongWords.isNotEmpty()) {
-            "只练这 ${wrongWords.size} 个词"
-        } else {
-            "再测一次"
+        when {
+            hasNext -> "下一组\n还剩 $nextGroupLeft 个词"
+            wrongWords.isNotEmpty() -> "只练这 ${wrongWords.size} 个词"
+            else -> "再测一次"
+        }
+    val secondary =
+        when {
+            hasNext -> if (wrongWords.isNotEmpty()) "先练错词" else "回首页"
+            wrongWords.isNotEmpty() -> "再测一次"
+            else -> "回首页"
         }
     return SummaryData(
-        pill = "随手练一练 · ${questions.size} 题",
-        title = if (allRight) "小测全对！" else "小测完成",
+        pill =
+            if (groupTotal > 1) {
+                "小测 · 第 $groupNo/$groupTotal 组 · ${questions.size} 题"
+            } else {
+                "随手练一练 · ${questions.size} 题"
+            },
+        title =
+            when {
+                hasNext -> "第 $groupNo 组完成"
+                allRight -> "小测全对！"
+                else -> "小测完成"
+            },
         usedSec = usedSec,
         correct = correct,
         asked = questions.size,
@@ -3746,9 +3869,14 @@ private suspend fun buildQuizSummary(
         words = words,
         headerRight = if (wrongWords.isEmpty()) "全对" else "已进错题本",
         dist = VikiSummary.distOf(words),
-        note = "答对的也记了一次复习；哪天再见，看下面每个词右边那一行。",
+        note =
+            when {
+                hasNext -> "还有 $nextGroupLeft 个词没测，点「下一组」接着来；每组都会单独结算。"
+                groupTotal > 1 -> "全部 $groupTotal 组测完了。答对的也记了一次复习；哪天再见，看下面每个词右边那一行。"
+                else -> "答对的也记了一次复习；哪天再见，看下面每个词右边那一行。"
+            },
         primary = primary,
-        secondary = if (wrongWords.isNotEmpty()) "再测一次" else "回首页",
+        secondary = secondary,
     )
 }
 
