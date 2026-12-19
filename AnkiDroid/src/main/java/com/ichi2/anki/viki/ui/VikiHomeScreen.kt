@@ -308,6 +308,10 @@ private fun HomeLogo(
     // 胶囊按「字母最上沿 → 曲线最下沿」顶底对齐，不再按旧奶油卡 0.8 倍高度。
     val logoArtTop = logoH * 105f / 320f
     val logoArtH = logoH * 145f / 320f
+    // 2026-12-20：胶囊右侧留白 = 左侧 logo 可见文字距屏幕左边的边距。
+    // 图片画布 760 宽，文字（含描边）最左 x=61，所以图片本身左侧空出 61/760 个 logoW；
+    // 把这段空出来往右补到胶囊右侧，胶囊右缘就和文字左缘对称。
+    val logoTextLeftInset = logoW * 61f / 760f
     Row(
         Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
         verticalAlignment = Alignment.Top,
@@ -332,7 +336,7 @@ private fun HomeLogo(
             lineOverride = vikiColors.logoFrame,
             fgOverride = vikiColors.logoFrame,
             heightOverride = logoArtH,
-            modifier = Modifier.padding(top = logoArtTop),
+            modifier = Modifier.padding(top = logoArtTop, end = logoTextLeftInset),
         )
     }
 }
