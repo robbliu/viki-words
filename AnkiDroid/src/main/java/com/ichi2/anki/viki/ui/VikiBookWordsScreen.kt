@@ -557,9 +557,15 @@ internal fun WordDetailSheet(
             }
 
             // 释义：note 里有词性 + 中文就按词性分行（和学习卡背面同一个组件），没有才回落到资产的一行
+            // 存量 note 可能只录了词库完整义项里的一个子项（如 fine 只有「罚款」），
+            // 与学习卡/回炉卡共用 richerLibraryMeaning，按词库完整义项补全后再显示。
             // 弹层比整页窄，用 compact 档（20sp / 26dp 药丸）避免长释义把最后一个词劈成两行（见 UI_SPEC 附录 P.6）
-            val sensePos = detail.pos.ifBlank { entry?.pos.orEmpty() }
-            val senseCn = detail.cn.ifBlank { entry?.cn.orEmpty() }
+            val (sensePos, senseCn) =
+                remember(detail, entry, word, library) {
+                    val rawPos = detail.pos.ifBlank { entry?.pos.orEmpty() }
+                    val rawCn = detail.cn.ifBlank { entry?.cn.orEmpty() }
+                    VikiStudy.richerLibraryMeaning(library, word, cn = rawCn, pos = rawPos)
+                }
             if (sensePos.isNotBlank() || senseCn.isNotBlank()) {
                 VikiSenseBlock(pos = sensePos, cn = senseCn, compact = true)
             }
@@ -789,7 +795,7 @@ internal fun WordbookPickerSheet(
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "将自动收藏「${word}」",
+                            "将自动收藏「$word」",
                             style = MaterialTheme.vikiType.t12,
                             color = colors.textTertiary,
                             maxLines = 1,

@@ -14,8 +14,8 @@ import com.ichi2.anki.utils.ext.answerCard
 import com.ichi2.anki.viki.ui.VikiLibrary
 import com.ichi2.anki.viki.ui.cnOnly
 import com.ichi2.anki.viki.ui.vikiGoalNew
-import com.ichi2.anki.viki.ui.vikiReviewCap
 import com.ichi2.anki.viki.ui.vikiMixNewQuota
+import com.ichi2.anki.viki.ui.vikiReviewCap
 import timber.log.Timber
 
 /** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
@@ -287,7 +287,7 @@ object VikiStudy {
      * 词库条目是全库合并后的完整义项；存量 note 可能只带了其中一个义项（如 fine 只录了「罚款」）。
      * note 的释义正好是词库完整释义里的一个子项时，以词库为准补全，避免旧包/旧库只显示半个词。
      */
-    private fun richerLibraryMeaning(
+    internal fun richerLibraryMeaning(
         lib: VikiLibrary?,
         word: String,
         cn: String,
