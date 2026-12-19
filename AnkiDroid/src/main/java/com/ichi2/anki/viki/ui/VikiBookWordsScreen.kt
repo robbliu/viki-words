@@ -77,24 +77,10 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * 课次显示。蝶变小学的离线包按目录从 0 编号（0..31 = 第 1..32 单元），
- * 所以按书内基准 +1 换算；北京版等按 1 编号的书，0 才表示"没标单元"。
- * 负数 = 补录词（原词表里没有它的课次），一律显示"未分单元"，不硬塞进某一单元。
- */
-private fun unitLabel(
-    unit: Int,
-    base: Int,
-): String =
-    when {
-        unit < 0 -> "未分单元"
-        unit == 0 && base == 1 -> "未分单元"
-        else -> "第 ${unit - base + 1} 单元"
-    }
-
-/**
- * 词书详情：一册的所有词（可只看某个单元）+ 本册内搜索。
+ * 词书详情：一册的所有词（可只看某个单元 / 某一课）+ 本册内搜索。
  *
- * @param onStartStudy 带上本册（或当前单元 / 搜索命中的）词进学习会话
+ * @param onStartStudy 带上本册（或当前单元 / 课次 / 搜索命中的）词进学习会话
+ * @param onStartQuiz 带上当前词表和课次筛选进小测设置页；不改学习计划与调度
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -103,11 +89,13 @@ fun VikiBookWordsScreen(
     library: VikiLibrary?,
     onBack: () -> Unit,
     onStartStudy: (List<String>) -> Unit,
+    onStartQuiz: (List<String>, VikiPlacementFilter?) -> Unit = { _, _ -> },
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     var query by remember(book.code) { mutableStateOf("") }
     var unit by remember(book.code) { mutableStateOf<Int?>(null) }
+    var lesson by remember(book.code) { mutableStateOf<Int?>(null) }
     // 点词条打开的只读预览（不动任何学习状态）
     var detail by remember(book.code) { mutableStateOf<String?>(null) }
     // 已收藏的词（任意词本），列表右侧 ☆ 的状态
@@ -132,13 +120,23 @@ fun VikiBookWordsScreen(
     val all = remember(book.code, library) { library?.wordsOfBook(book.code).orEmpty() }
     val unitCounts = remember(book.code, library) { library?.unitCountsOfBook(book.code).orEmpty() }
     val unitBase = remember(book.code, library) { library?.unitBaseOfBook(book.code) ?: 1 }
+    val lessonCounts =
+        remember(book.code, unit, library) {
+            unit?.let { library?.lessonCountsOfBook(book.code, it).orEmpty() }.orEmpty()
+        }
 
     val hits =
-        remember(query, unit, book.code, library) {
+        remember(query, unit, lesson, book.code, library) {
             when {
                 query.isNotBlank() -> library?.searchInBook(query, book.code).orEmpty()
-                else -> library?.wordsOfBook(book.code, unit).orEmpty()
+                else -> library?.wordsOfBook(book.code, unit, lesson).orEmpty()
             }
+        }
+    val quizPlacement =
+        when {
+            query.isNotBlank() -> VikiPlacementFilter(book.code)
+            unit != null -> VikiPlacementFilter(book.code, unit, lesson)
+            else -> VikiPlacementFilter(book.code)
         }
 
     // 每行的掌握档：一次 prefs 读全表（VikiMastery.levels 内部只读一次 all），别在 item 里逐个取
@@ -170,12 +168,15 @@ fun VikiBookWordsScreen(
             onValueChange = { input ->
                 query = input
                 // 一旦开始搜，课次筛选让位：搜索始终覆盖整本
-                if (input.isNotEmpty()) unit = null
+                if (input.isNotEmpty()) {
+                    unit = null
+                    lesson = null
+                }
             },
             placeholder = "只在这本里搜",
         )
 
-        // 只有真正分了课的书才显示课次筛选（北京版教材按学期、北师大按册，都不分课）
+        // 只有真正分了单元的书才显示单元筛选
         if (unitCounts.size > 1 && query.isBlank()) {
             Spacer(Modifier.height(dims.space8))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -183,41 +184,64 @@ fun VikiBookWordsScreen(
                     UnitChip(
                         label = "全部 ${all.size}",
                         selected = unit == null,
-                        onClick = { unit = null },
+                        onClick = {
+                            unit = null
+                            lesson = null
+                        },
                     )
                 }
                 items(unitCounts) { (u, n) ->
                     UnitChip(
                         label = "${unitLabel(u, unitBase)} · $n",
                         selected = unit == u,
-                        onClick = { unit = u },
+                        onClick = {
+                            unit = u
+                            lesson = null
+                        },
+                    )
+                }
+            }
+        }
+
+        // 选中单元后、且该单元确实有课次级数据，才出现第二排课次胶囊
+        if (unit != null && query.isBlank() && lessonCounts.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
+            val unitTotal = unitCounts.firstOrNull { it.first == unit }?.second ?: hits.size
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    UnitChip(
+                        label = "整个单元 · $unitTotal",
+                        selected = lesson == null,
+                        onClick = { lesson = null },
+                    )
+                }
+                items(lessonCounts) { (l, n) ->
+                    UnitChip(
+                        label = "${lessonLabel(l)} · $n",
+                        selected = lesson == l,
+                        onClick = { lesson = l },
                     )
                 }
             }
         }
 
         Spacer(Modifier.height(11.dp))
-        // 两格：左白卡自报规模，右主按钮一键练这本（§9.3）
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(dims.cardGap)) {
-            VikiCard(modifier = Modifier.weight(1f), contentPaddingH = 15.dp, contentPaddingV = 12.dp) {
+        // 规模卡通栏：当前筛选（全书 / 单元 / 课 / 搜索）自报规模；练与小测两条路统一收在底部动作条（UI_SPEC §6.2.1）
+        VikiCard(modifier = Modifier.fillMaxWidth(), contentPaddingH = 15.dp, contentPaddingV = 11.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     when {
                         query.isNotBlank() -> "找到 ${hits.size} 个词"
+                        unit != null && lesson != null ->
+                            "${unitLabel(unit!!, unitBase)} · ${lessonLabel(lesson!!)} · ${hits.size} 个词"
                         unit != null -> "${unitLabel(unit!!, unitBase)} · ${hits.size} 个词"
                         else -> "全书 ${all.size} 个词"
                     },
                     style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
+                    modifier = Modifier.weight(1f),
                 )
                 Text("点词看释义", style = MaterialTheme.vikiType.t12, color = colors.textTertiary, maxLines = 1)
-            }
-            Box(Modifier.weight(1f).height(58.dp)) {
-                VikiCompactButton(
-                    text = if (query.isBlank() && unit == null) "练这本 ${all.size} 个词" else "练这 ${hits.size} 个词",
-                    onClick = { onStartStudy(hits.map { it.word }) },
-                    enabled = hits.isNotEmpty(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
             }
         }
         Spacer(Modifier.height(11.dp))
@@ -229,9 +253,15 @@ fun VikiBookWordsScreen(
                     when {
                         query.isNotBlank() -> "这本里没有「$query」"
                         all.isEmpty() -> "这一册还没有词"
+                        unit != null && lesson != null -> "这一课还没有词"
                         else -> "这个单元还没有词"
                     },
-                desc = if (query.isNotBlank()) "换个拼写或中文释义再搜，也可以去词书页搜全部词书" else "换个单元看看",
+                desc =
+                    when {
+                        query.isNotBlank() -> "换个拼写或中文释义再搜，也可以去词书页搜全部词书"
+                        unit != null && lesson != null -> "选「整个单元」或换个单元看看"
+                        else -> "换个单元看看"
+                    },
                 modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
             )
         }
@@ -240,7 +270,8 @@ fun VikiBookWordsScreen(
         // v3.0：去掉实色厚纸片近层，只留柔和环境阴影 + 1dp 淡描边
         Column(
             Modifier
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxWidth()
                 .shadow(5.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
                 .clip(listShape)
                 .background(colors.surface)
@@ -320,6 +351,19 @@ fun VikiBookWordsScreen(
                 item { Spacer(Modifier.height(dims.space24)) }
             }
         }
+
+        // 同一批词的两条练法：主按钮学习，次按钮小测（UI_SPEC §6.2.1，统一贴底动作条）
+        val wholeBook = query.isBlank() && unit == null
+        VikiPracticeActionBar(
+            primaryText = if (wholeBook) "练这本 ${all.size} 个词" else "练这 ${hits.size} 个词",
+            onPrimary = { onStartStudy(hits.map { it.word }) },
+            secondaryText = if (wholeBook) "小测这 ${all.size} 个词" else "小测这 ${hits.size} 个词",
+            // 非搜索状态只带课次筛选：让「当前范围 ∩ 书/单元/课」在小测页四段范围下都成立；
+            // 搜索命中是任意子集，额外带词收窄池子。
+            onSecondary = { onStartQuiz(if (query.isBlank()) emptyList() else hits.map { it.word }, quizPlacement) },
+            enabled = hits.isNotEmpty(),
+        )
+        Spacer(Modifier.height(dims.space8))
 
         detail?.let { shown ->
             WordDetailSheet(
@@ -413,7 +457,9 @@ internal fun WordDetailSheet(
     val entry = remember(word, library) { library?.entryOf(word) }
     val unitBase = remember(bookCode, library) { bookCode?.let { library?.unitBaseOfBook(it) } ?: 1 }
     val bookTitle = remember(bookCode, library) { bookCode?.let { library?.bookTitle(it) } }
-    val unit = remember(word, bookCode, library) { bookCode?.let { library?.unitOfWord(it, word) } }
+    val placement = remember(word, bookCode, library) { bookCode?.let { library?.placementOfWord(it, word) } }
+    val unit = placement?.unit
+    val lesson = placement?.lesson
     val speaker = rememberVikiSpeaker()
     val syllableText = entry?.syllable.orEmpty()
     val chunks =
@@ -615,6 +661,7 @@ internal fun WordDetailSheet(
                     buildString {
                         append("收录于《$bookTitle》")
                         unit?.let { append(" · ${unitLabel(it, unitBase)}") }
+                        if (unit != null && lesson != null && lesson > 0) append(" · ${lessonLabel(lesson)}")
                     },
                     style = MaterialTheme.vikiType.t135,
                     color = colors.textTertiary,

@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -1154,6 +1156,8 @@ fun VikiQuizScreen(
     startScope: QuizScope? = null,
     /** 随 startScope = WORDBOOK 一起点名哪一本 */
     startBookId: String? = null,
+    /** 从某册词表「小测这 N 个词」带进来的课次筛选；默认全部课次 */
+    startPlacement: VikiPlacementFilter? = null,
     /** 系统返回键的退出请求计数器：与左上 ✕ 同一条路（弹确认，而不是静默退出） */
     backRequest: Int = 0,
 ) {
@@ -1206,6 +1210,8 @@ fun VikiQuizScreen(
     // 没选过词本（null）时，点「我的词本」先弹浮层挑一本，而不是默认拿第一本；
     // 从「我的词本」详情的「选题型再练」进来时，直接点名那本
     var scopeBookId by remember { mutableStateOf(startBookId) }
+    // 课次级筛选（书 / 单元 / 课）：只在当前范围词池上求交集，不改计划、不写调度；切范围默认清空
+    var placement by remember { mutableStateOf(startPlacement) }
     var weakWords by remember { mutableStateOf<Set<String>>(emptySet()) }
     var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
 
@@ -1235,7 +1241,7 @@ fun VikiQuizScreen(
         }
     }
     val scope = rememberCoroutineScope()
-    val fullPool =
+    val scopePool =
         remember(library, planCodes, quizScope, scopeBookId, learnedWords, weakWords, wordbooks) {
             when (quizScope) {
                 QuizScope.PLAN -> quizPool(library, planCodes, learnedWords)
@@ -1252,15 +1258,17 @@ fun VikiQuizScreen(
                 }
             }
         }
-    // 错题本「只练这几个」：池子收到这批词，但仍旧先展示选型页，让用户挑题型
-    val pool =
-        remember(fullPool, startWords) {
+    // 带词进来（错题本拼一拼 / 词本 / 词表搜索命中）时在范围池内收窄到这批词；不越过范围池
+    val basePool =
+        remember(scopePool, startWords) {
             if (startWords.isEmpty()) {
-                fullPool
+                scopePool
             } else {
-                startWords.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
+                val wanted = startWords.map { it.trim().lowercase() }.toSet()
+                scopePool.filter { it.word.trim().lowercase() in wanted }
             }
         }
+    val pool = remember(basePool, placement, library) { library?.filterByPlacement(basePool, placement) ?: basePool }
     val speaker = rememberVikiSpeaker()
 
     LaunchedEffect(Unit) {
@@ -1494,10 +1502,18 @@ fun VikiQuizScreen(
             when {
                 mode == null ->
                     QuizChooser(
+                        library = library,
+                        basePool = basePool,
+                        placement = placement,
+                        onPlacement = { placement = it },
                         poolSize = pool.size,
                         hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
                         scope = quizScope,
-                        onScope = { quizScope = it },
+                        onScope = {
+                            quizScope = it
+                            // 换范围默认清空课次筛选，避免带着上一个范围的课次出现“0 词”假空态
+                            placement = null
+                        },
                         // 2026-12-14 真机：词书已经导入 21 本，只是这个范围还没学过词，
                         // 却提示「词书还没导入」，孩子以为要重新导入。按有无词书分开说。
                         noBooks = library == null || library.books.isEmpty(),
@@ -1706,6 +1722,11 @@ fun VikiQuizScreen(
 
 @Composable
 private fun QuizChooser(
+    library: VikiLibrary?,
+    /** 当前范围（已叠加带进来的词表）的词池，用来算课次级选项与交集词数 */
+    basePool: List<VikiWord>,
+    placement: VikiPlacementFilter?,
+    onPlacement: (VikiPlacementFilter?) -> Unit,
     poolSize: Int,
     hasPlan: Boolean,
     /** 一本词书都没有：只有这种情形才说「词书还没导入」 */
@@ -1729,6 +1750,8 @@ private fun QuizChooser(
     val ctx = LocalContext.current
     // 「我的词本」换本浮层（点 ▾ 或还没选过词本时点文本）
     var pickerOpen by remember { mutableStateOf(false) }
+    // 课次筛选抽屉（书 → 单元 → 课）
+    var placementPickerOpen by remember { mutableStateOf(false) }
     // 横屏只有 ~490dp 高：页头 + 范围 + 规模卡就吃满了整屏，3×3 九宫格会被推到滚动区外
     // （2026-12-10 横屏实测：题面全看不见）。故横屏改成左右双栏——左「页头/范围/规模」，
     // 右「选题型九宫格」，两栏各自可滚；竖屏仍是原来的单列滚动。
@@ -1786,6 +1809,68 @@ private fun QuizChooser(
                     )
                 }
             }
+            // 课次级筛选（轻量单行）：默认全部课次；选中后暖橙高亮并带独立 ✕ 一键清除
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                val placementText = placement?.let { library?.placementLabel(it) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(if (placement != null) colors.highlight else colors.surface)
+                            .border(
+                                1.dp,
+                                if (placement != null) colors.primary else colors.outline,
+                                RoundedCornerShape(24.dp),
+                            )
+                            .clickable { placementPickerOpen = true }
+                            .padding(start = 14.dp, end = 8.dp),
+                ) {
+                    Text(
+                        if (placementText == null) "课次：全部课次" else "课次：$placementText",
+                        style = MaterialTheme.vikiType.t135.copy(fontWeight = if (placement != null) FontWeight.Bold else FontWeight.Normal),
+                        color = if (placement != null) colors.primaryDark else colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                        Icon(
+                            VikiIcons.chevron,
+                            contentDescription = "选择课次",
+                            tint = if (placement != null) colors.primaryDark else colors.textTertiary,
+                            modifier = Modifier.rotate(90f).size(18.dp),
+                        )
+                    }
+                }
+                if (placement != null) {
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(colors.surface)
+                                .border(1.dp, colors.outline, CircleShape)
+                                .clickable { onPlacement(null) },
+                    ) {
+                        Icon(VikiIcons.close, contentDescription = "清除课次筛选", tint = colors.textSecondary, modifier = Modifier.size(18.dp))
+                    }
+                }
+            }
+            if (placementPickerOpen && library != null) {
+                QuizLessonPickerSheet(
+                    library = library,
+                    basePool = basePool,
+                    selected = placement,
+                    onPick = { onPlacement(it) },
+                    onDismiss = { placementPickerOpen = false },
+                )
+            }
             // 第一次点（或还没选过词本时）：直接弹浮层挑一本，挑完顺手把范围切到「我的词本」
             if (pickerOpen) {
                 VikiWordbookPickerSheet(
@@ -1831,16 +1916,19 @@ private fun QuizChooser(
                     }
                 } else {
                     Text(
-                        // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入
+                        // 空的原因不同，提示也不能共用一句：词本空 ≠ 词书没导入 ≠ 课次筛出 0 词
                         when {
-                            scope == QuizScope.WORDBOOK ->
+                            basePool.isEmpty() && scope == QuizScope.WORDBOOK ->
                                 when {
                                     wordbooks.isEmpty() -> "还没有词本，先去「词书 → 我的词本」建一本"
                                     scopeBookId == null -> "先点「我的词本」右边的 ▾ 选一本"
                                     else -> "这本词本还是空的：学习卡右上角点 ☆ 收词，或者进词本点「粘贴导入」"
                                 }
-                            scope == QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
+                            basePool.isEmpty() && scope == QuizScope.WEAK -> "错题本是空的：小测里答错的词会自动攒进来"
                             noBooks -> "词书还没导入，先去词书页看看"
+                            basePool.isEmpty() -> "这个范围还没学过词：先去学几个，或者换个范围再试"
+                            placement != null ->
+                                "当前范围里没有「${library?.placementLabel(placement).orEmpty()}」的可练词：换个范围或清除课次"
                             else -> "这个范围还没学过词：先去学几个，或者换个范围再试"
                         },
                         style = MaterialTheme.vikiType.t135,
@@ -1976,6 +2064,256 @@ private fun QuizChooser(
             )
         }
         Spacer(Modifier.height(dims.space8))
+    }
+}
+
+/**
+ * 小测课次抽屉：按「当前范围词池」里实际出现的书 → 单元 → 课次逐级选，所有数量都是
+ * 当前范围词池与该选项的交集词数。只筛小测池，不改学习计划、词书勾选或调度。
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuizLessonPickerSheet(
+    library: VikiLibrary,
+    basePool: List<VikiWord>,
+    selected: VikiPlacementFilter?,
+    onPick: (VikiPlacementFilter?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val bookCodes =
+        remember(library, basePool) {
+            basePool
+                .map { it.bookCode }
+                .distinct()
+                .filter { code ->
+                    val book = library.bookOf(code) ?: return@filter false
+                    (book.units.isNotEmpty() || book.hasLessons) &&
+                        library.countInPlacement(basePool, VikiPlacementFilter(code)) > 0
+                }
+        }
+    var bookCode by remember(selected, bookCodes) {
+        mutableStateOf(selected?.bookCode?.takeIf { it in bookCodes } ?: bookCodes.firstOrNull())
+    }
+    var unit by remember(selected, bookCode) {
+        mutableStateOf(selected?.takeIf { it.bookCode == bookCode }?.unit)
+    }
+    var lesson by remember(selected, bookCode, unit) {
+        mutableStateOf(selected?.takeIf { it.bookCode == bookCode && it.unit == unit }?.lesson)
+    }
+    val book = bookCode?.let { library.bookOf(it) }
+    val bookTotal = bookCode?.let { library.countInPlacement(basePool, VikiPlacementFilter(it)) } ?: 0
+    val unitCounts =
+        remember(library, basePool, bookCode) {
+            bookCode
+                ?.let { code ->
+                    library
+                        .unitCountsOfBook(code)
+                        .map { (u, _) ->
+                            u to library.countInPlacement(basePool, VikiPlacementFilter(code, u))
+                        }.filter { it.second > 0 }
+                }.orEmpty()
+        }
+    val unitBase = remember(bookCode, library) { bookCode?.let { library.unitBaseOfBook(it) } ?: 1 }
+    val lessonCounts =
+        remember(library, basePool, bookCode, unit, book) {
+            val code = bookCode
+            val u = unit
+            if (code == null || u == null || book?.hasLessons != true) {
+                emptyList()
+            } else {
+                library
+                    .lessonCountsOfBook(code, u)
+                    .map { (l, _) ->
+                        l to library.countInPlacement(basePool, VikiPlacementFilter(code, u, l))
+                    }.filter { it.second > 0 }
+            }
+        }
+    val unitTotal = unit?.let { u -> unitCounts.firstOrNull { it.first == u }?.second ?: 0 } ?: 0
+    val pickNow = {
+        val code = bookCode
+        val filter = code?.let { VikiPlacementFilter(it, unit, if (unit == null) null else lesson) }
+        onPick(filter)
+    }
+
+    VikiBottomSheet(onDismissRequest = onDismiss, showHandle = false, showOutline = false) {
+        Column(modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState())) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(
+                        "按课次筛选",
+                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.ExtraBold),
+                        color = colors.textPrimary,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "只筛当前范围的小测词 · 不影响学习计划",
+                        style = MaterialTheme.vikiType.t135,
+                        color = colors.textTertiary,
+                    )
+                }
+                Box(
+                    modifier = Modifier.size(56.dp).clip(CircleShape).clickable(onClick = onDismiss),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(colors.surface)
+                                .border(BorderStroke(1.dp, colors.outline), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(VikiIcons.close, contentDescription = "关闭", tint = colors.textPrimary, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+
+            if (bookCodes.isEmpty() || book == null) {
+                Text(
+                    "当前范围的词还没有分单元或课次，暂时不能按课次筛",
+                    style = MaterialTheme.vikiType.t16,
+                    color = colors.textSecondary,
+                    modifier = Modifier.padding(vertical = 16.dp),
+                )
+            } else {
+                if (bookCodes.size > 1) {
+                    Text("词书", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
+                    Spacer(Modifier.height(6.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        bookCodes.forEach { code ->
+                            val title = library.bookTitle(code)
+                            val n = library.countInPlacement(basePool, VikiPlacementFilter(code))
+                            QuizFilterChip(
+                                label = "$title · $n",
+                                selected = bookCode == code,
+                                onClick = {
+                                    bookCode = code
+                                    unit = null
+                                    lesson = null
+                                },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(14.dp))
+                } else {
+                    Text(
+                        "《${book.title}》 · 当前范围共 $bookTotal 个词",
+                        style = MaterialTheme.vikiType.t135,
+                        color = colors.textSecondary,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
+
+                if (unitCounts.isNotEmpty()) {
+                    Text("单元", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
+                    Spacer(Modifier.height(6.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        QuizFilterChip(
+                            label = "整本 · $bookTotal",
+                            selected = unit == null,
+                            onClick = {
+                                unit = null
+                                lesson = null
+                            },
+                        )
+                        unitCounts.forEach { (u, n) ->
+                            QuizFilterChip(
+                                label = "${unitLabel(u, unitBase)} · $n",
+                                selected = unit == u,
+                                onClick = {
+                                    unit = u
+                                    lesson = null
+                                },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(14.dp))
+                } else {
+                    Text("这本书在当前范围里没有可再细分的单元", style = MaterialTheme.vikiType.t12, color = colors.textTertiary)
+                    Spacer(Modifier.height(14.dp))
+                }
+
+                if (unit != null && lessonCounts.isNotEmpty()) {
+                    Text("课次（${unitLabel(unit!!, unitBase)}）", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
+                    Spacer(Modifier.height(6.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        QuizFilterChip(
+                            label = "整个单元 · $unitTotal",
+                            selected = lesson == null,
+                            onClick = { lesson = null },
+                        )
+                        lessonCounts.forEach { (l, n) ->
+                            QuizFilterChip(
+                                label = "${lessonLabel(l)} · $n",
+                                selected = lesson == l,
+                                onClick = { lesson = l },
+                            )
+                        }
+                    }
+                } else if (unit != null) {
+                    Text("选中的单元没有课次级数据，按整个单元小测", style = MaterialTheme.vikiType.t12, color = colors.textTertiary)
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+            VikiPracticeActionBar(
+                primaryText = "确定",
+                onPrimary = {
+                    pickNow()
+                    onDismiss()
+                },
+                secondaryText = "清除筛选",
+                onSecondary = {
+                    onPick(null)
+                    onDismiss()
+                },
+                enabled = bookCode != null,
+            )
+            Spacer(Modifier.height(4.dp))
+        }
+    }
+}
+
+@Composable
+private fun QuizFilterChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            Modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(if (selected) colors.highlight else colors.surface)
+                .border(
+                    1.dp,
+                    if (selected) colors.primary else colors.outline,
+                    RoundedCornerShape(24.dp),
+                )
+                .clickable { onClick() }
+                .padding(horizontal = 14.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.vikiType.t16.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal),
+            color = if (selected) colors.primaryDark else colors.textPrimary,
+            maxLines = 1,
+        )
     }
 }
 
@@ -2947,7 +3285,9 @@ private fun AroundSpeakerText(
 ) {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val icon = 40.dp
+    // 2026-12-19 回归修复：VikiSpeakButton(diameter = 40.dp) 的视觉圆钮被下限抬到 48dp，
+    // 这里必须按实际占位 48dp 算环绕留白与纵向碰撞区，否则单行短语（play basketball）会被喇叭压住。
+    val icon = 48.dp
     val gapX = 8.dp
     val gapY = 2.dp
     // 环绕留白：文字右边离喇叭 10dp（gapX 再留 2dp 给测量/渲染的取整误差，两处必须同宽）
@@ -2959,7 +3299,6 @@ private fun AroundSpeakerText(
             val fullPx = constraints.maxWidth
             val narrow = (maxWidth - reserve).coerceAtLeast(96.dp)
             val narrowPx = with(density) { narrow.roundToPx() }
-            val iconBottomPx = with(density) { (icon + gapY).roundToPx() }
             val laidFull =
                 remember(text, fullPx, style) {
                     measurer.measure(
@@ -2969,14 +3308,20 @@ private fun AroundSpeakerText(
                     )
                 }
             // 居中排版时，喇叭区间内的行会不会顶到喇叭？不会就没必要缩窄（短标题、单行单词都属于这种）
+            // 2026-12-19 回归修复：碰撞判定按喇叭真实矩形（x 右侧 48dp、y 顶部 48dp）算。
+            // 旧写法用「行底 > 42dp 就当在喇叭下面」：大字号/系统放大字体时首行行底本来就 > 42dp，
+            // 于是整题被判成「不相撞」，单行短语（play basketball）直接被喇叭压住。
+            val speakerBottomPx = with(density) { (icon + gapY).roundToPx() }
             val collides =
-                remember(laidFull, fullPx, style) {
+                remember(laidFull, fullPx, speakerBottomPx) {
+                    val reservePx = with(density) { reserve.roundToPx() }
                     (0 until laidFull.lineCount).any { i ->
-                        if (laidFull.getLineBottom(i) > iconBottomPx) {
+                        // 行的纵向区间 [lineTop, lineBottom] 与喇叭 [0, speakerBottom] 有交集才看横向
+                        if (laidFull.getLineTop(i) >= speakerBottomPx) {
                             false
                         } else {
                             val lineW = laidFull.getLineRight(i) - laidFull.getLineLeft(i)
-                            (fullPx + lineW) / 2 > fullPx - with(density) { reserve.roundToPx() }
+                            (fullPx + lineW) / 2 > fullPx - reservePx
                         }
                     }
                 }
@@ -2992,13 +3337,27 @@ private fun AroundSpeakerText(
             val splitAt =
                 remember(laid, narrow, density) {
                     var k = 0
-                    while (k < laid.lineCount && with(density) { laid.getLineBottom(k).toDp() } <= icon + gapY) {
+                    // 与喇叭纵向区间 [0, icon+gapY] 有交集的行（行顶还在喇叭底上方）都要让位
+                    while (k < laid.lineCount && with(density) { laid.getLineTop(k).toDp() } < icon + gapY) {
                         k++
                     }
                     if (k <= 0 || k >= laid.lineCount) -1 else laid.getLineStart(k)
                 }
             val head = if (splitAt > 0) text.substring(0, splitAt).trimEnd() else text
             val tail = if (splitAt > 0) text.substring(splitAt).trimStart() else ""
+            // 单行短语只差几 dp 放不进让位后的窄列时，轻微缩字号保持一行（如 play basketball），
+            // 不为了 2dp 把它硬折成两行；最多缩到 82%，再宽就正常折行。
+            val headStyle =
+                remember(laidFull, splitAt, narrowPx, style) {
+                    val fullLineW: Float = if (laidFull.lineCount == 1) laidFull.getLineRight(0) - laidFull.getLineLeft(0) else 0f
+                    val fs = style.fontSize
+                    if (splitAt <= 0 && fullLineW > narrowPx.toFloat() && fs.value > 0f) {
+                        val scale = (narrowPx.toFloat() / fullLineW).coerceAtLeast(0.82f)
+                        style.copy(fontSize = (fs.value * scale).sp)
+                    } else {
+                        style
+                    }
+                }
             if (!collides) {
                 Text(
                     text,
@@ -3014,7 +3373,7 @@ private fun AroundSpeakerText(
                     Box(Modifier.fillMaxWidth().padding(end = reserve)) {
                         Text(
                             head,
-                            style = style,
+                            style = headStyle,
                             color = color,
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = TextAlign.Center,

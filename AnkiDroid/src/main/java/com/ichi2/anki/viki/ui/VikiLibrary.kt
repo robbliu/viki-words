@@ -28,7 +28,8 @@ data class VikiSeries(
  *
  * @param total 词条数（0 = 还没有词表，占位）
  * @param kind textbook = 教材分册，wordlist = 词书/考试词表
- * @param units 与 entries 等长的课次号（全 0 = 这本书不分课）
+ * @param units 与 entries 等长的单元号（负数 = 补录未分单元）
+ * @param lessons 与 entries 等长的课次号（单元内从 1 编号；0 = 未分课；空表 = 这本书没有课次级）
  */
 data class VikiBook(
     val code: String,
@@ -41,13 +42,28 @@ data class VikiBook(
     val deckNames: List<String> = emptyList(),
     val entries: List<Int> = emptyList(),
     val units: List<Int> = emptyList(),
+    val lessons: List<Int> = emptyList(),
 ) {
     val imported: Boolean get() = deckNames.isNotEmpty() && total > 0
 
     val title: String get() = name
 
     val progress: Float get() = if (total <= 0) 0f else (learned.toFloat() / total).coerceIn(0f, 1f)
+
+    /** lessons 与 entries 等长且至少有一个有效课次，才显示「第 N 课」这一级 */
+    val hasLessons: Boolean get() = lessons.size == entries.size && lessons.any { it > 0 }
 }
+
+/**
+ * 课次筛选：书 → 单元 → 课。unit = null 表示整本；lesson = null 表示整个单元；
+ * lesson = 0 表示「未分课」；lesson > 0 表示单元内第几课。只用于词表展示与小测范围求交集，
+ * 不写进学习计划或调度。
+ */
+data class VikiPlacementFilter(
+    val bookCode: String,
+    val unit: Int? = null,
+    val lesson: Int? = null,
+)
 
 /** 词条（全库唯一）。搜索和卡片都从这里取正文。 */
 data class VikiEntry(
@@ -101,6 +117,13 @@ data class VikiLibrary(
 
     fun entryOf(word: String): VikiEntry? = entriesByWord[word.trim().lowercase()]
 
+    fun bookOf(code: String): VikiBook? = booksByCode[code]
+
+    private fun lessonAt(
+        book: VikiBook,
+        index: Int,
+    ): Int = if (book.lessons.size == book.entries.size) book.lessons.getOrElse(index) { 0 } else 0
+
     /** 某本册里这个词的原始课次号；书不分课或查不到返回 null */
     fun unitOfWord(
         bookCode: String,
@@ -115,6 +138,70 @@ data class VikiLibrary(
         }
         return null
     }
+
+    /** 某本册里这个词的落点（单元 + 课次，0 = 未分课）；查不到返回 null */
+    fun placementOfWord(
+        bookCode: String,
+        word: String,
+    ): VikiPlacementFilter? {
+        val book = booksByCode[bookCode] ?: return null
+        val key = word.trim().lowercase()
+        book.entries.forEachIndexed { i, idx ->
+            val e = entries.getOrNull(idx) ?: return@forEachIndexed
+            if (e.word.trim().lowercase() == key) {
+                val unit = if (book.units.size == book.entries.size) book.units[i] else null
+                return VikiPlacementFilter(bookCode, unit, if (unit == null) null else lessonAt(book, i))
+            }
+        }
+        return null
+    }
+
+    /** 当前筛选在界面上怎么读：七年级上 · 第 2 单元 · 第 3 课 */
+    fun placementLabel(filter: VikiPlacementFilter): String {
+        val title = bookTitle(filter.bookCode)
+        val unit = filter.unit ?: return title
+        val base = unitBaseOfBook(filter.bookCode)
+        return buildString {
+            append(title).append(" · ").append(unitLabel(unit, base))
+            val lesson = filter.lesson ?: return@buildString
+            if (lesson > 0) append(" · ").append(lessonLabel(lesson))
+        }
+    }
+
+    /**
+     * 这个词是否落在筛选范围内。unit = null 取整本；unit 非空且 lesson = null 取整个单元；
+     * lesson = 0 取「未分课」；书没有和 entries 对齐的课次表时不匹配课次级，避免误筛。
+     */
+    fun matchesPlacement(
+        filter: VikiPlacementFilter,
+        word: VikiWord,
+    ): Boolean {
+        val book = booksByCode[filter.bookCode] ?: return false
+        if (filter.unit != null && book.units.size != book.entries.size) return false
+        if (filter.unit != null && filter.lesson != null && book.lessons.size != book.entries.size) return false
+        val key = word.word.trim().lowercase()
+        if (key.isEmpty()) return false
+        for (i in book.entries.indices) {
+            val e = entries.getOrNull(book.entries[i]) ?: continue
+            if (e.word.trim().lowercase() != key) continue
+            if (filter.unit != null) {
+                if (book.units.getOrNull(i) != filter.unit) continue
+                if (filter.lesson != null && lessonAt(book, i) != filter.lesson) continue
+            }
+            return true
+        }
+        return false
+    }
+
+    fun filterByPlacement(
+        words: List<VikiWord>,
+        filter: VikiPlacementFilter?,
+    ): List<VikiWord> = if (filter == null) words else words.filter { matchesPlacement(filter, it) }
+
+    fun countInPlacement(
+        words: List<VikiWord>,
+        filter: VikiPlacementFilter,
+    ): Int = words.asSequence().filter { matchesPlacement(filter, it) }.map { it.word.lowercase() }.distinct().count()
 
     fun seriesOf(stageId: String): List<VikiSeries> = series.filter { it.stageId == stageId }
 
@@ -179,19 +266,23 @@ data class VikiLibrary(
     }
 
     /**
-     * 某本册的全部词（按书内顺序）。
-     * [unit] 非空时只取该课次的词（0 = 未标单元）；本书不分课或数据长度不一致时忽略该参数。
+     * 某本册的词（按书内顺序）。
+     * [unit] 非空时只取该单元的词（0 = 未标单元；负数 = 补录未分单元）；units 长度不一致时忽略 unit。
+     * [lesson] 只在 unit 非空且本书有对齐的课次表时生效：0 = 未分课，>0 = 单元内第 N 课。
      */
     fun wordsOfBook(
         bookCode: String,
         unit: Int? = null,
+        lesson: Int? = null,
     ): List<VikiWord> {
         val book = booksByCode[bookCode] ?: return emptyList()
+        val hasUnits = book.units.size == book.entries.size
+        val hasLessons = book.lessons.size == book.entries.size
         val indexes =
-            if (unit == null || book.units.size != book.entries.size) {
-                book.entries
-            } else {
-                book.entries.filterIndexed { i, _ -> book.units[i] == unit }
+            book.entries.filterIndexed { i, _ ->
+                val unitOk = unit == null || !hasUnits || book.units[i] == unit
+                val lessonOk = lesson == null || unit == null || !hasLessons || book.lessons[i] == lesson
+                unitOk && lessonOk
             }
         return indexes.mapNotNull { idx ->
             entries.getOrNull(idx)?.let { VikiWord(it.word, it.cn, it.pos, bookCode, listOf(bookCode)) }
@@ -223,6 +314,28 @@ data class VikiLibrary(
         book.units.forEach { counts[it] = (counts[it] ?: 0) + 1 }
         return counts.entries
             .sortedWith(compareBy({ if (it.key < 0) 1 else 0 }, { maxOf(it.key, 0) }))
+            .map { it.key to it.value }
+    }
+
+    /**
+     * 某本册指定单元下的课次分布：返回 (课次, 词数)，课次升序，未分课（0）排在末尾。
+     * 本书没有对齐的课次表、该单元里一个有效课次都没有、或单元号未对齐时返回空表，调用方不显示课次行。
+     */
+    fun lessonCountsOfBook(
+        bookCode: String,
+        unit: Int,
+    ): List<Pair<Int, Int>> {
+        val book = booksByCode[bookCode] ?: return emptyList()
+        if (!book.hasLessons || book.units.size != book.entries.size) return emptyList()
+        val counts = LinkedHashMap<Int, Int>()
+        book.entries.forEachIndexed { i, _ ->
+            if (book.units[i] != unit) return@forEachIndexed
+            val lesson = lessonAt(book, i)
+            counts[lesson] = (counts[lesson] ?: 0) + 1
+        }
+        if (counts.keys.none { it > 0 }) return emptyList()
+        return counts.entries
+            .sortedWith(compareBy({ if (it.key <= 0) 1 else 0 }, { maxOf(it.key, 0) }))
             .map { it.key to it.value }
     }
 
@@ -286,6 +399,7 @@ data class VikiLibrary(
                         total = it.optInt("total", refs.size),
                         entries = refs,
                         units = it.optJSONArray("units")?.mapInts().orEmpty(),
+                        lessons = it.optJSONArray("lessons")?.mapInts().orEmpty(),
                     )
                 }
             val flat =
@@ -309,6 +423,24 @@ internal fun posOf(cn: String): String {
     val head = t.substringBefore(' ').trim()
     return if (head.length in 2..6 && head.endsWith('.') && head.first().isLetter()) head else ""
 }
+
+/**
+ * 单元显示。蝶变小学的离线包按目录从 0 编号（0..31 = 第 1..32 单元），
+ * 所以按书内基准 +1 换算；北京版等按 1 编号的书，0 才表示"没标单元"。
+ * 负数 = 补录词（原词表里没有它的单元），一律显示"未分单元"，不硬塞进某一单元。
+ */
+internal fun unitLabel(
+    unit: Int,
+    base: Int,
+): String =
+    when {
+        unit < 0 -> "未分单元"
+        unit == 0 && base == 1 -> "未分单元"
+        else -> "第 ${unit - base + 1} 单元"
+    }
+
+/** 课次显示：数据里课次在单元内从 1 编号；0 / 负数归为「未分课」 */
+internal fun lessonLabel(lesson: Int): String = if (lesson > 0) "第 $lesson 课" else "未分课"
 
 /** 一年级 → 七年级；教材的「年级」在界面上直接用中文 */
 fun gradeLabel(grade: Int): String =
