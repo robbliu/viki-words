@@ -221,7 +221,7 @@ fun VikiSettingsScreen(
             // ---- 设置项数据：窄屏带一行说明，宽屏按 t15 平板稿只留「标题 + 橙色当前值 + ›」
             val amountRows =
                 listOf(
-                    // 顺序对齐 v15-settings「学习量」：先节奏，再今天的量，最后行为（屏幕常亮）
+                    // 顺序对齐 v15-settings「学习量」：先节奏，再今天的量
                     RowSpec(
                         title = "复习节奏",
                         summary = ctx.getString(R.string.viki_deck_preset_summary),
@@ -321,13 +321,6 @@ fun VikiSettingsScreen(
                             }
                         }
                     },
-                    // 从「声音与显示」挪过来：它管的是学习时的行为，不是显示（用户定：只挪不换）
-                    RowSpec(
-                        title = ctx.getString(R.string.viki_keep_screen_on_title),
-                        summary = ctx.getString(R.string.viki_keep_screen_on_summary),
-                        switchChecked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
-                        onToggle = { target -> withParentPin { putBoolean(KEEP_SCREEN_ON_KEY, target) } },
-                    ),
                 )
 
             val quizRows =
@@ -410,7 +403,7 @@ fun VikiSettingsScreen(
                             R.array.viki_weak_limit_entries,
                             WEAK_LIMIT_KEY,
                             "2",
-                            gated = false,
+                            gated = true,
                             summary = ctx.getString(R.string.viki_weak_limit_summary),
                         )
                     },
@@ -461,6 +454,13 @@ fun VikiSettingsScreen(
             val rateText = "×" + (prefs.getString(RATE_KEY, "1.0") ?: "1.0")
             val voiceRows =
                 listOf(
+                    // 屏幕常亮：按用户要求放到「声音与显示」组第一个（仍保留家长密码）
+                    RowSpec(
+                        title = ctx.getString(R.string.viki_keep_screen_on_title),
+                        summary = ctx.getString(R.string.viki_keep_screen_on_summary),
+                        switchChecked = prefs.getBoolean(KEEP_SCREEN_ON_KEY, true),
+                        onToggle = { target -> withParentPin { putBoolean(KEEP_SCREEN_ON_KEY, target) } },
+                    ),
                     RowSpec(
                         title = ctx.getString(R.string.viki_sound_enabled_title),
                         summary = ctx.getString(R.string.viki_sound_enabled_summary),
