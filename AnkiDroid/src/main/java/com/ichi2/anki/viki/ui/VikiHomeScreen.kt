@@ -256,7 +256,9 @@ private fun HomeEntryTile(
                 Text(
                     "$count",
                     style =
-                        (if (count >= 1000) MaterialTheme.vikiType.t30 else MaterialTheme.vikiType.t40)
+                        // 只有「大数字 + 右侧说明」并排时才给 >=1000 降档腾位置；
+                        // 没有说明（如「只看新词」）时与「该复习啦」保持同一档 t40
+                        (if (count >= 1000 && hint.isNotBlank()) MaterialTheme.vikiType.t30 else MaterialTheme.vikiType.t40)
                             .copy(letterSpacing = (-1.2).sp),
                     color = c.textPrimary,
                     modifier = Modifier.alignByBaseline(),
@@ -286,7 +288,7 @@ private fun HomeEntryTile(
                             maxLines = 1,
                         )
                     }
-                } else {
+                } else if (hint.isNotBlank()) {
                     Text(
                         hint,
                         style = MaterialTheme.vikiType.t12,
@@ -490,7 +492,7 @@ private fun EntryTiles(
                 fill = entryFill(c, ENTRY_NEW_BG),
                 title = "只看新词",
                 count = stats?.dueNew ?: 0,
-                hint = "约 ${etaMinutesFor(stats?.dueNew ?: 0, 0).coerceAtLeast(1)} 分",
+                hint = "",
                 modifier = Modifier.weight(1f),
                 onClick = { onStartStudy(StudyMode.NEW_FIRST) },
             )
@@ -502,7 +504,7 @@ private fun EntryTiles(
                 title = "该复习啦",
                 count = (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0),
                 overdue = stats?.dueOverdue ?: 0,
-                hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分",
+                hint = "约 ${etaMinutesFor(0, (stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)).coerceAtLeast(1)} 分钟",
                 modifier = Modifier.weight(1f),
                 onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
             )

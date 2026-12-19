@@ -54,6 +54,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -2052,10 +2053,12 @@ private fun WordbookScopeChip(
                     .fillMaxHeight()
                     .clickable { onOpenPicker() },
         ) {
-            Text(
-                "▾",
-                style = MaterialTheme.vikiType.t16,
-                color = if (selected) Color.White else colors.primary,
+            // 与词书 tab「我的词本」卡右侧同一套样式：VikiIcons.chevron 旋转 90° 当 ▾，16dp、主色 55% 透明
+            Icon(
+                VikiIcons.chevron,
+                contentDescription = "换一本",
+                tint = if (selected) Color.White.copy(alpha = 0.85f) else colors.primary.copy(alpha = 0.55f),
+                modifier = Modifier.rotate(90f).size(16.dp),
             )
         }
     }

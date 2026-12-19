@@ -54,6 +54,8 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
+private const val LIBRARY_STAGE_KEY = "viki_library_stage"
+
 /**
  * 首页与报告共用一个 Activity，底部导航切换。
  *
@@ -67,7 +69,7 @@ class VikiHomeActivity : AnkiActivity() {
     private val library = mutableStateOf<VikiLibrary?>(null)
     private val librarySeries = mutableStateOf("BJ")
 
-    /** 词书页当前学段：小学 / 初中 / 高中 / 大学 */
+    /** 词书页当前学段：小学 / 初中 / 高中 / 大学（最后一次选择持久化在 prefs） */
     private val libraryStage = mutableStateOf("PRI")
     private val libraryQuery = mutableStateOf("")
 
@@ -161,6 +163,8 @@ class VikiHomeActivity : AnkiActivity() {
         }
         planCodes.value = VikiPlan.books(this).toSet()
         currentBookId.value = VikiWordbook.lastBookId(this)
+        // 记住词书页最后一次选的学段（小学/初中/高中/大学），下次进入自动带出
+        libraryStage.value = sharedPrefs().getString(LIBRARY_STAGE_KEY, null)?.takeIf { it.isNotBlank() } ?: "PRI"
         applyTabFromIntent(intent)
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
@@ -350,7 +354,10 @@ class VikiHomeActivity : AnkiActivity() {
                                                 else -> tab.value = target
                                             }
                                         },
-                                        onStageChange = { id -> libraryStage.value = id },
+                                        onStageChange = { id ->
+                                libraryStage.value = id
+                                sharedPrefs().edit().putString(LIBRARY_STAGE_KEY, id).apply()
+                            },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = {
                                             // 点没导入的册：优先从 Download/viki 批量导入（不受文件管理应用锁影响），
