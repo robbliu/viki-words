@@ -304,10 +304,13 @@ private fun HomeLogo(
     val d = MaterialTheme.vikiDimens
     val logoW = if (compact) 150.dp else 190.dp
     val logoH = if (compact) 63.dp else 80.dp
+    // 画布高 320 里奶油卡只占 y=32..288（256/320 = 0.8），胶囊按可见卡面高度顶底对齐
+    val logoCardH = logoH * 0.8f
     Row(
         Modifier.fillMaxWidth().padding(start = d.screenEdge, end = d.screenEdge, top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        // v16-logo：卡框自带硬投影，旧的两层（card + trails 拖尾）已合并成单张，
+        // v3.0 扁平 B7：奶油圆角底 + 对称波浪线 + 小星闪光，无边框无硬阴影。
         // 矢量源见 docs/viki/design/logo/viki-logo.svg
         Image(
             painterResource(R.drawable.viki_logo_card),
@@ -316,8 +319,7 @@ private fun HomeLogo(
             modifier = Modifier.width(logoW).height(logoH),
         )
         Spacer(Modifier.weight(1f))
-        // 页头胶囊跟字标同一套「厚纸片」配色（米白卡面 + 卡框棕描边），
-        // 不再用浅橙底：那样会和下方「开始学习」的主按钮抢橙色。见 UI_SPEC 附录 O。
+        // 页头胶囊：米白卡面 + 卡框棕描边；高度对齐左侧 logo 可见奶油卡面的顶底。
         val streak = stats?.streakDays ?: 0
         val vikiColors = MaterialTheme.vikiColors
         VikiPill(
@@ -327,7 +329,7 @@ private fun HomeLogo(
             bgOverride = vikiColors.logoCream,
             lineOverride = vikiColors.logoFrame,
             fgOverride = vikiColors.logoFrame,
-            modifier = Modifier.padding(top = 12.dp),
+            heightOverride = logoCardH,
         )
     }
 }

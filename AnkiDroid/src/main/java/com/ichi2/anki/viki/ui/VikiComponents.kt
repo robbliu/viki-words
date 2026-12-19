@@ -390,13 +390,14 @@ fun VikiPill(
     bgOverride: Color? = null,
     lineOverride: Color? = null,
     fgOverride: Color? = null,
+    heightOverride: Dp? = null,
 ) {
     val c = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
     Row(
         modifier =
             modifier
-                .height(MaterialTheme.vikiDimens.pillHeight)
+                .height(heightOverride ?: MaterialTheme.vikiDimens.pillHeight)
                 .clip(shape)
                 .background(bgOverride ?: c.surface)
                 .border(BorderStroke(1.dp, lineOverride ?: if (tone == VikiTone.Neutral) c.outline else tone.line()), shape)
