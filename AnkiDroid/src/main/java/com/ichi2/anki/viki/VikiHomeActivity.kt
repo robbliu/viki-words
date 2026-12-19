@@ -221,6 +221,11 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiWordbook.toggle(this@VikiHomeActivity, bookId, w.word, w.cn, w.pos, w.bookCode)
                                     refreshWordbook()
                                 },
+                                onCreateWordbookAndAdd = { name, w ->
+                                    val book = VikiWordbook.create(this@VikiHomeActivity, name)
+                                    VikiWordbook.toggle(this@VikiHomeActivity, book.id, w.word, w.cn, w.pos, w.bookCode)
+                                    refreshWordbook()
+                                },
                                 backRequest = backQuitTick.intValue,
                             )
                         } else if (weakOpen.value) {

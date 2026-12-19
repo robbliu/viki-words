@@ -3,7 +3,6 @@
 // 入口在词书页每一行的「查词」：主区域点击仍然是加入/移出学习计划，查词单独走这个角标，不抢主操作。
 package com.ichi2.anki.viki.ui
 
-import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -299,19 +298,9 @@ fun VikiBookWordsScreen(
                                     Modifier
                                         .size(56.dp)
                                         .clip(CircleShape)
-                                        // 点＝快速收藏（进默认词本）；长按＝选词本（没收藏也能长按，
-                                        // 不用先点亮星标才能切本 —— 2026-12-10 用户反馈）
+                                        // 轻点 / 长按都打开选词本抽屉（2026-12-19 用户反馈：不再直接收进默认词本）
                                         .combinedClickable(
-                                            onClick = {
-                                                if (saved) {
-                                                    pickFor = word
-                                                } else {
-                                                    scope.launch {
-                                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
-                                                        reloadWordbooks()
-                                                    }
-                                                }
-                                            },
+                                            onClick = { pickFor = word },
                                             onLongClick = { pickFor = word },
                                         ),
                             ) {
@@ -343,7 +332,9 @@ fun VikiBookWordsScreen(
 
         pickFor?.let { w ->
             WordbookPickerSheet(
-                word = w,
+                word = w.word,
+                pos = w.pos,
+                cn = w.cn,
                 books = wordbooks,
                 onToggle = { id ->
                     scope.launch {
@@ -639,32 +630,15 @@ internal fun WordDetailSheet(
 }
 
 /**
- * 一键收词：收进「当前词本」（词书页 ▾ 记住的那本），没有就建一本「我的词本」。
- * 已经在任一词本里就不动；只写词本，不改学习计划与调度。
- */
-internal fun quickCollect(
-    ctx: Context,
-    word: VikiWord,
-) {
-    val key = word.word.trim().lowercase()
-    if (VikiWordbook.books(ctx).any { b -> b.words.any { it.word.trim().lowercase() == key } }) return
-    val books = VikiWordbook.books(ctx)
-    val remembered = VikiWordbook.lastBookId(ctx)
-    val target =
-        books.firstOrNull { it.id == remembered }?.id
-            ?: books.firstOrNull()?.id
-            ?: VikiWordbook.create(ctx, "我的词本").id
-    VikiWordbook.toggle(ctx, target, word.word, word.cn, word.pos, word.bookCode)
-}
-
-/**
  * 「这个词收在哪几本」浮层：沿用 v15-sheet-book 的暖米白贴底 sheet 风格。
  * 一本一张圆角卡，点整行切换；顶部可原位展开「新建词本」，创建后自动收藏当前词并留在本浮层。
  * 只写词本，不改学习计划与调度。
  */
 @Composable
 internal fun WordbookPickerSheet(
-    word: VikiWord,
+    word: String,
+    pos: String,
+    cn: String,
     books: List<Wordbook>,
     onToggle: (String) -> Unit,
     onCreateAndAdd: (String) -> Unit,
@@ -736,13 +710,13 @@ internal fun WordbookPickerSheet(
                         .padding(horizontal = 14.dp, vertical = 12.dp),
             ) {
                 Text(
-                    word.word,
+                    word,
                     style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.ExtraBold),
                     color = colors.textPrimary,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    listOf(posCn(word.pos), word.cn).filter { it.isNotBlank() }.joinToString(" "),
+                    listOf(posCn(pos), cn).filter { it.isNotBlank() }.joinToString(" "),
                     style = MaterialTheme.vikiType.t135,
                     color = colors.textSecondary,
                     maxLines = 2,
@@ -768,7 +742,7 @@ internal fun WordbookPickerSheet(
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "将自动收藏「${word.word}」",
+                            "将自动收藏「${word}」",
                             style = MaterialTheme.vikiType.t12,
                             color = colors.textTertiary,
                             maxLines = 1,
@@ -864,7 +838,7 @@ internal fun WordbookPickerSheet(
                 )
             }
             books.forEachIndexed { index, b ->
-                val inBook = b.words.any { it.word.trim().equals(word.word.trim(), ignoreCase = true) }
+                val inBook = b.words.any { it.word.trim().equals(word.trim(), ignoreCase = true) }
                 val rowShape = RoundedCornerShape(16.dp)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

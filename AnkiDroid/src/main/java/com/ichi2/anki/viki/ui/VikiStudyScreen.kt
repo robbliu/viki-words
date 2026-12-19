@@ -109,6 +109,8 @@ fun VikiStudyScreen(
     wordbooks: List<Wordbook> = emptyList(),
     /** 把某个词收进 / 移出某一本词本 */
     onToggleWordbook: (String, StudyWord) -> Unit = { _, _ -> },
+    /** 新建一本词本并把当前词收进去 */
+    onCreateWordbookAndAdd: (String, StudyWord) -> Unit = { _, _ -> },
     /**
      * 系统返回键的「退出请求」计数器（2026-12-14 举一反三）：返回键以前直接 onExit，
      * 与左上 ✕ 的「继续/退出」确认不一致，一按返回就静默离开。现在改成与 ✕ 同一条路：
@@ -448,6 +450,7 @@ fun VikiStudyScreen(
                                 wordbookWords = wordbookWords,
                                 wordbooks = wordbooks,
                                 onToggleWordbook = onToggleWordbook,
+                                onCreateWordbookAndAdd = onCreateWordbookAndAdd,
                             )
                         }
                     }
@@ -1062,6 +1065,7 @@ private fun LearnPanelV15(
     wordbookWords: Set<String>,
     wordbooks: List<Wordbook>,
     onToggleWordbook: (String, StudyWord) -> Unit,
+    onCreateWordbookAndAdd: (String, StudyWord) -> Unit = { _, _ -> },
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -1171,13 +1175,13 @@ private fun LearnPanelV15(
                 }
             }
             if (pickOpen) {
-                VikiWordbookPickDialog(
+                WordbookPickerSheet(
                     word = word.word,
+                    pos = word.pos,
+                    cn = word.cn,
                     books = wordbooks,
-                    onPick = { bookId ->
-                        pickOpen = false
-                        onToggleWordbook(bookId, word)
-                    },
+                    onToggle = { bookId -> onToggleWordbook(bookId, word) },
+                    onCreateAndAdd = { name -> onCreateWordbookAndAdd(name, word) },
                     onDismiss = { pickOpen = false },
                 )
             }

@@ -329,17 +329,7 @@ fun VikiLibraryScreen(
                                                 },
                                             saved = favWords.contains(word.word.trim().lowercase()),
                                             onOpen = { detail = word },
-                                            onStar = {
-                                                if (favWords.contains(word.word.trim().lowercase())) {
-                                                    pickFor = word
-                                                } else {
-                                                    scope.launch {
-                                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
-                                                        favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
-                                                        onWordbooksChanged()
-                                                    }
-                                                }
-                                            },
+                                            onStar = { pickFor = word },
                                         )
                                     }
                                 }
@@ -405,7 +395,9 @@ fun VikiLibraryScreen(
 
     pickFor?.let { w ->
         WordbookPickerSheet(
-            word = w,
+            word = w.word,
+            pos = w.pos,
+            cn = w.cn,
             books = wordbooks,
             onToggle = { id ->
                 scope.launch {
