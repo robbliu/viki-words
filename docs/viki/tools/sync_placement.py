@@ -123,7 +123,7 @@ def main() -> int:
 
     if not args.dry_run and (changed_units or changed_lessons):
         with open(lib_path, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(lib, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump(lib, f, ensure_ascii=False, indent=1)
         print(f"写出 {lib_path} ({os.path.getsize(lib_path)/1024:.1f} KB)")
     return 0
 
