@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -1250,39 +1249,32 @@ private fun LearnPanelV15(
                                     }
                                     Spacer(Modifier.height(if (shortLand) 6.dp else 40.dp))
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）
-                                        // 大喇叭：橙渐变圆 + 下沿厚边（设计稿的「可按下的厚纸片」）；
-                                        // 附录 D.1：外层 56dp 兜点击区，内层视觉 53dp + 4dp 厚底不动
+                                        // v3.0：大喇叭改为扁平橙渐变圆，去掉下沿实色厚底/阴影
                                         val speakSize = if (shortLand) 44.dp else 53.dp
                                         Box(
                                             contentAlignment = Alignment.Center,
-                                            modifier = Modifier.size(speakSize + 4.dp).clickable(onClick = onSpeak),
+                                            modifier =
+                                                Modifier
+                                                    .size(if (shortLand) 48.dp else 56.dp)
+                                                    .clip(CircleShape)
+                                                    .clickable(onClick = onSpeak),
                                         ) {
-                                            Box(Modifier.size(speakSize + 4.dp)) {
-                                                Box(
+                                            Box(
+                                                contentAlignment = Alignment.Center,
+                                                modifier =
                                                     Modifier
                                                         .size(speakSize)
-                                                        .offset(y = 4.dp)
                                                         .clip(CircleShape)
-                                                        .background(colors.primaryDark.copy(alpha = 0.55f)),
+                                                        .background(
+                                                            Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)),
+                                                        ),
+                                            ) {
+                                                Icon(
+                                                    VikiIcons.speaker,
+                                                    contentDescription = "读这个词",
+                                                    tint = Color.White,
+                                                    modifier = Modifier.size(if (shortLand) 22.dp else 26.dp),
                                                 )
-                                                Box(
-                                                    contentAlignment = Alignment.Center,
-                                                    modifier =
-                                                        Modifier
-                                                            .size(speakSize)
-                                                            .clip(CircleShape)
-                                                            .background(
-                                                                Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)),
-                                                            ),
-                                                ) {
-                                                    Icon(
-                                                        VikiIcons.speaker,
-                                                        contentDescription = "读这个词",
-                                                        tint = Color.White,
-                                                        modifier = Modifier.size(if (shortLand) 22.dp else 26.dp),
-                                                    )
-                                                }
                                             }
                                         }
                                         Spacer(Modifier.width(15.dp))

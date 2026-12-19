@@ -1152,7 +1152,7 @@ fun VikiBottomSheet(
                     .background(c.sheetBg)
                     .then(
                         if (showOutline) {
-                            Modifier.border(BorderStroke(2.dp, c.outline), shape)
+                            Modifier.border(BorderStroke(1.dp, c.outline), shape)
                         } else {
                             Modifier
                         },
@@ -1919,31 +1919,22 @@ internal fun VikiWordHead(
         Spacer(Modifier.width(if (compact) 8.dp else 12.dp))
         val headSpeak = if (compact) 44.dp else 63.dp
         val headSpeakIcon = if (compact) 22.dp else 30.dp
-        val headSpeakDepth = if (compact) 4.dp else 5.dp
-        Box(Modifier.size(headSpeak + headSpeakDepth)) {
-            Box(
+        // v3.0：去掉 4~5dp 实色下沿硬阴影，扁平橙渐变圆
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
                 Modifier
                     .size(headSpeak)
-                    .offset(y = headSpeakDepth)
                     .clip(CircleShape)
-                    .background(colors.primaryDark.copy(alpha = 0.55f)),
+                    .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)))
+                    .clickable(onClick = onSpeak),
+        ) {
+            Icon(
+                VikiIcons.speaker,
+                contentDescription = "读这个词",
+                tint = Color.White,
+                modifier = Modifier.size(headSpeakIcon),
             )
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(headSpeak)
-                        .clip(CircleShape)
-                        .background(Brush.verticalGradient(listOf(colors.primaryLight, colors.primary)))
-                        .clickable(onClick = onSpeak),
-            ) {
-                Icon(
-                    VikiIcons.speaker,
-                    contentDescription = "读这个词",
-                    tint = Color.White,
-                    modifier = Modifier.size(headSpeakIcon),
-                )
-            }
         }
     }
 }

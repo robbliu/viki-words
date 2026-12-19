@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -166,24 +165,16 @@ fun VikiHomeScreen(
                 color = c.primary,
             )
             Spacer(Modifier.height(12.dp))
-            // 96dp 圆章 + 4dp 下沿硬阴影（v15-dialog-badge：橙盘是贴地的一枚贴纸，不是发光球）
-            Box(Modifier.padding(bottom = 4.dp)) {
-                Box(
-                    Modifier
-                        .size(96.dp)
-                        .offset(y = 4.dp)
-                        .clip(RoundedCornerShape(99.dp))
-                        .background(c.primaryDark),
-                )
-                Box(
+            // v3.0：去掉 4dp 下沿实色硬阴影，橙色圆章扁平化
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
                     Modifier
                         .size(96.dp)
                         .clip(RoundedCornerShape(99.dp))
                         .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary))),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(56.dp))
-                }
+            ) {
+                Icon(VikiIcons.badge, contentDescription = null, tint = Color.White, modifier = Modifier.size(56.dp))
             }
             Spacer(Modifier.height(14.dp))
             Text(

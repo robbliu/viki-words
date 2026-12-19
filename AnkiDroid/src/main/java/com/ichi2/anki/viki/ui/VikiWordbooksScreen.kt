@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -830,7 +829,7 @@ fun VikiWordbookPickerSheet(
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(colors.surface)
-                        .border(BorderStroke(1.8.dp, colors.outline), CircleShape)
+                        .border(BorderStroke(1.dp, colors.outline), CircleShape)
                         .clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,
             ) {
@@ -942,7 +941,7 @@ fun VikiWordbookPickerSheet(
     }
 }
 
-/** sheet 底部那颗药丸按钮：等宽、56 高、描边 + 底部 3dp 硬阴影（设计稿 v15-sheet-book） */
+/** sheet 底部那颗药丸按钮：等宽、56 高、1dp 淡描边，扁平无硬阴影（v3.0） */
 @Composable
 private fun SheetPillButton(
     text: String,
@@ -952,27 +951,17 @@ private fun SheetPillButton(
 ) {
     val colors = MaterialTheme.vikiColors
     val shape = RoundedCornerShape(99.dp)
-    Box(modifier = modifier.padding(bottom = 3.dp)) {
-        // 近层硬阴影：整块往下平移 3dp 再画一层浅橙
-        Box(
-            Modifier
-                .matchParentSize()
-                .offset(y = 3.dp)
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(56.dp)
                 .clip(shape)
-                .background(colors.primarySoft),
-        )
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .clip(shape)
-                    .background(colors.surface)
-                    .border(BorderStroke(2.2.dp, colors.outlineStrong), shape)
-                    .clickable(onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(text, style = MaterialTheme.vikiType.t18, color = textColor)
-        }
+                .background(colors.surface)
+                .border(BorderStroke(1.dp, colors.outlineStrong), shape)
+                .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.vikiType.t18, color = textColor)
     }
 }

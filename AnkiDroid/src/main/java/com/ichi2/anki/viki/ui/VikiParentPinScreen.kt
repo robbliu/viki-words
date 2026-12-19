@@ -105,7 +105,7 @@ internal fun VikiPinPad(
                                 .size(dotSize)
                                 .clip(CircleShape)
                                 .background(colors.surface)
-                                .border(1.5.dp, colors.outlineStrong, CircleShape),
+                                .border(1.dp, colors.outlineStrong, CircleShape),
                         )
                     } else {
                         Box(
