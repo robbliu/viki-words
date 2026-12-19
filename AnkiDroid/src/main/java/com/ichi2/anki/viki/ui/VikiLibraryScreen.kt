@@ -173,7 +173,7 @@ fun VikiLibraryScreen(
                                                 color = c.coralDark,
                                             )
                                             Text(
-                                                if (weakCount > 0) "$weakCount 个词等练" else "还没有错题",
+                                                if (weakCount > 0) "$weakCount 个词等着练" else "还没有错题",
                                                 style = MaterialTheme.vikiType.t12,
                                                 color = c.coral.copy(alpha = 0.8f),
                                                 maxLines = 1,
@@ -773,7 +773,7 @@ private fun PlanSideCard(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
         ) {
             Text(
-                "想先停一本书？取消勾选就行，已经学过的词不会丢，复习照常。",
+                "想暂停某本书？取消勾选就行，已经学过的词不会丢，复习照常。",
                 style = MaterialTheme.vikiType.t12,
                 color = c.textSecondary,
             )

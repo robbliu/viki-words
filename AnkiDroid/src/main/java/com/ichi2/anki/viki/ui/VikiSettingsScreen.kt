@@ -262,7 +262,7 @@ fun VikiSettingsScreen(
                     },
                     RowSpec(
                         title = "每天复习目标（至少）",
-                        summary = "做到这么多算达标；达标后可继续复习，超额是加分；当天最多复习 100 个",
+                        summary = "做到这么多算达标；达标后可以额外多复习，超出部分不算达标；当天最多复习 100 个",
                         value = if (vikiGoalReview(ctx) <= 0) "不限" else "${vikiGoalReview(ctx)} 个词",
                     ) {
                         withParentPin {
@@ -271,7 +271,7 @@ fun VikiSettingsScreen(
                                 listOf("10", "20", "30", "40", "0"),
                                 listOf("10 个词", "20 个词", "30 个词", "40 个词", "不限（当天最多 100）"),
                                 vikiGoalReview(ctx).toString(),
-                                summary = "做到这么多算达标；达标后可继续复习，超额是加分；当天最多复习 100 个",
+                                summary = "做到这么多算达标；达标后可以额外多复习，超出部分不算达标；当天最多复习 100 个",
                             ) { picked ->
                                 val r = picked.toIntOrNull() ?: VIKI_GOAL_REVIEW_DEFAULT
                                 setVikiGoalReview(ctx, r)
@@ -548,7 +548,7 @@ fun VikiSettingsScreen(
                         add(
                             RowSpec(
                                 title = "撤销上次恢复",
-                                summary = "把恢复前那一刻的状态原样盖回来",
+                                summary = "恢复成恢复前的学习状态和设置",
                                 value = "撤销",
                             ) { onUndoRestore?.invoke() },
                         )
@@ -647,7 +647,7 @@ fun VikiSettingsScreen(
                                 WideSettingsCard(
                                     "家长",
                                     pinRows,
-                                    footnote = "拦「学习量」整组 + 拼写补答、跨天写对次数、题型难度；其它项可直接改，想改回去选默认值即可。",
+                                    footnote = "「学习量」整组、拼写补答次数、跨天写对次数、题型难度需要家长密码；其它项可直接改，想改回去选默认值即可。",
                                 )
                             }
                         }
@@ -675,7 +675,7 @@ fun VikiSettingsScreen(
                                 WideSettingsCard(
                                     "家长",
                                     pinRows,
-                                    footnote = "拦「学习量」整组 + 拼写补答、跨天写对次数、题型难度；其它项可直接改，想改回去选默认值即可。",
+                                    footnote = "「学习量」整组、拼写补答次数、跨天写对次数、题型难度需要家长密码；其它项可直接改，想改回去选默认值即可。",
                                 )
                             }
                         }

@@ -585,7 +585,7 @@ fun VikiWordbookDetailScreen(
                     )
                     if (r.failed.isEmpty()) {
                         Text(
-                            "没有一个失败，全都在基础词库里。",
+                            "全部导入成功，都在基础词库里。",
                             style = MaterialTheme.vikiType.t16,
                             color = colors.textSecondary,
                             modifier = Modifier.padding(top = dims.space8),

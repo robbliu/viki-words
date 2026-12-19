@@ -179,7 +179,7 @@ class VikiSettingsActivity : AnkiActivity() {
         prompt.value =
             VikiPrompt(
                 title = "覆盖本机？",
-                message = "会先清掉本机这 $wordCount 个词的进度，再用备份里的状态整车替换。\n写入前会自动打一份恢复前快照，导入后可撤销。",
+                message = "会先清掉本机这 $wordCount 个词的进度，再整体替换成备份里的状态。\n写入前会自动打一份恢复前快照，导入后可撤销。",
                 actions =
                     listOf(
                         VikiPromptAction(label = "确定覆盖", primary = true) { doRestore(parsed, overwrite = true) },
@@ -220,7 +220,7 @@ class VikiSettingsActivity : AnkiActivity() {
         prompt.value =
             VikiPrompt(
                 title = "撤销上次恢复",
-                message = "把恢复前那一刻的学习状态和设置原样盖回来。这一步也会先打快照。",
+                message = "恢复成恢复前的学习状态和设置。这一步也会先打快照。",
                 actions =
                     listOf(
                         VikiPromptAction(label = "撤销", primary = true) {

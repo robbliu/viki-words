@@ -89,20 +89,15 @@ fun VikiHomeScreen(
         },
     ) { padding, wide ->
         if (wide) {
-            // 2026-12-14 真机：横屏两栏内容只占上方一半，底下大片留白。
-            // 屏够高时两栏内容整体纵向居中（上下留白对半），屏不够高仍从顶部开始、可滚动。
+            // 2026-12-20：两栏一律顶对齐（与学习页/小测页一致）；纵向居中会让统计文案变长时整块上下跳。
+            // 屏够高时不滚；屏不够高时从顶部开始、可滚动。
             val sa = rememberScrollState()
             val sb = rememberScrollState()
             androidx.compose.foundation.layout.BoxWithConstraints(
                 Modifier.fillMaxSize().padding(padding).padding(horizontal = d.screenEdge),
             ) {
                 val roomy = maxHeight >= 520.dp
-                val arr =
-                    if (roomy) {
-                        Arrangement.spacedBy(d.cardGap, Alignment.CenterVertically)
-                    } else {
-                        Arrangement.spacedBy(d.cardGap)
-                    }
+                val arr = Arrangement.spacedBy(d.cardGap)
                 val scrollA = if (roomy) Modifier else Modifier.verticalScroll(sa)
                 val scrollB = if (roomy) Modifier else Modifier.verticalScroll(sb)
                 Row(
@@ -356,7 +351,7 @@ private fun GoalCard(
             borderOverride = if (c.isLight) Color(0xFFF7D3B8) else c.outlineStrong,
         ) {
             if (plan == null) {
-                Text("集合还没准备好，稍后再试", style = MaterialTheme.vikiType.t135, color = c.textSecondary)
+                Text("今天的词还没准备好，稍后再试", style = MaterialTheme.vikiType.t135, color = c.textSecondary)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     // ref-01：环里写的是「7/20 已完成」，不是百分比
@@ -414,7 +409,7 @@ private fun GoalCard(
                             when {
                                 plan.empty -> "想多学几个，可以在设置里调目标"
                                 plan.met && plan.extraReview > 0 ->
-                                    "今日已达标 · 另有 ${plan.extraReview} 个复习词可继续练（加分）"
+                                    "今日已达标 · 另有 ${plan.extraReview} 个复习词可继续练"
                                 plan.newKnown > 0 -> "今天新词里认得 ${plan.newKnown} 个词 · 还差 ${plan.remaining} 个词"
                                 else -> "还差 ${plan.remaining} 个词"
                             },
@@ -437,7 +432,7 @@ private fun GoalCard(
                 height = 64.dp,
             )
             Text(
-                "新词先记一遍卡，复习直接检查",
+                "新词先过一遍词卡，复习直接检查",
                 style = MaterialTheme.vikiType.t12,
                 color = c.textQuaternary,
                 textAlign = TextAlign.Center,
@@ -490,7 +485,7 @@ private fun EntryTiles(
                 glyph = VikiEntryIcons.newWord,
                 tone = VikiTone.Green,
                 fill = entryFill(c, ENTRY_NEW_BG),
-                title = "只看新词",
+                title = "先学新词",
                 count = stats?.dueNew ?: 0,
                 hint = "",
                 modifier = Modifier.weight(1f),

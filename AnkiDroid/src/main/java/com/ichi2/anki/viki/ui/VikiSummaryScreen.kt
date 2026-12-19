@@ -214,7 +214,7 @@ object VikiSummary {
 
     /** 右列第二行：统一句式「M 天后 · 还差 K 次」，毕业单独一句。 */
     fun nextText(w: SummaryWord): String {
-        if (w.graduated) return "毕业了 · 照常复习"
+        if (w.graduated) return "已移出错题本 · 照常复习"
         val whenText =
             when {
                 w.dueDays <= 0 -> "今天"
@@ -576,7 +576,7 @@ private fun LevelBadge(w: SummaryWord) {
     val c = MaterialTheme.vikiColors
     val (label, fg, bg, border) =
         when {
-            w.graduated -> Quad("毕业", c.yellow, c.yellowBg, c.yellowBorder)
+            w.graduated -> Quad("已移出", c.yellow, c.yellowBg, c.yellowBorder)
             w.level >= 3 -> Quad("会写", c.purple, c.purpleBg, c.purpleBorder)
             w.level == 2 -> Quad("认得", c.green, c.greenBg, c.greenBorder)
             else -> return

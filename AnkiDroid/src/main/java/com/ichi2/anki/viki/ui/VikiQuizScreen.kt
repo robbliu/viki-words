@@ -3865,15 +3865,15 @@ private suspend fun buildQuizSummary(
         correct = correct,
         asked = questions.size,
         thirdValue = "${wrongWords.size}",
-        thirdLabel = "进错题本",
+        thirdLabel = "新进错题本",
         words = words,
         headerRight = if (wrongWords.isEmpty()) "全对" else "已进错题本",
         dist = VikiSummary.distOf(words),
         note =
             when {
-                hasNext -> "还有 $nextGroupLeft 个词没测，点「下一组」接着来；每组都会单独结算。"
-                groupTotal > 1 -> "全部 $groupTotal 组测完了。答对的也记了一次复习；哪天再见，看下面每个词右边那一行。"
-                else -> "答对的也记了一次复习；哪天再见，看下面每个词右边那一行。"
+                hasNext -> "还有 $nextGroupLeft 个词没测，点「下一组」接着来；每组做完单独出成绩。"
+                groupTotal > 1 -> "全部 $groupTotal 组测完了。答对的词也记了一次复习；下次复习日期见每个词右侧。"
+                else -> "答对的词也记了一次复习；下次复习日期见每个词右侧。"
             },
         primary = primary,
         secondary = secondary,

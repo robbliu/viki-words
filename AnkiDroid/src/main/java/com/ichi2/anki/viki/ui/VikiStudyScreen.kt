@@ -1341,18 +1341,18 @@ private fun LearnPanelV15(
                                                         items.forEach { item ->
                                                             val inLibrary = library?.entryOf(item.en) != null
                                                             val chipShape = RoundedCornerShape(12.dp)
-                                                            Column(
-                                                                // v3.0：搭配/易混 chip 去描边，改纯奶黄底块，减少层层框线
-                                                                        modifier =
-                                                                            Modifier
-                                                                                .clip(chipShape)
-                                                                                .background(colors.yellowBg)
-                                                                                .padding(horizontal = 11.dp, vertical = 7.dp),
+                                                            Row(
+                                                                // 2026-12-20：喇叭 48dp 触控盒要落在 chip 内（原 24dp 框被抬到 48 后右/上溢出 chip）。
+                                                                // 文字两行一列，喇叭纵向居中放右侧；右留白 13dp = 12dp 触控外扩 + 1dp 余量。
+                                                                verticalAlignment = Alignment.CenterVertically,
+                                                                modifier =
+                                                                    Modifier
+                                                                        .clip(chipShape)
+                                                                        .background(colors.yellowBg)
+                                                                        // 尾部 13dp 留白放在 Row 内容里而不是 padding：48dp 触控盒要落在内容盒内
+                                                                        .padding(start = 11.dp, top = 7.dp, bottom = 7.dp),
                                                             ) {
-                                                                Row(
-                                                                    verticalAlignment = Alignment.CenterVertically,
-                                                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                                ) {
+                                                                Column {
                                                                     Text(
                                                                         item.en,
                                                                         style =
@@ -1367,29 +1367,31 @@ private fun LearnPanelV15(
                                                                                 Modifier
                                                                             },
                                                                     )
-                                                                    // 每个英文都有小喇叭，点了读这一条
-                                                                    Box(
-                                                                        Modifier
-                                                                            .size(24.dp)
-                                                                            .clip(CircleShape)
-                                                                            .clickable { onSpeakSentence(item.en) },
-                                                                        contentAlignment = Alignment.Center,
-                                                                    ) {
-                                                                        Icon(
-                                                                            VikiIcons.speaker,
-                                                                            contentDescription = "朗读 ${item.en}",
-                                                                            tint = colors.primaryDark,
-                                                                            modifier = Modifier.size(16.dp),
+                                                                    if (item.cn.isNotBlank()) {
+                                                                        Text(
+                                                                            item.cn,
+                                                                            style = MaterialTheme.vikiType.t12,
+                                                                            color = colors.textSecondary,
                                                                         )
                                                                     }
                                                                 }
-                                                                if (item.cn.isNotBlank()) {
-                                                                    Text(
-                                                                        item.cn,
-                                                                        style = MaterialTheme.vikiType.t12,
-                                                                        color = colors.textSecondary,
+                                                                Spacer(Modifier.width(12.dp))
+                                                                // 每个英文都有小喇叭，点了读这一条
+                                                                Box(
+                                                                    Modifier
+                                                                        .size(24.dp)
+                                                                        .clip(CircleShape)
+                                                                        .clickable { onSpeakSentence(item.en) },
+                                                                    contentAlignment = Alignment.Center,
+                                                                ) {
+                                                                    Icon(
+                                                                        VikiIcons.speaker,
+                                                                        contentDescription = "朗读 ${item.en}",
+                                                                        tint = colors.primaryDark,
+                                                                        modifier = Modifier.size(16.dp),
                                                                     )
                                                                 }
+                                                                Spacer(Modifier.width(13.dp))
                                                             }
                                                         }
                                                     }
@@ -1739,26 +1741,33 @@ private fun LearnPanelLegacy(
                                                     Modifier
                                                         .clip(RoundedCornerShape(12.dp))
                                                         .background(colors.primarySoft)
-                                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                                        .padding(start = 10.dp, top = 6.dp, bottom = 6.dp),
                                             ) {
-                                                Row(
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                ) {
-                                                    Text(
-                                                        item.en,
-                                                        style =
-                                                            MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold),
-                                                        color = if (inLibrary) colors.primaryDark else colors.textPrimary,
-                                                        modifier =
-                                                            if (inLibrary) {
-                                                                Modifier
-                                                                    .clip(RoundedCornerShape(6.dp))
-                                                                    .clickable { detailWord = item.en }
-                                                            } else {
-                                                                Modifier
-                                                            },
-                                                    )
+                                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                                    Column {
+                                                        Text(
+                                                            item.en,
+                                                            style =
+                                                                MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold),
+                                                            color = if (inLibrary) colors.primaryDark else colors.textPrimary,
+                                                            modifier =
+                                                                if (inLibrary) {
+                                                                    Modifier
+                                                                        .clip(RoundedCornerShape(6.dp))
+                                                                        .clickable { detailWord = item.en }
+                                                                } else {
+                                                                    Modifier
+                                                                },
+                                                        )
+                                                        if (item.cn.isNotBlank()) {
+                                                            Text(
+                                                                item.cn,
+                                                                style = MaterialTheme.vikiType.t135,
+                                                                color = colors.textSecondary,
+                                                            )
+                                                        }
+                                                    }
+                                                    Spacer(Modifier.width(12.dp))
                                                     // 每个英文都有小喇叭，点了读这一条
                                                     Box(
                                                         Modifier
@@ -1774,13 +1783,7 @@ private fun LearnPanelLegacy(
                                                             modifier = Modifier.size(16.dp),
                                                         )
                                                     }
-                                                }
-                                                if (item.cn.isNotBlank()) {
-                                                    Text(
-                                                        item.cn,
-                                                        style = MaterialTheme.vikiType.t135,
-                                                        color = colors.textSecondary,
-                                                    )
+                                                    Spacer(Modifier.width(13.dp))
                                                 }
                                             }
                                         }

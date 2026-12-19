@@ -68,6 +68,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
@@ -1898,20 +1899,51 @@ internal fun VikiWordHead(
             word.length <= 14 -> 34.sp
             else -> 30.sp
         }
+    val headTextWeight = FontWeight.ExtraBold
+    val headBase = MaterialTheme.vikiType.t30
     Row(verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f)) {
-            Text(
-                word,
-                style =
-                    MaterialTheme.vikiType.t30.copy(
-                        fontSize = size,
-                        fontWeight = FontWeight.ExtraBold,
-                        lineHeight = if (compact) 36.sp else 54.sp,
-                    ),
-                color = colors.textPrimary,
-                maxLines = 1,
-                softWrap = false,
-            )
+            // 2026-12-20：长词/词组在单行里被硬裁（how are you today 只剩 toda），
+            // 紧贴喇叭像被挡住。按实际可用宽度逐级缩字号，仍放不下才省略号。
+            val measurer = rememberTextMeasurer()
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val availPx = constraints.maxWidth
+                val fitted =
+                    remember(word, availPx, size, compact, headBase, headTextWeight) {
+                        var fs = size.value
+                        var measured =
+                            measurer.measure(
+                                word,
+                                headBase.copy(fontSize = fs.sp, fontWeight = headTextWeight),
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        val minFs = if (compact) 18f else 20f
+                        while (measured.size.width > availPx && fs > minFs) {
+                            fs -= 1f
+                            measured =
+                                measurer.measure(
+                                    word,
+                                    headBase.copy(fontSize = fs.sp, fontWeight = headTextWeight),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                        }
+                        headBase.copy(
+                            fontSize = fs.sp,
+                            fontWeight = headTextWeight,
+                            lineHeight = (fs * 1.125f).sp,
+                        )
+                    }
+                Text(
+                    word,
+                    style = fitted,
+                    color = colors.textPrimary,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (ipa.isNotBlank()) {
                 Spacer(Modifier.height(if (compact) 2.dp else 6.dp))
                 Text(

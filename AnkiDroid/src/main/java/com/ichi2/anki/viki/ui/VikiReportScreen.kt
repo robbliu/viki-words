@@ -180,7 +180,7 @@ fun VikiReportScreen(
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             BandCell("学了 $groups 组", "答了 $answered 题", c.textPrimary, Modifier.weight(1f))
                             BandCell("平均每题", "$perCard 秒", c.textPrimary, Modifier.weight(1f))
-                            BandCell("答错进本", "${(answered - correct).coerceAtLeast(0)} 个词", c.textSecondary, Modifier.weight(1f))
+                            BandCell("答错入错题本", "${(answered - correct).coerceAtLeast(0)} 个词", c.textSecondary, Modifier.weight(1f))
                             // 2026-12-08：原「新点亮 N 枚」是终身累计、与日期无关，改为当日「答对 N 个词」
                             BandCell("答对", "$correct 个词", c.textPrimary, Modifier.weight(1f))
                         }
@@ -308,7 +308,7 @@ private fun WeekReportCard(
                 Spacer(Modifier.height(10.dp))
                 VikiHairLine()
                 Text(
-                    "每天 0 点重新统计；时长只做记录，卡放着不动不计",
+                    "每天按自然日 0 点重新统计；学习日 04:00 切换；时长只做记录，卡放着不动不计",
                     style = MaterialTheme.vikiType.t12,
                     color = c.textQuaternary,
                     modifier = Modifier.padding(top = 9.dp),
