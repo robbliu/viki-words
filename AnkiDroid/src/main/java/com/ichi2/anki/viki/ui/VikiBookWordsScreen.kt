@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -35,11 +34,15 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -53,11 +56,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
@@ -234,97 +240,97 @@ fun VikiBookWordsScreen(
         val listShape = RoundedCornerShape(dims.cardCorner)
         // v3.0：去掉实色厚纸片近层，只留柔和环境阴影 + 1dp 淡描边
         Column(
-                Modifier
-                    .fillMaxSize()
-                    .shadow(5.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
-                    .clip(listShape)
-                    .background(colors.surface)
-                    .border(BorderStroke(dims.border, colors.outline), listShape)
-                    .padding(horizontal = 18.dp),
-            ) {
-                LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    itemsIndexed(hits, key = { _, it -> "${it.bookCode}-${it.word}" }) { index, word ->
-                        Column {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.fillMaxWidth(),
+            Modifier
+                .fillMaxSize()
+                .shadow(5.dp, listShape, clip = false, ambientColor = colors.shadowSoft, spotColor = colors.shadowSoft)
+                .clip(listShape)
+                .background(colors.surface)
+                .border(BorderStroke(dims.border, colors.outline), listShape)
+                .padding(horizontal = 18.dp),
+        ) {
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                itemsIndexed(hits, key = { _, it -> "${it.bookCode}-${it.word}" }) { index, word ->
+                    Column {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            // 左半区：点开只读预览（不动学习状态）
+                            Column(
+                                modifier =
+                                    Modifier
+                                        .weight(1f)
+                                        .clickable { detail = word.word }
+                                        .padding(vertical = 15.dp),
                             ) {
-                                // 左半区：点开只读预览（不动学习状态）
-                                Column(
-                                    modifier =
-                                        Modifier
-                                            .weight(1f)
-                                            .clickable { detail = word.word }
-                                            .padding(vertical = 15.dp),
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            word.word,
-                                            style = MaterialTheme.vikiType.t20,
-                                            color = colors.textPrimary,
-                                            modifier = Modifier.alignByBaseline(),
-                                        )
-                                        val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
-                                        if (rowIpa.isNotBlank()) {
-                                            Text(
-                                                rowIpa,
-                                                style = MaterialTheme.vikiType.t135,
-                                                color = colors.textTertiary,
-                                                maxLines = 1,
-                                                modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false).alignByBaseline(),
-                                            )
-                                        }
-                                    }
-                                    Spacer(Modifier.height(3.dp))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString(" "),
-                                        style = MaterialTheme.vikiType.t135,
-                                        color = colors.textSecondary,
-                                        // 词库里有超长释义（through / decide），单行会硬切，按规范整词折行
-                                        maxLines = 2,
+                                        word.word,
+                                        style = MaterialTheme.vikiType.t20,
+                                        color = colors.textPrimary,
+                                        modifier = Modifier.alignByBaseline(),
                                     )
+                                    val rowIpa = remember(word.word, library) { library?.entryOf(word.word)?.ipa.orEmpty() }
+                                    if (rowIpa.isNotBlank()) {
+                                        Text(
+                                            rowIpa,
+                                            style = MaterialTheme.vikiType.t135,
+                                            color = colors.textTertiary,
+                                            maxLines = 1,
+                                            modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false).alignByBaseline(),
+                                        )
+                                    }
                                 }
-                                // 设计稿这一页不放掌握档角标（会把释义行挤到截断），掌握程度统一去报告页看
-                                // 右侧：快速收词，独立 56dp 点击区（2026-12-09 批 2：52 → 56，回复 §附录 D）
-                                val saved = favWords.contains(word.word.trim().lowercase())
-                                Box(
-                                    contentAlignment = Alignment.CenterEnd,
-                                    modifier =
-                                        Modifier
-                                            .size(56.dp)
-                                            .clip(CircleShape)
-                                            // 点＝快速收藏（进默认词本）；长按＝选词本（没收藏也能长按，
-                                            // 不用先点亮星标才能切本 —— 2026-12-10 用户反馈）
-                                            .combinedClickable(
-                                                onClick = {
-                                                    if (saved) {
-                                                        pickFor = word
-                                                    } else {
-                                                        scope.launch {
-                                                            withContext(Dispatchers.IO) { quickCollect(ctx, word) }
-                                                            reloadWordbooks()
-                                                        }
-                                                    }
-                                                },
-                                                onLongClick = { pickFor = word },
-                                            ),
-                                ) {
-                                    Icon(
-                                        if (saved) VikiIcons.starFilled else VikiIcons.star,
-                                        contentDescription = if (saved) "已收藏" else "收藏",
-                                        tint = if (saved) colors.primary else colors.textTertiary,
-                                        modifier = Modifier.size(24.dp),
-                                    )
-                                }
+                                Spacer(Modifier.height(3.dp))
+                                Text(
+                                    listOf(word.pos, word.cn).filter { it.isNotBlank() }.joinToString(" "),
+                                    style = MaterialTheme.vikiType.t135,
+                                    color = colors.textSecondary,
+                                    // 词库里有超长释义（through / decide），单行会硬切，按规范整词折行
+                                    maxLines = 2,
+                                )
                             }
-                            if (index != hits.lastIndex) {
-                                Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline.copy(alpha = 0.7f)))
+                            // 设计稿这一页不放掌握档角标（会把释义行挤到截断），掌握程度统一去报告页看
+                            // 右侧：快速收词，独立 56dp 点击区（2026-12-09 批 2：52 → 56，回复 §附录 D）
+                            val saved = favWords.contains(word.word.trim().lowercase())
+                            Box(
+                                contentAlignment = Alignment.CenterEnd,
+                                modifier =
+                                    Modifier
+                                        .size(56.dp)
+                                        .clip(CircleShape)
+                                        // 点＝快速收藏（进默认词本）；长按＝选词本（没收藏也能长按，
+                                        // 不用先点亮星标才能切本 —— 2026-12-10 用户反馈）
+                                        .combinedClickable(
+                                            onClick = {
+                                                if (saved) {
+                                                    pickFor = word
+                                                } else {
+                                                    scope.launch {
+                                                        withContext(Dispatchers.IO) { quickCollect(ctx, word) }
+                                                        reloadWordbooks()
+                                                    }
+                                                }
+                                            },
+                                            onLongClick = { pickFor = word },
+                                        ),
+                            ) {
+                                Icon(
+                                    if (saved) VikiIcons.starFilled else VikiIcons.star,
+                                    contentDescription = if (saved) "已收藏" else "收藏",
+                                    tint = if (saved) colors.primary else colors.textTertiary,
+                                    modifier = Modifier.size(24.dp),
+                                )
                             }
                         }
+                        if (index != hits.lastIndex) {
+                            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline.copy(alpha = 0.7f)))
+                        }
                     }
-                    item { Spacer(Modifier.height(dims.space24)) }
                 }
+                item { Spacer(Modifier.height(dims.space24)) }
             }
+        }
 
         detail?.let { shown ->
             WordDetailSheet(
@@ -353,6 +359,15 @@ fun VikiBookWordsScreen(
                             } else {
                                 VikiWordbook.toggle(ctx, id, w.word, w.cn, w.pos, w.bookCode)
                             }
+                        }
+                        reloadWordbooks()
+                    }
+                },
+                onCreateAndAdd = { name ->
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            val book = VikiWordbook.create(ctx, name)
+                            VikiWordbook.toggle(ctx, book.id, w.word, w.cn, w.pos, w.bookCode)
                         }
                         reloadWordbooks()
                     }
@@ -643,82 +658,330 @@ internal fun quickCollect(
 }
 
 /**
- * 「这个词收在哪几本」面板：一本一行，点一下切换，可同时收进多本。
+ * 「这个词收在哪几本」浮层：沿用 v15-sheet-book 的暖米白贴底 sheet 风格。
+ * 一本一张圆角卡，点整行切换；顶部可原位展开「新建词本」，创建后自动收藏当前词并留在本浮层。
  * 只写词本，不改学习计划与调度。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WordbookPickerSheet(
     word: VikiWord,
     books: List<Wordbook>,
     onToggle: (String) -> Unit,
+    onCreateAndAdd: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.surface,
-        shape = VikiSheetShape,
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dims.cardPadding)
-                    .padding(bottom = dims.space24),
-        ) {
-            Text(
-                word.word,
-                style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.Bold),
-                color = colors.textPrimary,
-            )
-            Spacer(Modifier.height(dims.space4))
-            Text(
-                "可同时收进多本词本，点一下切换；只影响收藏，不影响学习进度",
-                style = MaterialTheme.vikiType.t135,
-                color = colors.textTertiary,
-            )
-            Spacer(Modifier.height(dims.space12))
-            if (books.isEmpty()) {
-                Text("还没有词本", style = MaterialTheme.vikiType.t135, color = colors.textSecondary)
+    var creating by remember { mutableStateOf(false) }
+    var newName by remember { mutableStateOf("") }
+
+    fun defaultNewName(): String {
+        val used = books.map { it.name.trim() }.toSet()
+        if (used.isEmpty()) return "我的词本"
+        var n = books.size + 1
+        while ("词本 $n" in used) n++
+        return "词本 $n"
+    }
+
+    fun submitCreate() {
+        val clean = newName.trim()
+        if (clean.isEmpty()) return
+        onCreateAndAdd(clean)
+        creating = false
+        newName = ""
+    }
+    VikiBottomSheet(onDismissRequest = onDismiss, showHandle = false, showOutline = false) {
+        Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(
+                        "收进词本",
+                        style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.ExtraBold),
+                        color = colors.textPrimary,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "可同时收进多本 · 不影响学习进度",
+                        style = MaterialTheme.vikiType.t135,
+                        color = colors.textTertiary,
+                    )
+                }
+                Box(
+                    modifier =
+                        Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onDismiss),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(colors.surface)
+                                .border(BorderStroke(1.dp, colors.outline), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(VikiIcons.close, contentDescription = "关闭", tint = colors.textPrimary, modifier = Modifier.size(20.dp))
+                    }
+                }
             }
-            books.forEach { b ->
+            Spacer(Modifier.height(10.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(colors.highlight)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+            ) {
+                Text(
+                    word.word,
+                    style = MaterialTheme.vikiType.t24.copy(fontWeight = FontWeight.ExtraBold),
+                    color = colors.textPrimary,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    listOf(posCn(word.pos), word.cn).filter { it.isNotBlank() }.joinToString(" "),
+                    style = MaterialTheme.vikiType.t135,
+                    color = colors.textSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            if (creating) {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(colors.surface)
+                            .border(BorderStroke(1.dp, colors.outlineStrong), RoundedCornerShape(18.dp))
+                            .padding(14.dp),
+                ) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "新建词本",
+                            style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
+                            color = colors.textPrimary,
+                        )
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "将自动收藏「${word.word}」",
+                            style = MaterialTheme.vikiType.t12,
+                            color = colors.textTertiary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = newName,
+                        onValueChange = { newName = it.take(20) },
+                        modifier = Modifier.fillMaxWidth(),
+                        placeholder = { Text("比如：易错形容词", style = MaterialTheme.vikiType.t16, color = colors.textTertiary) },
+                        textStyle = MaterialTheme.vikiType.t18,
+                        shape = RoundedCornerShape(16.dp),
+                        singleLine = true,
+                        colors =
+                            OutlinedTextFieldDefaults.colors(
+                                unfocusedBorderColor = colors.blueBorder,
+                                focusedBorderColor = colors.outlineStrong,
+                                unfocusedContainerColor = colors.surface,
+                                focusedContainerColor = colors.surface,
+                                cursorColor = colors.primary,
+                            ),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { submitCreate() }),
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        PickerSheetButton(
+                            text = "取消",
+                            onClick = {
+                                creating = false
+                                newName = ""
+                            },
+                            primary = false,
+                            modifier = Modifier.weight(1f),
+                        )
+                        PickerSheetButton(
+                            text = "创建并收藏",
+                            onClick = { submitCreate() },
+                            enabled = newName.isNotBlank(),
+                            modifier = Modifier.weight(1.4f),
+                        )
+                    }
+                }
+            } else {
+                val createShape = RoundedCornerShape(16.dp)
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .clip(createShape)
+                            .background(colors.surface)
+                            .border(BorderStroke(1.dp, colors.blueBorder), createShape)
+                            .clickable {
+                                newName = defaultNewName()
+                                creating = true
+                            }.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(colors.blueBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(VikiIcons.plus, contentDescription = null, tint = colors.blueDark, modifier = Modifier.size(18.dp))
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        "新建词本",
+                        style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
+                        color = colors.textPrimary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "创建并收藏",
+                        style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                        color = colors.blueDark,
+                    )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            if (books.isEmpty()) {
+                Text(
+                    "还没有词本，点上方「新建词本」创建一本。",
+                    style = MaterialTheme.vikiType.t135,
+                    color = colors.textSecondary,
+                    modifier = Modifier.padding(vertical = 14.dp),
+                )
+            }
+            books.forEachIndexed { index, b ->
                 val inBook = b.words.any { it.word.trim().equals(word.word.trim(), ignoreCase = true) }
+                val rowShape = RoundedCornerShape(16.dp)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(dims.buttonCorner))
+                            .clip(rowShape)
+                            .background(if (inBook) colors.highlight else colors.surface)
+                            .border(BorderStroke(1.dp, if (inBook) colors.outlineStrong else colors.outline), rowShape)
                             .clickable { onToggle(b.id) }
-                            .padding(horizontal = dims.space8, vertical = 14.dp),
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(b.name, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal), color = colors.textPrimary)
-                        Text("${b.words.size} 个词", style = MaterialTheme.vikiType.t12, color = colors.textTertiary)
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(13.dp))
+                                .background(if (inBook) colors.primarySoft else colors.blueBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            VikiIcons.book,
+                            contentDescription = null,
+                            tint = if (inBook) colors.primary else colors.blue,
+                            modifier = Modifier.size(22.dp),
+                        )
                     }
-                    Text(
-                        if (inBook) "✓ 已收" else "＋ 收进这",
-                        style = MaterialTheme.vikiType.t16,
-                        color = if (inBook) colors.primary else colors.textTertiary,
-                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            b.name,
+                            style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold),
+                            color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            "${b.words.size} 个词",
+                            style = MaterialTheme.vikiType.t12,
+                            color = colors.textTertiary,
+                        )
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        modifier =
+                            Modifier
+                                .heightIn(min = 36.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                                .background(if (inBook) colors.primarySoft else colors.neutralSoft.copy(alpha = 0.55f))
+                                .border(BorderStroke(1.dp, if (inBook) colors.outlineStrong else colors.outline), RoundedCornerShape(99.dp))
+                                .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (inBook) "✓ 已收藏" else "＋ 收藏",
+                            style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold),
+                            color = if (inBook) colors.primaryDark else colors.textSecondary,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                if (index != books.lastIndex) {
+                    Spacer(Modifier.height(8.dp))
                 }
             }
-            Spacer(Modifier.height(dims.space8))
-            Text(
-                "完成",
-                style = MaterialTheme.vikiType.t16,
-                color = colors.primary,
-                modifier =
-                    Modifier
-                        .align(Alignment.End)
-                        .clip(RoundedCornerShape(dims.buttonCorner))
-                        .clickable { onDismiss() }
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+            Spacer(Modifier.height(16.dp))
+            PickerSheetButton(
+                text = "完成",
+                onClick = onDismiss,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
+    }
+}
+
+/** 本浮层底部/表单用的 56dp 药丸按钮：主操作实心暖橙渐变，次操作浅底细边。 */
+@Composable
+private fun PickerSheetButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    primary: Boolean = true,
+    enabled: Boolean = true,
+) {
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    Box(
+        modifier =
+            modifier
+                .height(56.dp)
+                .clip(shape)
+                .background(
+                    when {
+                        !enabled -> Brush.verticalGradient(listOf(c.neutralSoft, c.neutralSoft))
+                        primary -> Brush.verticalGradient(listOf(c.primaryLight, c.primary))
+                        else ->
+                            Brush.verticalGradient(
+                                listOf(c.neutralSoft.copy(alpha = 0.55f), c.neutralSoft.copy(alpha = 0.55f)),
+                            )
+                    },
+                ).border(BorderStroke(1.dp, if (primary && enabled) Color.Transparent else c.outline), shape)
+                .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold),
+            color =
+                when {
+                    !enabled -> c.textQuaternary
+                    primary -> Color.White
+                    else -> c.textSecondary
+                },
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

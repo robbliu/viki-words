@@ -426,6 +426,16 @@ fun VikiLibraryScreen(
                     onWordbooksChanged()
                 }
             },
+            onCreateAndAdd = { name ->
+                scope.launch {
+                    withContext(Dispatchers.IO) {
+                        val book = VikiWordbook.create(ctx, name)
+                        VikiWordbook.toggle(ctx, book.id, w.word, w.cn, w.pos, w.bookCode)
+                    }
+                    favWords = withContext(Dispatchers.IO) { VikiWordbook.allWords(ctx) }
+                    onWordbooksChanged()
+                }
+            },
             onDismiss = { pickFor = null },
         )
     }
