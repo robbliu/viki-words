@@ -11,6 +11,8 @@ import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.utils.ext.answerCard
+import com.ichi2.anki.viki.ui.VikiLibrary
+import com.ichi2.anki.viki.ui.cnOnly
 import com.ichi2.anki.viki.ui.vikiGoalNew
 import com.ichi2.anki.viki.ui.vikiReviewCap
 import com.ichi2.anki.viki.ui.vikiMixNewQuota
@@ -187,6 +189,7 @@ object VikiStudy {
     ): List<StudyWord> =
         runCatching {
             if (ctx == null) return@runCatching emptyList<StudyWord>()
+            val lib = runCatching { VikiLibrary.read(ctx) }.getOrNull()
             val mixQuota = vikiMixNewQuota(ctx)
             withCol {
                 val learnedNew = settledNewToday(ctx)
@@ -235,7 +238,7 @@ object VikiStudy {
                     if (out.size >= size) break
                     if (!seenNotes.add(nid)) continue
                     val f = fields[nid] ?: continue
-                    val sw = studyWordOf(cid, f, isNew = false) ?: continue
+                    val sw = studyWordOf(cid, f, isNew = false, lib = lib) ?: continue
                     out.add(sw)
                 }
                 for ((cid, nid) in newPicked) {
@@ -249,7 +252,7 @@ object VikiStudy {
                             .trim()
                             .lowercase()
                     if (head in learnedHeads) continue
-                    val sw = studyWordOf(cid, f, isNew = true) ?: continue
+                    val sw = studyWordOf(cid, f, isNew = true, lib = lib) ?: continue
                     out.add(sw)
                 }
                 out
@@ -281,6 +284,26 @@ object VikiStudy {
     }
 
     /**
+     * 词库条目是全库合并后的完整义项；存量 note 可能只带了其中一个义项（如 fine 只录了「罚款」）。
+     * note 的释义正好是词库完整释义里的一个子项时，以词库为准补全，避免旧包/旧库只显示半个词。
+     */
+    private fun richerLibraryMeaning(
+        lib: VikiLibrary?,
+        word: String,
+        cn: String,
+        pos: String,
+    ): Pair<String, String> {
+        val e = lib?.entryOf(word) ?: return pos to cn
+        val libCn = e.cn.trim()
+        if (libCn.isEmpty()) return pos to cn
+        val noteBody = cnOnly(cn)
+        val libBody = cnOnly(libCn)
+        if (noteBody.isEmpty() || libBody.length <= noteBody.length || !libBody.contains(noteBody)) return pos to cn
+        // libCn 自带 `adj.…；n.…` 词性标记，pos 留空交给 vikiSenses 按标记拆行；再塞一个 pos 会重复成「形容词 adj.…」
+        return "" to libCn
+    }
+
+    /**
      * 把一张卡解成 [StudyWord]。抽出来给「今日队列」和「指定词集」两条取词路径共用，
      * 字段口径只有这一处，别各写一份。
      *
@@ -291,19 +314,22 @@ object VikiStudy {
         cardId: Long,
         f: List<String>,
         isNew: Boolean,
+        lib: VikiLibrary? = null,
     ): StudyWord? {
         val word = f.getOrNull(0).orEmpty().trim()
         if (word.isBlank()) return null
         val cn = f.getOrNull(3).orEmpty().trim()
         if (cn.isBlank()) return null
+        val (meaningPos, meaningCn) =
+            richerLibraryMeaning(lib, word, cn, f.getOrNull(2).orEmpty().trim())
         return StudyWord(
             cardId = cardId,
             word = word,
             ipa = f.getOrNull(1).orEmpty().trim(),
             ipaUs = if (f.size > 12) f[12].trim() else "",
             syllable = f.getOrNull(9).orEmpty().trim(),
-            pos = f.getOrNull(2).orEmpty().trim(),
-            cn = cn,
+            pos = meaningPos,
+            cn = meaningCn,
             exampleEn = f.getOrNull(4).orEmpty().trim(),
             exampleCn = f.getOrNull(5).orEmpty().trim(),
             image = f.getOrNull(6).orEmpty().trim(),
@@ -336,6 +362,7 @@ object VikiStudy {
         ctx: android.content.Context? = null,
     ): List<StudyWord> =
         runCatching {
+            val lib = ctx?.let { runCatching { VikiLibrary.read(it) }.getOrNull() }
             // 第一段：SQL 挑本批候选卡（nid 选优 + 排序），只算出候选 cid 集合
             var candNids: Set<Long> = emptySet()
 
@@ -472,7 +499,7 @@ object VikiStudy {
                     if (!seenNotes.add(p.nid)) continue
                     val card = Card(this, p.cid)
                     val f = card.note(this).fields
-                    val sw = studyWordOf(p.cid, f, p.type == 0) ?: continue
+                    val sw = studyWordOf(p.cid, f, p.type == 0, lib = lib) ?: continue
                     out.add(sw.copy(scopePractice = true))
                 }
                 out

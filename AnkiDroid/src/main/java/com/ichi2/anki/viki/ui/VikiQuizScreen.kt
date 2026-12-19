@@ -626,7 +626,8 @@ internal fun VikiLookBackCard(
     syllable: String,
     exampleEn: String,
     exampleCn: String,
-    progressLabel: String,
+    /** 顶部提示：外层已有进度条（如学习页）时传 null，不再重复显示「第 x / y 题 · 答错回炉」 */
+    progressLabel: String?,
     speaker: VikiSpeaker,
     onContinue: () -> Unit,
     onQuit: () -> Unit,
@@ -646,12 +647,14 @@ internal fun VikiLookBackCard(
                 .navigationBarsPadding()
                 .padding(horizontal = dims.screenEdge, vertical = dims.space8),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (showQuit) {
-                VikiQuitChip(onClick = onQuit)
+        if (progressLabel != null) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (showQuit) {
+                    VikiQuitChip(onClick = onQuit)
+                }
+                Spacer(Modifier.weight(1f))
+                Text(progressLabel, style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
             }
-            Spacer(Modifier.weight(1f))
-            Text(progressLabel, style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
         }
         Column(
             modifier =

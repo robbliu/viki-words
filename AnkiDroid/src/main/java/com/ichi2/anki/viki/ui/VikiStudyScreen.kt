@@ -81,6 +81,7 @@ import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -219,6 +220,14 @@ fun VikiStudyScreen(
 
     val learnWords = remember(batch) { batch.filter { it.isNew } }
 
+    // 最后一个词的结账在 IO 协程里写 dayword；下一组取词前必须先等它落完，
+    // 否则 settledToday 少算一个刚结的新词，目标 7 时会再放一个进来变成 8。
+    val settleJobRef = remember { arrayOfNulls<Job>(1) }
+    suspend fun awaitSettle() {
+        settleJobRef[0]?.join()
+        settleJobRef[0] = null
+    }
+
     suspend fun beginQuiz() {
         val plan =
             withContext(Dispatchers.IO) {
@@ -241,6 +250,7 @@ fun VikiStudyScreen(
     }
 
     suspend fun load() {
+        awaitSettle()
         val size = VikiStudy.batchSize(ctx)
         val next =
             withContext(Dispatchers.IO) {
@@ -480,7 +490,7 @@ fun VikiStudyScreen(
                                         .ifBlank { ip.item.question.syllable },
                                 exampleEn = ip.item.word.exampleEn,
                                 exampleCn = ip.item.word.exampleCn,
-                                progressLabel = "第 ${index + 1} / ${quizPlan.size} 题 · 先看一遍",
+                                progressLabel = null,
                                 speaker = speaker,
                                 onContinue = { inPlace = ip.copy(card = false, attempt = 1) },
                                 onQuit = { confirmExit = true },
@@ -557,6 +567,7 @@ fun VikiStudyScreen(
                                         index += 1
                                         if (index >= quizPlan.size) {
                                             scope.launch {
+                                                awaitSettle()
                                                 remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
                                                 phase = StudyPhase.DONE
                                             }
@@ -573,7 +584,7 @@ fun VikiStudyScreen(
                                 syllable = lb.syllable,
                                 exampleEn = lb.exampleEn,
                                 exampleCn = lb.exampleCn,
-                                progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
+                                progressLabel = null,
                                 speaker = speaker,
                                 onContinue = { lookBack = lb.copy(asked = true) },
                                 onQuit = { confirmExit = true },
@@ -649,7 +660,7 @@ fun VikiStudyScreen(
                                             unit = library?.unitOfWord(word.bookCode, word.word),
                                         )
                                         if (ok) correct += 1 else wrongWords = wrongWords + word.word
-                                        scope.launch {
+                                        settleJobRef[0] = scope.launch {
                                             withContext(Dispatchers.IO) {
                                                 val produced = item.mode.countsForWeakProgress()
                                                 // 学习会话里出了拼写 / 听写且拼对，
