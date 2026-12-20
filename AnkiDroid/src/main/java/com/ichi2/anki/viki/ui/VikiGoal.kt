@@ -188,7 +188,9 @@ fun vikiGoalPlan(
     return VikiGoalPlan(
         newDone = stats.todayNew,
         newTarget = newTarget,
-        revDone = minOf(settledRev, revTarget),
+        // 展示用实际完成数，与 newDone 一样不封顶（首页显示 14 / 10，记录页也显示 14，
+        // 两页不再一个写 10 一个写 14）；达标计算仍在 done 里按 revTarget 封顶。
+        revDone = settledRev,
         revTarget = revTarget,
         newKnown = stats.todayNewKnown,
         // 到期总数只算「还没过」的（dueLrn + dueRev），不含今天已复习过的，
