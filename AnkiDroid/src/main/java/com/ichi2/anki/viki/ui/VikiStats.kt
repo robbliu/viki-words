@@ -66,6 +66,8 @@ data class VikiStats(
     val todayNewKnown: Int = 0,
     /** 今天的新词里升到「会写」的个数（掌握档口径） */
     val todayNewWritten: Int = 0,
+    /** 是否已有在学且已导入的计划词书；空日用来区分「还没选词书」和「计划册已学完」 */
+    val hasPlanBooks: Boolean = false,
 ) {
     val accuracy: Float
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
@@ -315,6 +317,11 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 if (!hasToday) totalSec += usedSec
             }
 
+            val planCodes = VikiPlan.books(ctx)
+            val hasPlanBooks =
+                planCodes.isNotEmpty() &&
+                    with(VikiPlan) { deckNamesForPlan(ctx, planCodes).isNotEmpty() }
+
             VikiStats(
                 todaySeconds = usedSec,
                 dueNew = planNew,
@@ -338,6 +345,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 todayStars = VikiStars.today(ctx),
                 todayNewKnown = newKnown,
                 todayNewWritten = newWritten,
+                hasPlanBooks = hasPlanBooks,
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()

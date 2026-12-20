@@ -375,9 +375,11 @@ private fun GoalCard(
                         }
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val hasPlanBooks = stats?.hasPlanBooks == true
                         Text(
                             when {
-                                plan.empty -> "今天没有待学的词"
+                                plan.empty ->
+                                    if (hasPlanBooks) "今天计划里的词都学完了" else "还没有在学的词书"
                                 plan.met -> "今日目标已完成"
                                 else -> "今日目标"
                             },
@@ -386,7 +388,7 @@ private fun GoalCard(
                         )
                         Text(
                             if (plan.empty) {
-                                "去小测练几题，或者看看错题本"
+                                if (hasPlanBooks) "去小测练几题，或者看看错题本" else "去「词书」选一本开始学"
                             } else {
                                 "新词 ${plan.newDone} / ${plan.newTarget} · 复习 ${plan.revDone} / ${plan.revTarget}"
                             },
@@ -405,17 +407,57 @@ private fun GoalCard(
                             )
                             // 连续天数不在这里重复：右上角那颗「达标 N 天」胶囊已经常驻
                         }
-                        Text(
-                            when {
-                                plan.empty -> "想多学几个，可以在设置里调目标"
-                                plan.met && plan.extraReview > 0 ->
-                                    "今日已达标 · 另有 ${plan.extraReview} 个复习词可继续练"
-                                plan.newKnown > 0 -> "今天新词里认得 ${plan.newKnown} 个词 · 还差 ${plan.remaining} 个词"
-                                else -> "还差 ${plan.remaining} 个词"
-                            },
-                            style = MaterialTheme.vikiType.t12,
-                            color = c.textQuaternary,
-                        )
+                        when {
+                            plan.empty -> {
+                                if (hasPlanBooks) {
+                                    Text(
+                                        "想学新词，去「词书」再选一本",
+                                        style = MaterialTheme.vikiType.t12,
+                                        color = c.textQuaternary,
+                                    )
+                                }
+                            }
+                            plan.met -> {
+                                val knownText =
+                                    if (plan.newKnown > 0) "今天新词里认得 ${plan.newKnown} 个词" else null
+                                val extraText =
+                                    if (plan.extraReview > 0) "另有 ${plan.extraReview} 个复习词可继续练" else null
+                                when {
+                                    knownText != null && extraText != null ->
+                                        // 空间够时两行都放：上掌握、下可继续练的额外复习
+                                        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                            Text(
+                                                knownText,
+                                                style = MaterialTheme.vikiType.t12,
+                                                color = c.textQuaternary,
+                                            )
+                                            Text(
+                                                extraText,
+                                                style = MaterialTheme.vikiType.t12,
+                                                color = c.textQuaternary,
+                                            )
+                                        }
+                                    extraText != null ->
+                                        Text(
+                                            extraText,
+                                            style = MaterialTheme.vikiType.t12,
+                                            color = c.textQuaternary,
+                                        )
+                                    knownText != null ->
+                                        Text(
+                                            knownText,
+                                            style = MaterialTheme.vikiType.t12,
+                                            color = c.textQuaternary,
+                                        )
+                                }
+                            }
+                            else ->
+                                Text(
+                                    "今日目标还差 ${plan.remaining} 个词",
+                                    style = MaterialTheme.vikiType.t12,
+                                    color = c.textQuaternary,
+                                )
+                        }
                     }
                 }
             }
