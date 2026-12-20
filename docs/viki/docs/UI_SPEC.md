@@ -485,7 +485,7 @@ logo（卡片 390px 宽）→ 今日目标卡（环 118dp + 12 分钟 + CTA 58�
 - **新口径（2026-12-17 收口，#111/#98）**：完成数只读按词学习日账 `dayword_<dayKey>`（`WordReport.settledToday(ctx)` → `(新词, 复习)`），不再维护 `viki_gdone_` 第二本不分身份的账。一词一天只归一侧、先新后复只计新词；复习进度取词账复习侧 `.second`，新词进度取 `.first`。gdone 相关函数（`markWordDone` / `wordsDoneToday` / `isWordDoneToday`）与写入点已退役，旧键随 45 天清理自然过期。
 - **分母**：`revTarget = min(R, dueLrn + dueRev + 今日已复习词数)`（已复习词数 = 词账 `rev` 侧；**新词已过不计入复习盘子**，库存不足时目标随复习盘子收窄）；`revDone = min(词账复习侧, revTarget)`。
 - **队列剩余按词去重**（C）：`VikiStudy.remaining` 不再用 `sched.counts()`（那是「张」），改为 `getQueuedCards` 按 `noteId` 去重后计数；新词侧仍与 `newPerDay - 今天已学` 取小，`newAnsweredToday` 从 `count(*)` 改为 `count(distinct cid)`。
-- **仍未做**：报告页的「今天复习 N 个」仍读 revlog（B 未做）。目标账与统计账暂时是两套，展示层要分层（词数 / 答题次数），别互相顶替。
+- **2026-12-21 收口**：报告页「新学单词 / 复习单词」也改读按词账 `WordReport.settledOn(dayKey)`（当日无词账按 0，与首页一致；仅词账上线前的旧日子回退 `revlog.type`），不再把 Viki 的 learning/relearn 作答（`revlog.type=0`）误算成新学。首页与报告页的「今日新词里认得/会写」集合同样取词账 `n=1` 的新词，不取 `revlog.type=0` 的卡。目标账与统计账从此共用同一本词账；`dayanswer_`/`daysess_` 与 revlog 行数仍分别代表作答次数 / 落库卡数，展示层继续分层，不互相顶替。
 - **2026-12-08/09 真机回归补丁（四处）**：
   1. **revlog 列序**：`VikiStats` 首页统计的 SQL 是 `select cid, type, ease`，列序就是 0=cid / 1=type / 2=ease。原来把下标 1（type）当 ease 判「答对」、又拿 cid 与 `CardType.New.code` 比，导致首页「今日新词」恒为 0（真机学完 2 个新词仍显示 0/7，报告页却是 2）。现在判对用 `ease > 1`、判新词用 `type = 0`；首页 `todayRev` 读词账 `settledToday().second`（2026-12-17 起由 gdone 切到词账，见上「新口径」）。
   2. **结算的调度与记账解耦**：`VikiStudy.settle` 里 `answerCard` 单包一层 `runCatching` 并打 `Timber.w`，记账（词账 `onWordSettled` / 进错题本）无条件执行。原来两步共用一个 `runCatching`，调度一抛异常记账全被吞，真机上 `through`（reviewlog 无行、完成账缺失）就是这个症状，界面表现为「复习 4/5」。

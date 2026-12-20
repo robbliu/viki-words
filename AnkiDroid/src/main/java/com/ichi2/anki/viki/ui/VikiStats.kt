@@ -25,8 +25,8 @@ private const val DAY_SEC = 86_400L
  * - 时长取 [WordReport.todayUsedSec]，即真实累计的学习时长（2026-12-01 起不再有每日目标、不再封顶）；
  * - 周柱今天及已上报过的日子取 [WordReport.usedSecOn] 的真实累计，更早的日子回落到 revlog 估算；
  * - 正确率 = ease > 1 的作答 / 总作答；
- * - 新词 = 今天首次作答且 `type = New` 的卡；复习 = 今天其余作答。
- * - 新词的「认出 / 会写」直接读掌握档（VikiMastery），跟词卡角标、选题型同一口径。
+ * - 新词 / 复习 = 指定学习日按词账（dayword_）已结算数，与首页、上报同源；只有词账上线前的旧日子才回退 revlog.type。
+ * - 新词的「认出 / 会写」直接读掌握档（VikiMastery），集合同样取词账新词侧，跟词卡角标、选题型同一口径。
  */
 data class VikiStats(
     val todaySeconds: Long,
@@ -97,10 +97,11 @@ suspend fun loadVikiDayStats(
         CollectionManager.withCol {
             val endMs = sched.dayCutoff * 1000L - ago * DAY_MS
             val startMs = endMs - DAY_MS
+            val dateKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(startMs))
             var answered = 0
             var correct = 0
-            var newWords = 0
-            var revWords = 0
+            var revlogNew = 0
+            var revlogRev = 0
             var revlogMs = 0L
             db
                 .query("select type, ease, time from revlog where id > ? and id <= ? and type <> 4", startMs, endMs)
@@ -108,11 +109,23 @@ suspend fun loadVikiDayStats(
                     while (cur.moveToNext()) {
                         answered++
                         if (cur.getInt(1) > 1) correct++
-                        if (cur.getInt(0) == CardType.New.code) newWords++ else revWords++
+                        if (cur.getInt(0) == CardType.New.code) revlogNew++ else revlogRev++
                         revlogMs += cur.getInt(2)
                     }
                 }
-            val dateKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(startMs))
+            // 新学/复习与首页、上报同一本按词账（dayword_）：revlog.type 在 Viki 的 learning/relearn
+            // 卡上也会落 0（v3 复习卡全是 q=3/type=1），按它分会把复习词全算成新学。
+            // 今天永远以词账为准（还没结算就是 0，和首页一致）；往前翻到词账上线前的旧日子才回退 revlog。
+            var newWords = 0
+            var revWords = 0
+            if (ago == 0 || WordReport.hasDayLedger(ctx, dateKey)) {
+                val settled = WordReport.settledOn(ctx, dateKey)
+                newWords = settled.first
+                revWords = settled.second
+            } else {
+                newWords = revlogNew
+                revWords = revlogRev
+            }
             val daySec = WordReport.usedSecOn(ctx, dateKey)
             // 那天没落 daysec_ 记录（旧版本或没结算）但有作答 → 用 revlog.time 兜底，免得「答了题却 0 分钟」
             val sec =
@@ -148,59 +161,30 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
 
             var answered = 0
             var correct = 0
-            // 新词完成数按词级账本取（与首页/上报同源，见 SPEC §9.3）；newCardHits 只用于掌握档集合
-            var newToday = WordReport.settledToday(ctx).first
-            // 净学会：今天的新卡里答对 ≥2 次的张数（"真的记住了"，只展示、不设目标）
-            val newCardHits = HashMap<Long, IntArray>() // cid -> [作答次数, 答对次数]
+            // 新词/复习完成数都按词级账本取（与首页/上报同源，见 SPEC §9.3），不数 revlog 行
+            val settled = WordReport.settledToday(ctx)
+            val newToday = settled.first
+            val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+            val todayKey = dayFormat.format(Date(todayStartMs))
 
             db
                 // type = 4 是「手动改到期」的流水（ease 恒为 0），不是一次作答：
                 // 错题逻辑把卡改到今天到期时会补写一条，算进分母会把正确率腰斩。
-                //
-                // 列序由 select 决定：0 = cid、1 = type、2 = ease（revlog 表里 ease 在 cid 右边，
-                // type 在最后一列）。2026-12-08 修：原来把下标 1（type）当 ease 判「答对」、
-                // 又把 cid 跟 CardType.New.code 比，导致「今日新词」恒为 0、正确率口径也错。
-                .query("select cid, type, ease from revlog where id > ? and type <> 4", todayStartMs)
+                .query("select ease from revlog where id > ? and type <> 4", todayStartMs)
                 .use { cur ->
                     while (cur.moveToNext()) {
                         answered++
-                        val hit = cur.getInt(2) > 1
-                        if (hit) correct++
-                        // type = 0 表示这条作答发生在「新卡」上；仅收集进掌握档集合，不再累加新词完成数
-                        if (cur.getInt(1) == 0) {
-                            val cell = newCardHits.getOrPut(cur.getLong(0)) { IntArray(2) }
-                            cell[0]++
-                            if (hit) cell[1]++
-                        }
+                        if (cur.getInt(0) > 1) correct++
                     }
                 }
             // 复习进度与目标同一本账（按词、同一天只算一次），读词账复习侧（SPEC §9.3 口径 3），
             // 不再数 revlog 行、也不用 gdone 不分身份的第二本账：
             // 行数会把补答、回炉重考、同日重来重复计进去；gdone 会把先新后复的词又算成复习。
-            val revToday = WordReport.settledToday(ctx).second
+            val revToday = settled.second
 
-            // 今天的新词里「认出 / 会写」各几个：口径直接用掌握档（VikiMastery），
-            // 不再自己数「答对 ≥2 次」——新词两题只结算一次，一个词一天只会落一条 revlog，
-            // 那个条件永远凑不满（2026-12-09 起作废）
-            val newWordOfCid = HashMap<Long, String>()
-            if (newCardHits.isNotEmpty()) {
-                db
-                    .query(
-                        "select c.id, n.flds from cards c join notes n on n.id = c.nid " +
-                            "where c.id in (${newCardHits.keys.joinToString(",")})",
-                    ).use { cur ->
-                        while (cur.moveToNext()) {
-                            val head =
-                                (cur.getString(1) ?: "")
-                                    .split('\u001f')
-                                    .firstOrNull()
-                                    .orEmpty()
-                                    .trim()
-                            if (head.isNotEmpty()) newWordOfCid[cur.getLong(0)] = head
-                        }
-                    }
-            }
-            val newWordsToday = newWordOfCid.values.toSet()
+            // 今天的新词里「认出 / 会写」各几个：集合必须来自今天的按词账（n=1），
+            // 不能拿 revlog.type=0 的卡来凑——Viki 的 learning/relearn 卡也会落 type=0。
+            val newWordsToday = WordReport.settledNewWordsOn(ctx, todayKey)
             val newLevels = VikiMastery.levels(ctx, newWordsToday)
             val newKnown = newWordsToday.count { (newLevels[it.lowercase()] ?: 0) >= VikiMastery.KNOWN }
             val newWritten = newWordsToday.count { (newLevels[it.lowercase()] ?: 0) >= VikiMastery.WRITTEN }
@@ -256,8 +240,6 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             val goalTotal = goalNew + revTarget
             val goalDone = minOf(newToday, goalNew) + minOf(revToday, revTarget)
             val goalMet = goalTotal > 0 && goalDone >= goalTotal
-            val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-            val todayKey = dayFormat.format(Date(todayStartMs))
             markGoalMet(ctx, todayKey, goalMet)
             // 连续达标天数：今天还没达标就从昨天往前数，不显示刺眼的 0
             val streak =

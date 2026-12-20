@@ -837,15 +837,17 @@ object WordReport {
     ): Long = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(PREFIX_DAY_SEC + day, 0L)
 
     /**
-     * 当日按词账里已结算的 (新词数, 复习词数)——词级去重，与上报 `day_new` / `day_review` 同源。
-     * 首页进度、剩余预算读数都从这里取，不再各自数 revlog 行：type=0 行会把已学词的重考、
-     * 同词跨册副本重复累计成新词（#73③）。口径见 SPEC §9.3「跨册同词口径」。
+     * 指定学习日按词账里已结算的 (新词数, 复习词数)——词级去重，与上报 `day_new` / `day_review` 同源。
+     * `dayword_` 只收带 wordKey 的 Viki 会话；不带 wordKey 的老路径（AnkiDroid 自带复习页）
+     * 只累加 `donecnt_*`，所以两本账相加才是当天全量。首页、报告页都从这一处取数。
      */
-    fun settledToday(ctx: Context): Pair<Int, Int> {
+    fun settledOn(
+        ctx: Context,
+        dayKey: String,
+    ): Pair<Int, Int> {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val today = dayString(System.currentTimeMillis())
         val words =
-            runCatching { JSONObject(prefs.getString(PREFIX_DAY_WORDS + today, "{}") ?: "{}") }
+            runCatching { JSONObject(prefs.getString(PREFIX_DAY_WORDS + dayKey, "{}") ?: "{}") }
                 .getOrDefault(JSONObject())
         var nNew = 0
         var nRev = 0
@@ -853,8 +855,45 @@ object WordReport {
             val o = words.optJSONObject(w) ?: return@forEach
             if (o.optInt("n") == 1) nNew++ else nRev++
         }
-        return nNew to nRev
+        val legacyNew = prefs.getInt(PREFIX_DONE_NEW_CNT + dayKey, 0)
+        val legacyRev = prefs.getInt(PREFIX_DONE_REV_CNT + dayKey, 0)
+        return (nNew + legacyNew) to (nRev + legacyRev)
     }
+
+    /** 指定学习日按词账里归入「新词」侧的小写词集合（掌握档「今日新词里认得/会写」用） */
+    fun settledNewWordsOn(
+        ctx: Context,
+        dayKey: String,
+    ): Set<String> {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val words =
+            runCatching { JSONObject(prefs.getString(PREFIX_DAY_WORDS + dayKey, "{}") ?: "{}") }
+                .getOrDefault(JSONObject())
+        val out = HashSet<String>()
+        words.keys().forEach { w ->
+            val o = words.optJSONObject(w) ?: return@forEach
+            if (o.optInt("n") == 1) out.add(w)
+        }
+        return out
+    }
+
+    /** 这一学习日是否已有按词账/旧计数落盘（没有才允许统计页回退到 revlog 行数） */
+    fun hasDayLedger(
+        ctx: Context,
+        dayKey: String,
+    ): Boolean {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return prefs.contains(PREFIX_DAY_WORDS + dayKey) ||
+            prefs.contains(PREFIX_DONE_NEW_CNT + dayKey) ||
+            prefs.contains(PREFIX_DONE_REV_CNT + dayKey)
+    }
+
+    /**
+     * 当日按词账里已结算的 (新词数, 复习词数)。
+     * 首页进度、剩余预算读数都从这里取，不再各自数 revlog 行：type=0 行会把已学词的重考、
+     * 同词跨册副本重复累计成新词（#73③）。口径见 SPEC §9.3「跨册同词口径」。
+     */
+    fun settledToday(ctx: Context): Pair<Int, Int> = settledOn(ctx, dayString(System.currentTimeMillis()))
 
     // 只保留最近 KEEP_DAY_SEC 天，避免 SharedPreferences 无限长
     private fun pruneDaySec(prefs: android.content.SharedPreferences) {
