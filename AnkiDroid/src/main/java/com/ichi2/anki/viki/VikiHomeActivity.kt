@@ -10,6 +10,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.WindowCompat
@@ -185,6 +186,9 @@ class VikiHomeActivity : AnkiActivity() {
             ComposeView(this).apply {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
+                    // 词书词表页进练习/小测时会暂时离开组合；用 SaveableStateHolder 把
+                    // 已选的单元/课次/搜索词存住，返回词表页时原样带出。
+                    val bookWordsStateHolder = rememberSaveableStateHolder()
                     VikiTheme {
                         if (studyOpen.value) {
                             VikiStudyScreen(
@@ -261,32 +265,38 @@ class VikiHomeActivity : AnkiActivity() {
                             )
                         } else if (bookWords.value != null) {
                             val book = bookWords.value!!
-                            VikiBookWordsScreen(
-                                book = book,
-                                library = library.value,
-                                onBack = { bookWords.value = null },
-                                onStartStudy = { words ->
-                                    // 和首页同一套会话，只是把范围限定成这一册
-                                    studyScope.value = words.map { it.lowercase() }.toSet()
-                                    studyScopeLabel.value = book.title
-                                    markOriginFromBookWords(book)
-                                    bookWords.value = null
-                                    studyOpen.value = true
-                                    saveStudyResume()
-                                },
-                                onStartQuiz = { words, placement ->
-                                    // 小测设置页预选「本页 N 词」：就是词表/课次当前命中的这一批词，
-                                    // 不按是否学过筛（预习也能测）；继续带上当前课次筛选作为初始过滤。
-                                    drillWords.value = words
-                                    drillMode.value = null
-                                    quizStartScope.value = QuizScope.PAGE
-                                    quizStartBookId.value = null
-                                    quizStartPlacement.value = placement
-                                    markOriginFromBookWords(book)
-                                    bookWords.value = null
-                                    quizOpen.value = true
-                                },
-                            )
+                            val stateKey = "bookWords:${book.code}"
+                            bookWordsStateHolder.SaveableStateProvider(stateKey) {
+                                VikiBookWordsScreen(
+                                    book = book,
+                                    library = library.value,
+                                    onBack = {
+                                        bookWordsStateHolder.removeState(stateKey)
+                                        bookWords.value = null
+                                    },
+                                    onStartStudy = { words ->
+                                        // 和首页同一套会话，只是把范围限定成这一册
+                                        studyScope.value = words.map { it.lowercase() }.toSet()
+                                        studyScopeLabel.value = book.title
+                                        markOriginFromBookWords(book)
+                                        bookWords.value = null
+                                        studyOpen.value = true
+                                        saveStudyResume()
+                                    },
+                                    onStartQuiz = { words, placement ->
+                                        // 小测设置页预选「本页 N 词」：就是词表/课次当前命中的这一批词，
+                                        // 不按是否学过筛（预习也能测）；继续带上当前课次筛选作为初始过滤。
+                                        drillWords.value = words
+                                        drillMode.value = null
+                                        quizStartScope.value = QuizScope.PAGE
+                                        quizStartBookId.value = null
+                                        quizStartPlacement.value = placement
+                                        markOriginFromBookWords(book)
+                                        bookWords.value = null
+                                        quizOpen.value = true
+                                    },
+                                )
+                            }
                         } else if (openBookId.value != null) {
                             val bookId = openBookId.value!!
                             VikiWordbookDetailScreen(
@@ -383,9 +393,9 @@ class VikiHomeActivity : AnkiActivity() {
                                             }
                                         },
                                         onStageChange = { id ->
-                                libraryStage.value = id
-                                sharedPrefs().edit().putString(LIBRARY_STAGE_KEY, id).apply()
-                            },
+                                            libraryStage.value = id
+                                            sharedPrefs().edit().putString(LIBRARY_STAGE_KEY, id).apply()
+                                        },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = {
                                             // 点没导入的册：优先从 Download/viki 批量导入（不受文件管理应用锁影响），
@@ -397,7 +407,10 @@ class VikiHomeActivity : AnkiActivity() {
                                                 importApkgLauncher.launch(arrayOf("*/*"))
                                             }
                                         },
-                                        onOpenBookWords = { book -> bookWords.value = book },
+                                        onOpenBookWords = { book ->
+                                            bookWordsStateHolder.removeState("bookWords:${book.code}")
+                                            bookWords.value = book
+                                        },
                                         onTogglePlan = { book ->
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
                                             planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()

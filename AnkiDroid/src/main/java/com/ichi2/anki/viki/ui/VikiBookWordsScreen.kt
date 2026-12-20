@@ -50,6 +50,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -93,9 +94,11 @@ fun VikiBookWordsScreen(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
-    var query by remember(book.code) { mutableStateOf("") }
-    var unit by remember(book.code) { mutableStateOf<Int?>(null) }
-    var lesson by remember(book.code) { mutableStateOf<Int?>(null) }
+    // 词书页进入练习/小测时本页会暂时离开组合；用 rememberSaveable 配合外层 SaveableStateProvider，
+    // 返回时保留已选的搜索词 / 单元 / 课次筛选，不用重新选一遍。
+    var query by rememberSaveable(book.code) { mutableStateOf("") }
+    var unit by rememberSaveable(book.code) { mutableStateOf<Int?>(null) }
+    var lesson by rememberSaveable(book.code) { mutableStateOf<Int?>(null) }
     // 点词条打开的只读预览（不动任何学习状态）
     var detail by remember(book.code) { mutableStateOf<String?>(null) }
     // 已收藏的词（任意词本），列表右侧 ☆ 的状态
