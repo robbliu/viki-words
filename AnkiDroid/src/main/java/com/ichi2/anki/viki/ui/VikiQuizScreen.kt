@@ -86,6 +86,7 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.PronAttempt
 import com.ichi2.anki.viki.PronDayStats
 import com.ichi2.anki.viki.PronKind
+import com.ichi2.anki.viki.PronSource
 import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiPron
@@ -1691,6 +1692,7 @@ fun VikiQuizScreen(
                         } else {
                             VikiPronScreen(
                                 task = tk,
+                                source = PronSource.QUIZ,
                                 showTopBar = true,
                                 progressIndex = index + 1,
                                 progressTotal = questions.size,

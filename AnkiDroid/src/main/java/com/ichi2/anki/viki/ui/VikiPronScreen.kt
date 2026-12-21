@@ -60,6 +60,7 @@ import com.ichi2.anki.viki.PronAttempt
 import com.ichi2.anki.viki.PronKind
 import com.ichi2.anki.viki.PronLevel
 import com.ichi2.anki.viki.PronScorePayload
+import com.ichi2.anki.viki.PronSource
 import com.ichi2.anki.viki.PronStatus
 import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiPron
@@ -92,6 +93,7 @@ private enum class PronPhase { READY, LOADING, LISTENING, SCORING, RESULT, NO_SP
 @Composable
 fun VikiPronScreen(
     task: PronTask,
+    source: PronSource,
     onFinished: (PronAttempt) -> Unit,
     modifier: Modifier = Modifier,
     showTopBar: Boolean = false,
@@ -169,6 +171,7 @@ fun VikiPronScreen(
                             dayKey = VikiDay.learningDayKey(),
                             word = task.word,
                             kind = task.kind,
+                            source = source.name,
                             sentence = task.targetText,
                             sentenceHash = task.sentenceHash,
                             status = PronStatus.DONE,
@@ -199,6 +202,7 @@ fun VikiPronScreen(
                             dayKey = VikiDay.learningDayKey(),
                             word = task.word,
                             kind = task.kind,
+                            source = source.name,
                             sentence = task.targetText,
                             sentenceHash = task.sentenceHash,
                             status = PronStatus.NO_SPEECH,
@@ -254,6 +258,7 @@ fun VikiPronScreen(
                 dayKey = VikiDay.learningDayKey(),
                 word = task.word,
                 kind = task.kind,
+                source = source.name,
                 sentence = task.targetText,
                 sentenceHash = task.sentenceHash,
                 status = PronStatus.SKIPPED,

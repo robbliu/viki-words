@@ -74,6 +74,7 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.PronAttempt
 import com.ichi2.anki.viki.PronDayStats
 import com.ichi2.anki.viki.PronKind
+import com.ichi2.anki.viki.PronSource
 import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.PoolPhase
@@ -532,6 +533,7 @@ fun VikiStudyScreen(
                         if (pt != null) {
                             VikiPronScreen(
                                 task = pt,
+                                source = if (pt.isNew) PronSource.NEW_WORD else PronSource.REVIEW_SENTENCE,
                                 onFinished = { attempt ->
                                     pronRecords = pronRecords.filter { it.taskKey != attempt.taskKey } + attempt
                                     pronTask = null

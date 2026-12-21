@@ -10,6 +10,9 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.preference.PreferenceManager
+import com.ichi2.anki.viki.PronAttempt
+import com.ichi2.anki.viki.PronKind
+import com.ichi2.anki.viki.PronStatus
 import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.ui.vikiGoalNew
@@ -401,6 +404,29 @@ object WordReport {
 
     // ---------------------------------------------------------------- payload
 
+    /** 按跟读入口（新词 / 复习例句 / 跟读小测）拆分统计，写入 `day_pron_<name>_*` 字段。 */
+    private fun putPronSourceFields(
+        json: JSONObject,
+        prefix: String,
+        latest: List<PronAttempt>,
+        sourceName: String,
+    ) {
+        val rows = latest.filter { it.source == sourceName }
+        val done = rows.filter { it.status == PronStatus.DONE && it.score != null }
+        val avg =
+            if (done.isEmpty()) {
+                JSONObject.NULL
+            } else {
+                Math.round(done.sumOf { it.score ?: 0 }.toDouble() / done.size).toInt()
+            }
+        json.put(prefix + "done_count", done.size)
+        json.put(prefix + "word_done_count", done.count { it.kind == PronKind.WORD })
+        json.put(prefix + "sentence_done_count", done.count { it.kind == PronKind.SENTENCE })
+        json.put(prefix + "avg_score", avg)
+        json.put(prefix + "skipped_count", rows.count { it.status == PronStatus.SKIPPED })
+        json.put(prefix + "no_speech_count", rows.count { it.status == PronStatus.NO_SPEECH })
+    }
+
     private fun buildPayload(
         ctx: Context,
         s: Session,
@@ -523,6 +549,9 @@ object WordReport {
                 put("day_pron_good_count", ps.good)
                 put("day_pron_keep_going_count", ps.keepGoing)
                 put("day_pron_try_again_count", ps.tryAgain)
+                putPronSourceFields(this, "day_pron_new_", ps.latest, "NEW_WORD")
+                putPronSourceFields(this, "day_pron_review_", ps.latest, "REVIEW_SENTENCE")
+                putPronSourceFields(this, "day_pron_quiz_", ps.latest, "QUIZ")
                 put("answer_count", s.answerCount)
                 // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
                 put("correct_count", if (done.isNotEmpty() || firsts.isNotEmpty()) done.count { it.ok } else s.correctCount)

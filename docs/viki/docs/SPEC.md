@@ -477,6 +477,7 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `day_pron_avg_score` | 已完成跟读任务最新分数的算术平均，0–100 整数；无完成为 `null` | 否（**2026-12-21 新增**） | 跟读平均分 |
 | `day_pron_skipped_count` / `day_pron_no_speech_count` | 当天最新状态为主动跳过 / 未检测到声音的任务数 | 否（**2026-12-21 新增**） | 跟读跳过、无声音次数（不计入完成与平均分） |
 | `day_pron_perfect_count` / `day_pron_great_count` / `day_pron_good_count` / `day_pron_keep_going_count` / `day_pron_try_again_count` | 已完成跟读按最新等级分布的数量（五档：≥90 / 80–89 / 70–79 / 60–69 / <60） | 否（**2026-12-21 新增**） | 家长端展示跟读等级分布 |
+| `day_pron_new_*` / `day_pron_review_*` / `day_pron_quiz_*` | 按入口拆分的跟读统计，每组 6 个字段：`done_count`、`word_done_count`、`sentence_done_count`、`avg_score`、`skipped_count`、`no_speech_count`；口径同汇总字段（按题取最新状态）。旧版本无来源的记录不进三类，只在汇总里 | 否（**2026-12-21 新增**） | 分别展示新词学词跟读、复习例句跟读、跟读小测 |
 | `started_at` / `ended_at` | ISO8601 UTC | 否 | 仅审计留痕 |
 | `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
 | `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |

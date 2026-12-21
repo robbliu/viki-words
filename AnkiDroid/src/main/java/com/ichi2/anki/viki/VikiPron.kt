@@ -15,6 +15,9 @@ import kotlin.random.Random
 
 enum class PronKind { WORD, SENTENCE }
 
+/** 跟读入口：新词学词跟读 / 复习例句跟读 / 跟读小测。 */
+enum class PronSource { NEW_WORD, REVIEW_SENTENCE, QUIZ }
+
 enum class PronStatus { DONE, SKIPPED, NO_SPEECH }
 
 enum class PronLevel(val label: String) {
@@ -57,6 +60,8 @@ data class PronAttempt(
     val dayKey: String,
     val word: String,
     val kind: PronKind,
+    /** [PronSource] 名称；旧版本记录为空串，上报时归入「其他/未知」不计入三类 */
+    val source: String = "",
     val sentence: String,
     val sentenceHash: String,
     val status: PronStatus,
@@ -209,7 +214,8 @@ object VikiPron {
     private const val CREATE_SQL =
         "create table if not exists $TABLE (" +
             "attempt_id text primary key, ts integer not null, day_key text not null, " +
-            "word text not null, kind text not null, sentence text not null, sentence_hash text not null, " +
+            "word text not null, kind text not null, source text not null default '', " +
+            "sentence text not null, sentence_hash text not null, " +
             "status text not null, score integer, level text, word_scores text not null default '', " +
             "cap_applied integer not null default 0, duration_ms integer not null default 0, " +
             "audio_ms integer not null default 0, end_reason text not null default '', " +
@@ -218,7 +224,22 @@ object VikiPron {
             "thresholds text not null default '[90,80,70,60]')"
 
     private suspend fun ensureTable() {
-        withCol { db.execute(CREATE_SQL) }
+        withCol {
+            db.execute(CREATE_SQL)
+            // 旧库补列：source（ALTER TABLE ADD COLUMN 幂等检查）
+            var hasSource = false
+            db.query("pragma table_info($TABLE)").use { cur ->
+                while (cur.moveToNext()) {
+                    if (cur.getString(1) == "source") {
+                        hasSource = true
+                        break
+                    }
+                }
+            }
+            if (!hasSource) {
+                db.execute("alter table $TABLE add column source text not null default ''")
+            }
+        }
     }
 
     suspend fun nextRetryIndex(
@@ -246,15 +267,16 @@ object VikiPron {
         withCol {
             db.execute(
                 "insert or replace into $TABLE (" +
-                    "attempt_id, ts, day_key, word, kind, sentence, sentence_hash, status, score, level, " +
+                    "attempt_id, ts, day_key, word, kind, source, sentence, sentence_hash, status, score, level, " +
                     "word_scores, cap_applied, duration_ms, audio_ms, end_reason, retry_index, infer_ms, " +
                     "vad_noise, vad_threshold, thresholds" +
-                    ") values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    ") values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 attempt.attemptId,
                 attempt.ts,
                 attempt.dayKey,
                 attempt.word,
                 attempt.kind.name,
+                attempt.source,
                 attempt.sentence,
                 attempt.sentenceHash,
                 attempt.status.name,
@@ -326,7 +348,7 @@ object VikiPron {
                     db.query(
                         "select attempt_id, ts, day_key, word, kind, sentence, sentence_hash, status, score, level, " +
                             "word_scores, cap_applied, duration_ms, audio_ms, end_reason, retry_index, infer_ms, " +
-                            "vad_noise, vad_threshold from $TABLE where day_key=? order by ts asc",
+                            "vad_noise, vad_threshold, source from $TABLE where day_key=? order by ts asc",
                         dayKey,
                     ).use { cur ->
                         while (cur.moveToNext()) {
@@ -351,6 +373,7 @@ object VikiPron {
                                     inferMs = cur.getInt(16),
                                     vadNoiseFloor = cur.getDouble(17),
                                     vadThreshold = cur.getDouble(18),
+                                    source = cur.getString(19).orEmpty(),
                                 ),
                             )
                         }
@@ -423,6 +446,7 @@ object VikiPron {
                             dayKey = o.optString("dayKey", dayKey),
                             word = o.optString("word"),
                             kind = PronKind.valueOf(o.optString("kind", "WORD")),
+                            source = o.optString("source", ""),
                             sentence = o.optString("sentence"),
                             sentenceHash = o.optString("sentenceHash"),
                             status = PronStatus.valueOf(o.optString("status", "SKIPPED")),
@@ -494,6 +518,7 @@ object VikiPron {
             o.put("attemptId", a.attemptId)
             o.put("word", a.word)
             o.put("kind", a.kind.name)
+            o.put("source", a.source)
             o.put("sentence", a.sentence)
             o.put("sentenceHash", a.sentenceHash)
             o.put("status", a.status.name)
