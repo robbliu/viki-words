@@ -469,6 +469,14 @@ Viki Words ──显式广播(REPORT_WORD)──> 守护 App WordReportReceiver
 | `day_quiz_answer_count` / `day_quiz_correct_count` | 当天小测累计答题数 / 答对数（= 各场之和） | 否 | 「今天练了几题、对几题」 |
 | `day_quiz_items` | 当天**每场小测**明细：`[{"id","a","c","t","at"}]`（a=答题数，c=答对数） | 否 | 想按场展示就逐条读；想算总数就用上面两个汇总字段 |
 | `day_books` | 当天按册的账：`{"BS-7B":{"new":{"n","ok"},"review":{"n","ok"}}}`，每本两侧都齐 | 否 | 家长端课本分栏直接覆盖，**不再依赖单场的 `book`**（跨册会话也能分栏） |
+| `day_first_answer_count` / `day_first_correct_count` | 当天学习会话（`study`）里每个词**第一次作答**的总数与答对数；同词当天只计一次，不含小测/跟读，回炉重答不覆盖 | 否（**2026-12-21 新增**） | 家长端首答正确率分子/分母 |
+| `day_first_accuracy` | `round(day_first_correct_count * 100 / day_first_answer_count)`，0–100 整数；分母为 0 时为 `null` | 否（**2026-12-21 新增**） | 直接展示「首答正确率」；与首页同口径，和 `day_answer_count` 口径的当日作答正确率不是同一个数 |
+| `day_pron_total_count` | 当天跟读任务数（按「单词+题型+句子」去重后的最新状态总数，含完成/跳过/无声音） | 否（**2026-12-21 新增**） | 当天跟读任务总量 |
+| `day_pron_done_count` | 当天已完成（DONE）的跟读任务数（同题再读只取最新，不重复计） | 否（**2026-12-21 新增**） | 跟读完成次数 |
+| `day_pron_word_done_count` / `day_pron_sentence_done_count` | 已完成里单词跟读 / 例句跟读的数量 | 否（**2026-12-21 新增**） | 区分单词、例句跟读量 |
+| `day_pron_avg_score` | 已完成跟读任务最新分数的算术平均，0–100 整数；无完成为 `null` | 否（**2026-12-21 新增**） | 跟读平均分 |
+| `day_pron_skipped_count` / `day_pron_no_speech_count` | 当天最新状态为主动跳过 / 未检测到声音的任务数 | 否（**2026-12-21 新增**） | 跟读跳过、无声音次数（不计入完成与平均分） |
+| `day_pron_perfect_count` / `day_pron_great_count` / `day_pron_good_count` / `day_pron_keep_going_count` / `day_pron_try_again_count` | 已完成跟读按最新等级分布的数量（五档：≥90 / 80–89 / 70–79 / 60–69 / <60） | 否（**2026-12-21 新增**） | 家长端展示跟读等级分布 |
 | `started_at` / `ended_at` | ISO8601 UTC | 否 | 仅审计留痕 |
 | `exit_reason` | `normal`/`app_kill`/`screen_off`/`back`/`crash` | 否 | 仅写日志；**非 normal 照样计入** |
 | `idle_ms` / `offline` / `suspicious` | 本地判定值 | 否 | 守护端忽略，但我们带上便于以后对齐 |

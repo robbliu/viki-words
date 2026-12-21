@@ -11,6 +11,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.preference.PreferenceManager
 import com.ichi2.anki.viki.VikiDay
+import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.ui.vikiGoalNew
 import com.ichi2.anki.viki.ui.vikiGoalReview
 import org.json.JSONArray
@@ -157,6 +158,9 @@ object WordReport {
         val durationSec: Long,
         val sessions: Int,
         val quizSessions: Int,
+        /** 当日学习会话首答：每词只计第一次作答（不含小测/跟读） */
+        val firstAnswers: Int,
+        val firstCorrect: Int,
         /** 当天小测累计答题数 / 答对数（= 各场之和） */
         val quizAnswers: Int,
         val quizCorrect: Int,
@@ -493,6 +497,32 @@ object WordReport {
                 put("day_quiz_correct_count", day.quizCorrect)
                 put("day_quiz_items", day.quizItems)
                 put("day_books", day.books)
+                // 首答正确率（学习会话里每个词当天第一次作答；不含小测/跟读）
+                put("day_first_answer_count", day.firstAnswers)
+                put("day_first_correct_count", day.firstCorrect)
+                put(
+                    "day_first_accuracy",
+                    if (day.firstAnswers > 0) {
+                        Math.round(day.firstCorrect * 100.0 / day.firstAnswers).toInt()
+                    } else {
+                        JSONObject.NULL
+                    },
+                )
+                // 今日跟读（从 pron-YYYYMMDD.jsonl 聚合；只统计 DONE，跳过/无声音单列）
+                val ps = VikiPron.dayStatsFromLog(ctx, today)
+                val doneLatest = ps.latest.filter { it.status == com.ichi2.anki.viki.PronStatus.DONE && it.score != null }
+                put("day_pron_total_count", ps.total)
+                put("day_pron_done_count", doneLatest.size)
+                put("day_pron_word_done_count", doneLatest.count { it.kind == com.ichi2.anki.viki.PronKind.WORD })
+                put("day_pron_sentence_done_count", doneLatest.count { it.kind == com.ichi2.anki.viki.PronKind.SENTENCE })
+                put("day_pron_avg_score", ps.avgScore ?: JSONObject.NULL)
+                put("day_pron_skipped_count", ps.skipped)
+                put("day_pron_no_speech_count", ps.latest.count { it.status == com.ichi2.anki.viki.PronStatus.NO_SPEECH })
+                put("day_pron_perfect_count", ps.perfect)
+                put("day_pron_great_count", ps.great)
+                put("day_pron_good_count", ps.good)
+                put("day_pron_keep_going_count", ps.keepGoing)
+                put("day_pron_try_again_count", ps.tryAgain)
                 put("answer_count", s.answerCount)
                 // 首答口径也收到词上：同一词只算一次，旧卡片（correct/first_answer）跟着变准
                 put("correct_count", if (done.isNotEmpty() || firsts.isNotEmpty()) done.count { it.ok } else s.correctCount)
@@ -807,6 +837,7 @@ object WordReport {
                 }
             }
         }
+        val (firstAnsTotal, firstAnsCorrect) = firstAnswerStatsFromPrefs(prefs, today)
         return DayTotals(
             nNew + legacyNew,
             nRev + legacyRev,
@@ -816,6 +847,8 @@ object WordReport {
             daySec,
             sess,
             quiz,
+            firstAnsTotal,
+            firstAnsCorrect,
             qAns,
             qOk,
             quizList,
@@ -918,8 +951,13 @@ object WordReport {
     fun firstAnswerStatsOn(
         ctx: Context,
         dayKey: String,
+    ): Pair<Int, Int> =
+        firstAnswerStatsFromPrefs(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE), dayKey)
+
+    private fun firstAnswerStatsFromPrefs(
+        prefs: android.content.SharedPreferences,
+        dayKey: String,
     ): Pair<Int, Int> {
-        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val obj =
             runCatching { JSONObject(prefs.getString(PREFIX_FIRST_ANSWER + dayKey, "{}") ?: "{}") }
                 .getOrDefault(JSONObject())

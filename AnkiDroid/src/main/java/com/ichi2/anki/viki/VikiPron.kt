@@ -404,6 +404,37 @@ object VikiPron {
         }.getOrDefault(PronBadgeStats())
     }
 
+    /** 从当天 JSONL 详情日志同步聚合（供 WordReport 上报守护端；不访问 Anki 集合库）。 */
+    fun dayStatsFromLog(
+        ctx: Context,
+        dayKey: String,
+    ): PronDayStats {
+        val f = logFile(ctx, dayKey)
+        if (!f.exists()) return PronDayStats(dayKey)
+        val attempts =
+            runCatching {
+                f.readLines(Charsets.UTF_8).mapNotNull { line ->
+                    runCatching {
+                        val o = JSONObject(line)
+                        val levelLabel = o.optString("level")
+                        PronAttempt(
+                            attemptId = o.optString("attemptId"),
+                            ts = o.optLong("ts"),
+                            dayKey = o.optString("dayKey", dayKey),
+                            word = o.optString("word"),
+                            kind = PronKind.valueOf(o.optString("kind", "WORD")),
+                            sentence = o.optString("sentence"),
+                            sentenceHash = o.optString("sentenceHash"),
+                            status = PronStatus.valueOf(o.optString("status", "SKIPPED")),
+                            score = if (o.isNull("score")) null else o.optInt("score"),
+                            level = PronLevel.entries.firstOrNull { it.label == levelLabel },
+                        )
+                    }.getOrNull()
+                }
+            }.getOrDefault(emptyList())
+        return PronDayStats.fromAttempts(dayKey, attempts)
+    }
+
     /** 某词各例句的最近一次 DONE 分数，以及最后一次读到的 hash。 */
     suspend fun sentenceHistory(
         ctx: Context,
