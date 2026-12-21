@@ -1,0 +1,295 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Viki Pron Engine</title></head>
+<body>
+<script src="pronunciada.js"></script>
+<script>
+'use strict';
+const STRICTNESS = 0.45;
+const SAFETY_RECORD_MS = 15000;
+const NO_SPEECH_MS = 6500;
+let scorer = null;
+let targets = {};
+let ready = false;
+let recorder = null;
+let recordStream = null;
+let recordTimer = null;
+let busy = false;
+let autoStopReason = null;
+let currentTargetText = null;
+let recordStartedAt = 0;
+let vadCtx = null, vadSource = null, vadAnalyser = null, vadBuf = null, vadInterval = null;
+let lastNoiseFloor = 0, lastThreshold = 0;
+
+function bridge() { return window.VikiPronBridge || null; }
+function notifyState(state, msg) { const b = bridge(); if (b && b.onState) b.onState(state, msg || ''); }
+function notifyError(msg) { const b = bridge(); if (b && b.onError) b.onError(String(msg || 'unknown')); }
+function notifyNoSpeech(durationMs) {
+  const b = bridge();
+  if (b && b.onNoSpeech) b.onNoSpeech(durationMs, lastNoiseFloor, lastThreshold);
+}
+function notifyResult(payload) {
+  const b = bridge();
+  if (b && b.onResult) b.onResult(JSON.stringify(payload));
+}
+function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+function pct(prob) { return Math.max(0, Math.min(100, Math.round((prob || 0) * 100))); }
+function wordProb(w) {
+  if (!w || w.omitted) return 0;
+  const ps = w.phones || [];
+  if (!ps.length) return w.prob || 0;
+  let logSum = 0;
+  for (const p of ps) {
+    const q = Math.max(0.01, Math.min(1, p.prob || 0));
+    logSum += Math.log(q);
+  }
+  return Math.exp(logSum / ps.length);
+}
+
+function stopVad() {
+  if (vadInterval) { clearInterval(vadInterval); vadInterval = null; }
+  if (vadSource) { try { vadSource.disconnect(); } catch (e) {} vadSource = null; }
+  if (vadAnalyser) { try { vadAnalyser.disconnect(); } catch (e) {} vadAnalyser = null; }
+  if (vadCtx) { try { vadCtx.close(); } catch (e) {} vadCtx = null; }
+  vadBuf = null;
+}
+function stopRecording() {
+  if (recordTimer) { clearTimeout(recordTimer); recordTimer = null; }
+  stopVad();
+  if (recorder) { try { recorder.stop(); } catch (e) {} }
+}
+function cancel() {
+  autoStopReason = 'cancel';
+  busy = false;
+  if (recordTimer) { clearTimeout(recordTimer); recordTimer = null; }
+  stopVad();
+  if (recorder) { try { recorder.stop(); } catch (e) {} }
+  recorder = null;
+  if (recordStream) { try { recordStream.getTracks().forEach((t) => t.stop()); } catch (e) {} recordStream = null; }
+  currentTargetText = null;
+  notifyState('ready', '已取消');
+}
+
+function silenceEndMs(target) {
+  const n = target && target.words ? target.words.length : 1;
+  return n >= 3 ? 1300 : 1000;
+}
+function startVad(stream, target) {
+  stopVad();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    vadCtx = new AC();
+    if (vadCtx.state === 'suspended') vadCtx.resume().catch(() => {});
+    vadSource = vadCtx.createMediaStreamSource(stream);
+    vadAnalyser = vadCtx.createAnalyser();
+    vadAnalyser.fftSize = 2048;
+    vadAnalyser.smoothingTimeConstant = 0.2;
+    vadSource.connect(vadAnalyser);
+    const useFloat = typeof vadAnalyser.getFloatTimeDomainData === 'function';
+    vadBuf = useFloat ? new Float32Array(vadAnalyser.fftSize) : new Uint8Array(vadAnalyser.fftSize);
+    let noiseFloor = 0.015;
+    let calibFrames = 0;
+    let speechStarted = false;
+    let speechMs = 0;
+    let silenceMs = 0;
+    let elapsedMs = 0;
+    const tickMs = 50;
+    const endMs = silenceEndMs(target);
+    vadInterval = setInterval(() => {
+      if (!vadAnalyser || !recorder) return;
+      let rms;
+      if (useFloat) {
+        vadAnalyser.getFloatTimeDomainData(vadBuf);
+        let sum = 0;
+        for (let i = 0; i < vadBuf.length; i++) sum += vadBuf[i] * vadBuf[i];
+        rms = Math.sqrt(sum / vadBuf.length);
+      } else {
+        vadAnalyser.getByteTimeDomainData(vadBuf);
+        let sum = 0;
+        for (let i = 0; i < vadBuf.length; i++) {
+          const v = (vadBuf[i] - 128) / 128;
+          sum += v * v;
+        }
+        rms = Math.sqrt(sum / vadBuf.length);
+      }
+      elapsedMs += tickMs;
+      if (calibFrames < 5) {
+        noiseFloor = Math.min(0.05, noiseFloor * 0.7 + rms * 0.3);
+        calibFrames++;
+        lastNoiseFloor = noiseFloor;
+        return;
+      }
+      const threshold = Math.max(0.025, noiseFloor * 3.0);
+      lastNoiseFloor = noiseFloor;
+      lastThreshold = threshold;
+      if (rms > threshold) {
+        speechMs += tickMs;
+        silenceMs = 0;
+        if (!speechStarted && speechMs >= 250) {
+          speechStarted = true;
+          notifyState('recording', 'listening');
+        }
+      } else if (speechStarted) {
+        silenceMs += tickMs;
+      } else {
+        speechMs = Math.max(0, speechMs - tickMs);
+        noiseFloor = Math.min(0.05, noiseFloor * 0.97 + rms * 0.03);
+      }
+      if (speechStarted && silenceMs >= endMs) {
+        autoStopReason = 'silence';
+        stopRecording();
+        return;
+      }
+      if (!speechStarted && elapsedMs >= NO_SPEECH_MS) {
+        autoStopReason = 'nospeech';
+        stopRecording();
+      }
+    }, tickMs);
+  } catch (e) {
+    stopVad();
+  }
+}
+
+async function decode(arrayBuffer) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const audio = await ctx.decodeAudioData(arrayBuffer).finally(() => ctx.close());
+  const off = new OfflineAudioContext(1, Math.ceil(audio.duration * 16000), 16000);
+  const src = off.createBufferSource();
+  src.buffer = audio;
+  src.connect(off.destination);
+  src.start();
+  return (await off.startRendering()).getChannelData(0).slice();
+}
+
+function start(text) {
+  if (!ready) { notifyError('模型还没准备好'); return; }
+  if (busy || recorder) { notifyError('上一次跟读还没结束'); return; }
+  const key = norm(text);
+  const item = targets[key];
+  if (!item || item.error || !item.target) { notifyError('没有找到「' + text + '」的评分目标'); return; }
+  const target = item.target;
+  currentTargetText = item.text || text;
+  busy = true;
+  autoStopReason = null;
+  lastNoiseFloor = 0;
+  lastThreshold = 0;
+  recordStartedAt = Date.now();
+  notifyState('requesting', '正在请求麦克风…');
+  navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+    .then((stream) => {
+      recordStream = stream;
+      const chunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = async () => {
+        if (recordTimer) { clearTimeout(recordTimer); recordTimer = null; }
+        stopVad();
+        const stopReason = autoStopReason || 'manual';
+        autoStopReason = null;
+        const durationMs = Date.now() - recordStartedAt;
+        try { recordStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+        recordStream = null;
+        recorder = null;
+        if (stopReason === 'cancel') { busy = false; return; }
+        if (stopReason === 'nospeech') {
+          busy = false;
+          notifyNoSpeech(durationMs);
+          notifyState('ready', '没有听到声音');
+          return;
+        }
+        busy = true;
+        notifyState('scoring', '正在本地评分…');
+        try {
+          const buf = await new Blob(chunks).arrayBuffer();
+          if (!buf.byteLength) {
+            busy = false;
+            notifyError('没有录到声音');
+            return;
+          }
+          const samples = await decode(buf.slice(0));
+          const t0 = performance.now();
+          const result = scorer.score(samples, 16000, JSON.stringify(target), STRICTNESS);
+          const inferMs = Math.round(performance.now() - t0);
+          if (!result || result.error) {
+            busy = false;
+            notifyError((result && result.error) || '评分失败');
+            return;
+          }
+          const ws = result.words || [];
+          const words = ws.map((w) => ({
+            text: w.text || '',
+            omitted: !!w.omitted,
+            score: w.omitted ? 0 : pct(wordProb(w)),
+            rawProb: w.prob || 0,
+            phones: (w.phones || []).map((p) => ({ ipa: p.ipa || '', prob: p.prob || 0 }))
+          }));
+          const rawScore = words.length
+            ? Math.round(words.reduce((s, w) => s + w.score, 0) / words.length)
+            : pct(result.prob);
+          busy = false;
+          notifyResult({
+            text: currentTargetText,
+            words,
+            rawScore,
+            audioMs: Math.round(samples.length / 16000 * 1000),
+            durationMs,
+            inferMs,
+            endReason: stopReason,
+            vad: { noiseFloor: lastNoiseFloor, threshold: lastThreshold }
+          });
+          notifyState('ready', '评分完成');
+        } catch (e) {
+          busy = false;
+          notifyError('评分异常：' + (e && e.message ? e.message : String(e)));
+        }
+      };
+      recorder.start();
+      startVad(stream, target);
+      busy = false;
+      notifyState('listening', '正在听…');
+      recordTimer = setTimeout(() => {
+        autoStopReason = 'timeout';
+        stopRecording();
+      }, SAFETY_RECORD_MS);
+    })
+    .catch((e) => {
+      busy = false;
+      recorder = null;
+      stopVad();
+      notifyError('无法使用麦克风：' + (e && e.message ? e.message : String(e)));
+    });
+}
+
+async function bytes(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('fetch ' + url + ' -> ' + r.status);
+  return new Uint8Array(await r.arrayBuffer());
+}
+
+async function init() {
+  try {
+    notifyState('loading', '正在加载离线模型…');
+    const [model, bundle, list] = await Promise.all([
+      bytes('models/model.onnx'),
+      bytes('models/pronunciada-en.bin'),
+      fetch('targets.json').then((r) => r.json())
+    ]);
+    targets = list || {};
+    scorer = createPronunciationScorer(Module, model, bundle);
+    ready = true;
+    notifyState('ready', '离线模型已就绪');
+  } catch (e) {
+    notifyError('初始化失败：' + (e && e.message ? e.message : String(e)));
+  }
+}
+
+window.VikiPron = { start: start, stop: stopRecording, cancel: cancel };
+var Module = {
+  locateFile: (path) => path,
+  onRuntimeInitialized: () => { init(); }
+};
+</script>
+<script src="pronunciada-wasm-main.js"></script>
+</body>
+</html>

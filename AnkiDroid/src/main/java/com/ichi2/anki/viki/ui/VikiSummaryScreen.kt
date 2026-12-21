@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,9 +32,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,6 +46,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.viki.PronAttempt
+import com.ichi2.anki.viki.PronDayStats
+import com.ichi2.anki.viki.PronLevel
+import com.ichi2.anki.viki.PronStatus
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiWeak
 
@@ -69,6 +77,8 @@ data class SummaryWord(
     val weakLeft: Int = -1,
     /** 内部用：查 due 的卡 id */
     val cardId: Long = 0,
+    /** 这道词没有记忆题对错结果（纯跟读小测 / 混合小测里只有跟读的词） */
+    val noMemoryResult: Boolean = false,
 )
 
 /** 今日进度卡的数据，直接用 vikiGoalPlan 的口径，不另算。 */
@@ -109,6 +119,16 @@ data class SummaryData(
     val note: String? = null,
     val primary: String,
     val secondary: String? = null,
+    /** 本组 / 本小测的跟读汇总（null 表示没有跟读题） */
+    val pron: PronDayStats? = null,
+    /** 第二格指标标签：普通「答对」，纯跟读小测「跟读完成」 */
+    val correctLabel: String = "答对",
+    /** 第二格分母后缀：普通空，纯跟读小测「 个」 */
+    val askedSuffix: String = "",
+    /** 词表标题，默认「这一组的 N 个词」 */
+    val wordsTitle: String? = null,
+    /** 去向卡标题，默认「这 N 个词下次什么时候见」 */
+    val distTitle: String? = null,
 )
 
 object VikiSummary {
@@ -250,6 +270,14 @@ fun VikiSummaryScreen(
     val c = MaterialTheme.vikiColors
     val t = MaterialTheme.vikiType
     val (usedMain, usedUnit) = VikiSummary.usedText(data.usedSec)
+    val pronByWord =
+        remember(data.pron) {
+            data.pron?.latest
+                ?.groupBy { it.word.lowercase() }
+                ?.mapValues { (_, list) ->
+                    list.lastOrNull { it.status == PronStatus.DONE } ?: list.last()
+                }.orEmpty()
+        }
     // 2026-12-09 批 3 补：结算页也有动作条，按 §6.11-1 也要贴底——外层 fillMaxSize 只负责排版，
     // 内容区 weight(1f) 自己滚，动作条留在最下面贴手势条，内容短的时候不再浮在半屏。
     Column(
@@ -321,7 +349,7 @@ fun VikiSummaryScreen(
                 ) {
                     Metric(usedMain, usedUnit, "用时", Modifier.weight(1f))
                     MetricDivider()
-                    Metric("${data.correct}", "/${data.asked}", "答对", Modifier.weight(1f))
+                    Metric("${data.correct}", "/${data.asked}${data.askedSuffix}", data.correctLabel, Modifier.weight(1f))
                     MetricDivider()
                     Metric(data.thirdValue, "", data.thirdLabel, Modifier.weight(1f))
                 }
@@ -332,7 +360,7 @@ fun VikiSummaryScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("这一组的 ${data.words.size} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
+                        Text(data.wordsTitle ?: "这一组的 ${data.words.size} 个词", style = t.t135, color = c.textSecondary, modifier = Modifier.alignByBaseline())
                         data.headerRight?.let { Text(it, style = t.t12, color = c.textQuaternary, modifier = Modifier.alignByBaseline()) }
                     }
                     Column(
@@ -341,7 +369,7 @@ fun VikiSummaryScreen(
                             .verticalScroll(rememberScrollState()),
                     ) {
                         data.words.forEachIndexed { i, w ->
-                            WordRow(w, data.showTyped, data.showChosen)
+                            WordRow(w, data.showTyped, data.showChosen, pronByWord[w.word.lowercase()])
                             if (i != data.words.lastIndex) {
                                 Box(
                                     Modifier
@@ -363,6 +391,9 @@ fun VikiSummaryScreen(
                         modifier = Modifier.padding(top = 8.dp, start = 4.dp),
                     )
                 }
+
+                // v3：跟读汇总条紧挨底部进度 / 去向卡上方
+                data.pron?.let { PronSummaryStrip(it) }
 
                 Spacer(Modifier.height(9.dp))
 
@@ -405,7 +436,7 @@ fun VikiSummaryScreen(
 
                 data.dist?.let { d ->
                     VikiCard(contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
-                        Text("这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
+                        Text(data.distTitle ?: "这 ${data.words.size} 个词下次什么时候见", style = t.t135, color = c.textSecondary)
                         Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             DistBox("${d.in5} 个词", "2~5 天内再见", c.greenBg, c.greenBorder, c.green, Modifier.weight(1f))
                             DistBox("${d.in1} 个词", "今天或明天", c.yellowBg, c.yellowBorder, c.yellow, Modifier.weight(1f))
@@ -498,6 +529,7 @@ private fun WordRow(
     w: SummaryWord,
     showTyped: Boolean,
     showChosen: Boolean,
+    pron: PronAttempt? = null,
 ) {
     val t = MaterialTheme.vikiType
     val c = MaterialTheme.vikiColors
@@ -520,10 +552,16 @@ private fun WordRow(
                         modifier = Modifier.padding(start = 5.dp).alignByBaseline(),
                     )
                 }
-                LevelBadge(w)
+                if (!w.noMemoryResult) LevelBadge(w)
             }
-            if (w.meaning.isNotBlank()) {
-                Text(w.meaning, style = t.t135, color = c.textSecondary, modifier = Modifier.padding(top = 1.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (w.meaning.isNotBlank()) {
+                    Text(w.meaning, style = t.t135, color = c.textSecondary, modifier = Modifier.padding(top = 1.dp))
+                }
+                if (pron != null && !w.noMemoryResult) {
+                    Spacer(Modifier.width(6.dp))
+                    PronBadge(pron)
+                }
             }
             if (showTyped && w.typed != null) {
                 Text(
@@ -546,26 +584,39 @@ private fun WordRow(
             Modifier.width(128.dp),
             horizontalAlignment = Alignment.End,
         ) {
-            Text(
-                when {
-                    w.ok -> "✓ 答对"
-                    // 第 2 次及以上答错才带「又」语义：这词以前就错过
-                    w.wrongTimes >= 2 -> "✕ 又错 · 第${w.wrongTimes}次"
-                    else -> "✕ ${w.fail ?: "答错"}"
-                },
-                style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
-                color = if (w.ok) c.green else c.coral,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                VikiSummary.nextText(w),
-                style = t.t12,
-                color = c.textQuaternary,
-                modifier = Modifier.padding(top = 2.dp),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (w.noMemoryResult) {
+                val done = pron?.status == PronStatus.DONE
+                Text(
+                    if (done) "✓ 已读" else "未读",
+                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                    color = if (done) c.green else Color(0xFF968577),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                Text(
+                    when {
+                        w.ok -> "✓ 答对"
+                        // 第 2 次及以上答错才带「又」语义：这词以前就错过
+                        w.wrongTimes >= 2 -> "✕ 又错 · 第${w.wrongTimes}次"
+                        else -> "✕ ${w.fail ?: "答错"}"
+                    },
+                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                    color = if (w.ok) c.green else c.coral,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (!w.noMemoryResult) {
+                Text(
+                    VikiSummary.nextText(w),
+                    style = t.t12,
+                    color = c.textQuaternary,
+                    modifier = Modifier.padding(top = 2.dp),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
@@ -590,6 +641,103 @@ private fun LevelBadge(w: SummaryWord) {
             .padding(horizontal = 6.dp, vertical = 1.dp),
     ) { Text(label, style = t.t12, color = fg) }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PronSummaryStrip(stats: PronDayStats) {
+    val c = MaterialTheme.vikiColors
+    val t = MaterialTheme.vikiType
+    VikiCard(
+        modifier = Modifier.fillMaxWidth().padding(top = 9.dp),
+        contentPaddingH = 14.dp,
+        contentPaddingV = 11.dp,
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(26.dp).clip(CircleShape).background(c.greenBg),
+            ) { Icon(VikiIcons.speaker, null, tint = c.green, modifier = Modifier.size(15.dp)) }
+            Spacer(Modifier.width(7.dp))
+            Text("跟读", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary)
+            Spacer(Modifier.width(7.dp))
+            Text(
+                "${stats.done} / ${stats.total} 个" + if (stats.skipped > 0) " · 跳过 ${stats.skipped}" else "",
+                style = t.t135.copy(fontWeight = FontWeight.Bold),
+                color = c.textSecondary,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                stats.avgScore?.let { "平均 $it 分" } ?: "已跳过",
+                style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                color = if (stats.avgScore != null) c.primaryDark else Color(0xFF968577),
+            )
+        }
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            PronLevel.entries.forEach { lv ->
+                val n = stats.count(lv)
+                if (n > 0) {
+                    val (fg, bg, bd) = pronLevelColors(lv, c)
+                    PronMiniChip("${lv.label} $n", fg, bg, bd)
+                }
+            }
+            if (stats.skipped > 0) PronMiniChip("跳过 ${stats.skipped}", Color(0xFF968577), Color(0xFFF5F0EA), Color(0xFFE8DDD2))
+        }
+        Text(
+            "只记录发音，不影响复习间隔",
+            style = t.t12,
+            color = c.textQuaternary,
+            modifier = Modifier.padding(top = 7.dp),
+        )
+    }
+}
+
+@Composable
+private fun PronMiniChip(
+    text: String,
+    fg: Color,
+    bg: Color,
+    border: Color,
+) {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(9.dp))
+            .background(bg)
+            .border(1.dp, border, RoundedCornerShape(9.dp))
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+    ) {
+        Text(text, style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold), color = fg)
+    }
+}
+
+@Composable
+private fun PronBadge(attempt: PronAttempt) {
+    val c = MaterialTheme.vikiColors
+    val t = MaterialTheme.vikiType
+    val score = attempt.score
+    val level = attempt.level
+    if (attempt.status != PronStatus.DONE || score == null || level == null) {
+        PronMiniChip("未读", Color(0xFF968577), Color(0xFFF5F0EA), Color(0xFFE8DDD2))
+        return
+    }
+    val (fg, bg, bd) = pronLevelColors(level, c)
+    PronMiniChip("${level.label} $score", fg, bg, bd)
+}
+
+private fun pronLevelColors(
+    level: PronLevel,
+    c: VikiColors,
+): Triple<Color, Color, Color> =
+    when (level) {
+        PronLevel.PERFECT -> Triple(c.green, c.greenBg, c.greenBorder)
+        PronLevel.GREAT -> Triple(c.blue, c.blueBg, c.blueBorder)
+        PronLevel.GOOD -> Triple(c.yellow, c.yellowBg, c.yellowBorder)
+        PronLevel.KEEP_GOING -> Triple(c.primaryDark, Color(0xFFFFF0E2), Color(0xFFF7CDAA))
+        PronLevel.TRY_AGAIN -> Triple(c.coral, c.coralBg, c.coralBorder)
+    }
 
 private data class Quad(
     val a: String,

@@ -1,0 +1,675 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：跟读页（新词读单词 / 复习读例句 / 小测跟读共用）与结果态。
+package com.ichi2.anki.viki.ui
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.compose.foundation.Canvas
+import com.ichi2.anki.CollectionManager
+import com.ichi2.anki.viki.PronAttempt
+import com.ichi2.anki.viki.PronKind
+import com.ichi2.anki.viki.PronLevel
+import com.ichi2.anki.viki.PronScorePayload
+import com.ichi2.anki.viki.PronStatus
+import com.ichi2.anki.viki.VikiDay
+import com.ichi2.anki.viki.VikiPron
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.UUID
+import kotlin.math.min
+
+data class PronTask(
+    val word: String,
+    val ipa: String = "",
+    val cn: String = "",
+    val image: String = "",
+    val syllable: String = "",
+    val kind: PronKind = PronKind.WORD,
+    val sentence: String = "",
+    val sentenceCn: String = "",
+    val isNew: Boolean = false,
+    val index: Int = 1,
+    val total: Int = 1,
+) {
+    val targetText: String get() = if (kind == PronKind.SENTENCE && sentence.isNotBlank()) sentence else word
+    val sentenceHash: String get() = VikiPron.hashOf(targetText)
+}
+
+private enum class PronPhase { READY, LOADING, LISTENING, SCORING, RESULT, NO_SPEECH, ERROR }
+
+@Composable
+fun VikiPronScreen(
+    task: PronTask,
+    onFinished: (PronAttempt) -> Unit,
+    modifier: Modifier = Modifier,
+    showTopBar: Boolean = false,
+    progressIndex: Int = 1,
+    progressTotal: Int = 1,
+    onExit: () -> Unit = {},
+) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val speaker = rememberVikiSpeaker()
+    val c = MaterialTheme.vikiColors
+    val t = MaterialTheme.vikiType
+    var phase by remember(task) { mutableStateOf(PronPhase.READY) }
+    var statusText by remember(task) { mutableStateOf("") }
+    var errorText by remember(task) { mutableStateOf("") }
+    var result by remember(task) { mutableStateOf<PronAttempt?>(null) }
+    var bitmap by remember(task) { mutableStateOf<ImageBitmap?>(null) }
+    var sessionToken by remember(task) { mutableIntStateOf(0) }
+
+    val playDemo: (Boolean) -> Unit = { force ->
+        if (phase == PronPhase.READY || phase == PronPhase.RESULT || phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) {
+            if (task.kind == PronKind.SENTENCE) {
+                speaker.speakSentence(task.targetText)
+            } else {
+                speaker.speakWordThenSyllables(task.word, task.syllable, force = force)
+            }
+        }
+    }
+
+    // 进页自动读一轮示范：例句读整句 1 遍；单词沿用整词→音节→整词
+    LaunchedEffect(task) {
+        kotlinx.coroutines.delay(180)
+        if (speaker.autoSoundOn()) playDemo(false)
+    }
+
+    LaunchedEffect(task.image) {
+        if (task.image.isNotBlank()) {
+            bitmap =
+                runCatching {
+                    val dir = CollectionManager.withCol { media.dir }
+                    val file = File(dir, task.image)
+                    withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
+                }.getOrNull()
+        }
+    }
+
+    suspend fun persist(attempt: PronAttempt) {
+        val retry = VikiPron.nextRetryIndex(attempt.word, attempt.kind, attempt.sentenceHash)
+        VikiPron.record(ctx, attempt.copy(retryIndex = retry))
+    }
+
+    val listener =
+        remember(task) {
+            object : VikiPronEngine.Listener {
+                override fun onState(
+                    state: String,
+                    message: String,
+                ) {
+                    statusText = message
+                    phase =
+                        when (state) {
+                            "loading", "requesting" -> PronPhase.LOADING
+                            "listening", "recording" -> PronPhase.LISTENING
+                            "scoring" -> PronPhase.SCORING
+                            else -> if (phase == PronPhase.LOADING || phase == PronPhase.LISTENING || phase == PronPhase.SCORING) PronPhase.READY else phase
+                        }
+                }
+
+                override fun onResult(payload: PronScorePayload) {
+                    val (score, level, cap) = VikiPron.finalizeScore(payload, task.kind)
+                    val attempt =
+                        PronAttempt(
+                            attemptId = UUID.randomUUID().toString(),
+                            ts = System.currentTimeMillis(),
+                            dayKey = VikiDay.learningDayKey(),
+                            word = task.word,
+                            kind = task.kind,
+                            sentence = task.targetText,
+                            sentenceHash = task.sentenceHash,
+                            status = PronStatus.DONE,
+                            score = score,
+                            level = level,
+                            wordScores = payload.words,
+                            capApplied = cap,
+                            durationMs = payload.durationMs,
+                            audioMs = payload.audioMs,
+                            endReason = payload.endReason,
+                            retryIndex = 1,
+                            inferMs = payload.inferMs,
+                            vadNoiseFloor = payload.vadNoiseFloor,
+                            vadThreshold = payload.vadThreshold,
+                        )
+                    phase = PronPhase.RESULT
+                    result = attempt
+                    scope.launch { persist(attempt) }
+                }
+
+                override fun onNoSpeech(durationMs: Int) {
+                    phase = PronPhase.NO_SPEECH
+                    errorText = "没有听到声音，再试一次"
+                    val attempt =
+                        PronAttempt(
+                            attemptId = UUID.randomUUID().toString(),
+                            ts = System.currentTimeMillis(),
+                            dayKey = VikiDay.learningDayKey(),
+                            word = task.word,
+                            kind = task.kind,
+                            sentence = task.targetText,
+                            sentenceHash = task.sentenceHash,
+                            status = PronStatus.NO_SPEECH,
+                            durationMs = durationMs,
+                            endReason = "nospeech",
+                        )
+                    scope.launch { persist(attempt) }
+                }
+
+                override fun onError(message: String) {
+                    phase = PronPhase.ERROR
+                    errorText = message
+                }
+            }
+        }
+
+    DisposableEffect(task) {
+        onDispose { VikiPronEngine.clearListener(listener) }
+    }
+
+    val permissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                phase = PronPhase.LOADING
+                VikiPronEngine.start(ctx, task.targetText, listener)
+            } else {
+                phase = PronPhase.ERROR
+                errorText = "需要麦克风权限才能跟读"
+            }
+        }
+
+    fun startRecording() {
+        sessionToken++
+        errorText = ""
+        result = null
+        val granted =
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) ==
+                PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        phase = PronPhase.LOADING
+        VikiPronEngine.start(ctx, task.targetText, listener)
+    }
+
+    fun skip() {
+        VikiPronEngine.cancel()
+        val attempt =
+            PronAttempt(
+                attemptId = UUID.randomUUID().toString(),
+                ts = System.currentTimeMillis(),
+                dayKey = VikiDay.learningDayKey(),
+                word = task.word,
+                kind = task.kind,
+                sentence = task.targetText,
+                sentenceHash = task.sentenceHash,
+                status = PronStatus.SKIPPED,
+                retryIndex = 1,
+            )
+        scope.launch {
+            persist(attempt)
+            withContext(Dispatchers.Main) { onFinished(attempt) }
+        }
+    }
+
+    // 学习会话外层已有顶栏（showTopBar=false）；小测直接整屏渲染跟读页时需要自己画顶栏
+    Column(
+        modifier = modifier.fillMaxSize().padding(horizontal = 16.dp),
+    ) {
+        if (showTopBar) {
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                VikiQuitChip(onClick = onExit, modifier = Modifier.size(50.dp))
+                Spacer(Modifier.width(8.dp))
+                VikiPillProgress(
+                    progress = if (progressTotal > 0) (progressIndex.toFloat()) / progressTotal else 0f,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(12.dp))
+                Text("$progressIndex/$progressTotal", style = t.t135, color = c.textSecondary)
+            }
+        }
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(top = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            VikiCard(modifier = Modifier.fillMaxWidth(), contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    val tagText =
+                        when {
+                            task.kind == PronKind.SENTENCE -> "复习 · 例句跟读"
+                            task.isNew -> "新词跟读"
+                            else -> "单词跟读"
+                        }
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellowBg else c.greenBg)
+                            .border(1.dp, if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellowBorder else c.greenBorder, RoundedCornerShape(9.dp))
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                    ) { Text(tagText, style = t.t12.copy(fontWeight = FontWeight.ExtraBold), color = if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellow else c.green) }
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(c.surface)
+                            .border(1.dp, c.outline, RoundedCornerShape(18.dp))
+                            .clickable { skip() }
+                            .padding(horizontal = 11.dp, vertical = 6.dp),
+                    ) { Text("跳过本次跟读", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary) }
+                }
+
+                if (result != null) {
+                    ResultBody(task, result!!, bitmap)
+                } else {
+                    if (bitmap != null) {
+                        Image(
+                            bitmap = bitmap!!,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier =
+                                Modifier
+                                    .padding(top = 10.dp)
+                                    .fillMaxWidth()
+                                    .height(176.dp)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .border(1.dp, c.outline, RoundedCornerShape(18.dp)),
+                        )
+                    }
+                    if (task.kind == PronKind.SENTENCE) {
+                        Text(
+                            task.targetText,
+                            style = t.t20.copy(fontWeight = FontWeight.ExtraBold),
+                            color = c.textPrimary,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                        )
+                        if (task.sentenceCn.isNotBlank()) {
+                            Text(
+                                task.sentenceCn,
+                                style = t.t135,
+                                color = c.textSecondary,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                            )
+                        }
+                        Row(
+                            Modifier
+                                .padding(top = 8.dp)
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(c.exampleBg)
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                        ) {
+                            Text(task.word, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.primaryDark)
+                            if (task.ipa.isNotBlank()) Text(" ${task.ipa}", style = t.t12, color = c.textSecondary)
+                            if (task.cn.isNotBlank()) Text(" · ${task.cn}", style = t.t12, color = c.textSecondary)
+                        }
+                    } else {
+                        Text(
+                            task.word,
+                            style = t.t40,
+                            color = c.textPrimary,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                        )
+                        if (task.ipa.isNotBlank()) {
+                            Text(task.ipa, style = t.t135, color = c.textSecondary, modifier = Modifier.padding(top = 2.dp))
+                        }
+                        val chunks = splitSyllableChunks(task.word, task.syllable)
+                        if (chunks.size >= 2) {
+                            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                chunks.forEach { ch ->
+                                    Box(
+                                        Modifier
+                                            .clip(RoundedCornerShape(9.dp))
+                                            .background(c.yellowBg)
+                                            .border(1.dp, c.yellowBorder, RoundedCornerShape(9.dp))
+                                            .clickable { speaker.speakSyllable(ch) }
+                                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                                    ) { Text(ch, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.yellow) }
+                                }
+                            }
+                        }
+                        if (task.cn.isNotBlank()) {
+                            Text(task.cn, style = t.t16.copy(fontWeight = FontWeight.Bold), color = c.textSecondary, modifier = Modifier.padding(top = 3.dp))
+                        }
+                    }
+
+                    Box(
+                        Modifier
+                            .padding(top = 12.dp)
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(c.exampleBg)
+                            .border(1.dp, c.exampleBorder, RoundedCornerShape(24.dp))
+                            .clickable(enabled = phase == PronPhase.READY || phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) { playDemo(true) }
+                            .padding(horizontal = 18.dp, vertical = 10.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(VikiIcons.speaker, null, tint = c.primaryDark, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("听示范", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.primaryDark)
+                        }
+                    }
+
+                    Text(
+                        when (phase) {
+                            PronPhase.LOADING -> statusText.ifBlank { "正在加载离线模型…" }
+                            PronPhase.LISTENING -> "正在听… 读完会自动结束并评分"
+                            PronPhase.SCORING -> "正在本地评分…"
+                            PronPhase.NO_SPEECH, PronPhase.ERROR -> errorText
+                            else -> "先听示范，再点下面「开始跟读」"
+                        },
+                        style = t.t135.copy(fontWeight = FontWeight.Bold),
+                        color = if (phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) c.coral else c.textSecondary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    )
+                    if (phase == PronPhase.READY) {
+                        Text(
+                            "读完会自动结束并评分，不用手动停",
+                            style = t.t12,
+                            color = c.textQuaternary,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                        )
+                    }
+                }
+            }
+
+            if (result != null) {
+                val r = result!!
+                VikiCard(modifier = Modifier.fillMaxWidth().padding(top = 9.dp), contentPaddingH = 14.dp, contentPaddingV = 11.dp) {
+                    Text("小建议", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.textSecondary)
+                    Text(suggestionFor(task, r), style = t.t135, color = c.textPrimary, modifier = Modifier.padding(top = 3.dp))
+                    Text("跟读只记录发音，不影响复习间隔", style = t.t12, color = c.textQuaternary, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+        }
+
+        if (result != null) {
+            VikiPracticeActionBar(
+                primaryText = "继续",
+                onPrimary = { result?.let { onFinished(it) } },
+                secondaryText = "再读一遍",
+                onSecondary = {
+                    result = null
+                    phase = PronPhase.READY
+                    startRecording()
+                },
+            )
+        } else if (phase == PronPhase.NO_SPEECH || phase == PronPhase.ERROR) {
+            VikiPracticeActionBar(
+                primaryText = "再试一次",
+                onPrimary = { startRecording() },
+                secondaryText = "跳过本次跟读",
+                onSecondary = { skip() },
+            )
+        } else {
+            val busy = phase == PronPhase.LOADING || phase == PronPhase.LISTENING || phase == PronPhase.SCORING
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(76.dp)
+                        .clip(RoundedCornerShape(38.dp))
+                        .background(if (busy) c.primaryLight else c.primary)
+                        .clickable(enabled = !busy) {
+                            if (phase == PronPhase.LISTENING) VikiPronEngine.stop() else startRecording()
+                        },
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    PronMicIcon(Color.White, Modifier.size(22.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        when (phase) {
+                            PronPhase.LOADING -> "准备中…"
+                            PronPhase.SCORING -> "正在评分…"
+                            PronPhase.LISTENING -> "停止并评分"
+                            else -> "开始跟读"
+                        },
+                        style = t.t20.copy(fontWeight = FontWeight.ExtraBold),
+                        color = Color.White,
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+    }
+}
+
+@Composable
+private fun ResultBody(
+    task: PronTask,
+    r: PronAttempt,
+    bitmap: ImageBitmap?,
+) {
+    val c = MaterialTheme.vikiColors
+    val t = MaterialTheme.vikiType
+    val score = r.score ?: 0
+    val level = r.level ?: PronLevel.TRY_AGAIN
+    val colors = levelColors(level, c)
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(110.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .border(1.dp, c.outline, RoundedCornerShape(16.dp)),
+            )
+            Spacer(Modifier.height(8.dp))
+        } else {
+            Text(
+                task.targetText,
+                style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                color = c.textSecondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (task.kind == PronKind.SENTENCE) {
+            Text(task.targetText, style = t.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+            if (task.sentenceCn.isNotBlank()) {
+                Text(task.sentenceCn, style = t.t12, color = c.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
+            }
+        } else {
+            Text(task.word, style = t.t24.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.padding(top = 4.dp))
+        }
+        Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(82.dp)
+                        .clip(CircleShape)
+                        .background(colors.second)
+                        .border(3.dp, colors.first, CircleShape),
+            ) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text("$score", style = t.t30.copy(fontWeight = FontWeight.ExtraBold), color = colors.first)
+                    Text(" 发音分", style = t.t12, color = c.textSecondary, modifier = Modifier.padding(bottom = 5.dp))
+                }
+            }
+            Spacer(Modifier.width(14.dp))
+            Column {
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.second)
+                        .border(1.dp, colors.third, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                ) { Text(level.label, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = colors.first) }
+                if (r.capApplied) {
+                    Text("句中有漏读，最高给 Good", style = t.t12, color = c.coral, modifier = Modifier.padding(top = 3.dp))
+                }
+            }
+        }
+        val words = r.wordScores
+        if (words.isNotEmpty()) {
+            Text("逐词评分", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary, modifier = Modifier.padding(top = 10.dp))
+            Column(Modifier.fillMaxWidth().padding(top = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                words.chunked(3).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        row.forEach { w ->
+                            val lv = VikiPron.levelOf(w.score)
+                            val wc = levelColors(lv, c)
+                            Column(
+                                Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(11.dp))
+                                    .background(wc.second)
+                                    .border(1.dp, wc.third, RoundedCornerShape(11.dp))
+                                    .padding(horizontal = 6.dp, vertical = 5.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Text(w.word, style = t.t12.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, maxLines = 1)
+                                Text(if (w.score <= 0) "漏读" else "${w.score}", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = wc.first)
+                            }
+                        }
+                        repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class LevelColors(
+    val first: Color,
+    val second: Color,
+    val third: Color,
+)
+
+private fun levelColors(
+    level: PronLevel,
+    c: VikiColors,
+): LevelColors =
+    when (level) {
+        PronLevel.PERFECT -> LevelColors(c.green, c.greenBg, c.greenBorder)
+        PronLevel.GREAT -> LevelColors(c.blue, c.blueBg, c.blueBorder)
+        PronLevel.GOOD -> LevelColors(c.yellow, c.yellowBg, c.yellowBorder)
+        PronLevel.KEEP_GOING -> LevelColors(c.primaryDark, Color(0xFFFFF0E2), Color(0xFFF7CDAA))
+        PronLevel.TRY_AGAIN -> LevelColors(c.coral, c.coralBg, c.coralBorder)
+    }
+
+private fun suggestionFor(
+    task: PronTask,
+    r: PronAttempt,
+): String {
+    val missing = r.wordScores.filter { it.score <= 0 }.map { it.word }
+    if (missing.isNotEmpty()) {
+        return if (r.capApplied) {
+            "漏读了 ${missing.joinToString("、") { "「$it」" }}，整句分数最高按 Good 算，先听示范再跟读一遍。"
+        } else {
+            "漏读了 ${missing.joinToString("、") { "「$it」" }}，先听示范再跟读一遍。"
+        }
+    }
+    val weakest = r.wordScores.filter { it.score > 0 }.minByOrNull { it.score }
+    val weakestPhone =
+        r.wordScores
+            .flatMap { w -> w.phones.map { w.word to it } }
+            .filter { it.second.prob > 0 }
+            .minByOrNull { it.second.prob }
+    if (weakest != null && weakest.score < 85) {
+        val phone = weakestPhone?.takeIf { it.first == weakest.word }?.second?.ipa
+        return if (!phone.isNullOrBlank()) {
+            "「${weakest.word}」读得偏弱（${weakest.score} 分），注意 ${phone} 的口型，可以再读一遍。"
+        } else {
+            "「${weakest.word}」读得偏弱（${weakest.score} 分），先听示范再跟读一遍。"
+        }
+    }
+    return "声音清楚，重音和音节都很稳。"
+}
+
+@Composable
+private fun PronMicIcon(
+    tint: Color,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.09f
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.34f, h * 0.05f),
+            size = Size(w * 0.32f, h * 0.50f),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.18f),
+        )
+        drawArc(
+            color = tint,
+            startAngle = 0f,
+            sweepAngle = 180f,
+            useCenter = false,
+            topLeft = Offset(w * 0.20f, h * 0.28f),
+            size = Size(w * 0.60f, h * 0.46f),
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        drawLine(tint, Offset(w * 0.50f, h * 0.74f), Offset(w * 0.50f, h * 0.94f), stroke, StrokeCap.Round)
+        drawLine(tint, Offset(w * 0.32f, h * 0.94f), Offset(w * 0.68f, h * 0.94f), stroke, StrokeCap.Round)
+    }
+}

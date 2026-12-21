@@ -9,6 +9,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -39,8 +41,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ichi2.anki.viki.PronDayStats
+import com.ichi2.anki.viki.PronLevel
 import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
+import com.ichi2.anki.viki.VikiPron
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -50,6 +55,7 @@ import java.time.ZoneId
 /** 报告页最多往前翻 14 天（含今天） */
 private const val REPORT_HISTORY_DAYS = 13
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VikiReportScreen(
     stats: VikiStats?,
@@ -64,8 +70,11 @@ fun VikiReportScreen(
     val ctx = LocalContext.current
     var dayAgo by remember { mutableIntStateOf(0) }
     var dayStats by remember { mutableStateOf<VikiDayStats?>(null) }
+    var pronStats by remember { mutableStateOf<PronDayStats?>(null) }
     LaunchedEffect(dayAgo) {
         dayStats = withContext(Dispatchers.IO) { loadVikiDayStats(ctx, dayAgo) }
+        val key = VikiDay.learningDayKey(System.currentTimeMillis() - dayAgo * 86_400_000L)
+        pronStats = withContext(Dispatchers.IO) { VikiPron.dayStats(ctx, key) }
     }
     // 掌握分布与「看哪一天」无关：全集合口径，进页面读一次
     var masteryCounts by remember { mutableStateOf(IntArray(4)) }
@@ -183,6 +192,55 @@ fun VikiReportScreen(
                             BandCell("答错入错题本", "${(answered - correct).coerceAtLeast(0)} 个词", c.textSecondary, Modifier.weight(1f))
                             // 2026-12-08：原「新点亮 N 枚」是终身累计、与日期无关，改为当日「答对 N 个词」
                             BandCell("答对", "$correct 个词", c.textPrimary, Modifier.weight(1f))
+                        }
+                        // 跟读属于这一天的学习活动，随上方日期胶囊一起切换；不计入正确率和复习间隔
+                        VikiHairLine(Modifier.padding(top = 12.dp, bottom = 10.dp))
+                        val ps = pronStats
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "发音练习",
+                                style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.ExtraBold),
+                                color = c.textPrimary,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                if (ps == null || ps.total == 0) {
+                                    "—"
+                                } else {
+                                    "${ps.done} 个 · 平均 ${ps.avgScore ?: "—"} 分"
+                                },
+                                style = MaterialTheme.vikiType.t12,
+                                color = c.textTertiary,
+                            )
+                        }
+                        if (ps == null || ps.total == 0) {
+                            Text(
+                                "这一天没有跟读记录",
+                                style = MaterialTheme.vikiType.t12,
+                                color = c.textQuaternary,
+                                modifier = Modifier.padding(top = 6.dp),
+                            )
+                        } else {
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                if (ps.perfect > 0) PronReportChip("Perfect ${ps.perfect}", c.green, c.greenBg, c.greenBorder)
+                                if (ps.great > 0) PronReportChip("Great ${ps.great}", c.blue, c.blueBg, c.blueBorder)
+                                if (ps.good > 0) PronReportChip("Good ${ps.good}", c.yellowDark, c.yellowBg, c.yellowBorder)
+                                if (ps.keepGoing > 0) {
+                                    PronReportChip("Keep going ${ps.keepGoing}", c.primaryDark, c.primaryLight, c.primary)
+                                }
+                                if (ps.tryAgain > 0) PronReportChip("Try again ${ps.tryAgain}", c.coralDark, c.coralBg, c.coralBorder)
+                                if (ps.skipped > 0) PronReportChip("跳过 ${ps.skipped}", c.textTertiary, c.neutralSoft, c.outline)
+                            }
+                            Text(
+                                "不计入正确率和复习间隔 · 只统计当天",
+                                style = MaterialTheme.vikiType.t12,
+                                color = c.textQuaternary,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
                         }
                     }
                 }
@@ -416,4 +474,25 @@ private fun BandCell(
         Text(label, style = MaterialTheme.vikiType.t12, color = c.textQuaternary, maxLines = 1)
         Text(value, style = MaterialTheme.vikiType.t135.copy(fontWeight = FontWeight.Bold), color = valueColor, maxLines = 1)
     }
+}
+
+@Composable
+private fun PronReportChip(
+    label: String,
+    fg: Color,
+    bg: Color,
+    border: Color,
+) {
+    Text(
+        label,
+        style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.Bold),
+        color = fg,
+        maxLines = 1,
+        modifier =
+            Modifier
+                .clip(RoundedCornerShape(99.dp))
+                .background(bg)
+                .border(1.dp, border, RoundedCornerShape(99.dp))
+                .padding(horizontal = 9.dp, vertical = 5.dp),
+    )
 }

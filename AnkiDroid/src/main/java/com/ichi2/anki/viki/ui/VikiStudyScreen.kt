@@ -71,11 +71,16 @@ import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.PronAttempt
+import com.ichi2.anki.viki.PronDayStats
+import com.ichi2.anki.viki.PronKind
+import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.PoolPhase
 import com.ichi2.anki.viki.RemainingInfo
 import com.ichi2.anki.viki.StudyFilter
 import com.ichi2.anki.viki.StudyWord
+import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
@@ -144,6 +149,11 @@ fun VikiStudyScreen(
     var correct by remember { mutableStateOf(0) }
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
 
+    /** 当前这一组里每个词的跟读结果（同题再读只取最新） */
+    var pronRecords by remember { mutableStateOf<List<PronAttempt>>(emptyList()) }
+    var pronTask by remember { mutableStateOf<PronTask?>(null) }
+    var pronSeen by remember { mutableIntStateOf(0) }
+
     /** 这一组里当场「学会啦」移出错题本的词（拼写类答对凑够次数时才有） */
     var graduatedWords by remember { mutableStateOf<List<String>>(emptyList()) }
     var remaining by remember { mutableStateOf(RemainingInfo(0, 0, 0, 0)) }
@@ -175,6 +185,7 @@ fun VikiStudyScreen(
                             remaining,
                             pool,
                             scopeLabel,
+                            pronRecords,
                         )
                     }
                 }.getOrElse { e ->
@@ -223,9 +234,34 @@ fun VikiStudyScreen(
     // 最后一个词的结账在 IO 协程里写 dayword；下一组取词前必须先等它落完，
     // 否则 settledToday 少算一个刚结的新词，目标 7 时会再放一个进来变成 8。
     val settleJobRef = remember { arrayOfNulls<Job>(1) }
+
     suspend fun awaitSettle() {
         settleJobRef[0]?.join()
         settleJobRef[0] = null
+    }
+
+    /**
+     * 当前词最后一道记忆题答完：若这是该词最后一项，先出跟读页，跟读结束再推进 index；
+     * 不是最后一项就直接推进。跟读不参与记忆对错与调度。
+     */
+    suspend fun advanceWithPron(
+        word: StudyWord,
+        isLastOfWord: Boolean,
+    ) {
+        if (isLastOfWord) {
+            val task =
+                withContext(Dispatchers.IO) {
+                    buildPronTask(ctx, word, pronSeen + 1, batch.size.coerceAtLeast(1))
+                }
+            pronTask = task
+        } else {
+            index += 1
+            if (index >= quizPlan.size) {
+                awaitSettle()
+                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                phase = StudyPhase.DONE
+            }
+        }
     }
 
     suspend fun beginQuiz() {
@@ -299,6 +335,9 @@ fun VikiStudyScreen(
                 withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
             }
         quizPlan = emptyList()
+        pronTask = null
+        pronRecords = emptyList()
+        pronSeen = 0
         doneLine = ""
         learnIndex = 0
         // 一组里没有新词（纯复习）就直接进检测，不给看卡
@@ -392,7 +431,12 @@ fun VikiStudyScreen(
                     VikiPillProgress(
                         progress =
                             when (phase) {
-                                StudyPhase.QUIZ -> (index.toFloat() + 1f) / quizPlan.size.coerceAtLeast(1)
+                                StudyPhase.QUIZ ->
+                                    if (pronTask != null) {
+                                        (pronSeen.toFloat() + 1f) / batch.size.coerceAtLeast(1)
+                                    } else {
+                                        (index.toFloat() + 1f) / quizPlan.size.coerceAtLeast(1)
+                                    }
                                 StudyPhase.LEARN -> (learnIndex.toFloat() + 1f) / learnWords.size.coerceAtLeast(1)
                                 else -> (index.toFloat() + 1f) / batch.size.coerceAtLeast(1)
                             },
@@ -403,7 +447,12 @@ fun VikiStudyScreen(
                         when (phase) {
                             StudyPhase.DONE -> "完成"
                             StudyPhase.LEARN -> "${learnIndex + 1}/${learnWords.size.coerceAtLeast(1)}"
-                            StudyPhase.QUIZ -> "${index + 1}/${quizPlan.size.coerceAtLeast(1)}"
+                            StudyPhase.QUIZ ->
+                                if (pronTask != null) {
+                                    "${pronSeen + 1}/${batch.size.coerceAtLeast(1)}"
+                                } else {
+                                    "${index + 1}/${quizPlan.size.coerceAtLeast(1)}"
+                                }
                             else -> "${index + 1}/${batch.size.coerceAtLeast(1)}"
                         },
                         style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.ExtraBold),
@@ -479,7 +528,25 @@ fun VikiStudyScreen(
                         val lb = lookBack
                         val ip = inPlace
                         val item = quizPlan.getOrNull(index)
-                        if (ip != null && ip.card) {
+                        val pt = pronTask
+                        if (pt != null) {
+                            VikiPronScreen(
+                                task = pt,
+                                onFinished = { attempt ->
+                                    pronRecords = pronRecords.filter { it.taskKey != attempt.taskKey } + attempt
+                                    pronTask = null
+                                    pronSeen += 1
+                                    index += 1
+                                    if (index >= quizPlan.size) {
+                                        scope.launch {
+                                            awaitSettle()
+                                            remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                                            phase = StudyPhase.DONE
+                                        }
+                                    }
+                                },
+                            )
+                        } else if (ip != null && ip.card) {
                             // 答错先看卡背面，再重出同一道题
                             VikiLookBackCard(
                                 word = ip.item.word.word,
@@ -511,6 +578,12 @@ fun VikiStudyScreen(
                                 hint = retryHintOf(ip.item.word.word, ip.item.question.syllable, ip.attempt),
                                 onAnswer = { ok ->
                                     val word = ip.item.word
+                                    val ipLast =
+                                        quizPlan
+                                            .getOrNull(index + 1)
+                                            ?.word
+                                            ?.word
+                                            ?.equals(word.word, ignoreCase = true) != true
                                     if (ok) {
                                         WordReport.onAnswer(
                                             ctx,
@@ -540,13 +613,7 @@ fun VikiStudyScreen(
                                             }
                                         }
                                         inPlace = null
-                                        index += 1
-                                        if (index >= quizPlan.size) {
-                                            scope.launch {
-                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-                                                phase = StudyPhase.DONE
-                                            }
-                                        }
+                                        scope.launch { advanceWithPron(word, ipLast) }
                                     } else if (ip.attempt < vikiAnswerRetry(ctx)) {
                                         inPlace = ip.copy(attempt = ip.attempt + 1)
                                     } else {
@@ -563,14 +630,7 @@ fun VikiStudyScreen(
                                         )
                                         scope.launch {
                                             withContext(Dispatchers.IO) { VikiWeak.markOutputWrong(ctx, word.word) }
-                                        }
-                                        index += 1
-                                        if (index >= quizPlan.size) {
-                                            scope.launch {
-                                                awaitSettle()
-                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-                                                phase = StudyPhase.DONE
-                                            }
+                                            advanceWithPron(word, ipLast)
                                         }
                                     }
                                 },
@@ -600,12 +660,24 @@ fun VikiStudyScreen(
                                 speaker = speaker,
                                 showProgress = false,
                                 onAnswer = {
+                                    val retryWord = quizPlan.getOrNull(lb.index)?.word
+                                    val retryLast =
+                                        retryWord != null &&
+                                            quizPlan
+                                                .getOrNull(lb.index + 1)
+                                                ?.word
+                                                ?.word
+                                                ?.equals(retryWord.word, ignoreCase = true) != true
                                     lookBack = null
-                                    index += 1
-                                    if (index >= quizPlan.size) {
-                                        scope.launch {
-                                            remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-                                            phase = StudyPhase.DONE
+                                    if (retryWord != null) {
+                                        scope.launch { advanceWithPron(retryWord, retryLast) }
+                                    } else {
+                                        index += 1
+                                        if (index >= quizPlan.size) {
+                                            scope.launch {
+                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                                                phase = StudyPhase.DONE
+                                            }
                                         }
                                     }
                                 },
@@ -660,91 +732,87 @@ fun VikiStudyScreen(
                                             unit = library?.unitOfWord(word.bookCode, word.word),
                                         )
                                         if (ok) correct += 1 else wrongWords = wrongWords + word.word
-                                        settleJobRef[0] = scope.launch {
-                                            withContext(Dispatchers.IO) {
-                                                val produced = item.mode.countsForWeakProgress()
-                                                // 学习会话里出了拼写 / 听写且拼对，
-                                                // 和在小测里一样推进「跨天写对几次算掌握」（同天只算一次在 VikiWeak 里管）
-                                                if (ok && produced) {
-                                                    // 产出（拼写 / 听写）+1.0 分
-                                                    VikiMastery.markWriteScore(ctx, word.word, 2)
-                                                    if (VikiWeak.markOutputRight(ctx, word.word)) {
-                                                        graduatedWords = graduatedWords + word.word
+                                        settleJobRef[0] =
+                                            scope.launch {
+                                                withContext(Dispatchers.IO) {
+                                                    val produced = item.mode.countsForWeakProgress()
+                                                    // 学习会话里出了拼写 / 听写且拼对，
+                                                    // 和在小测里一样推进「跨天写对几次算掌握」（同天只算一次在 VikiWeak 里管）
+                                                    if (ok && produced) {
+                                                        // 产出（拼写 / 听写）+1.0 分
+                                                        VikiMastery.markWriteScore(ctx, word.word, 2)
+                                                        if (VikiWeak.markOutputRight(ctx, word.word)) {
+                                                            graduatedWords = graduatedWords + word.word
+                                                        }
+                                                    } else if (ok && item.mode.isLightOutput()) {
+                                                        // 轻量输出（乱序 / 音节）+0.5 分：算写作进度，但不算「写得出」
+                                                        VikiMastery.markWriteScore(ctx, word.word, 1)
+                                                        VikiMastery.markRecognizeRight(ctx, word.word)
+                                                    } else if (ok) {
+                                                        // 识别类答对：跨天计 1 次 → 升到「认得出」
+                                                        VikiMastery.markRecognizeRight(ctx, word.word)
                                                     }
-                                                } else if (ok && item.mode.isLightOutput()) {
-                                                    // 轻量输出（乱序 / 音节）+0.5 分：算写作进度，但不算「写得出」
-                                                    VikiMastery.markWriteScore(ctx, word.word, 1)
-                                                    VikiMastery.markRecognizeRight(ctx, word.word)
-                                                } else if (ok) {
-                                                    // 识别类答对：跨天计 1 次 → 升到「认得出」
-                                                    VikiMastery.markRecognizeRight(ctx, word.word)
-                                                }
-                                                // 结算点：这个词的最后一道题（复习词就是它唯一那道）
-                                                if (isLastOfWord) {
-                                                    val outcome =
-                                                        VikiStudy.settle(
-                                                            ctx,
-                                                            word,
-                                                            ok && !failedBefore,
-                                                            produced = produced,
-                                                            afterFail = failedBefore,
-                                                        )
-                                                    // 上报口径：真正写进调度且属于今日目标盘的词才算完成
-                                                    // （选择题不写调度、计划外新词/提前复习不计今日目标）
-                                                    if (outcome.countAsNew || outcome.countAsReview) {
-                                                        WordReport.onWordSettled(
-                                                            ctx,
-                                                            isNew = outcome.countAsNew,
-                                                            ok = ok && !failedBefore,
-                                                            wordKey = word.word,
-                                                            book = word.bookCode,
-                                                            unit = library?.unitOfWord(word.bookCode, word.word),
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                            // 答错先回炉：看一遍这个词，再换一档考一次
-                                            var retried = false
-                                            if (!ok && word.word.lowercase() !in retriedWords) {
-                                                val vw = library?.words?.firstOrNull { it.word.equals(word.word, ignoreCase = true) }
-                                                if (vw != null) {
-                                                    val v = vw
-                                                    val tables = withContext(Dispatchers.IO) { loadQuizTables() }
-                                                    val retry =
-                                                        buildLookBackRetry(
-                                                            v,
-                                                            tables,
-                                                            VikiQuizLevel.optionCount(ctx),
-                                                            item.mode,
-                                                            library.words,
-                                                        )
-                                                    if (retry != null) {
-                                                        retriedWords = retriedWords + word.word.lowercase()
-                                                        lookBack =
-                                                            LookBackState(
-                                                                word = v.word,
-                                                                cn = v.cn,
-                                                                pos = v.pos,
-                                                                syllable = tables.syllables[v.word.lowercase()].orEmpty(),
-                                                                exampleEn = tables.examples[v.word.lowercase()]?.first.orEmpty(),
-                                                                exampleCn = tables.examples[v.word.lowercase()]?.second.orEmpty(),
-                                                                retryMode = retry.first,
-                                                                retryQuestion = retry.second,
-                                                                index = index,
-                                                                total = quizPlan.size,
+                                                    // 结算点：这个词的最后一道题（复习词就是它唯一那道）
+                                                    if (isLastOfWord) {
+                                                        val outcome =
+                                                            VikiStudy.settle(
+                                                                ctx,
+                                                                word,
+                                                                ok && !failedBefore,
+                                                                produced = produced,
+                                                                afterFail = failedBefore,
                                                             )
-                                                        retried = true
+                                                        // 上报口径：真正写进调度且属于今日目标盘的词才算完成
+                                                        // （选择题不写调度、计划外新词/提前复习不计今日目标）
+                                                        if (outcome.countAsNew || outcome.countAsReview) {
+                                                            WordReport.onWordSettled(
+                                                                ctx,
+                                                                isNew = outcome.countAsNew,
+                                                                ok = ok && !failedBefore,
+                                                                wordKey = word.word,
+                                                                book = word.bookCode,
+                                                                unit = library?.unitOfWord(word.bookCode, word.word),
+                                                            )
+                                                        }
                                                     }
                                                 }
+                                                // 答错先回炉：看一遍这个词，再换一档考一次
+                                                var retried = false
+                                                if (!ok && word.word.lowercase() !in retriedWords) {
+                                                    val vw = library?.words?.firstOrNull { it.word.equals(word.word, ignoreCase = true) }
+                                                    if (vw != null) {
+                                                        val v = vw
+                                                        val tables = withContext(Dispatchers.IO) { loadQuizTables() }
+                                                        val retry =
+                                                            buildLookBackRetry(
+                                                                v,
+                                                                tables,
+                                                                VikiQuizLevel.optionCount(ctx),
+                                                                item.mode,
+                                                                library.words,
+                                                            )
+                                                        if (retry != null) {
+                                                            retriedWords = retriedWords + word.word.lowercase()
+                                                            lookBack =
+                                                                LookBackState(
+                                                                    word = v.word,
+                                                                    cn = v.cn,
+                                                                    pos = v.pos,
+                                                                    syllable = tables.syllables[v.word.lowercase()].orEmpty(),
+                                                                    exampleEn = tables.examples[v.word.lowercase()]?.first.orEmpty(),
+                                                                    exampleCn = tables.examples[v.word.lowercase()]?.second.orEmpty(),
+                                                                    retryMode = retry.first,
+                                                                    retryQuestion = retry.second,
+                                                                    index = index,
+                                                                    total = quizPlan.size,
+                                                                )
+                                                            retried = true
+                                                        }
+                                                    }
+                                                }
+                                                if (retried) return@launch
+                                                advanceWithPron(word, isLastOfWord)
                                             }
-                                            if (retried) return@launch
-                                            index += 1
-                                            if (index >= quizPlan.size) {
-                                                remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-                                                Timber.w("VikiStudy: last answer -> DONE pool=%s", pool)
-                                                phase = StudyPhase.DONE
-                                            }
-                                        }
                                     },
                                 onQuit = { confirmExit = true },
                             )
@@ -848,6 +916,45 @@ private data class SummaryOutcome(
     val secondaryNav: SummaryNav? = null,
 )
 
+/** 生成当前词的跟读任务：新词读单词；复习词读例句（无例句降级读单词）。 */
+private suspend fun buildPronTask(
+    ctx: android.content.Context,
+    word: StudyWord,
+    index: Int,
+    total: Int,
+): PronTask {
+    val examples = parseVikiExamples(word.exampleEn, word.exampleCn).filter { it.first.isNotBlank() }
+    if (!word.isNew && examples.isNotEmpty()) {
+        val (scores, lastHash) = VikiPron.sentenceHistory(ctx, word.word)
+        val picked = VikiPron.pickSentence(examples.map { it.first }, scores, lastHash) ?: examples.first().first
+        val cn = examples.firstOrNull { it.first.equals(picked, ignoreCase = true) }?.second.orEmpty()
+        return PronTask(
+            word = word.word,
+            ipa = word.ipa,
+            cn = defLine(word.pos, word.cn),
+            image = word.image,
+            syllable = word.syllable,
+            kind = PronKind.SENTENCE,
+            sentence = picked,
+            sentenceCn = cn,
+            isNew = false,
+            index = index,
+            total = total,
+        )
+    }
+    return PronTask(
+        word = word.word,
+        ipa = word.ipa,
+        cn = defLine(word.pos, word.cn),
+        image = word.image,
+        syllable = word.syllable,
+        kind = PronKind.WORD,
+        isNew = word.isNew,
+        index = index,
+        total = total,
+    )
+}
+
 private suspend fun buildStudySummary(
     ctx: android.content.Context,
     batch: List<StudyWord>,
@@ -858,6 +965,7 @@ private suspend fun buildStudySummary(
     remaining: RemainingInfo,
     pool: PoolPhase,
     scopeLabel: String?,
+    pronRecords: List<PronAttempt> = emptyList(),
 ): SummaryOutcome {
     val wrongSet = wrongWords.toSet()
     val gradSet = graduatedWords.toSet()
@@ -915,6 +1023,7 @@ private suspend fun buildStudySummary(
         today = todaySummary(),
         primary = primary,
         secondary = secondary,
+        pron = PronDayStats.fromAttempts(VikiDay.learningDayKey(), pronRecords).takeIf { it.total > 0 },
     )
 
     // 2026-12-15 空态兜底：这一组一个词都没取到（队列掏空 / 没有可学词）。出可退出的空态页，

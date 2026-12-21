@@ -25,6 +25,7 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.QuizMode
+import com.ichi2.anki.viki.ui.VikiPronEngine
 import com.ichi2.anki.viki.ui.QuizScope
 import com.ichi2.anki.viki.ui.VikiBadge
 import com.ichi2.anki.viki.ui.VikiBadgesScreen
@@ -160,6 +161,8 @@ class VikiHomeActivity : AnkiActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        VikiPronEngine.attach(this)
+        runCatching { VikiPron.pruneLogsOnStart(this) }
         // 首启还没选存储位置 / 没有存储权限时，先把人送去 Anki 的配置流程一次：
         // 这时词库是读不出来的，直接渲染首页只会像白屏
         if (!setupPrompted && needsAnkiSetup()) {
@@ -816,6 +819,11 @@ class VikiHomeActivity : AnkiActivity() {
                     if (failures.isEmpty()) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
                 ).show()
         }
+    }
+
+    override fun onDestroy() {
+        VikiPronEngine.destroy()
+        super.onDestroy()
     }
 
     private fun dateLabel(): String {

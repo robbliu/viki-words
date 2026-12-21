@@ -83,7 +83,12 @@ import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.PronAttempt
+import com.ichi2.anki.viki.PronDayStats
+import com.ichi2.anki.viki.PronKind
+import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
+import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
@@ -364,6 +369,18 @@ internal fun buildQuestions(
                     (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                 )
+            QuizMode.PRONUNCIATION -> {
+                val pair = examples[w.word.lowercase()]
+                val first = parseVikiExamples(pair?.first.orEmpty(), pair?.second.orEmpty()).firstOrNull()
+                QuizQuestion(
+                    w.word,
+                    meaning,
+                    posZh,
+                    syllable = syllable,
+                    exampleFull = first?.first.orEmpty(),
+                    exampleCn = first?.second.orEmpty(),
+                )
+            }
             QuizMode.EXAMPLE -> {
                 val (fullRaw, cnEx) = examples[w.word] ?: ("" to "")
                 // 只留含目标词的第一句：3 句一起摊出来，句子里明摆着答案词。
@@ -1017,6 +1034,7 @@ enum class QuizMode(
     SPELL("拼写", "看中文，把单词拼出来", "按中文拼"),
     UNSCRAMBLE("乱序拼词", "把打乱的字母点成正确的单词", "字母重排"),
     SYLLABLE("音节拼词", "听读音，按顺序点音节拼出单词", "按音节拼"),
+    PRONUNCIATION("跟读", "读出单词或例句，按发音打分，不影响复习", "读词或例句"),
 }
 
 /** 小测默认勾中的题型：设计稿高亮的就是第一行的三种认知题 */
@@ -1062,6 +1080,7 @@ internal fun quizModeIcon(mode: QuizMode): ImageVector =
         QuizMode.SPELL -> VikiIcons.grid
         QuizMode.UNSCRAMBLE -> VikiIcons.shuffle
         QuizMode.SYLLABLE -> VikiIcons.syllable
+        QuizMode.PRONUNCIATION -> VikiIcons.speaker
     }
 
 /**
@@ -1221,6 +1240,7 @@ fun VikiQuizScreen(
 
     /** 本轮答错的词，结果页给「再练这几个」用 */
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
+    var pronRecords by remember { mutableStateOf<List<PronAttempt>>(emptyList()) }
 
     /**
      * 小测分组：先到先测，每组最多 [VikiQuizLevel.quizCount] 题（默认 10）。
@@ -1331,6 +1351,7 @@ fun VikiQuizScreen(
                 fallbackPool = library?.words.orEmpty(),
             )
         wrongWords = emptyList()
+        pronRecords = emptyList()
         lookBack = null
         retriedWords = emptySet()
         roundLeft = emptyList()
@@ -1432,6 +1453,7 @@ fun VikiQuizScreen(
             }
             val (qs, used) = built
             wrongWords = emptyList()
+            pronRecords = emptyList()
             lookBack = null
             retriedWords = emptySet()
             mode = picks.firstOrNull() ?: QuizMode.CHOICE
@@ -1487,6 +1509,7 @@ fun VikiQuizScreen(
         correct = 0
         sessionStartAt = System.currentTimeMillis()
         wrongWords = emptyList()
+        pronRecords = emptyList()
         finished = qs.isEmpty()
         if (qs.isNotEmpty()) WordReport.begin(ctx, "quiz")
     }
@@ -1517,6 +1540,7 @@ fun VikiQuizScreen(
         index = 0
         correct = 0
         wrongWords = emptyList()
+        pronRecords = emptyList()
         retriedWords = emptySet()
         building = false
         mode = null
@@ -1618,6 +1642,8 @@ fun VikiQuizScreen(
                         questions = questions,
                         correct = correct,
                         wrongWords = wrongWords,
+                        itemModes = itemModes,
+                        pronRecords = pronRecords,
                         usedSec = ((System.currentTimeMillis() - sessionStartAt) / 1000).toInt(),
                         groupNo = roundNo,
                         groupTotal = roundTotal,
@@ -1640,6 +1666,42 @@ fun VikiQuizScreen(
                 else -> {
                     // 逐题题型：混着出时每题可能不同
                     val qm = itemModes.getOrNull(index) ?: mode ?: QuizMode.CHOICE
+                    if (qm == QuizMode.PRONUNCIATION) {
+                        val q = questions[index]
+                        var task by remember(index, q.word, learnedWords) { mutableStateOf<PronTask?>(null) }
+                        LaunchedEffect(index, q.word, learnedWords) {
+                            task =
+                                withContext(Dispatchers.IO) {
+                                    buildQuizPronTask(
+                                        ctx,
+                                        q,
+                                        learnedWords?.contains(q.word.lowercase()) == true,
+                                        examples,
+                                        images,
+                                        index,
+                                        questions.size,
+                                    )
+                                }
+                        }
+                        val tk = task
+                        if (tk == null) {
+                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                Text("正在准备跟读…", style = MaterialTheme.vikiType.t135, color = colors.textTertiary)
+                            }
+                        } else {
+                            VikiPronScreen(
+                                task = tk,
+                                showTopBar = true,
+                                progressIndex = index + 1,
+                                progressTotal = questions.size,
+                                onExit = { confirmQuit = true },
+                                onFinished = { attempt ->
+                                    pronRecords = pronRecords.filter { it.taskKey != attempt.taskKey } + attempt
+                                    advance()
+                                },
+                            )
+                        }
+                    } else {
                     QuizRunner(
                         question = questions[index],
                         mode = qm,
@@ -1728,6 +1790,7 @@ fun VikiQuizScreen(
                         },
                         onQuit = { confirmQuit = true },
                     )
+                    }
                 }
             }
             // 退出确认：与学习页同一套弹层（VikiQuitConfirmDialog），不再用系统 AlertDialog
@@ -2644,9 +2707,9 @@ internal fun QuizRunner(
     // 喇叭读什么 = 题面写的是什么；看图/例句题面会把答案念出来，所以不给喇叭
     val speakText: String? =
         when (mode) {
-            QuizMode.CHOICE, QuizMode.LISTEN, QuizMode.DICTATION -> question.word
+            QuizMode.CHOICE, QuizMode.LISTEN, QuizMode.DICTATION, QuizMode.PRONUNCIATION -> question.word
             QuizMode.CN_EN, QuizMode.SPELL, QuizMode.UNSCRAMBLE, QuizMode.SYLLABLE -> question.cn
-            QuizMode.IMAGE, QuizMode.EXAMPLE -> null
+            QuizMode.IMAGE, QuizMode.EXAMPLE, QuizMode.PRONUNCIATION -> null
         }
     // 进题自动读：只读题面。拼写/乱序读中文释义（读英文等于把答案念出来），音节拼词读单词
     val autoText: String? =
@@ -2736,6 +2799,7 @@ internal fun QuizRunner(
                 }
                 VikiCard(contentPaddingV = if (shortLand) 10.dp else MaterialTheme.vikiDimens.cardPadding) {
                     when (mode) {
+                        QuizMode.PRONUNCIATION -> QuizPane { Box(Modifier.fillMaxSize()) }
                         QuizMode.CHOICE -> {
                             QuizPane {
                                 AroundSpeakerText(
@@ -3770,6 +3834,8 @@ private fun QuizResult(
     questions: List<QuizQuestion>,
     correct: Int,
     wrongWords: List<String>,
+    itemModes: List<QuizMode>,
+    pronRecords: List<PronAttempt>,
     usedSec: Int,
     groupNo: Int = 0,
     groupTotal: Int = 0,
@@ -3780,10 +3846,21 @@ private fun QuizResult(
     onExit: () -> Unit,
 ) {
     var data by remember { mutableStateOf<SummaryData?>(null) }
-    LaunchedEffect(questions, correct, wrongWords, groupNo, groupTotal, nextGroupLeft) {
+    LaunchedEffect(questions, correct, wrongWords, itemModes, pronRecords, groupNo, groupTotal, nextGroupLeft) {
         data =
             withContext(Dispatchers.IO) {
-                buildQuizSummary(ctx, questions, correct, wrongWords, usedSec, groupNo, groupTotal, nextGroupLeft)
+                buildQuizSummary(
+                    ctx,
+                    questions,
+                    itemModes,
+                    correct,
+                    wrongWords,
+                    pronRecords,
+                    usedSec,
+                    groupNo,
+                    groupTotal,
+                    nextGroupLeft,
+                )
             }
     }
     val d = data
@@ -3813,32 +3890,90 @@ private fun QuizResult(
     )
 }
 
-/** 小测结算：答对的记一次复习、答错的进错题本，指标取「用时 / 答对 / 进错题本」 */
+/** 小测结算：记忆题答对记一次复习、答错进错题本；跟读题不判对错，单独按跟读口径汇总。 */
 private suspend fun buildQuizSummary(
     ctx: android.content.Context,
     questions: List<QuizQuestion>,
+    itemModes: List<QuizMode>,
     correct: Int,
     wrongWords: List<String>,
+    pronRecords: List<PronAttempt>,
     usedSec: Int,
     groupNo: Int,
     groupTotal: Int,
     nextGroupLeft: Int,
 ): SummaryData {
     val wrong = wrongWords.toSet()
+    val modeByWord = questions.indices.associate { i ->
+        questions[i].word.lowercase() to (itemModes.getOrNull(i) ?: QuizMode.CHOICE)
+    }
+    val purePron = questions.isNotEmpty() && questions.indices.all { (itemModes.getOrNull(it) ?: QuizMode.CHOICE) == QuizMode.PRONUNCIATION }
     val inputs =
         questions.distinctBy { it.word.lowercase() }.map { q ->
+            val qMode = modeByWord[q.word.lowercase()] ?: QuizMode.CHOICE
+            val isPron = qMode == QuizMode.PRONUNCIATION
             SummaryWord(
                 word = q.word,
-                // q.cn 已带中文词性（「名词 游泳」），别再拼一遍 q.pos
                 meaning = q.cn,
-                ok = q.word !in wrong,
-                fail = if (q.word in wrong) "答错" else null,
-                wrongTimes = if (q.word in wrong) VikiWeak.wrongCount(ctx, q.word) else 0,
+                ok = if (isPron) true else q.word !in wrong,
+                fail = if (!isPron && q.word in wrong) "答错" else null,
+                wrongTimes = if (!isPron && q.word in wrong) VikiWeak.wrongCount(ctx, q.word) else 0,
+                noMemoryResult = isPron,
             )
         }
-    val words = VikiSummary.enrich(ctx, inputs)
-    val allRight = questions.isNotEmpty() && correct == questions.size
+    val enriched = VikiSummary.enrich(ctx, inputs)
+    val words = enriched.map { if (it.noMemoryResult) it.copy(weakLeft = -1) else it }
+    val pronStats = PronDayStats.fromAttempts(VikiDay.learningDayKey(), pronRecords).takeIf { it.total > 0 }
     val hasNext = nextGroupLeft > 0
+
+    if (purePron) {
+        val done = pronStats?.done ?: 0
+        val avg = pronStats?.avgScore
+        val primary =
+            if (hasNext) {
+                "下一组\n还剩 $nextGroupLeft 个词"
+            } else {
+                "再读一次"
+            }
+        val secondary = "回首页"
+        return SummaryData(
+            pill =
+                if (groupTotal > 1) {
+                    "小测 · 第 $groupNo/$groupTotal 组 · 跟读 · ${questions.size} 题"
+                } else {
+                    "随手练一练 · 跟读 · ${questions.size} 题"
+                },
+            title =
+                when {
+                    done == 0 -> "这次没有跟读"
+                    else -> "跟读小测完成"
+                },
+            usedSec = usedSec,
+            correct = done,
+            asked = questions.size,
+            correctLabel = "跟读完成",
+            askedSuffix = " 个",
+            thirdValue = avg?.let { "$it 分" } ?: "—",
+            thirdLabel = "平均发音",
+            words = words,
+            headerRight = if (done >= questions.size) "全部读完" else "共 $done 个已读",
+            wordsTitle = "这次跟读的 ${words.size} 个词",
+            dist = VikiSummary.distOf(words),
+            distTitle = "这 ${words.size} 个词下次什么时候见（跟读不改变原计划）",
+            note =
+                if (hasNext) {
+                    "还有 $nextGroupLeft 个词没测，点「下一组」接着来；跟读不判对错。"
+                } else {
+                    "跟读不计对错、不进错题本；读过的词不会改变下次复习日期。"
+                },
+            primary = primary,
+            secondary = secondary,
+            pron = pronStats,
+        )
+    }
+
+    val memoryCount = questions.indices.count { (itemModes.getOrNull(it) ?: QuizMode.CHOICE) != QuizMode.PRONUNCIATION }
+    val allRight = memoryCount > 0 && correct == memoryCount
     val primary =
         when {
             hasNext -> "下一组\n还剩 $nextGroupLeft 个词"
@@ -3866,7 +4001,7 @@ private suspend fun buildQuizSummary(
             },
         usedSec = usedSec,
         correct = correct,
-        asked = questions.size,
+        asked = memoryCount,
         thirdValue = "${wrongWords.size}",
         thirdLabel = "新进错题本",
         words = words,
@@ -3875,11 +4010,57 @@ private suspend fun buildQuizSummary(
         note =
             when {
                 hasNext -> "还有 $nextGroupLeft 个词没测，点「下一组」接着来；每组做完单独出成绩。"
+                pronStats != null -> "答对的词也记了一次复习；跟读只记录发音，不计入正确率，不改变复习日期。"
                 groupTotal > 1 -> "全部 $groupTotal 组测完了。答对的词也记了一次复习；下次复习日期见每个词右侧。"
                 else -> "答对的词也记了一次复习；下次复习日期见每个词右侧。"
             },
         primary = primary,
         secondary = secondary,
+        pron = pronStats,
+    )
+}
+
+/** 小测里的跟读任务：已学词读例句（无例句降级读单词），未学词读单词。 */
+private suspend fun buildQuizPronTask(
+    ctx: android.content.Context,
+    q: QuizQuestion,
+    learned: Boolean,
+    examples: Map<String, Pair<String, String>>,
+    images: Map<String, String>,
+    index: Int,
+    total: Int,
+): PronTask {
+    val pair = examples[q.word.lowercase()]
+    val pairs = parseVikiExamples(pair?.first.orEmpty(), pair?.second.orEmpty()).filter { it.first.isNotBlank() }
+    val image = images[q.word.lowercase()].orEmpty()
+    if (learned && pairs.isNotEmpty()) {
+        val (scores, lastHash) = VikiPron.sentenceHistory(ctx, q.word)
+        val picked = VikiPron.pickSentence(pairs.map { it.first }, scores, lastHash) ?: pairs.first().first
+        val cn = pairs.firstOrNull { it.first.equals(picked, ignoreCase = true) }?.second.orEmpty()
+        return PronTask(
+            word = q.word,
+            ipa = "",
+            cn = q.cn,
+            image = image,
+            syllable = q.syllable,
+            kind = PronKind.SENTENCE,
+            sentence = picked,
+            sentenceCn = cn,
+            isNew = false,
+            index = index + 1,
+            total = total,
+        )
+    }
+    return PronTask(
+        word = q.word,
+        ipa = "",
+        cn = q.cn,
+        image = image,
+        syllable = q.syllable,
+        kind = PronKind.WORD,
+        isNew = !learned,
+        index = index + 1,
+        total = total,
     )
 }
 
