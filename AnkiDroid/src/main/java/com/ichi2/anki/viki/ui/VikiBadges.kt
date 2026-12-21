@@ -2,7 +2,7 @@
 // Viki Words：成就徽章体系。
 //
 // 设计口径：
-// - 七个维度，每个维度三档（Ⅰ 入门 / Ⅱ 进阶 / Ⅲ 大师），共 21 枚；
+// - 八个维度：原有七个维度各三档（Ⅰ/Ⅱ/Ⅲ），另加「跟读」维度 5 枚，共 26 枚；
 // - 判定全部由本地统计算出，不联网；
 // - 一旦点亮就**永久保留**（写 prefs 集合 viki_badges），连续打卡断了也不会把已得的勋章收回。
 package com.ichi2.anki.viki.ui
@@ -34,9 +34,9 @@ private const val KEY_UNLOCKED = "viki_badges"
 
 /** 维度顺序 + 展示名（报告页与徽章页共用） */
 val VIKI_BADGE_GROUPS: List<String> =
-    listOf("坚持", "学习天数", "掌握词量", "答题总量", "学习时长", "准确", "速度")
+    listOf("坚持", "学习天数", "掌握词量", "答题总量", "学习时长", "准确", "速度", "跟读")
 
-/** 21 枚徽章定义（目标值即达标线） */
+/** 26 枚徽章定义（目标值即达标线） */
 val VIKI_BADGES: List<VikiBadge> =
     buildList {
         // 1. 坚持：连续达标天数（今天把目标过完才算一天；Ⅰ 档 2 天，新用户一周内就能拿到第一枚）
@@ -81,6 +81,12 @@ val VIKI_BADGES: List<VikiBadge> =
                 it.fastestGroupSec
             },
         )
+        // 8. 跟读：只统计 DONE（跳过 / 没听到声音不计），按「学习日 + 题目」去重
+        add(VikiBadge("pron1", "跟读", 1, "第一次开口", "完成第 1 次跟读", 1) { it.pronDoneTotal })
+        add(VikiBadge("pronPerfect", "跟读", 1, "发音新星", "首次拿到 Perfect（90 分及以上）", 1) { it.pronPerfectTotal })
+        add(VikiBadge("pron20", "跟读", 2, "跟读小蜜蜂", "累计完成 20 次跟读", 20) { it.pronDoneTotal })
+        add(VikiBadge("pronStreak", "跟读", 2, "连续跟读", "连续 3 天有跟读", 3) { it.pronStreakDays })
+        add(VikiBadge("pronSentence5", "跟读", 3, "例句高手", "例句跟读 5 次达到 Great 及以上", 5) { it.pronSentenceGreatTotal })
     }
 
 /** 按 id 取定义 */

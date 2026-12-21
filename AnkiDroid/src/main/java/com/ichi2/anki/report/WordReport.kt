@@ -64,6 +64,8 @@ object WordReport {
     private const val PREFIX_DAY_ANSWER = "dayanswer_"
     private const val PREFIX_DAY_SESSIONS = "daysess_"
     private const val PREFIX_DAY_QUIZ = "dayquiz_"
+    // 当日学习会话「每个词第一次作答」的正误账（首页首答正确率用；不含小测/跟读）
+    private const val PREFIX_FIRST_ANSWER = "firstans_"
 
     // 当天每场小测的明细（"dayquizlist_2026-12-14" → [{"id":"s-...","a":10,"c":8}]），场次按 id 幂等去重
     private const val PREFIX_DAY_QUIZ_LIST = "dayquizlist_"
@@ -213,7 +215,20 @@ object WordReport {
         }
         val key = wordKey?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
         if (key != null) {
-            s.firstAnswers.putIfAbsent(key, WordFirst(isNew, isCorrect, book.orEmpty().trim(), unit))
+            val first = s.firstAnswers.putIfAbsent(key, WordFirst(isNew, isCorrect, book.orEmpty().trim(), unit))
+            // 首页「首答正确率」：只记学习会话（study）里每个词当天第一次作答；
+            // 小测（quiz）不算，回炉重答也不覆盖已有记录。
+            if (first == null && s.type == "study") {
+                runCatching {
+                    val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    val fk = PREFIX_FIRST_ANSWER + dayString(now)
+                    val obj = JSONObject(p.getString(fk, "{}") ?: "{}")
+                    if (!obj.has(key)) {
+                        obj.put(key, if (isCorrect) 1 else 0)
+                        p.edit().putString(fk, obj.toString()).apply()
+                    }
+                }
+            }
         } else {
             if (isNew) s.newCount++ else s.reviewCount++
         }
@@ -820,7 +835,8 @@ object WordReport {
                         k.startsWith(PREFIX_DONE_NEW_SET) || k.startsWith(PREFIX_DONE_REV_SET) ||
                             k.startsWith(PREFIX_DONE_NEW_CNT) || k.startsWith(PREFIX_DONE_REV_CNT) ||
                             k.startsWith(PREFIX_DAY_WORDS) || k.startsWith(PREFIX_DAY_ANSWER) ||
-                            k.startsWith(PREFIX_DAY_SESSIONS) || k.startsWith(PREFIX_DAY_QUIZ)
+                            k.startsWith(PREFIX_DAY_SESSIONS) || k.startsWith(PREFIX_DAY_QUIZ) ||
+                            k.startsWith(PREFIX_FIRST_ANSWER)
                     ) &&
                         k.takeLast(10) < oldest
                 }
@@ -894,6 +910,27 @@ object WordReport {
      * 同词跨册副本重复累计成新词（#73③）。口径见 SPEC §9.3「跨册同词口径」。
      */
     fun settledToday(ctx: Context): Pair<Int, Int> = settledOn(ctx, dayString(System.currentTimeMillis()))
+
+    /**
+     * 某学习日学习会话的「首答」统计：(首答总数, 首答答对数)。
+     * 每个词当天只计第一次作答；不含小测和跟读。
+     */
+    fun firstAnswerStatsOn(
+        ctx: Context,
+        dayKey: String,
+    ): Pair<Int, Int> {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val obj =
+            runCatching { JSONObject(prefs.getString(PREFIX_FIRST_ANSWER + dayKey, "{}") ?: "{}") }
+                .getOrDefault(JSONObject())
+        var total = 0
+        var correct = 0
+        obj.keys().forEach { w ->
+            total++
+            if (obj.optInt(w, 0) == 1) correct++
+        }
+        return total to correct
+    }
 
     // 只保留最近 KEEP_DAY_SEC 天，避免 SharedPreferences 无限长
     private fun pruneDaySec(prefs: android.content.SharedPreferences) {

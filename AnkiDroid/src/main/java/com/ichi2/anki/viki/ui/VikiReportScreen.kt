@@ -162,7 +162,7 @@ fun VikiReportScreen(
                                             modifier = Modifier.alignByBaseline(),
                                         )
                                     }
-                                    Text("正确率", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
+                                    Text("当日作答正确率", style = MaterialTheme.vikiType.t12, color = c.textQuaternary)
                                 }
                             }
                             Column(Modifier.weight(1f).padding(start = 19.dp)) {

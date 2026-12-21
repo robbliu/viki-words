@@ -127,6 +127,14 @@ data class PronDayStats(
     }
 }
 
+/** 跟读徽章用的累计统计：只统计 DONE，按「学习日 + 题目 taskKey」去重。 */
+data class PronBadgeStats(
+    val doneTasks: Int = 0,
+    val perfectTasks: Int = 0,
+    val sentenceGreatTasks: Int = 0,
+    val streakDays: Int = 0,
+)
+
 object VikiPron {
     val THRESHOLDS = listOf(90, 80, 70, 60)
 
@@ -351,6 +359,49 @@ object VikiPron {
                 }
             }.getOrDefault(emptyList())
         return PronDayStats.fromAttempts(dayKey, rows)
+    }
+
+    /** 累计跟读徽章统计：按学习日 + 题目去重；同一题「再读一遍」不重复计数；跳过/无声音不算。 */
+    suspend fun badgeStats(ctx: Context): PronBadgeStats {
+        val keyExpr = "day_key || '|' || lower(word) || '|' || kind || '|' || sentence_hash"
+        return runCatching {
+            ensureTable()
+            withCol {
+                var doneTasks = 0
+                var perfectTasks = 0
+                var sentenceGreat = 0
+                db.query(
+                    "select count(distinct $keyExpr), " +
+                        "count(distinct case when level='PERFECT' then $keyExpr end), " +
+                        "count(distinct case when kind='SENTENCE' and score >= 80 then $keyExpr end) " +
+                        "from $TABLE where status='DONE' and score is not null",
+                ).use { cur ->
+                    if (cur.moveToFirst()) {
+                        doneTasks = cur.getInt(0)
+                        perfectTasks = cur.getInt(1)
+                        sentenceGreat = cur.getInt(2)
+                    }
+                }
+                val days = HashSet<String>()
+                db.query("select distinct day_key from $TABLE where status='DONE' and score is not null")
+                    .use { cur ->
+                        while (cur.moveToNext()) days.add(cur.getString(0).orEmpty())
+                    }
+                var streak = 0
+                // 今天还没读时，保留到昨天为止的连续天数（今晚读完仍能接上）
+                var offset =
+                    when {
+                        days.contains(VikiDay.dayKeyAgo(0)) -> 0
+                        days.contains(VikiDay.dayKeyAgo(1)) -> 1
+                        else -> -1
+                    }
+                while (offset >= 0 && offset < 400 && days.contains(VikiDay.dayKeyAgo(offset))) {
+                    streak++
+                    offset++
+                }
+                PronBadgeStats(doneTasks, perfectTasks, sentenceGreat, streak)
+            }
+        }.getOrDefault(PronBadgeStats())
     }
 
     /** 某词各例句的最近一次 DONE 分数，以及最后一次读到的 hash。 */

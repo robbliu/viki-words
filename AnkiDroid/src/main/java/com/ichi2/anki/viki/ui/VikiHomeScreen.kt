@@ -405,7 +405,45 @@ private fun GoalCard(
                                 color = c.textSecondary,
                                 modifier = Modifier.padding(start = 4.dp),
                             )
+                            // 首页「首答正确率」：学习会话里每个词当天第一次作答，和记录页 revlog 口径的「当日作答正确率」不是同一个数
+                            Text(
+                                "· 首答正确率",
+                                style = MaterialTheme.vikiType.t12,
+                                color = c.textSecondary,
+                                modifier = Modifier.padding(start = 6.dp),
+                            )
+                            val firstAcc = stats?.firstAccuracy
+                            Text(
+                                if (firstAcc == null) "—" else "${(firstAcc * 100).toInt()}%",
+                                style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
+                                color = c.greenDark,
+                                modifier = Modifier.padding(start = 4.dp),
+                            )
                             // 连续天数不在这里重复：右上角那颗「达标 N 天」胶囊已经常驻
+                        }
+                        // 今日发音练习：只统计读完（DONE）的跟读任务；一次都没读完时整行隐藏
+                        val pronDone = stats?.todayPronDone ?: 0
+                        if (pronDone > 0) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(VikiIcons.speaker, contentDescription = null, tint = c.green, modifier = Modifier.size(16.dp))
+                                Text(
+                                    "发音练习 $pronDone 次",
+                                    style = MaterialTheme.vikiType.t12,
+                                    color = c.textSecondary,
+                                    modifier = Modifier.padding(start = 4.dp),
+                                )
+                                Text(
+                                    "·",
+                                    style = MaterialTheme.vikiType.t12,
+                                    color = c.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 6.dp),
+                                )
+                                Text(
+                                    "平均 ${stats?.todayPronAvg ?: 0} 分",
+                                    style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = c.greenDark,
+                                )
+                            }
                         }
                         when {
                             plan.empty -> {

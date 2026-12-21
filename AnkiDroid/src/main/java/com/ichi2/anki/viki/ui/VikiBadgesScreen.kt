@@ -77,7 +77,7 @@ fun VikiBadgesScreen(
                 title = "成就徽章",
                 onBack = onBack,
                 // 副标题形态定稿为 B（2026-12-06）：进度前置，先看到「点亮几枚」，再说结构
-                subtitle = "已点亮 $lightCount / $total 枚 · 七个维度各三档",
+                subtitle = "已点亮 $lightCount / $total 枚 · 共 ${VIKI_BADGE_GROUPS.size} 个维度",
             )
 
             VIKI_BADGE_GROUPS.forEach { group ->
@@ -174,9 +174,12 @@ private fun BadgeRow(
                     } else if (badge.group == "坚持") {
                         // 「现在第 0」读着别扭；连续天数直接说「现在 N 天」
                         "${badge.desc}，现在 ${current.coerceAtMost(badge.target)} 天"
-                    } else if (badge.lowerIsBetter) {
+                    } else if (badge.lowerIsBetter || badge.id == "pronPerfect") {
                         // 速度类：条件本身就是「平均每题 N 秒内」，当前值放在右边数字栏（单行放不下两句）
                         badge.desc
+                    } else if (badge.group == "跟读") {
+                        val unit = if (badge.id == "pronStreak") " 天" else " 次"
+                        "${badge.desc}，现在 ${current.coerceAtMost(badge.target)}$unit"
                     } else {
                         "${badge.desc}，现在第 ${current.coerceAtMost(badge.target)}"
                     },
@@ -245,7 +248,7 @@ internal fun nextBadgeHint(
     unlocked: Set<String>,
     stats: VikiStats?,
 ): String {
-    val next = VIKI_BADGES.firstOrNull { it.id !in unlocked } ?: return "全部 21 枚已点亮，厉害了！"
+    val next = VIKI_BADGES.firstOrNull { it.id !in unlocked } ?: return "全部 ${VIKI_BADGES.size} 枚已点亮，厉害了！"
     val current = stats?.let { next.current(it) } ?: 0
     // 速度类的目标值是「每题秒数」，带上单位，别跟天数/题数混着读
     if (next.lowerIsBetter) {

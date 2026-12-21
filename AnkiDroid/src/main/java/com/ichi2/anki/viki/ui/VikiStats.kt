@@ -7,8 +7,10 @@ import androidx.preference.PreferenceManager
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.libanki.CardType
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
 import com.ichi2.anki.viki.VikiPlan
+import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.VikiStudy
 import timber.log.Timber
 import java.text.SimpleDateFormat
@@ -28,6 +30,7 @@ private const val DAY_SEC = 86_400L
  * - 新词 / 复习 = 指定学习日按词账（dayword_）已结算数，与首页、上报同源；只有词账上线前的旧日子才回退 revlog.type。
  * - 新词的「认出 / 会写」直接读掌握档（VikiMastery），集合同样取词账新词侧，跟词卡角标、选题型同一口径。
  */
+/** 首页/记录页共用一份快照；首答正确率与当日作答正确率是两个口径。 */
 data class VikiStats(
     val todaySeconds: Long,
     val dueNew: Int,
@@ -66,11 +69,26 @@ data class VikiStats(
     val todayNewKnown: Int = 0,
     /** 今天的新词里升到「会写」的个数（掌握档口径） */
     val todayNewWritten: Int = 0,
+    /** 今日学习会话首答统计（首页「首答正确率」，不含小测/跟读，回炉重答不重复计）。 */
+    val todayFirstAnswered: Int = 0,
+    val todayFirstCorrect: Int = 0,
+    /** 今日跟读汇总（首页发音练习行；只统计 DONE） */
+    val todayPronDone: Int = 0,
+    val todayPronAvg: Int? = null,
+    /** 跟读徽章累计统计 */
+    val pronDoneTotal: Int = 0,
+    val pronPerfectTotal: Int = 0,
+    val pronSentenceGreatTotal: Int = 0,
+    val pronStreakDays: Int = 0,
     /** 是否已有在学且已导入的计划词书；空日用来区分「还没选词书」和「计划册已学完」 */
     val hasPlanBooks: Boolean = false,
 ) {
     val accuracy: Float
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
+
+    /** 今日首答正确率；今天还没有首答时为 null（首页显示「—」）。 */
+    val firstAccuracy: Float?
+        get() = if (todayFirstAnswered <= 0) null else todayFirstCorrect.toFloat() / todayFirstAnswered
 
     val weekMax: Int get() = weekMinutes.maxOrNull()?.coerceAtLeast(1) ?: 1
 }
@@ -146,6 +164,9 @@ suspend fun loadVikiDayStats(
 suspend fun loadVikiStats(ctx: Context): VikiStats? =
     runCatching {
         val usedSec = WordReport.todayUsedSec(ctx)
+        val firstAns = WordReport.firstAnswerStatsOn(ctx, VikiDay.learningDayKey())
+        val pronBadge = VikiPron.badgeStats(ctx)
+        val pronToday = VikiPron.dayStats(ctx)
         CollectionManager.withCol {
             val counts = sched.counts()
             // 注意：Scheduler.dayCutoff 是「明天 4 点」的边界，不是今天开始。
@@ -345,6 +366,14 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 todayStars = VikiStars.today(ctx),
                 todayNewKnown = newKnown,
                 todayNewWritten = newWritten,
+                todayFirstAnswered = firstAns.first,
+                todayFirstCorrect = firstAns.second,
+                todayPronDone = pronToday.done,
+                todayPronAvg = pronToday.avgScore,
+                pronDoneTotal = pronBadge.doneTasks,
+                pronPerfectTotal = pronBadge.perfectTasks,
+                pronSentenceGreatTotal = pronBadge.sentenceGreatTasks,
+                pronStreakDays = pronBadge.streakDays,
                 hasPlanBooks = hasPlanBooks,
             )
         }
