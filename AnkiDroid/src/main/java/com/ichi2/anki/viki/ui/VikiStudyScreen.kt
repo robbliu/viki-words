@@ -489,7 +489,11 @@ fun VikiStudyScreen(
                                 remainingMinutes = todayRemainingMinutes(ctx),
                                 onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
                                 onSpeakChunk = { chunk, idx -> speaker.speakSyllable(chunk, word.word, idx) },
-                                onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
+                                onAutoSpeak = {
+                                    // 切到下一个词先停掉上一个词尚未播完的音节/整词
+                                    speaker.stop()
+                                    speaker.speakWordThenSyllables(word.word, word.syllable)
+                                },
                                 onSpeakSentence = { sentence -> speaker.speakSentence(sentence) },
                                 onPrefetchSentence = { sentence -> speaker.prefetchSentence(sentence) },
                                 onReveal = {

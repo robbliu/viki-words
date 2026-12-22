@@ -72,7 +72,8 @@ function cancel() {
 
 function silenceEndMs(target) {
   const n = target && target.words ? target.words.length : 1;
-  return n >= 3 ? 1300 : 1000;
+  // 2026-12-22 用户要求：自动判停静音等待从 1 秒延长到 2 秒（长句仍多给 0.3 秒）
+  return n >= 3 ? 2300 : 2000;
 }
 function startVad(stream, target) {
   stopVad();

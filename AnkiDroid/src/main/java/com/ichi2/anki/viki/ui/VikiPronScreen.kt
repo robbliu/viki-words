@@ -220,6 +220,8 @@ fun VikiPronScreen(
         }
 
     DisposableEffect(task) {
+        // 切到下一题/离开本页时，上一题还没播完的示范音要立刻中断
+        speaker.stop()
         onDispose { VikiPronEngine.clearListener(listener) }
     }
 
@@ -544,23 +546,41 @@ private fun ResultBody(
         } else {
             Text(task.word, style = t.t24.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.padding(top = 4.dp))
         }
-        Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(82.dp)
-                        .clip(CircleShape)
-                        .background(colors.second)
-                        .border(3.dp, colors.first, CircleShape),
-            ) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text("$score", style = t.t30.copy(fontWeight = FontWeight.ExtraBold), color = colors.first)
-                    Text(" 发音分", style = t.t12, color = c.textSecondary, modifier = Modifier.padding(bottom = 5.dp))
-                }
+        // 2026-12-22 方案 A：横向评分条（浅橙圆角底框 + 左分数 / 竖线 / 右等级与提示）
+        val stripBg = if (c.isLight) Color(0xFFFFF4EA) else c.neutralSoft
+        val stripBorder = if (c.isLight) Color(0xFFF7D8BF) else c.outline
+        val stripLine = if (c.isLight) Color(0xFFF1D3BC) else c.outline
+        Row(
+            modifier =
+                Modifier
+                    .padding(top = 10.dp)
+                    .fillMaxWidth()
+                    .heightIn(min = 88.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(stripBg)
+                    .border(1.dp, stripBorder, RoundedCornerShape(20.dp))
+                    .padding(horizontal = 15.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    "$score",
+                    style = t.t56.copy(fontWeight = FontWeight.ExtraBold),
+                    color = colors.first,
+                    modifier = Modifier.alignByBaseline(),
+                )
+                Text(
+                    "分",
+                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                    color = c.textSecondary,
+                    modifier = Modifier.alignByBaseline().padding(start = 4.dp, bottom = 6.dp),
+                )
             }
-            Spacer(Modifier.width(14.dp))
-            Column {
+            Box(Modifier.padding(horizontal = 14.dp).width(1.dp).height(52.dp).background(stripLine))
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.Center,
+            ) {
                 Box(
                     Modifier
                         .clip(RoundedCornerShape(12.dp))
@@ -569,7 +589,12 @@ private fun ResultBody(
                         .padding(horizontal = 10.dp, vertical = 3.dp),
                 ) { Text(level.label, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = colors.first) }
                 if (r.capApplied) {
-                    Text("句中有漏读，最高给 Good", style = t.t12, color = c.coral, modifier = Modifier.padding(top = 3.dp))
+                    Text(
+                        "句中有漏读，最高给 Good",
+                        style = t.t12,
+                        color = c.coral,
+                        modifier = Modifier.padding(top = 5.dp),
+                    )
                 }
             }
         }

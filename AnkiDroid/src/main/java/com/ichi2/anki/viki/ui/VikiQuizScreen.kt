@@ -2717,6 +2717,8 @@ internal fun QuizRunner(
     val autoText: String? =
         if (mode == QuizMode.SYLLABLE) question.word else speakText
     LaunchedEffect(attemptKey) {
+        // 进入下一题先掐掉上一题残留的朗读（自动音效关着时也能停）
+        speaker.stop()
         autoText?.takeIf { it.isNotBlank() }?.let { speaker.speak(it) }
     }
 

@@ -275,6 +275,7 @@ class VikiSpeaker(
             Log.i(TAG, "auto sound off, skip '$text'")
             return
         }
+        stop()
         // 汉字走中文引擎：内置神经音频只有英文，拿去念中文只会读成拼音腔
         if (isCjkText(text)) {
             speakZh(text, force, baseRate)
@@ -417,6 +418,7 @@ class VikiSpeaker(
      */
     fun speakSentence(text: String) {
         if (text.isBlank()) return
+        stop()
         val say = sentenceSpeechText(text)
         val speed = effectiveRate(SENTENCE_BASE_RATE)
         if (speakByKokoro(say, speed)) return
@@ -589,6 +591,7 @@ class VikiSpeaker(
             Log.i(TAG, "auto sound off, skip seq '$word'")
             return
         }
+        stop()
         val chunks = splitSyllableChunks(word, syllable)
         if (chunks.size < 2) {
             // 没有音节可拆：单个单词读三遍补上跟读节奏；短语/句子（含空格或符号）只读一遍
@@ -766,6 +769,7 @@ class VikiSpeaker(
     ) {
         if (chunk.isBlank()) return
         if (!force && !autoSoundEnabled()) return
+        stop()
         // 优先「这个词的第 i 段」，保证和整词同一读音；旧的片段表只当兜底
         val path =
             word?.let { syllablePathsOf(it)?.getOrNull(index) }
@@ -1014,13 +1018,22 @@ class VikiSpeaker(
     /** 设置页播放速度 × 基准倍速；下限留 0.3，避免 0.5 × 0.9 调得几乎听不清。 */
     private fun effectiveRate(baseRate: Float): Float = (rate() * baseRate).coerceIn(0.3f, 1.6f)
 
+    /** 立刻中断当前所有朗读：TTS、内置 PCM、整词/音节 MediaPlayer，以及排队中的回调和待播请求 */
+    fun stop() {
+        kokoroSeq++
+        mainHandler.removeCallbacksAndMessages(null)
+        seqReplayWord = null
+        pending = null
+        stopKokoro()
+        runCatching { tts?.stop() }
+        runCatching { player?.let { if (it.isPlaying) it.stop() } }
+        slotPlayers.forEach { mp -> runCatching { if (mp?.isPlaying == true) mp.stop() } }
+    }
+
     fun shutdown() {
         ready = false
-        stopKokoro()
-        runCatching {
-            tts?.stop()
-            tts?.shutdown()
-        }
+        stop()
+        runCatching { tts?.shutdown() }
         tts = null
         runCatching { player?.release() }
         player = null
