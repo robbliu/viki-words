@@ -26,7 +26,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,8 +49,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.Canvas
@@ -318,24 +320,28 @@ fun VikiPronScreen(
                             .background(c.surface)
                             .border(1.dp, c.outline, RoundedCornerShape(18.dp))
                             .clickable { skip() }
+                            // 2026-12-22：GKD 会匹配「跳过」并误点；改文案 + 从无障碍节点树隐藏（仅视觉可点）
+                            .semantics { hideFromAccessibility() }
                             .padding(horizontal = 11.dp, vertical = 6.dp),
-                    ) { Text("跳过本次跟读", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary) }
+                    ) { Text("本次先不读", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary) }
                 }
 
                 if (result != null) {
                     ResultBody(task, result!!, bitmap)
                 } else {
                     if (bitmap != null) {
+                        // 配图原始 512×512，用 Fit 完整显示，不能 Crop 掉上下
                         Image(
                             bitmap = bitmap!!,
                             contentDescription = null,
-                            contentScale = ContentScale.Crop,
+                            contentScale = ContentScale.Fit,
                             modifier =
                                 Modifier
                                     .padding(top = 10.dp)
                                     .fillMaxWidth()
-                                    .height(176.dp)
+                                    .height(184.dp)
                                     .clip(RoundedCornerShape(18.dp))
+                                    .background(c.exampleBg)
                                     .border(1.dp, c.outline, RoundedCornerShape(18.dp)),
                         )
                     }
@@ -356,6 +362,8 @@ fun VikiPronScreen(
                                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                             )
                         }
+                        val cnSingleLine =
+                            task.cn.replace('\n', '；').replace(Regex("；+"), "；").trim()
                         Row(
                             Modifier
                                 .padding(top = 8.dp)
@@ -366,9 +374,25 @@ fun VikiPronScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center,
                         ) {
-                            Text(task.word, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.primaryDark)
-                            if (task.ipa.isNotBlank()) Text(" ${task.ipa}", style = t.t12, color = c.textSecondary)
-                            if (task.cn.isNotBlank()) Text(" · ${task.cn}", style = t.t12, color = c.textSecondary)
+                            Text(
+                                task.word,
+                                style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                                color = c.primaryDark,
+                                maxLines = 1,
+                            )
+                            if (task.ipa.isNotBlank()) {
+                                Text(" ${task.ipa}", style = t.t12, color = c.textSecondary, maxLines = 1)
+                            }
+                            if (cnSingleLine.isNotBlank()) {
+                                Text(
+                                    " · $cnSingleLine",
+                                    style = t.t12,
+                                    color = c.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false),
+                                )
+                            }
                         }
                     } else {
                         Text(
@@ -398,22 +422,6 @@ fun VikiPronScreen(
                         }
                         if (task.cn.isNotBlank()) {
                             Text(task.cn, style = t.t16.copy(fontWeight = FontWeight.Bold), color = c.textSecondary, modifier = Modifier.padding(top = 3.dp))
-                        }
-                    }
-
-                    Box(
-                        Modifier
-                            .padding(top = 12.dp)
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(c.exampleBg)
-                            .border(1.dp, c.exampleBorder, RoundedCornerShape(24.dp))
-                            .clickable(enabled = phase == PronPhase.READY || phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) { playDemo(true) }
-                            .padding(horizontal = 18.dp, vertical = 10.dp),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(VikiIcons.speaker, null, tint = c.primaryDark, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("听示范", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.primaryDark)
                         }
                     }
 
@@ -467,37 +475,41 @@ fun VikiPronScreen(
             VikiPracticeActionBar(
                 primaryText = "再试一次",
                 onPrimary = { startRecording() },
-                secondaryText = "跳过本次跟读",
+                secondaryText = "本次先不读",
                 onSecondary = { skip() },
             )
         } else {
-            val busy = phase == PronPhase.LOADING || phase == PronPhase.LISTENING || phase == PronPhase.SCORING
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(76.dp)
-                        .clip(RoundedCornerShape(38.dp))
-                        .background(if (busy) c.primaryLight else c.primary)
-                        .clickable(enabled = !busy) {
-                            if (phase == PronPhase.LISTENING) VikiPronEngine.stop() else startRecording()
-                        },
+            // 2026-12-22 方案 A：听示范 + 开始跟读并排固定底部，左次右主
+            val canDemo = phase == PronPhase.READY || phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH
+            val primaryEnabled = phase != PronPhase.LOADING && phase != PronPhase.SCORING
+            val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    PronMicIcon(Color.White, Modifier.size(22.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
+                VikiSecondaryButton(
+                    text = "听示范",
+                    onClick = { playDemo(true) },
+                    enabled = canDemo,
+                    height = buttonHeight,
+                    modifier = Modifier.weight(0.8f),
+                )
+                VikiPrimaryButton(
+                    text =
                         when (phase) {
                             PronPhase.LOADING -> "准备中…"
                             PronPhase.SCORING -> "正在评分…"
                             PronPhase.LISTENING -> "停止并评分"
                             else -> "开始跟读"
                         },
-                        style = t.t20.copy(fontWeight = FontWeight.ExtraBold),
-                        color = Color.White,
-                    )
-                }
+                    onClick = {
+                        if (phase == PronPhase.LISTENING) VikiPronEngine.stop() else startRecording()
+                    },
+                    enabled = primaryEnabled,
+                    height = buttonHeight,
+                    modifier = Modifier.weight(1.3f),
+                )
             }
         }
         Spacer(Modifier.height(18.dp))
@@ -520,12 +532,13 @@ private fun ResultBody(
             Image(
                 bitmap = bitmap,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .height(110.dp)
+                        .height(140.dp)
                         .clip(RoundedCornerShape(16.dp))
+                        .background(c.exampleBg)
                         .border(1.dp, c.outline, RoundedCornerShape(16.dp)),
             )
             Spacer(Modifier.height(8.dp))
