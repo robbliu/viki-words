@@ -535,7 +535,7 @@ fun VikiPronScreen(
             }
         }
 
-        // 2026-12-23 方案 A：合并单页底栏固定左「听示范」；结果态追加「再读一遍 + 继续」，三键同高
+        // 2026-12-23 方案 A：合并单页底栏固定左「听示范」；结果态追加「再读一遍 + 继续」，三键同高同宽
         val r = result
         val canDemo = phase != PronPhase.LOADING && phase != PronPhase.LISTENING && phase != PronPhase.SCORING
         val primaryEnabled = phase != PronPhase.LOADING && phase != PronPhase.SCORING
@@ -550,7 +550,7 @@ fun VikiPronScreen(
                 onClick = { playDemo(true) },
                 enabled = canDemo,
                 height = buttonHeight,
-                modifier = Modifier.weight(if (r != null) 0.9f else 0.8f),
+                modifier = Modifier.weight(if (r != null) 1f else 0.8f),
             )
             if (r != null) {
                 VikiSecondaryButton(
@@ -564,7 +564,7 @@ fun VikiPronScreen(
                         phase = PronPhase.READY
                     },
                     height = buttonHeight,
-                    modifier = Modifier.weight(0.9f),
+                    modifier = Modifier.weight(1f),
                 )
                 VikiPrimaryButton(
                     text = "继续",
@@ -573,7 +573,7 @@ fun VikiPronScreen(
                         onFinished(r)
                     },
                     height = buttonHeight,
-                    modifier = Modifier.weight(1.1f),
+                    modifier = Modifier.weight(1f),
                 )
             } else {
                 VikiPrimaryButton(
