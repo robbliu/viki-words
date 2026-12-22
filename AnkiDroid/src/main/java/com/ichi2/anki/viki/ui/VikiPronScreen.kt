@@ -6,6 +6,10 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -24,7 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -111,6 +114,17 @@ fun VikiPronScreen(
     var result by remember(task) { mutableStateOf<PronAttempt?>(null) }
     var bitmap by remember(task) { mutableStateOf<ImageBitmap?>(null) }
     var sessionToken by remember(task) { mutableIntStateOf(0) }
+    val scrollState = rememberScrollState()
+    // 2026-12-23 方案 A：待读与结果合并单页，切到结果时配图 184dp → 140dp 平滑收起
+    val imageHeight by animateDpAsState(
+        targetValue = if (result != null) 140.dp else 184.dp,
+        animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
+        label = "pronImageHeight",
+    )
+
+    LaunchedEffect(result != null) {
+        if (result != null) scrollState.animateScrollTo(0)
+    }
 
     val playDemo: (Boolean) -> Unit = { force ->
         if (phase == PronPhase.READY || phase == PronPhase.RESULT || phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) {
@@ -137,7 +151,11 @@ fun VikiPronScreen(
                 runCatching {
                     val dir = CollectionManager.withCol { media.dir }
                     val file = File(dir, task.image)
-                    withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
+                    withContext(Dispatchers.IO) {
+                        android.graphics.BitmapFactory
+                            .decodeFile(file.absolutePath)
+                            ?.asImageBitmap()
+                    }
                 }.getOrNull()
         }
     }
@@ -160,7 +178,14 @@ fun VikiPronScreen(
                             "loading", "requesting" -> PronPhase.LOADING
                             "listening", "recording" -> PronPhase.LISTENING
                             "scoring" -> PronPhase.SCORING
-                            else -> if (phase == PronPhase.LOADING || phase == PronPhase.LISTENING || phase == PronPhase.SCORING) PronPhase.READY else phase
+                            else ->
+                                if (phase == PronPhase.LOADING || phase == PronPhase.LISTENING ||
+                                    phase == PronPhase.SCORING
+                                ) {
+                                    PronPhase.READY
+                                } else {
+                                    phase
+                                }
                         }
                 }
 
@@ -300,42 +325,66 @@ fun VikiPronScreen(
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(top = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             VikiCard(modifier = Modifier.fillMaxWidth(), contentPaddingH = 14.dp, contentPaddingV = 12.dp) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    val tagText =
-                        when {
-                            task.kind == PronKind.SENTENCE -> "复习 · 例句跟读"
-                            task.isNew -> "新词跟读"
-                            else -> "单词跟读"
+                Column(Modifier.fillMaxWidth().animateContentSize()) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        val tagText =
+                            when {
+                                task.kind == PronKind.SENTENCE -> "复习 · 例句跟读"
+                                task.isNew -> "新词跟读"
+                                else -> "单词跟读"
+                            }
+                        Box(
+                            Modifier
+                                .clip(RoundedCornerShape(9.dp))
+                                .background(if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellowBg else c.greenBg)
+                                .border(
+                                    1.dp,
+                                    if (task.kind == PronKind.SENTENCE ||
+                                        !task.isNew
+                                    ) {
+                                        c.yellowBorder
+                                    } else {
+                                        c.greenBorder
+                                    },
+                                    RoundedCornerShape(9.dp),
+                                ).padding(horizontal = 8.dp, vertical = 4.dp),
+                        ) {
+                            Text(
+                                tagText,
+                                style = t.t12.copy(fontWeight = FontWeight.ExtraBold),
+                                color =
+                                    if (task.kind == PronKind.SENTENCE ||
+                                        !task.isNew
+                                    ) {
+                                        c.yellow
+                                    } else {
+                                        c.green
+                                    },
+                            )
                         }
-                    Box(
-                        Modifier
-                            .clip(RoundedCornerShape(9.dp))
-                            .background(if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellowBg else c.greenBg)
-                            .border(1.dp, if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellowBorder else c.greenBorder, RoundedCornerShape(9.dp))
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                    ) { Text(tagText, style = t.t12.copy(fontWeight = FontWeight.ExtraBold), color = if (task.kind == PronKind.SENTENCE || !task.isNew) c.yellow else c.green) }
-                    Box(
-                        Modifier
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(c.surface)
-                            .border(1.dp, c.outline, RoundedCornerShape(18.dp))
-                            .clickable { skip() }
-                            // 2026-12-22：GKD 会匹配「跳过」并误点；改文案 + 从无障碍节点树隐藏（仅视觉可点）
-                            .semantics { hideFromAccessibility() }
-                            .padding(horizontal = 11.dp, vertical = 6.dp),
-                    ) { Text("本次先不读", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary) }
-                }
+                        Box(
+                            Modifier
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(c.surface)
+                                .border(1.dp, c.outline, RoundedCornerShape(18.dp))
+                                .clickable { skip() }
+                                // 2026-12-22：GKD 会匹配「跳过」并误点；改文案 + 从无障碍节点树隐藏（仅视觉可点）
+                                .semantics { hideFromAccessibility() }
+                                .padding(horizontal = 11.dp, vertical = 6.dp),
+                        ) { Text("本次先不读", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary) }
+                    }
 
-                if (result != null) {
-                    ResultBody(task, result!!, bitmap)
-                } else {
                     if (bitmap != null) {
-                        // 配图原始 512×512，用 Fit 完整显示，不能 Crop 掉上下
+                        // 2026-12-23 方案 A：待读/结果共用同一张配图，切到结果时高度 184dp → 140dp 动画收起
                         Image(
                             bitmap = bitmap!!,
                             contentDescription = null,
@@ -344,7 +393,7 @@ fun VikiPronScreen(
                                 Modifier
                                     .padding(top = 10.dp)
                                     .fillMaxWidth()
-                                    .height(184.dp)
+                                    .height(imageHeight)
                                     .clip(RoundedCornerShape(18.dp))
                                     .background(c.exampleBg)
                                     .border(1.dp, c.outline, RoundedCornerShape(18.dp)),
@@ -367,36 +416,41 @@ fun VikiPronScreen(
                                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                             )
                         }
-                        val cnSingleLine =
-                            task.cn.replace('\n', '；').replace(Regex("；+"), "；").trim()
-                        Row(
-                            Modifier
-                                .padding(top = 8.dp)
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(c.exampleBg)
-                                .padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            Text(
-                                task.word,
-                                style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
-                                color = c.primaryDark,
-                                maxLines = 1,
-                            )
-                            if (task.ipa.isNotBlank()) {
-                                Text(" ${task.ipa}", style = t.t12, color = c.textSecondary, maxLines = 1)
-                            }
-                            if (cnSingleLine.isNotBlank()) {
+                        if (result == null) {
+                            val cnSingleLine =
+                                task.cn
+                                    .replace('\n', '；')
+                                    .replace(Regex("；+"), "；")
+                                    .trim()
+                            Row(
+                                Modifier
+                                    .padding(top = 8.dp)
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(c.exampleBg)
+                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
                                 Text(
-                                    " · $cnSingleLine",
-                                    style = t.t12,
-                                    color = c.textSecondary,
+                                    task.word,
+                                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = c.primaryDark,
                                     maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false),
                                 )
+                                if (task.ipa.isNotBlank()) {
+                                    Text(" ${task.ipa}", style = t.t12, color = c.textSecondary, maxLines = 1)
+                                }
+                                if (cnSingleLine.isNotBlank()) {
+                                    Text(
+                                        " · $cnSingleLine",
+                                        style = t.t12,
+                                        color = c.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false),
+                                    )
+                                }
                             }
                         }
                     } else {
@@ -427,87 +481,101 @@ fun VikiPronScreen(
                             }
                         }
                         if (task.cn.isNotBlank()) {
-                            Text(task.cn, style = t.t16.copy(fontWeight = FontWeight.Bold), color = c.textSecondary, modifier = Modifier.padding(top = 3.dp))
+                            Text(
+                                task.cn,
+                                style = t.t16.copy(fontWeight = FontWeight.Bold),
+                                color = c.textSecondary,
+                                modifier = Modifier.padding(top = 3.dp),
+                            )
                         }
                     }
 
-                    Text(
-                        when (phase) {
-                            PronPhase.LOADING -> statusText.ifBlank { "正在加载离线模型…" }
-                            PronPhase.LISTENING -> "正在听… 读完会自动结束并评分"
-                            PronPhase.SCORING -> "正在本地评分…"
-                            PronPhase.NO_SPEECH, PronPhase.ERROR -> errorText
-                            else -> "先听示范，再点下面「开始跟读」"
-                        },
-                        style = t.t135.copy(fontWeight = FontWeight.Bold),
-                        color = if (phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) c.coral else c.textSecondary,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                    )
-                    if (phase == PronPhase.READY) {
+                    val r = result
+                    if (r == null) {
                         Text(
-                            "读完会自动结束并评分，不用手动停",
-                            style = t.t12,
-                            color = c.textQuaternary,
+                            when (phase) {
+                                PronPhase.LOADING -> statusText.ifBlank { "正在加载离线模型…" }
+                                PronPhase.LISTENING -> "正在听… 读完会自动结束并评分"
+                                PronPhase.SCORING -> "正在本地评分…"
+                                PronPhase.NO_SPEECH, PronPhase.ERROR -> errorText
+                                else -> "先听示范，再点下面「开始跟读」"
+                            },
+                            style = t.t135.copy(fontWeight = FontWeight.Bold),
+                            color = if (phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH) c.coral else c.textSecondary,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                         )
+                        if (phase == PronPhase.READY) {
+                            Text(
+                                "读完会自动结束并评分，不用手动停",
+                                style = t.t12,
+                                color = c.textQuaternary,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                            )
+                        }
+                    } else {
+                        // 2026-12-23 方案 A：结果不再另起一页，评分与小建议直接接在公共题卡下方
+                        ResultScoreBlock(r)
+                        Column(
+                            Modifier
+                                .padding(top = 9.dp)
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(c.exampleBg)
+                                .border(1.dp, c.outline, RoundedCornerShape(14.dp))
+                                .padding(horizontal = 11.dp, vertical = 9.dp),
+                        ) {
+                            Text("小建议", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.textSecondary)
+                            Text(suggestionFor(task, r), style = t.t135, color = c.textPrimary, modifier = Modifier.padding(top = 2.dp))
+                            Text("跟读只记录发音，不影响复习间隔", style = t.t12, color = c.textQuaternary, modifier = Modifier.padding(top = 2.dp))
+                        }
                     }
-                }
-            }
-
-            if (result != null) {
-                val r = result!!
-                VikiCard(modifier = Modifier.fillMaxWidth().padding(top = 9.dp), contentPaddingH = 14.dp, contentPaddingV = 11.dp) {
-                    Text("小建议", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.textSecondary)
-                    Text(suggestionFor(task, r), style = t.t135, color = c.textPrimary, modifier = Modifier.padding(top = 3.dp))
-                    Text("跟读只记录发音，不影响复习间隔", style = t.t12, color = c.textQuaternary, modifier = Modifier.padding(top = 4.dp))
                 }
             }
         }
 
-        if (result != null) {
-            // 结果页底栏与待读页同向：左次按钮「再读一遍」、右主按钮「继续」
-            val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+        // 2026-12-23 方案 A：合并单页底栏固定左「听示范」；结果态追加「再读一遍 + 继续」，三键同高
+        val r = result
+        val canDemo = phase != PronPhase.LOADING && phase != PronPhase.LISTENING && phase != PronPhase.SCORING
+        val primaryEnabled = phase != PronPhase.LOADING && phase != PronPhase.SCORING
+        val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PronDemoButton(
+                text = "听示范",
+                onClick = { playDemo(true) },
+                enabled = canDemo,
+                height = buttonHeight,
+                modifier = Modifier.weight(if (r != null) 0.9f else 0.8f),
+            )
+            if (r != null) {
                 VikiSecondaryButton(
                     text = "再读一遍",
                     onClick = {
+                        // 只退回待读态，不自动开录：孩子可以先点「听示范」再开始
+                        speaker.stop()
+                        statusText = ""
+                        errorText = ""
                         result = null
                         phase = PronPhase.READY
-                        startRecording()
                     },
                     height = buttonHeight,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(0.9f),
                 )
                 VikiPrimaryButton(
                     text = "继续",
-                    onClick = { result?.let { onFinished(it) } },
+                    onClick = {
+                        speaker.stop()
+                        onFinished(r)
+                    },
                     height = buttonHeight,
-                    modifier = Modifier.weight(1.3f),
+                    modifier = Modifier.weight(1.1f),
                 )
-            }
-        } else {
-            // 2026-12-22 方案 A：底栏固定「听示范 + 主按钮」，跳过由右上角「本次先不读」承担
-            val canDemo = phase != PronPhase.LOADING && phase != PronPhase.LISTENING && phase != PronPhase.SCORING
-            val primaryEnabled = phase != PronPhase.LOADING && phase != PronPhase.SCORING
-            val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                PronDemoButton(
-                    text = "听示范",
-                    onClick = { playDemo(true) },
-                    enabled = canDemo,
-                    height = buttonHeight,
-                    modifier = Modifier.weight(0.8f),
-                )
+            } else {
                 VikiPrimaryButton(
                     text =
                         when (phase) {
@@ -537,48 +605,13 @@ fun VikiPronScreen(
 }
 
 @Composable
-private fun ResultBody(
-    task: PronTask,
-    r: PronAttempt,
-    bitmap: ImageBitmap?,
-) {
+private fun ResultScoreBlock(r: PronAttempt) {
     val c = MaterialTheme.vikiColors
     val t = MaterialTheme.vikiType
     val score = r.score ?: 0
     val level = r.level ?: PronLevel.TRY_AGAIN
     val colors = levelColors(level, c)
-    Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (bitmap != null) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(140.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(c.exampleBg)
-                        .border(1.dp, c.outline, RoundedCornerShape(16.dp)),
-            )
-            Spacer(Modifier.height(8.dp))
-        } else {
-            Text(
-                task.targetText,
-                style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
-                color = c.textSecondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        if (task.kind == PronKind.SENTENCE) {
-            Text(task.targetText, style = t.t16.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-            if (task.sentenceCn.isNotBlank()) {
-                Text(task.sentenceCn, style = t.t12, color = c.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
-            }
-        } else {
-            Text(task.word, style = t.t24.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, modifier = Modifier.padding(top = 4.dp))
-        }
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         // 2026-12-22 方案 A：横向评分条（浅橙圆角底框 + 左分数 / 竖线 / 右等级与提示）
         val stripBg = if (c.isLight) Color(0xFFFFF4EA) else c.neutralSoft
         val stripBorder = if (c.isLight) Color(0xFFF7D8BF) else c.outline
@@ -609,7 +642,13 @@ private fun ResultBody(
                     modifier = Modifier.alignByBaseline().padding(start = 4.dp, bottom = 6.dp),
                 )
             }
-            Box(Modifier.padding(horizontal = 14.dp).width(1.dp).height(52.dp).background(stripLine))
+            Box(
+                Modifier
+                    .padding(horizontal = 14.dp)
+                    .width(1.dp)
+                    .height(52.dp)
+                    .background(stripLine),
+            )
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.Center,
@@ -633,7 +672,12 @@ private fun ResultBody(
         }
         val words = r.wordScores
         if (words.isNotEmpty()) {
-            Text("逐词评分", style = t.t12.copy(fontWeight = FontWeight.Bold), color = c.textSecondary, modifier = Modifier.padding(top = 10.dp))
+            Text(
+                "逐词评分",
+                style = t.t12.copy(fontWeight = FontWeight.Bold),
+                color = c.textSecondary,
+                modifier = Modifier.padding(top = 10.dp),
+            )
             Column(Modifier.fillMaxWidth().padding(top = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 words.chunked(3).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -650,7 +694,17 @@ private fun ResultBody(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Text(w.word, style = t.t12.copy(fontWeight = FontWeight.ExtraBold), color = c.textPrimary, maxLines = 1)
-                                Text(if (w.score <= 0) "漏读" else "${w.score}", style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = wc.first)
+                                Text(
+                                    if (w.score <=
+                                        0
+                                    ) {
+                                        "漏读"
+                                    } else {
+                                        "${w.score}"
+                                    },
+                                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                                    color = wc.first,
+                                )
                             }
                         }
                         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -700,7 +754,7 @@ private fun suggestionFor(
     if (weakest != null && weakest.score < 85) {
         val phone = weakestPhone?.takeIf { it.first == weakest.word }?.second?.ipa
         return if (!phone.isNullOrBlank()) {
-            "「${weakest.word}」读得偏弱（${weakest.score} 分），注意 ${phone} 的口型，可以再读一遍。"
+            "「${weakest.word}」读得偏弱（${weakest.score} 分），注意 $phone 的口型，可以再读一遍。"
         } else {
             "「${weakest.word}」读得偏弱（${weakest.score} 分），先听示范再跟读一遍。"
         }
@@ -748,4 +802,3 @@ private fun PronDemoButton(
         }
     }
 }
-
