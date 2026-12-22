@@ -3339,22 +3339,12 @@ internal fun QuizRunner(
                                         }
                                     } else {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            // 2026-12-14 真机：一个格子里并排两个同色黄徽标，
-                                            // 读起来像两个并列的同等标签、也占地方。
-                                            // 只把主词性做成黄徽标，剩下的词性降成灰小字跟在后面。
+                                            // 2026-12-22 用户定：同一条释义里的多个词性应统一成同款黄徽标，
+                                            // 不能第一个黄底、第二个灰字（「形容词 名词」样式不一致像坏了）。
                                             val chips = posSegments(option).mapNotNull { it.first }
-                                            if (chips.isNotEmpty()) {
-                                                VikiPosChip(chips.first())
-                                                if (chips.size > 1) {
-                                                    Spacer(Modifier.width(6.dp))
-                                                    Text(
-                                                        chips.drop(1).joinToString("、"),
-                                                        style = MaterialTheme.vikiType.t135,
-                                                        color = colors.textTertiary,
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis,
-                                                    )
-                                                }
+                                            chips.forEachIndexed { ci, chip ->
+                                                if (ci > 0) Spacer(Modifier.width(6.dp))
+                                                VikiPosChip(chip)
                                             }
                                             Spacer(Modifier.weight(1f))
                                             if (marked) {
