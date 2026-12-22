@@ -462,16 +462,30 @@ fun VikiPronScreen(
         }
 
         if (result != null) {
-            VikiPracticeActionBar(
-                primaryText = "继续",
-                onPrimary = { result?.let { onFinished(it) } },
-                secondaryText = "再读一遍",
-                onSecondary = {
-                    result = null
-                    phase = PronPhase.READY
-                    startRecording()
-                },
-            )
+            // 结果页底栏与待读页同向：左次按钮「再读一遍」、右主按钮「继续」
+            val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                VikiSecondaryButton(
+                    text = "再读一遍",
+                    onClick = {
+                        result = null
+                        phase = PronPhase.READY
+                        startRecording()
+                    },
+                    height = buttonHeight,
+                    modifier = Modifier.weight(1f),
+                )
+                VikiPrimaryButton(
+                    text = "继续",
+                    onClick = { result?.let { onFinished(it) } },
+                    height = buttonHeight,
+                    modifier = Modifier.weight(1.3f),
+                )
+            }
         } else {
             // 2026-12-22 方案 A：底栏固定「听示范 + 主按钮」，跳过由右上角「本次先不读」承担
             val canDemo = phase != PronPhase.LOADING && phase != PronPhase.LISTENING && phase != PronPhase.SCORING
