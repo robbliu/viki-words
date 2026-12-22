@@ -388,6 +388,7 @@ fun VikiStudyScreen(
     }
 
     val exitStudy = {
+        speaker.stop()
         Timber.w("VikiStudy: exitStudy(local) phase=%s index=%d/%d pool=%s", phase, index, quizPlan.size, pool)
         Timber.w(Throwable("VikiStudy exit trace"), "VikiStudy: exitStudy(local) trace")
         WordReport.tick()
@@ -427,7 +428,14 @@ fun VikiStudyScreen(
             if (phase != StudyPhase.DONE) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // 退出放顶栏左侧：设计稿是 54dp 圆形 ✕（白底细边）
-                    VikiQuitChip(onClick = { confirmExit = true }, size = 54.dp, contentDesc = "退出学习")
+                    VikiQuitChip(
+                        onClick = {
+                            speaker.stop()
+                            confirmExit = true
+                        },
+                        size = 54.dp,
+                        contentDesc = "退出学习",
+                    )
                     Spacer(Modifier.width(dims.space8))
                     VikiPillProgress(
                         progress =
@@ -478,6 +486,8 @@ fun VikiStudyScreen(
                         if (word == null) {
                             phase = StudyPhase.PREP
                         } else {
+                            // 翻到下一张词卡 / 进入检测：先掐掉上一张卡还没播完的整词-音节-回读序列
+                            DisposableEffect(word) { onDispose { speaker.stop() } }
                             LearnPanelV15(
                                 word = word,
                                 library = library,
@@ -505,6 +515,7 @@ fun VikiStudyScreen(
                                 },
                                 onNext = {
                                     WordReport.tick()
+                                    speaker.stop()
                                     if (learnIndex + 1 >= learnWords.size) {
                                         phase = StudyPhase.PREP
                                     } else {
@@ -566,7 +577,10 @@ fun VikiStudyScreen(
                                 progressLabel = null,
                                 speaker = speaker,
                                 onContinue = { inPlace = ip.copy(card = false, attempt = 1) },
-                                onQuit = { confirmExit = true },
+                                onQuit = {
+                                    speaker.stop()
+                                    confirmExit = true
+                                },
                                 showQuit = false,
                             )
                         } else if (ip != null) {
@@ -640,7 +654,10 @@ fun VikiStudyScreen(
                                         }
                                     }
                                 },
-                                onQuit = { confirmExit = true },
+                                onQuit = {
+                                    speaker.stop()
+                                    confirmExit = true
+                                },
                             )
                         } else if (lb != null && !lb.asked) {
                             VikiLookBackCard(
@@ -653,7 +670,10 @@ fun VikiStudyScreen(
                                 progressLabel = null,
                                 speaker = speaker,
                                 onContinue = { lookBack = lb.copy(asked = true) },
-                                onQuit = { confirmExit = true },
+                                onQuit = {
+                                    speaker.stop()
+                                    confirmExit = true
+                                },
                                 showQuit = false,
                             )
                         } else if (lb != null) {
@@ -689,7 +709,10 @@ fun VikiStudyScreen(
                                 },
                                 lookBackOnWrong = false,
                                 attemptKey = lb,
-                                onQuit = { confirmExit = true },
+                                onQuit = {
+                                    speaker.stop()
+                                    confirmExit = true
+                                },
                             )
                         } else if (item == null) {
                             phase = StudyPhase.DONE
@@ -820,7 +843,10 @@ fun VikiStudyScreen(
                                                 advanceWithPron(word, isLastOfWord)
                                             }
                                     },
-                                onQuit = { confirmExit = true },
+                                onQuit = {
+                                    speaker.stop()
+                                    confirmExit = true
+                                },
                             )
                         }
                     }
@@ -876,6 +902,7 @@ fun VikiStudyScreen(
     LaunchedEffect(backRequest) {
         if (backRequest != seenBack) {
             seenBack = backRequest
+            speaker.stop()
             confirmExit = true
         }
     }

@@ -224,7 +224,10 @@ fun VikiPronScreen(
     DisposableEffect(task) {
         // 切到下一题/离开本页时，上一题还没播完的示范音要立刻中断
         speaker.stop()
-        onDispose { VikiPronEngine.clearListener(listener) }
+        onDispose {
+            speaker.stop()
+            VikiPronEngine.clearListener(listener)
+        }
     }
 
     val permissionLauncher =
@@ -239,6 +242,8 @@ fun VikiPronScreen(
         }
 
     fun startRecording() {
+        // 开录前掐掉示范音/旧语音，免得麦克风把 App 自己的朗读录进去
+        speaker.stop()
         sessionToken++
         errorText = ""
         result = null

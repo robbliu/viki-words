@@ -24,7 +24,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.preference.PreferenceManager
 import org.json.JSONObject
+import java.util.Collections
 import java.util.Locale
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicLong
 
 private const val SOUND_KEY = "viki_sound_enabled"
 private const val ACCENT_KEY = "viki_voice_accent"
@@ -149,6 +152,16 @@ class VikiSpeaker(
     private val appContext = context.applicationContext
     private var tts: TextToSpeech? = null
     private var ready = false
+    private var closed = false
+
+    /**
+     * 每次「开口 / 停播」都换一代。所有延迟回调、合成完成回调、播放器 completion 都带代次回来，
+     * 代次不是当前代就直接丢弃——切页后旧题的整词/音节连播不能再接着响。
+     */
+    private val generationSeq = AtomicLong(0L)
+
+    @Volatile
+    private var generation = 0L
 
     /** 绑定时挑中的英文 locale：中文读完后要把引擎语言切回来 */
     private var enLocale: Locale? = null
@@ -156,6 +169,7 @@ class VikiSpeaker(
 
     /** 音节序列念完后要回读的词 */
     private var seqReplayWord: String? = null
+    private var seqUtterance: String? = null
     private var engineIndex = -1
 
     /** 内置引擎当前正在播的那段 PCM（换句/停播时先 release，避免和 MediaPlayer 叠音） */
@@ -168,10 +182,29 @@ class VikiSpeaker(
     private val kokoroCache = object : LruCache<String, FloatArray>(12) {}
 
     init {
+        liveSpeakers.add(this)
         bind(0)
         // 空闲时预热内置引擎：首次要解压模型（约 165MB）并建会话，别把这份等待留给第一次点喇叭
         VikiKokoro.worker.execute { VikiKokoro.prepare(appContext) }
     }
+
+    private companion object {
+        /** 还在用的 VikiSpeaker。学习页、跟读页各 new 一个，所以「开口」必须在全局层面互相礼让 */
+        val liveSpeakers = CopyOnWriteArrayList<VikiSpeaker>()
+        val audioLock = Any()
+    }
+
+    /**
+     * 开始一段新朗读：先让其它 VikiSpeaker（别的页面/跟读页自己的 speaker）和本实例的旧声音全部静音。
+     * 必须在主线程调用（现有调用方都在 Compose 点击/Effect 里）。
+     */
+    private fun beginPlayback(): Long =
+        synchronized(audioLock) {
+            val gen = nextGeneration()
+            liveSpeakers.forEach { if (it !== this) it.stopLocal() }
+            stopLocalChannels()
+            gen
+        }
 
     @Suppress("DEPRECATION")
     private fun bind(index: Int) {
@@ -183,6 +216,7 @@ class VikiSpeaker(
             TextToSpeech(
                 appContext,
                 OnInitListener { status ->
+                    if (closed) return@OnInitListener
                     if (status != TextToSpeech.SUCCESS) {
                         Log.w(TAG, "init failed status=$status engine=${engine ?: "default"}")
                         nextEngine()
@@ -209,17 +243,27 @@ class VikiSpeaker(
 
                                     @Deprecated("Deprecated in Java")
                                     override fun onDone(utteranceId: String?) {
-                                        if (utteranceId != SEQ_UTTERANCE) return
+                                        if (utteranceId == null || utteranceId != seqUtterance) return
                                         val word = seqReplayWord ?: return
                                         seqReplayWord = null
+                                        seqUtterance = null
+                                        val gen = generation
                                         Log.i(TAG, "syllable seq done, replay '$word'")
                                         // 音节念完再回读一遍整词（用内置音频，没音频走 TTS）；先留一口气
-                                        mainHandler.postDelayed({ speak(word, force = true) }, SEQUENCE_GAP_MS)
+                                        mainHandler.postDelayed(
+                                            {
+                                                if (gen == generation) speak(word, force = true)
+                                            },
+                                            SEQUENCE_GAP_MS,
+                                        )
                                     }
 
                                     @Deprecated("Deprecated in Java")
                                     override fun onError(utteranceId: String?) {
-                                        seqReplayWord = null
+                                        if (utteranceId == seqUtterance) {
+                                            seqReplayWord = null
+                                            seqUtterance = null
+                                        }
                                     }
                                 }
                             val m =
@@ -249,6 +293,7 @@ class VikiSpeaker(
     }
 
     private fun nextEngine() {
+        if (closed) return
         ready = false
         runCatching { tts?.shutdown() }
         tts = null
@@ -270,18 +315,17 @@ class VikiSpeaker(
         force: Boolean = false,
         baseRate: Float = 1.0f,
     ) {
-        if (text.isBlank()) return
+        if (text.isBlank() || closed) return
         if (!force && !autoSoundEnabled()) {
             Log.i(TAG, "auto sound off, skip '$text'")
             return
         }
-        stop()
+        val gen = beginPlayback()
         // 汉字走中文引擎：内置神经音频只有英文，拿去念中文只会读成拼音腔
         if (isCjkText(text)) {
-            speakZh(text, force, baseRate)
+            speakZhInternal(text, force, baseRate, gen)
             return
         }
-        stopKokoro()
         val effective = effectiveRate(baseRate)
         // 先播内置音频（统一神经音色、不依赖机型 TTS 引擎），没有再退回 TTS
         if (playBundled(text, accent(), effective)) return
@@ -299,8 +343,8 @@ class VikiSpeaker(
             if (want != null && engine.language != want) engine.language = want
         }
         runCatching { engine.setSpeechRate(effective) }
-        val result = engine.speak(say, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
-        Log.i(TAG, "speak '$say' result=$result rate=$effective")
+        val result = engine.speak(say, TextToSpeech.QUEUE_FLUSH, null, "viki-${gen}-${text.hashCode()}")
+        Log.i(TAG, "speak '$say' result=$result rate=$effective gen=$gen")
     }
 
     /**
@@ -315,13 +359,21 @@ class VikiSpeaker(
         force: Boolean = true,
     ) {
         val key = letter.trim().lowercase()
-        if (key.isEmpty()) return
+        if (key.isEmpty() || closed) return
         if (!force && !autoSoundEnabled()) return
         val pool = letterPool
         val id = letterIds[key]
         if (pool != null && id != null && id > 0) {
-            pool.play(id, 1f, 1f, 1, 0, 1f)
-            Log.i(TAG, "letter '$key' pooled")
+            // 打字时字母可以连着叠，但上一页残留的整词/整句朗读必须先掐掉；
+            // 其它页面自己的 speaker 也要一起静音（新开口礼让）
+            synchronized(audioLock) {
+                liveSpeakers.forEach { if (it !== this) it.stopLocal() }
+                stopLocalSpeechOnly()
+                generationSeq.incrementAndGet().also { generation = it }
+            }
+            val streamId = pool.play(id, 1f, 1f, 1, 0, 1f)
+            if (streamId > 0) activeLetterStreams.add(streamId)
+            Log.i(TAG, "letter '$key' pooled stream=$streamId")
             return
         }
         speak(key, force = true)
@@ -350,6 +402,7 @@ class VikiSpeaker(
                 }
             }
             letterIds = ids
+            letterPoolRef = pool
             Log.i(TAG, "letter pool loaded ${ids.size}/26")
             pool
         }.getOrElse {
@@ -359,6 +412,19 @@ class VikiSpeaker(
     }
 
     private var letterIds: Map<String, Int> = emptyMap()
+    private var letterPoolRef: SoundPool? = null
+    private val activeLetterStreams: MutableSet<Int> = Collections.synchronizedSet(mutableSetOf())
+
+    /** 停掉 SoundPool 里还在响的字母念名；没有建过池子就不碰，避免停播时反把池子初始化出来 */
+    private fun stopLetterStreams() {
+        val pool = letterPoolRef
+        if (pool != null) {
+            synchronized(activeLetterStreams) {
+                activeLetterStreams.forEach { streamId -> runCatching { pool.stop(streamId) } }
+                activeLetterStreams.clear()
+            }
+        }
+    }
 
     /**
      * 读中文（释义 / 中文选项 / 中文题面）。
@@ -372,12 +438,21 @@ class VikiSpeaker(
         force: Boolean = false,
         baseRate: Float = 1.0f,
     ) {
-        if (text.isBlank()) return
+        if (text.isBlank() || closed) return
         if (!force && !autoSoundEnabled()) {
             Log.i(TAG, "auto sound off, skip zh '$text'")
             return
         }
-        stopKokoro()
+        speakZhInternal(text, force, baseRate, beginPlayback())
+    }
+
+    @Suppress("DEPRECATION")
+    private fun speakZhInternal(
+        text: String,
+        force: Boolean,
+        baseRate: Float,
+        gen: Long,
+    ) {
         val engine = tts
         if (engine == null || !ready) {
             pending = Triple(text, force, baseRate)
@@ -406,7 +481,7 @@ class VikiSpeaker(
                 .ifEmpty { listOf(text.trim()) }
         clauses.forEachIndexed { i, c ->
             val queue = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            val result = engine.speak(c, queue, null, "viki-zh-${c.hashCode()}")
+            val result = engine.speak(c, queue, null, "viki-zh-$gen-${c.hashCode()}")
             Log.i(TAG, "speak zh [$i/${clauses.size}] '$c' result=$result locale=$zh")
         }
     }
@@ -417,11 +492,11 @@ class VikiSpeaker(
      * 引擎初始化失败 / 合成失败时回退系统 TTS。
      */
     fun speakSentence(text: String) {
-        if (text.isBlank()) return
-        stop()
+        if (text.isBlank() || closed) return
+        val gen = beginPlayback()
         val say = sentenceSpeechText(text)
         val speed = effectiveRate(SENTENCE_BASE_RATE)
-        if (speakByKokoro(say, speed)) return
+        if (speakByKokoro(say, speed, gen)) return
         speak(say, force = true, baseRate = SENTENCE_BASE_RATE)
     }
 
@@ -449,6 +524,7 @@ class VikiSpeaker(
     private fun speakByKokoro(
         text: String,
         speed: Float,
+        gen: Long,
     ): Boolean {
         if (VikiKokoro.isBroken()) return false
         // 首次进 App 时引擎还在解压/加载（165MB，几秒级）。以前这里直接降级成系统 TTS，
@@ -458,7 +534,7 @@ class VikiSpeaker(
         if (needWait) VikiKokoro.worker.execute { VikiKokoro.prepare(appContext) }
         val sid = kokoroSid(accent())
         val key = "$sid|${(speed * 100).toInt()}|$text"
-        // 连点几个喇叭时，合成是排队的；合成回来的旧请求不该再抢着播
+        // 连点几个喇叭 / 切页时，合成是排队的；合成回来的旧请求不该再抢着播
         val seq = ++kokoroSeq
         VikiKokoro.worker.execute {
             if (needWait) {
@@ -473,14 +549,14 @@ class VikiSpeaker(
                     ?: VikiKokoro.synthesize(appContext, text, sid, speed)?.also { kokoroCache.put(key, it) }
             if (samples != null && samples.isNotEmpty()) dumpDebugWav(samples, text)
             mainHandler.post {
-                if (seq != kokoroSeq) {
-                    Log.i(TAG, "stale kokoro result dropped '${text.take(24)}'")
+                if (closed || seq != kokoroSeq || gen != generation) {
+                    Log.i(TAG, "stale kokoro result dropped '${text.take(24)}' gen=$gen cur=$generation")
                     return@post
                 }
                 if (samples != null && samples.isNotEmpty()) {
                     stopKokoro()
                     kokoroTrack = VikiKokoro.play(samples)
-                    Log.i(TAG, "sentence via kokoro '${text.take(24)}' speed=$speed sid=$sid")
+                    Log.i(TAG, "sentence via kokoro '${text.take(24)}' speed=$speed sid=$sid gen=$gen")
                 } else {
                     Log.w(TAG, "kokoro unavailable, fallback tts '${text.take(24)}'")
                     speak(text, force = true, baseRate = SENTENCE_BASE_RATE)
@@ -539,7 +615,9 @@ class VikiSpeaker(
         val track = kokoroTrack ?: return
         kokoroTrack = null
         runCatching {
-            if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+            runCatching { track.pause() }
+            runCatching { track.flush() }
+            runCatching { track.stop() }
             track.release()
         }
     }
@@ -551,8 +629,9 @@ class VikiSpeaker(
     private fun playRepeated(
         word: String,
         times: Int,
+        gen: Long = generation,
     ) {
-        if (times <= 0) return
+        if (times <= 0 || gen != generation) return
         // 先标记为「不自动」，免得整词播放被当成一次新的自动朗读再触发别的逻辑
         val r = rate()
         val ok =
@@ -560,10 +639,10 @@ class VikiSpeaker(
                 word,
                 accent(),
                 r,
-                onDone = { playRepeated(word, times - 1) },
+                onDone = { if (gen == generation) playRepeated(word, times - 1, gen) },
             )
         if (ok) {
-            Log.i(TAG, "repeat '$word' ${times}x")
+            Log.i(TAG, "repeat '$word' ${times}x gen=$gen")
             return
         }
         val engine = tts
@@ -573,7 +652,7 @@ class VikiSpeaker(
         }
         runCatching { engine.setSpeechRate(r) }
         val line = List(times) { speechText(word) }.joinToString(", ")
-        engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, "viki-repeat")
+        engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, "viki-repeat-$gen")
         Log.i(TAG, "repeat via tts '$line' x$r")
     }
 
@@ -587,11 +666,11 @@ class VikiSpeaker(
         syllable: String,
         force: Boolean = false,
     ) {
+        if (word.isBlank() || closed) return
         if (!force && !autoSoundEnabled()) {
             Log.i(TAG, "auto sound off, skip seq '$word'")
             return
         }
-        stop()
         // 短语/句子（含空格或连字符等非字母符号）只读整条，不切音节：
         // 否则像 "I'm hungry" 会被拆成 "I'm hun" / "gry"，TTS 把非词片段按字母念出来。
         val isSingleWord =
@@ -601,44 +680,56 @@ class VikiSpeaker(
             speak(word, force)
             return
         }
+        val gen = beginPlayback()
         val chunks = splitSyllableChunks(word, syllable)
         if (chunks.size < 2) {
             // 没有音节可拆：单个单词读三遍补上跟读节奏
-            playRepeated(word, 3)
+            playRepeated(word, 3, gen)
             return
         }
         val r = rate()
         val sayChunks = {
-            // 优先：音节片段也有内置神经音色音频，逐块串起来播，末尾回读整词
-            if (playSyllableChain(word, chunks, 0, r) {
-                    // 音节念完先留一口气，再回读整词
-                    mainHandler.postDelayed({ speak(word, force = true) }, SEQUENCE_GAP_MS)
-                }
-            ) {
-                Log.i(TAG, "say syllables bundled '${chunks.joinToString("-")}' x$r")
+            if (gen != generation) {
+                Unit
             } else {
-                val engine = tts
-                if (engine == null || !ready) {
-                    speak(word, force)
+                // 优先：音节片段也有内置神经音色音频，逐块串起来播，末尾回读整词
+                if (playSyllableChain(word, chunks, 0, r, gen) {
+                        if (gen == generation) {
+                            // 音节念完先留一口气，再回读整词
+                            mainHandler.postDelayed(
+                                { if (gen == generation) speak(word, force = true) },
+                                SEQUENCE_GAP_MS,
+                            )
+                        }
+                    }
+                ) {
+                    Log.i(TAG, "say syllables bundled '${chunks.joinToString("-")}' x$r gen=$gen")
                 } else {
-                    seqReplayWord = word
-                    runCatching { engine.setSpeechRate(r) }
-                    // 音节之间用逗号制造停顿，连读成一句，避免逐块排队抖动
-                    val line = chunks.joinToString(", ")
-                    val result = engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, SEQ_UTTERANCE)
-                    Log.i(TAG, "say syllables tts '$line' result=$result x$r")
-                    if (result != TextToSpeech.SUCCESS) {
-                        seqReplayWord = null
-                        speak(word, force = true)
+                    val engine = tts
+                    if (engine == null || !ready) {
+                        if (gen == generation) speak(word, force)
+                    } else {
+                        seqReplayWord = word
+                        seqUtterance = "$SEQ_UTTERANCE-$gen"
+                        runCatching { engine.setSpeechRate(r) }
+                        // 音节之间用逗号制造停顿，连读成一句，避免逐块排队抖动
+                        val line = chunks.joinToString(", ")
+                        val result = engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, seqUtterance)
+                        Log.i(TAG, "say syllables tts '$line' result=$result x$r gen=$gen")
+                        if (result != TextToSpeech.SUCCESS) {
+                            seqReplayWord = null
+                            seqUtterance = null
+                            speak(word, force = true)
+                        }
                     }
                 }
+                Unit
             }
-            Unit
         }
         // 有内置音频先播整词，音频播完接音节；没有就直接音节→回读整词
         // 整词播的这 1 秒里顺手把前两块音节 prepare 好，音节序列起播不用再等解码
         prewarmChunks(word, chunks, r)
-        if (!playBundledByDuration(word, accent(), r, sayChunks)) {
+        if (!playBundledByDuration(word, accent(), r, gen, sayChunks)) {
             sayChunks()
         }
     }
@@ -651,8 +742,10 @@ class VikiSpeaker(
         text: String,
         accent: String,
         rate: Float,
+        gen: Long,
         onDone: () -> Unit,
     ): Boolean {
+        if (gen != generation) return true
         val pair =
             bundled[text]
                 ?: bundled.entries
@@ -670,9 +763,15 @@ class VikiSpeaker(
         val duration = mp?.duration?.takeIf { it > 0 }
         if (duration != null) {
             // 整词播完留 SEQUENCE_GAP_MS 再接音节（2026-12-10 用户要求三遍之间留气口）
-            mainHandler.postDelayed(onDone, duration.toLong() + SEQUENCE_GAP_MS)
+            mainHandler.postDelayed(
+                { if (gen == generation) onDone() },
+                duration.toLong() + SEQUENCE_GAP_MS,
+            )
         } else {
-            mp?.setOnCompletionListener { onDone() }
+            mp?.setOnCompletionListener { done ->
+                done.setOnCompletionListener(null)
+                if (gen == generation) onDone()
+            }
         }
         return true
     }
@@ -772,9 +871,9 @@ class VikiSpeaker(
         index: Int = -1,
         force: Boolean = true,
     ) {
-        if (chunk.isBlank()) return
+        if (chunk.isBlank() || closed) return
         if (!force && !autoSoundEnabled()) return
-        stop()
+        val gen = beginPlayback()
         // 优先「这个词的第 i 段」，保证和整词同一读音；旧的片段表只当兜底
         val path =
             word?.let { syllablePathsOf(it)?.getOrNull(index) }
@@ -787,7 +886,7 @@ class VikiSpeaker(
             return
         }
         runCatching { engine.setSpeechRate(rate()) }
-        val result = engine.speak(chunk, TextToSpeech.QUEUE_FLUSH, null, "viki-syl-${chunk.hashCode()}")
+        val result = engine.speak(chunk, TextToSpeech.QUEUE_FLUSH, null, "viki-syl-$gen-${chunk.hashCode()}")
         Log.i(TAG, "speak syllable '$chunk' result=$result")
     }
 
@@ -800,27 +899,31 @@ class VikiSpeaker(
         chunks: List<String>,
         index: Int,
         rate: Float,
+        gen: Long,
         onDone: () -> Unit,
     ): Boolean {
+        if (gen != generation) return true
         // 优先按「词 + 序号」取这批音节音频；缺了再退回旧的片段表
         val paths =
             syllablePathsOf(word)
                 ?: chunks.map { bundledSyllables[it.lowercase(Locale.US)] ?: return false }
-        return playChain(paths, 0, rate, onDone) { idx -> "syl:$word#$idx" }
+        return playChain(paths, 0, rate, gen, onDone) { idx -> "syl:$word#$idx" }
     }
 
     private fun playChain(
         paths: List<String>,
         index: Int,
         rate: Float,
+        gen: Long,
         onDone: () -> Unit,
         label: (Int) -> String,
     ): Boolean {
+        if (gen != generation) return true
         if (index >= paths.size) {
             onDone()
             return true
         }
-        return playSequential(paths, index, 0, rate, onDone, label)
+        return playSequential(paths, index, 0, rate, gen, onDone, label)
     }
 
     /** 双缓冲播放器：音节连播时轮换两台，当前块还在响就把下一块 prepare 好，省掉块间的解码准备空档 */
@@ -857,9 +960,11 @@ class VikiSpeaker(
         index: Int,
         slot: Int,
         rate: Float,
+        gen: Long,
         onDone: () -> Unit,
         label: (Int) -> String,
     ): Boolean {
+        if (gen != generation) return true
         if (index >= paths.size) {
             onDone()
             return true
@@ -868,15 +973,16 @@ class VikiSpeaker(
         // 趁这一块还在响，先把下一块准备好
         if (index + 1 < paths.size) slotPrepare(1 - slot, paths[index + 1], rate)
         mp.start()
-        Log.i(TAG, "play bundled '${label(index)}' <- ${paths[index]} x$rate")
+        Log.i(TAG, "play bundled '${label(index)}' <- ${paths[index]} x$rate gen=$gen")
         // 按音频时长自己排下一块：等系统 completion 回调会多出 0.6s 左右的空档
         val duration = mp.duration.takeIf { it > 0 }
         if (duration != null) {
             mainHandler.postDelayed(
                 {
+                    if (gen != generation) return@postDelayed
                     if (index + 1 >= paths.size) {
                         onDone()
-                    } else if (!playSequential(paths, index + 1, 1 - slot, rate, onDone, label)) {
+                    } else if (!playSequential(paths, index + 1, 1 - slot, rate, gen, onDone, label)) {
                         onDone()
                     }
                 },
@@ -887,12 +993,15 @@ class VikiSpeaker(
         // 少数机型拿不到时长：退回「播完回调」的串法
         mp.setOnCompletionListener { done ->
             done.setOnCompletionListener(null)
+            if (gen != generation) return@setOnCompletionListener
             if (index + 1 >= paths.size) {
                 onDone()
             } else {
                 mainHandler.postDelayed(
                     {
-                        if (!playSequential(paths, index + 1, 1 - slot, rate, onDone, label)) onDone()
+                        if (gen == generation) {
+                            if (!playSequential(paths, index + 1, 1 - slot, rate, gen, onDone, label)) onDone()
+                        }
                     },
                     SYLLABLE_GAP_MS,
                 )
@@ -956,6 +1065,7 @@ class VikiSpeaker(
         rate: Float,
         onDone: (() -> Unit)? = null,
     ): Boolean {
+        val gen = generation
         val reuse =
             runCatching {
                 val mp = player ?: MediaPlayer().also { player = it }
@@ -964,14 +1074,14 @@ class VikiSpeaker(
                 fd.use { mp.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
                 mp.setOnCompletionListener { done ->
                     if (player === done) done.setOnCompletionListener(null)
-                    onDone?.invoke()
+                    if (gen == generation) onDone?.invoke()
                 }
                 mp.prepare()
                 mp.applyRate(rate)
                 mp.start()
             }.isSuccess
         if (reuse) {
-            Log.i(TAG, "play bundled '$label' <- $path x$rate")
+            Log.i(TAG, "play bundled '$label' <- $path x$rate gen=$gen")
             return true
         }
         // 复用失败（个别机型 reset 后 setDataSource 会报错）：退回「每次新建」
@@ -983,13 +1093,13 @@ class VikiSpeaker(
                     fd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
                     setOnCompletionListener { done ->
                         if (player === done) player = null
-                        onDone?.invoke()
+                        if (gen == generation) onDone?.invoke()
                     }
                     prepare()
                     applyRate(rate)
                     start()
                 }
-            Log.i(TAG, "play bundled '$label' <- $path x$rate (fresh player)")
+            Log.i(TAG, "play bundled '$label' <- $path x$rate (fresh player) gen=$gen")
             true
         }.getOrElse {
             Log.w(TAG, "bundled play failed '$label': ${it.message}, fallback TTS")
@@ -1023,30 +1133,77 @@ class VikiSpeaker(
     /** 设置页播放速度 × 基准倍速；下限留 0.3，避免 0.5 × 0.9 调得几乎听不清。 */
     private fun effectiveRate(baseRate: Float): Float = (rate() * baseRate).coerceIn(0.3f, 1.6f)
 
-    /** 立刻中断当前所有朗读：TTS、内置 PCM、整词/音节 MediaPlayer，以及排队中的回调和待播请求 */
-    fun stop() {
+    /** 停掉本实例的朗读通道，但保留 SoundPool 里正在响的字母（打字连按字母时用） */
+    private fun stopLocalSpeechOnly() {
         kokoroSeq++
         mainHandler.removeCallbacksAndMessages(null)
         seqReplayWord = null
+        seqUtterance = null
         pending = null
         stopKokoro()
         runCatching { tts?.stop() }
-        runCatching { player?.let { if (it.isPlaying) it.stop() } }
-        slotPlayers.forEach { mp -> runCatching { if (mp?.isPlaying == true) mp.stop() } }
+        runCatching {
+            player?.let { mp ->
+                runCatching { mp.setOnCompletionListener(null) }
+                runCatching { mp.stop() }
+            }
+        }
+        slotPlayers.forEachIndexed { i, mp ->
+            runCatching {
+                mp?.setOnCompletionListener(null)
+                mp?.stop()
+            }
+            slotPath[i] = null
+        }
+    }
+
+    /** 停掉本实例的所有声音（含字母音） */
+    private fun stopLocalChannels() {
+        stopLocalSpeechOnly()
+        stopLetterStreams()
+    }
+
+    private fun nextGeneration(): Long = generationSeq.incrementAndGet().also { generation = it }
+
+    /** 停掉本实例所有声音并把代次推进：旧回调（延迟/合成/completion）全部作废 */
+    private fun stopLocal() {
+        synchronized(audioLock) {
+            nextGeneration()
+            stopLocalChannels()
+        }
+    }
+
+    /**
+     * 立刻中断当前所有朗读：TTS、内置 PCM、整词/音节 MediaPlayer、字母 SoundPool，
+     * 以及排队中的回调和待播请求。只停本实例；新页面自己的 speaker 开口时会通过 [beginPlayback] 停掉别的实例。
+     */
+    fun stop() {
+        if (closed) return
+        stopLocal()
     }
 
     fun shutdown() {
+        closed = true
+        liveSpeakers.remove(this)
+        stopLocal()
         ready = false
-        stop()
         runCatching { tts?.shutdown() }
         tts = null
-        runCatching { player?.release() }
+        runCatching {
+            player?.setOnCompletionListener(null)
+            player?.release()
+        }
         player = null
         slotPlayers.forEachIndexed { i, mp ->
             runCatching { mp?.release() }
             slotPlayers[i] = null
             slotPath[i] = null
         }
+        letterPoolRef?.let { pool ->
+            stopLetterStreams()
+            runCatching { pool.release() }
+        }
+        letterPoolRef = null
     }
 }
 

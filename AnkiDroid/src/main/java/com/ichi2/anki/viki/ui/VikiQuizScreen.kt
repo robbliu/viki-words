@@ -657,6 +657,8 @@ internal fun VikiLookBackCard(
     val dims = MaterialTheme.vikiDimens
     val ctx = LocalContext.current
     LaunchedEffect(word) { speaker.speak(word) }
+    // 看完了去重考 / 退出回炉卡：先掐掉还没播完的整词和例句
+    DisposableEffect(word) { onDispose { speaker.stop() } }
     Column(
         modifier =
             Modifier
@@ -1364,6 +1366,9 @@ fun VikiQuizScreen(
         }
     val pool = remember(basePool, placement, library) { library?.filterByPlacement(basePool, placement) ?: basePool }
     val speaker = rememberVikiSpeaker()
+    LaunchedEffect(confirmQuit) {
+        if (confirmQuit) speaker.stop()
+    }
 
     LaunchedEffect(Unit) {
         if (syllables.isEmpty()) syllables = loadSyllables()
@@ -1568,6 +1573,7 @@ fun VikiQuizScreen(
 
     /** 进入下一题（回炉、正常答完都走这里，避免两处各写一遍边界判断） */
     fun advance() {
+        speaker.stop()
         if (index + 1 >= questions.size) {
             finished = true
             // 做完就结账（exit_reason=normal），结果页停留不计入时长
@@ -1583,6 +1589,7 @@ fun VikiQuizScreen(
      * 只对「先看到选型页再开始」的入口给这一档；错题本「拼一拼」直接带题型进来的不再往回弹。
      */
     fun backToChooser() {
+        speaker.stop()
         WordReport.end(ctx, "back")
         confirmQuit = false
         lookBack = null
@@ -1670,7 +1677,10 @@ fun VikiQuizScreen(
                         progressLabel = "第 ${lb.index + 1} / ${lb.total} 题 · 答错回炉",
                         speaker = speaker,
                         onContinue = { lookBack = lb.copy(asked = true) },
-                        onQuit = { confirmQuit = true },
+                        onQuit = {
+                            speaker.stop()
+                            confirmQuit = true
+                        },
                     )
                 lb != null ->
                     // 回炉重考：换了一档更容易的题，答对答错都收工，回到原来的进度
@@ -1684,7 +1694,10 @@ fun VikiQuizScreen(
                             lookBack = null
                             advance()
                         },
-                        onQuit = { confirmQuit = true },
+                        onQuit = {
+                            speaker.stop()
+                            confirmQuit = true
+                        },
                         lookBackOnWrong = false,
                         attemptKey = lb,
                     )
@@ -1770,7 +1783,10 @@ fun VikiQuizScreen(
                                 showTopBar = true,
                                 progressIndex = index + 1,
                                 progressTotal = questions.size,
-                                onExit = { confirmQuit = true },
+                                onExit = {
+                                    speaker.stop()
+                                    confirmQuit = true
+                                },
                                 onFinished = { attempt ->
                                     pronRecords = pronRecords.filter { it.taskKey != attempt.taskKey } + attempt
                                     advance()
@@ -1864,7 +1880,10 @@ fun VikiQuizScreen(
                                 advance()
                             }
                         },
-                        onQuit = { confirmQuit = true },
+                        onQuit = {
+                            speaker.stop()
+                            confirmQuit = true
+                        },
                     )
                     }
                 }
@@ -2794,6 +2813,11 @@ internal fun QuizRunner(
         // 进入下一题先掐掉上一题残留的朗读（自动音效关着时也能停）
         speaker.stop()
         autoText?.takeIf { it.isNotBlank() }?.let { speaker.speak(it) }
+    }
+    // 本题离开组合（下一题 / 回炉卡 / 跟读页 / 结算页 / 退出）时，立刻停掉本题还没播完的语音。
+    // 新题自己的 LaunchedEffect 会重新开口；不同页面各自的 VikiSpeaker 也会在 [VikiSpeaker] 里全局礼让。
+    DisposableEffect(attemptKey) {
+        onDispose { speaker.stop() }
     }
 
     // 看图选词：只解一次图，失败保持空图不崩溃
