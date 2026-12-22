@@ -522,8 +522,8 @@
             "跳",
             "跃"
           ],
-          "example_en": "The rabbit can jump.\nI can jump high.\nThe frog can jump.",
-          "example_cn": "兔子会跳。\n我能跳得很高。\n青蛙会跳。",
+          "example_en": "The rabbit can jump.\nI can jump high.\nThe rabbit can jump.",
+          "example_cn": "兔子会跳。\n我能跳得很高。\n兔子会跳。",
           "syllable": "jump",
           "unit": 1,
           "ipa_source": "youdao",
