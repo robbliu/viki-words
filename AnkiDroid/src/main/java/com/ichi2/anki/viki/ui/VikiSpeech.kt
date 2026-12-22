@@ -592,14 +592,19 @@ class VikiSpeaker(
             return
         }
         stop()
+        // 短语/句子（含空格或连字符等非字母符号）只读整条，不切音节：
+        // 否则像 "I'm hungry" 会被拆成 "I'm hun" / "gry"，TTS 把非词片段按字母念出来。
+        val isSingleWord =
+            word.isNotBlank() &&
+                word.all { it.isLetter() || it == '\'' || it == '’' }
+        if (!isSingleWord) {
+            speak(word, force)
+            return
+        }
         val chunks = splitSyllableChunks(word, syllable)
         if (chunks.size < 2) {
-            // 没有音节可拆：单个单词读三遍补上跟读节奏；短语/句子（含空格或符号）只读一遍
-            if (word.all { it.isLetter() }) {
-                playRepeated(word, 3)
-            } else {
-                speak(word, force)
-            }
+            // 没有音节可拆：单个单词读三遍补上跟读节奏
+            playRepeated(word, 3)
             return
         }
         val r = rate()

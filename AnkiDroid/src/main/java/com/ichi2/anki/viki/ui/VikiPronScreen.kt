@@ -403,15 +403,16 @@ fun VikiPronScreen(
                             Text(task.ipa, style = t.t135, color = c.textSecondary, modifier = Modifier.padding(top = 2.dp))
                         }
                         val chunks = splitSyllableChunks(task.word, task.syllable)
-                        if (chunks.size >= 2) {
+                        val hasChunkAudio = chunks.size >= 2 && speaker.syllableCount(task.word) == chunks.size
+                        if (hasChunkAudio) {
                             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                                chunks.forEach { ch ->
+                                chunks.forEachIndexed { idx, ch ->
                                     Box(
                                         Modifier
                                             .clip(RoundedCornerShape(9.dp))
                                             .background(c.yellowBg)
                                             .border(1.dp, c.yellowBorder, RoundedCornerShape(9.dp))
-                                            .clickable { speaker.speakSyllable(ch) }
+                                            .clickable { speaker.speakSyllable(ch, task.word, idx) }
                                             .padding(horizontal = 10.dp, vertical = 4.dp),
                                     ) { Text(ch, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = c.yellow) }
                                 }
