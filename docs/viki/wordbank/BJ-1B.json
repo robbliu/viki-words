@@ -552,8 +552,8 @@
           "cn": [
             "游泳"
           ],
-          "example_en": "I can swim in the river.\nThe fish can swim.\nWe swim in summer.",
-          "example_cn": "我会在河里游泳。\n鱼会游泳。\n我们在夏天游泳。",
+          "example_en": "I can swim in the river.\nThe duck can swim.\nWe swim in summer.",
+          "example_cn": "我会在河里游泳。\n鸭子会游泳。\n我们在夏天游泳。",
           "syllable": "swim",
           "unit": 1,
           "ipa_source": "youdao",
