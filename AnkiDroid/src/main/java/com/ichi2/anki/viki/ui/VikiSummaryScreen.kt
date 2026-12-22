@@ -318,28 +318,12 @@ fun VikiSummaryScreen(
                     ) { Text(data.pill, style = t.t12, color = c.textSecondary) }
                 }
 
-                // 插画：一颗星 + 一圈浅底，复用现有视觉语言，不新造图形资产
-                Box(
-                    modifier =
-                        Modifier
-                            .padding(top = 10.dp)
-                            .fillMaxWidth(),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .size(76.dp)
-                                .clip(CircleShape)
-                                .background(c.exampleBg),
-                    ) { Text("★", style = t.t40, color = c.primary) }
-                }
+                // 2026-12-22 用户要求：去掉标题上方的大星星插画，给首屏腾出高度露出今日进度卡
                 Text(
                     data.title,
                     style = t.t30,
                     color = c.textPrimary,
-                    modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
+                    modifier = Modifier.padding(top = 18.dp).fillMaxWidth(),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 )
 
