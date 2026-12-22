@@ -403,13 +403,14 @@ internal fun buildQuestions(
             }
             else -> {
                 // 干扰项：同册同词性优先 → 同册 → 同词性 → 全池 → 全库
-                val sameBook = pool.filter { it.word != w.word && it.cn != w.cn && it.bookCode == w.bookCode }
+                // 单复数变体（noodle/noodles）与同中文义的词不能互为干扰项，否则看中文/看图都分不出答案。
+                val sameBook = pool.filter { !isSameAnswer(w, it) && it.bookCode == w.bookCode }
                 val candidates =
                     sameBook.filter { it.pos == w.pos }.ifEmpty {
                         sameBook.ifEmpty {
                             pool
-                                .filter { it.word != w.word && it.cn != w.cn && it.pos == w.pos }
-                                .ifEmpty { pool.filter { it.word != w.word && it.cn != w.cn } }
+                                .filter { !isSameAnswer(w, it) && it.pos == w.pos }
+                                .ifEmpty { pool.filter { !isSameAnswer(w, it) } }
                         }
                     }
                 val want = (options - 1).coerceAtLeast(2)
@@ -422,7 +423,7 @@ internal fun buildQuestions(
                             // 全量 meaningZh 解析一遍，主线程上要好几秒（点开始小测直接 ANR）
                             val extra =
                                 fallbackPool
-                                    .filter { it.word != w.word && it.cn != w.cn }
+                                    .filter { !isSameAnswer(w, it) }
                                     .shuffled()
                                     .asSequence()
                                     .map { meaningZh(it.pos, it.cn) }
@@ -901,6 +902,55 @@ private fun tooCloseToTarget(
     return a == b && a.length >= 4
 }
 
+private val cnParenthetical = Regex("[（(][^）)]*[）)]")
+private val cnSenseSplit = Regex("[\\n；;，,、/]+")
+private val cnPosPrefix =
+    Regex("^(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|aux|phr)\\.\\s*", RegexOption.IGNORE_CASE)
+
+/** 把中文释义拆成可单独作答的义项：去掉括号补充说明（如“（常用复数 noodles）”）和词性前缀。 */
+private fun meaningSenses(cn: String): Set<String> =
+    cn.replace(cnParenthetical, " ")
+        .split(cnSenseSplit)
+        .map { it.replace(cnPosPrefix, "").trim().trim('.', '。', ' ').lowercase() }
+        .filter { it.isNotEmpty() }
+        .toSet()
+
+/** 两个词是否共享至少一个中文义项（“面条”与“面条（常用复数 noodles）”算同一答案）。 */
+private fun sharesMeaning(
+    a: VikiWord,
+    b: VikiWord,
+): Boolean {
+    val x = meaningSenses(a.cn)
+    val y = meaningSenses(b.cn)
+    return x.isNotEmpty() && y.isNotEmpty() && x.any { it in y }
+}
+
+/** 单复数只差 s/es/ies 的词不能互为选项：看图、看中文都分不出 noodle / noodles。 */
+private fun isNumberVariant(
+    a: String,
+    b: String,
+): Boolean {
+    val x = a.trim().lowercase()
+    val y = b.trim().lowercase()
+    if (x.isEmpty() || y.isEmpty() || x == y) return false
+    fun pluralOf(s: String): List<String> =
+        buildList {
+            add(s + "s")
+            add(s + "es")
+            if (s.length > 1 && s.endsWith("y") && s[s.length - 2] !in "aeiou") add(s.dropLast(1) + "ies")
+        }
+    return y in pluralOf(x) || x in pluralOf(y)
+}
+
+/** 同一个词、单复数变体、或共享中文义项，都不能同时出现在一道选择题里。 */
+private fun isSameAnswer(
+    target: VikiWord,
+    other: VikiWord,
+): Boolean =
+    target.word.equals(other.word, ignoreCase = true) ||
+        isNumberVariant(target.word, other.word) ||
+        sharesMeaning(target, other)
+
 private fun englishDistractors(
     w: VikiWord,
     pool: List<VikiWord>,
@@ -912,6 +962,7 @@ private fun englishDistractors(
 
     fun isCandidate(other: VikiWord): Boolean =
         !other.word.equals(w.word, ignoreCase = true) &&
+            !isNumberVariant(w.word, other.word) &&
             other.word.all { it.isLetter() }
 
     /** 越小越像：长度差 2 分 / 同首字母 −3 / 共同前缀每字母 −1 */
