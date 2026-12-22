@@ -146,6 +146,7 @@ fun VikiPronScreen(
     }
 
     LaunchedEffect(task.image) {
+        bitmap = null
         if (task.image.isNotBlank()) {
             bitmap =
                 runCatching {

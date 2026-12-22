@@ -2816,6 +2816,7 @@
           "audio_uk": "media/BJ-3A/audio/jump-uk.mp3",
           "audio_us": "media/BJ-3A/audio/jump-us.mp3",
           "image": "media/BJ-3A/images/jump.jpg",
+          "image_sentence": "The rabbit can jump.",
           "form": "jumps::三单\njumped::过去式\njumping::现在分词",
           "collocation": "jump high::跳得高\njump rope::跳绳",
           "confusable": "jeep::吉普车（读音像）"

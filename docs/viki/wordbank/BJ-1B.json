@@ -539,6 +539,7 @@
           "audio_uk": "media/BJ-1B/audio/jump-uk.mp3",
           "audio_us": "media/BJ-1B/audio/jump-us.mp3",
           "image": "media/BJ-1B/images/jump.jpg",
+          "image_sentence": "The rabbit can jump.",
           "form": "jumps::三单\njumped::过去式\njumping::现在分词",
           "collocation": "jump high::跳得高\njump up and down::上下跳",
           "confusable": "hop::单脚跳（jump 两只脚一起）"
@@ -569,6 +570,7 @@
           "audio_uk": "media/BJ-1B/audio/swim-uk.mp3",
           "audio_us": "media/BJ-1B/audio/swim-us.mp3",
           "image": "media/BJ-1B/images/swim.jpg",
+          "image_sentence": "The duck can swim.",
           "form": "swims::三单\nswam::过去式\nswimming::现在分词",
           "collocation": "swim in the pool::在泳池里游泳\nlearn to swim::学游泳",
           "confusable": "swimming::游泳（名词，go swimming）"

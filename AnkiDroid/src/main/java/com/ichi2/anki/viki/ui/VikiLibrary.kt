@@ -76,6 +76,8 @@ data class VikiEntry(
     val sentCn: String,
     val syllable: String,
     val image: String,
+    /** 句级配图绑定：只有这一句英文与图片匹配；空串表示该词没有可用的句级配图 */
+    val imageSentence: String = "",
     /** 词形（英文::标签，多行）——与 note 第 14 字段同口径，仅 note 缺失时兜底 */
     val form: String = "",
     /** 常搭配（英文::中文，多行） */
@@ -382,6 +384,7 @@ data class VikiLibrary(
                         sentCn = it.optString("sc"),
                         syllable = it.optString("syl"),
                         image = it.optString("img"),
+                        imageSentence = it.optString("is"),
                         form = it.optString("fo"),
                         collocation = it.optString("co"),
                         confusable = it.optString("cf"),

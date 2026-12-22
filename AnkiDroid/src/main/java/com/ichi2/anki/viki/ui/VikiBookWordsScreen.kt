@@ -5,6 +5,7 @@ package com.ichi2.anki.viki.ui
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -60,6 +61,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -475,15 +477,23 @@ internal fun WordDetailSheet(
     var detail by remember(word, bookCode) { mutableStateOf(StudyDetail()) }
     LaunchedEffect(word, bookTitle) { detail = VikiStudy.detailOf(word, bookTitle) }
 
-    LaunchedEffect(word, entry) {
-        val name = entry?.image.orEmpty()
-        if (name.isBlank()) return@LaunchedEffect
-        bitmap =
-            runCatching {
-                val dir = CollectionManager.withCol { media.dir }
-                val file = File(dir, name)
-                withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
-            }.getOrNull()
+    // 词图优先用当前学习 note 的第 7 字段（与学习卡背面同源），note 没有图才回落资产；
+    // 否则 search 全库首条同名词条会把 2292.webp 这类旧图顶上来，和词卡/跟读对不上。
+    LaunchedEffect(word, entry, detail.image) {
+        val names = listOf(detail.image, entry?.image.orEmpty()).map { it.trim() }.filter { it.isNotBlank() }.distinct()
+        bitmap = null
+        for (name in names) {
+            val loaded =
+                runCatching {
+                    val dir = CollectionManager.withCol { media.dir }
+                    val file = File(dir, name)
+                    withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
+                }.getOrNull()
+            if (loaded != null) {
+                bitmap = loaded
+                break
+            }
+        }
     }
 
     // 只读卡一开就是全展开：默认允许半展开时，按一次返回只会缩到半屏，得按两次才关，
@@ -527,6 +537,21 @@ internal fun WordDetailSheet(
             val ipa = entry?.ipa.orEmpty()
             if (ipa.isNotBlank()) {
                 Text(ipa, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Normal), color = colors.textSecondary)
+            }
+            // 词图独立挂在单词头下，明确是「这个词的图」，不再塞进第一条例句卡冒充句图
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap!!,
+                    contentDescription = "单词配图",
+                    contentScale = ContentScale.Fit,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(148.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(colors.exampleBg)
+                            .border(1.dp, colors.outline, RoundedCornerShape(18.dp)),
+                )
             }
             // 只有包里真的有该词的分片音频、且分片数与库里的拼写段数一致时才显示胶囊；
             // 短语/缩写/单音节词只做整词，这里保持隐形，避免点了没声音。
@@ -647,19 +672,19 @@ internal fun WordDetailSheet(
                 }
             }
 
-            // 例句：note 的 ExampleEn/ExampleCn 换行分隔，最多 3 条，第一条带配图；note 没有才用资产那一条
+            // 例句：note 的 ExampleEn/ExampleCn 换行分隔，最多 3 条；词图已上移到单词头下，例句卡不再挂图
             val sheetExamples =
                 parseSheetExamples(
                     detail.exampleEn.ifBlank { entry?.sent.orEmpty() },
                     detail.exampleCn.ifBlank { entry?.sentCn.orEmpty() },
                 )
-            sheetExamples.forEachIndexed { idx, example ->
+            sheetExamples.forEach { example ->
                 VikiExampleCard(
                     en = example.first,
                     cn = example.second,
                     word = word,
                     onSpeak = { speaker.speakSentence(example.first) },
-                    image = if (idx == 0) bitmap else null,
+                    image = null,
                 )
             }
 

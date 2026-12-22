@@ -89,6 +89,8 @@ data class StudyDetail(
     val exampleEn: String = "",
     /** 第 6 字段：例句中文，与英文行一一对应 */
     val exampleCn: String = "",
+    /** 第 6 字段：图片文件名；只用词图，不再让旧资产的同名词条图抢走 */
+    val image: String = "",
     val form: String = "",
     val collocation: String = "",
     val confusable: String = "",
@@ -98,7 +100,7 @@ data class StudyDetail(
     /** 内容完整度：同词跨册时用来挑「字段最全」的那条笔记 */
     val filledCount: Int
         get() =
-            listOf(pos, cn, exampleEn, exampleCn, form, collocation, confusable)
+            listOf(pos, cn, exampleEn, exampleCn, image, form, collocation, confusable)
                 .count { it.isNotBlank() }
 
     val isEmpty: Boolean get() = cn.isBlank() && exampleEn.isBlank() && phrases.isEmpty
@@ -560,6 +562,7 @@ object VikiStudy {
                                     cn = fields.getOrNull(3).orEmpty().trim(),
                                     exampleEn = fields.getOrNull(4).orEmpty().trim(),
                                     exampleCn = fields.getOrNull(5).orEmpty().trim(),
+                                    image = fields.getOrNull(6).orEmpty().trim(),
                                     form = fields.getOrNull(13).orEmpty().trim(),
                                     collocation = fields.getOrNull(14).orEmpty().trim(),
                                     confusable = fields.getOrNull(15).orEmpty().trim(),

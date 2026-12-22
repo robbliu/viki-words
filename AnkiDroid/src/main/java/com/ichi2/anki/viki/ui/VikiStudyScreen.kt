@@ -961,11 +961,21 @@ private suspend fun buildPronTask(
         val (scores, lastHash) = VikiPron.sentenceHistory(ctx, word.word)
         val picked = VikiPron.pickSentence(examples.map { it.first }, scores, lastHash) ?: examples.first().first
         val cn = examples.firstOrNull { it.first.equals(picked, ignoreCase = true) }?.second.orEmpty()
+        // 句级配图：抽句规则保持不变；只有抽中的句子与词库登记的 image_sentence 一句不差时
+        // 才带图，否则 image 置空 → 跟读页整块隐藏配图、不占位，绝不拿单词图硬凑。
+        val entry = VikiLibrary.read(ctx).entryOf(word.word)
+        val bound = entry?.imageSentence.orEmpty().trim()
+        val pickedImage =
+            if (bound.isNotEmpty() && bound.equals(picked.trim(), ignoreCase = true)) {
+                word.image.ifBlank { entry?.image.orEmpty() }
+            } else {
+                ""
+            }
         return PronTask(
             word = word.word,
             ipa = word.ipa,
             cn = defLine(word.pos, word.cn),
-            image = word.image,
+            image = pickedImage,
             syllable = word.syllable,
             kind = PronKind.SENTENCE,
             sentence = picked,
@@ -1463,6 +1473,22 @@ private fun LearnPanelV15(
                                         onSpeakChunk = onSpeakChunk,
                                         compact = shortLand,
                                     )
+                                    // 词图是「这个词」的图，独立放在单词头下，不再塞进第一条例句卡硬配句图
+                                    if (bitmap != null) {
+                                        Image(
+                                            bitmap = bitmap!!,
+                                            contentDescription = "单词配图",
+                                            contentScale = ContentScale.Fit,
+                                            modifier =
+                                                Modifier
+                                                    .padding(top = if (shortLand) 6.dp else 10.dp)
+                                                    .fillMaxWidth()
+                                                    .height(if (shortLand) 112.dp else 140.dp)
+                                                    .clip(RoundedCornerShape(18.dp))
+                                                    .background(colors.exampleBg)
+                                                    .border(1.dp, colors.outline, RoundedCornerShape(18.dp)),
+                                        )
+                                    }
                                     Spacer(Modifier.height(if (shortLand) 6.dp else 14.dp))
                                     VikiDashedLine()
                                     Spacer(Modifier.height(if (shortLand) 8.dp else 14.dp))
@@ -1553,7 +1579,7 @@ private fun LearnPanelV15(
                                         }
                                     }
 
-                                    // 例句：1–3 条，一句话一张浅橙卡；第一张顶部带例句配图（note 的 Image 字段）
+                                    // 例句：1–3 条，一句话一张浅橙卡；词图已上移到单词头下，例句卡不再挂图
                                     val examples = parseVikiExamples(word.exampleEn, word.exampleCn)
                                     if (examples.isNotEmpty()) {
                                         Spacer(Modifier.height(14.dp))
@@ -1582,13 +1608,12 @@ private fun LearnPanelV15(
                                             modifier = Modifier.fillMaxWidth(),
                                             verticalArrangement = Arrangement.spacedBy(10.dp),
                                         ) {
-                                            examples.forEachIndexed { idx, example ->
+                                            examples.forEach { example ->
                                                 VikiExampleCard(
                                                     en = example.first,
                                                     cn = example.second,
                                                     word = word.word,
                                                     onSpeak = { onSpeakSentence(example.first) },
-                                                    image = if (idx == 0) bitmap else null,
                                                 )
                                             }
                                         }

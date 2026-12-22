@@ -41704,10 +41704,11 @@
    "st": "The rabbit can jump.\nI can jump high.\nThe rabbit can jump.",
    "sc": "兔子会跳。\n我能跳得很高。\n兔子会跳。",
    "syl": "jump",
-   "img": "2290.webp",
+   "img": "jump.jpg",
    "fo": "jumps::三单\njumped::过去式\njumping::现在分词",
    "co": "jump high::跳得高\njump up and down::上下跳",
-   "cf": "hop::单脚跳（jump 两只脚一起）"
+   "cf": "hop::单脚跳（jump 两只脚一起）",
+   "is": "The rabbit can jump."
   },
   {
    "w": "bump",
@@ -41727,10 +41728,11 @@
    "st": "I can swim in the river.\nThe duck can swim.\nWe swim in summer.",
    "sc": "我会在河里游泳。\n鸭子会游泳。\n我们在夏天游泳。",
    "syl": "swim",
-   "img": "2292.webp",
+   "img": "swim.jpg",
    "fo": "swims::三单\nswam::过去式\nswimming::现在分词",
    "co": "swim in the pool::在泳池里游泳\nlearn to swim::学游泳",
-   "cf": "swimming::游泳（名词，go swimming）"
+   "cf": "swimming::游泳（名词，go swimming）",
+   "is": "The duck can swim."
   },
   {
    "w": "skater",
@@ -56596,7 +56598,8 @@
    "img": "jump.jpg",
    "fo": "",
    "co": "jump high::跳得高\njump up and down::上下跳",
-   "cf": "hop::单脚跳（jump 两只脚一起）"
+   "cf": "hop::单脚跳（jump 两只脚一起）",
+   "is": "The rabbit can jump."
   },
   {
    "w": "swim",
@@ -56609,7 +56612,8 @@
    "img": "swim.jpg",
    "fo": "",
    "co": "swim in the pool::在泳池里游泳\nlearn to swim::学游泳",
-   "cf": "swimming::游泳（名词，go swimming）"
+   "cf": "swimming::游泳（名词，go swimming）",
+   "is": "The duck can swim."
   },
   {
    "w": "I'm hungry",
