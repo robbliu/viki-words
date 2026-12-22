@@ -122,8 +122,11 @@ fun VikiPronScreen(
         }
     }
 
-    // 进页自动读一轮示范：例句读整句 1 遍；单词沿用整词→音节→整词
+    // 进页即预热：① 跟读引擎后台加载模型，别等点「开始跟读」再显示「准备中」；
+    // ② 整句先用内置引擎合成进缓存，自动声音关闭时手动点「听示范」也不用现场等；③ 再按开关自动读一轮示范
     LaunchedEffect(task) {
+        VikiPronEngine.ensure(ctx)
+        if (task.kind == PronKind.SENTENCE) speaker.prefetchSentence(task.targetText)
         kotlinx.coroutines.delay(180)
         if (speaker.autoSoundOn()) playDemo(false)
     }
@@ -469,16 +472,9 @@ fun VikiPronScreen(
                     startRecording()
                 },
             )
-        } else if (phase == PronPhase.NO_SPEECH || phase == PronPhase.ERROR) {
-            VikiPracticeActionBar(
-                primaryText = "再试一次",
-                onPrimary = { startRecording() },
-                secondaryText = "本次先不读",
-                onSecondary = { skip() },
-            )
         } else {
-            // 2026-12-22 方案 A：听示范 + 开始跟读并排固定底部，左次右主
-            val canDemo = phase == PronPhase.READY || phase == PronPhase.ERROR || phase == PronPhase.NO_SPEECH
+            // 2026-12-22 方案 A：底栏固定「听示范 + 主按钮」，跳过由右上角「本次先不读」承担
+            val canDemo = phase != PronPhase.LOADING && phase != PronPhase.LISTENING && phase != PronPhase.SCORING
             val primaryEnabled = phase != PronPhase.LOADING && phase != PronPhase.SCORING
             val buttonHeight = MaterialTheme.vikiDimens.primaryButtonHeight
             Row(
@@ -499,6 +495,7 @@ fun VikiPronScreen(
                             PronPhase.LOADING -> "准备中…"
                             PronPhase.SCORING -> "正在评分…"
                             PronPhase.LISTENING -> "停止并评分"
+                            PronPhase.NO_SPEECH, PronPhase.ERROR -> "再试一次"
                             else -> "开始跟读"
                         },
                     onClick = {

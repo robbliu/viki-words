@@ -1684,6 +1684,29 @@ fun VikiQuizScreen(
                                     )
                                 }
                         }
+                        // 上一题停留时提前预合成下一道跟读题的整句，切题后示范直接出声
+                        LaunchedEffect(index, q.word, learnedWords, examples, images) {
+                            val nextIdx = index + 1
+                            val nextMode = itemModes.getOrNull(nextIdx) ?: mode
+                            if (nextIdx < questions.size && nextMode == QuizMode.PRONUNCIATION) {
+                                // 让当前题先发起合成/播放，再把下一句排进 Kokoro 单线程队列
+                                kotlinx.coroutines.delay(1200)
+                                val nq = questions[nextIdx]
+                                val nextTask =
+                                    withContext(Dispatchers.IO) {
+                                        buildQuizPronTask(
+                                            ctx,
+                                            nq,
+                                            learnedWords?.contains(nq.word.lowercase()) == true,
+                                            examples,
+                                            images,
+                                            nextIdx,
+                                            questions.size,
+                                        )
+                                    }
+                                if (nextTask.kind == PronKind.SENTENCE) speaker.prefetchSentence(nextTask.targetText)
+                            }
+                        }
                         val tk = task
                         if (tk == null) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
