@@ -6,6 +6,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,13 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -54,9 +52,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.compose.foundation.Canvas
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.viki.PronAttempt
 import com.ichi2.anki.viki.PronKind
@@ -71,7 +69,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
-import kotlin.math.min
 
 data class PronTask(
     val word: String,
@@ -488,7 +485,7 @@ fun VikiPronScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                VikiSecondaryButton(
+                PronDemoButton(
                     text = "听示范",
                     onClick = { playDemo(true) },
                     enabled = canDemo,
@@ -507,6 +504,12 @@ fun VikiPronScreen(
                         if (phase == PronPhase.LISTENING) VikiPronEngine.stop() else startRecording()
                     },
                     enabled = primaryEnabled,
+                    icon =
+                        when (phase) {
+                            PronPhase.LISTENING -> VikiIcons.stop
+                            PronPhase.LOADING, PronPhase.SCORING -> null
+                            else -> VikiIcons.mic
+                        },
                     height = buttonHeight,
                     modifier = Modifier.weight(1.3f),
                 )
@@ -688,31 +691,44 @@ private fun suggestionFor(
     return "声音清楚，重音和音节都很稳。"
 }
 
+/** 带小喇叭的次按钮：样式对齐 VikiSecondaryButton，仅用于跟读页「听示范」。 */
 @Composable
-private fun PronMicIcon(
-    tint: Color,
+private fun PronDemoButton(
+    text: String,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    height: Dp = MaterialTheme.vikiDimens.secondaryButtonHeight,
 ) {
-    Canvas(modifier) {
-        val w = size.width
-        val h = size.height
-        val stroke = w * 0.09f
-        drawRoundRect(
-            color = tint,
-            topLeft = Offset(w * 0.34f, h * 0.05f),
-            size = Size(w * 0.32f, h * 0.50f),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.18f),
-        )
-        drawArc(
-            color = tint,
-            startAngle = 0f,
-            sweepAngle = 180f,
-            useCenter = false,
-            topLeft = Offset(w * 0.20f, h * 0.28f),
-            size = Size(w * 0.60f, h * 0.46f),
-            style = Stroke(width = stroke, cap = StrokeCap.Round),
-        )
-        drawLine(tint, Offset(w * 0.50f, h * 0.74f), Offset(w * 0.50f, h * 0.94f), stroke, StrokeCap.Round)
-        drawLine(tint, Offset(w * 0.32f, h * 0.94f), Offset(w * 0.68f, h * 0.94f), stroke, StrokeCap.Round)
+    val c = MaterialTheme.vikiColors
+    val shape = RoundedCornerShape(99.dp)
+    val tint = if (enabled) c.textSecondary else c.textQuaternary
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(height)
+                .clip(shape)
+                .background(c.neutralSoft.copy(alpha = 0.55f))
+                .border(BorderStroke(1.dp, c.outline), shape)
+                .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(
+                VikiIcons.speaker,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(22.dp),
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.ExtraBold),
+                color = tint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
+

@@ -280,6 +280,26 @@ object VikiIcons {
             ),
         )
     }
+    val mic: ImageVector by lazy {
+        vikiIcon(
+            "viki_mic",
+            32f,
+            listOf(
+                SvgPath("M16 5a4 4 0 0 0-4 4v7a4 4 0 0 0 8 0v-7a4 4 0 0 0-4-4z", stroke = 2.2f),
+                SvgPath("M8 15a8 8 0 0 0 16 0", stroke = 2.2f),
+                SvgPath("M16 23v5M11 28h10", stroke = 2.2f),
+            ),
+        )
+    }
+    val stop: ImageVector by lazy {
+        vikiIcon(
+            "viki_stop",
+            32f,
+            listOf(
+                SvgPath("M12 9h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z", filled = true),
+            ),
+        )
+    }
     val badge: ImageVector by lazy {
         vikiIcon(
             "viki_badge",
