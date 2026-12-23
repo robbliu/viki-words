@@ -3448,11 +3448,6 @@ internal fun QuizRunner(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(dims.space8),
             ) {
-                // 2026-12-10 用户定：进度提示条挪到键盘上方——「写满 N 个字母自动判 · x/N」
-                // 是输入进度，贴在键盘下面像页脚，反而离眼睛远；放上面也与按钮出现时的位置一致
-                if (typing && !answered) {
-                    VikiAutoJudgeHint(filledHint, compact = shortLand)
-                }
                 // 自绘键盘钉在底部：题面、答案格、音节喇叭无论多高，键盘位置都不动
                 // （2026-12-10 用户定：音节块会把键盘顶下去，手指要重新找位置）
                 if (!judged && (mode == QuizMode.SPELL || mode == QuizMode.DICTATION)) {
@@ -3468,6 +3463,10 @@ internal fun QuizRunner(
                         speaker = speaker,
                         compact = shortLand,
                     )
+                }
+                // 2026-12-23 用户定：输入进度胶囊与键盘互换位置，键盘在上、进度提示条在最底部
+                if (typing && !answered) {
+                    VikiAutoJudgeHint(filledHint, compact = shortLand)
                 }
                 if (answered) {
                     VikiAnswerFeedback(
