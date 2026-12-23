@@ -496,6 +496,7 @@ class VikiSpeaker(
         val gen = beginPlayback()
         val say = sentenceSpeechText(text)
         val speed = effectiveRate(SENTENCE_BASE_RATE)
+        if (!VikiKokoro.isBroken()) VikiKokoro.prewarmRoute(appContext)
         if (speakByKokoro(say, speed, gen)) return
         speak(say, force = true, baseRate = SENTENCE_BASE_RATE)
     }

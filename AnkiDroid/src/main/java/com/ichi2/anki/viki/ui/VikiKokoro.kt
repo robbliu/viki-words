@@ -11,6 +11,8 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import com.k2fsa.sherpa.onnx.OfflineTts
@@ -160,11 +162,68 @@ internal object VikiKokoro {
     /**
      * 蓝牙 A2DP 从静默到出声有几百毫秒的链路唤醒延迟，期间系统会把 AudioTrack 开头的帧直接丢掉。
      * 真机现象：进跟读页首次自动播放「I like the panda.」只听到「the panda」，马上点「听示范」重播完整。
-     * 对蓝牙路由且距上次播放已冷却一段时间的情况，在 PCM 前面垫一段静音，让唤醒发生在静音里。
+     * 不再往每句前面硬塞 600ms 静音（等得太久），改成合成还没出结果的空档先把蓝牙链路叫醒；
+     * 只有链路确实冷且没来得及预热时才垫一小段 250ms 静音兜底。
      */
-    private const val BT_LEAD_SILENCE_MS = 600L
+    private const val BT_WARM_MS = 700L
+    private const val BT_WARM_HOLD_MS = 4000L
+    private const val BT_LEAD_SILENCE_MS = 250L
     private const val BT_REWARM_GAP_MS = 1500L
     private var lastPlayEndedAt = 0L
+    private var warmAt = 0L
+    private var warmTrack: AudioTrack? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private fun buildSpeechTrack(frames: Int): AudioTrack =
+        AudioTrack
+            .Builder()
+            .setAudioAttributes(
+                AudioAttributes
+                    .Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build(),
+            ).setAudioFormat(
+                AudioFormat
+                    .Builder()
+                    .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+                    .setSampleRate(SAMPLE_RATE)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .build(),
+            ).setTransferMode(AudioTrack.MODE_STATIC)
+            .setBufferSizeInBytes(frames * 4)
+            .build()
+
+    /** 合成前先把蓝牙媒体链路叫醒：播一小段纯静音，等真正合成好时链路已经是热的 */
+    fun prewarmRoute(context: Context) {
+        if (!isBluetoothMediaRoute(context)) return
+        val now = SystemClock.elapsedRealtime()
+        if (lastPlayEndedAt != 0L && now - lastPlayEndedAt < BT_REWARM_GAP_MS) return
+        if (warmTrack != null && now - warmAt < BT_WARM_MS) return
+        runCatching {
+            warmTrack?.let { old ->
+                runCatching { old.stop() }
+                runCatching { old.release() }
+            }
+            val frames = (SAMPLE_RATE * BT_WARM_MS / 1000L).toInt()
+            val track = buildSpeechTrack(frames)
+            track.write(FloatArray(frames), 0, frames, AudioTrack.WRITE_BLOCKING)
+            track.play()
+            warmTrack = track
+            warmAt = now
+            Log.i(KOKORO_TAG, "bt prewarm ${BT_WARM_MS}ms")
+            mainHandler.postDelayed(
+                {
+                    if (warmTrack === track) {
+                        runCatching { track.stop() }
+                        runCatching { track.release() }
+                        warmTrack = null
+                    }
+                },
+                BT_WARM_MS + 100,
+            )
+        }.onFailure { Log.w(KOKORO_TAG, "bt prewarm failed: ${it.message}") }
+    }
 
     private fun isBluetoothMediaRoute(context: Context): Boolean {
         val am = context.applicationContext.getSystemService(AudioManager::class.java) ?: return false
@@ -212,32 +271,15 @@ internal object VikiKokoro {
         return runCatching {
             val now = SystemClock.elapsedRealtime()
             val bluetooth = isBluetoothMediaRoute(context)
+            val warm = warmAt != 0L && now - warmAt < BT_WARM_HOLD_MS
             val leadFrames =
-                if (bluetooth && (lastPlayEndedAt == 0L || now - lastPlayEndedAt >= BT_REWARM_GAP_MS)) {
+                if (bluetooth && !warm && (lastPlayEndedAt == 0L || now - lastPlayEndedAt >= BT_REWARM_GAP_MS)) {
                     (SAMPLE_RATE * BT_LEAD_SILENCE_MS / 1000L).toInt()
                 } else {
                     0
                 }
             val totalFrames = leadFrames + samples.size
-            val track =
-                AudioTrack
-                    .Builder()
-                    .setAudioAttributes(
-                        AudioAttributes
-                            .Builder()
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                            .build(),
-                    ).setAudioFormat(
-                        AudioFormat
-                            .Builder()
-                            .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-                            .setSampleRate(SAMPLE_RATE)
-                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                            .build(),
-                    ).setTransferMode(AudioTrack.MODE_STATIC)
-                    .setBufferSizeInBytes(totalFrames * 4)
-                    .build()
+            val track = buildSpeechTrack(totalFrames)
             // 响度对齐：内置词音是归一化过的 mp3，模型直出的 PCM 峰值常常只有 0.3 左右，
             // 直接播会明显比单词小声。这里把峰值拉到 0.92 再写，句子与单词同一档音量（UI_SPEC 附录 P.8）
             val peak = samples.maxOfOrNull { kotlin.math.abs(it) } ?: 0f
