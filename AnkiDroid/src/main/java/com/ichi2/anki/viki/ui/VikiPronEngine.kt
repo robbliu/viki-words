@@ -9,9 +9,13 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
@@ -32,13 +36,18 @@ import java.lang.ref.WeakReference
 
 object VikiPronEngine {
     private const val HOST = "viki.pron.local"
+    private const val TAG = "VikiPron"
 
     interface Listener {
         fun onState(state: String, message: String) {}
 
         fun onResult(payload: PronScorePayload) {}
 
-        fun onNoSpeech(durationMs: Int) {}
+        fun onNoSpeech(
+            durationMs: Int,
+            noiseFloor: Double,
+            threshold: Double,
+        ) {}
 
         fun onError(message: String) {}
     }
@@ -51,6 +60,76 @@ object VikiPronEngine {
     private var pendingStart: String? = null
     private var listener: Listener? = null
     private var lastState: String = "idle"
+
+    // 2026-12-23 跟读收音治理：蓝牙耳机麦克风要走 SCO 通话路由，WebView 的 getUserMedia 自己不会切。
+    private var audioManager: AudioManager? = null
+    private var prevAudioMode: Int = AudioManager.MODE_NORMAL
+    private var commDeviceSet: Boolean = false
+    private var scoStarted: Boolean = false
+    private var routeDelayMs: Long = 0
+
+    private fun beginMicRoute(ctx: Context) {
+        if (audioManager != null) return
+        val am = ctx.applicationContext.getSystemService(AudioManager::class.java) ?: return
+        audioManager = am
+        prevAudioMode = am.mode
+        routeDelayMs = 0
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val sco =
+                    am.availableCommunicationDevices.firstOrNull {
+                        it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+                            it.type == AudioDeviceInfo.TYPE_BLE_HEADSET
+                    }
+                if (sco != null) {
+                    am.mode = AudioManager.MODE_IN_COMMUNICATION
+                    commDeviceSet = am.setCommunicationDevice(sco)
+                    routeDelayMs = if (commDeviceSet) 350 else 0
+                    Log.i(TAG, "mic route -> ${sco.type} set=$commDeviceSet mode=${am.mode}")
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                val hasBt =
+                    am.getDevices(AudioManager.GET_DEVICES_INPUTS).any {
+                        it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+                    }
+                if (hasBt) {
+                    am.mode = AudioManager.MODE_IN_COMMUNICATION
+                    @Suppress("DEPRECATION")
+                    am.startBluetoothSco()
+                    @Suppress("DEPRECATION")
+                    am.isBluetoothScoOn = true
+                    scoStarted = true
+                    routeDelayMs = 350
+                    Log.i(TAG, "mic route -> legacy SCO")
+                }
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "beginMicRoute failed: ${e.message}")
+        }
+    }
+
+    private fun endMicRoute() {
+        val am = audioManager ?: return
+        audioManager = null
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && commDeviceSet) {
+                am.clearCommunicationDevice()
+            }
+            if (scoStarted) {
+                @Suppress("DEPRECATION")
+                am.stopBluetoothSco()
+                @Suppress("DEPRECATION")
+                am.isBluetoothScoOn = false
+            }
+            if (commDeviceSet || scoStarted) am.mode = prevAudioMode
+        } catch (e: Exception) {
+            Log.w(TAG, "endMicRoute failed: ${e.message}")
+        }
+        commDeviceSet = false
+        scoStarted = false
+        routeDelayMs = 0
+    }
 
     fun isReady(): Boolean = ready
 
@@ -150,13 +229,22 @@ object VikiPronEngine {
         activeListener: Listener,
     ) {
         listener = activeListener
+        beginMicRoute(ctx)
         if (ready) {
-            eval("window.VikiPron && VikiPron.start(${JSONObject.quote(text)})")
+            dispatchStart(text)
             return
         }
         pendingStart = text
         activeListener.onState("loading", "正在加载离线模型…")
         ensure(ctx)
+    }
+
+    private fun dispatchStart(text: String) {
+        val delay = routeDelayMs
+        main.postDelayed(
+            { eval("window.VikiPron && VikiPron.start(${JSONObject.quote(text)})") },
+            delay,
+        )
     }
 
     fun stop() {
@@ -166,6 +254,7 @@ object VikiPronEngine {
     fun cancel() {
         pendingStart = null
         if (ready) eval("window.VikiPron && VikiPron.cancel()")
+        endMicRoute()
     }
 
     fun clearListener(activeListener: Listener) {
@@ -178,6 +267,7 @@ object VikiPronEngine {
     fun destroy() {
         pendingStart = null
         listener = null
+        endMicRoute()
         ready = false
         loading = false
         lastState = "idle"
@@ -209,14 +299,16 @@ object VikiPronEngine {
         ) {
             main.post {
                 lastState = state
+                Log.d(TAG, "state=$state msg=$message")
                 if (state == "loading") loading = true
                 if (state == "ready") {
                     ready = true
                     loading = false
                     val pending = pendingStart
                     pendingStart = null
-                    if (pending != null) eval("window.VikiPron && VikiPron.start(${JSONObject.quote(pending)})")
+                    if (pending != null) dispatchStart(pending)
                 }
+                if (state == "ready" || state == "idle") endMicRoute()
                 listener?.onState(state, message)
             }
         }
@@ -225,7 +317,17 @@ object VikiPronEngine {
         fun onResult(json: String) {
             val payload = parsePayload(json)
             main.post {
-                if (payload != null) listener?.onResult(payload) else listener?.onError("评分结果解析失败")
+                endMicRoute()
+                if (payload != null) {
+                    Log.i(
+                        TAG,
+                        "result text=${payload.text} score=${payload.rawScore} audioMs=${payload.audioMs} " +
+                            "end=${payload.endReason} noise=${payload.vadNoiseFloor} thr=${payload.vadThreshold}",
+                    )
+                    listener?.onResult(payload)
+                } else {
+                    listener?.onError("评分结果解析失败")
+                }
             }
         }
 
@@ -235,12 +337,20 @@ object VikiPronEngine {
             noiseFloor: Double,
             threshold: Double,
         ) {
-            main.post { listener?.onNoSpeech(durationMs) }
+            main.post {
+                endMicRoute()
+                Log.i(TAG, "noSpeech durationMs=$durationMs noise=$noiseFloor thr=$threshold")
+                listener?.onNoSpeech(durationMs, noiseFloor, threshold)
+            }
         }
 
         @JavascriptInterface
         fun onError(message: String) {
-            main.post { listener?.onError(message) }
+            main.post {
+                endMicRoute()
+                Log.w(TAG, "error=$message")
+                listener?.onError(message)
+            }
         }
     }
 

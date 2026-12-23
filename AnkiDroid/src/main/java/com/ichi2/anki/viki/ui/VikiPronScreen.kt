@@ -220,7 +220,11 @@ fun VikiPronScreen(
                     scope.launch { persist(attempt) }
                 }
 
-                override fun onNoSpeech(durationMs: Int) {
+                override fun onNoSpeech(
+                    durationMs: Int,
+                    noiseFloor: Double,
+                    threshold: Double,
+                ) {
                     phase = PronPhase.NO_SPEECH
                     errorText = "没有听到声音，再试一次"
                     val attempt =
@@ -236,6 +240,8 @@ fun VikiPronScreen(
                             status = PronStatus.NO_SPEECH,
                             durationMs = durationMs,
                             endReason = "nospeech",
+                            vadNoiseFloor = noiseFloor,
+                            vadThreshold = threshold,
                         )
                     scope.launch { persist(attempt) }
                 }

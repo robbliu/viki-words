@@ -7,7 +7,8 @@
 'use strict';
 const STRICTNESS = 0.45;
 const SAFETY_RECORD_MS = 15000;
-const NO_SPEECH_MS = 6500;
+// 2026-12-23 收音成功率治理：给足开口反应时间（原来 6.5s 用户稍微停顿就判「没听到」）
+const NO_SPEECH_MS = 9000;
 let scorer = null;
 let targets = {};
 let ready = false;
@@ -89,12 +90,17 @@ function startVad(stream, target) {
     vadSource.connect(vadAnalyser);
     const useFloat = typeof vadAnalyser.getFloatTimeDomainData === 'function';
     vadBuf = useFloat ? new Float32Array(vadAnalyser.fftSize) : new Uint8Array(vadAnalyser.fftSize);
-    let noiseFloor = 0.015;
+    let noiseFloor = 0.006;
     let calibFrames = 0;
+    let calibMin = Infinity;
+    let calibSum = 0;
     let speechStarted = false;
     let speechMs = 0;
     let silenceMs = 0;
     let elapsedMs = 0;
+    let maxRms = 0;
+    let loudFrames = 0;
+    let frames = 0;
     const tickMs = 50;
     const endMs = silenceEndMs(target);
     vadInterval = setInterval(() => {
@@ -115,19 +121,28 @@ function startVad(stream, target) {
         rms = Math.sqrt(sum / vadBuf.length);
       }
       elapsedMs += tickMs;
-      if (calibFrames < 5) {
-        noiseFloor = Math.min(0.05, noiseFloor * 0.7 + rms * 0.3);
+      frames++;
+      maxRms = Math.max(maxRms, rms);
+      // 校准只取开头 8 帧（400ms）里的最小值当底噪：用户一开口就说话也不会把说话声当成底噪，
+      // 原来用平均值会把噪声底噪顶到 0.05、阈值顶到 0.15，直接永远听不到。
+      if (calibFrames < 8) {
+        calibMin = Math.min(calibMin, rms);
+        calibSum += rms;
         calibFrames++;
+        noiseFloor = Math.max(0.002, Math.min(0.02, calibMin));
         lastNoiseFloor = noiseFloor;
+        lastThreshold = Math.max(0.005, Math.min(0.03, noiseFloor * 2.0));
         return;
       }
-      const threshold = Math.max(0.025, noiseFloor * 3.0);
+      // 阈值放宽：底噪 2 倍、夹在 0.005~0.03 之间（原 0.025 固定下限对蓝牙耳机/外放太苛刻）
+      const threshold = Math.max(0.005, Math.min(0.03, noiseFloor * 2.0));
       lastNoiseFloor = noiseFloor;
       lastThreshold = threshold;
       if (rms > threshold) {
         speechMs += tickMs;
+        loudFrames++;
         silenceMs = 0;
-        if (!speechStarted && speechMs >= 250) {
+        if (!speechStarted && speechMs >= 180) {
           speechStarted = true;
           notifyState('recording', 'listening');
         }
@@ -135,7 +150,7 @@ function startVad(stream, target) {
         silenceMs += tickMs;
       } else {
         speechMs = Math.max(0, speechMs - tickMs);
-        noiseFloor = Math.min(0.05, noiseFloor * 0.97 + rms * 0.03);
+        noiseFloor = Math.max(0.002, Math.min(0.02, noiseFloor * 0.97 + rms * 0.03));
       }
       if (speechStarted && silenceMs >= endMs) {
         autoStopReason = 'silence';
@@ -143,7 +158,14 @@ function startVad(stream, target) {
         return;
       }
       if (!speechStarted && elapsedMs >= NO_SPEECH_MS) {
-        autoStopReason = 'nospeech';
+        // 兜底：只要录到了明显高于底噪的能量（哪怕没越过阈值，比如蓝牙麦/电脑外放音量小），
+        // 也交给模型评分，不再一刀切报「没有听到声音」。只有真·静音才报没听到。
+        const heardSomething = maxRms >= Math.max(0.004, noiseFloor * 1.5) && loudFrames >= 2;
+        if (heardSomething) {
+          autoStopReason = 'weak';
+        } else {
+          autoStopReason = 'nospeech';
+        }
         stopRecording();
       }
     }, tickMs);
@@ -177,7 +199,10 @@ function start(text) {
   lastThreshold = 0;
   recordStartedAt = Date.now();
   notifyState('requesting', '正在请求麦克风…');
-  navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+  // 2026-12-23：打开系统降噪与自动增益（与微信语音输入一致）；原来三项全关，小音量/蓝牙麦 RMS 太低。
+  navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+  })
     .then((stream) => {
       recordStream = stream;
       const chunks = [];
@@ -209,6 +234,21 @@ function start(text) {
             return;
           }
           const samples = await decode(buf.slice(0));
+          // 2026-12-23：评分前做峰值归一化。蓝牙耳机 / 电脑外放 / 小音量录进来的波形振幅很低，
+          // 模型和 TTS 示范的响度对不上，统一拉到 0.9 峰值再送评分。真·静音（峰值 < 0.0015）仍判没听到。
+          let peak = 0;
+          for (let i = 0; i < samples.length; i++) {
+            const a = Math.abs(samples[i]);
+            if (a > peak) peak = a;
+          }
+          if (peak < 0.0015) {
+            busy = false;
+            notifyNoSpeech(durationMs);
+            notifyState('ready', '没有听到声音');
+            return;
+          }
+          const gain = Math.min(0.9 / peak, 40);
+          for (let i = 0; i < samples.length; i++) samples[i] *= gain;
           const t0 = performance.now();
           const result = scorer.score(samples, 16000, JSON.stringify(target), STRICTNESS);
           const inferMs = Math.round(performance.now() - t0);
