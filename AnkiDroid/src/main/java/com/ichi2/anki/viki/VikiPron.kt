@@ -9,7 +9,6 @@ import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
 import java.util.Locale
-import kotlin.math.max
 import kotlin.math.min
 import kotlin.random.Random
 
@@ -20,12 +19,19 @@ enum class PronSource { NEW_WORD, REVIEW_SENTENCE, QUIZ }
 
 enum class PronStatus { DONE, SKIPPED, NO_SPEECH }
 
-enum class PronLevel(val label: String) {
-    PERFECT("Perfect"),
-    GREAT("Great"),
-    GOOD("Good"),
-    KEEP_GOING("Keep going"),
-    TRY_AGAIN("Try again"),
+enum class PronLevel(
+    val label: String,
+    val zh: String,
+) {
+    PERFECT("Perfect", "完美"),
+    GREAT("Great", "很棒"),
+    GOOD("Good", "还不错"),
+    KEEP_GOING("Keep going", "继续加油"),
+    TRY_AGAIN("Try again", "再试一次"),
+    ;
+
+    /** 结果页评分条胶囊文案（方案 3：英文等级 + 中文短评） */
+    val capsule: String get() = "$label · $zh"
 }
 
 data class PronPhone(
@@ -95,6 +101,7 @@ data class PronDayStats(
     val latest: List<PronAttempt> = emptyList(),
 ) {
     val isEmpty: Boolean get() = total == 0
+
     fun count(level: PronLevel): Int =
         when (level) {
             PronLevel.PERFECT -> perfect
@@ -141,15 +148,15 @@ data class PronBadgeStats(
 )
 
 object VikiPron {
-    val THRESHOLDS = listOf(90, 80, 70, 60)
+    val THRESHOLDS = listOf(95, 85, 75, 65)
 
     /** 每题跟读次数上限只用于保护 UI 的 retryIndex，不限制用户点再读。 */
     fun levelOf(score: Int): PronLevel =
         when {
-            score >= 90 -> PronLevel.PERFECT
-            score >= 80 -> PronLevel.GREAT
-            score >= 70 -> PronLevel.GOOD
-            score >= 60 -> PronLevel.KEEP_GOING
+            score >= 95 -> PronLevel.PERFECT
+            score >= 85 -> PronLevel.GREAT
+            score >= 75 -> PronLevel.GOOD
+            score >= 65 -> PronLevel.KEEP_GOING
             else -> PronLevel.TRY_AGAIN
         }
 
@@ -194,10 +201,11 @@ object VikiPron {
         val unread = list.filter { hashOf(it) !in latestScores }
         if (unread.isNotEmpty()) return unread.first()
         val candidates = list.filter { hashOf(it) != lastHash }.ifEmpty { list }
-        val weights = candidates.map { s ->
-            val score = latestScores[hashOf(s)] ?: 100
-            1.0 + 4.0 * (100 - score.coerceIn(0, 100)) / 100.0
-        }
+        val weights =
+            candidates.map { s ->
+                val score = latestScores[hashOf(s)] ?: 100
+                1.0 + 4.0 * (100 - score.coerceIn(0, 100)) / 100.0
+            }
         val total = weights.sum()
         var r = rng.nextDouble() * total
         for (i in candidates.indices) {
@@ -249,12 +257,13 @@ object VikiPron {
     ): Int =
         runCatching {
             withCol {
-                db.query(
-                    "select count(*) from $TABLE where lower(word)=? and kind=? and sentence_hash=?",
-                    word.lowercase(Locale.US),
-                    kind.name,
-                    sentenceHash,
-                ).use { cur -> if (cur.moveToFirst()) cur.getInt(0) + 1 else 1 }
+                db
+                    .query(
+                        "select count(*) from $TABLE where lower(word)=? and kind=? and sentence_hash=?",
+                        word.lowercase(Locale.US),
+                        kind.name,
+                        sentenceHash,
+                    ).use { cur -> if (cur.moveToFirst()) cur.getInt(0) + 1 else 1 }
             }
         }.getOrDefault(1)
 
@@ -345,39 +354,50 @@ object VikiPron {
                 ensureTable()
                 withCol {
                     val out = ArrayList<PronAttempt>()
-                    db.query(
-                        "select attempt_id, ts, day_key, word, kind, sentence, sentence_hash, status, score, level, " +
-                            "word_scores, cap_applied, duration_ms, audio_ms, end_reason, retry_index, infer_ms, " +
-                            "vad_noise, vad_threshold, source from $TABLE where day_key=? order by ts asc",
-                        dayKey,
-                    ).use { cur ->
-                        while (cur.moveToNext()) {
-                            out.add(
-                                PronAttempt(
-                                    attemptId = cur.getString(0).orEmpty(),
-                                    ts = cur.getLong(1),
-                                    dayKey = cur.getString(2).orEmpty(),
-                                    word = cur.getString(3).orEmpty(),
-                                    kind = runCatching { PronKind.valueOf(cur.getString(4).orEmpty()) }.getOrDefault(PronKind.WORD),
-                                    sentence = cur.getString(5).orEmpty(),
-                                    sentenceHash = cur.getString(6).orEmpty(),
-                                    status = runCatching { PronStatus.valueOf(cur.getString(7).orEmpty()) }.getOrDefault(PronStatus.SKIPPED),
-                                    score = if (cur.isNull(8)) null else cur.getInt(8),
-                                    level = cur.getString(9)?.takeIf { it.isNotBlank() }?.let { runCatching { PronLevel.valueOf(it) }.getOrNull() },
-                                    wordScores = parseWordScores(cur.getString(10) ?: ""),
-                                    capApplied = cur.getInt(11) != 0,
-                                    durationMs = cur.getInt(12),
-                                    audioMs = cur.getInt(13),
-                                    endReason = cur.getString(14) ?: "",
-                                    retryIndex = cur.getInt(15),
-                                    inferMs = cur.getInt(16),
-                                    vadNoiseFloor = cur.getDouble(17),
-                                    vadThreshold = cur.getDouble(18),
-                                    source = cur.getString(19).orEmpty(),
-                                ),
-                            )
+                    db
+                        .query(
+                            "select attempt_id, ts, day_key, word, kind, sentence, sentence_hash, status, score, level, " +
+                                "word_scores, cap_applied, duration_ms, audio_ms, end_reason, retry_index, infer_ms, " +
+                                "vad_noise, vad_threshold, source from $TABLE where day_key=? order by ts asc",
+                            dayKey,
+                        ).use { cur ->
+                            while (cur.moveToNext()) {
+                                out.add(
+                                    PronAttempt(
+                                        attemptId = cur.getString(0).orEmpty(),
+                                        ts = cur.getLong(1),
+                                        dayKey = cur.getString(2).orEmpty(),
+                                        word = cur.getString(3).orEmpty(),
+                                        kind = runCatching { PronKind.valueOf(cur.getString(4).orEmpty()) }.getOrDefault(PronKind.WORD),
+                                        sentence = cur.getString(5).orEmpty(),
+                                        sentenceHash = cur.getString(6).orEmpty(),
+                                        status =
+                                            runCatching {
+                                                PronStatus.valueOf(
+                                                    cur.getString(7).orEmpty(),
+                                                )
+                                            }.getOrDefault(PronStatus.SKIPPED),
+                                        score = if (cur.isNull(8)) null else cur.getInt(8),
+                                        level =
+                                            cur
+                                                .getString(
+                                                    9,
+                                                )?.takeIf { it.isNotBlank() }
+                                                ?.let { runCatching { PronLevel.valueOf(it) }.getOrNull() },
+                                        wordScores = parseWordScores(cur.getString(10) ?: ""),
+                                        capApplied = cur.getInt(11) != 0,
+                                        durationMs = cur.getInt(12),
+                                        audioMs = cur.getInt(13),
+                                        endReason = cur.getString(14) ?: "",
+                                        retryIndex = cur.getInt(15),
+                                        inferMs = cur.getInt(16),
+                                        vadNoiseFloor = cur.getDouble(17),
+                                        vadThreshold = cur.getDouble(18),
+                                        source = cur.getString(19).orEmpty(),
+                                    ),
+                                )
+                            }
                         }
-                    }
                     out
                 }
             }.getOrDefault(emptyList())
@@ -393,20 +413,22 @@ object VikiPron {
                 var doneTasks = 0
                 var perfectTasks = 0
                 var sentenceGreat = 0
-                db.query(
-                    "select count(distinct $keyExpr), " +
-                        "count(distinct case when level='PERFECT' then $keyExpr end), " +
-                        "count(distinct case when kind='SENTENCE' and score >= 80 then $keyExpr end) " +
-                        "from $TABLE where status='DONE' and score is not null",
-                ).use { cur ->
-                    if (cur.moveToFirst()) {
-                        doneTasks = cur.getInt(0)
-                        perfectTasks = cur.getInt(1)
-                        sentenceGreat = cur.getInt(2)
+                db
+                    .query(
+                        "select count(distinct $keyExpr), " +
+                            "count(distinct case when level='PERFECT' then $keyExpr end), " +
+                            "count(distinct case when kind='SENTENCE' and score >= 85 then $keyExpr end) " +
+                            "from $TABLE where status='DONE' and score is not null",
+                    ).use { cur ->
+                        if (cur.moveToFirst()) {
+                            doneTasks = cur.getInt(0)
+                            perfectTasks = cur.getInt(1)
+                            sentenceGreat = cur.getInt(2)
+                        }
                     }
-                }
                 val days = HashSet<String>()
-                db.query("select distinct day_key from $TABLE where status='DONE' and score is not null")
+                db
+                    .query("select distinct day_key from $TABLE where status='DONE' and score is not null")
                     .use { cur ->
                         while (cur.moveToNext()) days.add(cur.getString(0).orEmpty())
                     }
@@ -463,27 +485,27 @@ object VikiPron {
     suspend fun sentenceHistory(
         ctx: Context,
         word: String,
-    ): Pair<Map<String, Int>, String?> {
-        return runCatching {
+    ): Pair<Map<String, Int>, String?> =
+        runCatching {
             ensureTable()
             withCol {
                 val scores = HashMap<String, Int>()
                 var lastHash: String? = null
-                db.query(
-                    "select sentence_hash, score from $TABLE where lower(word)=? and kind='SENTENCE' " +
-                        "and status='DONE' and score is not null order by ts asc",
-                    word.lowercase(Locale.US),
-                ).use { cur ->
-                    while (cur.moveToNext()) {
-                        val h = cur.getString(0).orEmpty()
-                        scores[h] = cur.getInt(1)
-                        lastHash = h
+                db
+                    .query(
+                        "select sentence_hash, score from $TABLE where lower(word)=? and kind='SENTENCE' " +
+                            "and status='DONE' and score is not null order by ts asc",
+                        word.lowercase(Locale.US),
+                    ).use { cur ->
+                        while (cur.moveToNext()) {
+                            val h = cur.getString(0).orEmpty()
+                            scores[h] = cur.getInt(1)
+                            lastHash = h
+                        }
                     }
-                }
                 scores to lastHash
             }
         }.getOrDefault(emptyMap<String, Int>() to null)
-    }
 
     /** 清空学习进度时一起清跟读记录与详情日志。 */
     suspend fun clearAll(ctx: Context) {
@@ -499,8 +521,7 @@ object VikiPron {
 
     private const val LOG_KEEP_DAYS = 14
 
-    private fun logDir(ctx: Context): File =
-        File(ctx.filesDir, "pron-logs").apply { mkdirs() }
+    private fun logDir(ctx: Context): File = File(ctx.filesDir, "pron-logs").apply { mkdirs() }
 
     private fun logFile(
         ctx: Context,
@@ -567,6 +588,5 @@ object VikiPron {
     fun pruneLogsOnStart(ctx: Context) = pruneLogs(ctx)
 
     /** 测试 / 调试用：当前日志文件列表。 */
-    fun logFiles(ctx: Context): List<File> =
-        logDir(ctx).listFiles()?.sortedBy { it.name }.orEmpty()
+    fun logFiles(ctx: Context): List<File> = logDir(ctx).listFiles()?.sortedBy { it.name }.orEmpty()
 }

@@ -1259,8 +1259,8 @@ fun VikiRatingBar(
 
 // ------------------------------------------------------------------ 空闲守护（学习 / 小测）
 
-/** 空闲阈值：30 秒没有触控就弹「还在学习吗？」（学习页同时停表，空转的这 30 秒不计入时长） */
-const val VIKI_IDLE_TIMEOUT_MS = 30_000L
+/** 空闲阈值：60 秒没有触控就弹「还在学习吗？」（学习页同时停表，空转的这 60 秒不计入时长） */
+const val VIKI_IDLE_TIMEOUT_MS = 60_000L
 
 /** 空闲守护的触控时间戳：任何落在本页根容器内的触摸都会刷新，窗口模式里别处的触控不算 */
 class VikiIdleTracker internal constructor(
@@ -2326,8 +2326,13 @@ internal fun VikiCountdownButton(
             Modifier
                 .fillMaxWidth()
                 .height(d.primaryButtonHeight)
-                .shadow(6.dp, shape, clip = false, ambientColor = c.primaryDark.copy(alpha = 0.28f), spotColor = c.primaryDark.copy(alpha = 0.28f))
-                .clip(shape)
+                .shadow(
+                    6.dp,
+                    shape,
+                    clip = false,
+                    ambientColor = c.primaryDark.copy(alpha = 0.28f),
+                    spotColor = c.primaryDark.copy(alpha = 0.28f),
+                ).clip(shape)
                 .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
                 .clickable(interactionSource = interaction, indication = null, onClick = onClick),
             contentAlignment = Alignment.Center,

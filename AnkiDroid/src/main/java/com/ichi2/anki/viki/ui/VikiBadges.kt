@@ -83,7 +83,7 @@ val VIKI_BADGES: List<VikiBadge> =
         )
         // 8. 跟读：只统计 DONE（跳过 / 没听到声音不计），按「学习日 + 题目」去重
         add(VikiBadge("pron1", "跟读", 1, "第一次开口", "完成第 1 次跟读", 1) { it.pronDoneTotal })
-        add(VikiBadge("pronPerfect", "跟读", 1, "发音新星", "首次拿到 Perfect（90 分及以上）", 1) { it.pronPerfectTotal })
+        add(VikiBadge("pronPerfect", "跟读", 1, "发音新星", "首次拿到 Perfect（95 分及以上）", 1) { it.pronPerfectTotal })
         add(VikiBadge("pron20", "跟读", 2, "跟读小蜜蜂", "累计完成 20 次跟读", 20) { it.pronDoneTotal })
         add(VikiBadge("pronStreak", "跟读", 2, "连续跟读", "连续 3 天有跟读", 3) { it.pronStreakDays })
         add(VikiBadge("pronSentence5", "跟读", 3, "例句高手", "例句跟读 5 次达到 Great 及以上", 5) { it.pronSentenceGreatTotal })

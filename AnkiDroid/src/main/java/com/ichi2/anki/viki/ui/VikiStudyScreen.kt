@@ -71,18 +71,18 @@ import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.BatchOrder
+import com.ichi2.anki.viki.PoolPhase
 import com.ichi2.anki.viki.PronAttempt
 import com.ichi2.anki.viki.PronDayStats
 import com.ichi2.anki.viki.PronKind
 import com.ichi2.anki.viki.PronSource
-import com.ichi2.anki.viki.VikiPron
-import com.ichi2.anki.viki.BatchOrder
-import com.ichi2.anki.viki.PoolPhase
 import com.ichi2.anki.viki.RemainingInfo
 import com.ichi2.anki.viki.StudyFilter
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiDay
 import com.ichi2.anki.viki.VikiMastery
+import com.ichi2.anki.viki.VikiPron
 import com.ichi2.anki.viki.VikiStudy
 import com.ichi2.anki.viki.VikiWeak
 import com.ichi2.anki.viki.Wordbook
@@ -214,7 +214,7 @@ fun VikiStudyScreen(
     /** 复习词产出题答错的原地补答（同一道题带提示重出，不换题型、不弹回炉卡） */
     var inPlace by remember { mutableStateOf<InPlaceRetry?>(null) }
 
-    /** 空闲守护：30 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停；触控本身也同步给计时器 */
+    /** 空闲守护：60 秒没有触控就弹「还在学习吗？」，弹层期间计时暂停；触控本身也同步给计时器 */
     val idleTracker = rememberVikiIdleTracker(onTouch = { WordReport.touch() })
     var idleDialog by remember { mutableStateOf(false) }
     val phaseNow = rememberUpdatedState(phase)
@@ -396,12 +396,12 @@ fun VikiStudyScreen(
         onExit()
     }
 
-    // 30 秒没有任何触控 → 弹层并停表；完成页、加载页、确认退出时不打扰
+    // 60 秒没有任何触控 → 弹层并停表；完成页、加载页、确认退出时不打扰
     VikiIdleWatch(
         tracker = idleTracker,
         enabled = !idleDialog && !confirmExit && phase != StudyPhase.DONE && phase != StudyPhase.LOADING,
         onIdle = {
-            // 只扣「最后一次触控之后」这 30 秒空转，点喇叭/翻页都算学习
+            // 只扣「最后一次触控之后」这 60 秒空转，点喇叭/翻页都算学习
             WordReport.pause(ctx)
             idleDialog = true
         },

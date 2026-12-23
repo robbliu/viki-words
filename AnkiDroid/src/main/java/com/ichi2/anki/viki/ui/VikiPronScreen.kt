@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -660,13 +661,24 @@ private fun ResultScoreBlock(r: PronAttempt) {
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.Center,
             ) {
+                // 2026-12-23 方案 3：胶囊放大 + 中英组合，最小宽度统一，单行不换行
                 Box(
                     Modifier
+                        .widthIn(min = 184.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.second)
                         .border(1.dp, colors.third, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 10.dp, vertical = 3.dp),
-                ) { Text(level.label, style = t.t135.copy(fontWeight = FontWeight.ExtraBold), color = colors.first) }
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                ) {
+                    Text(
+                        level.capsule,
+                        style = t.t16.copy(fontWeight = FontWeight.ExtraBold),
+                        color = colors.first,
+                        maxLines = 1,
+                        softWrap = false,
+                        textAlign = TextAlign.Center,
+                    )
+                }
                 if (r.capApplied) {
                     Text(
                         "句中有漏读，最高给 Good",

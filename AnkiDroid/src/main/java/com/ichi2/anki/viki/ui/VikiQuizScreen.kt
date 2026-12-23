@@ -911,10 +911,16 @@ private val cnPosPrefix =
 
 /** 把中文释义拆成可单独作答的义项：去掉括号补充说明（如“（常用复数 noodles）”）和词性前缀。 */
 private fun meaningSenses(cn: String): Set<String> =
-    cn.replace(cnParenthetical, " ")
+    cn
+        .replace(cnParenthetical, " ")
         .split(cnSenseSplit)
-        .map { it.replace(cnPosPrefix, "").trim().trim('.', '。', ' ').lowercase() }
-        .filter { it.isNotEmpty() }
+        .map {
+            it
+                .replace(cnPosPrefix, "")
+                .trim()
+                .trim('.', '。', ' ')
+                .lowercase()
+        }.filter { it.isNotEmpty() }
         .toSet()
 
 /** 两个词是否共享至少一个中文义项（“面条”与“面条（常用复数 noodles）”算同一答案）。 */
@@ -935,6 +941,7 @@ private fun isNumberVariant(
     val x = a.trim().lowercase()
     val y = b.trim().lowercase()
     if (x.isEmpty() || y.isEmpty() || x == y) return false
+
     fun pluralOf(s: String): List<String> =
         buildList {
             add(s + "s")
@@ -1608,7 +1615,7 @@ fun VikiQuizScreen(
         roundTotal = 0
     }
 
-    // 空闲守护：30 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
+    // 空闲守护：60 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
     val idleTracker = rememberVikiIdleTracker()
     var idleDialog by remember { mutableStateOf(false) }
     VikiIdleWatch(
@@ -1794,97 +1801,97 @@ fun VikiQuizScreen(
                             )
                         }
                     } else {
-                    QuizRunner(
-                        question = questions[index],
-                        mode = qm,
-                        index = index,
-                        total = questions.size,
-                        groupText = if (roundTotal > 1) "第$roundNo/$roundTotal 组" else null,
-                        speaker = speaker,
-                        onAnswer = { ok ->
-                            val word = questions[index].word
-                            // 推进「跨天写对几次算掌握」的只有真·产出型：拼写 / 听写，见 countsForWeakProgress()
-                            val produced = qm.countsForWeakProgress()
-                            if (ok) {
-                                correct++
-                            } else {
-                                wrongWords = (wrongWords + word).distinct()
-                            }
-                            // 上报：这一题计入 answer_count / 有效时长 / 首答账本。
-                            // 小测只考已学过的词，isNew 恒 false（新卡的完成量小测不计）
-                            WordReport.onAnswer(ctx, isNew = false, isCorrect = ok, wordKey = word)
-                            scope.launch {
-                                withContext(Dispatchers.IO) {
-                                    if (ok) {
-                                        if (produced) {
-                                            // 产出（拼写 / 听写）+1.0 分
-                                            VikiMastery.markWriteScore(ctx, word, 2)
-                                            if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
-                                        } else {
-                                            // 识别类答对：跨天计 1 次（升到「认得出」）＋ 错题本侧的「认出✓」标记
-                                            VikiMastery.markRecognizeRight(ctx, word)
-                                            VikiWeak.markRecognized(ctx, word)
-                                            // 轻量输出（乱序 / 音节）另算半级写作分
-                                            if (qm.isLightOutput()) VikiMastery.markWriteScore(ctx, word, 1)
+                        QuizRunner(
+                            question = questions[index],
+                            mode = qm,
+                            index = index,
+                            total = questions.size,
+                            groupText = if (roundTotal > 1) "第$roundNo/$roundTotal 组" else null,
+                            speaker = speaker,
+                            onAnswer = { ok ->
+                                val word = questions[index].word
+                                // 推进「跨天写对几次算掌握」的只有真·产出型：拼写 / 听写，见 countsForWeakProgress()
+                                val produced = qm.countsForWeakProgress()
+                                if (ok) {
+                                    correct++
+                                } else {
+                                    wrongWords = (wrongWords + word).distinct()
+                                }
+                                // 上报：这一题计入 answer_count / 有效时长 / 首答账本。
+                                // 小测只考已学过的词，isNew 恒 false（新卡的完成量小测不计）
+                                WordReport.onAnswer(ctx, isNew = false, isCorrect = ok, wordKey = word)
+                                scope.launch {
+                                    withContext(Dispatchers.IO) {
+                                        if (ok) {
+                                            if (produced) {
+                                                // 产出（拼写 / 听写）+1.0 分
+                                                VikiMastery.markWriteScore(ctx, word, 2)
+                                                if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
+                                            } else {
+                                                // 识别类答对：跨天计 1 次（升到「认得出」）＋ 错题本侧的「认出✓」标记
+                                                VikiMastery.markRecognizeRight(ctx, word)
+                                                VikiWeak.markRecognized(ctx, word)
+                                                // 轻量输出（乱序 / 音节）另算半级写作分
+                                                if (qm.isLightOutput()) VikiMastery.markWriteScore(ctx, word, 1)
+                                            }
+                                        }
+                                        // 2026-12-18：产出题写真实调度，识别选择题不写调度、不计目标；
+                                        // 只有「写进调度且作答前属于今日到期盘」的复习词才计今日已复习。
+                                        val outcome = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
+                                        if (outcome.countAsReview) {
+                                            val book = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }?.bookCode
+                                            WordReport.onWordSettled(
+                                                ctx,
+                                                isNew = false,
+                                                ok = ok,
+                                                wordKey = word,
+                                                book = book,
+                                                unit = book?.let { code -> library.unitOfWord(code, word) },
+                                            )
                                         }
                                     }
-                                    // 2026-12-18：产出题写真实调度，识别选择题不写调度、不计目标；
-                                    // 只有「写进调度且作答前属于今日到期盘」的复习词才计今日已复习。
-                                    val outcome = VikiStudy.settleByWord(ctx, word, ok, produced = produced)
-                                    if (outcome.countAsReview) {
-                                        val book = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }?.bookCode
-                                        WordReport.onWordSettled(
-                                            ctx,
-                                            isNew = false,
-                                            ok = ok,
-                                            wordKey = word,
-                                            book = book,
-                                            unit = book?.let { code -> library.unitOfWord(code, word) },
+                                }
+                                // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）
+                                val vw = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }
+                                val untouched = word.lowercase() !in retriedWords
+                                val retry =
+                                    if (!ok && vw != null && untouched) {
+                                        val v = vw
+                                        buildLookBackRetry(
+                                            v,
+                                            QuizTables(syllables, images, examples),
+                                            VikiQuizLevel.optionCount(ctx),
+                                            qm,
+                                            library.words,
                                         )
+                                    } else {
+                                        null
                                     }
-                                }
-                            }
-                            // 答错先回炉：看一遍这个词，再换一档考一次（每个词每轮只回炉一次）
-                            val vw = library?.words?.firstOrNull { it.word.equals(word, ignoreCase = true) }
-                            val untouched = word.lowercase() !in retriedWords
-                            val retry =
-                                if (!ok && vw != null && untouched) {
+                                if (retry != null && vw != null) {
                                     val v = vw
-                                    buildLookBackRetry(
-                                        v,
-                                        QuizTables(syllables, images, examples),
-                                        VikiQuizLevel.optionCount(ctx),
-                                        qm,
-                                        library.words,
-                                    )
+                                    retriedWords = retriedWords + word.lowercase()
+                                    lookBack =
+                                        LookBackState(
+                                            word = v.word,
+                                            cn = v.cn,
+                                            pos = v.pos,
+                                            syllable = syllables[v.word.lowercase()].orEmpty(),
+                                            exampleEn = examples[v.word.lowercase()]?.first.orEmpty(),
+                                            exampleCn = examples[v.word.lowercase()]?.second.orEmpty(),
+                                            retryMode = retry.first,
+                                            retryQuestion = retry.second,
+                                            index = index,
+                                            total = questions.size,
+                                        )
                                 } else {
-                                    null
+                                    advance()
                                 }
-                            if (retry != null && vw != null) {
-                                val v = vw
-                                retriedWords = retriedWords + word.lowercase()
-                                lookBack =
-                                    LookBackState(
-                                        word = v.word,
-                                        cn = v.cn,
-                                        pos = v.pos,
-                                        syllable = syllables[v.word.lowercase()].orEmpty(),
-                                        exampleEn = examples[v.word.lowercase()]?.first.orEmpty(),
-                                        exampleCn = examples[v.word.lowercase()]?.second.orEmpty(),
-                                        retryMode = retry.first,
-                                        retryQuestion = retry.second,
-                                        index = index,
-                                        total = questions.size,
-                                    )
-                            } else {
-                                advance()
-                            }
-                        },
-                        onQuit = {
-                            speaker.stop()
-                            confirmQuit = true
-                        },
-                    )
+                            },
+                            onQuit = {
+                                speaker.stop()
+                                confirmQuit = true
+                            },
+                        )
                     }
                 }
             }
@@ -2062,13 +2069,22 @@ private fun QuizChooser(
                                 1.dp,
                                 if (placement != null) colors.primary else colors.outline,
                                 RoundedCornerShape(24.dp),
-                            )
-                            .clickable { placementPickerOpen = true }
+                            ).clickable { placementPickerOpen = true }
                             .padding(start = 14.dp, end = 8.dp),
                 ) {
                     Text(
                         if (placementText == null) "课次：全部课次" else "课次：$placementText",
-                        style = MaterialTheme.vikiType.t135.copy(fontWeight = if (placement != null) FontWeight.Bold else FontWeight.Normal),
+                        style =
+                            MaterialTheme.vikiType.t135.copy(
+                                fontWeight =
+                                    if (placement !=
+                                        null
+                                    ) {
+                                        FontWeight.Bold
+                                    } else {
+                                        FontWeight.Normal
+                                    },
+                            ),
                         color = if (placement != null) colors.primaryDark else colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -2547,8 +2563,7 @@ private fun QuizFilterChip(
                     1.dp,
                     if (selected) colors.primary else colors.outline,
                     RoundedCornerShape(24.dp),
-                )
-                .clickable { onClick() }
+                ).clickable { onClick() }
                 .padding(horizontal = 14.dp),
     ) {
         Text(
@@ -3996,10 +4011,12 @@ private suspend fun buildQuizSummary(
     nextGroupLeft: Int,
 ): SummaryData {
     val wrong = wrongWords.toSet()
-    val modeByWord = questions.indices.associate { i ->
-        questions[i].word.lowercase() to (itemModes.getOrNull(i) ?: QuizMode.CHOICE)
-    }
-    val purePron = questions.isNotEmpty() && questions.indices.all { (itemModes.getOrNull(it) ?: QuizMode.CHOICE) == QuizMode.PRONUNCIATION }
+    val modeByWord =
+        questions.indices.associate { i ->
+            questions[i].word.lowercase() to (itemModes.getOrNull(i) ?: QuizMode.CHOICE)
+        }
+    val purePron =
+        questions.isNotEmpty() && questions.indices.all { (itemModes.getOrNull(it) ?: QuizMode.CHOICE) == QuizMode.PRONUNCIATION }
     val inputs =
         questions.distinctBy { it.word.lowercase() }.map { q ->
             val qMode = modeByWord[q.word.lowercase()] ?: QuizMode.CHOICE
