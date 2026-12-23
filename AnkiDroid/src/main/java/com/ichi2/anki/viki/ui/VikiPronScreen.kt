@@ -669,6 +669,7 @@ private fun ResultScoreBlock(r: PronAttempt) {
                         .background(colors.second)
                         .border(1.dp, colors.third, RoundedCornerShape(12.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         level.capsule,
