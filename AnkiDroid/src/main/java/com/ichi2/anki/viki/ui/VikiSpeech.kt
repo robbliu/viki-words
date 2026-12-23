@@ -555,7 +555,7 @@ class VikiSpeaker(
                 }
                 if (samples != null && samples.isNotEmpty()) {
                     stopKokoro()
-                    kokoroTrack = VikiKokoro.play(samples)
+                    kokoroTrack = VikiKokoro.play(samples, appContext)
                     Log.i(TAG, "sentence via kokoro '${text.take(24)}' speed=$speed sid=$sid gen=$gen")
                 } else {
                     Log.w(TAG, "kokoro unavailable, fallback tts '${text.take(24)}'")

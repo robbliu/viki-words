@@ -6,9 +6,12 @@ package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.os.Build
+import android.os.SystemClock
 import android.util.Log
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
@@ -155,15 +158,67 @@ internal object VikiKokoro {
     const val SAMPLE_RATE = 24000
 
     /**
+     * 蓝牙 A2DP 从静默到出声有几百毫秒的链路唤醒延迟，期间系统会把 AudioTrack 开头的帧直接丢掉。
+     * 真机现象：进跟读页首次自动播放「I like the panda.」只听到「the panda」，马上点「听示范」重播完整。
+     * 对蓝牙路由且距上次播放已冷却一段时间的情况，在 PCM 前面垫一段静音，让唤醒发生在静音里。
+     */
+    private const val BT_LEAD_SILENCE_MS = 600L
+    private const val BT_REWARM_GAP_MS = 1500L
+    private var lastPlayEndedAt = 0L
+
+    private fun isBluetoothMediaRoute(context: Context): Boolean {
+        val am = context.applicationContext.getSystemService(AudioManager::class.java) ?: return false
+        val attrs =
+            AudioAttributes
+                .Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build()
+        val routed =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                runCatching { am.getAudioDevicesForAttributes(attrs).toList() }.getOrNull()
+            } else {
+                null
+            }
+        val devices =
+            routed?.takeIf { it.isNotEmpty() }
+                ?: runCatching { am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList() }.getOrDefault(emptyList())
+        return devices.any { d ->
+            val type = d.type
+            type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+                type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+                (
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                        (
+                            type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
+                                type == AudioDeviceInfo.TYPE_BLE_SPEAKER ||
+                                type == AudioDeviceInfo.TYPE_BLE_BROADCAST
+                        )
+                ) ||
+                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && type == AudioDeviceInfo.TYPE_HEARING_AID)
+        }
+    }
+
+    /**
      * 播一段 PCM：STATIC 模式一次性写好再播，短句延迟最小。
      * 返回 AudioTrack，便于调用方 stop 掉上一段。
      */
     fun play(
         samples: FloatArray,
+        context: Context,
         onDone: (() -> Unit)? = null,
     ): AudioTrack? {
         if (samples.isEmpty()) return null
         return runCatching {
+            val now = SystemClock.elapsedRealtime()
+            val bluetooth = isBluetoothMediaRoute(context)
+            val leadFrames =
+                if (bluetooth && (lastPlayEndedAt == 0L || now - lastPlayEndedAt >= BT_REWARM_GAP_MS)) {
+                    (SAMPLE_RATE * BT_LEAD_SILENCE_MS / 1000L).toInt()
+                } else {
+                    0
+                }
+            val totalFrames = leadFrames + samples.size
             val track =
                 AudioTrack
                     .Builder()
@@ -181,20 +236,18 @@ internal object VikiKokoro {
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                             .build(),
                     ).setTransferMode(AudioTrack.MODE_STATIC)
-                    .setBufferSizeInBytes(samples.size * 4)
+                    .setBufferSizeInBytes(totalFrames * 4)
                     .build()
             // 响度对齐：内置词音是归一化过的 mp3，模型直出的 PCM 峰值常常只有 0.3 左右，
             // 直接播会明显比单词小声。这里把峰值拉到 0.92 再写，句子与单词同一档音量（UI_SPEC 附录 P.8）
             val peak = samples.maxOfOrNull { kotlin.math.abs(it) } ?: 0f
             val gain = if (peak in 0.05f..0.91f) 0.92f / peak else 1f
-            val out =
-                if (gain == 1f) {
-                    samples
-                } else {
-                    FloatArray(samples.size) { i -> (samples[i] * gain).coerceIn(-1f, 1f) }
-                }
+            val out = FloatArray(totalFrames)
+            for (i in samples.indices) out[leadFrames + i] = (samples[i] * gain).coerceIn(-1f, 1f)
+            if (leadFrames > 0) Log.i(KOKORO_TAG, "bt lead silence ${BT_LEAD_SILENCE_MS}ms frames=$leadFrames")
             track.write(out, 0, out.size, AudioTrack.WRITE_BLOCKING)
             track.setNotificationMarkerPosition(out.size)
+            lastPlayEndedAt = now + out.size * 1000L / SAMPLE_RATE
             // 播完一定自己释放：以前只在传了 onDone 时才挂监听，没传就等着下一次
             // 点喇叭被 stopKokoro 顺手收掉，等于常驻一台 AudioTrack 不还
             track.setPlaybackPositionUpdateListener(
