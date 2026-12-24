@@ -189,13 +189,18 @@ object VikiStudy {
         size: Int = BATCH_SIZE,
         ctx: android.content.Context? = null,
     ): List<StudyWord> =
-        runCatching {
-            if (ctx == null) return@runCatching emptyList<StudyWord>()
+        try {
+            if (ctx == null) return emptyList()
+            Timber.w("VikiStudy: nextBatch begin phase=%s filter=%s", phase, filter)
             val lib = runCatching { VikiLibrary.read(ctx) }.getOrNull()
+            Timber.w("VikiStudy: nextBatch lib ready cached=%b", lib != null)
             val mixQuota = vikiMixNewQuota(ctx)
+            Timber.w("VikiStudy: nextBatch acquire col phase=%s filter=%s size=%d", phase, filter, size)
             withCol {
+                Timber.w("VikiStudy: nextBatch col acquired phase=%s", phase)
                 val learnedNew = settledNewToday(ctx)
                 val learnedRev = settledRevToday(ctx)
+                Timber.w("VikiStudy: nextBatch learned new=%d rev=%d", learnedNew, learnedRev)
                 val newAvail: Int
                 val revAvail: Int
                 if (phase == PoolPhase.CORE) {
@@ -209,6 +214,7 @@ object VikiStudy {
                     newAvail = minOf(newCapLeft, VikiPlan.countPlanNew(this, ctx))
                     revAvail = minOf(revCapLeft, VikiPlan.countDueReview(this, ctx))
                 }
+                Timber.w("VikiStudy: nextBatch avail new=%d rev=%d", newAvail, revAvail)
                 val allowNew = filter != StudyFilter.REVIEW_ONLY
                 val allowRev = filter != StudyFilter.NEW_ONLY
                 var n = if (allowNew) minOf(newAvail, mixQuota) else 0
@@ -257,9 +263,15 @@ object VikiStudy {
                     val sw = studyWordOf(cid, f, isNew = true, lib = lib) ?: continue
                     out.add(sw)
                 }
+                Timber.w("VikiStudy: nextBatch picked n=%d r=%d out=%d", n, r, out.size)
                 out
             }
-        }.getOrElse { emptyList() }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            Timber.w(e, "VikiStudy: nextBatch failed")
+            emptyList()
+        }
 
     /**
      * 词级已学词头集合：任一册卡 `type≠0`（lrn / rev / 重学）即算该词已学（SPEC §9.3 口径 1）。

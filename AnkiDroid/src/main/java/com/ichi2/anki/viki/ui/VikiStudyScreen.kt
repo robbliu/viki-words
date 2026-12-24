@@ -187,6 +187,7 @@ fun VikiStudyScreen(
                             pool,
                             scopeLabel,
                             pronRecords,
+                            filter,
                         )
                     }
                 }.getOrElse { e ->
@@ -287,7 +288,19 @@ fun VikiStudyScreen(
     }
 
     suspend fun load() {
-        awaitSettle()
+        // 续组时先把界面切回加载态，避免上一组的结算页残留；任何异常/取消都必须离开加载态，
+        // 不能停在此处只留一句「正在整理这一组…」。
+        phase = StudyPhase.LOADING
+        Timber.w("VikiStudy: load start pool=%s filter=%s", pool, filter)
+        try {
+            awaitSettle()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            Timber.w(e, "VikiStudy: awaitSettle failed")
+        }
+        Timber.w("VikiStudy: load awaitSettle done pool=%s", pool)
+        try {
         val size = VikiStudy.batchSize(ctx)
         val next =
             withContext(Dispatchers.IO) {
@@ -321,6 +334,7 @@ fun VikiStudyScreen(
                     picked
                 }
             }
+        Timber.w("VikiStudy: load nextBatch done size=%d", next.size)
         batch = next
         index = 0
         correct = 0
@@ -348,6 +362,17 @@ fun VikiStudyScreen(
                 next.any { it.isNew } -> StudyPhase.LEARN
                 else -> StudyPhase.PREP
             }
+        Timber.w("VikiStudy: load done -> phase=%s size=%d", phase, next.size)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            Timber.w("VikiStudy: load cancelled")
+            throw e
+        } catch (e: Throwable) {
+            Timber.w(e, "VikiStudy: load failed")
+            batch = emptyList()
+            remaining = RemainingInfo(0, 0, 0, 0)
+            summary = null
+            phase = StudyPhase.DONE
+        }
     }
 
     /** 结算页按钮去向：目标池续一组 / 进继续池 / 限定词集再来一组 / 回首页 */
@@ -1009,6 +1034,7 @@ private suspend fun buildStudySummary(
     pool: PoolPhase,
     scopeLabel: String?,
     pronRecords: List<PronAttempt> = emptyList(),
+    filter: StudyFilter = StudyFilter.MIXED,
 ): SummaryOutcome {
     val wrongSet = wrongWords.toSet()
     val gradSet = graduatedWords.toSet()
@@ -1096,12 +1122,19 @@ private suspend fun buildStudySummary(
         )
     }
 
-    val coreLeft = remaining.revCore + remaining.newCore
-    val contLeft = remaining.revCont + remaining.newCont
+    // 入口过滤后的剩余账：只看新词 / 只看复习时，另一侧的目标与库存不算进「还差几个词」与
+    // 「是否清完」，否则该复习啦做完一组会误显示「继续下一组」，点进去取词为空。
+    val allowNew = filter != StudyFilter.REVIEW_ONLY
+    val allowRev = filter != StudyFilter.NEW_ONLY
+    val coreLeft = (if (allowRev) remaining.revCore else 0) + (if (allowNew) remaining.newCore else 0)
+    val contLeft = (if (allowRev) remaining.revCont else 0) + (if (allowNew) remaining.newCont else 0)
+    val coreCleared =
+        (!allowRev || remaining.remRev == 0) && (!allowNew || remaining.remNew == 0)
+    val contEmpty = (!allowRev || remaining.revCont == 0) && (!allowNew || remaining.newCont == 0)
 
     // 继续池：核心已清完，硬上限内的加分练习
     if (pool == PoolPhase.CONT) {
-        if (remaining.contEmpty) {
+        if (contEmpty) {
             // D 继续池掏空
             return SummaryOutcome(
                 data(
@@ -1127,18 +1160,45 @@ private suspend fun buildStudySummary(
 
     // 核心池
     when {
-        remaining.coreCleared ->
+        coreCleared -> {
             // B 核心全清、两目标达成：主出口回首页，「再练一组」放次按钮（主动进继续池，不自动续）
+            if (filter == StudyFilter.REVIEW_ONLY && remaining.remNew > 0) {
+                // 复习入口：只把复习目标算清，新词目标还差着，文案不能说「全部达成」
+                return SummaryOutcome(
+                    data(
+                        pill = "今日复习目标已达成 · 新词还差 ${remaining.remNew} 个",
+                        title = if (allRight) "这一组全对，漂亮！" else "今天的复习都过完啦",
+                        primary = "回首页",
+                        secondary = if (contEmpty) null else "再练一组",
+                    ),
+                    primaryNav = SummaryNav.Exit,
+                    secondaryNav = if (contEmpty) null else SummaryNav.ContinueCont,
+                )
+            }
+            if (filter == StudyFilter.NEW_ONLY && remaining.remRev > 0) {
+                // 新词入口：只把新词目标算清，复习目标还差着
+                return SummaryOutcome(
+                    data(
+                        pill = "今日新词目标已达成 · 复习还差 ${remaining.remRev} 个",
+                        title = if (allRight) "这一组全对，漂亮！" else "今天的新词学完啦",
+                        primary = "回首页",
+                        secondary = if (contEmpty) null else "再练一组",
+                    ),
+                    primaryNav = SummaryNav.Exit,
+                    secondaryNav = if (contEmpty) null else SummaryNav.ContinueCont,
+                )
+            }
             return SummaryOutcome(
                 data(
                     pill = "今天的目标全部达成啦",
                     title = if (allRight) "这一组全对，漂亮！" else "今天目标达成啦",
                     primary = "回首页",
-                    secondary = "再练一组",
+                    secondary = if (contEmpty) null else "再练一组",
                 ),
                 primaryNav = SummaryNav.Exit,
-                secondaryNav = SummaryNav.ContinueCont,
+                secondaryNav = if (contEmpty) null else SummaryNav.ContinueCont,
             )
+        }
         else -> {
             // A 核心池非最后一组
             val queueLeft = coreLeft + contLeft
