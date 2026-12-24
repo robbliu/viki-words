@@ -192,12 +192,26 @@ fun VikiStudyScreen(
                     }
                 }.getOrElse { e ->
                     Timber.w(e, "VikiStudy: buildStudySummary failed")
+                    android.util.Log.w(
+                        "VikiStudyAudit",
+                        "SUMMARY_FALLBACK entry=${studyAuditEntry(scopeLabel, filter)} pool=$pool batch=${batch.size}",
+                        e,
+                    )
                     null
                 }
             if (outcome != null) {
+                android.util.Log.w(
+                    "VikiStudyAudit",
+                    "SUMMARY_OK entry=${studyAuditEntry(scopeLabel, filter)} pool=$pool batch=${batch.size} title=${outcome.data.title}",
+                )
                 summary = outcome.data
                 primaryNav = outcome.primaryNav
                 secondaryNav = outcome.secondaryNav
+            } else {
+                // 兜底：结算数据整理失败也不能永远停在「正在整理这一组…」，给一张中性的可退出页。
+                summary = studyFallbackSummary(studySec, correct, batch.size)
+                primaryNav = SummaryNav.Exit
+                secondaryNav = null
             }
         } else {
             summary = null
@@ -267,24 +281,44 @@ fun VikiStudyScreen(
     }
 
     suspend fun beginQuiz() {
-        val plan =
-            withContext(Dispatchers.IO) {
-                buildStudyQuizPlan(
-                    batch,
-                    VikiQuizLevel.current(ctx),
-                    library,
-                    options = VikiQuizLevel.optionCount(ctx),
-                    // 抽出题前先读一遍每个词的掌握档：II/III 优先产出题，0/I 优先识别题
-                    levels = batch.associate { it.word.lowercase() to VikiMastery.level(ctx, it.word) },
-                    soundOn =
-                        androidx.preference.PreferenceManager
-                            .getDefaultSharedPreferences(ctx)
-                            .getBoolean("viki_sound_enabled", true),
-                )
-            }
-        quizPlan = plan
-        index = 0
-        phase = StudyPhase.QUIZ
+        try {
+            val plan =
+                withContext(Dispatchers.IO) {
+                    buildStudyQuizPlan(
+                        batch,
+                        VikiQuizLevel.current(ctx),
+                        library,
+                        options = VikiQuizLevel.optionCount(ctx),
+                        // 抽出题前先读一遍每个词的掌握档：II/III 优先产出题，0/I 优先识别题
+                        levels = batch.associate { it.word.lowercase() to VikiMastery.level(ctx, it.word) },
+                        soundOn =
+                            androidx.preference.PreferenceManager
+                                .getDefaultSharedPreferences(ctx)
+                                .getBoolean("viki_sound_enabled", true),
+                    )
+                }
+            quizPlan = plan
+            index = 0
+            phase = StudyPhase.QUIZ
+            android.util.Log.w(
+                "VikiStudyAudit",
+                "QUIZ_PLAN_OK entry=${studyAuditEntry(scopeLabel, filter)} size=${plan.size}",
+            )
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            // 组题失败不能停在「准备检查…」：记审计日志并落一张空批次结算页让用户能退。
+            Timber.w(e, "VikiStudy: beginQuiz failed")
+            android.util.Log.w(
+                "VikiStudyAudit",
+                "QUIZ_PLAN_FAILED entry=${studyAuditEntry(scopeLabel, filter)} batch=${batch.size}",
+                e,
+            )
+            batch = emptyList()
+            quizPlan = emptyList()
+            summary = null
+            phase = StudyPhase.DONE
+        }
     }
 
     suspend fun load() {
@@ -301,73 +335,74 @@ fun VikiStudyScreen(
         }
         Timber.w("VikiStudy: load awaitSettle done pool=%s", pool)
         try {
-        val size = VikiStudy.batchSize(ctx)
-        val next =
-            withContext(Dispatchers.IO) {
-                // 错题本 / 词本：范围是用户挑的那批词；首页：今日队列
-                val scope = scopeWords
-                if (scope != null) {
-                    Timber.w("VikiStudy: load 词集练习 scopeSize=%d words=%s", scope.size, scope)
-                    VikiStudy.nextBatchInWords(scope, order, size, ctx)
-                } else {
-                    Timber.w("VikiStudy: load 主会话(scope=null) filter=%s pool=%s", filter, pool)
-                    // #130 根治 + 2026-12-18 恢复原设计：主会话直接读原册库存（不建/读筛牌组），
-                    // 每次取词都是一次新鲜查询：答过的卡（今日已答排除）自然掉出。
-                    var picked = VikiStudy.nextBatch(pool, filter, size, ctx)
-                    // 目标池取空且该入口的目标已清 → 重入降级进继续池（加分练习，可超目标）。
-                    if (picked.isEmpty() && pool == PoolPhase.CORE) {
-                        val rem = VikiStudy.remaining(ctx)
-                        val coreDone =
-                            when (filter) {
-                                StudyFilter.MIXED -> rem.coreCleared
-                                StudyFilter.NEW_ONLY -> rem.remNew == 0
-                                StudyFilter.REVIEW_ONLY -> rem.remRev == 0
-                            }
-                        if (coreDone) {
-                            val cont = VikiStudy.nextBatch(PoolPhase.CONT, filter, size, ctx)
-                            if (cont.isNotEmpty()) {
-                                pool = PoolPhase.CONT
-                                picked = cont
+            val size = VikiStudy.batchSize(ctx)
+            val next =
+                withContext(Dispatchers.IO) {
+                    // 错题本 / 词本：范围是用户挑的那批词；首页：今日队列
+                    val scope = scopeWords
+                    if (scope != null) {
+                        Timber.w("VikiStudy: load 词集练习 scopeSize=%d words=%s", scope.size, scope)
+                        VikiStudy.nextBatchInWords(scope, order, size, ctx)
+                    } else {
+                        Timber.w("VikiStudy: load 主会话(scope=null) filter=%s pool=%s", filter, pool)
+                        // #130 根治 + 2026-12-18 恢复原设计：主会话直接读原册库存（不建/读筛牌组），
+                        // 每次取词都是一次新鲜查询：答过的卡（今日已答排除）自然掉出。
+                        var picked = VikiStudy.nextBatch(pool, filter, size, ctx)
+                        // 目标池取空且该入口的目标已清 → 重入降级进继续池（加分练习，可超目标）。
+                        if (picked.isEmpty() && pool == PoolPhase.CORE) {
+                            val rem = VikiStudy.remaining(ctx)
+                            val coreDone =
+                                when (filter) {
+                                    StudyFilter.MIXED -> rem.coreCleared
+                                    StudyFilter.NEW_ONLY -> rem.remNew == 0
+                                    StudyFilter.REVIEW_ONLY -> rem.remRev == 0
+                                }
+                            if (coreDone) {
+                                val cont = VikiStudy.nextBatch(PoolPhase.CONT, filter, size, ctx)
+                                if (cont.isNotEmpty()) {
+                                    pool = PoolPhase.CONT
+                                    picked = cont
+                                }
                             }
                         }
+                        picked
                     }
-                    picked
                 }
-            }
-        Timber.w("VikiStudy: load nextBatch done size=%d", next.size)
-        batch = next
-        index = 0
-        correct = 0
-        wrongWords = emptyList()
-        graduatedWords = emptyList()
-        lookBack = null
-        retriedWords = emptySet()
-        inPlace = null
-        remaining =
-            if (scopeWords != null) {
-                RemainingInfo(0, 0, 0, 0)
-            } else {
-                withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
-            }
-        quizPlan = emptyList()
-        pronTask = null
-        pronRecords = emptyList()
-        pronSeen = 0
-        doneLine = ""
-        learnIndex = 0
-        // 一组里没有新词（纯复习）就直接进检测，不给看卡
-        phase =
-            when {
-                next.isEmpty() -> StudyPhase.DONE
-                next.any { it.isNew } -> StudyPhase.LEARN
-                else -> StudyPhase.PREP
-            }
-        Timber.w("VikiStudy: load done -> phase=%s size=%d", phase, next.size)
+            Timber.w("VikiStudy: load nextBatch done size=%d", next.size)
+            batch = next
+            index = 0
+            correct = 0
+            wrongWords = emptyList()
+            graduatedWords = emptyList()
+            lookBack = null
+            retriedWords = emptySet()
+            inPlace = null
+            remaining =
+                if (scopeWords != null) {
+                    RemainingInfo(0, 0, 0, 0)
+                } else {
+                    withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+                }
+            quizPlan = emptyList()
+            pronTask = null
+            pronRecords = emptyList()
+            pronSeen = 0
+            doneLine = ""
+            learnIndex = 0
+            // 一组里没有新词（纯复习）就直接进检测，不给看卡
+            phase =
+                when {
+                    next.isEmpty() -> StudyPhase.DONE
+                    next.any { it.isNew } -> StudyPhase.LEARN
+                    else -> StudyPhase.PREP
+                }
+            Timber.w("VikiStudy: load done -> phase=%s size=%d", phase, next.size)
         } catch (e: kotlinx.coroutines.CancellationException) {
             Timber.w("VikiStudy: load cancelled")
             throw e
         } catch (e: Throwable) {
             Timber.w(e, "VikiStudy: load failed")
+            android.util.Log.w("VikiStudyAudit", "LOAD_FAILED entry=${studyAuditEntry(scopeLabel, filter)} pool=$pool", e)
             batch = emptyList()
             remaining = RemainingInfo(0, 0, 0, 0)
             summary = null
@@ -378,6 +413,11 @@ fun VikiStudyScreen(
     /** 结算页按钮去向：目标池续一组 / 进继续池 / 限定词集再来一组 / 回首页 */
     fun applyNav(nav: SummaryNav) {
         Timber.w("VikiStudy: applyNav nav=%s pool=%s", nav, pool)
+        // 防连点：结算页按钮在 recomposition 前被点两下会并发两次 load()。
+        if (phase == StudyPhase.LOADING) {
+            android.util.Log.w("VikiStudyAudit", "LOAD_DUPLICATE_IGNORED nav=$nav")
+            return
+        }
         when (nav) {
             SummaryNav.Exit -> onExit()
             SummaryNav.RepeatScope,
@@ -1023,6 +1063,70 @@ private suspend fun buildPronTask(
     )
 }
 
+/** 日志审计用的入口名：scope 入口带来源 label，主会话区分混出 / 新词 / 复习。 */
+private fun studyAuditEntry(
+    scopeLabel: String?,
+    filter: StudyFilter,
+): String =
+    when {
+        scopeLabel != null -> "scope:$scopeLabel"
+        filter == StudyFilter.NEW_ONLY -> "new"
+        filter == StudyFilter.REVIEW_ONLY -> "review"
+        else -> "mixed"
+    }
+
+/** 主会话按入口区分的对象名：混合＝词 / 新词＝新词 / 复习＝复习。 */
+private fun studySceneLabel(filter: StudyFilter): String =
+    when (filter) {
+        StudyFilter.NEW_ONLY -> "新词"
+        StudyFilter.REVIEW_ONLY -> "复习"
+        StudyFilter.MIXED -> "词"
+    }
+
+/** 目标清完时的大字（全对时由调用方替换为「这一组全对，漂亮！」）。 */
+private fun studyDoneTitle(filter: StudyFilter): String = "今天的${studySceneLabel(filter)}都过完啦"
+
+/** 空批次 / 继续池掏空时的顶部大字：主会话按入口说清对象，限定词集明确说这批词里没有可练的。 */
+private fun studyEmptyTitle(
+    scopeLabel: String?,
+    filter: StudyFilter,
+): String =
+    if (scopeLabel != null) {
+        "「$scopeLabel」里暂时没有可练的词"
+    } else {
+        studyDoneTitle(filter)
+    }
+
+/** 空批次 / 继续池掏空时的小胶囊。 */
+private fun studyEmptyPill(
+    scopeLabel: String?,
+    filter: StudyFilter,
+): String =
+    when {
+        scopeLabel != null -> "「$scopeLabel」· 这一组"
+        filter == StudyFilter.NEW_ONLY -> "今天没有更多新词可以练了"
+        filter == StudyFilter.REVIEW_ONLY -> "今天没有更多复习词可以练了"
+        else -> "今天没有更多该复习 / 该学的词了"
+    }
+
+/** 结算数据整理失败时的保底页：不谎报任何目标达成，只给一句中性说明和「回首页」。 */
+private fun studyFallbackSummary(
+    usedSec: Int,
+    correct: Int,
+    asked: Int,
+): SummaryData =
+    SummaryData(
+        pill = "这一组已结束",
+        title = "结算信息没整理出来，先回首页吧",
+        usedSec = usedSec,
+        correct = correct,
+        asked = asked,
+        thirdValue = "+0",
+        thirdLabel = "新认得",
+        words = emptyList(),
+        primary = "回首页",
+    )
+
 private suspend fun buildStudySummary(
     ctx: android.content.Context,
     batch: List<StudyWord>,
@@ -1100,8 +1204,8 @@ private suspend fun buildStudySummary(
     if (batch.isEmpty()) {
         return SummaryOutcome(
             data(
-                pill = "今天的词都过完啦",
-                title = "今天的词都过完啦",
+                pill = studyEmptyPill(scopeLabel, filter),
+                title = studyEmptyTitle(scopeLabel, filter),
                 primary = "回首页",
             ),
             primaryNav = SummaryNav.Exit,
@@ -1138,8 +1242,8 @@ private suspend fun buildStudySummary(
             // D 继续池掏空
             return SummaryOutcome(
                 data(
-                    pill = "今天没有更多该复习 / 该学的词了",
-                    title = "今天的词都过完啦",
+                    pill = studyEmptyPill(scopeLabel, filter),
+                    title = studyEmptyTitle(scopeLabel, filter),
                     primary = "回首页",
                 ),
                 primaryNav = SummaryNav.Exit,
@@ -1180,7 +1284,7 @@ private suspend fun buildStudySummary(
                 return SummaryOutcome(
                     data(
                         pill = "今日新词目标已达成 · 复习还差 ${remaining.remRev} 个",
-                        title = if (allRight) "这一组全对，漂亮！" else "今天的新词学完啦",
+                        title = if (allRight) "这一组全对，漂亮！" else studyDoneTitle(filter),
                         primary = "回首页",
                         secondary = if (contEmpty) null else "再练一组",
                     ),
@@ -1191,7 +1295,7 @@ private suspend fun buildStudySummary(
             return SummaryOutcome(
                 data(
                     pill = "今天的目标全部达成啦",
-                    title = if (allRight) "这一组全对，漂亮！" else "今天目标达成啦",
+                    title = if (allRight) "这一组全对，漂亮！" else studyDoneTitle(filter),
                     primary = "回首页",
                     secondary = if (contEmpty) null else "再练一组",
                 ),

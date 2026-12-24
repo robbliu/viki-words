@@ -25,7 +25,6 @@ import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.QuizMode
-import com.ichi2.anki.viki.ui.VikiPronEngine
 import com.ichi2.anki.viki.ui.QuizScope
 import com.ichi2.anki.viki.ui.VikiBadge
 import com.ichi2.anki.viki.ui.VikiBadgesScreen
@@ -35,6 +34,7 @@ import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiLibrary
 import com.ichi2.anki.viki.ui.VikiLibraryScreen
 import com.ichi2.anki.viki.ui.VikiPlacementFilter
+import com.ichi2.anki.viki.ui.VikiPronEngine
 import com.ichi2.anki.viki.ui.VikiQuizScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiStats
@@ -758,6 +758,10 @@ class VikiHomeActivity : AnkiActivity() {
                 return@launch
             }
             studyMode.value = mode
+            // 首页三个入口永远是今日队列：防御性清掉之前限定词集可能残留的 scope/label，
+            // 否则会被 VikiStudyScreen 当成错题本 / 词本入口（走 nextBatchInWords 且标题串台）。
+            studyScope.value = null
+            studyScopeLabel.value = null
             clearOrigin()
             studyOpen.value = true
             saveStudyResume()
