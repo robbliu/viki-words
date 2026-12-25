@@ -528,21 +528,21 @@ fun VikiSettingsScreen(
                             title = "备份到本机",
                             summary = "只含学习进度、设置和我的词本",
                             value = "导出",
-                        ) { onExportBackup?.invoke() },
+                        ) { withParentPin { onExportBackup?.invoke() } },
                     )
                     add(
                         RowSpec(
                             title = "从备份恢复",
                             summary = "选 .viki 文件，先看差异再合并",
                             value = "选文件",
-                        ) { onRestoreBackup?.invoke() },
+                        ) { withParentPin { onRestoreBackup?.invoke() } },
                     )
                     add(
                         RowSpec(
                             title = "自动快照",
                             summary = "每天 1 份，留最近 7 天；含学习进度、设置和我的词本",
                             value = snapshotText,
-                        ) { onRestoreSnapshot?.invoke() },
+                        ) { withParentPin { onRestoreSnapshot?.invoke() } },
                     )
                     if (hasPreRestore) {
                         add(
@@ -550,7 +550,7 @@ fun VikiSettingsScreen(
                                 title = "撤销上次恢复",
                                 summary = "恢复成恢复前的学习状态和设置",
                                 value = "撤销",
-                            ) { onUndoRestore?.invoke() },
+                            ) { withParentPin { onUndoRestore?.invoke() } },
                         )
                     }
                 }
