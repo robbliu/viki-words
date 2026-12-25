@@ -46,7 +46,10 @@ def main() -> int:
         if len(parts) > 6 and parts[6].strip():
             img_names.add(parts[6].strip())
     media_names = set(media.values())
-    print("note img names", len(img_names), "missing from media", len(img_names - media_names), sorted(img_names - media_names)[:10])
+    missing = sorted(img_names - media_names)
+    print("note img names", len(img_names), "missing from media", len(missing))
+    if missing:
+        print("missing sample", [ascii(x) for x in missing[:10]])
     con.close()
     return 0
 

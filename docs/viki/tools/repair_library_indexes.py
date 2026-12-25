@@ -52,6 +52,18 @@ def main() -> int:
         ids[2121] = 3747
         changes.append(f"ZK slot 2121: {old}(OUT) -> 3747(adore)")
 
+    # 1b. modal may (2098): split the month-sense example/image off from month May (3729)
+    e = E[2098]
+    if "May has thirty-one days." in (e.get("st") or ""):
+        e["cn"] = "aux.可以；可能，也许"
+        e["st"] = "May I come in?\nMay I use your pen?\nYou may sit here."
+        e["sc"] = "我可以进来吗？\n我可以用你的钢笔吗？\n你可以坐这里。"
+        e["syl"] = "may"
+        e["img"] = "may-modal.webp"
+        e["co"] = "May I...?::我可以……吗？\nmay be::可能是"
+        e["cf"] = "May::五月（大写是月份）\ncan::能够（may 更客气，也可表示可能）"
+        changes.append("entry 2098(may): modal examples/image split from May(month)")
+
     # 2. PRI duplicate miss
     pri = book_by_code(lib, "XSC-DIEBIAN-PRI")
     pids = pri["entries"]

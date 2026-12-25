@@ -39506,14 +39506,14 @@
   {
    "w": "may",
    "ipa": "/meɪ/",
-   "cn": "v.可能，也许",
+   "cn": "aux.可以；可能，也许",
    "en": "used to ask a question or make a request in a polite way",
-   "st": "May has thirty-one days.\nMay is warm and green.\nChildren's Day is on the first of May.",
-   "sc": "五月有三十一天。\n五月又暖又绿。\n儿童节在五月一日。",
-   "syl": "May",
-   "img": "may.jpg",
-   "co": "in May::在五月\nMay Day::五一节",
-   "cf": "may::可以（大写才是五月）"
+   "st": "May I come in?\nMay I use your pen?\nYou may sit here.",
+   "sc": "我可以进来吗？\n我可以用你的钢笔吗？\n你可以坐这里。",
+   "syl": "may",
+   "img": "may-modal.webp",
+   "co": "May I...?::我可以……吗？\nmay be::可能是",
+   "cf": "May::五月（大写是月份）\ncan::能够（may 更客气，也可表示可能）"
   },
   {
    "w": "bike",

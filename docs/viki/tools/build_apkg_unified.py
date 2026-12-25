@@ -165,7 +165,13 @@ def main() -> int:
         guid_key = lw
         if book_lw_counts.get(lw, 0) > 1 and w != lw:
             guid_key = f"{lw}|{w}"
-        img = word_pool.get(lw)
+        # 词条显式指定的 .webp 优先（may 情态动词用 may-modal.webp，月份 May 仍走 may.jpg）
+        img = None
+        explicit_img = (e.get("img") or "").strip()
+        if explicit_img.lower().endswith(".webp"):
+            img = word_pool.get(Path(explicit_img).stem.lower())
+        if not img:
+            img = word_pool.get(lw)
         if not img:
             # 词形变体兜底：复数/三单/过去式、去空格、去连字符
             for cand in word_variants(lw):
