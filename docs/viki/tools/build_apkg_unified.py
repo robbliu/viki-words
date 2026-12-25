@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import os
 from pathlib import Path
@@ -151,6 +152,9 @@ def main() -> int:
     # 新卡位置：Anki 的 new 队列按 due 升序取卡，due 全 0 会排不出顺序
     # （老包 8137 张卡 due=0，平板「只看新词」为 0，2026-12-13 踩坑）
     card_pos = 0
+    # 同一册里若同时有 may / May 这类仅大小写不同的词条，GUID 只用小写会撞车；
+    # 保留小写词原有 GUID，只给大写词加后缀（不影响其它册已有的 GUID）。
+    book_lw_counts: collections.Counter[str] = collections.Counter()
 
     def note_for(code: str, unit: int, e: dict, tags: list[str]) -> genanki.Note:
         nonlocal img_missing, one_line, card_pos
@@ -158,6 +162,9 @@ def main() -> int:
         pos = card_pos
         w = (e.get("w") or "").strip()
         lw = w.lower()
+        guid_key = lw
+        if book_lw_counts.get(lw, 0) > 1 and w != lw:
+            guid_key = f"{lw}|{w}"
         img = word_pool.get(lw)
         if not img:
             # 词形变体兜底：复数/三单/过去式、去空格、去连字符
@@ -230,7 +237,7 @@ def main() -> int:
                 clean(e.get("co", "")),
                 clean(e.get("cf", "")),
             ],
-            guid=genanki.guid_for(code, w.lower()),
+            guid=genanki.guid_for(code, guid_key),
             tags=tags + [code],
             due=pos,
         )
@@ -243,6 +250,11 @@ def main() -> int:
         if not idxs:
             print(f"{book['code']:18s} 空册，跳过")
             continue
+        book_lw_counts = collections.Counter(
+            (entries[x].get("w") or "").strip().lower()
+            for x in idxs
+            if 0 <= x < len(entries)
+        )
         deck_name = f"Viki Words::{series.get(book['seriesId'], book['seriesId'])}::{book['name']}"
         deck = genanki.Deck(genanki_dummy_id(book["code"]), deck_name)
         units = book.get("units") or [0] * len(idxs)

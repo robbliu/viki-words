@@ -3202,7 +3202,7 @@
    "stage": "PRI",
    "seriesId": "BCZ",
    "kind": "wordlist",
-   "total": 1631,
+   "total": 1630,
    "entries": [
     425,
     1869,
@@ -3886,7 +3886,6 @@
     364,
     2227,
     536,
-    1580,
     2228,
     2229,
     2230,
@@ -5519,7 +5518,6 @@
     29,
     25,
     17,
-    16,
     9,
     11,
     6,
@@ -6476,7 +6474,7 @@
    "stage": "JUN",
    "seriesId": "BCZ",
    "kind": "wordlist",
-   "total": 2619,
+   "total": 2618,
    "entries": [
     2635,
     2634,
@@ -6875,7 +6873,6 @@
     594,
     704,
     343,
-    2603,
     2728,
     2729,
     2730,
@@ -13782,8 +13779,8 @@
     4079,
     4080,
     2189,
-    2098,
-    4081,
+    3729,
+    3747,
     2435,
     3240
    ]
@@ -33315,13 +33312,13 @@
    "ipa": "/mɪs/",
    "cn": "v.怀念，思念；错过",
    "en": "to fail to hit, catch, reach, or get (something)",
-   "st": "Miss Wang is my teacher.\nMiss Li is our English teacher.\nGood morning, Miss Zhang!",
-   "sc": "王老师是我的老师。\n李老师是我们的英语老师。\n早上好，张老师！",
+   "st": "I miss my grandma.\nDon't miss the bus.\nWe miss our old teacher.",
+   "sc": "我想念我的奶奶。\n别错过公交车。\n我们想念我们的老师。",
    "syl": "miss",
-   "img": "1580.webp",
+   "img": "miss.webp",
    "fo": "misses::复数",
-   "co": "Miss Li::李老师（女）\nMiss Wang is kind::王老师很和善",
-   "cf": "Mr::先生（说男的老师）\nMrs::太太（说结婚的女老师）"
+   "co": "miss the bus::错过公交车\nmiss you::想念你",
+   "cf": "Miss::老师（大写，后面接姓）\nMr::先生（说男的老师）"
   },
   {
    "w": "drive away",
@@ -57546,7 +57543,7 @@
    "st": "I adore my little sister.\nShe adores music and dance.\nMy dog adores long walks.",
    "sc": "我特别喜欢我的妹妹。\n她喜爱音乐和舞蹈。\n我的狗特别爱长时间散步。",
    "syl": "a-dore",
-   "img": "",
+   "img": "adore.webp",
    "fo": "adores::三单\nadored::过去式\nadoring::现在分词",
    "co": "adore music::喜爱音乐\nadore my parents::爱我的父母",
    "cf": "love::爱（adore 语气更强，更口语）"
@@ -57559,7 +57556,7 @@
    "st": "The rainbow is a big arc.\nDraw an arc on the paper.\nThe ball flew in a high arc.",
    "sc": "彩虹是一道大弧。\n在纸上画一条弧。\n球飞成高高的弧线。",
    "syl": "arc",
-   "img": "",
+   "img": "arc.webp",
    "fo": "arcs::复数",
    "co": "a big arc::一道大弧\ndraw an arc::画一条弧",
    "cf": "curve::曲线（arc 更像圆弧的一段）"
@@ -57572,7 +57569,7 @@
    "st": "I felt awkward at the party.\nIt was an awkward question.\nHe looked awkward in the big coat.",
    "sc": "我在聚会上觉得尴尬。\n那是个让人尴尬的问题。\n他穿着那件大衣显得笨拙。",
    "syl": "awk-ward",
-   "img": "",
+   "img": "awkward.webp",
    "fo": "more awkward::比较级\nthe most awkward::最高级",
    "co": "feel awkward::感到尴尬\nan awkward silence::尴尬的沉默",
    "cf": "embarrassed::尴尬的（人感到；awkward 可指事或人）"
@@ -57585,7 +57582,7 @@
    "st": "The beggar sat by the road.\nA poor beggar asked me for bread.\nThe beggar had an old coat.",
    "sc": "那个乞丐坐在路边。\n一个穷乞丐向我要面包。\n那乞丐穿着一件旧外套。",
    "syl": "beg-gar",
-   "img": "",
+   "img": "beggar.webp",
    "fo": "beggars::复数",
    "co": "a poor beggar::一个穷乞丐\nan old beggar::一个老乞丐",
    "cf": "beg::乞讨（beggar 是人）"
@@ -57598,7 +57595,7 @@
    "st": "The cat sat beneath the table.\nA small river runs beneath the bridge.\nHe hid the key beneath the stone.",
    "sc": "猫坐在桌子下面。\n一条小河流过桥下。\n他把钥匙藏在石头下面。",
    "syl": "be-neath",
-   "img": "",
+   "img": "beneath.webp",
    "fo": "",
    "co": "beneath the tree::在树下\nbeneath the table::在桌子下面",
    "cf": "under::在下面（beneath 更书面）"
@@ -57611,7 +57608,7 @@
    "st": "My buddy plays football with me.\nHe is my best buddy at school.\nThe two buddies share a desk.",
    "sc": "我的伙伴和我一起踢足球。\n他是我在学校最好的伙伴。\n这两个伙伴共用一张课桌。",
    "syl": "bud-dy",
-   "img": "",
+   "img": "buddy.webp",
    "fo": "buddies::复数",
    "co": "my best buddy::我最好的伙伴\nschool buddy::学校里的伙伴",
    "cf": "friend::朋友（buddy 更口语，多指男孩）"
@@ -57624,7 +57621,7 @@
    "st": "He chuckled at the funny story.\nShe chuckled and shook her head.\nThe baby chuckled in her arms.",
    "sc": "他听了那个笑话轻声笑了。\n她轻声笑着摇了摇头。\n宝宝在她怀里咯咯地笑。",
    "syl": "chuc-kle",
-   "img": "",
+   "img": "chuckle.webp",
    "fo": "chuckles::三单\nchuckled::过去式\nchuckling::现在分词",
    "co": "chuckle at a joke::为笑话轻声笑",
    "cf": "laugh::大笑（chuckle 是轻声笑）"
@@ -57637,7 +57634,7 @@
    "st": "She has the competence to lead.\nPractice builds competence in math.\nHe showed his competence in the test.",
    "sc": "她有领导的能力。\n练习能提高数学能力。\n他在测试中展现了能力。",
    "syl": "com-pe-tence",
-   "img": "",
+   "img": "competence.webp",
    "fo": "",
    "co": "professional competence::专业能力\nlanguage competence::语言能力",
    "cf": "ability::能力（competence 更强调够用、能胜任）"
@@ -57650,7 +57647,7 @@
    "st": "A good deed makes us happy.\nHelping others is a good deed.\nHis deed saved the little cat.",
    "sc": "做好事让我们快乐。\n帮助别人是一件好事。\n他的行为救了那只小猫。",
    "syl": "deed",
-   "img": "",
+   "img": "deed.webp",
    "fo": "deeds::复数",
    "co": "a good deed::一件好事\ndo a good deed::做一件好事",
    "cf": "action::行为（deed 多指好坏评价的行为）"
@@ -57663,7 +57660,7 @@
    "st": "The cup has a small defect.\nWe found a defect in the toy.\nEvery person has some defects.",
    "sc": "这个杯子有个小缺陷。\n我们在玩具上发现了一个缺陷。\n每个人都有缺点。",
    "syl": "de-fect",
-   "img": "",
+   "img": "defect.webp",
    "fo": "defects::复数",
    "co": "a small defect::一个小缺陷\nfind a defect::发现缺陷",
    "cf": "shortcoming::缺点（多指性格；defect 多指物品）"
@@ -57676,7 +57673,7 @@
    "st": "The rain deprived us of the game.\nWar deprives children of their homes.\nDon't deprive him of his sleep.",
    "sc": "那场雨让我们没法玩。\n战争让孩子们失去家园。\n别剥夺他的睡眠。",
    "syl": "de-prive",
-   "img": "",
+   "img": "deprive.webp",
    "fo": "deprives::三单\ndeprived::过去式\ndepriving::现在分词",
    "co": "deprive sb. of sth.::剥夺某人某物",
    "cf": "rob::抢（rob 抢东西；deprive 让人失去）"
@@ -57689,7 +57686,7 @@
    "st": "The detective found the lost dog.\nMy uncle is a famous detective.\nThe detective asked us many questions.",
    "sc": "侦探找到了走失的狗。\n我叔叔是位有名的侦探。\n侦探问了我们很多问题。",
    "syl": "de-tec-tive",
-   "img": "",
+   "img": "detective.webp",
    "fo": "detectives::复数",
    "co": "a famous detective::一位名侦探\ndetective story::侦探故事",
    "cf": "police::警察（detective 专查案件）"
@@ -57702,7 +57699,7 @@
    "st": "Her devotion to her family is great.\nThe doctor works with devotion.\nWe thanked him for his devotion.",
    "sc": "她对家庭的奉献很大。\n这位医生全心投入工作。\n我们感谢他的奉献。",
    "syl": "de-vo-tion",
-   "img": "",
+   "img": "devotion.webp",
    "fo": "",
    "co": "devotion to family::对家庭的奉献\nwork with devotion::全心工作",
    "cf": "love::爱（devotion 含有付出、投入）"
@@ -57715,7 +57712,7 @@
    "st": "Dew lay on the green grass.\nThe leaves shine with morning dew.\nDew forms on cold nights.",
    "sc": "露水落在青草上。\n叶子闪着晨露的光。\n露水在冷夜里形成。",
    "syl": "dew",
-   "img": "",
+   "img": "dew.webp",
    "fo": "",
    "co": "morning dew::晨露\ndew on the grass::草上的露水",
    "cf": "rain::雨（dew 是小水珠）"
@@ -57728,7 +57725,7 @@
    "st": "The drought made the river dry.\nFarmers worry about the long drought.\nMany plants died in the drought.",
    "sc": "干旱使河水干涸。\n农民担心长期干旱。\n许多植物在干旱中死去。",
    "syl": "drought",
-   "img": "",
+   "img": "drought.webp",
    "fo": "droughts::复数",
    "co": "a long drought::一场长期干旱\nsevere drought::严重干旱",
    "cf": "flood::洪水（drought 是没水，flood 是水多）"
@@ -57741,7 +57738,7 @@
    "st": "I envy her new bike.\nDon't envy others, work harder.\nHis envy showed on his face.",
    "sc": "我羡慕她的新自行车。\n别羡慕别人，努力一点。\n他脸上的羡慕看得出来。",
    "syl": "en-vy",
-   "img": "",
+   "img": "envy.webp",
    "fo": "envies::三单\nenvied::过去式\nenvying::现在分词",
    "co": "envy sb. sth.::羡慕某人某物",
    "cf": "jealous::嫉妒（envy 也可指羡慕好东西）"
@@ -57754,7 +57751,7 @@
    "st": "The singer has many followers.\nA follower copied his every move.\nHer followers cheered at the show.",
    "sc": "这位歌手有很多追随者。\n一个追随者模仿他的每个动作。\n她的追随者在演出上欢呼。",
    "syl": "fol-low-er",
-   "img": "",
+   "img": "follower.webp",
    "fo": "followers::复数",
    "co": "a loyal follower::忠实追随者",
    "cf": "fan::粉丝（follower 更强调跟随）"
@@ -57767,7 +57764,7 @@
    "st": "Blue eyes come from a gene.\nEach parent gives us genes.\nScientists study the human gene.",
    "sc": "蓝眼睛来自一种基因。\n每位父母都给我们基因。\n科学家研究人类基因。",
    "syl": "gene",
-   "img": "",
+   "img": "gene.webp",
    "fo": "genes::复数",
    "co": "a gene for eye color::决定眼睛颜色的基因",
    "cf": "DNA::脱氧核糖核酸（gene 是其中的片段）"
@@ -57780,7 +57777,7 @@
    "st": "She dances with grace.\nThe swan moved with great grace.\nHe thanked us with grace.",
    "sc": "她跳舞很优美。\n天鹅动作十分优美。\n他彬彬有礼地谢我们。",
    "syl": "grace",
-   "img": "",
+   "img": "grace.webp",
    "fo": "",
    "co": "with grace::优美地；得体地",
    "cf": "beauty::美（grace 多指动作、举止）"
@@ -57793,7 +57790,7 @@
    "st": "Please grind the coffee beans.\nThe mill grinds wheat into flour.\nHe grinds his teeth at night.",
    "sc": "请把咖啡豆磨碎。\n磨坊把小麦磨成面粉。\n他晚上磨牙。",
    "syl": "grind",
-   "img": "",
+   "img": "grind.webp",
    "fo": "grinds::三单\nground::过去式\ngrinding::现在分词",
    "co": "grind coffee beans::磨咖啡豆\ngrind wheat::磨小麦",
    "cf": "cut::切（grind 是磨成粉）"
@@ -57806,7 +57803,7 @@
    "st": "The blue sky looks like heaven.\nGrandma said he went to heaven.\nThis quiet garden is my heaven.",
    "sc": "蓝天看起来像天堂。\n奶奶说他去了天堂。\n这个安静的花园就是我的天堂。",
    "syl": "heav-en",
-   "img": "",
+   "img": "heaven.webp",
    "fo": "",
    "co": "go to heaven::上天堂",
    "cf": "sky::天空（heaven 指天堂）"
@@ -57819,7 +57816,7 @@
    "st": "The cake was an instant hit.\nHe gave an instant answer.\nInstant noodles are easy to cook.",
    "sc": "这蛋糕立刻大受欢迎。\n他立刻回答了。\n方便面很容易煮。",
    "syl": "in-stant",
-   "img": "",
+   "img": "instant.webp",
    "fo": "instants::复数",
    "co": "instant noodles::方便面\nin an instant::立刻",
    "cf": "quick::快的（instant 更强调一瞬间）"
@@ -57832,7 +57829,7 @@
    "st": "The song has a lovely lyric.\nShe wrote the lyric herself.\nI can sing the lyric by heart.",
    "sc": "这首歌的歌词很美。\n她自己写了歌词。\n我能背下歌词唱出来。",
    "syl": "lyr-ic",
-   "img": "",
+   "img": "lyric.webp",
    "fo": "lyrics::复数",
    "co": "song lyrics::歌词",
    "cf": "poem::诗（lyric 是配歌的词）"
@@ -57845,7 +57842,7 @@
    "st": "The old temple has great majesty.\nThe mountains stood in majesty.\nPeople bowed before the king's majesty.",
    "sc": "这座古庙很有威严。\n群山巍然而立。\n人们在国王的威严前鞠躬。",
    "syl": "ma-jes-ty",
-   "img": "",
+   "img": "majesty.webp",
    "fo": "",
    "co": "the majesty of the mountains::群山的雄伟",
    "cf": "power::力量（majesty 含庄严感）"
@@ -57858,7 +57855,7 @@
    "st": "The mighty river runs to the sea.\nHe is a mighty football player.\nThe mighty tree shades the yard.",
    "sc": "这条大河奔向大海。\n他是个强壮的球员。\n那棵大树为院子遮阳。",
    "syl": "mighty",
-   "img": "",
+   "img": "mighty.webp",
    "fo": "mightier::比较级\nmightiest::最高级",
    "co": "a mighty river::大河",
    "cf": "strong::强壮（mighty 更书面、更强）"
@@ -57871,7 +57868,7 @@
    "st": "Bird migration happens every autumn.\nThe migration took three weeks.\nScientists watch the whale migration.",
    "sc": "鸟类每年秋天迁徙。\n这次迁徙用了三周。\n科学家观察鲸鱼迁徙。",
    "syl": "mi-gra-tion",
-   "img": "",
+   "img": "migration.webp",
    "fo": "migrations::复数",
    "co": "bird migration::鸟类迁徙",
    "cf": "travel::旅行（migration 指成群迁居）"
@@ -57884,7 +57881,7 @@
    "st": "My mom nags me about homework.\nDon't nag him all day.\nShe nagged until I cleaned my room.",
    "sc": "我妈妈唠叨我的作业。\n别整天唠叨他。\n她一直唠叨到我打扫房间。",
    "syl": "nag",
-   "img": "",
+   "img": "nag.webp",
    "fo": "nags::三单\nnagged::过去式\nnagging::现在分词",
    "co": "nag sb. about sth.::唠叨某人某事",
    "cf": "complain::抱怨（nag 是反复催）"
@@ -57897,7 +57894,7 @@
    "st": "He has a scar on his arm.\nThe cut left a small scar.\nThe scar made him proud.",
    "sc": "他手臂上有道疤。\n那个伤口留下小疤。\n那道疤让他自豪。",
    "syl": "scar",
-   "img": "",
+   "img": "scar.webp",
    "fo": "scars::复数",
    "co": "a scar on the arm::手臂上的疤",
    "cf": "wound::伤口（scar 是伤好后留下的）"
@@ -57910,7 +57907,7 @@
    "st": "We went sightseeing in the old town.\nSightseeing made us very tired.\nThe bus is for sightseeing.",
    "sc": "我们去老城观光了。\n观光让我们很累。\n这辆巴士用来观光。",
    "syl": "sight-see-ing",
-   "img": "",
+   "img": "sightseeing.webp",
    "fo": "",
    "co": "go sightseeing::去观光\na sightseeing bus::观光巴士",
    "cf": "visit::参观（sightseeing 强调看景点）"
@@ -57923,7 +57920,7 @@
    "st": "You can buy it with a credit card.\nThe shop gives credit to good customers.\nHer hard work earned her credit.",
    "sc": "你可以用信用卡买。\n店里给好顾客赊账。\n她的努力为她赢得赞誉。",
    "syl": "cred-it",
-   "img": "",
+   "img": "credit.webp",
    "fo": "credits::复数",
    "co": "credit card::信用卡\ngive sb. credit::称赞某人",
    "cf": "praise::赞扬（credit 含信任、认可）"
@@ -57936,7 +57933,7 @@
    "st": "Water is critical for life.\nThis is a critical moment for us.\nHis help was critical to our team.",
    "sc": "水对生命至关重要。\n这对我们是个关键时刻。\n他的帮助对我们队很关键。",
    "syl": "crit-ic-al",
-   "img": "",
+   "img": "critical.webp",
    "fo": "more critical::比较级\nthe most critical::最高级",
    "co": "be critical for::对……至关重要\na critical moment::关键时刻",
    "cf": "important::重要（critical 更强调不可少）"
@@ -57949,7 +57946,7 @@
    "st": "We must maintain a clean classroom.\nHe maintains his bike every month.\nShe maintains a good mood all day.",
    "sc": "我们必须保持教室干净。\n他每月保养自行车。\n她一整天都保持好心情。",
    "syl": "main-tain",
-   "img": "",
+   "img": "maintain.webp",
    "fo": "maintains::三单\nmaintained::过去式\nmaintaining::现在分词",
    "co": "maintain order::维持秩序\nmaintain a car::保养汽车",
    "cf": "keep::保持（maintain 更强调持续维护）"
@@ -57962,7 +57959,7 @@
    "st": "The grand hotel stands by the lake.\nWe had a grand time at the party.\nThe grand old building has many windows.",
    "sc": "那家豪华酒店坐落在湖边。\n我们在聚会上玩得很开心。\n那座宏伟的老建筑有很多窗。",
    "syl": "grand",
-   "img": "",
+   "img": "grand.webp",
    "fo": "grander::比较级\ngrandest::最高级",
    "co": "a grand hotel::豪华酒店\nhave a grand time::玩得很痛快",
    "cf": "great::伟大（grand 多指气派、宏大）"
@@ -57975,7 +57972,7 @@
    "st": "There was a gradual change in weather.\nHe made gradual progress in math.\nThe hill has a gradual slope.",
    "sc": "天气逐渐变化。\n他在数学上逐步进步。\n这山坡度很缓。",
    "syl": "gradu-al",
-   "img": "",
+   "img": "gradual.webp",
    "fo": "more gradual::比较级",
    "co": "a gradual change::逐渐的变化\nmake gradual progress::逐步进步",
    "cf": "sudden::突然（gradual 是慢慢来）"
@@ -57988,7 +57985,7 @@
    "st": "A soft mist covered the lake.\nThe mist went away after sunrise.\nWe walked slowly through the mist.",
    "sc": "一层薄雾笼罩着湖面。\n日出后雾散了。\n我们慢慢走过雾里。",
    "syl": "mist",
-   "img": "",
+   "img": "mist.webp",
    "fo": "mists::复数",
    "co": "morning mist::晨雾\nthick mist::浓雾",
    "cf": "fog::雾（mist 更薄更轻）"
@@ -58001,7 +57998,7 @@
    "st": "The clinic opens at eight.\nMy mother works in a small clinic.\nWe went to the clinic for a check.",
    "sc": "诊所八点开门。\n我妈妈在一家小诊所工作。\n我们去诊所做了检查。",
    "syl": "clin-ic",
-   "img": "",
+   "img": "clinic.webp",
    "fo": "clinics::复数",
    "co": "go to the clinic::去诊所\nwork in a clinic::在诊所工作",
    "cf": "hospital::医院（clinic 规模小）"
@@ -58014,7 +58011,7 @@
    "st": "China exports tea to many countries.\nThe export of fruit grew last year.\nThey export cars from this port.",
    "sc": "中国向许多国家出口茶叶。\n去年水果出口增长了。\n他们从这个港口出口汽车。",
    "syl": "ex-port",
-   "img": "",
+   "img": "export.webp",
    "fo": "exports::三单\nexported::过去式\nexporting::现在分词",
    "co": "export tea::出口茶叶\nexport to::出口到",
    "cf": "import::进口（export 是卖出去）"
@@ -58027,7 +58024,7 @@
    "st": "He is a reliable friend.\nThis old bike is still reliable.\nWe need reliable information.",
    "sc": "他是个可靠的朋友。\n这辆旧自行车还挺可靠。\n我们需要可靠的消息。",
    "syl": "re-li-a-ble",
-   "img": "",
+   "img": "reliable.webp",
    "fo": "more reliable::比较级\nthe most reliable::最高级",
    "co": "a reliable friend::可靠的朋友\nreliable news::可靠的消息",
    "cf": "trusted::可信的（reliable 强调靠得住、不易坏）"
@@ -58040,7 +58037,7 @@
    "st": "He scanned the page quickly.\nPlease scan this picture for me.\nHer eyes scanned the room.",
    "sc": "他快速扫视了那一页。\n请帮我把这张图片扫描一下。\n她的眼睛扫过房间。",
    "syl": "scan",
-   "img": "",
+   "img": "scan.webp",
    "fo": "scans::三单\nscanned::过去式\nscanning::现在分词",
    "co": "scan a page::扫描一页\nscan the room::扫视房间",
    "cf": "read::读（scan 是快速看或扫描）"
@@ -58053,7 +58050,7 @@
    "st": "The little town has its own charm.\nHer smile charmed everyone.\nHe was charmed by the old song.",
    "sc": "这个小镇有它自己的魅力。\n她的微笑迷住了每个人。\n他被那首老歌迷住了。",
    "syl": "charm",
-   "img": "",
+   "img": "charm.webp",
    "fo": "charms::三单\ncharmed::过去式\ncharming::现在分词",
    "co": "the charm of the town::小镇的魅力\nbe charmed by::被……迷住",
    "cf": "attract::吸引（charm 更含迷人感）"
@@ -58066,7 +58063,7 @@
    "st": "We need flour to make bread.\nShe bought a bag of flour.\nMix the flour with water.",
    "sc": "我们需要面粉做面包。\n她买了一袋面粉。\n把面粉和水混合。",
    "syl": "flour",
-   "img": "",
+   "img": "flour.webp",
    "fo": "",
    "co": "a bag of flour::一袋面粉\nmake bread with flour::用面粉做面包",
    "cf": "flower::花（读音相同，别混）"
@@ -58079,7 +58076,7 @@
    "st": "Please fetch me some water.\nThe dog fetched the ball.\nHe fetched his coat and went out.",
    "sc": "请给我取点水来。\n狗把球叼了回来。\n他取了外套就出门了。",
    "syl": "fetch",
-   "img": "",
+   "img": "fetch.webp",
    "fo": "fetches::三单\nfetched::过去式\nfetching::现在分词",
    "co": "fetch water::取水\nfetch the ball::把球捡回来",
    "cf": "bring::带来（fetch 强调去取再拿回）"
@@ -58092,7 +58089,7 @@
    "st": "The show was terrific.\nWe had a terrific day at the beach.\nHer drawing is terrific.",
    "sc": "演出棒极了。\n我们在海边度过了很棒的一天。\n她的画好极了。",
    "syl": "ter-rif-ic",
-   "img": "",
+   "img": "terrific.webp",
    "fo": "more terrific::比较级",
    "co": "a terrific show::精彩的演出",
    "cf": "terrible::可怕的（terrific 是极好的，别写混）"
@@ -58105,7 +58102,7 @@
    "st": "She is fluent in English.\nHis French is quite fluent.\nHe speaks fluent Chinese.",
    "sc": "她英语说得很流利。\n他的法语相当流利。\n他讲一口流利的中文。",
    "syl": "flu-ent",
-   "img": "",
+   "img": "fluent.webp",
    "fo": "more fluent::比较级",
    "co": "be fluent in::在……上流利\nfluent English::流利的英语",
    "cf": "smooth::顺畅（fluent 专指语言）"
@@ -58118,7 +58115,7 @@
    "st": "The kind man showed mercy to the cat.\nThey asked the king for mercy.\nShe had no mercy on cheating.",
    "sc": "那位好心人对猫很慈悲。\n他们求国王开恩。\n她对作弊毫不宽容。",
    "syl": "mercy",
-   "img": "",
+   "img": "mercy.webp",
    "fo": "",
    "co": "show mercy to::对……宽容\nbeg for mercy::求饶",
    "cf": "pity::同情（mercy 含宽恕不罚）"
@@ -58131,7 +58128,7 @@
    "st": "Eggs are full of protein.\nWe need protein to grow.\nMilk gives us protein every day.",
    "sc": "鸡蛋富含蛋白质。\n我们需要蛋白质来长身体。\n牛奶每天给我们蛋白质。",
    "syl": "pro-tein",
-   "img": "",
+   "img": "protein.webp",
    "fo": "",
    "co": "rich in protein::富含蛋白质",
    "cf": "fat::脂肪（protein 是蛋白质）"
@@ -58144,7 +58141,7 @@
    "st": "She showed me her photo album.\nThe band will make a new album.\nOur family album has old pictures.",
    "sc": "她给我看她的相簿。\n乐队要做一张新专辑。\n我们的家庭相簿里有老照片。",
    "syl": "al-bum",
-   "img": "",
+   "img": "album.webp",
    "fo": "albums::复数",
    "co": "photo album::相簿\na new album::新专辑",
    "cf": "book::书（album 专放照片或歌曲）"
@@ -58157,7 +58154,7 @@
    "st": "This farm breeds horses.\nCats breed very quickly.\nThey breed fish in that pond.",
    "sc": "这个农场养马。\n猫繁殖得很快。\n他们在那个池塘养鱼。",
    "syl": "breed",
-   "img": "",
+   "img": "breed.webp",
    "fo": "breeds::三单\nbred::过去式\nbreeding::现在分词",
    "co": "breed horses::养马\nbreed fish::养鱼",
    "cf": "raise::饲养（breed 含繁殖）"
@@ -58170,7 +58167,7 @@
    "st": "God bless you and your family.\nThe old man blessed the child.\nWe are blessed with good friends.",
    "sc": "愿上帝保佑你和你的家人。\n老人为孩子祝福。\n我们有好朋友是件幸事。",
    "syl": "bless",
-   "img": "",
+   "img": "bless.webp",
    "fo": "blesses::三单\nblessed::过去式\nblessing::现在分词",
    "co": "God bless you::愿上帝保佑你\nbe blessed with::有幸拥有",
    "cf": "thank::感谢（bless 是祝福）"
@@ -58183,7 +58180,7 @@
    "st": "The old roof leaks in the rain.\nWater leaked from the pipe.\nWe found a leak in the boat.",
    "sc": "那座旧屋顶下雨时漏水。\n水从管子里漏出来。\n我们发现在船上有个漏洞。",
    "syl": "leak",
-   "img": "",
+   "img": "leak.webp",
    "fo": "leaks::三单\nleaked::过去式\nleaking::现在分词",
    "co": "a gas leak::煤气泄漏",
    "cf": "drop::滴（leak 是漏出）"
@@ -58196,7 +58193,7 @@
    "st": "After the run I felt great thirst.\nHe drank water to stop his thirst.\nThe hot day gave us thirst.",
    "sc": "跑完我感到很渴。\n他喝水止渴。\n热天让我们口渴。",
    "syl": "thirst",
-   "img": "",
+   "img": "thirst.webp",
    "fo": "",
    "co": "feel thirst::感到口渴",
    "cf": "hunger::饥饿（thirst 是渴）"
@@ -58209,7 +58206,7 @@
    "st": "It is obvious that he is tired.\nHer joy was obvious to us.\nThe answer is quite obvious.",
    "sc": "很明显他累了。\n她的高兴对我们来说很明显。\n答案很清楚。",
    "syl": "ob-vi-ous",
-   "img": "",
+   "img": "obvious.webp",
    "fo": "more obvious::比较级",
    "co": "it is obvious that::很明显……\nfor obvious reasons::原因很明显",
    "cf": "clear::清楚（obvious 更强调一眼看出）"
@@ -58222,7 +58219,7 @@
    "st": "She passed the test with ease.\nThis bike is easy to ride.\nHe eased the box onto the floor.",
    "sc": "她轻松通过了测试。\n这辆自行车很好骑。\n他把箱子轻轻放到地上。",
    "syl": "ease",
-   "img": "",
+   "img": "ease.webp",
    "fo": "eases::三单\neased::过去式\neasing::现在分词",
    "co": "with ease::轻松地\nat ease::自在",
    "cf": "easy::容易的（ease 是名词/动词）"
@@ -58235,7 +58232,7 @@
    "st": "The old wall collapsed in the rain.\nHe collapsed after the long race.\nThe tent collapsed in the wind.",
    "sc": "那堵旧墙在雨里塌了。\n长跑后他倒下了。\n帐篷被风吹塌了。",
    "syl": "col-lapse",
-   "img": "",
+   "img": "collapse.webp",
    "fo": "collapses::三单\ncollapsed::过去式\ncollapsing::现在分词",
    "co": "the wall collapsed::墙塌了\ncollapse from tiredness::累倒",
    "cf": "fall::倒下（collapse 是整片垮掉）"
@@ -58248,7 +58245,7 @@
    "st": "Metal expands when it gets hot.\nThe city keeps expanding each year.\nPlease expand your answer a little.",
    "sc": "金属受热会膨胀。\n这座城市每年都在扩张。\n请把你的回答展开一点。",
    "syl": "ex-pand",
-   "img": "",
+   "img": "expand.webp",
    "fo": "expands::三单\nexpanded::过去式\nexpanding::现在分词",
    "co": "expand the business::扩大业务",
    "cf": "grow::生长（expand 指体积或范围变大）"
@@ -58261,7 +58258,7 @@
    "st": "The small cafe is a quiet haven.\nThis room is my safe haven.\nThe park is a haven for birds.",
    "sc": "这家小咖啡馆是个安静的避风处。\n这个房间是我的安全港湾。\n这个公园是鸟儿的乐园。",
    "syl": "haven",
-   "img": "",
+   "img": "haven.webp",
    "fo": "havens::复数",
    "co": "a safe haven::安全港湾",
    "cf": "shelter::庇护所（haven 更含安宁感）"
@@ -58274,7 +58271,7 @@
    "st": "The doctor cured her cold.\nRest can cure a tired body.\nThey found a cure for the fever.",
    "sc": "医生治好了她的感冒。\n休息能治好疲劳的身体。\n他们找到了治高烧的药。",
    "syl": "cure",
-   "img": "",
+   "img": "cure.webp",
    "fo": "cures::三单\ncured::过去式\ncuring::现在分词",
    "co": "cure a disease::治病\nfind a cure::找到疗法",
    "cf": "treat::治疗（cure 强调治好）"
@@ -58287,7 +58284,7 @@
    "st": "A flag hangs on the tall pole.\nThe North Pole is very cold.\nHe climbed up the pole quickly.",
    "sc": "旗子挂在长杆上。\n北极非常冷。\n他很快爬上了那根杆子。",
    "syl": "pole",
-   "img": "",
+   "img": "pole.webp",
    "fo": "poles::复数",
    "co": "the North Pole::北极\na flag pole::旗杆",
    "cf": "rod::杆（pole 更长、更直立）"
@@ -58300,7 +58297,7 @@
    "st": "He claims the bike is his.\nShe claimed the prize happily.\nThe letter claims to be a gift.",
    "sc": "他说那辆自行车是他的。\n她高兴地领取了奖品。\n信里说这是一份礼物。",
    "syl": "claim",
-   "img": "",
+   "img": "claim.webp",
    "fo": "claims::三单\nclaimed::过去式\nclaiming::现在分词",
    "co": "claim the prize::领取奖品\nclaim to be::声称是",
    "cf": "say::说（claim 含主张、要求）"
@@ -58313,7 +58310,7 @@
    "st": "The players ran onto the pitch.\nHe pitched the ball very fast.\nThe song went up in pitch.",
    "sc": "球员们跑上球场。\n他把球投得很快。\n这首歌的音调升高了。",
    "syl": "pitch",
-   "img": "",
+   "img": "pitch.webp",
    "fo": "pitches::三单\npitched::过去式\npitching::现在分词",
    "co": "a football pitch::足球场\npitch a tent::搭帐篷",
    "cf": "field::场地（pitch 多指球场）"
@@ -58326,7 +58323,7 @@
    "st": "The road is rough and narrow.\nHis hands are rough from work.\nWe had a rough day yesterday.",
    "sc": "这条路又颠又窄。\n他的手因干活而粗糙。\n我们昨天过得很不顺。",
    "syl": "rough",
-   "img": "",
+   "img": "rough.webp",
    "fo": "rougher::比较级\nroughest::最高级",
    "co": "a rough road::颠簸的路\nrough hands::粗糙的手",
    "cf": "smooth::光滑（rough 是粗糙）"
@@ -58339,7 +58336,7 @@
    "st": "Many people came to the funeral.\nThe funeral was quiet and sad.\nHe spoke at his teacher's funeral.",
    "sc": "很多人来参加葬礼。\n葬礼安静而悲伤。\n他在老师的葬礼上讲了话。",
    "syl": "fu-ner-al",
-   "img": "",
+   "img": "funeral.webp",
    "fo": "funerals::复数",
    "co": "go to a funeral::参加葬礼",
    "cf": "wedding::婚礼（funeral 是丧礼）"
@@ -58352,7 +58349,7 @@
    "st": "The little dog nearly starved.\nDon't let the birds starve in winter.\nThey starved for three days.",
    "sc": "那只小狗差点饿死。\n别让鸟儿在冬天饿着。\n他们饿了三天。",
    "syl": "starve",
-   "img": "",
+   "img": "starve.webp",
    "fo": "starves::三单\nstarved::过去式\nstarving::现在分词",
    "co": "starve to death::饿死\nbe starving::饿极了",
    "cf": "hungry::饿（starve 程度更重）"
@@ -58365,7 +58362,7 @@
    "st": "He is a great statesman.\nThe statesman gave a short speech.\nPeople still remember that statesman.",
    "sc": "他是位伟大的政治家。\n那位政治家作了简短演讲。\n人们还记得那位政治家。",
    "syl": "states-man",
-   "img": "",
+   "img": "statesman.webp",
    "fo": "statesmen::复数",
    "co": "a great statesman::伟大的政治家",
    "cf": "politician::政客（statesman 含敬意）"
@@ -58378,7 +58375,7 @@
    "st": "The dog panted after the run.\nHe was panting on the stairs.\nShe panted and wiped her face.",
    "sc": "狗跑完后喘气。\n他在楼梯上喘个不停。\n她喘着气擦擦脸。",
    "syl": "pant",
-   "img": "",
+   "img": "pant.webp",
    "fo": "pants::三单\npanted::过去式\npanting::现在分词",
    "co": "pant for air::喘气",
    "cf": "breathe::呼吸（pant 是急促喘气）"
@@ -58391,7 +58388,7 @@
    "st": "The school fee is not high.\nWe paid the fee for the trip.\nThere is a small fee for the bus.",
    "sc": "学费不高。\n我们付了这次旅行的费用。\n坐这趟巴士要收一点费用。",
    "syl": "fee",
-   "img": "",
+   "img": "fee.webp",
    "fo": "fees::复数",
    "co": "school fee::学费\npay a fee::付费",
    "cf": "price::价格（fee 多指服务费）"
@@ -58404,7 +58401,7 @@
    "st": "The two classes united for the game.\nWe must unite to help them.\nThe team united after the loss.",
    "sc": "两个班为比赛联合起来。\n我们必须团结起来帮他们。\n输了之后球队更团结了。",
    "syl": "unite",
-   "img": "",
+   "img": "unite.webp",
    "fo": "unites::三单\nunited::过去式\nuniting::现在分词",
    "co": "unite with::与……联合\nunite as one::团结一致",
    "cf": "join::加入（unite 强调合成一体）"
@@ -58417,7 +58414,7 @@
    "st": "Her writing is clear and neat.\nHe likes writing stories at night.\nGood writing takes much practice.",
    "sc": "她的字写得清楚工整。\n他喜欢在夜里写故事。\n好的写作需要大量练习。",
    "syl": "writ-ing",
-   "img": "",
+   "img": "writing.webp",
    "fo": "",
    "co": "in writing::以书面形式\nwriting skills::写作能力",
    "cf": "text::文字（writing 指书写或作品）"
@@ -58430,7 +58427,7 @@
    "st": "This city is an industrial city.\nThe industrial park is very large.\nIndustrial waste must be cleaned.",
    "sc": "这座城市是工业城市。\n这个工业园区很大。\n工业废料必须清理。",
    "syl": "in-dus-tri-al",
-   "img": "",
+   "img": "industrial.webp",
    "fo": "more industrial::比较级",
    "co": "industrial park::工业园区\nindustrial waste::工业废料",
    "cf": "factory::工厂（industrial 是形容词）"
@@ -58443,7 +58440,7 @@
    "st": "Please come here immediately.\nHe answered immediately after the bell.\nThe rain stopped immediately at noon.",
    "sc": "请立刻过来。\n铃响后他立刻回答了。\n正午雨立刻停了。",
    "syl": "im-me-di-ate-ly",
-   "img": "",
+   "img": "immediately.webp",
    "fo": "",
    "co": "immediately after::紧接着……之后",
    "cf": "at once::立刻（immediately 更书面）"
@@ -58456,7 +58453,7 @@
    "st": "The teachers had a conference on Monday.\nShe spoke at a big conference.\nOur conference room is on the third floor.",
    "sc": "周一老师们开了一个会。\n她在一个大会上发言。\n我们的会议室在三楼。",
    "syl": "con-fer-ence",
-   "img": "",
+   "img": "conference.webp",
    "fo": "conferences::复数",
    "co": "a press conference::新闻发布会\nattend a conference::参加会议",
    "cf": "meeting::会议（conference 更正式、规模更大）"
@@ -58469,7 +58466,7 @@
    "st": "Dinosaurs no longer exist.\nDoes life exist on other planets?\nMany old trees exist in this park.",
    "sc": "恐龙已经不存在了。\n别的星球上存在生命吗？\n这个公园里有许多古树。",
    "syl": "ex-ist",
-   "img": "",
+   "img": "exist.webp",
    "fo": "exists::三单\nexisted::过去式\nexisting::现在分词",
    "co": "exist in::存在于",
    "cf": "live::活着（exist 只表示存在）"
@@ -58482,7 +58479,7 @@
    "st": "The farm supplies us with fresh eggs.\nWater supply is short this summer.\nThey supply books to the school.",
    "sc": "这个农场供应我们新鲜鸡蛋。\n今年夏天供水紧张。\n他们向学校供应书籍。",
    "syl": "sup-ply",
-   "img": "",
+   "img": "supply.webp",
    "fo": "supplies::三单\nsupplied::过去式\nsupplying::现在分词",
    "co": "supply sb. with sth.::给某人供应某物\nwater supply::供水",
    "cf": "provide::提供（supply 含持续供给）"
@@ -58495,7 +58492,7 @@
    "st": "Your presence makes me happy.\nHe felt the presence of someone behind.\nHer presence calmed the whole class.",
    "sc": "有你在我就高兴。\n他感到身后有人。\n她一来全班就安静了。",
    "syl": "pres-ence",
-   "img": "",
+   "img": "presence.webp",
    "fo": "",
    "co": "in the presence of::在……面前",
    "cf": "attendance::出席（presence 指在场这件事）"
@@ -58508,7 +58505,7 @@
    "st": "The band records songs in a studio.\nShe has a small art studio at home.\nThe TV studio is full of lights.",
    "sc": "乐队在录音室录歌。\n她家里有个小画室。\n电视演播室满是灯光。",
    "syl": "stu-dio",
-   "img": "",
+   "img": "studio.webp",
    "fo": "studios::复数",
    "co": "a TV studio::电视演播室\nart studio::画室",
    "cf": "office::办公室（studio 是工作或录制场所）"
@@ -58521,7 +58518,7 @@
    "st": "We live in a quiet district.\nThe school district has ten schools.\nThis district is famous for tea.",
    "sc": "我们住在一个安静的区域。\n这个学区有十所学校。\n这个区以茶出名。",
    "syl": "dis-trict",
-   "img": "",
+   "img": "district.webp",
    "fo": "districts::复数",
    "co": "a school district::学区\nbusiness district::商业区",
    "cf": "area::地区（district 有行政划分含义）"
@@ -58534,7 +58531,7 @@
    "st": "He studies politics at college.\nPolitics is a hard topic for kids.\nShe has no interest in politics.",
    "sc": "他在大学学政治。\n对孩子来说政治是个难话题。\n她对政治没兴趣。",
    "syl": "pol-i-tics",
-   "img": "",
+   "img": "politics.webp",
    "fo": "",
    "co": "talk about politics::谈政治",
    "cf": "policy::政策（politics 是政治活动）"
@@ -58547,7 +58544,7 @@
    "st": "The judge believes in justice.\nJustice means being fair to all.\nThe story is about justice and kindness.",
    "sc": "这位法官相信正义。\n正义就是对所有人公平。\n这个故事讲的是正义与善良。",
    "syl": "justice",
-   "img": "",
+   "img": "justice.webp",
    "fo": "",
    "co": "do justice to::公平对待",
    "cf": "fair::公平（justice 是名词）"
@@ -58560,7 +58557,7 @@
    "st": "The computers are in one network.\nOur bus network covers the whole city.\nHe built a network of friends.",
    "sc": "这些电脑在同一个网络里。\n我们的公交网覆盖全城。\n他建立了一个朋友圈。",
    "syl": "net-work",
-   "img": "",
+   "img": "network.webp",
    "fo": "networks::复数",
    "co": "a computer network::电脑网络\nsocial network::社交网络",
    "cf": "net::网（network 更强调互联）"
@@ -58573,7 +58570,7 @@
    "st": "The room is five meters in length.\nWe waited for the length of a film.\nCut the rope to this length.",
    "sc": "这房间长五米。\n我们等了一部电影那么久。\n把绳子剪成这个长度。",
    "syl": "length",
-   "img": "",
+   "img": "length.webp",
    "fo": "lengths::复数",
    "co": "in length::在长度上\nat length::终于",
    "cf": "long::长的（length 是名词）"
@@ -58586,7 +58583,7 @@
    "st": "The payment is due next week.\nHe made the payment by phone.\nWe accept payment in cash.",
    "sc": "款项下周到期。\n他用手机付了款。\n我们接受现金付款。",
    "syl": "pay-ment",
-   "img": "",
+   "img": "payment.webp",
    "fo": "payments::复数",
    "co": "make a payment::付款\nmonthly payment::月付款",
    "cf": "fee::费用（payment 是付钱这件事）"
@@ -58599,7 +58596,7 @@
    "st": "He is a learned old teacher.\nShe has learned much from books.\nThe learned doctor explained it clearly.",
    "sc": "他是位博学的老教师。\n她从书本里学到了很多。\n那位博学的医生讲得很清楚。",
    "syl": "learned",
-   "img": "",
+   "img": "learned.webp",
    "fo": "",
    "co": "a learned man::博学的人",
    "cf": "learn::学习（learned 作形容词是博学的）"
@@ -58612,7 +58609,7 @@
    "st": "Each door has its own code.\nHe writes code for small games.\nPlease keep the code secret.",
    "sc": "每扇门有自己的密码。\n他为小游戏写代码。\n请把密码保密。",
    "syl": "code",
-   "img": "",
+   "img": "code.webp",
    "fo": "codes::复数",
    "co": "a secret code::密码\ndialing code::电话区号",
    "cf": "password::口令（code 可指密码或代码）"
@@ -58625,7 +58622,7 @@
    "st": "The river flows to the sea.\nWater flows into the small pool.\nTraffic flows slowly at night.",
    "sc": "这条河流向大海。\n水流进小池子。\n夜里车流很慢。",
    "syl": "flow",
-   "img": "",
+   "img": "flow.webp",
    "fo": "flows::三单\nflowed::过去式\nflowing::现在分词",
    "co": "flow into::流入\nflow of water::水流",
    "cf": "run::跑（flow 指液体流动）"
@@ -58638,7 +58635,7 @@
    "st": "His intention was to help us.\nShe had no bad intention.\nI told him my intention clearly.",
    "sc": "他的本意是帮我们。\n她没有坏心思。\n我把我的打算明确告诉了他。",
    "syl": "in-ten-tion",
-   "img": "",
+   "img": "intention.webp",
    "fo": "intentions::复数",
    "co": "have an intention to::打算……",
    "cf": "plan::计划（intention 是心里的意图）"
@@ -58651,7 +58648,7 @@
    "st": "China is a people's republic.\nThe republic has a long history.\nHe studies the republic's laws.",
    "sc": "中国是人民共和国。\n这个共和国有悠久历史。\n他研究共和国的法律。",
    "syl": "re-pub-lic",
-   "img": "",
+   "img": "republic.webp",
    "fo": "republics::复数",
    "co": "the People's Republic of China::中华人民共和国",
    "cf": "kingdom::王国（republic 无国王）"
@@ -58664,7 +58661,7 @@
    "st": "A small bird hid in the bush.\nThe bush is full of red flowers.\nHe planted a bush by the wall.",
    "sc": "一只小鸟躲在灌木丛里。\n这灌木开满红花。\n他在墙边种了一丛灌木。",
    "syl": "bush",
-   "img": "",
+   "img": "bush.webp",
    "fo": "bushes::复数",
    "co": "in the bush::在灌木丛里",
    "cf": "tree::树（bush 矮而多枝）"
@@ -58677,7 +58674,7 @@
    "st": "Dogs have great intelligence.\nShe works in intelligence work.\nHis intelligence helped the team win.",
    "sc": "狗很聪明。\n他从事情报工作。\n他的聪明帮球队赢了。",
    "syl": "in-tel-li-gence",
-   "img": "",
+   "img": "intelligence.webp",
    "fo": "",
    "co": "artificial intelligence::人工智能",
    "cf": "smart::聪明（intelligence 是名词）"
@@ -58690,7 +58687,7 @@
    "st": "Trust your own judgment.\nThe judge gave a fair judgment.\nHis judgment of people is good.",
    "sc": "相信你自己的判断。\n法官作出了公正的判决。\n他看人很准。",
    "syl": "judg-ment",
-   "img": "",
+   "img": "judgment.webp",
    "fo": "judgments::复数",
    "co": "make a judgment::作判断\npass judgment::作出判决",
    "cf": "decision::决定（judgment 含评断）"
@@ -58703,7 +58700,7 @@
    "st": "A small incident happened in class.\nThe incident was soon forgotten.\nPolice are looking into the incident.",
    "sc": "课上发生了一件小事。\n那件事很快被忘了。\n警察正在调查这起事件。",
    "syl": "in-cid-ent",
-   "img": "",
+   "img": "incident.webp",
    "fo": "incidents::复数",
    "co": "an unusual incident::一起异常事件",
    "cf": "accident::事故（incident 泛指出的事）"
@@ -58716,7 +58713,7 @@
    "st": "The monarch ruled for many years.\nThe monarch butterfly flies far.\nPeople cheered for the young monarch.",
    "sc": "那位君主统治了很多年。\n黑脉金斑蝶飞得很远。\n人们为年轻的君主欢呼。",
    "syl": "mon-arch",
-   "img": "",
+   "img": "monarch.webp",
    "fo": "monarchs::复数",
    "co": "a monarch butterfly::黑脉金斑蝶",
    "cf": "king::国王（monarch 更书面）"
@@ -58729,7 +58726,7 @@
    "st": "Please underline the key words.\nHe underlined the date in red.\nUnderline the wrong answer.",
    "sc": "请给关键单词画下划线。\n他用红笔给日期画了线。\n给错误答案画下划线。",
    "syl": "un-der-line",
-   "img": "",
+   "img": "underline.webp",
    "fo": "underlines::三单\nunderlined::过去式\nunderlining::现在分词",
    "co": "underline a word::给单词画线",
    "cf": "circle::圈出（underline 是画横线）"
@@ -58742,7 +58739,7 @@
    "st": "The water diminished in the bottle.\nHis interest in the game diminished.\nThe noise diminished after dark.",
    "sc": "瓶里的水减少了。\n他对游戏的兴趣减退了。\n天黑后噪声减弱了。",
    "syl": "di-min-ish",
-   "img": "",
+   "img": "diminish.webp",
    "fo": "diminishes::三单\ndiminished::过去式\ndiminishing::现在分词",
    "co": "diminish slowly::慢慢减少",
    "cf": "reduce::减少（diminish 常指自然变小）"
@@ -58755,7 +58752,7 @@
    "st": "Too much rain spoiled the trip.\nDon't spoil the little boy.\nThe milk spoiled in the heat.",
    "sc": "雨太多，把旅行搞砸了。\n别把这小男孩宠坏了。\n牛奶在热天变质了。",
    "syl": "spoil",
-   "img": "",
+   "img": "spoil.webp",
    "fo": "spoils::三单\nspoiled::过去式\nspoiling::现在分词",
    "co": "spoil the plan::破坏计划\nspoil a child::宠坏孩子",
    "cf": "ruin::毁掉（spoil 更口语）"
@@ -58768,7 +58765,7 @@
    "st": "Plants thrive in warm sun.\nThe small shop thrives this year.\nFish thrive in clean water.",
    "sc": "植物在温暖阳光下长得好。\n这家小店今年生意兴隆。\n鱼在干净水里长得旺。",
    "syl": "thrive",
-   "img": "",
+   "img": "thrive.webp",
    "fo": "thrives::三单\nthrived::过去式\nthriving::现在分词",
    "co": "thrive on::靠……兴旺",
    "cf": "grow::生长（thrive 强调长得好、兴旺）"
@@ -58781,7 +58778,7 @@
    "st": "They dispatched a doctor at once.\nThe letter was dispatched this morning.\nHe dispatched the boy to fetch water.",
    "sc": "他们立刻派出了一名医生。\n信今早寄出了。\n他派男孩去取水。",
    "syl": "dis-patch",
-   "img": "",
+   "img": "dispatch.webp",
    "fo": "dispatches::三单\ndispatched::过去式\ndispatching::现在分词",
    "co": "dispatch a team::派遣小队",
    "cf": "send::发送（dispatch 更强调迅速派出）"
@@ -58794,7 +58791,7 @@
    "st": "Students have access to the library.\nThe road gives access to the beach.\nHe has no access to the files.",
    "sc": "学生可以使用图书馆。\n这条路通往海滩。\n他无权查看这些文件。",
    "syl": "ac-cess",
-   "img": "",
+   "img": "access.webp",
    "fo": "",
    "co": "have access to::能使用；能接近\naccess the internet::上网",
    "cf": "enter::进入（access 是使用或接近的权利）"
@@ -58807,7 +58804,7 @@
    "st": "My mother fries eggs in the morning.\nWe fried fish in the pan.\nHe likes fried chicken.",
    "sc": "我妈妈早上煎鸡蛋。\n我们在锅里煎鱼。\n他喜欢炸鸡。",
    "syl": "fry",
-   "img": "",
+   "img": "fry.webp",
    "fo": "fries::三单\nfried::过去式\nfrying::现在分词",
    "co": "fry eggs::煎鸡蛋\nfried rice::炒饭",
    "cf": "boil::煮（fry 是油煎）"
@@ -58820,7 +58817,7 @@
    "st": "A beam of light came through the window.\nThe roof rests on a thick beam.\nThe sun beams warmly at noon.",
    "sc": "一道光从窗户射进来。\n屋顶架在粗梁上。\n中午阳光暖暖地照着。",
    "syl": "beam",
-   "img": "",
+   "img": "beam.webp",
    "fo": "beams::复数",
    "co": "a beam of light::一道光",
    "cf": "ray::光线（beam 常指成束的光）"
@@ -58833,7 +58830,7 @@
    "st": "I felt ashamed of my mistake.\nHe was ashamed to ask for help.\nShe looked ashamed after the fight.",
    "sc": "我为自己的错误感到羞愧。\n他不好意思开口求助。\n吵完架后她显得很羞愧。",
    "syl": "ashamed",
-   "img": "",
+   "img": "ashamed.webp",
    "fo": "more ashamed::比较级",
    "co": "be ashamed of::为……羞愧\nbe ashamed to do::不好意思做",
    "cf": "shy::害羞（ashamed 含羞耻感）"
@@ -58846,7 +58843,7 @@
    "st": "A helicopter flew over the hills.\nThe helicopter saved two people.\nWe watched the helicopter land.",
    "sc": "一架直升机飞过群山。\n直升机救出了两个人。\n我们看着直升机降落。",
    "syl": "heli-copter",
-   "img": "",
+   "img": "helicopter.webp",
    "fo": "helicopters::复数",
    "co": "a rescue helicopter::救援直升机",
    "cf": "airplane::飞机（helicopter 有旋翼）"
@@ -58859,7 +58856,7 @@
    "st": "Many animals live in the jungle.\nThe jungle is hot and wet.\nWe walked through the thick jungle.",
    "sc": "很多动物生活在丛林里。\n丛林又热又湿。\n我们走过茂密的丛林。",
    "syl": "jungle",
-   "img": "",
+   "img": "jungle.webp",
    "fo": "jungles::复数",
    "co": "in the jungle::在丛林里",
    "cf": "forest::森林（jungle 更湿更密，多指热带）"
@@ -58872,7 +58869,7 @@
    "st": "They found a fish fossil in the rock.\nThe museum shows many fossils.\nThis fossil is a million years old.",
    "sc": "他们在岩石里发现了鱼化石。\n博物馆展示了许多化石。\n这块化石有一百万年了。",
    "syl": "fossil",
-   "img": "",
+   "img": "fossil.webp",
    "fo": "fossils::复数",
    "co": "a fish fossil::鱼化石\nfossil fuels::化石燃料",
    "cf": "stone::石头（fossil 是石化的化石）"
@@ -58885,7 +58882,7 @@
    "st": "Please measure the table with a ruler.\nThe doctor measured my height.\nWe must measure how much water we use.",
    "sc": "请用尺子量一量桌子。\n医生量了我的身高。\n我们必须测量用水量。",
    "syl": "meas-ure",
-   "img": "",
+   "img": "measure.webp",
    "fo": "measures::三单\nmeasured::过去式\nmeasuring::现在分词",
    "co": "measure the size::测量尺寸\ntake measures::采取措施",
    "cf": "weigh::称重（measure 是量长度或数量）"
@@ -58898,7 +58895,7 @@
    "st": "The school made a big reform this year.\nReform takes time and patience.\nThey reformed the old rules.",
    "sc": "学校今年做了大改革。\n改革需要时间和耐心。\n他们改革了旧规定。",
    "syl": "re-form",
-   "img": "",
+   "img": "reform.webp",
    "fo": "reforms::三单\nreformed::过去式\nreforming::现在分词",
    "co": "reform the system::改革制度",
    "cf": "change::改变（reform 指改良性的改动）"
@@ -58911,7 +58908,7 @@
    "st": "The shop made a small profit.\nThey sold the apples at a profit.\nProfit is not the only goal.",
    "sc": "这家店赚了一点利润。\n他们把苹果赚着钱卖掉了。\n利润不是唯一的目标。",
    "syl": "profit",
-   "img": "",
+   "img": "profit.webp",
    "fo": "profits::复数",
    "co": "make a profit::获利",
    "cf": "income::收入（profit 是扣成本后的赚头）"
@@ -58924,7 +58921,7 @@
    "st": "Good discipline makes a good class.\nHe has strong self-discipline.\nThe team trains with discipline.",
    "sc": "好的纪律造就好的班级。\n他有很强的自律。\n球队训练很有纪律。",
    "syl": "dis-cip-line",
-   "img": "",
+   "img": "discipline.webp",
    "fo": "",
    "co": "self-discipline::自律\nkeep discipline::保持纪律",
    "cf": "rule::规则（discipline 指守规矩的状态）"
@@ -58937,7 +58934,7 @@
    "st": "She reacted quickly to the noise.\nHow did he react to the news?\nThe cat reacted to the bell.",
    "sc": "她听到响声立刻有了反应。\n他对这消息反应如何？\n猫听到铃声有了反应。",
    "syl": "re-act",
-   "img": "",
+   "img": "react.webp",
    "fo": "reacts::三单\nreacted::过去式\nreacting::现在分词",
    "co": "react to::对……作出反应",
    "cf": "respond::回应（react 更强调本能反应）"
@@ -58950,7 +58947,7 @@
    "st": "This is the shortest route to school.\nThe bus route goes past the park.\nWe chose a new route home.",
    "sc": "这是去学校最近的路。\n这条公交线路经过公园。\n我们选了条新的回家路线。",
    "syl": "route",
-   "img": "",
+   "img": "route.webp",
    "fo": "routes::复数",
    "co": "the shortest route::最近的路线\nbus route::公交线路",
    "cf": "road::道路（route 指走行的路线）"
@@ -58963,7 +58960,7 @@
    "st": "The car engine started at once.\nThe engine makes a strange sound.\nHe cleaned the engine carefully.",
    "sc": "汽车引擎立刻发动了。\n引擎发出奇怪的声音。\n他仔细地清洁了引擎。",
    "syl": "en-gine",
-   "img": "",
+   "img": "engine.webp",
    "fo": "engines::复数",
    "co": "a car engine::汽车引擎\na steam engine::蒸汽机",
    "cf": "motor::马达（engine 多指动力机）"
@@ -58976,7 +58973,7 @@
    "st": "We had a virtual class online.\nThis is a virtual world in a game.\nThe virtual tour showed the museum.",
    "sc": "我们在线上上了虚拟课。\n这是游戏里的虚拟世界。\n虚拟导览带我们看博物馆。",
    "syl": "vir-tu-al",
-   "img": "",
+   "img": "virtual.webp",
    "fo": "",
    "co": "virtual reality::虚拟现实\na virtual class::虚拟课堂",
    "cf": "real::真实（virtual 是模拟的）"
@@ -58989,7 +58986,7 @@
    "st": "The shop assistant helped me find it.\nMy assistant is very kind.\nShe works as a teaching assistant.",
    "sc": "店员帮我找到了它。\n我的助手很和善。\n她当助教。",
    "syl": "as-sist-ant",
-   "img": "",
+   "img": "assistant.webp",
    "fo": "assistants::复数",
    "co": "a shop assistant::店员\nassistant teacher::助教",
    "cf": "helper::帮手（assistant 更正式）"
@@ -59002,7 +58999,7 @@
    "st": "The man delivers milk every morning.\nPlease deliver this box to school.\nHer speech delivered a clear message.",
    "sc": "那人每天早上送牛奶。\n请把这个箱子送到学校。\n她的演讲传达了清楚的信息。",
    "syl": "de-liv-er",
-   "img": "",
+   "img": "deliver.webp",
    "fo": "delivers::三单\ndelivered::过去式\ndelivering::现在分词",
    "co": "deliver a letter::送信\ndeliver a speech::发表演讲",
    "cf": "send::寄（deliver 强调送到对方手里）"
@@ -59015,7 +59012,7 @@
    "st": "The delivery arrives at nine.\nWe pay for delivery and the box.\nHis delivery was quick and safe.",
    "sc": "快递九点到。\n我们付快递费和箱子钱。\n他送得又快又稳。",
    "syl": "de-liv-ery",
-   "img": "",
+   "img": "delivery.webp",
    "fo": "deliveries::复数",
    "co": "free delivery::免费送货\na delivery man::快递员",
    "cf": "send::寄送（delivery 是名词）"
@@ -59028,7 +59025,7 @@
    "st": "Our team defeated them last week.\nHe never accepts defeat.\nThe small team defeated the big one.",
    "sc": "我们队上周打败了他们。\n他从不接受失败。\n小队打败了大队。",
    "syl": "de-feat",
-   "img": "",
+   "img": "defeat.webp",
    "fo": "defeats::三单\ndefeated::过去式\ndefeating::现在分词",
    "co": "defeat the enemy::打败敌人\naccept defeat::接受失败",
    "cf": "win::赢（defeat 强调打败对手）"
@@ -59041,7 +59038,7 @@
    "st": "Building a house takes much labor.\nThe workers labored all day.\nFarm labor is hard in summer.",
    "sc": "盖房子要花很多劳动。\n工人们整天劳作。\n夏天农活很苦。",
    "syl": "labor",
-   "img": "",
+   "img": "labor.webp",
    "fo": "",
    "co": "hard labor::艰苦劳动\nlabour market::劳动力市场",
    "cf": "work::工作（labor 多指体力劳动）"
@@ -59054,7 +59051,7 @@
    "st": "The police suspect the man.\nI suspect he is hiding something.\nThe old bike looks suspicious.",
    "sc": "警察怀疑那个男人。\n我怀疑他藏着什么。\n这辆旧车看着可疑。",
    "syl": "sus-pect",
-   "img": "",
+   "img": "suspect.webp",
    "fo": "suspects::三单\nsuspected::过去式\nsuspecting::现在分词",
    "co": "suspect sb. of sth.::怀疑某人某事",
    "cf": "doubt::怀疑（suspect 更偏向认为有罪）"
@@ -59067,7 +59064,7 @@
    "st": "Don't expose your skin to the sun.\nThe report exposed the bad plan.\nThe box was exposed to rain.",
    "sc": "别让皮肤暴晒在太阳下。\n报告揭露了那个坏计划。\n箱子暴露在雨中。",
    "syl": "ex-pose",
-   "img": "",
+   "img": "expose.webp",
    "fo": "exposes::三单\nexposed::过去式\nexposing::现在分词",
    "co": "expose sth. to::使暴露于\nexpose the truth::揭露真相",
    "cf": "show::展示（expose 含揭露、暴露）"
@@ -59080,7 +59077,7 @@
    "st": "His shoes are made of leather.\nShe has a soft leather bag.\nThe old leather seat feels warm.",
    "sc": "他的鞋是皮做的。\n她有个柔软的皮包。\n旧皮座椅摸着暖和。",
    "syl": "leath-er",
-   "img": "",
+   "img": "leather.webp",
    "fo": "",
    "co": "a leather bag::皮包\nleather shoes::皮鞋",
    "cf": "skin::皮（leather 是制过的皮）"
@@ -59093,7 +59090,7 @@
    "st": "The chart shows our test scores.\nHe drew a chart on the board.\nLook at the chart of the week.",
    "sc": "这张图显示我们的测验成绩。\n他在黑板上画了一张图。\n看这张本周的图表。",
    "syl": "chart",
-   "img": "",
+   "img": "chart.webp",
    "fo": "charts::复数",
    "co": "a bar chart::条形图\nweather chart::天气图",
    "cf": "map::地图（chart 多指图表或海图）"
@@ -59106,7 +59103,7 @@
    "st": "The little bird nearly drowned.\nHe drowned the noise with music.\nDon't swim where waves drown you.",
    "sc": "那只小鸟差点淹死。\n他用音乐把噪声盖住了。\n别在有能把你淹没的浪的地方游泳。",
    "syl": "drown",
-   "img": "",
+   "img": "drown.webp",
    "fo": "drowns::三单\ndrowned::过去式\ndrowning::现在分词",
    "co": "drown in water::溺水",
    "cf": "sink::下沉（drown 是被水淹死）"
@@ -59119,7 +59116,7 @@
    "st": "My grandpa speaks a local dialect.\nThe dialect sounds soft and warm.\nThis dialect has many special words.",
    "sc": "我爷爷说一种方言。\n这方言听起来软软的、暖暖的。\n这种方言有很多特别的词。",
    "syl": "dia-lect",
-   "img": "",
+   "img": "dialect.webp",
    "fo": "dialects::复数",
    "co": "speak a dialect::说方言",
    "cf": "language::语言（dialect 是地区变体）"
@@ -59132,7 +59129,7 @@
    "st": "Birds migrate south in autumn.\nSome fish migrate every year.\nPeople migrated to the new town.",
    "sc": "鸟儿秋天往南迁徙。\n有些鱼每年迁徙。\n人们迁到了新城镇。",
    "syl": "mi-grate",
-   "img": "",
+   "img": "migrate.webp",
    "fo": "migrates::三单\nmigrated::过去式\nmigrating::现在分词",
    "co": "migrate south::南迁",
    "cf": "move::搬（migrate 常指成群迁徙）"
@@ -59145,7 +59142,7 @@
    "st": "The mouse was caught in a trap.\nThey trapped the cat by mistake.\nThe heavy rain trapped us at home.",
    "sc": "老鼠被捕鼠器夹住了。\n他们误把猫困住了。\n大雨把我们困在家里。",
    "syl": "trap",
-   "img": "",
+   "img": "trap.webp",
    "fo": "traps::三单\ntrapped::过去式\ntrapping::现在分词",
    "co": "set a trap::设陷阱\nbe trapped in::被困在",
    "cf": "catch::抓住（trap 是用装置困住）"
@@ -59158,7 +59155,7 @@
    "st": "We decorate the class for the new year.\nShe decorated the cake with fruit.\nThey decorated the room with flowers.",
    "sc": "我们为新年装饰教室。\n她用水果装饰蛋糕。\n他们用花装点房间。",
    "syl": "dec-or-ate",
-   "img": "",
+   "img": "decorate.webp",
    "fo": "decorates::三单\ndecorated::过去式\ndecorating::现在分词",
    "co": "decorate with::用……装饰",
    "cf": "paint::涂（decorate 是装点美化）"
@@ -59171,7 +59168,7 @@
    "st": "Three multiplied by two is six.\nBacteria multiply very fast.\nHe multiplied his savings over years.",
    "sc": "三乘二等于六。\n细菌繁殖得很快。\n他多年攒钱，越攒越多。",
    "syl": "mul-tiply",
-   "img": "",
+   "img": "multiply.webp",
    "fo": "multiplies::三单\nmultiplied::过去式\nmultiplying::现在分词",
    "co": "multiply by::乘以",
    "cf": "add::加（multiply 是乘）"
@@ -59184,7 +59181,7 @@
    "st": "The water spilled on the table.\nDon't spill your soup, please.\nHe spilled the beans to mom.",
    "sc": "水洒在桌子上了。\n请别把汤洒出来。\n他把秘密全告诉妈妈了。",
    "syl": "spill",
-   "img": "",
+   "img": "spill.webp",
    "fo": "spills::三单\nspilled::过去式\nspilling::现在分词",
    "co": "spill water::洒水",
    "cf": "drop::掉（spill 是液体流出、洒）"
@@ -59197,7 +59194,7 @@
    "st": "The moon looks distant and bright.\nShe walked to a distant village.\nHis voice sounded distant.",
    "sc": "月亮看起来又远又亮。\n她走到一个很远的村子。\n他的声音听起来很远。",
    "syl": "dis-tant",
-   "img": "",
+   "img": "distant.webp",
    "fo": "more distant::比较级",
    "co": "a distant place::远处\nin the distant past::很久以前",
    "cf": "far::远（distant 是形容词）"
@@ -59210,7 +59207,7 @@
    "st": "The dying plant needs water.\nThe fire is dying down slowly.\nHe helped a dying bird.",
    "sc": "快死的植物需要水。\n火在慢慢熄灭。\n他救了一只快死的鸟。",
    "syl": "dy-ing",
-   "img": "",
+   "img": "dying.webp",
    "fo": "",
    "co": "a dying plant::将死的植物\ndying down::渐渐熄灭",
    "cf": "dead::死的（dying 是快要死）"
@@ -59223,7 +59220,7 @@
    "st": "The outer wall is white.\nThe outer layer keeps it warm.\nSpace is the outer world far away.",
    "sc": "外墙是白色的。\n外层让它保暖。\n太空是遥远的外世界。",
    "syl": "out-er",
-   "img": "",
+   "img": "outer.webp",
    "fo": "",
    "co": "outer space::外太空\nthe outer wall::外墙",
    "cf": "inner::里面（outer 是外层）"
@@ -59236,7 +59233,7 @@
    "st": "Parking there is illegal.\nIt is illegal to steal.\nThe illegal shop was closed.",
    "sc": "在那儿停车是违法的。\n偷东西是违法的。\n那家违法店铺被关掉了。",
    "syl": "il-leg-al",
-   "img": "",
+   "img": "illegal.webp",
    "fo": "",
    "co": "illegal parking::违章停车",
    "cf": "legal::合法（illegal 是加 il 的否定）"
@@ -59249,7 +59246,7 @@
    "st": "We live in a new era of phones.\nThat era had no cars at all.\nThis is the era of clean energy.",
    "sc": "我们生活在手机的新时代。\n那个年代根本没有汽车。\n这是清洁能源的时代。",
    "syl": "era",
-   "img": "",
+   "img": "era.webp",
    "fo": "eras::复数",
    "co": "in a new era::在一个新时代",
    "cf": "age::年龄；时代（era 指较长的历史阶段）"
@@ -59262,7 +59259,7 @@
    "st": "Please spell the word correctly.\nHe answered all questions correctly.\nShe correctly guessed the answer.",
    "sc": "请把这个词拼写正确。\n他把所有问题都答对了。\n她正确地猜出了答案。",
    "syl": "cor-rect-ly",
-   "img": "",
+   "img": "correctly.webp",
    "fo": "",
    "co": "answer correctly::正确作答",
    "cf": "right::对的（correctly 是副词，修饰动词）"
@@ -59275,7 +59272,7 @@
    "st": "This coat is made of wool.\nSheep give us wool every year.\nThe wool feels warm and soft.",
    "sc": "这件外套是羊毛做的。\n羊每年给我们羊毛。\n这羊毛摸起来暖和柔软。",
    "syl": "wool",
-   "img": "",
+   "img": "wool.webp",
    "fo": "",
    "co": "a wool coat::羊毛外套\npure wool::纯羊毛",
    "cf": "cotton::棉（wool 来自羊）"
@@ -59288,7 +59285,7 @@
    "st": "Read the dialog with your partner.\nThe dialog is about a trip.\nWe wrote a short dialog in class.",
    "sc": "和同伴一起读这段对话。\n这段对话讲的是旅行。\n我们在课上写了一段短对话。",
    "syl": "dia-log",
-   "img": "",
+   "img": "dialog.webp",
    "fo": "dialogs::复数",
    "co": "read a dialog::读对话\nmake a dialog::编对话",
    "cf": "talk::谈话（dialog 多指书面对话）"
@@ -59301,7 +59298,7 @@
    "st": "This medicine relieves my headache.\nA walk can relieve your stress.\nHe relieved the tired horse.",
    "sc": "这种药能缓解我的头痛。\n散步能缓解压力。\n他让那匹累了的马歇了歇。",
    "syl": "re-lieve",
-   "img": "",
+   "img": "relieve.webp",
    "fo": "relieves::三单\nrelieved::过去式\nrelieving::现在分词",
    "co": "relieve stress::缓解压力\nrelieve pain::减轻疼痛",
    "cf": "reduce::减少（relieve 是减轻难受感）"
@@ -59314,7 +59311,7 @@
    "st": "We are fortunate to have such teachers.\nHe was fortunate to catch the last bus.\nIt is fortunate that you are safe.",
    "sc": "我们很幸运有这样好的老师。\n他运气好赶上了末班车。\n你平安真是幸运。",
    "syl": "for-tu-nate",
-   "img": "",
+   "img": "fortunate.webp",
    "fo": "more fortunate::比较级",
    "co": "be fortunate to do::有幸做……\nbe fortunate in::在……上幸运",
    "cf": "lucky::幸运的（fortunate 更书面）"
@@ -59327,7 +59324,7 @@
    "st": "He made a friendly gesture to us.\nA wave is a kind gesture.\nShe gave a small gesture of thanks.",
    "sc": "他向我们做了个友好的手势。\n挥手是个友善的表示。\n她做了个小小的致谢动作。",
    "syl": "ges-ture",
-   "img": "",
+   "img": "gesture.webp",
    "fo": "gestures::复数",
    "co": "make a gesture::做手势\na kind gesture::善意的表示",
    "cf": "signal::信号（gesture 多指手势或姿态）"
@@ -59340,7 +59337,7 @@
    "st": "The dog looked aggressive and loud.\nHis aggressive words hurt her.\nThat team plays in an aggressive way.",
    "sc": "那只狗看着又凶又叫。\n他咄咄逼人的话伤了她。\n那支队伍打法很强势。",
    "syl": "ag-gress-ive",
-   "img": "",
+   "img": "aggressive.webp",
    "fo": "more aggressive::比较级",
    "co": "an aggressive dog::凶猛的狗",
    "cf": "angry::生气（aggressive 含攻击性）"
@@ -59353,7 +59350,7 @@
    "st": "The two cars crashed at the corner.\nThe old tree crashed down in the storm.\nHis computer crashed last night.",
    "sc": "两辆车在拐角相撞。\n老树在暴风雨中轰然倒下。\n他的电脑昨晚死机了。",
    "syl": "crash",
-   "img": "",
+   "img": "crash.webp",
    "fo": "crashes::三单\ncrashed::过去式\ncrashing::现在分词",
    "co": "a car crash::车祸\ncrash into::撞上",
    "cf": "hit::撞（crash 多指猛烈撞击）"
@@ -59366,7 +59363,7 @@
    "st": "She wore a fancy dress to the party.\nHe fancies that new bike.\nThe cake has fancy colors.",
    "sc": "她穿了件花哨的裙子去聚会。\n他喜欢那辆新自行车。\n这蛋糕颜色很花哨。",
    "syl": "fancy",
-   "img": "",
+   "img": "fancy.webp",
    "fo": "fancies::三单\nfancied::过去式\nfancying::现在分词",
    "co": "a fancy dress::花哨的裙子\nfancy doing sth.::想做某事",
    "cf": "simple::朴素（fancy 是华丽）"
@@ -59379,7 +59376,7 @@
    "st": "The room was dim at night.\nThe lights dimmed slowly.\nHe could only see a dim shape.",
    "sc": "夜里房间很暗。\n灯光慢慢变暗。\n他只能看到一个模糊的轮廓。",
    "syl": "dim",
-   "img": "",
+   "img": "dim.webp",
    "fo": "dimmer::比较级\ndimmest::最高级",
    "co": "dim light::昏暗的光\nturn the light dim::把灯调暗",
    "cf": "dark::黑（dim 是光线不足、昏暗）"
@@ -59392,7 +59389,7 @@
    "st": "The magic show amazed us.\nHer answer amazed the teacher.\nIt amazed me that he ran so fast.",
    "sc": "魔术表演让我们惊叹。\n她的回答让老师惊讶。\n他跑得这么快让我惊讶。",
    "syl": "amaze",
-   "img": "",
+   "img": "amaze.webp",
    "fo": "amazes::三单\namazed::过去式\namazing::现在分词",
    "co": "be amazed at::对……感到惊叹",
    "cf": "surprise::使惊讶（amaze 程度更强）"
@@ -59405,7 +59402,7 @@
    "st": "Draw a triangle on your paper.\nThe sandwich is cut into triangles.\nThis triangle has three equal sides.",
    "sc": "在纸上画个三角形。\n三明治被切成三角形。\n这个三角形三条边相等。",
    "syl": "tri-angle",
-   "img": "",
+   "img": "triangle.webp",
    "fo": "triangles::复数",
    "co": "a right triangle::直角三角形",
    "cf": "square::正方形（triangle 有三条边）"
@@ -59418,7 +59415,7 @@
    "st": "My sister is in elementary school.\nThis book is for elementary students.\nHe learned elementary math last year.",
    "sc": "我妹妹在上小学。\n这本书是给小学生用的。\n他去年学了基础数学。",
    "syl": "ele-ment-ary",
-   "img": "",
+   "img": "elementary.webp",
    "fo": "",
    "co": "elementary school::小学",
    "cf": "basic::基础的（elementary 多指小学或入门）"
@@ -59431,7 +59428,7 @@
    "st": "She is a thoughtful girl.\nIt was a thoughtful gift.\nHe looked thoughtful for a while.",
    "sc": "她是个体贴的女孩。\n那是一份体贴的礼物。\n他沉思了一会儿。",
    "syl": "thought-ful",
-   "img": "",
+   "img": "thoughtful.webp",
    "fo": "more thoughtful::比较级",
    "co": "a thoughtful gift::贴心的礼物",
    "cf": "kind::善良（thoughtful 含替别人着想）"
@@ -59444,7 +59441,7 @@
    "st": "I sleep on a soft pillow.\nPut the pillow on the bed.\nHer pillow is full of feathers.",
    "sc": "我睡在柔软的枕头上。\n把枕头放到床上。\n她的枕头装满了羽毛。",
    "syl": "pil-low",
-   "img": "",
+   "img": "pillow.webp",
    "fo": "pillows::复数",
    "co": "a soft pillow::软枕头\npillow case::枕套",
    "cf": "quilt::被子（pillow 是枕头）"
@@ -59457,7 +59454,7 @@
    "st": "Babies suck milk from a bottle.\nThe bee sucks sweet juice from flowers.\nDon't suck your thumb in class.",
    "sc": "婴儿用奶瓶吸奶。\n蜜蜂从花里吸甜汁。\n上课别吮手指。",
    "syl": "suck",
-   "img": "",
+   "img": "suck.webp",
    "fo": "sucks::三单\nsucked::过去式\nsucking::现在分词",
    "co": "suck milk::吸奶",
    "cf": "drink::喝（suck 是用嘴吸）"
@@ -59470,7 +59467,7 @@
    "st": "I buy stationery before the new term.\nThe stationery shop is next to school.\nHer stationery is bright and neat.",
    "sc": "开学前我买文具。\n文具店就在学校旁边。\n她的文具又亮又整齐。",
    "syl": "sta-tion-er-y",
-   "img": "",
+   "img": "stationery.webp",
    "fo": "",
    "co": "a stationery shop::文具店",
    "cf": "tool::工具（stationery 指文具）"
@@ -59483,7 +59480,7 @@
    "st": "The teacher explained the theory slowly.\nHe has a theory about the missing key.\nIn theory the plan works well.",
    "sc": "老师慢慢讲解这个理论。\n他对丢失的钥匙有个推测。\n理论上这个计划很好。",
    "syl": "the-ory",
-   "img": "",
+   "img": "theory.webp",
    "fo": "theories::复数",
    "co": "in theory::理论上",
    "cf": "practice::实践（theory 是道理、设想）"
@@ -59496,7 +59493,7 @@
    "st": "We visited an art gallery today.\nThe gallery shows young painters' works.\nThere are many photos in the gallery.",
    "sc": "我们今天参观了美术馆。\n这家美术馆展出年轻画家的作品。\n美术馆里有很多照片。",
    "syl": "gal-lery",
-   "img": "",
+   "img": "gallery.webp",
    "fo": "galleries::复数",
    "co": "an art gallery::美术馆",
    "cf": "museum::博物馆（gallery 多展画作）"
@@ -59522,7 +59519,7 @@
    "st": "The shop hired two new workers.\nThey hired a car for the trip.\nHe was hired to teach music.",
    "sc": "这家店雇了两名新工人。\n他们为旅行租了一辆车。\n他被聘来教音乐。",
    "syl": "hire",
-   "img": "",
+   "img": "hire.webp",
    "fo": "hires::三单\nhired::过去式\nhiring::现在分词",
    "co": "hire a car::租车\nhire workers::雇工人",
    "cf": "rent::租（hire 可指雇用也可指租）"
@@ -59535,7 +59532,7 @@
    "st": "My cousin studies at a music academy.\nThe academy trains young dancers.\nShe joined the art academy last spring.",
    "sc": "我表姐在一所音乐学院学习。\n这所学院培养年轻舞者。\n她去年春天进了美术学院。",
    "syl": "academy",
-   "img": "",
+   "img": "academy.webp",
    "fo": "academies::复数",
    "co": "a music academy::音乐学院",
    "cf": "school::学校（academy 多指专科院校）"
@@ -59548,7 +59545,7 @@
    "st": "Ancient civilization grew by rivers.\nThis book is about old civilizations.\nOur civilization uses many machines.",
    "sc": "古代文明在河边成长。\n这本书讲的是古老文明。\n我们的文明使用许多机器。",
    "syl": "civil-iz-a-tion",
-   "img": "",
+   "img": "civilization.webp",
    "fo": "civilizations::复数",
    "co": "ancient civilization::古代文明",
    "cf": "culture::文化（civilization 指整个文明形态）"
@@ -59561,7 +59558,7 @@
    "st": "Add milk powder to the warm water.\nThe soap powder is in the box.\nShe put powder on her face.",
    "sc": "往温水里加奶粉。\n洗衣粉在盒子里。\n她在脸上扑了粉。",
    "syl": "powder",
-   "img": "",
+   "img": "powder.webp",
    "fo": "powders::复数",
    "co": "milk powder::奶粉\nwash powder::洗衣粉",
    "cf": "flour::面粉（powder 泛指粉末）"
@@ -59574,7 +59571,7 @@
    "st": "The ship uses navigation to find the way.\nHis phone helps his navigation.\nBirds have natural navigation skills.",
    "sc": "这艘船靠导航找方向。\n他的手机帮他导航。\n鸟有天然的导航本领。",
    "syl": "nav-i-ga-tion",
-   "img": "",
+   "img": "navigation.webp",
    "fo": "",
    "co": "a navigation system::导航系统",
    "cf": "guide::引导（navigation 专指定位找路）"
@@ -59587,7 +59584,7 @@
    "st": "We must obey the school rules.\nThe dog obeys its owner well.\nPlease obey the traffic lights.",
    "sc": "我们必须遵守校规。\n这只狗很听主人的话。\n请遵守交通灯。",
    "syl": "obey",
-   "img": "",
+   "img": "obey.webp",
    "fo": "obeys::三单\nobeyed::过去式\nobeying::现在分词",
    "co": "obey the rules::遵守规则\nobey the law::守法",
    "cf": "follow::跟随（obey 强调服从）"
@@ -59600,7 +59597,7 @@
    "st": "She hung a stocking by the bed.\nMy stocking is full of small gifts.\nHe wore thick stockings in winter.",
    "sc": "她在床边挂了一只长袜。\n我的长袜里装满小礼物。\n他冬天穿厚长袜。",
    "syl": "stock-ing",
-   "img": "",
+   "img": "stocking.webp",
    "fo": "stockings::复数",
    "co": "a pair of stockings::一双长袜",
    "cf": "sock::短袜（stocking 更长）"
@@ -59613,7 +59610,7 @@
    "st": "The wind comes from the southeast.\nOur town is in the southeast of the city.\nThey walked southeast for an hour.",
    "sc": "风从东南方吹来。\n我们镇在城市的东南。\n他们朝东南走了一小时。",
    "syl": "south-east",
-   "img": "",
+   "img": "southeast.webp",
    "fo": "",
    "co": "in the southeast::在东南方",
    "cf": "northwest::西北（southeast 是相反方向）"
@@ -59626,7 +59623,7 @@
    "st": "Leaving the tap on is wasteful.\nIt is wasteful to throw food away.\nHe is not a wasteful boy.",
    "sc": "让水龙头一直开着很浪费。\n把食物扔掉是浪费的。\n他不是个浪费的孩子。",
    "syl": "waste-ful",
-   "img": "",
+   "img": "wasteful.webp",
    "fo": "more wasteful::比较级",
    "co": "wasteful habits::浪费的习惯",
    "cf": "waste::浪费（wasteful 是形容词）"
@@ -59639,7 +59636,7 @@
    "st": "Snow falls in the northwest in winter.\nThe village lies to the northwest.\nWe drove northwest along the road.",
    "sc": "冬天西北部会下雪。\n那个村子在西北方。\n我们沿路向西北开。",
    "syl": "north-west",
-   "img": "",
+   "img": "northwest.webp",
    "fo": "",
    "co": "in the northwest::在西北",
    "cf": "southeast::东南（northwest 是相反方向）"
@@ -59652,7 +59649,7 @@
    "st": "The park is full of amusement.\nWe watched the show for amusement.\nHis jokes gave us much amusement.",
    "sc": "公园里充满游乐气氛。\n我们看演出为了消遣。\n他的笑话让我们很开心。",
    "syl": "amuse-ment",
-   "img": "",
+   "img": "amusement.webp",
    "fo": "amusements::复数",
    "co": "an amusement park::游乐园\nto my amusement::让我觉得有趣的是",
    "cf": "fun::乐趣（amusement 更书面）"
@@ -59665,7 +59662,7 @@
    "st": "Blue is my favorite color.\nThis song is her favorite.\nMy favorite food is noodles.",
    "sc": "蓝色是我最喜欢的颜色。\n这首歌是她最喜欢的。\n我最喜欢的食物是面条。",
    "syl": "fa-vor-ite",
-   "img": "",
+   "img": "favorite.webp",
    "fo": "favorites::复数",
    "co": "my favorite color::我最爱的颜色\nfavorite food::最爱的食物",
    "cf": "like::喜欢（favorite 是最喜欢的）"
@@ -59678,7 +59675,7 @@
    "st": "My tooth is loose.\nHe wore a loose shirt today.\nThe dog ran loose in the yard.",
    "sc": "我的牙松了。\n他今天穿了件宽松的衬衫。\n狗在院子里自在地跑。",
    "syl": "loose",
-   "img": "",
+   "img": "loose.webp",
    "fo": "looser::比较级\nloosest::最高级",
    "co": "loose clothes::宽松的衣服\ncome loose::松脱",
    "cf": "tight::紧（loose 是不紧）"
@@ -59691,7 +59688,7 @@
    "st": "My little brother is very talkative.\nShe becomes talkative after school.\nThe talkative bird repeats words.",
    "sc": "我弟弟很爱说话。\n她放学后变得话很多。\n这只爱叫的鸟会重复单词。",
    "syl": "talk-at-ive",
-   "img": "",
+   "img": "talkative.webp",
    "fo": "more talkative::比较级",
    "co": "a talkative child::话多的孩子",
    "cf": "quiet::安静（talkative 是爱说）"
@@ -59704,7 +59701,7 @@
    "st": "He dragged the heavy bag upstairs.\nDon't drag the chair on the floor.\nThe tired boy dragged his feet.",
    "sc": "他把沉重的袋子拖上楼。\n别在地板上拖椅子。\n累坏的男孩拖着脚走。",
    "syl": "drag",
-   "img": "",
+   "img": "drag.webp",
    "fo": "drags::三单\ndragged::过去式\ndragging::现在分词",
    "co": "drag a bag::拖袋子",
    "cf": "pull::拉（drag 是费力地拖）"
@@ -59717,7 +59714,7 @@
    "st": "Please don't disturb your sister.\nThe noise disturbed our sleep.\nHe disturbed the class by talking.",
    "sc": "请别打扰你姐姐。\n噪声打扰了我们的睡眠。\n他讲话打扰了上课。",
    "syl": "dis-turb",
-   "img": "",
+   "img": "disturb.webp",
    "fo": "disturbs::三单\ndisturbed::过去式\ndisturbing::现在分词",
    "co": "disturb sb.::打扰某人\nDo not disturb.::请勿打扰。",
    "cf": "bother::打扰（disturb 更正式）"
@@ -59730,7 +59727,7 @@
    "st": "His question embarrassed me.\nDon't embarrass her in public.\nI was embarrassed by my mistake.",
    "sc": "他的问题让我很尴尬。\n别当众让她难堪。\n我因自己的错误感到尴尬。",
    "syl": "em-bar-rass",
-   "img": "",
+   "img": "embarrass.webp",
    "fo": "embarrasses::三单\nembarrassed::过去式\nembarrassing::现在分词",
    "co": "embarrass sb.::使某人尴尬",
    "cf": "shame::羞（embarrass 含让人难堪）"
@@ -59743,7 +59740,7 @@
    "st": "This is the original picture.\nHer idea is fresh and original.\nThe original plan was simpler.",
    "sc": "这是原来的那张画。\n她的想法新鲜又有独创性。\n原来的计划更简单。",
    "syl": "ori-gin-al",
-   "img": "",
+   "img": "original.webp",
    "fo": "originals::复数",
    "co": "the original plan::原计划\nan original idea::独创的想法",
    "cf": "copy::复制（original 是原版）"
@@ -59756,7 +59753,7 @@
    "st": "He made a good impression on us.\nMy first impression was wrong.\nThe city left a deep impression.",
    "sc": "他给我们留下好印象。\n我的第一印象错了。\n这座城市留下了深刻印象。",
    "syl": "im-pres-sion",
-   "img": "",
+   "img": "impression.webp",
    "fo": "impressions::复数",
    "co": "make an impression on::给……留下印象\nfirst impression::第一印象",
    "cf": "feeling::感觉（impression 是印象、看法）"
@@ -59769,7 +59766,7 @@
    "st": "The house has a strong foundation.\nReading is the foundation of learning.\nThey built the foundation last week.",
    "sc": "这房子地基很牢。\n阅读是学习的基础。\n他们上周打好了地基。",
    "syl": "found-a-tion",
-   "img": "",
+   "img": "foundation.webp",
    "fo": "foundations::复数",
    "co": "a strong foundation::牢固的基础\nlay the foundation::打基础",
    "cf": "base::底部（foundation 更强调承载）"
@@ -59782,7 +59779,7 @@
    "st": "The doctor checked the nerve in my arm.\nIt took nerve to speak in public.\nHe lost his nerve at the last minute.",
    "sc": "医生检查我手臂里的神经。\n当众讲话需要勇气。\n最后一刻他失去了勇气。",
    "syl": "nerve",
-   "img": "",
+   "img": "nerve.webp",
    "fo": "nerves::复数",
    "co": "lose one's nerve::失去勇气",
    "cf": "courage::勇气（nerve 也可指神经）"
@@ -59795,7 +59792,7 @@
    "st": "He earns money by selling fruit.\nShe earned praise for her hard work.\nYou must earn the trust of friends.",
    "sc": "他靠卖水果挣钱。\n她因努力赢得赞扬。\n你必须赢得朋友的信任。",
    "syl": "earn",
-   "img": "",
+   "img": "earn.webp",
    "fo": "earns::三单\nearned::过去式\nearning::现在分词",
    "co": "earn money::挣钱\nearn respect::赢得尊重",
    "cf": "win::赢（earn 靠付出获得）"
@@ -59808,7 +59805,7 @@
    "st": "There are billions of stars in space.\nThe city spent a billion on roads.\nA billion is a thousand million.",
    "sc": "太空中有数十亿颗星。\n这座城市在道路上一掷十亿。\n十亿就是一千个百万。",
    "syl": "bil-lion",
-   "img": "",
+   "img": "billion.webp",
    "fo": "billions::复数",
    "co": "billions of::数十亿的",
    "cf": "million::百万（billion 大得多）"
@@ -59821,7 +59818,7 @@
    "st": "Please give a specific example.\nWe need a specific date for the trip.\nHer answer was clear and specific.",
    "sc": "请举一个具体的例子。\n我们需要旅行的具体日期。\n她的回答清楚而具体。",
    "syl": "spe-cif-ic",
-   "img": "",
+   "img": "specific.webp",
    "fo": "more specific::比较级",
    "co": "a specific example::具体的例子",
    "cf": "general::笼统（specific 是具体）"
@@ -59834,7 +59831,7 @@
    "st": "She wore a plain white shirt.\nThe answer is plain to see.\nHe likes plain food, no sauce.",
    "sc": "她穿了件素白衬衫。\n答案一眼就能看到。\n他喜欢清淡的食物，不加酱。",
    "syl": "plain",
-   "img": "",
+   "img": "plain.webp",
    "fo": "plainer::比较级\nplainest::最高级",
    "co": "plain water::白开水\nplain clothes::便服",
    "cf": "simple::简单（plain 多指朴素、无装饰）"
@@ -59847,7 +59844,7 @@
    "st": "This is a turning point in the story.\nThe road has a sharp turning ahead.\nThe leaves turn at the turning of autumn.",
    "sc": "这是故事里的一个转折点。\n前面路上有个急转弯。\n秋天来临时树叶变了色。",
    "syl": "turn-ing",
-   "img": "",
+   "img": "turning.webp",
    "fo": "",
    "co": "a turning point::转折点",
    "cf": "turn::转（turning 是名词形式）"
@@ -59860,7 +59857,7 @@
    "st": "A package came for you today.\nHe opened the package quickly.\nThe package is small but heavy.",
    "sc": "今天有你一个包裹。\n他很快打开了包裹。\n这包裹不大却挺重。",
    "syl": "pack-age",
-   "img": "",
+   "img": "package.webp",
    "fo": "packages::复数",
    "co": "a small package::小包裹\nsend a package::寄包裹",
    "cf": "bag::袋子（package 多指包好的快递）"
@@ -59873,7 +59870,7 @@
    "st": "He paid off his debt last year.\nShe is in debt to the bank.\nSmall debt can grow fast.",
    "sc": "他去年还清了债。\n她欠银行钱。\n小额债务也可能涨得很快。",
    "syl": "debt",
-   "img": "",
+   "img": "debt.webp",
    "fo": "debts::复数",
    "co": "pay off a debt::还清债务\nin debt::欠债",
    "cf": "loan::贷款（debt 是欠着的钱）"
@@ -59886,7 +59883,7 @@
    "st": "The police are looking into the murder.\nIt is wrong to murder animals.\nThe book tells of an old murder.",
    "sc": "警察正在调查这起谋杀案。\n残杀动物是错的。\n这本书讲一起旧的谋杀案。",
    "syl": "murder",
-   "img": "",
+   "img": "murder.webp",
    "fo": "murders::三单\nmurdered::过去式\nmurdering::现在分词",
    "co": "a murder case::谋杀案",
    "cf": "kill::杀死（murder 指故意谋杀）"
@@ -59899,7 +59896,7 @@
    "st": "The professor teaches history at college.\nOur professor is very kind.\nHe asked the professor a question.",
    "sc": "这位教授在大学教历史。\n我们的教授很和善。\n他向教授提了个问题。",
    "syl": "pro-fess-or",
-   "img": "",
+   "img": "professor.webp",
    "fo": "professors::复数",
    "co": "a college professor::大学教授",
    "cf": "teacher::老师（professor 多指大学教授）"
@@ -59912,7 +59909,7 @@
    "st": "He felt guilty about lying.\nThe judge said the man was guilty.\nShe looked guilty and said nothing.",
    "sc": "他为撒谎感到内疚。\n法官说那人有罪。\n她一脸心虚，什么也没说。",
    "syl": "guilty",
-   "img": "",
+   "img": "guilty.webp",
    "fo": "guiltier::比较级",
    "co": "feel guilty::感到内疚\nbe guilty of::犯有……罪",
    "cf": "sorry::抱歉（guilty 含内疚、有罪）"
@@ -59925,7 +59922,7 @@
    "st": "My grandpa retired at sixty.\nShe will retire next spring.\nHe retired from teaching last year.",
    "sc": "我爷爷六十岁退休了。\n她明年春天退休。\n他去年从教学生涯退休。",
    "syl": "re-tire",
-   "img": "",
+   "img": "retire.webp",
    "fo": "retires::三单\nretired::过去式\nretiring::现在分词",
    "co": "retire from work::退休\nretired teacher::退休教师",
    "cf": "leave::离开（retire 指因年龄退休）"
@@ -59938,7 +59935,7 @@
    "st": "They live in a remote village.\nThe remote control is on the table.\nThis place is remote and quiet.",
    "sc": "他们住在一个偏远的村子。\n遥控器在桌上。\n这地方偏远又安静。",
    "syl": "re-mote",
-   "img": "",
+   "img": "remote.webp",
    "fo": "more remote::比较级",
    "co": "a remote village::偏远的村子\nremote control::遥控器",
    "cf": "far::远（remote 强调偏僻遥远）"
@@ -59951,7 +59948,7 @@
    "st": "The teacher inspected our homework.\nPolice inspected the old car.\nHe inspected the room before leaving.",
    "sc": "老师检查了我们的作业。\n警察检查了那辆旧车。\n他走前检查了房间。",
    "syl": "in-spect",
-   "img": "",
+   "img": "inspect.webp",
    "fo": "inspects::三单\ninspected::过去式\ninspecting::现在分词",
    "co": "inspect the goods::检查货物",
    "cf": "check::检查（inspect 更正式、更仔细）"
@@ -59964,7 +59961,7 @@
    "st": "The truck carried a heavy load.\nPlease load the boxes into the car.\nThat app takes a long time to load.",
    "sc": "卡车载着很重的货。\n请把箱子装进车里。\n那个应用要很久才加载完。",
    "syl": "load",
-   "img": "",
+   "img": "load.webp",
    "fo": "loads::三单\nloaded::过去式\nloading::现在分词",
    "co": "a heavy load::重载\nload a truck::装车",
    "cf": "carry::搬（load 强调装东西）"
@@ -59977,7 +59974,7 @@
    "st": "Mathematics is my favorite subject.\nHe studies mathematics every evening.\nMathematics helps us think clearly.",
    "sc": "数学是我最喜欢的科目。\n他每晚学数学。\n数学帮我们清楚地思考。",
    "syl": "math-em-at-ics",
-   "img": "",
+   "img": "mathematics.webp",
    "fo": "",
    "co": "study mathematics::学数学",
    "cf": "math::数学（同义，mathematics 更正式）"
@@ -59990,7 +59987,7 @@
    "st": "He ranks first in our class.\nShe got a high rank in the race.\nThe school ranks among the best here.",
    "sc": "他在我们班排第一。\n她在比赛中名次很高。\n这所学校在本地区名列前茅。",
    "syl": "rank",
-   "img": "",
+   "img": "rank.webp",
    "fo": "ranks::三单\nranked::过去式\nranking::现在分词",
    "co": "rank first::排第一\nhigh rank::高名次",
    "cf": "order::次序（rank 指等级、名次）"
@@ -60003,7 +60000,7 @@
    "st": "She is a music lover.\nMy father is a book lover.\nThe two lovers walked by the lake.",
    "sc": "她是个音乐爱好者。\n我爸爸是个爱书的人。\n那对恋人走在湖边。",
    "syl": "lov-er",
-   "img": "",
+   "img": "lover.webp",
    "fo": "lovers::复数",
    "co": "a music lover::音乐爱好者\nanimal lover::动物爱好者",
    "cf": "fan::迷（lover 也可指恋人）"
@@ -60016,7 +60013,7 @@
    "st": "The data show our scores went up.\nHe saved the data on his phone.\nWe need more data to decide.",
    "sc": "数据显示我们的成绩提高了。\n他把数据存在手机上。\n我们需要更多数据来决定。",
    "syl": "data",
-   "img": "",
+   "img": "data.webp",
    "fo": "",
    "co": "collect data::收集数据\npersonal data::个人数据",
    "cf": "information::信息（data 多指可统计的资料）"
@@ -60029,7 +60026,7 @@
    "st": "The baby screamed at midnight.\nShe screamed when she saw the snake.\nDon't scream in the library.",
    "sc": "宝宝半夜尖叫起来。\n她看到蛇时尖叫了。\n别在图书馆里大叫。",
    "syl": "scream",
-   "img": "",
+   "img": "scream.webp",
    "fo": "screams::三单\nscreamed::过去式\nscreaming::现在分词",
    "co": "scream for help::尖叫求救",
    "cf": "shout::喊（scream 更尖更高）"
@@ -60042,7 +60039,7 @@
    "st": "He walked at a slow pace.\nThe old man keeps a good pace.\nShe paced the room while waiting.",
    "sc": "他慢步走着。\n老人保持着不错的步速。\n她边等边在房里走来走去。",
    "syl": "pace",
-   "img": "",
+   "img": "pace.webp",
    "fo": "paces::复数",
    "co": "at a slow pace::以慢速\nkeep pace with::跟上",
    "cf": "speed::速度（pace 多指步伐节奏）"
@@ -60068,7 +60065,7 @@
    "st": "What color is your bag?\nShe colored the sky blue.\nThe leaves change color in autumn.",
    "sc": "你的包是什么颜色？\n她把天空涂成蓝色。\n秋天树叶变色。",
    "syl": "col-or",
-   "img": "",
+   "img": "color.webp",
    "fo": "colors::复数",
    "co": "favorite color::喜欢的颜色\ncolor the picture::给图画上色",
    "cf": "colour::颜色（英式拼法）"
@@ -60081,7 +60078,7 @@
    "st": "The room is six meters long.\nHe ran a hundred meters fast.\nThe water meter is by the door.",
    "sc": "这房间六米长。\n他快跑了一百米。\n水表在门边。",
    "syl": "meter",
-   "img": "",
+   "img": "meter.webp",
    "fo": "meters::复数",
    "co": "a hundred meters::一百米\nthe water meter::水表",
    "cf": "metre::米（英式拼法）"
@@ -60094,7 +60091,7 @@
    "st": "The book has a copyright page.\nYou must respect copyright.\nThis song's copyright belongs to him.",
    "sc": "这本书有版权页。\n你必须尊重版权。\n这首歌的版权属于他。",
    "syl": "copy-right",
-   "img": "",
+   "img": "copyright.webp",
    "fo": "",
    "co": "copyright law::版权法",
    "cf": "copy::复制（copyright 是版权）"
@@ -60107,7 +60104,7 @@
    "st": "Every user needs a password.\nThe app has many young users.\nThis user asked a good question.",
    "sc": "每个用户都需要密码。\n这个应用有很多年轻用户。\n这位用户问了个好问题。",
    "syl": "user",
-   "img": "",
+   "img": "user.webp",
    "fo": "users::复数",
    "co": "a new user::新用户\nuser name::用户名",
    "cf": "customer::顾客（user 多指使用产品的人）"
@@ -60120,7 +60117,7 @@
    "st": "The book's content is easy to read.\nShe is content with her small room.\nCheck the content before you print.",
    "sc": "这本书的内容容易读。\n她对小房间很满足。\n打印前检查内容。",
    "syl": "con-tent",
-   "img": "",
+   "img": "content.webp",
    "fo": "",
    "co": "be content with::对……满足\nthe content of the book::书的内容",
    "cf": "happy::快乐（content 含满足、安于现状）"
@@ -60133,7 +60130,7 @@
    "st": "The dog buried a bone.\nHe broke a bone in his arm.\nFish have many small bones.",
    "sc": "狗埋了一根骨头。\n他手臂骨折了。\n鱼有很多小骨头。",
    "syl": "bone",
-   "img": "",
+   "img": "bone.webp",
    "fo": "bones::复数",
    "co": "a dog bone::狗骨头\nbreak a bone::骨折",
    "cf": "stone::石头（bone 是骨头）"
@@ -60146,7 +60143,7 @@
    "st": "The old wall is made of brick.\nHe carried one brick at a time.\nThe brick is red and heavy.",
    "sc": "这堵旧墙是砖砌的。\n他一次搬一块砖。\n这砖又红又沉。",
    "syl": "brick",
-   "img": "",
+   "img": "brick.webp",
    "fo": "bricks::复数",
    "co": "a brick wall::砖墙\nred bricks::红砖",
    "cf": "stone::石头（brick 是人造的砖）"
@@ -60159,7 +60156,7 @@
    "st": "The players ran onto the court.\nThe court decided the case.\nWe played tennis on the court.",
    "sc": "球员们跑上球场。\n法院判决了这个案子。\n我们在球场上打网球。",
    "syl": "court",
-   "img": "",
+   "img": "court.webp",
    "fo": "courts::复数",
    "co": "a tennis court::网球场\ngo to court::上法庭",
    "cf": "field::场地（court 多指球场或法庭）"
@@ -60172,7 +60169,7 @@
    "st": "The headline was big and black.\nHer story made the front headline.\nHe read the headline and smiled.",
    "sc": "标题又大又黑。\n她的故事上了头版头条。\n他读了标题笑了笑。",
    "syl": "head-line",
-   "img": "",
+   "img": "headline.webp",
    "fo": "headlines::复数",
    "co": "front page headline::头版标题\nnews headlines::新闻标题",
    "cf": "title::标题（headline 多指新闻标题）"
@@ -60185,7 +60182,7 @@
    "st": "A thief stole my bike.\nThe thief ran into the crowd.\nPolice caught the thief at night.",
    "sc": "一个小偷把我的自行车偷了。\n小偷跑进了人群。\n警察夜里抓住了小偷。",
    "syl": "thief",
-   "img": "",
+   "img": "thief.webp",
    "fo": "thieves::复数",
    "co": "catch a thief::抓小偷",
    "cf": "robber::抢劫者（thief 是偷东西的人）"
@@ -60198,7 +60195,7 @@
    "st": "The lost dog looked hopeless.\nIt is hopeless to wait all day.\nHe felt hopeless after the test.",
    "sc": "走失的狗看起来没指望了。\n等一整天是没用的。\n考完后他觉得很绝望。",
    "syl": "hope-less",
-   "img": "",
+   "img": "hopeless.webp",
    "fo": "more hopeless::比较级",
    "co": "a hopeless case::没指望的事",
    "cf": "hopeful::有希望（hopeless 是没希望）"
@@ -60211,7 +60208,7 @@
    "st": "The donor gave blood today.\nA kind donor paid for the books.\nThe donor's name is on the wall.",
    "sc": "今天这位捐献者献了血。\n一位好心捐助者付了书钱。\n捐助者的名字在墙上。",
    "syl": "donor",
-   "img": "",
+   "img": "donor.webp",
    "fo": "donors::复数",
    "co": "a blood donor::献血者",
    "cf": "giver::给予者（donor 多指捐献者）"
@@ -60224,7 +60221,7 @@
    "st": "We watched the sunset by the sea.\nThe sunset turned the sky pink.\nAfter sunset it gets cold.",
    "sc": "我们在海边看日落。\n日落把天空照成粉色。\n日落后天变冷了。",
    "syl": "sun-set",
-   "img": "",
+   "img": "sunset.webp",
    "fo": "sunsets::复数",
    "co": "watch the sunset::看日落\nat sunset::日落时",
    "cf": "sunrise::日出（sunset 是日落）"
@@ -60237,7 +60234,7 @@
    "st": "She hummed a sweet melody.\nThe melody stayed in my head.\nThat song has a simple melody.",
    "sc": "她哼着甜美的旋律。\n这旋律一直留在我脑子里。\n那首歌旋律很简单。",
    "syl": "melody",
-   "img": "",
+   "img": "melody.webp",
    "fo": "melodies::复数",
    "co": "a sweet melody::甜美的旋律\nplay a melody::弹一段旋律",
    "cf": "song::歌（melody 是曲调本身）"
@@ -60250,7 +60247,7 @@
    "st": "The rainfall was heavy last night.\nThis area gets little rainfall.\nRainfall helps the crops grow.",
    "sc": "昨晚雨下得很大。\n这个地区降雨很少。\n降雨帮庄稼生长。",
    "syl": "rain-fall",
-   "img": "",
+   "img": "rainfall.webp",
    "fo": "",
    "co": "heavy rainfall::强降雨",
    "cf": "rain::雨（rainfall 指降雨量）"
@@ -60263,7 +60260,7 @@
    "st": "A dove symbolizes peace.\nRed symbolizes good luck here.\nThe ring symbolizes their love.",
    "sc": "鸽子象征和平。\n在这里红色象征好运。\n戒指象征他们的爱。",
    "syl": "sym-bol-ize",
-   "img": "",
+   "img": "symbolize.webp",
    "fo": "symbolizes::三单\nsymbolized::过去式\nsymbolizing::现在分词",
    "co": "symbolize peace::象征和平",
    "cf": "mean::意味着（symbolize 用具体物代表抽象意）"
@@ -60276,7 +60273,7 @@
    "st": "My grandma often says an old proverb.\nThis proverb tells us to be kind.\nEach proverb has a small lesson.",
    "sc": "我奶奶常说一句老谚语。\n这句谚语叫我们要善良。\n每句谚语都有个小道理。",
    "syl": "pro-verb",
-   "img": "",
+   "img": "proverb.webp",
    "fo": "proverbs::复数",
    "co": "an old proverb::一句老谚语",
    "cf": "saying::说法（proverb 是成型的谚语）"
@@ -60289,7 +60286,7 @@
    "st": "She is optimistic about the future.\nHe stayed optimistic after losing.\nMy optimistic friend always smiles.",
    "sc": "她对未来很乐观。\n输了之后他仍然乐观。\n我那位乐观的朋友总是笑。",
    "syl": "op-tim-ist-ic",
-   "img": "",
+   "img": "optimistic.webp",
    "fo": "more optimistic::比较级",
    "co": "be optimistic about::对……乐观",
    "cf": "hopeful::有希望（optimistic 是性格上的乐观）"
@@ -60302,7 +60299,7 @@
    "st": "I saw an ad for the new bike.\nThe ad is short but funny.\nThey put an ad in the paper.",
    "sc": "我看到了新自行车的广告。\n这广告短但有趣。\n他们在报纸上登了广告。",
    "syl": "ad",
-   "img": "",
+   "img": "ad.webp",
    "fo": "ads::复数",
    "co": "a TV ad::电视广告\nput an ad::登广告",
    "cf": "advertisement::广告（ad 是简称）"
@@ -60315,7 +60312,7 @@
    "st": "The teacher has authority in class.\nAsk the local authority for help.\nHe spoke with quiet authority.",
    "sc": "老师在班里有威信。\n向当地主管部门求助。\n他说话带着一种沉静的权威。",
    "syl": "au-thor-i-ty",
-   "img": "",
+   "img": "authority.webp",
    "fo": "authorities::复数",
    "co": "the local authority::当地主管部门",
    "cf": "power::权力（authority 含被认可的权威）"
@@ -60328,7 +60325,7 @@
    "st": "Insert the card into the machine.\nHe inserted a coin in the slot.\nPlease insert your name here.",
    "sc": "把卡插进机器里。\n他往投币口投了一枚硬币。\n请在这里填入你的名字。",
    "syl": "in-sert",
-   "img": "",
+   "img": "insert.webp",
    "fo": "inserts::三单\ninserted::过去式\ninserting::现在分词",
    "co": "insert a coin::投硬币\ninsert into::插入",
    "cf": "put::放（insert 是插进缝隙）"
@@ -60341,7 +60338,7 @@
    "st": "Two families occupy that house.\nThe books occupy the whole shelf.\nThe seat is occupied by my bag.",
    "sc": "两家人住在那栋房子里。\n书占满了整个书架。\n座位被我的包占了。",
    "syl": "oc-cu-py",
-   "img": "",
+   "img": "occupy.webp",
    "fo": "occupies::三单\noccupied::过去式\noccupying::现在分词",
    "co": "be occupied with::忙于\noccupy space::占地方",
    "cf": "take::拿（occupy 是占据空间或时间）"
@@ -60354,7 +60351,7 @@
    "st": "The door has a light sensor.\nA sensor turns on the lamp.\nThe car has many small sensors.",
    "sc": "这扇门有个光感器。\n传感器会打开灯。\n这辆车有很多小传感器。",
    "syl": "sensor",
-   "img": "",
+   "img": "sensor.webp",
    "fo": "sensors::复数",
    "co": "a light sensor::光感器",
    "cf": "detector::探测器（sensor 多指感应装置）"
@@ -60367,7 +60364,7 @@
    "st": "We visited the imperial garden.\nThe imperial palace is very old.\nHe read about imperial China.",
    "sc": "我们参观了皇家园林。\n皇宫很古老。\n他读了关于帝制中国的书。",
    "syl": "im-per-i-al",
-   "img": "",
+   "img": "imperial.webp",
    "fo": "",
    "co": "the imperial palace::皇宫",
    "cf": "royal::王室的（imperial 多指帝制）"
@@ -60380,7 +60377,7 @@
    "st": "Tourism brings money to the town.\nSummer is the peak of tourism.\nThe city depends on tourism.",
    "sc": "旅游业给小镇带来收入。\n夏天是旅游旺季。\n这座城市靠旅游业。",
    "syl": "tour-ism",
-   "img": "",
+   "img": "tourism.webp",
    "fo": "",
    "co": "the tourism industry::旅游业",
    "cf": "travel::旅行（tourism 是产业）"
@@ -60393,7 +60390,7 @@
    "st": "The beach has a sandy path.\nMy shoes are sandy after the walk.\nThe sandy hill is hot at noon.",
    "sc": "海滩上有条沙路。\n走完之后我的鞋上都是沙。\n那座沙丘中午很热。",
    "syl": "sandy",
-   "img": "",
+   "img": "sandy.webp",
    "fo": "sandier::比较级",
    "co": "a sandy beach::沙滩",
    "cf": "sand::沙子（sandy 是形容词）"
@@ -60406,7 +60403,7 @@
    "st": "The tailor made me a coat.\nHe is a good tailor in town.\nThe tailor fixed my trousers.",
    "sc": "裁缝给我做了件外套。\n他是城里一位好裁缝。\n裁缝把我的裤子改好了。",
    "syl": "tail-or",
-   "img": "",
+   "img": "tailor.webp",
    "fo": "tailors::复数",
    "co": "a good tailor::好裁缝",
    "cf": "maker::制作者（tailor 专做衣裤）"
@@ -60419,7 +60416,7 @@
    "st": "Fasten your seat belt, please.\nShe fastened the box with a string.\nFasten the door before you go.",
    "sc": "请系好安全带。\n她用绳子把箱子捆好。\n走前把门关牢。",
    "syl": "fasten",
-   "img": "",
+   "img": "fasten.webp",
    "fo": "fastens::三单\nfastened::过去式\nfastening::现在分词",
    "co": "fasten the seat belt::系安全带\nfasten the door::把门关紧",
    "cf": "tie::绑（fasten 是固定、扣紧）"
@@ -60432,7 +60429,7 @@
    "st": "He apologized for being late.\nShe apologized to her friend.\nYou should apologize at once.",
    "sc": "他为迟到道歉。\n她向朋友道歉。\n你应该马上道歉。",
    "syl": "apo-lo-gize",
-   "img": "",
+   "img": "apologize.webp",
    "fo": "apologizes::三单\napologized::过去式\napologizing::现在分词",
    "co": "apologize to sb. for sth.::为某事向某人道歉",
    "cf": "sorry::抱歉（apologize 是动词）"
@@ -60445,7 +60442,7 @@
    "st": "This glass is very fragile.\nHandle the fragile box with care.\nHer health is still fragile.",
    "sc": "这玻璃很容易碎。\n小心拿这个易碎的箱子。\n她的身体还虚弱。",
    "syl": "fra-gile",
-   "img": "",
+   "img": "fragile.webp",
    "fo": "more fragile::比较级",
    "co": "a fragile glass::易碎的玻璃杯",
    "cf": "weak::弱（fragile 含易损坏）"
@@ -60458,7 +60455,7 @@
    "st": "His behavior surprised the class.\nGood behavior earns respect.\nWe watch animal behavior in the park.",
    "sc": "他的行为让全班意外。\n良好的举止赢得尊重。\n我们在公园观察动物行为。",
    "syl": "be-ha-vi-or",
-   "img": "",
+   "img": "behavior.webp",
    "fo": "",
    "co": "good behavior::良好表现\nanimal behavior::动物行为",
    "cf": "action::行动（behavior 指整体举止）"
@@ -60471,7 +60468,7 @@
    "st": "I got a quick response from her.\nHis response was a smile.\nThere was no response to the letter.",
    "sc": "她很快给我回了话。\n他的回应是一个微笑。\n那封信没有得到回音。",
    "syl": "re-sponse",
-   "img": "",
+   "img": "response.webp",
    "fo": "responses::复数",
    "co": "in response to::作为对……的回应",
    "cf": "answer::回答（response 更泛，含反应）"
@@ -60484,7 +60481,7 @@
    "st": "We had a dictation this morning.\nHer dictation score was very high.\nListen carefully for the dictation.",
    "sc": "今天上午我们有听写。\n她的听写分数很高。\n听写要仔细听。",
    "syl": "dic-ta-tion",
-   "img": "",
+   "img": "dictation.webp",
    "fo": "dictations::复数",
    "co": "have a dictation::做听写",
    "cf": "writing::书写（dictation 是听写）"
@@ -60497,7 +60494,7 @@
    "st": "My sister lives in a dormitory.\nThe dormitory is quiet at night.\nHe cleaned the dormitory on Sunday.",
    "sc": "我姐姐住宿舍。\n宿舍夜里很安静。\n他周日打扫了宿舍。",
    "syl": "dor-mi-to-ry",
-   "img": "",
+   "img": "dormitory.webp",
    "fo": "dormitories::复数",
    "co": "a school dormitory::学校宿舍",
    "cf": "bedroom::卧室（dormitory 是集体宿舍）"
@@ -60510,7 +60507,7 @@
    "st": "We cleaned the entire room.\nShe read the entire book in a day.\nThe entire class was quiet.",
    "sc": "我们把整个房间打扫了。\n她一天读完了整本书。\n全班都很安静。",
    "syl": "en-tire",
-   "img": "",
+   "img": "entire.webp",
    "fo": "",
    "co": "the entire day::一整天\nentire family::全家",
    "cf": "whole::整个（entire 更强调完整无缺）"
@@ -60523,7 +60520,7 @@
    "st": "Our neighborhood is quiet and clean.\nShe knows everyone in the neighborhood.\nThe neighborhood has a small park.",
    "sc": "我们街区又安静又干净。\n她认识街区里的每个人。\n这个街区有个小公园。",
    "syl": "neigh-bor-hood",
-   "img": "",
+   "img": "neighborhood.webp",
    "fo": "",
    "co": "in the neighborhood::在附近",
    "cf": "community::社区（neighborhood 指住的那一片）"
@@ -60536,7 +60533,7 @@
    "st": "We watched a play at the theater.\nThe theater is near the station.\nShe goes to the theater every month.",
    "sc": "我们在剧院看了一场戏。\n剧院在车站附近。\n她每个月都去剧院。",
    "syl": "theat-er",
-   "img": "",
+   "img": "theater.webp",
    "fo": "theaters::复数",
    "co": "at the theater::在剧院",
    "cf": "cinema::电影院（theater 多指看戏演出）"
@@ -60549,7 +60546,7 @@
    "st": "She persuaded me to join the club.\nHe persuaded his dad to buy it.\nI persuaded her to try again.",
    "sc": "她说服我加入了社团。\n他说服爸爸买了它。\n我说服她再试一次。",
    "syl": "per-suade",
-   "img": "",
+   "img": "persuade.webp",
    "fo": "persuades::三单\npersuaded::过去式\npersuading::现在分词",
    "co": "persuade sb. to do::说服某人做",
    "cf": "advise::劝（persuade 是劝说成功）"
@@ -60562,7 +60559,7 @@
    "st": "The aeroplane flies above the clouds.\nWe took an aeroplane to Beijing.\nAn aeroplane landed on the field.",
    "sc": "飞机在云上飞行。\n我们坐飞机去北京。\n一架飞机降落在场地上。",
    "syl": "aero-plane",
-   "img": "",
+   "img": "aeroplane.webp",
    "fo": "aeroplanes::复数",
    "co": "by aeroplane::坐飞机\ntake an aeroplane::乘飞机",
    "cf": "airplane::飞机（美式拼法）"
@@ -60575,7 +60572,7 @@
    "st": "The royal family lives in the palace.\nWe saw the royal garden last week.\nThe royal dress is bright red.",
    "sc": "王室住在宫殿里。\n我们上周看了皇家园林。\n那件王室礼服是鲜红的。",
    "syl": "roy-al",
-   "img": "",
+   "img": "royal.webp",
    "fo": "",
    "co": "the royal family::王室",
    "cf": "imperial::帝制的（royal 多指王国）"
@@ -60588,7 +60585,7 @@
    "st": "The baby needs constant care.\nHe lives with constant noise here.\nHer constant smile makes us happy.",
    "sc": "宝宝需要持续照料。\n他在这里住在不断的噪声里。\n她始终挂着的微笑让我们开心。",
    "syl": "con-stant",
-   "img": "",
+   "img": "constant.webp",
    "fo": "",
    "co": "constant change::不断的变化",
    "cf": "continuous::连续（constant 强调一直不断）"
@@ -60601,7 +60598,7 @@
    "st": "The library is in the center of town.\nPut the cup in the center of the table.\nThe ball hit the center of the goal.",
    "sc": "图书馆在市中心。\n把杯子放在桌子中间。\n球打中了球门正中。",
    "syl": "cen-ter",
-   "img": "",
+   "img": "center.webp",
    "fo": "centers::复数",
    "co": "in the center of::在……中央\nshopping center::购物中心",
    "cf": "middle::中间（center 指正中点）"
@@ -60614,7 +60611,7 @@
    "st": "The school is two kilometers away.\nHe runs three kilometers a day.\nOne kilometer is a thousand meters.",
    "sc": "学校在两公里外。\n他每天跑三公里。\n一公里是一千米。",
    "syl": "kilo-met-er",
-   "img": "",
+   "img": "kilometer.webp",
    "fo": "kilometers::复数",
    "co": "a few kilometers::几公里",
    "cf": "meter::米（kilometer 是一千米）"
@@ -60627,7 +60624,7 @@
    "st": "This bag is small but practical.\nHer advice is very practical.\nWe need a practical plan.",
    "sc": "这个包小但很实用。\n她的建议很实际。\n我们需要一个可行的计划。",
    "syl": "prac-tic-al",
-   "img": "",
+   "img": "practical.webp",
    "fo": "more practical::比较级",
    "co": "practical advice::实用的建议",
    "cf": "useful::有用（practical 强调能实际用上）"
@@ -60640,7 +60637,7 @@
    "st": "Our monitor keeps the class quiet.\nThe doctor monitors his heart.\nShe is the monitor of our group.",
    "sc": "我们班长维持班级安静。\n医生监测他的心脏。\n她是我们组的组长。",
    "syl": "mon-i-tor",
-   "img": "",
+   "img": "monitor.webp",
    "fo": "monitors::三单\nmonitored::过去式\nmonitoring::现在分词",
    "co": "the class monitor::班长\nmonitor the screen::盯屏幕",
    "cf": "watch::看（monitor 是持续监视）"
@@ -60653,7 +60650,7 @@
    "st": "This is a major problem for us.\nHer major is English at college.\nThe city has major roads.",
    "sc": "这对我们是个大问题。\n她在大学主修英语。\n这城市有主要干道。",
    "syl": "ma-jor",
-   "img": "",
+   "img": "major.webp",
    "fo": "majors::复数",
    "co": "a major problem::主要问题\nmajor in::主修",
    "cf": "main::主要的（major 也指专业）"
@@ -60666,7 +60663,7 @@
    "st": "The runner finished in ten minutes.\nShe is the fastest runner here.\nA runner passed us on the road.",
    "sc": "那位跑者十分钟跑完。\n她是这里跑得最快的人。\n一个跑者从路上超过我们。",
    "syl": "run-ner",
-   "img": "",
+   "img": "runner.webp",
    "fo": "runners::复数",
    "co": "a fast runner::跑得快的人",
    "cf": "player::选手（runner 专指跑的人）"
@@ -60679,7 +60676,7 @@
    "st": "The rain came from the southwest.\nOur village is in the southwest.\nThey flew southwest for two hours.",
    "sc": "雨从西南方来。\n我们村在西南部。\n他们向西南飞了两小时。",
    "syl": "south-west",
-   "img": "",
+   "img": "southwest.webp",
    "fo": "",
    "co": "in the southwest::在西南",
    "cf": "northeast::东北（southwest 是相反方向）"
@@ -60692,7 +60689,7 @@
    "st": "The road is rough and bumpy.\nWe had a bumpy ride in the bus.\nThe bumpy field is hard to run on.",
    "sc": "这条路又颠又崎岖。\n我们坐巴士一路颠簸。\n颠簸的场地很难跑。",
    "syl": "bumpy",
-   "img": "",
+   "img": "bumpy.webp",
    "fo": "bumpier::比较级",
    "co": "a bumpy road::颠簸的路",
    "cf": "smooth::平坦（bumpy 是坑坑洼洼）"
@@ -60705,7 +60702,7 @@
    "st": "The campers set up three tents.\nMy cousin is a happy camper.\nWe met a camper by the lake.",
    "sc": "露营者搭了三顶帐篷。\n我表弟是个快乐的露营者。\n我们在湖边遇到一个露营的人。",
    "syl": "camper",
-   "img": "",
+   "img": "camper.webp",
    "fo": "campers::复数",
    "co": "a young camper::年轻的露营者",
    "cf": "camp::营地（camper 是露营的人）"
@@ -60718,7 +60715,7 @@
    "st": "My brother is a gamer.\nThe gamers played all evening.\nShe is a quiet gamer at home.",
    "sc": "我哥哥是个游戏玩家。\n这些玩家玩了一整晚。\n她在家是个安静的游戏玩家。",
    "syl": "gamer",
-   "img": "",
+   "img": "gamer.webp",
    "fo": "gamers::复数",
    "co": "a young gamer::年轻的玩家",
    "cf": "player::玩家（gamer 多指电子游戏）"
@@ -60731,7 +60728,7 @@
    "st": "I have two goldfish in a bowl.\nThe goldfish swims slowly.\nHer goldfish is bright orange.",
    "sc": "我在碗里养了两条金鱼。\n金鱼游得很慢。\n她的金鱼是鲜橙色的。",
    "syl": "gold-fish",
-   "img": "",
+   "img": "goldfish.webp",
    "fo": "goldfish::复数",
    "co": "keep goldfish::养金鱼",
    "cf": "fish::鱼（goldfish 是金鱼）"
@@ -60744,7 +60741,7 @@
    "st": "She likes Japanese food.\nMy friend is Japanese.\nThis book is Japanese.",
    "sc": "她喜欢日本菜。\n我朋友是日本人。\n这本书是日本的。",
    "syl": "Ja-pan-ese",
-   "img": "",
+   "img": "Japanese.webp",
    "fo": "",
    "co": "Japanese food::日本料理\nJapanese people::日本人",
    "cf": "Japan::日本（Japanese 是日本人或日本的）"
@@ -60757,7 +60754,7 @@
    "st": "He listens to Korean songs.\nThe Korean girl speaks Chinese.\nWe tried Korean food today.",
    "sc": "他听韩国歌曲。\n那个韩国女孩会说中文。\n我们今天尝了韩国菜。",
    "syl": "Korean",
-   "img": "",
+   "img": "Korean.webp",
    "fo": "",
    "co": "Korean food::韩国菜\nKorean songs::韩语歌",
    "cf": "Korea::韩国（Korean 是人或形容词）"
@@ -60770,7 +60767,7 @@
    "st": "The logo is a small orange star.\nOur school logo is on the bag.\nThey changed the logo last year.",
    "sc": "标志是一颗小橙星。\n我们校徽在包上。\n他们去年换了标志。",
    "syl": "logo",
-   "img": "",
+   "img": "logo.webp",
    "fo": "logos::复数",
    "co": "the school logo::校徽\na company logo::公司标志",
    "cf": "mark::记号（logo 是设计过的标识）"
@@ -60783,7 +60780,7 @@
    "st": "The rider wore a red helmet.\nA rider passed on a fast horse.\nThe bus has many riders.",
    "sc": "骑手戴着红头盔。\n一个骑手骑着快马经过。\n巴士上乘客很多。",
    "syl": "rider",
-   "img": "",
+   "img": "rider.webp",
    "fo": "riders::复数",
    "co": "a bus rider::公交乘客",
    "cf": "driver::司机（rider 是骑或乘的人）"
@@ -60796,7 +60793,7 @@
    "st": "My roommate is very quiet.\nShe shares food with her roommate.\nHis roommate plays the guitar.",
    "sc": "我的室友很安静。\n她和室友分享食物。\n他的室友弹吉他。",
    "syl": "room-mate",
-   "img": "",
+   "img": "roommate.webp",
    "fo": "roommates::复数",
    "co": "my roommate::我的室友",
    "cf": "classmate::同学（roommate 是同住的人）"
@@ -60809,7 +60806,7 @@
    "st": "They danced a waltz at the party.\nMy aunt taught me the waltz.\nThe music for the waltz is soft.",
    "sc": "他们在聚会上跳了华尔兹。\n我姑姑教我跳华尔兹。\n华尔兹的音乐很柔和。",
    "syl": "waltz",
-   "img": "",
+   "img": "waltz.webp",
    "fo": "waltzes::复数",
    "co": "dance a waltz::跳华尔兹",
    "cf": "dance::跳舞（waltz 是具体舞种）"
@@ -60822,7 +60819,7 @@
    "st": "He ran his first marathon last week.\nA marathon is forty-two kilometers.\nShe watched the marathon on TV.",
    "sc": "他上周跑了第一场马拉松。\n马拉松是四十二公里。\n她在电视上看马拉松。",
    "syl": "mara-thon",
-   "img": "",
+   "img": "marathon.webp",
    "fo": "marathons::复数",
    "co": "run a marathon::跑马拉松",
    "cf": "race::比赛（marathon 是超长跑）"
@@ -60835,7 +60832,7 @@
    "st": "The bird sings in its cage.\nWe cleaned the rabbit's cage.\nThe tiger walked in the cage.",
    "sc": "鸟在笼子里唱歌。\n我们清理了兔笼。\n老虎在笼里走。",
    "syl": "cage",
-   "img": "",
+   "img": "cage.webp",
    "fo": "cages::复数",
    "co": "a bird cage::鸟笼\nin a cage::在笼中",
    "cf": "box::盒子（cage 是有栏杆的笼）"
@@ -60848,7 +60845,7 @@
    "st": "This idiom is hard to guess.\nI learned a new idiom today.\nEvery language has its idioms.",
    "sc": "这个习语很难猜。\n我今天学了一个新习语。\n每种语言都有习语。",
    "syl": "idiom",
-   "img": "",
+   "img": "idiom.webp",
    "fo": "idioms::复数",
    "co": "an English idiom::英语习语",
    "cf": "phrase::短语（idiom 是含义不字面的固定语）"
@@ -60861,7 +60858,7 @@
    "st": "The medicine tastes very bitter.\nShe felt bitter about the result.\nBitter cold came with the snow.",
    "sc": "这药尝起来很苦。\n她对这个结果感到苦涩。\n雪带来了严寒。",
    "syl": "bit-ter",
-   "img": "",
+   "img": "bitter.webp",
    "fo": "bitterer::比较级\nbitterest::最高级",
    "co": "bitter cold::严寒\nbitter taste::苦味",
    "cf": "sour::酸（bitter 是苦）"
@@ -60874,7 +60871,7 @@
    "st": "Don't stand near the edge.\nHe put the cup on the edge of the table.\nThe knife has a sharp edge.",
    "sc": "别站在边缘上。\n他把杯子放在桌边。\n这把刀刀刃很锋利。",
    "syl": "edge",
-   "img": "",
+   "img": "edge.webp",
    "fo": "edges::复数",
    "co": "the edge of the table::桌边\non the edge of::在……边缘",
    "cf": "side::边（edge 是边沿、刃）"
@@ -60887,7 +60884,7 @@
    "st": "We sailed across the lake.\nThe boat sailed slowly home.\nThey sail every summer.",
    "sc": "我们横渡了湖面。\n小船慢慢驶回。\n他们每年夏天都航行。",
    "syl": "sail",
-   "img": "",
+   "img": "sail.webp",
    "fo": "sails::三单\nsailed::过去式\nsailing::现在分词",
    "co": "sail across::横渡\nsail a boat::驾船",
    "cf": "row::划（sail 靠风或帆）"
@@ -60900,7 +60897,7 @@
    "st": "This airline flies to many cities.\nShe works for a big airline.\nThe airline canceled two flights.",
    "sc": "这家航空公司飞往许多城市。\n她在一家大航空公司工作。\n这家航空公司取消了两个航班。",
    "syl": "air-line",
-   "img": "",
+   "img": "airline.webp",
    "fo": "airlines::复数",
    "co": "a big airline::大航空公司",
    "cf": "airport::机场（airline 是公司）"
@@ -60913,7 +60910,7 @@
    "st": "The election is next month.\nHe won the class election.\nPeople talked about the election.",
    "sc": "选举在下个月。\n他赢了班级选举。\n人们议论这次选举。",
    "syl": "elec-tion",
-   "img": "",
+   "img": "election.webp",
    "fo": "elections::复数",
    "co": "win the election::赢得选举",
    "cf": "vote::投票（election 是整个选举）"
@@ -60926,7 +60923,7 @@
    "st": "That was a stupid mistake.\nDon't make stupid jokes.\nIt is stupid to go out in the storm.",
    "sc": "那是个愚蠢的错误。\n别说愚蠢的玩笑。\n暴风雨里出门是傻事。",
    "syl": "stu-pid",
-   "img": "",
+   "img": "stupid.webp",
    "fo": "stupider::比较级\nstupidest::最高级",
    "co": "a stupid mistake::愚蠢的错误",
    "cf": "foolish::愚蠢（stupid 语气更强）"
@@ -60939,7 +60936,7 @@
    "st": "The cold weather killed the flowers.\nHe killed the fly with a book.\nToo much noise can kill our mood.",
    "sc": "寒冷的天气冻死了花。\n他用书拍死了那只苍蝇。\n太多噪声会毁掉我们的心情。",
    "syl": "kill",
-   "img": "",
+   "img": "kill.webp",
    "fo": "kills::三单\nkilled::过去式\nkilling::现在分词",
    "co": "kill time::消磨时间\nkill the pain::止痛",
    "cf": "murder::谋杀（kill 泛指杀死）"
@@ -60952,7 +60949,7 @@
    "st": "She was delighted with the gift.\nThe children were delighted to play.\nHe looked delighted at the news.",
    "sc": "她对这份礼物很高兴。\n孩子们玩得很开心。\n听到这消息他显得很高兴。",
    "syl": "de-lighted",
-   "img": "",
+   "img": "delighted.webp",
    "fo": "more delighted::比较级",
    "co": "be delighted with::对……很满意\nbe delighted to do::高兴做……",
    "cf": "happy::开心（delighted 程度更强）"
@@ -60965,7 +60962,7 @@
    "st": "Sailing is his favorite sport.\nWe went sailing on Sunday.\nThe sailing boat is white and small.",
    "sc": "帆船运动是他最喜欢的运动。\n我们周日去航行了。\n这条帆船又白又小。",
    "syl": "sail-ing",
-   "img": "",
+   "img": "sailing.webp",
    "fo": "",
    "co": "go sailing::去航行\na sailing boat::帆船",
    "cf": "boat::船（sailing 指帆船活动）"
@@ -60978,7 +60975,7 @@
    "st": "I am grateful for your help.\nShe felt grateful to her teacher.\nWe are grateful for this warm home.",
    "sc": "我感谢你的帮助。\n她对老师心怀感激。\n我们感激有这个温暖的家。",
    "syl": "grate-ful",
-   "img": "",
+   "img": "grateful.webp",
    "fo": "more grateful::比较级",
    "co": "be grateful for::感激……\nbe grateful to sb.::感谢某人",
    "cf": "thankful::感激（意思接近，grateful 更常用）"
@@ -60991,7 +60988,7 @@
    "st": "I intend to study tonight.\nShe intends to be a doctor.\nWe intended to leave early.",
    "sc": "我打算今晚学习。\n她想当医生。\n我们原打算早点走。",
    "syl": "in-tend",
-   "img": "",
+   "img": "intend.webp",
    "fo": "intends::三单\nintended::过去式\nintending::现在分词",
    "co": "intend to do::打算做",
    "cf": "plan::计划（intend 是心里打算）"
@@ -61004,7 +61001,7 @@
    "st": "The traveler carried a small bag.\nA tired traveler sat by the road.\nMany travelers come to this town.",
    "sc": "那位旅行者背着一个小包。\n一个疲惫的旅人坐在路边。\n很多旅行者来到这个小镇。",
    "syl": "trav-el-er",
-   "img": "",
+   "img": "traveler.webp",
    "fo": "travelers::复数",
    "co": "a tired traveler::疲惫的旅人",
    "cf": "tourist::游客（traveler 在路上的人）"
@@ -61017,7 +61014,7 @@
    "st": "My bag is downstairs.\nShe ran downstairs to answer the door.\nThe kitchen is downstairs.",
    "sc": "我的包在楼下。\n她跑下楼去开门。\n厨房在楼下。",
    "syl": "down-stairs",
-   "img": "",
+   "img": "downstairs.webp",
    "fo": "",
    "co": "go downstairs::下楼",
    "cf": "upstairs::楼上（downstairs 是楼下）"
@@ -61030,7 +61027,7 @@
    "st": "The freeway is busy at noon.\nWe drove on the freeway for an hour.\nA freeway runs past the city.",
    "sc": "这条高速公路中午很忙。\n我们在高速上开了一小时。\n一条高速公路穿过城市。",
    "syl": "free-way",
-   "img": "",
+   "img": "freeway.webp",
    "fo": "freeways::复数",
    "co": "on the freeway::在高速上",
    "cf": "road::道路（freeway 是高速路）"
@@ -61043,7 +61040,7 @@
    "st": "Let's swap our books.\nHe swapped his seat with me.\nThey swapped phone numbers.",
    "sc": "我们换一下书吧。\n他和我换了座位。\n他们交换了电话号码。",
    "syl": "swap",
-   "img": "",
+   "img": "swap.webp",
    "fo": "swaps::三单\nswapped::过去式\nswapping::现在分词",
    "co": "swap with::与……交换",
    "cf": "change::换（swap 是两方互换成对的）"
@@ -61056,7 +61053,7 @@
    "st": "She is a hardworking student.\nThe hardworking farmers work at dawn.\nMy hardworking dad comes home late.",
    "sc": "她是个勤奋的学生。\n勤劳的农民天亮就干活。\n我勤劳的爸爸很晚才回家。",
    "syl": "hard-work-ing",
-   "img": "",
+   "img": "hardworking.webp",
    "fo": "",
    "co": "a hardworking student::勤奋的学生",
    "cf": "lazy::懒惰（hardworking 是勤奋）"
@@ -61069,7 +61066,7 @@
    "st": "The old church stands on the hill.\nWe walked past a white church.\nThe church bell rings at noon.",
    "sc": "那座老教堂立在小山上。\n我们走过一座白色教堂。\n教堂的钟中午会响。",
    "syl": "church",
-   "img": "",
+   "img": "church.webp",
    "fo": "churches::复数",
    "co": "go to church::去教堂",
    "cf": "temple::庙（church 是基督教堂）"
@@ -61082,7 +61079,7 @@
    "st": "Our neighbor is very friendly.\nThe neighbors share a small garden.\nMy neighbor helped me carry the box.",
    "sc": "我们的邻居很友好。\n邻居们共用一个花园。\n邻居帮我搬了箱子。",
    "syl": "neigh-bor",
-   "img": "",
+   "img": "neighbor.webp",
    "fo": "neighbors::复数",
    "co": "next-door neighbor::隔壁邻居",
    "cf": "neighborhood::街区（neighbor 是邻居本人）"
@@ -61095,7 +61092,7 @@
    "st": "I like ham in my sandwich.\nWe bought ham and eggs.\nThe ham smells very good.",
    "sc": "我喜欢三明治里夹火腿。\n我们买了火腿和鸡蛋。\n这火腿闻起来很香。",
    "syl": "ham",
-   "img": "",
+   "img": "ham.webp",
    "fo": "",
    "co": "ham and eggs::火腿煎蛋",
    "cf": "pork::猪肉（ham 是腌制的猪腿肉）"
@@ -61108,7 +61105,7 @@
    "st": "Wherever you go, call me.\nHe finds friends wherever he lives.\nWherever it is, I will wait.",
    "sc": "你去哪儿都给我打电话。\n他住在哪儿都能交到朋友。\n不管在哪儿我都会等。",
    "syl": "wherever",
-   "img": "",
+   "img": "wherever.webp",
    "fo": "",
    "co": "wherever you go::无论你去哪里",
    "cf": "anywhere::任何地方（wherever 含让步意味）"
@@ -61121,7 +61118,7 @@
    "st": "Don't intrude on their talk.\nHe intruded into the room without knocking.\nI hope I am not intruding.",
    "sc": "别打扰他们的谈话。\n他没敲门就闯进房间。\n希望我没有打扰到。",
    "syl": "in-trude",
-   "img": "",
+   "img": "intrude.webp",
    "fo": "intrudes::三单\nintruded::过去式\nintruding::现在分词",
    "co": "intrude on::打扰；侵扰",
    "cf": "disturb::打扰（intrude 含擅自闯入）"
@@ -61134,7 +61131,7 @@
    "st": "The apples cost ten yuan per kilo.\nWe walk two kilometers per hour.\nEach room has one bed per person.",
    "sc": "苹果每公斤十元。\n我们每小时走两公里。\n每个房间每人一张床。",
    "syl": "per",
-   "img": "",
+   "img": "per.webp",
    "fo": "",
    "co": "per day::每天\nper person::每人",
    "cf": "each::每个（per 表示每一单位）"
@@ -61147,7 +61144,7 @@
    "st": "He has a part-time job on Sunday.\nShe works part-time at a shop.\nA part-time job takes few hours.",
    "sc": "他周日有一份兼职。\n她在一家店里做兼职。\n兼职花的时间不多。",
    "syl": "part-time",
-   "img": "",
+   "img": "part-time.webp",
    "fo": "",
    "co": "a part-time job::兼职工作",
    "cf": "full-time::全职（part-time 是兼职）"
@@ -61160,7 +61157,7 @@
    "st": "Japan is a country in Asia.\nThey went to Japan in spring.\nJapan has many small islands.",
    "sc": "日本是亚洲的一个国家。\n他们春天去了日本。\n日本有很多小岛。",
    "syl": "Ja-pan",
-   "img": "",
+   "img": "Japan.webp",
    "fo": "",
    "co": "go to Japan::去日本",
    "cf": "Japanese::日本的（Japan 是国名）"
@@ -61173,7 +61170,7 @@
    "st": "My teacher is Indian.\nWe ate Indian food last night.\nThe Indian boy plays chess well.",
    "sc": "我的老师是印度人。\n我们昨晚吃了印度菜。\n那个印度男孩棋下得好。",
    "syl": "In-di-an",
-   "img": "",
+   "img": "Indian.webp",
    "fo": "",
    "co": "Indian food::印度菜",
    "cf": "India::印度（Indian 是人或形容词）"
@@ -61186,7 +61183,7 @@
    "st": "I used this pen last year.\nThis is a used bike.\nHe used to walk to school.",
    "sc": "我去年用过这支笔。\n这是一辆旧自行车。\n他过去常走路上学。",
    "syl": "used",
-   "img": "",
+   "img": "used.webp",
    "fo": "",
    "co": "be used to::习惯于\nused to::过去常常",
    "cf": "second-hand::二手（used 指用过的）"
@@ -61199,7 +61196,7 @@
    "st": "This city is world-famous for tea.\nHe is a world-famous singer.\nThe bridge is world-famous.",
    "sc": "这座城市以茶叶闻名世界。\n他是位世界著名的歌手。\n这座桥世界闻名。",
    "syl": "world-fa-mous",
-   "img": "",
+   "img": "world-famous.webp",
    "fo": "",
    "co": "world-famous for::以……闻名世界",
    "cf": "famous::有名（world-famous 遍布世界）"
@@ -61212,7 +61209,7 @@
    "st": "They talked about political news.\nHe has a political job.\nThe book is about political history.",
    "sc": "他们谈论政治新闻。\n他从事政治工作。\n这本书讲政治历史。",
    "syl": "polit-ic-al",
-   "img": "",
+   "img": "political.webp",
    "fo": "",
    "co": "political news::政治新闻",
    "cf": "politics::政治（political 是形容词）"
@@ -61225,7 +61222,7 @@
    "st": "Their marriage is happy and warm.\nShe came to the marriage in white.\nMarriage needs care and respect.",
    "sc": "他们的婚姻幸福温暖。\n她穿白衣参加婚礼。\n婚姻需要关心和尊重。",
    "syl": "mar-riage",
-   "img": "",
+   "img": "marriage.webp",
    "fo": "marriages::复数",
    "co": "a happy marriage::幸福的婚姻",
    "cf": "wedding::婚礼（marriage 指婚姻状态）"
@@ -61238,7 +61235,7 @@
    "st": "The seat is for disabled people.\nHe helps disabled children learn.\nA disabled man sat in the front.",
    "sc": "这个座位是给残疾人用的。\n他帮助残障孩子学习。\n一位残障男子坐在前排。",
    "syl": "dis-abled",
-   "img": "",
+   "img": "disabled.webp",
    "fo": "",
    "co": "disabled people::残疾人",
    "cf": "able::有能力的（disabled 是失能）"
@@ -61251,7 +61248,7 @@
    "st": "My room is upstairs.\nShe went upstairs to sleep.\nThe bathroom is upstairs.",
    "sc": "我的房间在楼上。\n她上楼去睡觉了。\n洗手间在楼上。",
    "syl": "up-stairs",
-   "img": "",
+   "img": "upstairs.webp",
    "fo": "",
    "co": "go upstairs::上楼",
    "cf": "downstairs::楼下（upstairs 是楼上）"
@@ -61264,7 +61261,7 @@
    "st": "Holly has bright red berries.\nWe put holly on the door.\nThe holly leaves are sharp.",
    "sc": "冬青有鲜红的果子。\n我们把冬青挂在门上。\n冬青的叶子很尖。",
    "syl": "holly",
-   "img": "",
+   "img": "holly.webp",
    "fo": "",
    "co": "holly berries::冬青果",
    "cf": "tree::树（holly 是冬青树）"
@@ -61277,7 +61274,7 @@
    "st": "My grandson is six years old.\nGrandpa plays chess with his grandson.\nHer grandson calls her every day.",
    "sc": "我孙子六岁了。\n爷爷和孙子下棋。\n她孙子每天给她打电话。",
    "syl": "grand-son",
-   "img": "",
+   "img": "grandson.webp",
    "fo": "grandsons::复数",
    "co": "my grandson::我的孙子",
    "cf": "granddaughter::孙女（grandson 是孙子）"
@@ -61290,7 +61287,7 @@
    "st": "I love Chinese cuisine.\nThe cuisine here is light and fresh.\nHe studies French cuisine.",
    "sc": "我喜欢中国菜。\n这里的菜清淡新鲜。\n他研究法国菜。",
    "syl": "cuisine",
-   "img": "",
+   "img": "cuisine.webp",
    "fo": "",
    "co": "Chinese cuisine::中国菜\nlocal cuisine::本地菜",
    "cf": "food::食物（cuisine 指一国一地的烹饪风格）"
@@ -61303,7 +61300,7 @@
    "st": "His granddaughter loves to sing.\nShe reads to her granddaughter at night.\nMy granddaughter is a baby.",
    "sc": "他的孙女爱唱歌。\n她晚上给孙女读书。\n我的孙女还是个宝宝。",
    "syl": "grand-daugh-ter",
-   "img": "",
+   "img": "granddaughter.webp",
    "fo": "granddaughters::复数",
    "co": "my granddaughter::我的孙女",
    "cf": "grandson::孙子（granddaughter 是孙女）"
@@ -61316,7 +61313,7 @@
    "st": "He rides a motorbike to work.\nThe motorbike is too fast for me.\nShe parked her motorbike by the wall.",
    "sc": "他骑摩托车上班。\n这摩托车对我来说太快了。\n她把摩托停在墙边。",
    "syl": "mo-tor-bike",
-   "img": "",
+   "img": "motorbike.webp",
    "fo": "motorbikes::复数",
    "co": "ride a motorbike::骑摩托",
    "cf": "bicycle::自行车（motorbike 有发动机）"
@@ -61329,7 +61326,7 @@
    "st": "He sat on the bench like a bum.\nDon't bum money from friends.\nThe old bum slept in the park.",
    "sc": "他像个流浪汉坐着长椅上。\n别向朋友讨钱。\n那个老流浪汉在公园里睡。",
    "syl": "bum",
-   "img": "",
+   "img": "bum.webp",
    "fo": "bums::复数",
    "co": "a lazy bum::懒汉",
    "cf": "lazy::懒（bum 指游荡不干活的人）"
@@ -61342,7 +61339,7 @@
    "st": "The story teaches a good moral.\nHe is a man of moral strength.\nEach fable has a moral.",
    "sc": "这个故事教人一个好道理。\n他是个有道德力量的人。\n每则寓言都有一个道理。",
    "syl": "mor-al",
-   "img": "",
+   "img": "moral.webp",
    "fo": "morals::复数",
    "co": "a moral lesson::道德教训",
    "cf": "lesson::课（moral 是寓意、道德）"
@@ -61355,7 +61352,7 @@
    "st": "They found a lost cat.\nShe found her keys under the bed.\nWe founded the club last year.",
    "sc": "他们找到了一只走失的猫。\n她在床下找到了钥匙。\n我们去年创办了这个社团。",
    "syl": "found",
-   "img": "",
+   "img": "found.webp",
    "fo": "finds::三单（找）\nfound::过去式（找）\nfounded::过去式（创立）",
    "co": "find a way::找到办法\nfound a club::创办社团",
    "cf": "look for::寻找（found 是找到）"
@@ -61368,7 +61365,7 @@
    "st": "He walked toward the door.\nThe dog ran toward me.\nShe has a warm feeling toward us.",
    "sc": "他朝门口走去。\n狗朝我跑来。\n她对我们有温暖的感情。",
    "syl": "to-ward",
-   "img": "",
+   "img": "toward.webp",
    "fo": "",
    "co": "walk toward::朝……走\ntoward the end::接近末尾",
    "cf": "towards::朝（英式拼法）"
@@ -61381,7 +61378,7 @@
    "st": "Honest work gives him self-respect.\nShe kept her self-respect in the fight.\nChildren need self-respect to grow.",
    "sc": "诚实的工作给他自尊。\n那场争吵中她保住了自尊。\n孩子成长需要自尊。",
    "syl": "self-re-spect",
-   "img": "",
+   "img": "self-respect.webp",
    "fo": "",
    "co": "keep one's self-respect::保持自尊",
    "cf": "proud::骄傲（self-respect 是健康的自尊）"
@@ -61394,7 +61391,7 @@
    "st": "Math is hard but fun.\nWe have math class on Monday.\nHe helps me with my math homework.",
    "sc": "数学难但有趣。\n我们周一有数学课。\n他帮我做数学作业。",
    "syl": "math",
-   "img": "",
+   "img": "math.webp",
    "fo": "",
    "co": "math class::数学课\nmath homework::数学作业",
    "cf": "mathematics::数学（math 是简称）"
@@ -61407,7 +61404,7 @@
    "st": "Macao is a city in the south.\nWe visited Macao last summer.\nMacao has old streets and bright lights.",
    "sc": "澳门是南方的一座城市。\n我们去年夏天去了澳门。\n澳门有老街和亮灯。",
    "syl": "Ma-cao",
-   "img": "",
+   "img": "Macao.webp",
    "fo": "",
    "co": "go to Macao::去澳门",
    "cf": "Hong Kong::香港（Macao 是澳门）"
@@ -61420,7 +61417,7 @@
    "st": "I ate a burger for lunch.\nThe burger is hot and big.\nHe makes burgers at home.",
    "sc": "我午饭吃了个汉堡。\n这汉堡又热又大。\n他在家做汉堡。",
    "syl": "bur-ger",
-   "img": "",
+   "img": "burger.webp",
    "fo": "burgers::复数",
    "co": "a beef burger::牛肉汉堡",
    "cf": "sandwich::三明治（burger 是汉堡）"
@@ -61433,7 +61430,7 @@
    "st": "Sadly, the trip was canceled.\nShe sadly said goodbye.\nHe smiled sadly and left.",
    "sc": "遗憾的是，旅行取消了。\n她难过地道别。\n他苦笑着离开了。",
    "syl": "sadly",
-   "img": "",
+   "img": "sadly.webp",
    "fo": "",
    "co": "sadly say::难过地说",
    "cf": "unhappy::不高兴（sadly 是副词）"
@@ -61459,7 +61456,7 @@
    "st": "The long film bored us.\nDon't bore your friends with that story.\nHis talk was a bore.",
    "sc": "那部长电影让我们觉得无聊。\n别拿那个故事烦你的朋友。\n他的讲话很无聊。",
    "syl": "bore",
-   "img": "",
+   "img": "bore.webp",
    "fo": "bores::三单\nbored::过去式\nboring::现在分词",
    "co": "bore sb.::使某人厌烦\nbe bored with::对……厌倦",
    "cf": "tire::使累（bore 是使无聊）"
@@ -61472,7 +61469,7 @@
    "st": "This medicine works effectively.\nShe learns effectively with a plan.\nHe answered effectively and briefly.",
    "sc": "这药很有效地起作用。\n她有计划地高效学习。\n他简明有效地作答。",
    "syl": "ef-fec-tive-ly",
-   "img": "",
+   "img": "effectively.webp",
    "fo": "",
    "co": "work effectively::有效运作",
    "cf": "efficiently::高效（effectively 强调有效果）"
@@ -61485,7 +61482,7 @@
    "st": "She spoke softly to the baby.\nThe rain fell softly all night.\nHe closed the door softly.",
    "sc": "她轻声对宝宝说话。\n雨轻轻地下了一整夜。\n他轻轻关上门。",
    "syl": "softly",
-   "img": "",
+   "img": "softly.webp",
    "fo": "",
    "co": "speak softly::轻声说话",
    "cf": "loudly::大声（softly 是轻柔地）"
@@ -61498,7 +61495,7 @@
    "st": "He is highly respected here.\nThe teacher spoke highly of her.\nThis book is highly useful.",
    "sc": "他在这里很受尊敬。\n老师对她评价很高。\n这本书很有用。",
    "syl": "highly",
-   "img": "",
+   "img": "highly.webp",
    "fo": "",
    "co": "speak highly of::高度评价\nhighly useful::非常有用的",
    "cf": "very::很（highly 常与评价类词搭配）"
@@ -61511,7 +61508,7 @@
    "st": "The builder works on our new house.\nBuilders wear hard hats.\nHe is a bridge builder.",
    "sc": "建筑工人在盖我们的新房。\n建筑工人戴着安全帽。\n他是建桥的人。",
    "syl": "build-er",
-   "img": "",
+   "img": "builder.webp",
    "fo": "builders::复数",
    "co": "a house builder::建房者",
    "cf": "worker::工人（builder 专指建造者）"
@@ -61524,7 +61521,7 @@
    "st": "Firstly, wash your hands.\nFirstly, we need more time.\nFirstly, let me thank you all.",
    "sc": "首先，先洗手。\n首先，我们需要更多时间。\n首先，让我感谢大家。",
    "syl": "firstly",
-   "img": "",
+   "img": "firstly.webp",
    "fo": "",
    "co": "firstly::首先（列举第一点）",
    "cf": "first::第一（firstly 多用于列举）"
@@ -61537,7 +61534,7 @@
    "st": "The floodwater covered the road.\nFloodwater came into the garden.\nPeople left before the floodwater rose.",
    "sc": "洪水淹没了道路。\n洪水涌进了花园。\n水位上涨前人们离开了。",
    "syl": "flood-wa-ter",
-   "img": "",
+   "img": "floodwater.webp",
    "fo": "",
    "co": "the floodwater rises::洪水上涨",
    "cf": "flood::洪水（floodwater 指洪水的水）"
@@ -61550,7 +61547,7 @@
    "st": "She is a good listener.\nThe listeners clapped at the end.\nBe a patient listener to your friend.",
    "sc": "她是个好听众。\n听众们在结尾鼓掌。\n做朋友耐心的倾听者。",
    "syl": "lis-ten-er",
-   "img": "",
+   "img": "listener.webp",
    "fo": "listeners::复数",
    "co": "a good listener::好的倾听者",
    "cf": "speaker::说话者（listener 是听的人）"
@@ -61563,7 +61560,7 @@
    "st": "The children play at recess.\nWe had a short recess after class.\nThe bell rings for recess.",
    "sc": "孩子们在课间玩。\n下课后我们休息了一会儿。\n课间铃响了。",
    "syl": "re-cess",
-   "img": "",
+   "img": "recess.webp",
    "fo": "recesses::复数",
    "co": "at recess::在课间",
    "cf": "break::休息（recess 多指学校课间）"
@@ -61576,7 +61573,7 @@
    "st": "She loves riding her bike.\nHe is riding a horse now.\nRiding is fun but tiring.",
    "sc": "她爱骑自行车。\n他正在骑马。\n骑行有趣但很累。",
    "syl": "rid-ing",
-   "img": "",
+   "img": "riding.webp",
    "fo": "",
    "co": "horse riding::骑马\nriding a bike::骑自行车",
    "cf": "drive::驾驶（riding 是骑车骑马）"
@@ -61589,7 +61586,7 @@
    "st": "The plane landed safely.\nPlease cross the road safely.\nShe got home safely last night.",
    "sc": "飞机安全着陆。\n过马路请注意安全。\n昨晚她安全到家。",
    "syl": "safely",
-   "img": "",
+   "img": "safely.webp",
    "fo": "",
    "co": "land safely::安全降落",
    "cf": "safe::安全（safely 是副词）"
@@ -61602,7 +61599,7 @@
    "st": "The rain spoiled our picnic.\nThe milk is spoiled and smells bad.\nHe is a spoiled child.",
    "sc": "这场雨破坏了我们的野餐。\n牛奶坏了，味道很怪。\n他是个被娇惯的孩子。",
    "syl": "spoiled",
-   "img": "",
+   "img": "spoiled.webp",
    "fo": "",
    "co": "spoiled food::变质食物\nspoiled child::被惯坏的孩子",
    "cf": "broken::坏了（spoiled 指变坏或被宠坏）"
@@ -61615,7 +61612,7 @@
    "st": "The factory cleans its wastewater.\nWastewater must not go into the river.\nThey built a wastewater plant here.",
    "sc": "这家工厂处理它的废水。\n废水不能流进河里。\n他们在这里建了污水处理厂。",
    "syl": "waste-wa-ter",
-   "img": "",
+   "img": "wastewater.webp",
    "fo": "",
    "co": "wastewater treatment::污水处理",
    "cf": "rubbish::垃圾（wastewater 是废水）"
@@ -61628,7 +61625,7 @@
    "st": "The wind blew wildly last night.\nHe ran wildly down the hill.\nThe fans cheered wildly.",
    "sc": "昨晚风刮得很猛。\n他疯狂地跑下山。\n粉丝们疯狂欢呼。",
    "syl": "wildly",
-   "img": "",
+   "img": "wildly.webp",
    "fo": "",
    "co": "blow wildly::风猛烈地吹",
    "cf": "wild::野（wildly 是副词）"
@@ -61641,7 +61638,7 @@
    "st": "The letter is written in ink.\nThis story was written by my aunt.\nThe answer must be written neatly.",
    "sc": "这封信是用墨水写的。\n这个故事是我姑姑写的。\n答案要写得整齐。",
    "syl": "writ-ten",
-   "img": "",
+   "img": "written.webp",
    "fo": "",
    "co": "written English::书面英语\nbe written by::由……写成",
    "cf": "wrote::写（written 是过去分词）"
@@ -61654,7 +61651,7 @@
    "st": "That meme made us all laugh.\nShe sent me a funny meme.\nThe meme spread quickly online.",
    "sc": "那个梗图让我们都笑了。\n她发给我一个搞笑梗图。\n这个梗图在网上传播得很快。",
    "syl": "meme",
-   "img": "",
+   "img": "meme.webp",
    "fo": "memes::复数",
    "co": "a funny meme::搞笑的梗图",
    "cf": "joke::玩笑（meme 是传播的图片梗）"
@@ -61667,7 +61664,7 @@
    "st": "The kids ran excitedly to the door.\nShe talked excitedly about the trip.\nHe opened the gift excitedly.",
    "sc": "孩子们兴奋地跑到门口。\n她兴奋地聊这次旅行。\n他兴奋地拆开礼物。",
    "syl": "ex-cit-ed-ly",
-   "img": "",
+   "img": "excitedly.webp",
    "fo": "",
    "co": "talk excitedly::兴奋地谈",
    "cf": "excited::兴奋（excitedly 是副词）"
@@ -61680,7 +61677,7 @@
    "st": "She proudly showed her new shoes.\nHe proudly stood with his team.\nThe boy proudly read his poem.",
    "sc": "她自豪地展示新鞋。\n他自豪地站在队里。\n男孩自豪地读他的诗。",
    "syl": "proudly",
-   "img": "",
+   "img": "proudly.webp",
    "fo": "",
    "co": "proudly show::自豪地展示",
    "cf": "proud::自豪（proudly 是副词）"
@@ -61693,7 +61690,7 @@
    "st": "Eat more veggies every day.\nShe likes green veggies.\nMy son will not eat his veggies.",
    "sc": "每天多吃蔬菜。\n她喜欢绿叶蔬菜。\n我儿子不肯吃蔬菜。",
    "syl": "veg-gie",
-   "img": "",
+   "img": "veggie.webp",
    "fo": "veggies::复数",
    "co": "green veggies::绿叶菜",
    "cf": "vegetable::蔬菜（veggie 是口语说法）"
@@ -61706,7 +61703,7 @@
    "st": "We played kickball at recess.\nKickball is easy and fun.\nThe boys love kickball.",
    "sc": "我们课间玩了踢球游戏。\n踢球游戏简单又有趣。\n男孩们喜欢踢球游戏。",
    "syl": "kick-ball",
-   "img": "",
+   "img": "kickball.webp",
    "fo": "",
    "co": "play kickball::玩踢球游戏",
    "cf": "football::足球（kickball 是校园游戏）"
@@ -61719,7 +61716,7 @@
    "st": "The lamp sits by my bedside.\nShe read by his bedside all night.\nPut the cup on the bedside table.",
    "sc": "灯放在我床边。\n她整夜在他床边读书。\n把杯子放在床头柜上。",
    "syl": "bed-side",
-   "img": "",
+   "img": "bedside.webp",
    "fo": "",
    "co": "bedside table::床头柜\nat the bedside::在床边",
    "cf": "bed::床（bedside 是床边）"
@@ -61732,7 +61729,7 @@
    "st": "The caller asked for my dad.\nAn unknown caller rang twice.\nThe caller left no message.",
    "sc": "打电话的人找我爸爸。\n一个陌生来电响了两次。\n来电的人没留言。",
    "syl": "caller",
-   "img": "",
+   "img": "caller.webp",
    "fo": "callers::复数",
    "co": "an unknown caller::陌生来电者",
    "cf": "visitor::来访者（caller 是打电话的人）"
@@ -61745,7 +61742,7 @@
    "st": "The little doggy wagged its tail.\nMy doggy follows me everywhere.\nShe calls her pet doggy.",
    "sc": "小狗摇着尾巴。\n我的小狗处处跟着我。\n她管她的宠物叫小狗。",
    "syl": "doggy",
-   "img": "",
+   "img": "doggy.webp",
    "fo": "doggies::复数",
    "co": "a small doggy::小狗",
    "cf": "dog::狗（doggy 是亲昵说法）"
@@ -61758,7 +61755,7 @@
    "st": "Ships use sonar to find rocks.\nSonar helps whales find food.\nThe sonar sound is very high.",
    "sc": "船只用声呐寻找礁石。\n声呐帮鲸鱼找食物。\n声呐的声音非常高。",
    "syl": "son-ar",
-   "img": "",
+   "img": "sonar.webp",
    "fo": "",
    "co": "use sonar::使用声呐",
    "cf": "radar::雷达（sonar 用声波）"
@@ -61771,7 +61768,7 @@
    "st": "She read a storybook to me.\nThe storybook has bright pictures.\nMy storybook is lost.",
    "sc": "她给我读了一本故事书。\n这本故事书有鲜艳的图画。\n我的故事书丢了。",
    "syl": "story-book",
-   "img": "",
+   "img": "storybook.webp",
    "fo": "storybooks::复数",
    "co": "a children's storybook::儿童故事书",
    "cf": "novel::小说（storybook 是给孩子的书）"
@@ -61784,7 +61781,7 @@
    "st": "We sat in an old teahouse.\nThe teahouse serves green tea.\nA teahouse stands by the river.",
    "sc": "我们坐在一家老茶馆里。\n这家茶馆供应绿茶。\n河边有一家茶馆。",
    "syl": "tea-house",
-   "img": "",
+   "img": "teahouse.webp",
    "fo": "teahouses::复数",
    "co": "an old teahouse::老茶馆",
    "cf": "shop::店（teahouse 是喝茶的地方）"
@@ -61797,7 +61794,7 @@
    "st": "A tugboat pulled the big ship.\nThe tugboat is small but strong.\nTugboats work in the harbor.",
    "sc": "一艘拖船拉着大船。\n拖船小但很有力。\n拖船在港口工作。",
    "syl": "tug-boat",
-   "img": "",
+   "img": "tugboat.webp",
    "fo": "tugboats::复数",
    "co": "a small tugboat::小拖船",
    "cf": "ship::船（tugboat 是拖船）"
@@ -61810,7 +61807,7 @@
    "st": "He spoke angrily to the driver.\nShe angrily shut the door.\nThe coach shouted angrily.",
    "sc": "他生气地对司机说话。\n她生气地关上门。\n教练生气地大喊。",
    "syl": "an-grily",
-   "img": "",
+   "img": "angrily.webp",
    "fo": "",
    "co": "speak angrily::生气地说",
    "cf": "angry::生气（angrily 是副词）"
@@ -61823,7 +61820,7 @@
    "st": "We visited a book expo today.\nThe expo opens at nine.\nMany people came to the expo.",
    "sc": "我们今天参观了一个书展。\n博览会九点开门。\n很多人来到博览会。",
    "syl": "expo",
-   "img": "",
+   "img": "expo.webp",
    "fo": "expos::复数",
    "co": "a book expo::书展",
    "cf": "fair::集市（expo 是大型展览会）"
@@ -61836,7 +61833,7 @@
    "st": "She has a full-time job now.\nHe is a full-time student.\nFull-time work takes all day.",
    "sc": "她现在有份全职工作。\n他是全日制学生。\n全职工作占满整天。",
    "syl": "full-time",
-   "img": "",
+   "img": "full-time.webp",
    "fo": "",
    "co": "a full-time job::全职工作",
    "cf": "part-time::兼职（full-time 是全职）"
@@ -61849,7 +61846,7 @@
    "st": "Ms. Li teaches us English.\nMs. Wang is at the door.\nPlease call her Ms. Chen.",
    "sc": "李女士教我们英语。\n王女士在门口。\n请称呼她陈女士。",
    "syl": "Ms.",
-   "img": "",
+   "img": "Ms..webp",
    "fo": "",
    "co": "Ms. Li::李女士",
    "cf": "Mrs.::夫人（Ms. 不表明婚否）"
@@ -61862,7 +61859,7 @@
    "st": "The arctic wind is very cold.\nPolar bears live in the arctic.\nFew plants grow in arctic land.",
    "sc": "北极的风非常冷。\n北极熊生活在北极地区。\n北极地带植物很少。",
    "syl": "arc-tic",
-   "img": "",
+   "img": "arctic.webp",
    "fo": "",
    "co": "the arctic::北极地区\narctic wind::北极风",
    "cf": "polar::极地的（arctic 专指北极）"
@@ -61875,7 +61872,7 @@
    "st": "The Pacific is the largest ocean.\nWe flew across the Pacific.\nFish from the Pacific are fresh.",
    "sc": "太平洋是最大的海洋。\n我们飞越了太平洋。\n来自太平洋的鱼很新鲜。",
    "syl": "Pa-ci-fic",
-   "img": "",
+   "img": "Pacific.webp",
    "fo": "",
    "co": "the Pacific Ocean::太平洋",
    "cf": "Atlantic::大西洋（Pacific 是太平洋）"
