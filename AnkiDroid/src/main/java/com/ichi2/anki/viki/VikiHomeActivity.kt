@@ -5,8 +5,10 @@ package com.ichi2.anki.viki
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -150,14 +152,21 @@ class VikiHomeActivity : AnkiActivity() {
     /** 首启配置只在本次进程里引导一遍 */
     private var setupPrompted = false
 
+    private var touchDownX = 0f
+    private var touchDownY = 0f
+    private var touchDownAt = 0L
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        VikiAudit.init(this)
+        VikiAudit.event("lifecycle", "home_create", "")
         VikiPronEngine.attach(this)
         runCatching { VikiPron.pruneLogsOnStart(this) }
         // 首启还没选存储位置 / 没有存储权限时，先把人送去 Anki 的配置流程一次：
         // 这时词库是读不出来的，直接渲染首页只会像白屏
         if (!setupPrompted && needsAnkiSetup()) {
             setupPrompted = true
+            VikiAudit.external("anki_deck_picker", "first_run_setup")
             startActivity(Intent(this, DeckPicker::class.java))
         }
         planCodes.value = VikiPlan.books(this).toSet()
@@ -184,6 +193,27 @@ class VikiHomeActivity : AnkiActivity() {
                     // 已选的单元/课次/搜索词存住，返回词表页时原样带出。
                     val bookWordsStateHolder = rememberSaveableStateHolder()
                     VikiTheme {
+                        SideEffect {
+                            val page =
+                                when {
+                                    studyOpen.value ->
+                                        "study:" +
+                                            (studyScopeLabel.value?.let { "scope:$it" } ?: studyMode.value.name)
+                                    weakOpen.value -> "weak"
+                                    bookWords.value != null -> "book_words:${bookWords.value?.code.orEmpty()}"
+                                    openBookId.value != null -> "wordbook:${openBookId.value}"
+                                    wordbooksOpen.value -> "wordbooks"
+                                    badgesOpen.value -> "badges"
+                                    quizOpen.value -> "quiz"
+                                    else ->
+                                        when (tab.value) {
+                                            VikiTab.REPORT -> "report"
+                                            VikiTab.DECKS -> "library:${libraryStage.value}"
+                                            else -> "home"
+                                        }
+                                }
+                            VikiAudit.setPage(page)
+                        }
                         if (studyOpen.value) {
                             VikiStudyScreen(
                                 library = library.value,
@@ -235,6 +265,7 @@ class VikiHomeActivity : AnkiActivity() {
                             VikiWeakScreen(
                                 onBack = { weakOpen.value = false },
                                 onStartStudy = { words ->
+                                    VikiAudit.click("weak_start_study", "words=${words.size}")
                                     // 和首页「开始学习」同一套逻辑，只是把范围限定在这批错题
                                     android.util.Log.w("VikiStudy", "错题本进练习 words=${words.size} $words")
                                     studyScope.value = words.map { it.lowercase() }.toSet()
@@ -245,6 +276,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     saveStudyResume()
                                 },
                                 onStartPractice = { words ->
+                                    VikiAudit.click("weak_start_practice", "words=${words.size}")
                                     // 不预设题型：进选型页，池子只有这几个词；
                                     // 顶部范围胶囊默认选中来源「错题本」（2026-12-09 用户定）
                                     drillWords.value = words
@@ -265,10 +297,12 @@ class VikiHomeActivity : AnkiActivity() {
                                     book = book,
                                     library = library.value,
                                     onBack = {
+                                        VikiAudit.click("book_words_back", "book=${book.code}")
                                         bookWordsStateHolder.removeState(stateKey)
                                         bookWords.value = null
                                     },
                                     onStartStudy = { words ->
+                                        VikiAudit.click("book_words_start_study", "book=${book.code} words=${words.size}")
                                         // 和首页同一套会话，只是把范围限定成这一册
                                         studyScope.value = words.map { it.lowercase() }.toSet()
                                         studyScopeLabel.value = book.title
@@ -278,6 +312,7 @@ class VikiHomeActivity : AnkiActivity() {
                                         saveStudyResume()
                                     },
                                     onStartQuiz = { words, placement ->
+                                        VikiAudit.click("book_words_start_quiz", "book=${book.code} words=${words.size}")
                                         // 小测设置页预选「本页 N 词」：就是词表/课次当前命中的这一批词，
                                         // 不按是否学过筛（预习也能测）；继续带上当前课次筛选作为初始过滤。
                                         drillWords.value = words
@@ -297,10 +332,12 @@ class VikiHomeActivity : AnkiActivity() {
                                 bookId = bookId,
                                 library = library.value,
                                 onBack = {
+                                    VikiAudit.click("wordbook_detail_back", "book=$bookId")
                                     openBookId.value = null
                                     refreshWordbook()
                                 },
                                 onStartStudy = { words ->
+                                    VikiAudit.click("wordbook_start_study", "book=$bookId words=${words.size}")
                                     studyScope.value = words.map { it.lowercase() }.toSet()
                                     studyScopeLabel.value = wordbooks.value.firstOrNull { it.id == bookId }?.name ?: "我的词本"
                                     markOriginFromWordbook(bookId)
@@ -309,6 +346,7 @@ class VikiHomeActivity : AnkiActivity() {
                                     saveStudyResume()
                                 },
                                 onStartPractice = { words ->
+                                    VikiAudit.click("wordbook_start_practice", "book=$bookId words=${words.size}")
                                     drillWords.value = words
                                     drillMode.value = null
                                     // 范围胶囊默认选中「我的词本」并点名这一本（2026-12-09 用户定）
@@ -326,16 +364,23 @@ class VikiHomeActivity : AnkiActivity() {
                         } else if (wordbooksOpen.value) {
                             VikiWordbooksScreen(
                                 onBack = {
+                                    VikiAudit.click("wordbooks_back")
                                     wordbooksOpen.value = false
                                     refreshWordbook()
                                 },
-                                onOpenBook = { id -> openBookId.value = id },
+                                onOpenBook = { id ->
+                                    VikiAudit.click("open_wordbook", "book=$id")
+                                    openBookId.value = id
+                                },
                             )
                         } else if (badgesOpen.value) {
                             VikiBadgesScreen(
                                 unlocked = unlockedBadges.value,
                                 stats = stats.value,
-                                onBack = { badgesOpen.value = false },
+                                onBack = {
+                                    VikiAudit.click("badges_back")
+                                    badgesOpen.value = false
+                                },
                             )
                         } else if (quizOpen.value) {
                             VikiQuizScreen(
@@ -356,9 +401,18 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiReportScreen(
                                         stats = stats.value,
                                         unlockedBadges = unlockedBadges.value,
-                                        onOpenBadges = { badgesOpen.value = true },
-                                        onOpenHome = { tab.value = VikiTab.HOME },
-                                        onOpenDecks = { tab.value = VikiTab.DECKS },
+                                        onOpenBadges = {
+                                            VikiAudit.click("open_badges")
+                                            badgesOpen.value = true
+                                        },
+                                        onOpenHome = {
+                                            VikiAudit.click("open_home")
+                                            tab.value = VikiTab.HOME
+                                        },
+                                        onOpenDecks = {
+                                            VikiAudit.click("open_library")
+                                            tab.value = VikiTab.DECKS
+                                        },
                                         onOpenSettings = ::openSettings,
                                     )
                                 VikiTab.DECKS ->
@@ -368,18 +422,28 @@ class VikiHomeActivity : AnkiActivity() {
                                         query = libraryQuery.value,
                                         planCodes = planCodes.value,
                                         weakCount = weakCount.value,
-                                        onOpenWeak = { weakOpen.value = true },
+                                        onOpenWeak = {
+                                            VikiAudit.click("open_weak")
+                                            weakOpen.value = true
+                                        },
                                         wordbookCount = wordbookWords.value.size,
-                                        onOpenWordbook = { wordbooksOpen.value = true },
+                                        onOpenWordbook = {
+                                            VikiAudit.click("open_wordbooks")
+                                            wordbooksOpen.value = true
+                                        },
                                         wordbooks = wordbooks.value,
                                         currentBookId = currentBookId.value,
                                         onPickWordbook = { id ->
                                             VikiWordbook.setLastBookId(this@VikiHomeActivity, id)
                                             currentBookId.value = id
                                         },
-                                        onOpenWordbookDetail = { id -> openBookId.value = id },
+                                        onOpenWordbookDetail = { id ->
+                                            VikiAudit.click("open_wordbook_detail", "book=$id")
+                                            openBookId.value = id
+                                        },
                                         onWordbooksChanged = ::refreshWordbook,
                                         onTab = { target ->
+                                            VikiAudit.click("tab", target.name)
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
                                                 VikiTab.DECKS -> Unit
@@ -387,11 +451,13 @@ class VikiHomeActivity : AnkiActivity() {
                                             }
                                         },
                                         onStageChange = { id ->
+                                            VikiAudit.click("library_stage", id)
                                             libraryStage.value = id
                                             sharedPrefs().edit().putString(LIBRARY_STAGE_KEY, id).apply()
                                         },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = {
+                                            VikiAudit.click("unimported_book_tap")
                                             // 学生端不提供导入入口，避免从词书卡片拉起系统文件选择器；
                                             // 家长统一在 设置 → 数据与备份 → 导入词书（家长密码）里导入。
                                             Toast
@@ -402,10 +468,12 @@ class VikiHomeActivity : AnkiActivity() {
                                                 ).show()
                                         },
                                         onOpenBookWords = { book ->
+                                            VikiAudit.click("open_book_words", "book=${book.code}")
                                             bookWordsStateHolder.removeState("bookWords:${book.code}")
                                             bookWords.value = book
                                         },
                                         onTogglePlan = { book ->
+                                            VikiAudit.click("toggle_plan", "book=${book.code}")
                                             VikiPlan.toggle(this@VikiHomeActivity, book.code)
                                             planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()
                                             // 勾上/取消后会改「今天该学的新词」，必须顺手重算统计，
@@ -428,10 +496,17 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiHomeScreen(
                                         stats = stats.value,
                                         onStartStudy = ::startStudy,
-                                        onOpenDecks = { tab.value = VikiTab.DECKS },
-                                        onOpenReport = { tab.value = VikiTab.REPORT },
+                                        onOpenDecks = {
+                                            VikiAudit.click("open_library")
+                                            tab.value = VikiTab.DECKS
+                                        },
+                                        onOpenReport = {
+                                            VikiAudit.click("open_report")
+                                            tab.value = VikiTab.REPORT
+                                        },
                                         onOpenSettings = ::openSettings,
                                         onOpenQuiz = {
+                                            VikiAudit.click("open_quiz")
                                             clearOrigin()
                                             drillWords.value = emptyList()
                                             drillMode.value = null
@@ -443,7 +518,10 @@ class VikiHomeActivity : AnkiActivity() {
                                         weakCount = weakCount.value,
                                         onOpenWeak = { weakOpen.value = true },
                                         newBadges = newBadges.value,
-                                        onDismissNewBadges = { newBadges.value = emptyList() },
+                                        onDismissNewBadges = {
+                                            VikiAudit.click("dismiss_new_badges")
+                                            newBadges.value = emptyList()
+                                        },
                                     )
                             }
                         }
@@ -560,6 +638,7 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     private fun exitStudy() {
+        VikiAudit.click("exit_study", "page=${VikiAudit.currentPage()}")
         studyOpen.value = false
         saveStudyResumeClear()
         studyScope.value = null
@@ -572,6 +651,7 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     private fun exitQuiz() {
+        VikiAudit.click("exit_quiz", "page=${VikiAudit.currentPage()}")
         quizOpen.value = false
         drillWords.value = emptyList()
         drillMode.value = null
@@ -622,6 +702,7 @@ class VikiHomeActivity : AnkiActivity() {
 
     override fun onResume() {
         super.onResume()
+        VikiAudit.event("lifecycle", "resume", VikiAudit.currentPage())
         // 计划可能在别的页面被改过，回来同步一次
         planCodes.value = VikiPlan.books(this).toSet()
         currentBookId.value = VikiWordbook.lastBookId(this)
@@ -640,6 +721,31 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     /** 从设置页底部 tab 切回来时复用本实例，走这里改当前页；同时关掉叠在首页上的临时页。 */
+    override fun onPause() {
+        VikiAudit.event("lifecycle", "pause", VikiAudit.currentPage())
+        super.onPause()
+    }
+
+    /** 根 View 兜底记录每一次“短按”（排除滑动/长按），保证没单独命名按钮的点击也留下痕迹。 */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                touchDownX = ev.x
+                touchDownY = ev.y
+                touchDownAt = System.currentTimeMillis()
+            }
+            MotionEvent.ACTION_UP -> {
+                val dx = ev.x - touchDownX
+                val dy = ev.y - touchDownY
+                val slop = 24f * resources.displayMetrics.density
+                if (System.currentTimeMillis() - touchDownAt <= 700L && dx * dx + dy * dy <= slop * slop) {
+                    VikiAudit.tap(ev.x, ev.y)
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -723,6 +829,7 @@ class VikiHomeActivity : AnkiActivity() {
             !grantedStoragePermissions(this, showToast = false)
 
     private fun openDecks() {
+        VikiAudit.external("anki_deck_picker", "open_decks")
         startActivity(Intent(this, DeckPicker::class.java))
     }
 
@@ -732,6 +839,7 @@ class VikiHomeActivity : AnkiActivity() {
      * 没有计划时把用户送到词库页去勾选教材。
      */
     private fun startStudy(mode: StudyMode) {
+        VikiAudit.click("start_study", "mode=${mode.name}")
         android.util.Log.w("VikiStudy", "首页 startStudy mode=$mode 残留scope=${studyScope.value}")
         lifecycleScope.launch {
             val prepared =
@@ -760,6 +868,7 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     private fun openSettings() {
+        VikiAudit.click("open_settings")
         // 设置页是自己的 Activity（VikiSettingsActivity），不经过 Anki 的 PreferencesActivity 外壳
         startActivity(Intent(this, VikiSettingsActivity::class.java))
         // Android 13 及以下：设置页进入不播转场动画，与其它底部 tab 一致

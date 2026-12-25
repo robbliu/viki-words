@@ -6,8 +6,10 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -40,6 +42,10 @@ class VikiSettingsActivity : AnkiActivity() {
     /** 家长密码独立页：true 时盖在设置页之上，返回即回设置 */
     private val pinOpen = mutableStateOf(false)
 
+    private var touchDownX = 0f
+    private var touchDownY = 0f
+    private var touchDownAt = 0L
+
     /** 系统文件选择器：可一次多选 .apkg。用通配 MIME 是因为各家 apkg 报的 type 不一致。 */
     private val importApkgLauncher =
         registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
@@ -57,6 +63,8 @@ class VikiSettingsActivity : AnkiActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        VikiAudit.init(this)
+        VikiAudit.event("lifecycle", "settings_create", "")
         // 底部 tab 切到设置页不播转场动画，与其它 tab 的瞬时切换保持一致
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
@@ -76,23 +84,45 @@ class VikiSettingsActivity : AnkiActivity() {
             ComposeView(this).apply {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
+                    SideEffect { VikiAudit.setPage(if (pinOpen.value) "parent_pin" else "settings") }
                     // VikiSettingsScreen 自己会套 VikiTheme，这里不再重复套一层
                     if (pinOpen.value) {
                         VikiParentPinScreen(onBack = { pinOpen.value = false })
                     } else {
                         VikiSettingsScreen(
-                            onBack = { finish() },
-                            onOpenHome = { openTab("HOME") },
-                            onOpenDecks = { openTab("DECKS") },
-                            onOpenReport = { openTab("REPORT") },
+                            onBack = {
+                                VikiAudit.click("settings_back")
+                                finish()
+                            },
+                            onOpenHome = {
+                                VikiAudit.click("tab", "HOME")
+                                openTab("HOME")
+                            },
+                            onOpenDecks = {
+                                VikiAudit.click("tab", "DECKS")
+                                openTab("DECKS")
+                            },
+                            onOpenReport = {
+                                VikiAudit.click("tab", "REPORT")
+                                openTab("REPORT")
+                            },
                             onOpenAdmin = {
+                                VikiAudit.click("open_admin")
                                 // 暗门：换成 Anki 管理界面（DeckPicker），给导入 apkg / 备份 / 模板调试用
+                                VikiAudit.external("anki_deck_picker", "settings_admin_door")
                                 startActivity(Intent(this@VikiSettingsActivity, DeckPicker::class.java))
                             },
-                            onOpenParentPin = { pinOpen.value = true },
+                            onOpenParentPin = {
+                                VikiAudit.click("open_parent_pin")
+                                pinOpen.value = true
+                            },
                             onImportBooks = ::askImportSource,
                             onExportBackup = ::exportBackup,
-                            onRestoreBackup = { restoreLauncher.launch(arrayOf("*/*")) },
+                            onRestoreBackup = {
+                                VikiAudit.click("restore_backup")
+                                VikiAudit.external("file_picker", "restore_backup")
+                                restoreLauncher.launch(arrayOf("*/*"))
+                            },
                             onRestoreSnapshot = ::restoreLatestSnapshot,
                             onUndoRestore = ::askUndoRestore,
                             prompt = prompt.value,
@@ -104,8 +134,38 @@ class VikiSettingsActivity : AnkiActivity() {
         )
     }
 
+    override fun onResume() {
+        super.onResume()
+        VikiAudit.event("lifecycle", "resume", VikiAudit.currentPage())
+    }
+
+    override fun onPause() {
+        VikiAudit.event("lifecycle", "pause", VikiAudit.currentPage())
+        super.onPause()
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                touchDownX = ev.x
+                touchDownY = ev.y
+                touchDownAt = System.currentTimeMillis()
+            }
+            MotionEvent.ACTION_UP -> {
+                val dx = ev.x - touchDownX
+                val dy = ev.y - touchDownY
+                val slop = 24f * resources.displayMetrics.density
+                if (System.currentTimeMillis() - touchDownAt <= 700L && dx * dx + dy * dy <= slop * slop) {
+                    VikiAudit.tap(ev.x, ev.y)
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     /** 导出：A 学习状态 + B 设置与计划 + B2 我的词本，落到 Download/VikiWords/ */
     private fun exportBackup() {
+        VikiAudit.click("export_backup")
         lifecycleScope.launch {
             val outcome =
                 withContext(Dispatchers.IO) {
@@ -113,6 +173,7 @@ class VikiSettingsActivity : AnkiActivity() {
                 }
             outcome
                 .onSuccess { r ->
+                    VikiAudit.event("result", "export_backup", "ok words=${r.words}")
                     Toast
                         .makeText(
                             this@VikiSettingsActivity,
@@ -126,6 +187,7 @@ class VikiSettingsActivity : AnkiActivity() {
     }
 
     private fun restoreLatestSnapshot() {
+        VikiAudit.click("restore_latest_snapshot")
         val file = VikiBackup.latestSnapshot(this)
         if (file == null) {
             Toast.makeText(this, "还没有自动快照", Toast.LENGTH_SHORT).show()
@@ -213,6 +275,7 @@ class VikiSettingsActivity : AnkiActivity() {
     }
 
     private fun askUndoRestore() {
+        VikiAudit.click("ask_undo_restore")
         if (!VikiBackup.hasPreRestore(this)) {
             Toast.makeText(this, "没有恢复前快照", Toast.LENGTH_SHORT).show()
             return
@@ -273,6 +336,7 @@ class VikiSettingsActivity : AnkiActivity() {
 
     /** 两条入口：手机固定文件夹（无需选文件）或系统文件选择器（可跨目录多选）。 */
     private fun askImportSource() {
+        VikiAudit.click("ask_import_source")
         val folder = VikiImport.downloadDir()
         val count = VikiImport.apkgFilesIn(folder).size
         prompt.value =
@@ -289,9 +353,16 @@ class VikiSettingsActivity : AnkiActivity() {
                         VikiPromptAction(
                             label = if (count > 0) "从 Download/viki 导入（$count 本）" else "从 Download/viki 导入",
                             primary = true,
-                        ) { importFolder(folder) },
-                        VikiPromptAction(label = "从系统文件选择器挑选") { importApkgLauncher.launch(arrayOf("*/*")) },
-                        VikiPromptAction(label = "取消"),
+                        ) {
+                            VikiAudit.click("import_from_download_viki", "count=$count")
+                            importFolder(folder)
+                        },
+                        VikiPromptAction(label = "从系统文件选择器挑选") {
+                            VikiAudit.click("import_from_file_picker")
+                            VikiAudit.external("file_picker", "import_apkg")
+                            importApkgLauncher.launch(arrayOf("*/*"))
+                        },
+                        VikiPromptAction(label = "取消") { VikiAudit.click("import_cancel") },
                     ),
             )
     }

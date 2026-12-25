@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.ichi2.anki.viki.VikiAudit
 import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicLong
 
@@ -178,8 +179,16 @@ fun VikiCard(
                 .clip(shape)
                 .background(fill)
                 .then(if (bw > 0.dp) Modifier.border(BorderStroke(bw, border), shape) else Modifier)
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(horizontal = contentPaddingH, vertical = contentPaddingV),
+                .then(
+                    if (onClick != null) {
+                        Modifier.clickable {
+                            VikiAudit.click("card")
+                            onClick()
+                        }
+                    } else {
+                        Modifier
+                    },
+                ).padding(horizontal = contentPaddingH, vertical = contentPaddingV),
         ) {
             Column(content = content)
         }
@@ -227,7 +236,10 @@ fun VikiPrimaryButton(
                     } else {
                         Brush.verticalGradient(listOf(c.neutralSoft, c.neutralMid))
                     },
-                ).clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick),
+                ).clickable(interactionSource = interaction, indication = null, enabled = enabled) {
+                    if (enabled) VikiAudit.click("primary:${text.replace('\n', ' ').take(40)}")
+                    if (enabled) onClick()
+                },
             contentAlignment = Alignment.Center,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -299,7 +311,12 @@ fun VikiSecondaryButton(
                 .clip(shape)
                 .background(c.neutralSoft.copy(alpha = 0.55f))
                 .border(BorderStroke(1.dp, c.outline), shape)
-                .clickable(enabled = enabled, onClick = onClick),
+                .clickable(enabled = enabled) {
+                    if (enabled) {
+                        VikiAudit.click("secondary:${text.take(40)}")
+                        onClick()
+                    }
+                },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -376,8 +393,12 @@ fun VikiCompactButton(
                         Brush.verticalGradient(listOf(c.neutralSoft.copy(alpha = 0.55f), c.neutralSoft.copy(alpha = 0.55f)))
                     },
                 ).border(BorderStroke(1.dp, if (primary) Color.Transparent else c.outline), shape)
-                .clickable(enabled = enabled, onClick = onClick)
-                .padding(horizontal = 16.dp),
+                .clickable(enabled = enabled) {
+                    if (enabled) {
+                        VikiAudit.click("compact:${text.take(40)}")
+                        onClick()
+                    }
+                }.padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -458,8 +479,10 @@ fun VikiChip(
                         Brush.verticalGradient(listOf(c.surface, c.surface))
                     },
                 ).border(BorderStroke(MaterialTheme.vikiDimens.borderThin, if (selected) Color.Transparent else c.outline), shape)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 18.dp),
+                .clickable {
+                    VikiAudit.click("chip:${text.take(40)}")
+                    onClick()
+                }.padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -869,7 +892,10 @@ fun VikiBottomBar(
                             .weight(1f)
                             .heightIn(min = d.touchMin)
                             .clip(RoundedCornerShape(16.dp))
-                            .clickable { onSelect(tab) },
+                            .clickable {
+                                VikiAudit.click("nav:${tab.name}")
+                                onSelect(tab)
+                            },
                 ) {
                     VikiTabIcon(tab.glyph, isSelected, Modifier.size(26.dp))
                     Spacer(Modifier.height(3.dp))
@@ -920,7 +946,10 @@ fun VikiSideRail(
                         .height(64.dp)
                         .clip(RoundedCornerShape(18.dp))
                         .background(if (isSelected) c.primarySoft.copy(alpha = 0.5f) else Color.Transparent)
-                        .clickable { onSelect(tab) },
+                        .clickable {
+                            VikiAudit.click("nav:${tab.name}")
+                            onSelect(tab)
+                        },
             ) {
                 VikiTabIcon(tab.glyph, isSelected, Modifier.size(26.dp))
                 Spacer(Modifier.height(3.dp))
@@ -1130,7 +1159,10 @@ fun VikiDialogButton(
                         Brush.verticalGradient(listOf(c.neutralSoft.copy(alpha = 0.55f), c.neutralSoft.copy(alpha = 0.55f)))
                     },
                 ).then(if (primary) Modifier else Modifier.border(BorderStroke(1.dp, c.outline), shape))
-                .clickable(onClick = onClick),
+                .clickable {
+                    VikiAudit.click("dialog:${text.take(40)}")
+                    onClick()
+                },
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -1239,8 +1271,10 @@ fun VikiRatingBar(
                         .heightIn(min = MaterialTheme.vikiDimens.touchMin)
                         .clip(RoundedCornerShape(18.dp))
                         .background(backgrounds[index])
-                        .clickable { onRate(index) }
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
+                        .clickable {
+                            VikiAudit.click("rating:${labels[index]}")
+                            onRate(index)
+                        }.padding(vertical = 8.dp, horizontal = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -1468,8 +1502,10 @@ fun VikiDialogPrimaryButton(
             .heightIn(min = 56.dp)
             .clip(shape)
             .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp),
+            .clickable {
+                VikiAudit.click("dialog:${text.take(40)}")
+                onClick()
+            }.padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold), color = Color.White)
@@ -1491,8 +1527,10 @@ fun VikiDialogSecondaryButton(
             .heightIn(min = 56.dp)
             .clip(shape)
             .border(BorderStroke(1.dp, if (danger) c.coralBorder else c.outline), shape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp),
+            .clickable {
+                VikiAudit.click("dialog:${text.take(40)}")
+                onClick()
+            }.padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, style = MaterialTheme.vikiType.t18.copy(fontWeight = FontWeight.Bold), color = tint)
@@ -1519,7 +1557,10 @@ fun VikiQuitChip(
                 .clip(CircleShape)
                 .background(c.surface)
                 .border(BorderStroke(1.dp, c.outline), CircleShape)
-                .clickable(onClick = onClick),
+                .clickable {
+                    VikiAudit.click("quit:$contentDesc")
+                    onClick()
+                },
     ) {
         Icon(
             VikiIcons.close,
@@ -1587,8 +1628,10 @@ fun VikiSpeakChip(
                 .clip(RoundedCornerShape(99.dp))
                 .background(c.surface)
                 .border(BorderStroke(1.dp, c.outlineStrong), RoundedCornerShape(99.dp))
-                .clickable(onClick = onClick)
-                .padding(horizontal = 18.dp),
+                .clickable {
+                    VikiAudit.click("speak_chip:${text.take(40)}")
+                    onClick()
+                }.padding(horizontal = 18.dp),
     ) {
         Icon(icon, contentDescription = null, tint = c.primaryDark, modifier = Modifier.size(20.dp))
         Text(text, style = MaterialTheme.vikiType.t16.copy(fontWeight = FontWeight.Bold), color = c.primaryDark)
@@ -2269,7 +2312,10 @@ fun VikiSpeakButton(
                     .size(if (diameter < 40.dp) 40.dp else maxOf(diameter, 48.dp))
                     .clip(CircleShape)
                     .background(if (diameter < 40.dp) Color.Transparent else c.primarySoft)
-                    .clickable(onClick = onClick),
+                    .clickable {
+                        VikiAudit.click("speak:${diameter.value.toInt()}")
+                        onClick()
+                    },
         ) {
             if (diameter >= 40.dp) {
                 Icon(
@@ -2334,7 +2380,10 @@ internal fun VikiCountdownButton(
                     spotColor = c.primaryDark.copy(alpha = 0.28f),
                 ).clip(shape)
                 .background(Brush.verticalGradient(listOf(c.primaryLight, c.primary)))
-                .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+                .clickable(interactionSource = interaction, indication = null) {
+                    VikiAudit.click("countdown:$label")
+                    onClick()
+                },
             contentAlignment = Alignment.Center,
         ) {
             Text(

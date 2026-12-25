@@ -55,6 +55,7 @@ import androidx.preference.PreferenceManager
 import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.R
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.VikiAudit
 import com.ichi2.anki.viki.VikiBackup
 import com.ichi2.anki.viki.VikiParentPin
 import kotlinx.coroutines.Dispatchers
@@ -152,6 +153,7 @@ fun VikiSettingsScreen(
         }
 
         fun withParentPin(action: () -> Unit) {
+            VikiAudit.click("parent_pin_required")
             pinState = PinRequest(action)
         }
 
@@ -203,7 +205,11 @@ fun VikiSettingsScreen(
             // 设置页「词库规模」展示去重后的唯一词数（跨书重复只算一个，大小写不敏感，与记录页 3957 口径一致）
             bookInfo =
                 lib?.let { l ->
-                    l.books.size to l.words.map { it.word.trim().lowercase() }.distinct().count()
+                    l.books.size to
+                        l.words
+                            .map { it.word.trim().lowercase() }
+                            .distinct()
+                            .count()
                 }
             val stats = withContext(Dispatchers.IO) { runCatching { loadVikiStats(ctx) }.getOrNull() }
             val plan = vikiGoalPlan(ctx, stats)
@@ -762,13 +768,18 @@ fun VikiSettingsScreen(
             } else {
                 ParentPinDialog(
                     length = VikiParentPin.length(ctx),
-                    onDismiss = { pinState = null },
+                    onDismiss = {
+                        VikiAudit.click("parent_pin_cancel")
+                        pinState = null
+                    },
                     onConfirm = { entered ->
                         if (VikiParentPin.check(ctx, entered)) {
+                            VikiAudit.click("parent_pin_ok")
                             pinState = null
                             req.action()
                             true
                         } else {
+                            VikiAudit.click("parent_pin_wrong")
                             false
                         }
                     },
@@ -815,7 +826,10 @@ private fun SettingRow(
     Column(
         Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable {
+                VikiAudit.click("setting:${title.take(40)}")
+                onClick()
+            },
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 57.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -891,7 +905,10 @@ private fun SwitchSettingRow(
             Spacer(Modifier.width(8.dp))
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = {
+                    VikiAudit.click("switch:${title.take(40)}", "to=$it")
+                    onCheckedChange(it)
+                },
                 colors =
                     SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
@@ -984,6 +1001,7 @@ private fun WideSettingRow(
             null
         } else {
             {
+                VikiAudit.click("setting:${row.title.take(40)}", if (checked != null) "toggle" else "open")
                 if (checked != null) row.onToggle?.invoke(!checked) else row.onClick()
             }
         }
@@ -1048,7 +1066,12 @@ private fun SyncIssueCard(
                 "立即重发",
                 style = MaterialTheme.vikiType.pill,
                 color = c.primary,
-                modifier = Modifier.clickable(onClick = onRetry).padding(8.dp),
+                modifier =
+                    Modifier
+                        .clickable {
+                            VikiAudit.click("retry_pending_report")
+                            onRetry()
+                        }.padding(8.dp),
             )
         }
     }
