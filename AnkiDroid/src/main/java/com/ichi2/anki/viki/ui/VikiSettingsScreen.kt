@@ -555,7 +555,7 @@ fun VikiSettingsScreen(
                     }
                 }
 
-            // 「关于」只看不改：词库规模/版本按当前状态实时算，版本号连点 5 次仍是 Anki 管理界面的暗门
+            // 「关于」只看不改：词库规模/版本按当前状态实时算，版本号连点 5 次后需家长密码，才能进 Anki 管理界面暗门
             // 原来的「发音：美音 · ×1.0」只读行已删（2026-12-05）：「声音与显示」组里的发音口音 / 播放速度才是入口，
             // 这行只是拆项前留下的镜像，点了没反应，设计稿 v15 也没有它。
             // 组名宽窄屏统一叫「关于」（原窄屏「关于」+ 宽屏「这台设备」两个名字，2026-12-05 合并）
@@ -570,13 +570,13 @@ fun VikiSettingsScreen(
                         title = "版本",
                         value = BuildConfig.VERSION_NAME,
                         clickable = true,
-                        // 版本号只留「连点 5 次」暗门，不给 ›：「词库规模」「版本」都不是能跳的页
+                        // 版本号只留「连点 5 次 + 家长密码」暗门，不给 ›：「词库规模」「版本」都不是能跳的页
                         chevron = false,
                     ) {
                         versionTaps++
                         if (versionTaps >= 5) {
                             versionTaps = 0
-                            onOpenAdmin?.invoke()
+                            withParentPin { onOpenAdmin?.invoke() }
                         }
                     },
                 )
@@ -1076,7 +1076,12 @@ private fun SettingsFooter(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    val year = remember { java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) }
+    val year =
+        remember {
+            java.util.Calendar
+                .getInstance()
+                .get(java.util.Calendar.YEAR)
+        }
     Column(modifier) {
         Text(
             "每天硬上限固定：新词 20、复习 100（「不限」也封 100）；「每天目标」是达标线，达标后可继续到硬上限。" +
