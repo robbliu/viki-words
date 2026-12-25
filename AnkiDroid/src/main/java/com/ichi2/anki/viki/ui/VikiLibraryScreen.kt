@@ -494,7 +494,7 @@ private fun BookCard(
                 }
                 Text(
                     when {
-                        !book.imported && book.total > 0 -> "共 ${book.total} 个词 · 点开导入"
+                        !book.imported && book.total > 0 -> "共 ${book.total} 个词 · 未导入"
                         !book.imported -> "这个词书还没录词"
                         else -> "${book.total} 个词 · 已学 ${book.learned} 个词"
                     },
@@ -520,7 +520,7 @@ private fun BookCard(
                         )
                         Text(
                             when {
-                                !book.imported -> "点一下看怎么导入"
+                                !book.imported -> "请在设置里导入"
                                 inPlan -> "再点一下取消勾选"
                                 else -> "点一下加入计划"
                             },

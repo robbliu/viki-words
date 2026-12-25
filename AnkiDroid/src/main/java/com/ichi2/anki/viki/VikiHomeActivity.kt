@@ -7,7 +7,6 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -52,7 +51,6 @@ import com.ichi2.anki.viki.ui.vikiGoalPlan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -151,13 +149,6 @@ class VikiHomeActivity : AnkiActivity() {
 
     /** 首启配置只在本次进程里引导一遍 */
     private var setupPrompted = false
-
-    /** 系统文件选择器：词书页点没导入的册时直接挑 apkg，可多选 */
-    private val importApkgLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-            if (uris.isNullOrEmpty()) return@registerForActivityResult
-            importBooks(uris)
-        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -401,14 +392,14 @@ class VikiHomeActivity : AnkiActivity() {
                                         },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = {
-                                            // 点没导入的册：优先从 Download/viki 批量导入（不受文件管理应用锁影响），
-                                            // 那里没包时才退到系统文件选择器让你自己挑
-                                            val dir = VikiImport.downloadDir()
-                                            if (VikiImport.apkgFilesIn(dir).isNotEmpty()) {
-                                                importFolder(dir)
-                                            } else {
-                                                importApkgLauncher.launch(arrayOf("*/*"))
-                                            }
+                                            // 学生端不提供导入入口，避免从词书卡片拉起系统文件选择器；
+                                            // 家长统一在 设置 → 数据与备份 → 导入词书（家长密码）里导入。
+                                            Toast
+                                                .makeText(
+                                                    this@VikiHomeActivity,
+                                                    "请在 设置 → 数据与备份 → 导入词书 里导入",
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
                                         },
                                         onOpenBookWords = { book ->
                                             bookWordsStateHolder.removeState("bookWords:${book.code}")
@@ -775,53 +766,6 @@ class VikiHomeActivity : AnkiActivity() {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             @Suppress("DEPRECATION")
             overridePendingTransition(0, 0)
-        }
-    }
-
-    /** 逐个导入 SAF 选中的 apkg，结束后刷新词书页进度并提示结果。 */
-    private fun importFolder(dir: File) {
-        val files = VikiImport.apkgFilesIn(dir)
-        Toast.makeText(this, "正在导入 ${files.size} 本词书…", Toast.LENGTH_SHORT).show()
-        lifecycleScope.launch {
-            val outcome = VikiImport.importFolder(this@VikiHomeActivity, dir)
-            refreshLibrary()
-            refreshStats()
-            Toast.makeText(this@VikiHomeActivity, outcome.summary(), Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun importBooks(uris: List<android.net.Uri>) {
-        val total = uris.size
-        Toast.makeText(this, "正在导入 $total 本词书…", Toast.LENGTH_SHORT).show()
-        lifecycleScope.launch {
-            var done = 0
-            var skipped = 0
-            val failures = mutableListOf<String>()
-            uris.forEachIndexed { index, uri ->
-                when (val error = VikiImport.importApkg(this@VikiHomeActivity, uri)) {
-                    null -> done++
-                    VikiImport.ALREADY_IMPORTED -> skipped++
-                    else -> failures.add("第 ${index + 1} 本：$error")
-                }
-            }
-            // 导入会建新牌组、改卡片计数，词书页的 已学/总数 得重算
-            refreshLibrary()
-            refreshStats()
-            val message =
-                buildString {
-                    append("导入完成 $done/$total 本")
-                    if (skipped > 0) append("，已导过 $skipped 本")
-                    if (failures.isNotEmpty()) {
-                        append("\n")
-                        append(failures.joinToString("\n"))
-                    }
-                }
-            Toast
-                .makeText(
-                    this@VikiHomeActivity,
-                    message,
-                    if (failures.isEmpty()) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
-                ).show()
         }
     }
 

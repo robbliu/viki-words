@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -205,7 +204,7 @@ fun VikiWeakScreen(
         AlertDialog(
             onDismissRequest = { pendingRemove = null },
             title = { Text("从错题本移除？") },
-            text = { Text("「${target.word}」会被摘掉错题标，进度和「记住 ✓」一起清空。适合家长手动放行已掌握的词。") },
+            text = { Text("「${target.word}」会被摘掉错题标，进度和「记住 ✓」一起清空。") },
             confirmButton = { VikiDialogPrimaryButton(text = "取消", onClick = { pendingRemove = null }) },
             dismissButton = {
                 VikiDialogSecondaryButton(
