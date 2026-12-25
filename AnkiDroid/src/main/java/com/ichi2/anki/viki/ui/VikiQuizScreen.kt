@@ -1615,8 +1615,8 @@ fun VikiQuizScreen(
         roundTotal = 0
     }
 
-    // 空闲守护：60 秒没有触控就弹「还在学习吗？」；小测不计时长，弹层只是一句提醒 + 出口
-    val idleTracker = rememberVikiIdleTracker()
+    // 空闲守护：60 秒没有触控就弹「还在学习吗？」并暂停计时；小测也计入学习时长
+    val idleTracker = rememberVikiIdleTracker(onTouch = { WordReport.touch() })
     var idleDialog by remember { mutableStateOf(false) }
     VikiIdleWatch(
         tracker = idleTracker,
@@ -1931,7 +1931,7 @@ fun VikiQuizScreen(
             }
         }
 
-        // 空闲浮层：接着做或退出（小测不计时长，pause/resume 对没有会话的情况是空操作）
+        // 空闲浮层：接着做或退出（小测也计时，pause 时已扣掉空闲段，resume 后重新起算）
         // 2026-12-14：改成页内浮层，并把空闲计时推到当下，避免关掉又立刻弹回来
         if (idleDialog) {
             VikiIdleOverlay(
@@ -2002,7 +2002,7 @@ private fun QuizChooser(
             VikiPageHeader(
                 title = "小测",
                 onBack = onBack,
-                subtitle = "只练习，不计入学习时长；答对答错会写进复习计划",
+                subtitle = "练习也计入学习时长；答对答错会写进复习计划",
             )
             // 范围四选一：v15 / ref-01 都是「一条白胶囊容器 + 内部四段」，只有选中那段铺橙色块，
             // 段与段之间不画描边。容器总高保持 56dp（触控口径），内段视觉块 48dp。

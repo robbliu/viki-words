@@ -200,7 +200,11 @@ fun VikiSettingsScreen(
         var goalDone by remember { mutableStateOf<Pair<Int, Int>?>(null) }
         LaunchedEffect(revision) {
             val lib = withContext(Dispatchers.IO) { runCatching { loadVikiLibraryWithProgress(ctx) }.getOrNull() }
-            bookInfo = lib?.let { it.books.size to it.words.size }
+            // 设置页「词库规模」展示去重后的唯一词数（跨书重复只算一个，大小写不敏感，与记录页 3957 口径一致）
+            bookInfo =
+                lib?.let { l ->
+                    l.books.size to l.words.map { it.word.trim().lowercase() }.distinct().count()
+                }
             val stats = withContext(Dispatchers.IO) { runCatching { loadVikiStats(ctx) }.getOrNull() }
             val plan = vikiGoalPlan(ctx, stats)
             goalDone = plan?.let { it.done to it.total }
@@ -510,19 +514,18 @@ fun VikiSettingsScreen(
                     ) { optionRequest = themeRequest(ctx) },
                 )
 
-            val importRows =
-                listOf(
-                    // SAF：shell 推进来的 content:// 才拿得到读权限
-                    RowSpec(
-                        title = "导入词书",
-                        summary = "选 .apkg 导入，可多选，导完自动刷新",
-                        value = "选文件",
-                    ) { onImportBooks?.invoke() },
-                )
-
             // 「数据与备份」：导出的只是 A 学习状态 + B 设置与计划 + B2 我的词本，不含词库本体
+            // 导入词书也归在这里，放第一行，并加家长密码
             val backupRows =
                 buildList {
+                    // SAF：shell 推进来的 content:// 才拿得到读权限
+                    add(
+                        RowSpec(
+                            title = "导入词书",
+                            summary = "选 .apkg 导入，可多选，导完自动刷新",
+                            value = "选文件",
+                        ) { withParentPin { onImportBooks?.invoke() } },
+                    )
                     add(
                         RowSpec(
                             title = "备份到本机",
@@ -598,7 +601,7 @@ fun VikiSettingsScreen(
 
             if (wide) {
                 // t15-settings：左 rail 之外是 3 列卡片网格，两排：学习量 / 题型与难度 / 声音与显示，
-                // 词书导入 / 关于 / 家长密码（组名与窄屏完全一致，2026-12-05 统一）
+                // 数据与备份 / 关于 / 家长（组名与窄屏完全一致，2026-12-05 统一；导入词书已并入数据与备份）
                 Column(
                     modifier =
                         Modifier
@@ -630,11 +633,6 @@ fun VikiSettingsScreen(
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                                 WideSettingsCard("学习量", amountRows)
                                 WideSettingsCard(
-                                    "词书导入",
-                                    importRows,
-                                    footnote = "选 .apkg 导入，可多选，导完自动刷新",
-                                )
-                                WideSettingsCard(
                                     "数据与备份",
                                     backupRows,
                                     footnote = "包只带学习进度、设置和我的词本；换机后重新导入同版词书即可",
@@ -655,11 +653,6 @@ fun VikiSettingsScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                                 WideSettingsCard("学习量", amountRows)
-                                WideSettingsCard(
-                                    "词书导入",
-                                    importRows,
-                                    footnote = "选 .apkg 导入，可多选，导完自动刷新",
-                                )
                                 WideSettingsCard(
                                     "数据与备份",
                                     backupRows,
@@ -712,7 +705,6 @@ fun VikiSettingsScreen(
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_amount), amountRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_quiz), quizRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_voice), voiceRows)
-                    SettingsGroupSpec("词书导入", importRows)
                     SettingsGroupSpec("数据与备份", backupRows)
                     SettingsGroupSpec("家长", pinRows)
                     SettingsGroupSpec(ctx.getString(R.string.viki_cat_about), deviceRows)

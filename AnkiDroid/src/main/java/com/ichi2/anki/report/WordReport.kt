@@ -218,7 +218,7 @@ object WordReport {
             val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val ak = PREFIX_DAY_ANSWER + dayString(now)
             p.edit().putInt(ak, p.getInt(ak, 0) + 1).apply()
-            flushDuration(p, now)
+            flushDuration(s, p, now)
         }
         val key = wordKey?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
         if (key != null) {
@@ -304,14 +304,13 @@ object WordReport {
     /**
      * 本场有效时长增量即时落盘（#81 强杀兜底）：不等 close 也能把已学时长写进 `daysec_<today>`，
      * 被杀 / 升级冷启动 replay 能读到累计时长。close 尾段再补一次，靠 [Session.persistedMs] 防重复累加。
-     * 小测（quiz）会话不计时长，沿用 close 里 cappedMs=0 的口径，这里直接跳过。
+     * 学习会话与小测都计入学习时长（2026-12-25 起小测也计时）。
      */
     private fun flushDuration(
+        s: Session,
         prefs: android.content.SharedPreferences,
         now: Long,
     ) {
-        val s = current ?: return
-        if (s.type == "quiz") return
         val today = dayString(now)
         if (prefs.getString(KEY_DAY, null) != today) {
             // 跨日对齐：当日时长从持久化 daysec_<today> 还原，不盲目清零，避免新日已落账时长被覆盖。
@@ -383,17 +382,14 @@ object WordReport {
         // 暂停中退出：弹层期间的停留一点不算，只留 pause 时已结算的部分
         val tail = if (wasPaused) 0L else now - s.lastTick
         s.durationMs += if (tail > GAP_CAP_MS) GAP_CAP_MS else tail
-        // study 会话只翻卡、没作答，不产生完成量，也不落 dayword/dayanswer/daysec，
-        // 直接丢弃不入队，避免上报一条 answer=0/sec=0 的空快照（#81 P2）；
-        // quiz 维持原口径：既没作答也没翻卡才丢弃。
-        val empty =
-            if (s.type == "quiz") {
-                s.answerCount == 0 && s.tickCount == 0
-            } else {
-                s.answerCount == 0
-            }
+        // 不管后面是否入队，先把本场时长落进当日账本（纯看词卡、小测零作答也计这段学习时间）
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        runCatching { flushDuration(s, prefs, now) }
+        // 完全没作答、也没翻卡的空会话直接丢弃，避免上报空快照；
+        // 纯看词卡（tickCount > 0）算看过内容，保留并只计时长。
+        val empty = s.answerCount == 0 && s.tickCount == 0
         if (empty) {
-            Log.i(TAG, "session ${s.id} 无作答（answers=${s.answerCount} cards=${s.tickCount}），丢弃")
+            Log.i(TAG, "session ${s.id} 无作答且未翻卡，丢弃")
             return
         }
         val payload = buildPayload(ctx, s, exitReason)
@@ -444,12 +440,10 @@ object WordReport {
                 .apply()
         }
         // #81 本场尾段/增量即时落盘：不等 close 也把已学时长写进 daysec，强杀冷启动 replay 不丢本场时长。
-        flushDuration(prefs, now)
+        flushDuration(s, prefs, now)
         val isQuiz = s.type == "quiz"
-        // 2026-12-01：取消「每日 30 分钟」目标与计分封顶，只记录真实学习时长。
-        // 2026-12-13：小测（随手练一练）首页明写「不计时长」，所以 quiz 会话时长记 0、
-        // 也不累加进每天时长，否则首页「已学 X 分钟」和守护端 durationSec 都会被小测抬高。
-        val cappedMs = if (isQuiz) 0L else s.durationMs
+        // 2026-12-25：小测也计入学习时长；duration_ms 如实记录本场有效时长。
+        val cappedMs = s.durationMs
         // flushDuration 已把本场增量并入 KEY_DAY_SEC，这里直接取当日累计，不再二次加 cappedMs。
         val totalSec = prefs.getLong(KEY_DAY_SEC, 0L)
         prefs

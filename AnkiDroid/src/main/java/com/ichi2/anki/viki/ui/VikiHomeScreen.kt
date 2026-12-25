@@ -593,7 +593,7 @@ private fun EntryTiles(
                 title = "随手练一练",
                 count = VikiQuizLevel.quizCount(ctx),
                 unit = "题",
-                hint = "不计时长",
+                hint = "约 ${etaMinutesForQuiz(VikiQuizLevel.quizCount(ctx)).coerceAtLeast(1)} 分钟",
                 modifier = Modifier.weight(1f),
                 onClick = onOpenQuiz,
             )
@@ -603,7 +603,7 @@ private fun EntryTiles(
                 title = "错题本",
                 count = weakCount,
                 // 2026-12-09 批 2（P1-3）：尾部只放灰字说明，不再用「去看看 ›」这类文字链
-                // （另外三格都是「约 x 分钟 / 不计时长」这种说明口径）
+                // （另外三格都是「约 x 分钟 / 待复习」这种说明口径）
                 hint = if (weakCount > 0) "待复习" else "继续保持",
                 modifier = Modifier.weight(1f),
                 onClick = onOpenWeak,
