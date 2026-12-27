@@ -258,7 +258,6 @@ object VikiStudy {
                             .getOrNull(0)
                             .orEmpty()
                             .trim()
-                            .lowercase()
                     if (head in learnedHeads) continue
                     val sw = studyWordOf(cid, f, isNew = true, lib = lib) ?: continue
                     out.add(sw)
@@ -289,7 +288,6 @@ object VikiStudy {
                         f
                             .firstOrNull()
                             ?.trim()
-                            ?.lowercase()
                             .orEmpty()
                     if (h.isNotEmpty()) heads.add(h)
                 }

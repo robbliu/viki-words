@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -517,90 +518,105 @@ private fun WordRow(
 ) {
     val t = MaterialTheme.vikiType
     val c = MaterialTheme.vikiColors
-    Row(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Row(
+                Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     w.word,
                     style = t.t20.copy(fontWeight = FontWeight.ExtraBold),
                     color = c.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.alignByBaseline(),
+                    modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                 )
                 if (w.ipa.isNotBlank()) {
                     Text(
                         " ${w.ipa}",
                         style = t.t12,
                         color = c.textQuaternary,
-                        modifier = Modifier.padding(start = 5.dp).alignByBaseline(),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 96.dp).padding(start = 5.dp).alignByBaseline(),
                     )
                 }
                 if (!w.noMemoryResult) LevelBadge(w)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (w.meaning.isNotBlank()) {
-                    Text(w.meaning, style = t.t135, color = c.textSecondary, modifier = Modifier.padding(top = 1.dp))
+            Spacer(Modifier.width(8.dp))
+            Column(
+                Modifier.width(92.dp),
+                horizontalAlignment = Alignment.End,
+            ) {
+                if (w.noMemoryResult) {
+                    val done = pron?.status == PronStatus.DONE
+                    Text(
+                        if (done) "✓ 已读" else "未读",
+                        style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                        color = if (done) c.green else Color(0xFF968577),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                } else {
+                    Text(
+                        when {
+                            w.ok -> "✓ 答对"
+                            // 第 2 次及以上答错才带「又」语义：这词以前就错过
+                            w.wrongTimes >= 2 -> "✕ 又错 · 第${w.wrongTimes}次"
+                            else -> "✕ ${w.fail ?: "答错"}"
+                        },
+                        style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
+                        color = if (w.ok) c.green else c.coral,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
-                if (pron != null && !w.noMemoryResult) {
-                    Spacer(Modifier.width(6.dp))
-                    PronBadge(pron)
+                if (!w.noMemoryResult) {
+                    Text(
+                        VikiSummary.nextText(w),
+                        style = t.t12,
+                        color = c.textQuaternary,
+                        modifier = Modifier.padding(top = 2.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
-            }
-            if (showTyped && w.typed != null) {
-                Text(
-                    "你写的：${w.typed}　→　${w.word}",
-                    style = t.t12,
-                    color = c.textQuaternary,
-                    modifier = Modifier.padding(top = 3.dp),
-                )
-            }
-            if (showChosen && w.chosen != null) {
-                Text(
-                    "你选：${w.chosen}　正确：${w.meaning}",
-                    style = t.t12,
-                    color = c.textQuaternary,
-                    modifier = Modifier.padding(top = 3.dp),
-                )
             }
         }
-        Column(
-            Modifier.width(128.dp),
-            horizontalAlignment = Alignment.End,
-        ) {
-            if (w.noMemoryResult) {
-                val done = pron?.status == PronStatus.DONE
-                Text(
-                    if (done) "✓ 已读" else "未读",
-                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
-                    color = if (done) c.green else Color(0xFF968577),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } else {
-                Text(
-                    when {
-                        w.ok -> "✓ 答对"
-                        // 第 2 次及以上答错才带「又」语义：这词以前就错过
-                        w.wrongTimes >= 2 -> "✕ 又错 · 第${w.wrongTimes}次"
-                        else -> "✕ ${w.fail ?: "答错"}"
-                    },
-                    style = t.t135.copy(fontWeight = FontWeight.ExtraBold),
-                    color = if (w.ok) c.green else c.coral,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (!w.noMemoryResult) {
-                Text(
-                    VikiSummary.nextText(w),
-                    style = t.t12,
-                    color = c.textQuaternary,
-                    modifier = Modifier.padding(top = 2.dp),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+        if (w.meaning.isNotBlank()) {
+            Text(
+                w.meaning,
+                style = t.t135,
+                color = c.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                softWrap = false,
+                modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+            )
+        }
+        if (pron != null && !w.noMemoryResult) {
+            PronBadge(pron, Modifier.padding(top = 6.dp))
+        }
+        if (showTyped && w.typed != null) {
+            Text(
+                "你写的：${w.typed}　→　${w.word}",
+                style = t.t12,
+                color = c.textQuaternary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 3.dp),
+            )
+        }
+        if (showChosen && w.chosen != null) {
+            Text(
+                "你选：${w.chosen}　正确：${w.meaning}",
+                style = t.t12,
+                color = c.textQuaternary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 3.dp),
+            )
         }
     }
 }
@@ -623,7 +639,7 @@ private fun LevelBadge(w: SummaryWord) {
             .background(bg)
             .border(1.dp, border, RoundedCornerShape(9.dp))
             .padding(horizontal = 6.dp, vertical = 1.dp),
-    ) { Text(label, style = t.t12, color = fg) }
+    ) { Text(label, style = t.t12, color = fg, maxLines = 1, softWrap = false) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -693,22 +709,33 @@ private fun PronMiniChip(
             .border(1.dp, border, RoundedCornerShape(9.dp))
             .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
-        Text(text, style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold), color = fg)
+        Text(
+            text,
+            style = MaterialTheme.vikiType.t12.copy(fontWeight = FontWeight.ExtraBold),
+            color = fg,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+            softWrap = false,
+        )
     }
 }
 
 @Composable
-private fun PronBadge(attempt: PronAttempt) {
+private fun PronBadge(
+    attempt: PronAttempt,
+    modifier: Modifier = Modifier,
+) {
     val c = MaterialTheme.vikiColors
-    val t = MaterialTheme.vikiType
     val score = attempt.score
     val level = attempt.level
-    if (attempt.status != PronStatus.DONE || score == null || level == null) {
-        PronMiniChip("未读", Color(0xFF968577), Color(0xFFF5F0EA), Color(0xFFE8DDD2))
-        return
+    Box(modifier) {
+        if (attempt.status != PronStatus.DONE || score == null || level == null) {
+            PronMiniChip("未读", Color(0xFF968577), Color(0xFFF5F0EA), Color(0xFFE8DDD2))
+        } else {
+            val (fg, bg, bd) = pronLevelColors(level, c)
+            PronMiniChip("${level.label} $score", fg, bg, bd)
+        }
     }
-    val (fg, bg, bd) = pronLevelColors(level, c)
-    PronMiniChip("${level.label} $score", fg, bg, bd)
 }
 
 private fun pronLevelColors(

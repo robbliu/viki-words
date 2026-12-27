@@ -362,7 +362,7 @@ object VikiWeak {
                                 val f = (cur.getString(0) ?: "").split('\u001f')
                                 val word = f.firstOrNull().orEmpty()
                                 if (word.isBlank()) continue
-                                if (!seen.add(word.lowercase())) continue
+                                if (!seen.add(word.trim())) continue
                                 // 字段序：Word / IPA / POS / CN ...
                                 out.add(listOf(word, f.getOrNull(1).orEmpty(), f.getOrNull(2).orEmpty(), f.getOrNull(3).orEmpty()))
                             }
@@ -395,8 +395,8 @@ object VikiWeak {
             withCol {
                 db.query("select flds from notes where tags like '%$TAG%'").use { cur ->
                     while (cur.moveToNext()) {
-                        val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty()
-                        if (word.isNotBlank()) words.add(word.lowercase())
+                        val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty().trim()
+                        if (word.isNotBlank()) words.add(word)
                     }
                 }
             }

@@ -209,8 +209,9 @@ object VikiPlan {
     }
 
     /**
-     * 计划册内还没学的新卡数（type=0）。
-     * 首页「只看新词」库存口径：直接数库，不经过 `sched.counts()`（#42）。
+     * 计划册内**去重后的可学新词数**。
+     * 一个词可能跨册/同册有多张未学副本，按 note 首字段（保持大小写，may/May 是两个词）只算一个；
+     * 任意一册已经学过（type≠0）的词，未学副本不再算可学新词，与学习会话的跳过口径一致。
      */
     internal fun countPlanNew(
         col: Collection,
@@ -218,33 +219,49 @@ object VikiPlan {
     ): Int {
         val dids = col.planDidList(ctx)
         if (dids.isEmpty()) return 0
+        val learned =
+            HashSet<String>()
+        col.db
+            .query("select distinct n.flds from notes n join cards c on c.nid = n.id where c.type != 0")
+            .use { cur ->
+                while (cur.moveToNext()) {
+                    val head = wordHead(cur.getString(0))
+                    if (head.isNotEmpty()) learned.add(head)
+                }
+            }
+        val heads = HashSet<String>()
         col.db
             .query(
-                "select count(*) from cards c where c.type = 0 " +
+                "select n.flds from cards c join notes n on n.id = c.nid where c.type = 0 " +
                     "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")})",
-            ).use { cur -> return if (cur.moveToNext()) cur.getInt(0) else 0 }
+            ).use { cur ->
+                while (cur.moveToNext()) {
+                    val head = wordHead(cur.getString(0))
+                    if (head.isNotEmpty() && head !in learned) heads.add(head)
+                }
+            }
+        return heads.size
     }
+
+    /** note 首字段作为词头去重键：trim 空格但保留大小写（may / May 是两个独立词条） */
+    private fun wordHead(flds: String?): String = flds.orEmpty().split('\u001f').firstOrNull().orEmpty().trim()
 
     /**
      * 计划册内**就绪复习**数（复习目标 / 首页「该复习」/ remaining.revLeft 的唯一输入）。
-     * 与 [readyReviewCards] 同一 WHERE：数出来多少，就一定能取到多少（#130 根治）。
+     * 与 [readyReviewCards] 同一候选口径：按单词去重，同一词多张到期卡只算一个，
+     * 且该词今天任一卡已作答就不再计入（数出来多少就能取到多少，#130 根治）。
      */
     internal fun countDueReview(
         col: Collection,
         ctx: Context,
     ): Int =
         runCatching {
-            with(col) {
-                val where = readyReviewWhereClause(ctx) ?: return@with 0
-                db.query("select count(*) from cards c where $where").use { cur ->
-                    if (cur.moveToNext()) cur.getInt(0) else 0
-                }
-            }
+            with(col) { dueReviewCandidates(ctx).size }
         }.getOrDefault(0)
 
     /**
      * 计划册内**就绪复习**卡（cid, nid），按到期先后：逾期 / 更早到期在前，到期学习卡垫后。
-     * 与 [countDueReview] 同一 WHERE，口径不会再分叉。
+     * 按单词去重、每词只取排在最前的那张卡，与 [countDueReview] 同一口径。
      */
     internal fun readyReviewCards(
         col: Collection,
@@ -252,18 +269,46 @@ object VikiPlan {
         limit: Int,
     ): List<Pair<Long, Long>> =
         runCatching {
-            with(col) {
-                val where = readyReviewWhereClause(ctx) ?: return@with emptyList<Pair<Long, Long>>()
-                val due = "(case when c.odid <> 0 then c.odue else c.due end)"
-                val out = ArrayList<Pair<Long, Long>>()
-                db
-                    .query(
-                        "select c.id, c.nid from cards c where $where " +
-                            "order by (c.queue in (1,5)) asc, $due asc, c.id asc limit $limit",
-                    ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
-                out
-            }
+            with(col) { dueReviewCandidates(ctx).take(limit) }
         }.getOrDefault(emptyList())
+
+    /** 就绪复习候选：同一词头只保留到期最早的一张卡；词头当天已答过（任一副本）整体跳过 */
+    private fun Collection.dueReviewCandidates(ctx: Context): List<Pair<Long, Long>> {
+        val where = readyReviewWhereClause(ctx) ?: return emptyList()
+        val answered = answeredWordHeadsToday()
+        val seen = HashSet<String>()
+        val out = ArrayList<Pair<Long, Long>>()
+        val due = "(case when c.odid <> 0 then c.odue else c.due end)"
+        db
+            .query(
+                "select c.id, c.nid, n.flds from cards c join notes n on n.id = c.nid where $where " +
+                    "order by (c.queue in (1,5)) asc, $due asc, c.id asc",
+            ).use { cur ->
+                while (cur.moveToNext()) {
+                    val head = wordHead(cur.getString(2))
+                    if (head.isEmpty() || head in answered || !seen.add(head)) continue
+                    out.add(cur.getLong(0) to cur.getLong(1))
+                }
+            }
+        return out
+    }
+
+    /** 今天（学习日 04:00 起）已有作答记录的词头，保留大小写 */
+    private fun Collection.answeredWordHeadsToday(): Set<String> {
+        val dayStartMs = VikiDay.learningStartMs()
+        val heads = HashSet<String>()
+        db
+            .query(
+                "select distinct n.flds from revlog r join cards c on c.id = r.cid join notes n on n.id = c.nid " +
+                    "where r.id > $dayStartMs and r.type <> 4",
+            ).use { cur ->
+                while (cur.moveToNext()) {
+                    val head = wordHead(cur.getString(0))
+                    if (head.isNotEmpty()) heads.add(head)
+                }
+            }
+        return heads
+    }
 
     /**
      * 计划册内**新卡**（type=0），按入库顺序（card id 升序 = 词书顺序）。
@@ -278,13 +323,30 @@ object VikiPlan {
             with(col) {
                 val dids = planDidList(ctx)
                 if (dids.isEmpty()) return@with emptyList<Pair<Long, Long>>()
+                val learned =
+                    HashSet<String>()
+                db
+                    .query("select distinct n.flds from notes n join cards c on c.nid = n.id where c.type != 0")
+                    .use { cur ->
+                        while (cur.moveToNext()) {
+                            val head = wordHead(cur.getString(0))
+                            if (head.isNotEmpty()) learned.add(head)
+                        }
+                    }
+                val seen = HashSet<String>()
                 val out = ArrayList<Pair<Long, Long>>()
                 db
                     .query(
-                        "select c.id, c.nid from cards c where c.type = 0 " +
-                            "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")}) " +
-                            "order by c.id asc limit $limit",
-                    ).use { cur -> while (cur.moveToNext()) out.add(cur.getLong(0) to cur.getLong(1)) }
+                        "select c.id, c.nid, n.flds from cards c join notes n on n.id = c.nid " +
+                            "where c.type = 0 and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")}) " +
+                            "order by c.id asc",
+                    ).use { cur ->
+                        while (cur.moveToNext() && out.size < limit) {
+                            val head = wordHead(cur.getString(2))
+                            if (head.isEmpty() || head in learned || !seen.add(head)) continue
+                            out.add(cur.getLong(0) to cur.getLong(1))
+                        }
+                    }
                 out
             }
         }.getOrDefault(emptyList())
@@ -303,15 +365,20 @@ object VikiPlan {
         val dids = col.allBookDidList(ctx)
         if (dids.isEmpty()) return 0
         val due = "(case when c.odid <> 0 then c.odue else c.due end)"
+        val heads = HashSet<String>()
         col.db
             .query(
-                "select count() from cards c where c.type = 2 and c.queue = 2 " +
+                "select n.flds from cards c join notes n on n.id = c.nid where c.type = 2 and c.queue = 2 " +
                     "and $due >= 0 and $due < ? " +
                     "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")})",
                 today,
-            ).use {
-                return if (it.moveToNext()) it.getInt(0) else 0
+            ).use { cur ->
+                while (cur.moveToNext()) {
+                    val head = wordHead(cur.getString(0))
+                    if (head.isNotEmpty()) heads.add(head)
+                }
             }
+        return heads.size
     }
 
     /**
