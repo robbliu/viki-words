@@ -236,8 +236,8 @@ object VikiPlan {
                     "and coalesce(nullif(c.odid, 0), c.did) in (${dids.joinToString(",")})",
             ).use { cur ->
                 while (cur.moveToNext()) {
-                    val head = wordHead(cur.getString(0))
-                    if (head.isNotEmpty() && head !in learned) heads.add(head)
+                    val head = usableWordHead(cur.getString(0)) ?: continue
+                    if (head !in learned) heads.add(head)
                 }
             }
         return heads.size
@@ -245,6 +245,17 @@ object VikiPlan {
 
     /** note 首字段作为词头去重键：trim 空格但保留大小写（may / May 是两个独立词条） */
     private fun wordHead(flds: String?): String = flds.orEmpty().split('\u001f').firstOrNull().orEmpty().trim()
+
+    /**
+     * 真正能出卡的词头：词头和释义都不能为空（与 VikiStudy.studyWordOf 的过滤一致）。
+     * 计数和取词必须共用这套可用性判断，否则空释义卡会被算进库存却在组批时丢掉，出现「有数但取不到」。
+     */
+    private fun usableWordHead(flds: String?): String? {
+        val f = flds.orEmpty().split('\u001f')
+        val head = f.getOrNull(0).orEmpty().trim()
+        val cn = f.getOrNull(3).orEmpty().trim()
+        return if (head.isNotEmpty() && cn.isNotEmpty()) head else null
+    }
 
     /**
      * 计划册内**就绪复习**数（复习目标 / 首页「该复习」/ remaining.revLeft 的唯一输入）。
@@ -285,8 +296,8 @@ object VikiPlan {
                     "order by (c.queue in (1,5)) asc, $due asc, c.id asc",
             ).use { cur ->
                 while (cur.moveToNext()) {
-                    val head = wordHead(cur.getString(2))
-                    if (head.isEmpty() || head in answered || !seen.add(head)) continue
+                    val head = usableWordHead(cur.getString(2)) ?: continue
+                    if (head in answered || !seen.add(head)) continue
                     out.add(cur.getLong(0) to cur.getLong(1))
                 }
             }
@@ -342,8 +353,8 @@ object VikiPlan {
                             "order by c.id asc",
                     ).use { cur ->
                         while (cur.moveToNext() && out.size < limit) {
-                            val head = wordHead(cur.getString(2))
-                            if (head.isEmpty() || head in learned || !seen.add(head)) continue
+                            val head = usableWordHead(cur.getString(2)) ?: continue
+                            if (head in learned || !seen.add(head)) continue
                             out.add(cur.getLong(0) to cur.getLong(1))
                         }
                     }
