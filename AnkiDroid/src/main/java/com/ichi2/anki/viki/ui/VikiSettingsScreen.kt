@@ -202,12 +202,12 @@ fun VikiSettingsScreen(
         var goalDone by remember { mutableStateOf<Pair<Int, Int>?>(null) }
         LaunchedEffect(revision) {
             val lib = withContext(Dispatchers.IO) { runCatching { loadVikiLibraryWithProgress(ctx) }.getOrNull() }
-            // 设置页「词库规模」展示去重后的唯一词数（跨书重复只算一个，大小写不敏感，与记录页 3957 口径一致）
+            // 设置页「词库规模」展示去重后的唯一词数（跨书重复只算一个，保留大小写，与记录页全库口径一致）
             bookInfo =
                 lib?.let { l ->
                     l.books.size to
                         l.words
-                            .map { it.word.trim().lowercase() }
+                            .map { it.word.trim() }
                             .distinct()
                             .count()
                 }

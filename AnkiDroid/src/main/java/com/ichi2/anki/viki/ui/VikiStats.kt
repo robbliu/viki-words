@@ -285,11 +285,19 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                     "answered=$answered correct=$correct todayStart=$todayStartMs cutoff=${sched.dayCutoff}",
             )
 
-            // 徽章口径的累计量：掌握词量 / 总答题量 / 累计答对数 / 单日峰值 / 最快一组 / 累计时长
-            var mastered = 0
-            db.query("select count() from cards where ivl >= 21 and queue <> -1").use { cur ->
-                if (cur.moveToNext()) mastered = cur.getInt(0)
-            }
+            // 徽章口径的累计量：掌握词量按单词去重（同一词多册多卡只算 1 个），保留大小写
+            val masteredHeads = HashSet<String>()
+            db
+                .query(
+                    "select n.flds from cards c join notes n on n.id = c.nid " +
+                        "where c.ivl >= 21 and c.queue <> -1",
+                ).use { cur ->
+                    while (cur.moveToNext()) {
+                        val head = (cur.getString(0) ?: "").substringBefore('\u001f').trim()
+                        if (head.isNotEmpty()) masteredHeads.add(head)
+                    }
+                }
+            val mastered = masteredHeads.size
             var totalAnswered = 0
             var totalCorrect = 0
             var fastestGroupSec = 0

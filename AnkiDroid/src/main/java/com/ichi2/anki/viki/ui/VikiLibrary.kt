@@ -203,7 +203,7 @@ data class VikiLibrary(
     fun countInPlacement(
         words: List<VikiWord>,
         filter: VikiPlacementFilter,
-    ): Int = words.asSequence().filter { matchesPlacement(filter, it) }.map { it.word.lowercase() }.distinct().count()
+    ): Int = words.asSequence().filter { matchesPlacement(filter, it) }.map { it.word.trim() }.distinct().count()
 
     fun seriesOf(stageId: String): List<VikiSeries> = series.filter { it.stageId == stageId }
 
@@ -247,7 +247,19 @@ data class VikiLibrary(
             val r = if (sameStage) rank else rank + 4
             hits.add(r to VikiWord(e.word, e.cn, e.pos, codes.first(), codes))
         }
-        return hits.sortedBy { it.first }.take(limit).map { it.second }
+        val sorted = hits.sortedBy { it.first }
+        // 词库 entries 里有同词跨册重复条目（如 pear / book），搜索展示按单词去重并合并所属词书，保留大小写
+        val merged = LinkedHashMap<String, Pair<Int, VikiWord>>()
+        for ((rank, word) in sorted) {
+            val key = word.word.trim()
+            val old = merged[key]
+            if (old == null) {
+                merged[key] = rank to word
+            } else {
+                merged[key] = old.first to old.second.copy(bookCodes = (old.second.bookCodes + word.bookCodes).distinct())
+            }
+        }
+        return merged.values.take(limit).map { it.second }
     }
 
     /** 本书内搜索：只在这本书的 memberships 里找 */
@@ -481,7 +493,7 @@ suspend fun loadVikiLibraryWithProgress(ctx: Context): VikiLibrary? =
                 .use { cur ->
                     while (cur.moveToNext()) {
                         val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty()
-                        if (word.isNotBlank()) learnedWords.add(word.trim().lowercase())
+                        if (word.isNotBlank()) learnedWords.add(word.trim())
                     }
                 }
         }
@@ -500,7 +512,7 @@ suspend fun loadVikiLibraryWithProgress(ctx: Context): VikiLibrary? =
                         base.entries
                             .getOrNull(idx)
                             ?.word
-                            ?.lowercase() in learnedWords
+                            ?.trim() in learnedWords
                     }
                 val learned = if (book.total > 0) learnedWordsOfBook.coerceAtMost(book.total) else learnedWordsOfBook
                 book.copy(

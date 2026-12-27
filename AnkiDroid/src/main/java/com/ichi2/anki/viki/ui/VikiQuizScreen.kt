@@ -119,7 +119,7 @@ enum class QuizScope(
 /**
  * 小测范围：只考**已经学过**的词（卡不再是新卡）。
  * @param scopeCodes null = 全部学过，否则只取这几册
- * @param learnedWords 已经学过的词（大小写不敏感匹配），null = 不限制
+ * @param learnedWords 已经学过的词（按单词精确匹配、保留大小写），null = 不限制
  */
 private fun quizPool(
     library: VikiLibrary?,
@@ -134,10 +134,10 @@ private fun quizPool(
             .toSet()
     if (imported.isEmpty()) return emptyList()
     val words = library.words.filter { it.bookCode in imported }
-    val filtered = if (learnedWords == null) words else words.filter { it.word.lowercase() in learnedWords }
+    val filtered = if (learnedWords == null) words else words.filter { it.word.trim() in learnedWords }
     // 同一个词可能在两册里各出现一次（fish 一年级上/下册都有），池子按词去重，
     // 免得「共 N 个词」比实际能考的词多，也免得同一轮里抽到同一个词两遍
-    return filtered.distinctBy { it.word.lowercase() }
+    return filtered.distinctBy { it.word.trim() }
 }
 
 /** 从集合里读「已经不是新卡」的单词（type != 0），失败就返回空集，不影响小测。 */
@@ -151,7 +151,7 @@ private suspend fun loadLearnedWords(): Set<String> =
                 ).use { cur ->
                     while (cur.moveToNext()) {
                         val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty()
-                        if (word.isNotBlank()) set.add(word.lowercase())
+                        if (word.isNotBlank()) set.add(word.trim())
                     }
                 }
         }
@@ -1747,7 +1747,7 @@ fun VikiQuizScreen(
                                     buildQuizPronTask(
                                         ctx,
                                         q,
-                                        learnedWords?.contains(q.word.lowercase()) == true,
+                                        learnedWords?.contains(q.word.trim()) == true,
                                         examples,
                                         images,
                                         index,
@@ -1768,7 +1768,7 @@ fun VikiQuizScreen(
                                         buildQuizPronTask(
                                             ctx,
                                             nq,
-                                            learnedWords?.contains(nq.word.lowercase()) == true,
+                                            learnedWords?.contains(nq.word.trim()) == true,
                                             examples,
                                             images,
                                             nextIdx,

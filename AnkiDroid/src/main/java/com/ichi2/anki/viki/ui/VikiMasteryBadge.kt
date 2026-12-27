@@ -182,7 +182,7 @@ suspend fun loadMasteryCounts(ctx: Context): IntArray =
                 db.query("select flds from notes").use { cur ->
                     while (cur.moveToNext()) {
                         val head = (cur.getString(0) ?: "").substringBefore('\u001f').trim()
-                        if (head.isNotEmpty()) set.add(head.lowercase())
+                        if (head.isNotEmpty()) set.add(head)
                     }
                 }
                 set
